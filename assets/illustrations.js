@@ -160,6 +160,11 @@
       '<path class="s-i" d="M8 20L2 38M8 20L14 38M64 20L58 38M64 20L70 38" fill="none" stroke-width="1.8"/>' +
       '<rect class="f-b s-i" x="0" y="38" width="17" height="13" rx="3" stroke-width="2.4"/>' + lab(8.5, 45, '×2', 8.5) +
       '<rect class="f-b s-i" x="55" y="38" width="17" height="13" rx="3" stroke-width="2.4"/>' + lab(63.5, 45, '×2', 8.5)),
+    "6e-ch7-s2": svg( // le nombre magique : une machine « × ? » entre deux nombres
+      '<rect class="f-c s-i" x="18" y="14" width="36" height="44" rx="7" stroke-width="3"/>' +
+      '<rect class="f-b s-i" x="23" y="25" width="26" height="22" rx="4" stroke-width="2.4"/>' + lab(36, 36.5, '×?', 12) +
+      '<circle class="f-s s-i" cx="26" cy="19.5" r="2.6" stroke-width="1.6"/><circle class="f-s s-i" cx="46" cy="19.5" r="2.6" stroke-width="1.6"/>' +
+      '<path class="s-i" d="M2 36H13M9 31.5L14 36L9 40.5M58 36H69M65 31.5L70 36L65 40.5" fill="none" stroke-width="2.8"/>'),
     // 6e ch.6 : Quotients
     "6e-ch6-s1": svg( // le quotient, un nombre à trouver : une tablette à partager, et ce que reçoit chacun ?
       '<rect class="f-c" x="6" y="10" width="60" height="34"/>' +

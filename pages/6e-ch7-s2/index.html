@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 2 — Le nombre magique</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<script>
+window.L4=(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* nombre en écriture française, sans zéros inutiles (dp = nb max de décimales) */
+const fmt=(x,dp=3)=>{let s=(Math.round(x*10**dp)/10**dp).toFixed(dp);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');const [a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'');};
+const fmt2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',');
+/* lecture d'une réponse : "3,5" "3.5" "35/100" "35 %" "1 + 3/10" ; NaN si illisible */
+function parse(v){
+  if(v==null)return NaN;v=String(v).trim().replace(/\s+/g,'').replace(/%$/,'');
+  if(!v)return NaN;
+  if(v.includes('+'))return v.split('+').reduce((s,p)=>s+parse(p),0);
+  const m=v.match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if(m){const d=+m[2].replace(',','.');return d?(+m[1].replace(',','.'))/d:NaN;}
+  if(!/^-?\d+(?:[.,]\d+)?$/.test(v)&&!/^-?[.,]\d+$/.test(v))return NaN;
+  return +v.replace(',','.');
+}
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const store={get(k,d){try{const v=localStorage.getItem('l4.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('l4.'+k,JSON.stringify(v));}catch(e){}}};
+/* onglets simples : <nav class="tabs"><button data-tab="x"> + éléments [data-pane="x"] */
+function tabs(nav,onChange){
+  nav.setAttribute('role','tablist');
+  const go=t=>{$$('[data-tab]',nav).forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.tab===t);});
+    $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);onChange&&onChange(t);};
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+  return go;
+}
+/* contrôle segmenté : boutons [data-v] */
+function seg(el,onChange,init){
+  const set=v=>{$$('[data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));onChange&&onChange(v);};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)set(b.dataset.v);});
+  if(init!=null)set(init);return set;
+}
+/* ---- trois équipes : bleu, magenta, turquoise, tirage au sort d'un élève ---- */
+const TEAMS=['Bleus','Magentas','Turquoises'];
+function Teams(el,opt={}){
+  let size=store.get('teamSize',9);
+  const T=TEAMS.map((n,i)=>({i,name:n,score:0,pool:[],who:null}));
+  let turn=null;
+  el.classList.add('teams');if(opt.compact)el.classList.add('compact');
+  el.innerHTML=T.map(t=>`<section class="team t${t.i}" data-team="${t.i}">
+    <div class="th"><span class="tn">${t.name}</span><span class="ts" aria-label="score">0</span></div>
+    <div class="tb"><div class="draw"><button type="button" data-drawbtn>${opt.compact?'Tirer':'Tirer un élève'}</button><span class="who" aria-live="polite"></span></div>
+    <div class="slot"></div><div class="res" aria-live="polite"></div></div></section>`).join('');
+  const box=i=>el.querySelector(`[data-team="${i}"]`);
+  function refill(t){t.pool=shuffle(Array.from({length:size},(_,k)=>k+1));}
+  function draw(i){
+    const t=T[i];if(!t.pool.length)refill(t);
+    const n=t.pool.pop(),w=box(i).querySelector('.who');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){w.textContent='n°'+n;return;}
+    let k=0;const iv=setInterval(()=>{w.textContent='n°'+rnd(1,size);if(++k>9){clearInterval(iv);w.textContent='n°'+n;}},55);
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-drawbtn]');if(b)draw(+b.closest('[data-team]').dataset.team);});
+  const api={
+    slot:i=>box(i).querySelector('.slot'),
+    res(i,txt,ok){const r=box(i).querySelector('.res');r.textContent=txt||'';r.className='res'+(ok===true?' ok':ok===false?' ko':'');},
+    add(i,p=1){T[i].score+=p;box(i).querySelector('.ts').textContent=T[i].score;if(p>0){const b=box(i);b.classList.remove('win');void b.offsetWidth;b.classList.add('win');}},
+    setTurn(i){turn=i;T.forEach(t=>box(t.i).classList.toggle('turn',t.i===i));},
+    nextTurn(){api.setTurn(turn==null?0:(turn+1)%3);return turn;},
+    get turn(){return turn;},
+    scores:()=>T.map(t=>t.score),
+    reset(){T.forEach(t=>{t.score=0;box(t.i).querySelector('.ts').textContent=0;api.res(t.i,'');});},
+    clearWho(){T.forEach(t=>box(t.i).querySelector('.who').textContent='');},
+    name:i=>T[i].name,
+    settings(container){
+      container.innerHTML=`<label class="settings">Élèves par équipe <input type="number" id="teamsize" min="2" max="15" value="${size}"></label>`;
+      container.querySelector('input').addEventListener('change',e=>{size=Math.max(2,Math.min(15,+e.target.value||9));store.set('teamSize',size);T.forEach(refill);});
+    }
+  };
+  T.forEach(refill);
+  return api;
+}
+/* petit carré dessiné en SVG : n parts coloriées sur u (10 = bandes, 100 = quadrillage), plusieurs carrés si besoin */
+function squaresSVG(t,u,size=60){
+  const n=Math.max(1,Math.ceil(t/u)),gap=6,W=n*size+(n-1)*gap;
+  let s=`<svg viewBox="-1 -1 ${W+2} ${size+2}" width="${W+2}" height="${size+2}" role="img" aria-label="carré colorié">`;
+  for(let k=0;k<n;k++){const x0=k*(size+gap);
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="var(--paper)"/>`;
+    const c=size/10;
+    for(let j=0;j<u;j++){const idx=k*u+j;if(idx>=t)break;
+      if(u===10)s+=`<rect x="${x0}" y="${j*c}" width="${size}" height="${c}" fill="var(--fill)"/>`;
+      else s+=`<rect x="${x0+(j%10)*c}" y="${Math.floor(j/10)*c}" width="${c}" height="${c}" fill="var(--fill)"/>`;}
+    for(let j=1;j<10;j++){s+=`<line x1="${x0}" x2="${x0+size}" y1="${j*c}" y2="${j*c}" stroke="var(--grid)" stroke-width="1"/>`;
+      if(u===100)s+=`<line y1="0" y2="${size}" x1="${x0+j*c}" x2="${x0+j*c}" stroke="var(--grid)" stroke-width="1"/>`;}
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  return s+'</svg>';
+}
+return {$,$$,f,rnd,pick,shuffle,fmt,fmt2,parse,same,store,tabs,seg,Teams,squaresSVG};
+})();
+</script>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- tableaux de la séance : ligne du haut, flèches « × ? », ligne du bas ---- */
+.pt td{min-width:4.4em;font:700 1.2rem var(--f-num)}
+.pt th{text-align:left}
+.pt tr.k th,.pt tr.k td{border:0;background:none;padding:0 8px;font:700 1rem var(--f-num);height:2.1em}
+.pt tr.k td{color:var(--blue)}
+.pt .kk{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.pt .kk::before{content:"↓";font-size:1.25rem;line-height:1}
+.pt .kk.same{color:var(--ok)}.pt .kk.diff{color:var(--ko)}
+.pt td.vide{color:var(--amber-ink)}
+.pt td.neuf{animation:pop .45s}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.regle .titre{font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+.cas .btn.fait::after{content:" ✓";color:var(--ok)}
+.qs .hole{margin-left:.4em}
+.ex.show .hole.has{font-size:.95rem}
+.sub-q{margin:4px 0 0;font-weight:600}
+.ex.show .ga,.ex.show .gb{border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ex.show .ga{background:var(--fill)}.ex.show .gb{background:var(--blue-bg);box-shadow:inset 0 -2px 0 var(--blue)}
+.ex.show .pas{text-decoration:line-through;text-decoration-color:var(--ko);text-decoration-thickness:2px}
+.phr{font-size:1.1rem}
+.fig.petit svg{max-width:440px}
+.cartes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carte{font:600 1.05rem/1.3 var(--f-text);text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;min-height:5.2em;display:flex;flex-direction:column;gap:6px}
+.carte:hover{border-color:var(--amber)}
+.carte .rep{display:none;font:600 .9rem/1.3 var(--f-text)}
+.carte.vu .rep{display:block}
+.carte.vu.g{border-color:var(--ok);background:var(--ok-bg)}.carte.vu.g .rep{color:var(--ok)}
+.carte.vu.n{border-color:var(--muted);background:#f1f1f4}.carte.vu.n .rep{color:var(--muted)}
+.etape{font:800 1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);margin:0}
+@media (max-width:520px){.pt th,.pt td{padding:6px 8px}.pt th{font-size:.8rem;letter-spacing:.02em;max-width:8.5em}.pt td{min-width:3.2em;font-size:1.05rem}.pt tr.k td{font-size:.85rem;padding:0 4px}}
+</style>
+<style>
+/* ---- séance 2 : la machine ---- */
+.pt .kk.up::before{content:"↑"}
+.pt .kk.up{color:var(--blue)}
+.pt .kk.qq{color:var(--amber-ink)}
+.cm{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-width:620px}
+.cm span{font:700 1.3rem var(--f-num);text-align:center;background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:8px 4px}
+.etapes{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:6px;max-width:75ch}
+.etapes li::marker{font-weight:800;color:var(--amber-ink)}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Le nombre <span>magique</span></h1>
+    <p class="sub">Chapitre 7, séance 2</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ 1 : LES ŒUFS ================= -->
+  <section class="ex" id="act1">
+    <div class="ex-h"><h2>Activité 1 <small>la machine à œufs</small></h2></div>
+    <p class="consigne">Réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <div style="overflow-x:auto"><table class="tb pt" data-tab></table></div>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="mot" hidden>
+    <div class="ex-h"><h2>Le mot <small>des mathématiciens</small></h2></div>
+    <div class="regle">
+      <p>Le nombre magique a un vrai nom : c'est le <b><span class="gl" data-t="coefficient">coefficient de proportionnalité</span></b>.</p>
+      <p>Pour les œufs, le coefficient est <b>6</b> : du haut vers le bas, je multiplie par 6 ; du bas vers le haut, je divise par 6.</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>la machine des tableaux</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les deux <span class="gl" data-t="grandeur">grandeurs</span> sont <span class="gl" data-t="proportionnalite">proportionnelles</span>. Pour chaque tableau, sans calculatrice :<br>① trouve le nombre magique avec la colonne complète ; ② écris les nombres qui manquent.</p>
+    <div id="t1"></div>
+  </section>
+
+  <!-- ================= ACTIVITÉ 2 : LES CLÉMENTINES ================= -->
+  <section class="ex" id="act2">
+    <div class="ex-h"><h2>Activité 2 <small>le nombre magique caché</small></h2></div>
+    <p class="consigne">Réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <div style="overflow-x:auto"><table class="tb pt" data-tab></table></div>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="retenir" hidden>
+    <div class="ex-h"><h2>À retenir</h2></div>
+    <div class="regle">
+      <p>Quand deux grandeurs sont proportionnelles, le nombre par lequel on multiplie toujours est le <b><span class="gl" data-t="coefficient">coefficient de proportionnalité</span></b>.</p>
+      <p><b>Pour le trouver</b>, je prends une colonne complète et je divise <b>bas ÷ haut</b> : 10 ÷ 4 = 2,5.</p>
+      <p><b>Du haut vers le bas</b>, je multiplie par le coefficient. <b>Du bas vers le haut</b>, je divise par le coefficient.</p>
+      <p>Le coefficient peut être un nombre à virgule.</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICES ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>un nombre magique à virgule</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Même travail qu'à l'exercice 1, avec la calculatrice : ① le nombre magique ; ② les nombres qui manquent.</p>
+    <div id="t2"></div>
+  </section>
+
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>la machine à l'envers</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Pour chaque problème, écris : ① les deux grandeurs ; ② le nombre magique ; ③ le calcul et une phrase réponse.</p>
+    <ol class="qs" type="a">
+      <li>Les œufs sont vendus par boîtes de 6. Pour une omelette géante, le cuisinier a besoin de 90 œufs. Combien de boîtes doit-il acheter ?<span class="sol s">Le nombre de boîtes et le nombre d'œufs ; × 6. On remonte : 90 ÷ 6 = 15. Il doit acheter 15 boîtes.</span></li>
+      <li>Un tour de manège coûte 2,50 €. Lucas a payé 15 €. Combien de tours a-t-il faits ?<span class="sol s">Le nombre de tours et le prix (en €) ; × 2,5. On remonte : 15 ÷ 2,5 = 6. Lucas a fait 6 tours.</span></li>
+      <li>L'imprimante du collège imprime 12 pages par minute. Combien de minutes faut-il pour imprimer 180 pages ?<span class="sol s">La durée (en min) et le nombre de pages ; × 12. On remonte : 180 ÷ 12 = 15. Il faut 15 minutes.</span></li>
+      <li>Un litre d'essence coûte 1,80 €. Papa a payé 54 €. Combien de litres a-t-il mis dans le réservoir ?<span class="sol s">Le volume d'essence (en L) et le prix (en €) ; × 1,8. On remonte : 54 ÷ 1,8 = 30. Il a mis 30 litres.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>l'erreur d'Emma</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">5 kg de carottes coûtent 8 €. Emma cherche le prix de 10 kg. Trouve son erreur.</p>
+    <p class="recit"><b>Emma :</b> « Le nombre magique, c'est 5 ÷ 8 = 0,625. Donc 10 kg coûtent 10 × 0,625 = 6,25 €. »</p>
+    <ol class="qs" type="a">
+      <li>Sans calculer : pourquoi 10 kg ne peuvent-ils pas coûter 6,25 € ?<span class="sol s">10 kg, c'est plus que 5 kg : ça doit coûter plus que 8 €. C'est même le double : 16 €.</span></li>
+      <li>Quelle est l'erreur d'Emma ?<span class="sol s">Elle a divisé haut ÷ bas (5 ÷ 8). Il faut diviser bas ÷ haut : 8 ÷ 5 = 1,6.</span></li>
+      <li>Calcule le bon prix de 10 kg.<span class="sol s">10 × 1,6 = 16. 10 kg coûtent 16 €.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex5">
+    <div class="ex-h"><h2>Défi <small>deux machines à la suite</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Le nombre passe dans la première machine, puis le résultat passe dans la deuxième.</p>
+    <div class="fig petit" id="g5"></div>
+    <ol class="qs" type="a">
+      <li>Que devient le nombre 3 ? Et le nombre 7 ?<span class="sol s">3 × 4 = 12, puis 12 × 2,5 = 30. 7 × 4 = 28, puis 28 × 2,5 = 70.</span></li>
+      <li>Les deux machines font le travail d'une seule. Laquelle ?<span class="sol s">La machine × 10 : 3 devient 30, 7 devient 70. En effet, 4 × 2,5 = 10.</span></li>
+      <li>Même question avec une machine × 6 suivie d'une machine ÷ 3.<span class="sol s">La machine × 2. Exemple : 5 × 6 = 30, puis 30 ÷ 3 = 10, et 5 × 2 = 10.</span></li>
+    </ol>
+  </section>
+
+  <!-- ================= MINI-JEU ================= -->
+  <section class="ex" id="jeu">
+    <div class="ex-h"><h2>Mini-jeu à deux <small>la machine cachée</small></h2></div>
+    <p class="consigne">Le joueur A est la <b>machine</b>, le joueur B est le <b>détective</b>. Le but de B : démasquer la machine. Sur une feuille de brouillon, calculatrice permise.</p>
+    <div class="fig" style="align-items:flex-start"><span class="cap">Les cartes machine</span>
+      <div class="cm"><span>× 2</span><span>× 3</span><span>× 4</span><span>× 5</span><span>× 1,5</span><span>× 2,5</span><span>+ 3</span><span>+ 5</span><span>+ 10</span></div>
+    </div>
+    <ol class="etapes">
+      <li><b>A</b> choisit une carte en secret et l'écrit au dos de son brouillon.</li>
+      <li><b>B</b> annonce deux nombres entiers différents, entre 2 et 10.</li>
+      <li><b>A</b> fait marcher sa machine et annonce les deux résultats.</li>
+      <li><b>B</b> divise chaque résultat par son nombre, puis annonce : « Machine × … » ou « Machine truquée ! ».</li>
+      <li><b>A</b> montre sa carte. B a trouvé : 1 point pour B. Sinon : 1 point pour A. Si A s'est trompé dans un calcul : 1 point pour B.</li>
+    </ol>
+    <p class="hint">On échange les rôles à chaque manche. 6 manches, puis on compte les points.</p>
+    <p class="recit"><b>Exemple.</b> B annonce 4 et 6. A répond 7 et 9. B divise : 7 ÷ 4 = 1,75 et 9 ÷ 6 = 1,5. Pas le même nombre : « Machine truquée ! » A montre sa carte : + 3. 1 point pour B.</p>
+  </section>
+</div>
+<script>
+(function(){
+const {$,$$,fmt,fmt2}=L4;
+const fv=(v,eu)=>eu&&v%1?fmt2(v):fmt(v,2);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Work Sans,sans-serif" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}">${t}</text>`;
+const Q=t=>t.includes('?');
+
+/* ---------- la machine : carte du haut → machine → carte du bas ---------- */
+function machine(o){
+  const W=660,H=190,rev=!!o.rev,col=rev?'var(--blue)':'var(--amber-ink)';
+  let s='';
+  const carte=(x,t,nom)=>`<rect x="${x}" y="62" width="160" height="70" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`+
+    T(x+80,106,t,{w:700,s:24,c:Q(t)?'var(--amber-ink)':'var(--ink)'})+T(x+80,48,nom,{s:14,c:'var(--muted)'});
+  s+=carte(14,o.a,o.na)+carte(486,o.b,o.nb);
+  /* le corps de la machine */
+  s+=`<rect x="234" y="34" width="192" height="126" rx="16" fill="${rev?'var(--blue-bg)':'var(--fill)'}" stroke="var(--ink)" stroke-width="3"/>`;
+  s+=`<rect x="256" y="70" width="148" height="56" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`+T(330,110,o.lab,{w:800,s:32,c:Q(o.lab)?'var(--amber-ink)':col});
+  [262,398].forEach(cx=>s+=`<circle cx="${cx}" cy="50" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="144" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`);
+  /* flèches */
+  const fl=(x1,x2)=>{const d=x2>x1?1:-1;return `<line x1="${x1}" y1="97" x2="${x2-d*10}" y2="97" stroke="${col}" stroke-width="5"/><path d="M${x2-d*14} 85L${x2} 97L${x2-d*14} 109Z" fill="${col}"/>`;};
+  s+=rev?fl(484,428)+fl(232,176):fl(176,232)+fl(428,484);
+  if(rev)s+=T(330,182,'la machine à l\'envers',{s:14,w:700,c:col});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.a} ${rev?'←':'→'} machine ${o.lab} ${rev?'←':'→'} ${o.b}">${s}</svg>`;
+}
+/* boîtes de 6 œufs */
+function figOeufs(){
+  let s='';
+  [0,1].forEach(k=>{const x=40+k*250;
+    s+=`<rect x="${x}" y="40" width="210" height="130" rx="14" fill="var(--blue-bg)" stroke="var(--ink)" stroke-width="3"/>`;
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)s+=`<ellipse cx="${x+40+i*65}" cy="${78+j*55}" rx="22" ry="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`;
+    s+=T(x+105,194,'1 boîte = 6 œufs',{w:700,s:16});});
+  return `<svg viewBox="0 0 540 210" role="img" aria-label="deux boîtes de 6 œufs">${s}</svg>`;
+}
+/* cagette de clémentines et son étiquette */
+function figClem(){
+  let s=`<rect x="60" y="90" width="300" height="100" rx="8" fill="#f3dfb8" stroke="var(--ink)" stroke-width="3"/>`;
+  s+=`<line x1="60" y1="140" x2="360" y2="140" stroke="var(--ink)" stroke-width="2"/>`;
+  const P=[[95,82],[140,74],[185,80],[230,72],[275,80],[320,76],[118,58],[164,52],[210,54],[256,52],[300,58],[186,32],[234,32]];
+  P.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="22" fill="#ff9f1c" stroke="var(--ink)" stroke-width="2.5"/>`);
+  s+=`<path d="M232 14q8-10 18-6q-6 10-18 6z" fill="var(--ok)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=`<g transform="rotate(-6 490 110)"><rect x="400" y="70" width="180" height="84" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>${T(490,104,'Clémentines',{w:700,s:17})}${T(490,138,'4 kg : 10 €',{w:800,s:24,c:'var(--amber-ink)'})}</g>`;
+  return `<svg viewBox="0 0 600 210" role="img" aria-label="une cagette de clémentines, étiquette : 4 kg pour 10 €">${s}</svg>`;
+}
+
+/* ---------- tableau : haut, flèches, bas ---------- */
+function ptab(L1,L2,top,bot,ks,neuf){
+  const eu=L2.includes('€');
+  const c=(v,n)=>v==null?'<td class="vide">?</td>':`<td class="${n?'neuf':''}">${fv(v,eu)}</td>`;
+  return `<tr><th>${L1}</th>${top.map((v,i)=>c(v,neuf&&neuf.includes('h'+i))).join('')}</tr>
+    <tr class="k"><th></th>${ks.map(k=>`<td>${k?`<span class="kk ${k[1]}">${k[0]}</span>`:''}</td>`).join('')}</tr>
+    <tr><th>${L2}</th>${bot.map((v,i)=>c(v,neuf&&neuf.includes('b'+i))).join('')}</tr>`;
+}
+
+/* ---------- moteur pas à pas ---------- */
+function stepper(root,L1,L2,S,fin){
+  let st=0;
+  function show(){
+    const s=S[st];
+    $('[data-fig]',root).innerHTML=s.fig();
+    $('[data-q]',root).innerHTML=s.q;
+    $('[data-tab]',root).innerHTML=s.t?ptab(L1,L2,s.t[0],s.t[1],s.t[2],s.n):'';
+    const v=$('[data-v]',root);v.textContent=s.v||'';v.className='verdict'+(s.v?' ok':'');
+    const nx=$('[data-next]',root);
+    if(st<S.length-1){nx.textContent=s.btn;nx.hidden=false;}else{nx.textContent='Recommencer';fin();}
+  }
+  $('[data-next]',root).addEventListener('click',()=>{st=st<S.length-1?st+1:0;show();});
+  show();
+}
+const X6=['× 6','same'],X25=['× 2,5','same'];
+const oeuf=n=>n+(n>1?' œufs':' œuf');
+stepper($('#act1'),'Nombre de boîtes','Nombre d\'œufs',[
+  {fig:figOeufs,q:'Le cuisinier de la cantine achète ses œufs en boîtes de 6. Quand il achète plus ou moins de boîtes, quelles sont les <b>deux grandeurs</b> qui changent ?',btn:'Voir les deux grandeurs'},
+  {fig:figOeufs,q:'Le <b>nombre de boîtes</b> et le <b>nombre d\'œufs</b>. Combien d\'œufs dans 2 boîtes ? Dans 3 boîtes ? Dans 5 boîtes ?',
+   t:[[1,2,3,5],[6,null,null,null],[X6,0,0,0]],btn:'Voir les réponses'},
+  {fig:()=>machine({a:'2 boîtes',b:'12 œufs',lab:'× 6',na:'Nombre de boîtes',nb:'Nombre d\'œufs'}),
+   q:'2 × 6 = 12, 3 × 6 = 18, 5 × 6 = 30. Dans chaque colonne, on fait la même chose : <b>on multiplie par 6</b>. C\'est comme une machine !',
+   t:[[1,2,3,5],[6,12,18,30],[X6,X6,X6,X6]],n:['b1','b2','b3'],btn:'Et dans l\'autre sens ?'},
+  {fig:()=>machine({a:'? boîtes',b:'48 œufs',lab:'?',rev:1,na:'Nombre de boîtes',nb:'Nombre d\'œufs'}),
+   q:'Pour une grande tarte, le cuisinier a besoin de <b>48 œufs</b>. Combien de boîtes doit-il acheter ? On connaît le bas : il faut faire marcher la machine à l\'envers.',
+   t:[[1,2,3,5,null],[6,12,18,30,48],[X6,X6,X6,X6,['↑ ?','up qq']]],btn:'Voir la réponse'},
+  {fig:()=>machine({a:'8 boîtes',b:'48 œufs',lab:'÷ 6',rev:1,na:'Nombre de boîtes',nb:'Nombre d\'œufs'}),
+   q:'À l\'envers, la machine <b>divise</b> : 48 ÷ 6 = 8. Il faut 8 boîtes. Vérification : 8 × 6 = 48 ✓',
+   t:[[1,2,3,5,8],[6,12,18,30,48],[X6,X6,X6,X6,['÷ 6','up']]],n:['h4'],
+   v:'Un seul nombre fait tout le travail : × 6 pour aller vers les œufs, ÷ 6 pour revenir aux boîtes.'}
+],()=>{$('#mot').hidden=false;});
+
+const CL={na:'Masse (en kg)',nb:'Prix (en €)'};
+stepper($('#act2'),'Masse (en kg)','Prix (en €)',[
+  {fig:figClem,q:'Au marché, Léo lit cette étiquette. Le prix est <b>proportionnel</b> à la masse. Quelles sont les <b>deux grandeurs</b> ?',btn:'Voir les deux grandeurs'},
+  {fig:()=>machine({a:'4 kg',b:'10 €',lab:'× ?',...CL}),q:'La <b>masse</b> (en kg) et le <b>prix</b> (en €). Cette fois, le nombre magique est caché ! Par combien faut-il multiplier 4 pour trouver 10 ?',
+   t:[[4],[10],[['× ?','qq']]],btn:'Chercher'},
+  {fig:()=>machine({a:'4 kg',b:'10 €',lab:'× ?',...CL}),q:'4 × 2 = 8 : trop petit. 4 × 3 = 12 : trop grand. Le nombre magique est entre 2 et 3 : ce n\'est pas un nombre entier !',
+   t:[[4],[10],[['× ?','qq']]],btn:'Comment le trouver ?'},
+  {fig:()=>machine({a:'4 kg',b:'10 €',lab:'× 2,5',...CL}),q:'On <b>divise le bas par le haut</b> : 10 ÷ 4 = 2,5. Vérification : 4 × 2,5 = 10 ✓',
+   t:[[4],[10],[X25]],btn:'Utiliser la machine'},
+  {fig:()=>machine({a:'4 kg',b:'10 €',lab:'× 2,5',...CL}),q:'Avec la machine × 2,5, combien coûtent 2 kg ? 6 kg ? 3 kg ?',
+   t:[[4,2,6,3],[10,null,null,null],[X25,0,0,0]],btn:'Voir les prix'},
+  {fig:()=>machine({a:'6 kg',b:'15 €',lab:'× 2,5',...CL}),q:'2 × 2,5 = 5 ; 6 × 2,5 = 15 ; 3 × 2,5 = 7,5. Donc 3 kg coûtent 7,50 €.',
+   t:[[4,2,6,3],[10,5,15,7.5],[X25,X25,X25,X25]],n:['b1','b2','b3'],btn:'Et avec 20 € ?'},
+  {fig:()=>machine({a:'? kg',b:'20 €',lab:'?',rev:1,...CL}),q:'Léo a <b>20 €</b>. Combien de kilos de clémentines peut-il acheter ?',
+   t:[[4,2,6,3,null],[10,5,15,7.5,20],[X25,X25,X25,X25,['↑ ?','up qq']]],btn:'Voir la réponse'},
+  {fig:()=>machine({a:'8 kg',b:'20 €',lab:'÷ 2,5',rev:1,...CL}),q:'À l\'envers, on divise : 20 ÷ 2,5 = 8. Léo peut acheter 8 kg. Vérification : 8 × 2,5 = 20 ✓',
+   t:[[4,2,6,3,8],[10,5,15,7.5,20],[X25,X25,X25,X25,['÷ 2,5','up']]],n:['h4'],
+   v:'Le nombre magique peut être un nombre à virgule. On le trouve en divisant bas ÷ haut.'}
+],()=>{$('#retenir').hidden=false;});
+
+/* ---------- exercices 1 et 2 : tableaux à compléter ---------- */
+function tabs(id,L){
+  $(id).innerHTML=L.map(t=>{const eu=t.L2.includes('€');
+    const c=(v,i,k)=>t.vu.includes(k+i)?`<td>${fv(v,eu&&k==='b')}</td>`:`<td><span class="q">?</span><span class="sol">${fv(v,eu&&k==='b')}</span></td>`;
+    return `<div class="fig" style="align-items:flex-start"><span class="cap">Tableau ${t.n}</span>
+    <div style="overflow-x:auto;max-width:100%"><table class="tb">
+      <tr><th>${t.L1}</th>${t.top.map((v,i)=>c(v,i,'h')).join('')}</tr>
+      <tr><th>${t.L2}</th>${t.bot.map((v,i)=>c(v,i,'b')).join('')}</tr>
+    </table></div>
+    <p class="sub-q">Nombre magique : <span class="hole has"><span class="qm">?</span><span class="ans">× ${t.k}</span></span></p>
+    <p class="s sol" style="margin:0">${t.why}</p></div>`;}).join('');
+}
+tabs('#t1',[
+  {n:'A',L1:'Nombre de tricycles',L2:'Nombre de roues',top:[1,4,7,10],bot:[3,12,21,30],vu:['h0','h1','h2','h3','b0'],k:'3',why:'3 ÷ 1 = 3. Puis 4 × 3 = 12 ; 7 × 3 = 21 ; 10 × 3 = 30.'},
+  {n:'B',L1:'Nombre de paquets',L2:'Nombre de gâteaux',top:[3,5,10,12],bot:[24,40,80,96],vu:['h0','h1','h2','b0','b3'],k:'8',why:'24 ÷ 3 = 8. Puis 5 × 8 = 40 ; 10 × 8 = 80. Vers le haut : 96 ÷ 8 = 12.'},
+  {n:'C',L1:'Nombre de semaines',L2:'Nombre de jours',top:[2,3,5,10],bot:[14,21,35,70],vu:['h0','h1','h2','b0','b3'],k:'7',why:'14 ÷ 2 = 7 (une semaine = 7 jours). Puis 3 × 7 = 21 ; 5 × 7 = 35. Vers le haut : 70 ÷ 7 = 10.'}
+]);
+tabs('#t2',[
+  {n:'A',L1:'Masse de cerises (en kg)',L2:'Prix (en €)',top:[2,3,5,8],bot:[9,13.5,22.5,36],vu:['h0','h1','h2','b0','b3'],k:'4,5',why:'9 ÷ 2 = 4,5. Puis 3 × 4,5 = 13,50 € ; 5 × 4,5 = 22,50 €. Vers le haut : 36 ÷ 4,5 = 8 kg.'},
+  {n:'B',L1:'Nombre de tickets de bus',L2:'Prix (en €)',top:[4,10,3,14],bot:[6,15,4.5,21],vu:['h0','h1','h2','b0','b3'],k:'1,5',why:'6 ÷ 4 = 1,5 (un ticket coûte 1,50 €). Puis 10 × 1,5 = 15 € ; 3 × 1,5 = 4,50 €. Vers le haut : 21 ÷ 1,5 = 14 tickets.'},
+  {n:'C',L1:'Nombre de pas',L2:'Distance (en m)',top:[10,50,100,200],bot:[6,30,60,120],vu:['h0','h1','h2','b0','b3'],k:'0,6',why:'6 ÷ 10 = 0,6 (un pas mesure 0,6 m, soit 60 cm). Puis 50 × 0,6 = 30 ; 100 × 0,6 = 60. Vers le haut : 120 ÷ 0,6 = 200 pas. Le nombre magique peut être plus petit que 1 : la distance en mètres est plus petite que le nombre de pas.'}
+]);
+
+/* ---------- défi : deux machines ---------- */
+(function(){
+  const box=(x,t,f)=>`<rect x="${x}" y="20" width="120" height="60" rx="12" fill="${f}" stroke="var(--ink)" stroke-width="3"/>`+T(x+60,60,t,{w:800,s:26,c:'var(--amber-ink)'});
+  const ar=x=>`<line x1="${x}" y1="50" x2="${x+30}" y2="50" stroke="var(--ink)" stroke-width="4"/><path d="M${x+28} 41L${x+42} 50L${x+28} 59Z" fill="var(--ink)"/>`;
+  const s=T(30,57,'3',{w:700,s:26})+ar(48)+box(96,'× 4','var(--fill)')+ar(222)+box(270,'× 2,5','var(--fill)')+ar(396)+T(468,57,'?',{w:700,s:26,c:'var(--amber-ink)'});
+  $('#g5').innerHTML=`<svg viewBox="0 0 500 100" role="img" aria-label="3 passe dans une machine × 4, puis dans une machine × 2,5 : que devient-il ?">${s}</svg>`;
+})();
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch7 */:root:root:root{--bg:#f4fbfc;--grid:#cbe7ec;--line:#b0d8df}</style>

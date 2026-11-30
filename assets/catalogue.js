@@ -659,10 +659,30 @@ window.SITE = {
               ],
               exemple: "Pommes à 2 € le kilo : 1 kg → 2 €, 3 kg → 6 €, 5 kg → 10 €. On multiplie toujours par 2 : le prix est proportionnel à la masse.",
               savoir: "dire si deux grandeurs sont proportionnelles et le justifier par un calcul."
+            },
+            {
+              titre: "Le nombre magique", duree: "50 min",
+              contenu: [
+                "La machine à œufs (8 min, projeté, pas à pas) : le cuisinier achète ses œufs par boîtes de 6. D'abord les deux grandeurs, puis 2, 3 et 5 boîtes : la machine « × 6 » fait toutes les colonnes. Dans l'autre sens, 48 œufs : la machine à l'envers divise, 48 ÷ 6 = 8 boîtes. Le mot des mathématiciens : le coefficient de proportionnalité.",
+                "Exercice 1 (7 min, cahier, sans calculatrice) : trois tableaux (tricycles, paquets de gâteaux, semaines) ; trouver le nombre magique avec la colonne complète, puis compléter, dont une case vers le haut.",
+                "Le nombre magique caché (8 min, projeté, pas à pas) : 4 kg de clémentines coûtent 10 €. 4 × 2 est trop petit, 4 × 3 trop grand : on divise, 10 ÷ 4 = 2,5. Puis le prix de 2, 6 et 3 kg, et ce que Léo achète avec 20 € (20 ÷ 2,5 = 8 kg).",
+                "Les exercices (15 min, cahier, calculatrice) : un nombre magique à virgule (cerises × 4,5, tickets de bus × 1,5, pas de 0,6 m), la machine à l'envers (œufs, manège, imprimante, essence). Pour les rapides : l'erreur d'Emma (haut ÷ bas au lieu de bas ÷ haut) et le défi des deux machines à la suite.",
+                "Mini-jeu à deux « La machine cachée » (10 min, brouillon) : A choisit en secret une carte machine (× 3, × 2,5, + 5…), B annonce deux nombres, divise les résultats et démasque la machine : « Machine × … » ou « Machine truquée ! »."
+              ],
+              ressources: ["6e-ch7-s2"],
+              retenir: [
+                "Quand deux grandeurs sont proportionnelles, le nombre par lequel on multiplie toujours s'appelle le **coefficient de proportionnalité**.",
+                "Pour le trouver, je prends une colonne complète et je divise **bas ÷ haut**.",
+                "**Du haut vers le bas**, je multiplie par le coefficient ; **du bas vers le haut**, je divise par le coefficient.",
+                "Le coefficient peut être un **nombre à virgule** (2,5), et même plus petit que 1 (0,6)."
+              ],
+              exemple: "4 kg de clémentines coûtent 10 € : le coefficient est 10 ÷ 4 = 2,5. 6 kg coûtent 6 × 2,5 = 15 € ; avec 20 €, on achète 20 ÷ 2,5 = 8 kg.",
+              savoir: "trouver le coefficient de proportionnalité et l'utiliser pour compléter un tableau, dans les deux sens."
             }
           ],
           ressources: [
-            { id: "6e-ch7-s1", type: "exos", titre: "Séance 1 — Proportionnel… ou pas ?", resume: "C'est quoi une grandeur ? Puis des pommes au kilo, un paquet de stylos en promotion et Inès qui mesurerait 7,50 m : on multiplie toujours par le même nombre, ou pas ? La chasse aux grandeurs, six situations, le test de la division sur quatre tableaux, le carré qui grandit, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
+            { id: "6e-ch7-s1", type: "exos", titre: "Séance 1 — Proportionnel… ou pas ?", resume: "C'est quoi une grandeur ? Puis des pommes au kilo, un paquet de stylos en promotion et Inès qui mesurerait 7,50 m : on multiplie toujours par le même nombre, ou pas ? La chasse aux grandeurs, six situations, le test de la division sur quatre tableaux, le carré qui grandit, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
+            { id: "6e-ch7-s2", type: "exos", titre: "Séance 2 — Le nombre magique", resume: "La machine à œufs « × 6 » et la machine à l'envers, puis 4 kg de clémentines à 10 € : le nombre magique caché, 10 ÷ 4 = 2,5. Le coefficient de proportionnalité, des tableaux à compléter dans les deux sens, l'erreur d'Emma, un défi et le mini-jeu à deux « La machine cachée ». Avec corrections.", ajout: "2026-11-30" }
           ]
         },
         {
