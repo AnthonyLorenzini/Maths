@@ -696,12 +696,32 @@ window.SITE = {
               ],
               exemple: "Cookies pour 6 personnes : 250 g de sucre. Pour 12 personnes (6 × 2) : 250 × 2 = 500 g. Pour 3 personnes (6 ÷ 2) : 250 ÷ 2 = 125 g. Pour 9 personnes (6 + 3) : 250 + 125 = 375 g.",
               savoir: "compléter un tableau de proportionnalité en multipliant, en divisant ou en additionnant des colonnes, et l'écrire avec des flèches."
+            },
+            {
+              titre: "Le retour à l'unité", duree: "50 min",
+              contenu: [
+                "13 kg de pommes de terre (10 min, projeté, pas à pas) : un sac de 5 kg coûte 7 €. D'abord les deux grandeurs, puis les flèches de la séance 3 (10 kg, 15 kg) ne mènent pas à 13. On passe par 1 kg : 7 ÷ 5 = 1,40 €, puis 1,40 × 13 = 18,20 €. Le mot des mathématiciens : le retour à l'unité.",
+                "Exercice 1 (8 min, cahier, calculatrice) : trois tableaux avec une colonne « 1 » (cahiers, distance en voiture, places) ; trouver les flèches ÷ puis ×, compléter.",
+                "Trois chemins, une réponse (8 min, projeté, pas à pas) : 8 croissants coûtent 6 €, combien pour 12 ? Les flèches (÷ 2 puis +), le coefficient (6 ÷ 8 = 0,75) et le retour à l'unité donnent tous 9 € ; le prix d'un croissant, c'est le nombre magique. On choisit le chemin le plus simple.",
+                "Exercice 2 (12 min, cahier, calculatrice) : choisis ton chemin, cinq problèmes (crêpes, baguettes, imprimante, places de concert, robinet), où chaque chemin a sa place.",
+                "Mini-jeu seul « Le meilleur prix » (10 min, cahier, calculatrice) : huit manches au supermarché, deux lots du même produit ; chacun calcule le prix pour 1 et écrit A, B ou « même prix », puis on vérifie (1 point par bonne réponse). Pièges : le gros lot pas toujours moins cher, deux lots au même prix, 500 g contre 1 kg. Pour les rapides : qui a raison ? (Sam, Nora et Léo) et un défi où l'unité est 1 €."
+              ],
+              ressources: ["6e-ch7-s4"],
+              retenir: [
+                "Le **retour à l'unité** : je cherche d'abord la valeur pour **1** en **divisant**, puis je **multiplie** pour trouver la valeur demandée.",
+                "C'est utile quand aucune flèche simple ne marche (13, 7, 11…).",
+                "Pour compléter un tableau de proportionnalité, il y a **plusieurs chemins** (les flèches, le coefficient, le retour à l'unité) : ils donnent tous **la même réponse**, je choisis le plus simple.",
+                "Pour comparer deux lots, je compare le **prix pour 1**."
+              ],
+              exemple: "5 kg de pommes de terre coûtent 7 €. 1 kg coûte 7 ÷ 5 = 1,40 €, donc 13 kg coûtent 1,40 × 13 = 18,20 €.",
+              savoir: "utiliser le retour à l'unité et choisir le chemin le plus simple pour compléter un tableau de proportionnalité."
             }
           ],
           ressources: [
             { id: "6e-ch7-s1", type: "exos", titre: "Séance 1 — Proportionnel… ou pas ?", resume: "C'est quoi une grandeur ? Puis des pommes au kilo, un paquet de stylos en promotion et Inès qui mesurerait 7,50 m : on multiplie toujours par le même nombre, ou pas ? La chasse aux grandeurs, six situations, le test de la division sur quatre tableaux, le carré qui grandit, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
             { id: "6e-ch7-s2", type: "exos", titre: "Séance 2 — Le nombre magique", resume: "La machine à œufs « × 6 » et la machine à l'envers, puis 4 kg de clémentines à 10 € : le nombre magique caché, 10 ÷ 4 = 2,5. Le coefficient de proportionnalité, des tableaux à compléter dans les deux sens, l'erreur d'Emma, un défi et le mini-jeu à deux « La machine cachée ». Avec corrections.", ajout: "2026-11-30" },
-            { id: "6e-ch7-s3", type: "exos", titre: "Séance 3 — Quand le coefficient ne marche pas", resume: "Une recette de cookies pour 6 personnes avec 250 g de sucre : le nombre magique 250 ÷ 6 = 41,666… ne tombe pas juste. On passe d'une colonne à l'autre avec des flèches (× 2, × 3, ÷ 2) et en additionnant deux colonnes. L'erreur d'Hugo, des tableaux à compléter, trois problèmes, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
+            { id: "6e-ch7-s3", type: "exos", titre: "Séance 3 — Quand le coefficient ne marche pas", resume: "Une recette de cookies pour 6 personnes avec 250 g de sucre : le nombre magique 250 ÷ 6 = 41,666… ne tombe pas juste. On passe d'une colonne à l'autre avec des flèches (× 2, × 3, ÷ 2) et en additionnant deux colonnes. L'erreur d'Hugo, des tableaux à compléter, trois problèmes, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
+            { id: "6e-ch7-s4", type: "exos", titre: "Séance 4 — Le retour à l'unité", resume: "Un sac de 5 kg de pommes de terre à 7 € : combien pour 13 kg ? Aucune flèche ne marche, on passe par 1 kg. Puis 8 croissants à 6 € : trois chemins (flèches, coefficient, retour à l'unité) pour la même réponse. Tableaux, problèmes où choisir son chemin, le mini-jeu seul « Le meilleur prix », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
           ]
         },
         {

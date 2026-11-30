@@ -72,6 +72,8 @@
     /* ---------- 4e · Pourcentages ---------- */
     { id: "proportionnalite", nom: "proportionnalité", chap: "6e · Proportionnalité", court: "Deux grandeurs sont proportionnelles quand on passe des valeurs de l'une à celles de l'autre en multipliant toujours par le même nombre.",
       long: ["Ex : 3 baguettes coûtent 4,50 €, donc 6 baguettes coûtent 9 € : si on double l'une, on double l'autre.", "On range souvent les valeurs dans un tableau de proportionnalité."] },
+    { id: "retour-unite", nom: "retour à l'unité", chap: "6e · Proportionnalité", court: "Dans une situation de proportionnalité, on cherche d'abord la valeur pour 1 (en divisant), puis on multiplie pour trouver la valeur demandée.",
+      long: ["Ex : 5 kg coûtent 7 €. 1 kg coûte 7 ÷ 5 = 1,40 €, donc 13 kg coûtent 1,40 × 13 = 18,20 €.", "On dit aussi « passage à l'unité ». La valeur pour 1, c'est le coefficient de proportionnalité."] },
     { id: "coefficient", nom: "coefficient de proportionnalité", chap: "4e · Pourcentages", court: "Le nombre par lequel on multiplie une grandeur pour obtenir l'autre, dans un tableau de proportionnalité.",
       long: ["Ex : si 4 kg coûtent 10 €, le coefficient est 10 ÷ 4 = 2,5 (€ par kg)."] },
     { id: "produit-en-croix", nom: "produit en croix", chap: "4e · Pourcentages", court: "Méthode pour trouver la quatrième valeur d'un tableau de proportionnalité : on multiplie les deux nombres en diagonale, puis on divise par le troisième.",

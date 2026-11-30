@@ -172,6 +172,13 @@
       '<path class="f-i" d="M47.5 17.5H56.5L52 23ZM47.5 54.5H56.5L52 49Z"/>' +
       '<rect class="f-s s-i" x="28" y="5" width="16" height="11" rx="5.5" stroke-width="1.8"/>' + lab(36, 10.8, '×2', 8) +
       '<rect class="f-s s-i" x="28" y="56" width="16" height="11" rx="5.5" stroke-width="1.8"/>' + lab(36, 61.8, '×2', 8)),
+    "6e-ch7-s4": svg( // le retour à l'unité : on passe par la colonne « 1 » (÷ puis ×)
+      '<rect class="f-c s-i" x="3" y="30" width="20" height="15" stroke-width="2.4"/><rect class="f-s s-i" x="26" y="30" width="20" height="15" stroke-width="2.4"/><rect class="f-c s-i" x="49" y="30" width="20" height="15" stroke-width="2.4"/>' +
+      '<rect class="f-b s-i" x="3" y="45" width="20" height="15" stroke-width="2.4"/><rect class="f-s s-i" x="26" y="45" width="20" height="15" stroke-width="2.4"/><rect class="f-b s-i" x="49" y="45" width="20" height="15" stroke-width="2.4"/>' +
+      lab(36, 38, '1', 12) +
+      '<path class="s-i" d="M13 27C13 13 33 13 34 23M38 23C39 13 59 13 59 27" fill="none" stroke-width="2.4"/>' +
+      '<path class="f-i" d="M30.5 21.5H37.5L34 27ZM55.5 22.5H62.5L59 28Z"/>' +
+      lab(23, 10, '÷', 11) + lab(49, 10, '×', 11)),
     // 6e ch.6 : Quotients
     "6e-ch6-s1": svg( // le quotient, un nombre à trouver : une tablette à partager, et ce que reçoit chacun ?
       '<rect class="f-c" x="6" y="10" width="60" height="34"/>' +
