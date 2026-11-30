@@ -69,6 +69,16 @@
     '<circle class="f-s s-i" cx="36" cy="51.5" r="5.6" stroke-width="2.6"/>'
   );
 
+  // ----- 6e ch.7 : proportionnalité — un tableau à deux lignes et la flèche « × » qui passe de l'une à l'autre
+  const proportionnalite = svg(
+    '<rect class="f-c s-i" x="5" y="12" width="48" height="20" rx="4" stroke-width="3"/>' +
+    '<rect class="f-b s-i" x="5" y="40" width="48" height="20" rx="4" stroke-width="3"/>' +
+    '<g class="s-i" stroke-width="2.4"><line x1="21" y1="12" x2="21" y2="32"/><line x1="37" y1="12" x2="37" y2="32"/><line x1="21" y1="40" x2="21" y2="60"/><line x1="37" y1="40" x2="37" y2="60"/></g>' +
+    '<path class="s-i" d="M56 22Q68 36 56 50M53 44.5L56 50.5L62 48" fill="none" stroke-width="3"/>' +
+    '<circle class="f-s s-i" cx="63" cy="36" r="7.5" stroke-width="2.4"/>' +
+    '<text class="tx f-i" x="63" y="36.5" text-anchor="middle" dominant-baseline="central" font-size="12">×</text>'
+  );
+
   // ----- 6e « Défis calcul » : les quatre opérations
   const op = (x, y, fond, couleurTexte, signe) =>
     '<rect class="' + fond + ' s-i" x="' + x + '" y="' + y + '" width="26" height="26" rx="7" stroke-width="2.6"/>' +
@@ -141,6 +151,15 @@
     '<path class="f-b s-i" d="M12 54V18L60 54Z" stroke-width="3"/>' +
     '<path class="s-i" d="M12 47H19V54" fill="none" stroke-width="2.2"/>' + etiqs;
   const SEANCES = {
+    // 6e ch.7 : Proportionnalité
+    "6e-ch7-s1": svg( // proportionnel… ou pas ? une balance : « × 2 » et « × 2 » sont-ils égaux ?
+      '<line class="s-i" x1="36" y1="14" x2="36" y2="62" stroke-width="3.2"/>' +
+      '<path class="f-c s-i" d="M24 64H48L36 56Z" stroke-width="2.6"/>' +
+      '<line class="s-i" x1="8" y1="20" x2="64" y2="20" stroke-width="3.2"/>' +
+      '<circle class="f-s s-i" cx="36" cy="14" r="4" stroke-width="2.2"/>' +
+      '<path class="s-i" d="M8 20L2 38M8 20L14 38M64 20L58 38M64 20L70 38" fill="none" stroke-width="1.8"/>' +
+      '<rect class="f-b s-i" x="0" y="38" width="17" height="13" rx="3" stroke-width="2.4"/>' + lab(8.5, 45, '×2', 8.5) +
+      '<rect class="f-b s-i" x="55" y="38" width="17" height="13" rx="3" stroke-width="2.4"/>' + lab(63.5, 45, '×2', 8.5)),
     // 6e ch.6 : Quotients
     "6e-ch6-s1": svg( // le quotient, un nombre à trouver : une tablette à partager, et ce que reçoit chacun ?
       '<rect class="f-c" x="6" y="10" width="60" height="34"/>' +
@@ -475,6 +494,7 @@
     "6e-ch4": decimaux,
     "6e-ch5": cercle,
     "6e-ch6": quotients,
+    "6e-ch7": proportionnalite,
     "6e-defis": defis,
     "5e-auto": auto,
     "4e-ch1": pourcentages,

@@ -639,6 +639,33 @@ window.SITE = {
           ]
         },
         {
+          id: "6e-ch7", num: 7, titre: "Proportionnalité", prive: true,
+          resume: "Reconnaître une situation de proportionnalité, compléter un tableau, la linéarité, le passage à l'unité et les échelles.",
+          seances: [
+            {
+              titre: "Proportionnel… ou pas ?", duree: "50 min",
+              contenu: [
+                "C'est quoi une grandeur ? (5 min, projeté) : huit cartes du marché de Léo à trier ensemble (2 kg, 4 €, 10 min, 1,40 m, 10 stylos, mais pas une couleur, un prénom ou la joie). Une grandeur se mesure ou se compte, avec un nombre et une unité.",
+                "Deux grandeurs liées (15 min, projeté, pas à pas) : dans chaque situation, on nomme d'abord les deux grandeurs, puis on cherche si on multiplie toujours par le même nombre (bas ÷ haut dans chaque colonne), sans encore dire « proportionnel ». Des pommes à 2 € le kilo (toujours × 2), un stylo à 2,10 € et le paquet de 10 en promotion à 20 € (× 2,1 puis × 2), Inès qui mesurerait 7,50 m à 10 ans si on multipliait toujours son âge par 75 (× 75 puis × 14).",
+                "Le mot des mathématiciens (3 min) : seules les pommes donnent toujours le même nombre ; on dit que la masse et le prix sont proportionnels.",
+                "Les exercices (25 min, cahier, calculatrice) : la chasse aux grandeurs (trouver les deux grandeurs et leur unité dans six phrases, avec des mots pièges), oui ou non ? (six situations de la vie courante), le test de la division sur quatre tableaux (croissants, parking, cahiers justes sauf la dernière colonne, essence), le carré qui grandit (périmètre proportionnel au côté, nombre de carreaux non). Pour les élèves rapides ou la maison : qui a raison ? (« les deux augmentent », « j'ajoute 3 ») et un défi : le papa géant."
+              ],
+              ressources: ["6e-ch7-s1"],
+              retenir: [
+                "Une **grandeur** est ce qu'on peut **mesurer** ou **compter** : une masse, un prix, une durée, une longueur, un nombre d'objets… Elle s'écrit avec un nombre et une unité (2 kg, 4 €).",
+                "Deux **grandeurs** sont **proportionnelles** si on passe des valeurs de l'une à celles de l'autre en **multipliant toujours par le même nombre**.",
+                "Pour vérifier avec un tableau, je **divise** chaque nombre du bas par celui du haut : si je trouve **toujours le même nombre**, dans **toutes** les colonnes, c'est proportionnel ; une seule colonne différente suffit pour que ça ne le soit pas.",
+                "Attention : « quand l'une augmente, l'autre augmente » ne suffit pas (l'âge et la taille), et **ajouter** toujours le même nombre, ce n'est pas multiplier."
+              ],
+              exemple: "Pommes à 2 € le kilo : 1 kg → 2 €, 3 kg → 6 €, 5 kg → 10 €. On multiplie toujours par 2 : le prix est proportionnel à la masse.",
+              savoir: "dire si deux grandeurs sont proportionnelles et le justifier par un calcul."
+            }
+          ],
+          ressources: [
+            { id: "6e-ch7-s1", type: "exos", titre: "Séance 1 — Proportionnel… ou pas ?", resume: "C'est quoi une grandeur ? Puis des pommes au kilo, un paquet de stylos en promotion et Inès qui mesurerait 7,50 m : on multiplie toujours par le même nombre, ou pas ? La chasse aux grandeurs, six situations, le test de la division sur quatre tableaux, le carré qui grandit, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
+          ]
+        },
+        {
           id: "6e-defis", num: null, titre: "Défis calcul",
           resume: "Calculer avec les prix et les durées, en solo ou en équipes.",
           ressources: [

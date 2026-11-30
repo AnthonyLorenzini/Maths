@@ -70,7 +70,7 @@
       long: ["Ex : 3,5 ; 0,07 ; 12,125. On peut aussi l'écrire comme une fraction sur 10, 100, 1 000…"] },
 
     /* ---------- 4e · Pourcentages ---------- */
-    { id: "proportionnalite", nom: "proportionnalité", chap: "4e · Pourcentages", court: "Deux grandeurs sont proportionnelles quand on passe des valeurs de l'une à celles de l'autre en multipliant toujours par le même nombre.",
+    { id: "proportionnalite", nom: "proportionnalité", chap: "6e · Proportionnalité", court: "Deux grandeurs sont proportionnelles quand on passe des valeurs de l'une à celles de l'autre en multipliant toujours par le même nombre.",
       long: ["Ex : 3 baguettes coûtent 4,50 €, donc 6 baguettes coûtent 9 € : si on double l'une, on double l'autre.", "On range souvent les valeurs dans un tableau de proportionnalité."] },
     { id: "coefficient", nom: "coefficient de proportionnalité", chap: "4e · Pourcentages", court: "Le nombre par lequel on multiplie une grandeur pour obtenir l'autre, dans un tableau de proportionnalité.",
       long: ["Ex : si 4 kg coûtent 10 €, le coefficient est 10 ÷ 4 = 2,5 (€ par kg)."] },
@@ -338,7 +338,7 @@
       long: ["Ex : « tout nombre premier est impair » est faux : 2 est premier et pair."] },
     { id: "definition", nom: "définition", chap: "Tous niveaux · Raisonnement", court: "Phrase qui dit précisément ce que veut dire un mot de mathématiques.",
       long: [] },
-    { id: "grandeur", nom: "grandeur", chap: "Tous niveaux · Mesures et grandeurs", court: "Ce qu'on peut mesurer : une longueur, une durée, une masse, un prix, une vitesse…",
+    { id: "grandeur", nom: "grandeur", chap: "Tous niveaux · Mesures et grandeurs", court: "Ce qu'on peut mesurer ou compter : une longueur, une durée, une masse, un prix, un nombre d'objets…",
       long: ["Une grandeur s'écrit avec une unité."] },
     { id: "duree", nom: "durée", chap: "Tous niveaux · Mesures et grandeurs", court: "Temps écoulé entre un début et une fin.",
       long: ["Elle se mesure en heures, minutes, secondes."] },

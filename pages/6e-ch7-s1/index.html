@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 1 — Proportionnel… ou pas ?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<script>
+window.L4=(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* nombre en écriture française, sans zéros inutiles (dp = nb max de décimales) */
+const fmt=(x,dp=3)=>{let s=(Math.round(x*10**dp)/10**dp).toFixed(dp);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');const [a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'');};
+const fmt2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',');
+/* lecture d'une réponse : "3,5" "3.5" "35/100" "35 %" "1 + 3/10" ; NaN si illisible */
+function parse(v){
+  if(v==null)return NaN;v=String(v).trim().replace(/\s+/g,'').replace(/%$/,'');
+  if(!v)return NaN;
+  if(v.includes('+'))return v.split('+').reduce((s,p)=>s+parse(p),0);
+  const m=v.match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if(m){const d=+m[2].replace(',','.');return d?(+m[1].replace(',','.'))/d:NaN;}
+  if(!/^-?\d+(?:[.,]\d+)?$/.test(v)&&!/^-?[.,]\d+$/.test(v))return NaN;
+  return +v.replace(',','.');
+}
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const store={get(k,d){try{const v=localStorage.getItem('l4.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('l4.'+k,JSON.stringify(v));}catch(e){}}};
+/* onglets simples : <nav class="tabs"><button data-tab="x"> + éléments [data-pane="x"] */
+function tabs(nav,onChange){
+  nav.setAttribute('role','tablist');
+  const go=t=>{$$('[data-tab]',nav).forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.tab===t);});
+    $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);onChange&&onChange(t);};
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+  return go;
+}
+/* contrôle segmenté : boutons [data-v] */
+function seg(el,onChange,init){
+  const set=v=>{$$('[data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));onChange&&onChange(v);};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)set(b.dataset.v);});
+  if(init!=null)set(init);return set;
+}
+/* ---- trois équipes : bleu, magenta, turquoise, tirage au sort d'un élève ---- */
+const TEAMS=['Bleus','Magentas','Turquoises'];
+function Teams(el,opt={}){
+  let size=store.get('teamSize',9);
+  const T=TEAMS.map((n,i)=>({i,name:n,score:0,pool:[],who:null}));
+  let turn=null;
+  el.classList.add('teams');if(opt.compact)el.classList.add('compact');
+  el.innerHTML=T.map(t=>`<section class="team t${t.i}" data-team="${t.i}">
+    <div class="th"><span class="tn">${t.name}</span><span class="ts" aria-label="score">0</span></div>
+    <div class="tb"><div class="draw"><button type="button" data-drawbtn>${opt.compact?'Tirer':'Tirer un élève'}</button><span class="who" aria-live="polite"></span></div>
+    <div class="slot"></div><div class="res" aria-live="polite"></div></div></section>`).join('');
+  const box=i=>el.querySelector(`[data-team="${i}"]`);
+  function refill(t){t.pool=shuffle(Array.from({length:size},(_,k)=>k+1));}
+  function draw(i){
+    const t=T[i];if(!t.pool.length)refill(t);
+    const n=t.pool.pop(),w=box(i).querySelector('.who');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){w.textContent='n°'+n;return;}
+    let k=0;const iv=setInterval(()=>{w.textContent='n°'+rnd(1,size);if(++k>9){clearInterval(iv);w.textContent='n°'+n;}},55);
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-drawbtn]');if(b)draw(+b.closest('[data-team]').dataset.team);});
+  const api={
+    slot:i=>box(i).querySelector('.slot'),
+    res(i,txt,ok){const r=box(i).querySelector('.res');r.textContent=txt||'';r.className='res'+(ok===true?' ok':ok===false?' ko':'');},
+    add(i,p=1){T[i].score+=p;box(i).querySelector('.ts').textContent=T[i].score;if(p>0){const b=box(i);b.classList.remove('win');void b.offsetWidth;b.classList.add('win');}},
+    setTurn(i){turn=i;T.forEach(t=>box(t.i).classList.toggle('turn',t.i===i));},
+    nextTurn(){api.setTurn(turn==null?0:(turn+1)%3);return turn;},
+    get turn(){return turn;},
+    scores:()=>T.map(t=>t.score),
+    reset(){T.forEach(t=>{t.score=0;box(t.i).querySelector('.ts').textContent=0;api.res(t.i,'');});},
+    clearWho(){T.forEach(t=>box(t.i).querySelector('.who').textContent='');},
+    name:i=>T[i].name,
+    settings(container){
+      container.innerHTML=`<label class="settings">Élèves par équipe <input type="number" id="teamsize" min="2" max="15" value="${size}"></label>`;
+      container.querySelector('input').addEventListener('change',e=>{size=Math.max(2,Math.min(15,+e.target.value||9));store.set('teamSize',size);T.forEach(refill);});
+    }
+  };
+  T.forEach(refill);
+  return api;
+}
+/* petit carré dessiné en SVG : n parts coloriées sur u (10 = bandes, 100 = quadrillage), plusieurs carrés si besoin */
+function squaresSVG(t,u,size=60){
+  const n=Math.max(1,Math.ceil(t/u)),gap=6,W=n*size+(n-1)*gap;
+  let s=`<svg viewBox="-1 -1 ${W+2} ${size+2}" width="${W+2}" height="${size+2}" role="img" aria-label="carré colorié">`;
+  for(let k=0;k<n;k++){const x0=k*(size+gap);
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="var(--paper)"/>`;
+    const c=size/10;
+    for(let j=0;j<u;j++){const idx=k*u+j;if(idx>=t)break;
+      if(u===10)s+=`<rect x="${x0}" y="${j*c}" width="${size}" height="${c}" fill="var(--fill)"/>`;
+      else s+=`<rect x="${x0+(j%10)*c}" y="${Math.floor(j/10)*c}" width="${c}" height="${c}" fill="var(--fill)"/>`;}
+    for(let j=1;j<10;j++){s+=`<line x1="${x0}" x2="${x0+size}" y1="${j*c}" y2="${j*c}" stroke="var(--grid)" stroke-width="1"/>`;
+      if(u===100)s+=`<line y1="0" y2="${size}" x1="${x0+j*c}" x2="${x0+j*c}" stroke="var(--grid)" stroke-width="1"/>`;}
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  return s+'</svg>';
+}
+return {$,$$,f,rnd,pick,shuffle,fmt,fmt2,parse,same,store,tabs,seg,Teams,squaresSVG};
+})();
+</script>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- tableaux de la séance : ligne du haut, flèches « × ? », ligne du bas ---- */
+.pt td{min-width:4.4em;font:700 1.2rem var(--f-num)}
+.pt th{text-align:left}
+.pt tr.k th,.pt tr.k td{border:0;background:none;padding:0 8px;font:700 1rem var(--f-num);height:2.1em}
+.pt tr.k td{color:var(--blue)}
+.pt .kk{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.pt .kk::before{content:"↓";font-size:1.25rem;line-height:1}
+.pt .kk.same{color:var(--ok)}.pt .kk.diff{color:var(--ko)}
+.pt td.vide{color:var(--amber-ink)}
+.pt td.neuf{animation:pop .45s}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.regle .titre{font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+.cas .btn.fait::after{content:" ✓";color:var(--ok)}
+.qs .hole{margin-left:.4em}
+.ex.show .hole.has{font-size:.95rem}
+.sub-q{margin:4px 0 0;font-weight:600}
+.ex.show .ga,.ex.show .gb{border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ex.show .ga{background:var(--fill)}.ex.show .gb{background:var(--blue-bg);box-shadow:inset 0 -2px 0 var(--blue)}
+.ex.show .pas{text-decoration:line-through;text-decoration-color:var(--ko);text-decoration-thickness:2px}
+.phr{font-size:1.1rem}
+.fig.petit svg{max-width:440px}
+.cartes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carte{font:600 1.05rem/1.3 var(--f-text);text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;min-height:5.2em;display:flex;flex-direction:column;gap:6px}
+.carte:hover{border-color:var(--amber)}
+.carte .rep{display:none;font:600 .9rem/1.3 var(--f-text)}
+.carte.vu .rep{display:block}
+.carte.vu.g{border-color:var(--ok);background:var(--ok-bg)}.carte.vu.g .rep{color:var(--ok)}
+.carte.vu.n{border-color:var(--muted);background:#f1f1f4}.carte.vu.n .rep{color:var(--muted)}
+.etape{font:800 1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);margin:0}
+@media (max-width:520px){.pt th,.pt td{padding:6px 8px}.pt th{font-size:.8rem;letter-spacing:.02em;max-width:8.5em}.pt td{min-width:3.2em;font-size:1.05rem}.pt tr.k td{font-size:.85rem;padding:0 4px}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Proportionnel… <span>ou pas ?</span></h1>
+    <p class="sub">Chapitre 7, séance 1</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ 1 : LES GRANDEURS ================= -->
+  <section class="ex" id="act0">
+    <div class="ex-h"><h2>Activité 1 <small>c'est quoi une grandeur ?</small></h2></div>
+    <p class="consigne">Léo revient du marché. Pour chaque carte : peut-on la <b>mesurer</b> ou la <b>compter</b> avec un nombre ? Décidez ensemble, puis touchez la carte pour vérifier.</p>
+    <div class="cartes" id="cartes"></div>
+    <div class="regle" id="gret" hidden>
+      <p>Une <b><span class="gl" data-t="grandeur">grandeur</span></b>, c'est ce qu'on peut <b>mesurer</b> ou <b>compter</b> : une masse, un prix, une durée, une longueur, un nombre d'objets…</p>
+      <p>Elle s'écrit avec un <b>nombre</b> et une <b>unité</b> : 2 kg, 4 €, 10 min, 1,40 m, 10 stylos.</p>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITÉ 2 : TROIS SITUATIONS ================= -->
+  <section class="ex" id="act">
+    <div class="ex-h"><h2>Activité 2 <small>deux grandeurs liées</small></h2></div>
+    <p class="consigne">Dans chaque situation, deux grandeurs changent ensemble. On cherche : passe-t-on de l'une à l'autre en <b>multipliant toujours par le même nombre</b> ? Réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="cas" id="cas">
+      <button class="btn" data-i="0">1. Le marchand de pommes</button>
+      <button class="btn" data-i="1">2. La papeterie</button>
+      <button class="btn" data-i="2">3. La toise</button>
+    </div>
+    <div class="fig" id="afig"></div>
+    <p class="recit" id="aq" aria-live="polite"></p>
+    <div style="overflow-x:auto"><table class="tb pt" id="atab"></table></div>
+    <p class="verdict" id="av" aria-live="polite"></p>
+    <div class="row"><button class="btn main" id="next">Suite</button></div>
+  </section>
+
+  <!-- ================= LE MOT DES MATHÉMATICIENS ================= -->
+  <section class="ex" id="mot" hidden>
+    <div class="ex-h"><h2>Le mot <small>des mathématiciens</small></h2></div>
+    <div class="regle">
+      <p>Quand on passe d'une grandeur à l'autre en <b>multipliant toujours par le même nombre</b>, on dit que les deux grandeurs sont <b><span class="gl" data-t="proportionnalite">proportionnelles</span></b>.</p>
+      <p>✓ <b>Les pommes</b> : on multiplie toujours par 2. La masse et le prix sont proportionnels.<br>✗ <b>Les stylos</b> (× 2,1 puis × 2) et <b>Inès</b> (× 75 puis × 14) : ce n'est pas proportionnel.</p>
+      <p><b>Pour vérifier</b>, je divise, dans chaque colonne, le nombre du bas par celui du haut : toujours le même nombre → proportionnel.</p>
+      <p><b>Attention</b> : quand l'une augmente et l'autre aussi, ça ne suffit pas. Pense à Inès !</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICES ================= -->
+  <section class="ex" id="ex0">
+    <div class="ex-h"><h2>Exercice 1 <small>la chasse aux grandeurs</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Dans chaque phrase, trouve les <b>deux <span class="gl" data-t="grandeur">grandeurs</span></b> et écris-les avec leur unité. Exemple : « le prix (en €) ». Attention aux mots pièges !</p>
+    <ol class="qs" type="a">
+      <li class="phr">« Un plein de <span class="ga">40 L d'essence</span> coûte <span class="gb">72 €</span>. »<span class="sol s">Le volume d'essence (en L) et le prix (en €).</span></li>
+      <li class="phr">« En <span class="ga">3 heures</span>, le train parcourt <span class="gb">450 km</span>. »<span class="sol s">La durée (en h) et la distance (en km).</span></li>
+      <li class="phr">« Pour <span class="ga">4 personnes</span>, la recette demande <span class="gb">200 g de farine</span>. »<span class="sol s">Le nombre de personnes et la masse de farine (en g). Un nombre de personnes se compte : c'est une grandeur.</span></li>
+      <li class="phr">« Le <span class="pas">cahier rouge</span> de <span class="ga">96 pages</span> coûte <span class="gb">2,50 €</span>. »<span class="sol s">Le nombre de pages et le prix (en €). « Rouge » est un piège : une couleur ne se mesure pas.</span></li>
+      <li class="phr">« Au cinéma, <span class="ga">3 places</span> coûtent <span class="gb">27 €</span>. Le film est <span class="pas">un dessin animé</span>. »<span class="sol s">Le nombre de places et le prix (en €). « Dessin animé » ne se mesure pas.</span></li>
+      <li class="phr">« Le robinet remplit un seau de <span class="ga">10 L</span> en <span class="gb">2 minutes</span>. »<span class="sol s">Le volume d'eau (en L) et la durée (en min). On peut aussi les écrire dans l'autre ordre : la durée et le volume.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 2 <small>oui ou non ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les deux <span class="gl" data-t="grandeur">grandeurs</span> sont-elles <span class="gl" data-t="proportionnalite">proportionnelles</span> ? Pour chaque ligne, écris <b>Oui</b> ou <b>Non</b>, puis donne la raison en quelques mots.</p>
+    <ol class="qs" type="a">
+      <li>Le nombre de baguettes achetées et le prix payé (1,20 € la baguette).<span class="hole has"><span class="qm">?</span><span class="ans">Oui</span></span><span class="sol s">On multiplie toujours le nombre de baguettes par 1,20 pour avoir le prix.</span></li>
+      <li>L'âge d'un enfant et sa pointure.<span class="hole has"><span class="qm">?</span><span class="ans">Non</span></span><span class="sol s">Les pieds grandissent, mais pas en multipliant toujours par le même nombre : à 10 ans, on ne chausse pas 10 fois la pointure d'un bébé d'un an.</span></li>
+      <li>Le nombre de vélos et le nombre de roues.<span class="hole has"><span class="qm">?</span><span class="ans">Oui</span></span><span class="sol s">On multiplie toujours par 2 : chaque vélo a 2 roues.</span></li>
+      <li>Le nombre de places de cinéma et le prix payé : 9 € la place, ou 40 € la carte de 5 places.<span class="hole has"><span class="qm">?</span><span class="ans">Non</span></span><span class="sol s">5 places à l'unité coûtent 5 × 9 = 45 €, mais la carte coûte 40 €. Si on achète toujours à l'unité, la réponse « Oui » est juste aussi : on multiplie alors toujours par 9.</span></li>
+      <li>La longueur du côté d'un carré et son <span class="gl" data-t="perimetre">périmètre</span>.<span class="hole has"><span class="qm">?</span><span class="ans">Oui</span></span><span class="sol s">Le carré a 4 côtés égaux : on multiplie toujours le côté par 4.</span></li>
+      <li>L'heure de la journée et la température dehors.<span class="hole has"><span class="qm">?</span><span class="ans">Non</span></span><span class="sol s">La température monte puis redescend : il n'y a aucun nombre par lequel multiplier.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 3 <small>le test de la division</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Pour chaque tableau, prends ta calculatrice. Dans chaque colonne, calcule <b>bas ÷ haut</b> et note les résultats. Puis écris « proportionnel » ou « pas proportionnel ».</p>
+    <div id="t2"></div>
+  </section>
+
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 4 <small>le carré qui grandit</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Un carreau mesure 1 de côté. Compte sur les dessins, puis imagine le carré de côté 6.</p>
+    <div class="fig petit" id="g3"></div>
+    <div style="overflow-x:auto"><table class="tb">
+      <tr><th>Côté</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">6</td></tr>
+      <tr><th><span class="gl" data-t="perimetre">Périmètre</span></th><td><span class="q">?</span><span class="sol">4</span></td><td><span class="q">?</span><span class="sol">8</span></td><td><span class="q">?</span><span class="sol">12</span></td><td><span class="q">?</span><span class="sol">24</span></td></tr>
+      <tr><th>Nombre de carreaux</th><td><span class="q">?</span><span class="sol">1</span></td><td><span class="q">?</span><span class="sol">4</span></td><td><span class="q">?</span><span class="sol">9</span></td><td><span class="q">?</span><span class="sol">36</span></td></tr>
+    </table></div>
+    <ol class="qs" type="a">
+      <li>Écris les 8 nombres qui manquent.</li>
+      <li>Le périmètre est-il proportionnel au côté ?<span class="hole has"><span class="qm">?</span><span class="ans">Oui</span></span><span class="sol s">On multiplie toujours par 4 : 4 ÷ 1 = 8 ÷ 2 = 12 ÷ 3 = 24 ÷ 6 = 4.</span></li>
+      <li>Le nombre de carreaux (l'<span class="gl" data-t="aire">aire</span>) est-il proportionnel au côté ?<span class="hole has"><span class="qm">?</span><span class="ans">Non</span></span><span class="sol s">1 ÷ 1 = 1, 4 ÷ 2 = 2, 9 ÷ 3 = 3 : pas le même nombre. Quand le côté est multiplié par 2, le nombre de carreaux est multiplié par 4.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 5 <small>qui a raison ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Écris « Vrai » ou « Faux ». Si c'est faux, explique avec un calcul.</p>
+    <ol class="qs">
+      <li><b>Tom :</b> « Plus on est âgé, plus on est grand. Donc l'âge et la taille sont proportionnels. »<span class="sol s"><span class="vf f">Faux.</span> Les deux augmentent, mais pas en multipliant par le même nombre. Inès : 75 ÷ 1 = 75 à 1 an, mais 140 ÷ 10 = 14 à 10 ans.</span></li>
+      <li><b>Jade :</b> « Mila lit 5 pages en 10 minutes, puis 12 pages en 30 minutes. La durée et le nombre de pages sont proportionnels. »<span class="sol s"><span class="vf f">Faux.</span> 10 ÷ 5 = 2 mais 30 ÷ 12 = 2,5 : pas le même nombre. On peut aussi diviser dans l'autre sens : 5 ÷ 10 = 0,5 et 12 ÷ 30 = 0,4. La conclusion est la même.</span></li>
+      <li><b>Sami :</b> « Dans ce tableau, j'ajoute toujours 3 : 1 → 4, 2 → 5, 3 → 6. C'est donc proportionnel. »<span class="sol s"><span class="vf f">Faux.</span> Ajouter 3, ce n'est pas multiplier : 4 ÷ 1 = 4 mais 5 ÷ 2 = 2,5.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex5">
+    <div class="ex-h"><h2>Défi <small>le papa géant</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Le papa d'Inès a 40 ans. Si la taille était proportionnelle à l'âge (75 cm par année), combien mesurerait-il ? Un étage d'immeuble mesure environ 3 m : combien d'étages ?</p>
+    <p class="recit sol">40 × 75 = 3 000 cm, soit 30 m. 30 ÷ 3 = 10 : il serait aussi haut qu'un immeuble de 10 étages ! Heureusement, la taille n'est pas proportionnelle à l'âge.</p>
+  </section>
+</div>
+<script>
+(function(){
+const {$,$$,fmt,fmt2}=L4;
+const fv=(v,eu)=>eu&&v%1?fmt2(v):fmt(v,2); /* les prix en euros gardent leurs centimes : 2,10 € */
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Work Sans,sans-serif" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}">${t}</text>`;
+
+/* ---------- dessins de l'activité ---------- */
+function figPommes(st){
+  const M=[1,2,3,5],W=600,H=260,base=212,cw=W/4;
+  let s='';
+  M.forEach((m,i)=>{
+    const cx=cw*i+cw/2;
+    for(let j=0;j<m;j++){
+      const y=base-(j+1)*36;
+      s+=`<rect x="${cx-62}" y="${y}" width="58" height="30" rx="8" fill="var(--ko-bg)" stroke="var(--ink)" stroke-width="2.5"/>`+T(cx-33,y+20,'1 kg',{s:13,w:700});
+      if(st>=1)s+=`<circle cx="${cx+22}" cy="${y+15}" r="15" fill="var(--fill)" stroke="var(--amber-ink)" stroke-width="2.5"/>`+T(cx+22,y+20,'2 €',{s:12,w:700});
+      if(st>=1)s+=`<line x1="${cx-2}" y1="${y+15}" x2="${cx+5}" y2="${y+15}" stroke="var(--muted)" stroke-width="2"/>`;
+    }
+    s+=T(cx,base+24,`${m} kg`,{w:700,s:16})+(st>=1?T(cx,base+44,`${2*m} €`,{w:700,s:16,c:'var(--amber-ink)'}):'');
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="sacs de pommes de 1 kg${st>=1?', chacun payé avec une pièce de 2 €':''}">${s}</svg>`;
+}
+function stylo(x,y,len){
+  return `<rect x="${x}" y="${y}" width="${len}" height="14" rx="3" fill="var(--blue)" stroke="var(--ink)" stroke-width="2"/><path d="M${x+len} ${y}l18 7l-18 7z" fill="var(--fill-2)" stroke="var(--ink)" stroke-width="2"/><rect x="${x+6}" y="${y-4}" width="30" height="5" rx="2" fill="var(--ink)"/>`;
+}
+function figStylos(st){
+  const W=680,H=220;
+  let s=stylo(40,96,150)+`<rect x="70" y="140" width="96" height="36" rx="8" fill="var(--fill)" stroke="var(--ink)" stroke-width="2.5"/>`+T(118,164,'2,10 €',{w:700,s:17})+T(118,60,'1 stylo',{w:700,s:16});
+  /* le paquet de 10 */
+  s+=`<rect x="300" y="40" width="250" height="140" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
+  for(let k=0;k<10;k++)s+=`<rect x="${318+k*23}" y="58" width="12" height="90" rx="3" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.5"/><path d="M${318+k*23} 148l6 14l6-14z" fill="var(--fill-2)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=T(425,28,'Paquet de 10 stylos',{w:700,s:16});
+  s+=`<rect x="565" y="90" width="96" height="36" rx="8" fill="${st>=1?'var(--fill)':'var(--paper)'}" stroke="var(--ink)" stroke-width="2.5"/>`+T(613,114,st>=1?'20 €':'? €',{w:700,s:17,c:st>=1?'var(--ink)':'var(--amber-ink)'});
+  if(st>=1)s+=`<g transform="rotate(-12 613 60)"><rect x="568" y="44" width="90" height="30" rx="15" fill="var(--ko)"/>${T(613,65,'PROMO',{w:800,s:15,c:'#fff'})}</g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="un stylo à 2,10 € et un paquet de 10 stylos${st>=1?' à 20 €':''}">${s}</svg>`;
+}
+function perso(x,h,ground,opt={}){
+  /* une silhouette simple de hauteur h (tête + corps) posée sur le sol */
+  const r=h*.13,top=ground-h,bw=h*.34;
+  const st=opt.fantome?`fill="none" stroke="var(--ko)" stroke-width="3" stroke-dasharray="9 6"`:`fill="${opt.c||'var(--fill)'}" stroke="var(--ink)" stroke-width="2.5"`;
+  return `<circle cx="${x}" cy="${top+r}" r="${r}" ${st}/><rect x="${x-bw/2}" y="${top+2*r+2}" width="${bw}" height="${h-2*r-2}" rx="${bw*.35}" ${st}/>`;
+}
+function hauteur(x,h,ground,txt,c){
+  return `<line x1="${x}" y1="${ground}" x2="${x}" y2="${ground-h}" stroke="${c}" stroke-width="2"/><path d="M${x-6} ${ground-h+8}l6-8l6 8" fill="none" stroke="${c}" stroke-width="2"/>`+T(x+8,ground-h/2+5,txt,{a:'start',w:700,s:15,c});
+}
+function figToise(st){
+  const W=680,H=350,g=330,m=40; /* 1 m = 40 px */
+  let s=`<line x1="10" y1="${g}" x2="${W-10}" y2="${g}" stroke="var(--ink)" stroke-width="3"/>`;
+  /* Inès à 1 an */
+  s+=perso(80,.75*m,g)+hauteur(104,.75*m,g,'75 cm','var(--ink)')+T(80,g-.75*m-14,'1 an',{w:700,s:14});
+  if(st>=1){
+    /* une maison et Inès « proportionnelle » */
+    s+=`<rect x="200" y="${g-180}" width="140" height="180" fill="var(--panel)" stroke="var(--muted)" stroke-width="2.5"/><path d="M190 ${g-180}L270 ${g-240}L350 ${g-180}Z" fill="var(--panel)" stroke="var(--muted)" stroke-width="2.5"/><rect x="255" y="${g-60}" width="30" height="60" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="220" y="${g-150}" width="34" height="34" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="286" y="${g-150}" width="34" height="34" fill="none" stroke="var(--muted)" stroke-width="2"/>`+T(270,g+0-252,'une maison (6 m)',{s:13,c:'var(--muted)'});
+    s+=perso(440,7.5*m,g,{fantome:true})+hauteur(505,7.5*m,g,'7,50 m ?!','var(--ko)')+T(440,g-7.5*m-8,'10 ans, si c\'était proportionnel',{w:700,s:13,c:'var(--ko)'});
+  }
+  if(st>=2)s+=perso(585,1.4*m,g,{c:'var(--ok-bg)'})+hauteur(610,1.4*m,g,'1,40 m','var(--ok)')+T(585,g-1.4*m-14,'10 ans',{w:700,s:14,c:'var(--ok)'});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inès à 1 an mesure 75 cm${st>=1?' ; si c\'était proportionnel, elle mesurerait 7,50 m à 10 ans, plus qu\'une maison':''}${st>=2?' ; en vrai, elle mesure 1,40 m':''}">${s}</svg>`;
+}
+
+/* ---------- tableau : ligne du haut, ligne des « × ? », ligne du bas ---------- */
+function ptab(L1,L2,top,bot,showK,neuf){
+  const ks=top.map((t,i)=>bot[i]==null?null:bot[i]/t);
+  const meme=ks.every(k=>k!=null&&Math.abs(k-ks[0])<1e-9);
+  const eu=L2.includes('€');
+  const cell=(v,i)=>v==null?'<td class="vide">?</td>':`<td class="${neuf?'neuf':''}">${fv(v,eu)}</td>`;
+  return `<tr><th>${L1}</th>${top.map(v=>`<td>${fmt(v,2)}</td>`).join('')}</tr>
+    <tr class="k"><th></th>${ks.map(k=>`<td>${showK&&k!=null?`<span class="kk ${meme?'same':'diff'}">× ${fmt(k,2)}</span>`:''}</td>`).join('')}</tr>
+    <tr><th>${L2}</th>${bot.map(cell).join('')}</tr>`;
+}
+
+/* ---------- les trois situations, étape par étape ---------- */
+const SIT=[
+  { fig:figPommes, L1:'Masse (en kg)', L2:'Prix (en €)', top:[1,2,3,5], bot:[2,4,6,10], bot0:[2,null,null,null], botAt:2, kAt:3,
+    q:['Au marché, les pommes coûtent <b>2 € le kilo</b>. Quand on achète plus ou moins de pommes, quelles sont les <b>deux grandeurs</b> qui changent ?',
+       'La <b>masse</b> (en kg) et le <b>prix</b> (en €). Combien paie-t-on pour 2 kg ? Pour 3 kg ? Pour 5 kg ?',
+       'Chaque kilo est payé avec sa pièce de 2 € : 2 kg coûtent 4 €, 3 kg coûtent 6 €, 5 kg coûtent 10 €.',
+       'Par combien multiplie-t-on la masse pour avoir le prix ? On divise le prix par la masse : 4 ÷ 2 = 2, 6 ÷ 3 = 2, 10 ÷ 5 = 2.'],
+    btn:['Voir les deux grandeurs','Voir les prix','Par combien multiplie-t-on ?','Alors ?'],
+    ok:true, v:'Toujours × 2 : on multiplie toujours par le même nombre. C\'est logique : chaque kilo coûte la même chose.' },
+  { fig:figStylos, L1:'Nombre de stylos', L2:'Prix (en €)', top:[1,10], bot:[2.1,20], bot0:[2.1,null], botAt:2, kAt:3,
+    q:['À la papeterie, Léo achète des stylos. Quelles sont les <b>deux grandeurs</b> qui changent ?',
+       'Le <b>nombre de stylos</b> et le <b>prix</b> (en €). Un stylo coûte <b>2,10 €</b>. S\'il payait 10 stylos un par un, combien paierait-il ?',
+       'Un par un : 10 × 2,10 = 21 €. Mais le paquet de 10 coûte seulement <b>20 €</b> !',
+       'Par combien multiplie-t-on ? 2,10 ÷ 1 = 2,1 pour un stylo, mais 20 ÷ 10 = 2 pour le paquet.'],
+    btn:['Voir les deux grandeurs','Voir le prix du paquet','Par combien multiplie-t-on ?','Alors ?'],
+    ok:false, v:'× 2,1 puis × 2 : ce n\'est pas toujours le même nombre. Le paquet est une promotion.' },
+  { fig:figToise, L1:'Âge (en ans)', L2:'Taille (en cm)', top:[1,10], bot:[75,140], bot0:[75,null], botAt:3, kAt:4,
+    q:['Inès grandit. Quelles sont les <b>deux grandeurs</b> qui changent ?',
+       'Son <b>âge</b> (en ans) et sa <b>taille</b> (en cm). À 1 an, elle mesurait 75 cm. Si on multipliait toujours son âge par le même nombre, combien mesurerait-elle à 10 ans ?',
+       '10 × 75 = 750 cm, soit 7,50 m : plus haute qu\'une maison ! Impossible…',
+       'En vrai, à 10 ans, Inès mesure <b>1,40 m</b>, soit 140 cm.',
+       'Par combien multiplie-t-on ? 75 ÷ 1 = 75 à 1 an, mais 140 ÷ 10 = 14 à 10 ans.'],
+    btn:['Voir les deux grandeurs','Voir la réponse','Et en vrai ?','Par combien multiplie-t-on ?','Alors ?'],
+    ok:false, v:'× 75 puis × 14 : pas le même nombre. Inès grandit, mais pas en multipliant toujours par le même nombre.' }
+];
+let cur=0,st=0;const fini=new Set();
+function show(neuf){
+  const S=SIT[cur],last=S.btn.length;
+  $('#afig').innerHTML=S.fig(st-1);
+  $('#aq').innerHTML=S.q[Math.min(st,S.q.length-1)];
+  $('#atab').innerHTML=st>=1?ptab(S.L1,S.L2,S.top,st>=S.botAt?S.bot:S.bot0,st>=S.kAt,neuf&&st===S.botAt):'';
+  const v=$('#av');v.textContent=st>=last?S.v:'';v.className='verdict'+(st>=last?(S.ok?' ok':' ko'):'');
+  const nx=$('#next');
+  if(st<last){nx.textContent=S.btn[st];nx.hidden=false;}
+  else{fini.add(cur);$$('#cas .btn')[cur].classList.add('fait');
+    const reste=[0,1,2].filter(i=>!fini.has(i));
+    nx.hidden=!reste.length;nx.textContent='Situation suivante';
+    if(!reste.length)$('#mot').hidden=false;}
+}
+function choisir(i){cur=i;st=0;$$('#cas .btn').forEach((b,k)=>b.classList.toggle('main',k===i));show();}
+$$('#cas .btn').forEach(b=>b.addEventListener('click',()=>choisir(+b.dataset.i)));
+$('#next').addEventListener('click',()=>{
+  const S=SIT[cur];
+  if(st<S.btn.length){st++;show(true);}
+  else{const reste=[0,1,2].filter(i=>!fini.has(i));if(reste.length)choisir(reste.find(i=>i>cur)??reste[0]);}
+});
+choisir(0);
+
+/* ---------- activité 1 : grandeur ou pas ? ---------- */
+const CARTES=[
+  ['2 kg de pommes',1,'Grandeur : une masse, en kg.'],
+  ['Les pommes sont rouges',0,'Pas une grandeur : une couleur ne se mesure pas.'],
+  ['Le sac coûte 4 €',1,'Grandeur : un prix, en €.'],
+  ['Le marchand s\'appelle Paul',0,'Pas une grandeur : un prénom ne se mesure pas.'],
+  ['Léo a marché 10 min',1,'Grandeur : une durée, en min.'],
+  ['Léo mesure 1,40 m',1,'Grandeur : une longueur, en m.'],
+  ['Léo est content',0,'Pas une grandeur : on ne mesure pas la joie avec un nombre.'],
+  ['Léo achète 10 stylos',1,'Grandeur : un nombre d\'objets, on les compte.']
+];
+$('#cartes').innerHTML=CARTES.map(([t,g,r])=>`<button class="carte ${g?'g':'n'}" type="button">${t}<span class="rep">${g?'✓ ':'✗ '}${r}</span></button>`).join('');
+$$('#cartes .carte').forEach(c=>c.addEventListener('click',()=>{c.classList.add('vu');if($$('#cartes .carte.vu').length===CARTES.length)$('#gret').hidden=false;}));
+
+/* ---------- exercice 2 : quatre tableaux ---------- */
+const T2=[
+  {n:'A',L1:'Nombre de croissants',L2:'Prix (en €)',top:[1,2,4,6],bot:[0.9,1.8,3.6,5.4],k:['0,9','0,9','0,9','0,9'],ok:true,why:'Toujours 0,9 : chaque croissant coûte 0,90 €.'},
+  {n:'B',L1:'Durée au parking (en h)',L2:'Prix (en €)',top:[1,2,3,4],bot:[3,5,7,9],k:['3','2,5','2,33…','2,25'],ok:false,why:'Les résultats changent : la première heure coûte plus cher que les suivantes.'},
+  {n:'C',L1:'Nombre de cahiers',L2:'Prix (en €)',top:[1,2,3,4,10],bot:[2.4,4.8,7.2,9.6,22],k:['2,4','2,4','2,4','2,4','2,2'],ok:false,why:'Les quatre premières colonnes donnent 2,4, mais la dernière donne 2,2 (le lot de 10 est en promotion). Une seule colonne différente suffit : ce n\'est pas proportionnel. Il faut vérifier <b>toutes</b> les colonnes !'},
+  {n:'D',L1:'Essence (en L)',L2:'Prix (en €)',top:[10,20,35],bot:[18,36,63],k:['1,8','1,8','1,8'],ok:true,why:'Toujours 1,8 : le litre d\'essence coûte 1,80 €.'}
+];
+$('#t2').innerHTML=T2.map(t=>`<div class="fig" style="align-items:flex-start"><span class="cap">Tableau ${t.n}</span>
+  <div style="overflow-x:auto;max-width:100%"><table class="tb pt">
+    <tr><th>${t.L1}</th>${t.top.map(v=>`<td>${fmt(v,2)}</td>`).join('')}</tr>
+    <tr class="k"><th></th>${t.k.map(k=>`<td><span class="q">?</span><span class="sol"><span class="kk ${t.ok||(t.n==='C'&&k===t.k[0])?'same':'diff'}">× ${k}</span></span></td>`).join('')}</tr>
+    <tr><th>${t.L2}</th>${t.bot.map(v=>`<td>${fv(v,t.L2.includes('€'))}</td>`).join('')}</tr>
+  </table></div>
+  <p class="sub-q">Proportionnel ? <span class="hole has"><span class="qm">?</span><span class="ans">${t.ok?'Oui':'Non'}</span></span></p>
+  <p class="s sol" style="margin:0">${t.why}</p></div>`).join('');
+
+/* ---------- exercice 3 : trois carrés sur le quadrillage ---------- */
+(function(){
+  const c=34,pad=24,gap=46,sides=[1,2,3];let x=pad,s='';const H=c*3+60;
+  sides.forEach(n=>{
+    const y=pad+(3-n)*c;
+    s+=`<rect x="${x}" y="${y}" width="${n*c}" height="${n*c}" fill="var(--fill-2)"/>`;
+    for(let k=1;k<n;k++)s+=`<line x1="${x+k*c}" y1="${y}" x2="${x+k*c}" y2="${y+n*c}" stroke="var(--line)" stroke-width="1.5"/><line x1="${x}" y1="${y+k*c}" x2="${x+n*c}" y2="${y+k*c}" stroke="var(--line)" stroke-width="1.5"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${n*c}" height="${n*c}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+T(x+n*c/2,pad+3*c+26,'côté '+n,{w:700,s:15});
+    x+=n*c+gap;
+  });
+  const W=x-gap+pad;
+  $('#g3').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="trois carrés de côté 1, 2 et 3 carreaux">${s}</svg>`;
+})();
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch7 */:root:root:root{--bg:#f4fbfc;--grid:#cbe7ec;--line:#b0d8df}</style>
