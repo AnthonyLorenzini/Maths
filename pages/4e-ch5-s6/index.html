@@ -123,19 +123,57 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .cartes span{font:700 1.32rem/1.25 var(--f-num);border:2.5px solid var(--ink);border-radius:8px;padding:6px 12px;background:var(--fill)}
 .cartes span.m{background:#bcd0ff;color:var(--blue)}
 .calc .fr{font-size:1.02rem}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
+<header class="banniere"><span class="chap">Chapitre 5 · Nombres relatifs</span><div class="bulle">Pas si vite&nbsp;! Qui passe en premier&nbsp;?</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="agent"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><line x1="52" y1="112" x2="47" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><line x1="68" y1="112" x2="73" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><line x1="44" y1="78" x2="30" y2="98" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:76px 76px"><line x1="76" y1="76" x2="94" y2="50" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="86" y="30" width="18" height="22" rx="7" fill="#fff" stroke="#1b2a5e" stroke-width="3.5"/></g><rect x="40" y="66" width="40" height="52" rx="12" fill="#ff8a1e" stroke="#1b2a5e" stroke-width="4"/><path d="M42 92h36" stroke="#fff6a8" stroke-width="6"/><path d="M42 102h36" stroke="#fff6a8" stroke-width="6"/><text x="60" y="84" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="14" fill="#1b2a5e">×÷</text><circle cx="60" cy="46" r="19" fill="#fff" stroke="#1b2a5e" stroke-width="4"/><circle cx="54" cy="46" r="3.2" fill="#1b2a5e"/><circle cx="66" cy="46" r="3.2" fill="#1b2a5e"/><rect x="57" y="53" width="11" height="6" rx="3" fill="#c0c7d8" stroke="#1b2a5e" stroke-width="2.5"/><line x1="68" y1="56" x2="74" y2="60" stroke="#1b2a5e" stroke-width="2"/><path d="M38 34Q60 16 82 34z" fill="#1b2a5e"/><rect x="36" y="31" width="48" height="7" rx="3" fill="#1b2a5e"/><path d="M80 36h12" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="27" r="4" fill="#ffc61a"/></svg>
   <h1>Séance 6 · <span>Priorités opératoires</span></h1>
   <p class="sub">Une expression avec des +, des −, des ×, des ÷ et des parenthèses : par quoi commencer ? Ce sont les <span class="gl" data-t="priorites">priorités opératoires</span>.</p>
 </header>
 
 <!-- ======================= Flash ======================= -->
 <section class="panel">
-  <h2>Flash <span class="pill">de tête</span></h2>
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Flash <span class="pill">de tête</span></h2>
   <p style="margin:0">Écris seulement les résultats sur ton cahier.</p>
   <div class="flash">
     <div><i>a)</i>(−4) × (−5)<span class="rep" hidden>20<small>deux facteurs négatifs</small></span></div>
@@ -148,7 +186,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 <!-- ======================= Activité 1 ======================= -->
 <section class="panel">
-  <h2>Activité 1 · Qui passe en premier ?</h2>
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · Qui passe en premier ?</h2>
   <p style="margin:0">Léa et Tom calculent de tête la même expression. Ils ne trouvent pas le même résultat.</p>
   <div class="scene"><div class="preuve" id="a1">
     <div class="pr-l"><div class="pr-e">2 + 3 × 4 = ?</div><div class="pr-n">Léa trouve 20. Tom trouve 14. Qui a raison ?</div></div>
@@ -176,7 +214,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 <!-- ======================= Exercices 1 et 2 ======================= -->
 <section>
-  <h2>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
   <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice et tes calculs, sans recopier l'énoncé.</p>
   <div class="cols" style="margin-top:10px">
     <div class="col">
@@ -208,7 +246,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 <!-- ======================= Activité 2 ======================= -->
 <section class="panel">
-  <h2>Activité 2 · Les parenthèses commandent</h2>
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · Les parenthèses commandent</h2>
   <p style="margin:0">Mêmes nombres, mêmes opérations… mais pas les mêmes <span class="gl" data-t="parentheses">parenthèses</span>.</p>
   <div class="scene"><div class="preuve" id="a2">
     <div class="pr-l"><div class="pr-e">5 − 2 × (−3) = <span class="res">11</span></div><div class="pr-n">On l'a vu : le bloc × passe en premier.</div></div>
@@ -235,7 +273,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 <!-- ======================= Exercices 3 à 7 ======================= -->
 <section>
-  <h2>À toi de jouer, suite <span class="pill">sans calculatrice</span></h2>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer, suite <span class="pill">sans calculatrice</span></h2>
   <div class="cols" style="margin-top:10px">
     <div class="col">
 
@@ -305,7 +343,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 <!-- ======================= Bilan ======================= -->
 <section class="bilan">
-  <h2>Le bilan à apprendre</h2>
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Le bilan à apprendre</h2>
   <ul>
     <li>On calcule dans cet ordre : <b>1</b> les parenthèses, <b>2</b> les carrés, <b>3</b> les × et ÷, <b>4</b> les + et −.</li>
     <li>Entre des opérations de même priorité, on calcule <b>de gauche à droite</b>.</li>
@@ -351,6 +389,14 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
     });
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script><script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
 </script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
