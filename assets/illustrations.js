@@ -165,6 +165,13 @@
       '<rect class="f-b s-i" x="23" y="25" width="26" height="22" rx="4" stroke-width="2.4"/>' + lab(36, 36.5, '×?', 12) +
       '<circle class="f-s s-i" cx="26" cy="19.5" r="2.6" stroke-width="1.6"/><circle class="f-s s-i" cx="46" cy="19.5" r="2.6" stroke-width="1.6"/>' +
       '<path class="s-i" d="M2 36H13M9 31.5L14 36L9 40.5M58 36H69M65 31.5L70 36L65 40.5" fill="none" stroke-width="2.8"/>'),
+    "6e-ch7-s3": svg( // quand le coefficient ne marche pas : la même flèche « ×2 » en haut et en bas du tableau
+      '<rect class="f-c s-i" x="8" y="24" width="24" height="12" stroke-width="2.4"/><rect class="f-b s-i" x="40" y="24" width="24" height="12" stroke-width="2.4"/>' +
+      '<rect class="f-c s-i" x="8" y="36" width="24" height="12" stroke-width="2.4"/><rect class="f-b s-i" x="40" y="36" width="24" height="12" stroke-width="2.4"/>' +
+      '<path class="s-i" d="M20 22C20 8 52 8 52 19M20 50C20 64 52 64 52 53" fill="none" stroke-width="2.4"/>' +
+      '<path class="f-i" d="M47.5 17.5H56.5L52 23ZM47.5 54.5H56.5L52 49Z"/>' +
+      '<rect class="f-s s-i" x="28" y="5" width="16" height="11" rx="5.5" stroke-width="1.8"/>' + lab(36, 10.8, '×2', 8) +
+      '<rect class="f-s s-i" x="28" y="56" width="16" height="11" rx="5.5" stroke-width="1.8"/>' + lab(36, 61.8, '×2', 8)),
     // 6e ch.6 : Quotients
     "6e-ch6-s1": svg( // le quotient, un nombre à trouver : une tablette à partager, et ce que reçoit chacun ?
       '<rect class="f-c" x="6" y="10" width="60" height="34"/>' +

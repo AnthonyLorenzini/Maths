@@ -678,11 +678,30 @@ window.SITE = {
               ],
               exemple: "4 kg de clémentines coûtent 10 € : le coefficient est 10 ÷ 4 = 2,5. 6 kg coûtent 6 × 2,5 = 15 € ; avec 20 €, on achète 20 ÷ 2,5 = 8 kg.",
               savoir: "trouver le coefficient de proportionnalité et l'utiliser pour compléter un tableau, dans les deux sens."
+            },
+            {
+              titre: "Quand le coefficient ne marche pas", duree: "50 min",
+              contenu: [
+                "Les cookies de Lou (10 min, projeté, pas à pas) : une recette pour 6 personnes avec 250 g de sucre. D'abord les deux grandeurs, puis le nombre magique 250 ÷ 6 = 41,666… qui ne tombe pas juste. On passe alors d'une colonne à l'autre : 12 = 6 × 2 donc 500 g, 18 = 6 × 3 donc 750 g, 3 = 6 ÷ 2 donc 125 g. La même flèche en haut et en bas : la notation fléchée, la linéarité.",
+                "Exercice 1 (8 min, cahier, sans calculatrice) : trois tableaux au coefficient peu pratique (crêpes, tours de piste, riz) ; trouver chaque flèche × ou ÷ depuis la colonne jaune, dont une en partant du bas, puis compléter.",
+                "Additionner deux colonnes (8 min, projeté, pas à pas) : 9 personnes viennent. L'erreur d'Hugo (3 personnes de plus, donc 3 g de sucre de plus) ; 9 = 6 + 3 donc 250 + 125 = 375 g ; 15 = 12 + 3 donc 625 g, ou 18 − 3.",
+                "Les exercices (20 min, cahier) : trouver le chemin sans flèches (places de cinéma, distance de marche), puis trois problèmes (pâte à crêpes pour 6 personnes, prix de 9 stylos, essence pour 250 km). Pour les rapides : qui a raison ? (Lina ajoute 10 €, Malo multiplie par 2) et un défi où l'on peut aussi soustraire."
+              ],
+              ressources: ["6e-ch7-s3"],
+              retenir: [
+                "Quand deux grandeurs sont proportionnelles, je peux passer d'une colonne à une autre **sans le coefficient**.",
+                "Si je **multiplie** ou je **divise** le nombre du haut par un nombre, je fais **la même chose** au nombre du bas.",
+                "Si j'**additionne** deux colonnes en haut, j'additionne **les mêmes colonnes** en bas.",
+                "On l'écrit avec des **flèches** au-dessus et au-dessous du tableau. C'est très pratique quand le coefficient ne tombe pas juste (250 ÷ 6 = 41,666…)."
+              ],
+              exemple: "Cookies pour 6 personnes : 250 g de sucre. Pour 12 personnes (6 × 2) : 250 × 2 = 500 g. Pour 3 personnes (6 ÷ 2) : 250 ÷ 2 = 125 g. Pour 9 personnes (6 + 3) : 250 + 125 = 375 g.",
+              savoir: "compléter un tableau de proportionnalité en multipliant, en divisant ou en additionnant des colonnes, et l'écrire avec des flèches."
             }
           ],
           ressources: [
             { id: "6e-ch7-s1", type: "exos", titre: "Séance 1 — Proportionnel… ou pas ?", resume: "C'est quoi une grandeur ? Puis des pommes au kilo, un paquet de stylos en promotion et Inès qui mesurerait 7,50 m : on multiplie toujours par le même nombre, ou pas ? La chasse aux grandeurs, six situations, le test de la division sur quatre tableaux, le carré qui grandit, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
-            { id: "6e-ch7-s2", type: "exos", titre: "Séance 2 — Le nombre magique", resume: "La machine à œufs « × 6 » et la machine à l'envers, puis 4 kg de clémentines à 10 € : le nombre magique caché, 10 ÷ 4 = 2,5. Le coefficient de proportionnalité, des tableaux à compléter dans les deux sens, l'erreur d'Emma, un défi et le mini-jeu à deux « La machine cachée ». Avec corrections.", ajout: "2026-11-30" }
+            { id: "6e-ch7-s2", type: "exos", titre: "Séance 2 — Le nombre magique", resume: "La machine à œufs « × 6 » et la machine à l'envers, puis 4 kg de clémentines à 10 € : le nombre magique caché, 10 ÷ 4 = 2,5. Le coefficient de proportionnalité, des tableaux à compléter dans les deux sens, l'erreur d'Emma, un défi et le mini-jeu à deux « La machine cachée ». Avec corrections.", ajout: "2026-11-30" },
+            { id: "6e-ch7-s3", type: "exos", titre: "Séance 3 — Quand le coefficient ne marche pas", resume: "Une recette de cookies pour 6 personnes avec 250 g de sucre : le nombre magique 250 ÷ 6 = 41,666… ne tombe pas juste. On passe d'une colonne à l'autre avec des flèches (× 2, × 3, ÷ 2) et en additionnant deux colonnes. L'erreur d'Hugo, des tableaux à compléter, trois problèmes, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
           ]
         },
         {
