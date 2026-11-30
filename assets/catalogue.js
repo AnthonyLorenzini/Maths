@@ -715,13 +715,33 @@ window.SITE = {
               ],
               exemple: "5 kg de pommes de terre coûtent 7 €. 1 kg coûte 7 ÷ 5 = 1,40 €, donc 13 kg coûtent 1,40 × 13 = 18,20 €.",
               savoir: "utiliser le retour à l'unité et choisir le chemin le plus simple pour compléter un tableau de proportionnalité."
+            },
+            {
+              titre: "Plans et échelles", duree: "50 min",
+              contenu: [
+                "La chambre de Lou (10 min, projeté, pas à pas) : le plan de sa nouvelle chambre, à l'échelle 1/100. D'abord les deux grandeurs (longueur sur le plan, longueur en vrai), puis le lit mesuré à la règle : 2 cm sur le plan, 200 cm en vrai, la machine « × 100 ». La chambre (4,5 cm sur 3 cm → 4,5 m sur 3 m), puis l'armoire de 1,20 m avec la machine à l'envers (120 ÷ 100 = 1,2 cm). Le mot des mathématiciens : l'échelle.",
+                "Exercice 1 (6 min, cahier, sans calculatrice) : deux tableaux à l'échelle 1/100, du plan vers le vrai (puis en m) et du vrai vers le plan.",
+                "Le plan d'évacuation du collège (7 min, projeté, pas à pas) : à l'échelle 1/200, 1 cm représente 200 cm, soit 2 m. La cantine mesure 9 cm sur le plan : 9 × 200 = 1 800 cm = 18 m. Puis la chambre de Lou à 1/100 et à 1/200 : 1,5 cm au lieu de 3 cm, le dessin est deux fois plus petit.",
+                "Exercice 2 (12 min, demi-fiche à coller, règle et calculatrice) : la maison de Lou à l'échelle 1/200 ; mesurer cinq longueurs (9 ; 6 ; 4 ; 3,5 et 3 cm), les calculer en vrai en cm puis en m, puis un trampoline de 4 m à dessiner au compas (2 cm sur le plan).",
+                "Exercice 3 (13 min, cahier) : dessiner la salle de classe vue de dessus à l'échelle « 1 carreau = 50 cm » ; un tableau (nombre magique 2), puis la salle de 8 m sur 6,5 m (16 carreaux sur 13), le tableau, le bureau, la porte et les tables. Pour les rapides : qui a raison ? (600 m ou 6 m ? 3 + 200 ?) et un défi, la voiture miniature à l'échelle 1/43."
+              ],
+              ressources: ["6e-ch7-s5"],
+              retenir: [
+                "Sur un plan à l'**échelle 1/200**, **1 cm** sur le plan représente **200 cm** en vrai.",
+                "Les longueurs sur le plan et les longueurs en vrai sont **proportionnelles** : le nombre magique est 200. Du plan vers le vrai, je **multiplie** par 200 ; du vrai vers le plan, je **divise** par 200.",
+                "Je calcule en **cm**, comme sur le plan, puis je convertis : 1 800 cm = 18 m.",
+                "Plus le nombre du bas est grand, plus le dessin est **petit** : à 1/200, un dessin est deux fois plus petit qu'à 1/100."
+              ],
+              exemple: "Plan à l'échelle 1/200 : la cantine mesure 9 cm sur le plan, donc 9 × 200 = 1 800 cm = 18 m en vrai. Un trampoline de 4 m = 400 cm mesure 400 ÷ 200 = 2 cm sur le plan.",
+              savoir: "utiliser l'échelle d'un plan pour calculer une longueur réelle ou une longueur sur le plan."
             }
           ],
           ressources: [
             { id: "6e-ch7-s1", type: "exos", titre: "Séance 1 — Proportionnel… ou pas ?", resume: "C'est quoi une grandeur ? Puis des pommes au kilo, un paquet de stylos en promotion et Inès qui mesurerait 7,50 m : on multiplie toujours par le même nombre, ou pas ? La chasse aux grandeurs, six situations, le test de la division sur quatre tableaux, le carré qui grandit, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
             { id: "6e-ch7-s2", type: "exos", titre: "Séance 2 — Le nombre magique", resume: "La machine à œufs « × 6 » et la machine à l'envers, puis 4 kg de clémentines à 10 € : le nombre magique caché, 10 ÷ 4 = 2,5. Le coefficient de proportionnalité, des tableaux à compléter dans les deux sens, l'erreur d'Emma, un défi et le mini-jeu à deux « La machine cachée ». Avec corrections.", ajout: "2026-11-30" },
             { id: "6e-ch7-s3", type: "exos", titre: "Séance 3 — Quand le coefficient ne marche pas", resume: "Une recette de cookies pour 6 personnes avec 250 g de sucre : le nombre magique 250 ÷ 6 = 41,666… ne tombe pas juste. On passe d'une colonne à l'autre avec des flèches (× 2, × 3, ÷ 2) et en additionnant deux colonnes. L'erreur d'Hugo, des tableaux à compléter, trois problèmes, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
-            { id: "6e-ch7-s4", type: "exos", titre: "Séance 4 — Le retour à l'unité", resume: "Un sac de 5 kg de pommes de terre à 7 € : combien pour 13 kg ? Aucune flèche ne marche, on passe par 1 kg. Puis 8 croissants à 6 € : trois chemins (flèches, coefficient, retour à l'unité) pour la même réponse. Tableaux, problèmes où choisir son chemin, le mini-jeu seul « Le meilleur prix », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
+            { id: "6e-ch7-s4", type: "exos", titre: "Séance 4 — Le retour à l'unité", resume: "Un sac de 5 kg de pommes de terre à 7 € : combien pour 13 kg ? Aucune flèche ne marche, on passe par 1 kg. Puis 8 croissants à 6 € : trois chemins (flèches, coefficient, retour à l'unité) pour la même réponse. Tableaux, problèmes où choisir son chemin, le mini-jeu seul « Le meilleur prix », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
+            { id: "6e-ch7-s5", type: "exos", titre: "Séance 5 — Plans et échelles", resume: "Le plan de la chambre de Lou à l'échelle 1/100 : 1 cm sur le plan représente 100 cm en vrai. Puis le plan d'évacuation du collège à 1/200 (la cantine, 9 cm → 18 m). Des tableaux dans les deux sens, la maison de Lou à mesurer sur une demi-fiche, la salle de classe à dessiner avec « 1 carreau = 50 cm », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
           ]
         },
         {

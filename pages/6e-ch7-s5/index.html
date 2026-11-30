@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 5 — Plans et échelles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<script>
+window.L4=(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* nombre en écriture française, sans zéros inutiles (dp = nb max de décimales) */
+const fmt=(x,dp=3)=>{let s=(Math.round(x*10**dp)/10**dp).toFixed(dp);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');const [a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'');};
+const fmt2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',');
+/* lecture d'une réponse : "3,5" "3.5" "35/100" "35 %" "1 + 3/10" ; NaN si illisible */
+function parse(v){
+  if(v==null)return NaN;v=String(v).trim().replace(/\s+/g,'').replace(/%$/,'');
+  if(!v)return NaN;
+  if(v.includes('+'))return v.split('+').reduce((s,p)=>s+parse(p),0);
+  const m=v.match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if(m){const d=+m[2].replace(',','.');return d?(+m[1].replace(',','.'))/d:NaN;}
+  if(!/^-?\d+(?:[.,]\d+)?$/.test(v)&&!/^-?[.,]\d+$/.test(v))return NaN;
+  return +v.replace(',','.');
+}
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const store={get(k,d){try{const v=localStorage.getItem('l4.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('l4.'+k,JSON.stringify(v));}catch(e){}}};
+/* onglets simples : <nav class="tabs"><button data-tab="x"> + éléments [data-pane="x"] */
+function tabs(nav,onChange){
+  nav.setAttribute('role','tablist');
+  const go=t=>{$$('[data-tab]',nav).forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.tab===t);});
+    $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);onChange&&onChange(t);};
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+  return go;
+}
+/* contrôle segmenté : boutons [data-v] */
+function seg(el,onChange,init){
+  const set=v=>{$$('[data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));onChange&&onChange(v);};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)set(b.dataset.v);});
+  if(init!=null)set(init);return set;
+}
+/* ---- trois équipes : bleu, magenta, turquoise, tirage au sort d'un élève ---- */
+const TEAMS=['Bleus','Magentas','Turquoises'];
+function Teams(el,opt={}){
+  let size=store.get('teamSize',9);
+  const T=TEAMS.map((n,i)=>({i,name:n,score:0,pool:[],who:null}));
+  let turn=null;
+  el.classList.add('teams');if(opt.compact)el.classList.add('compact');
+  el.innerHTML=T.map(t=>`<section class="team t${t.i}" data-team="${t.i}">
+    <div class="th"><span class="tn">${t.name}</span><span class="ts" aria-label="score">0</span></div>
+    <div class="tb"><div class="draw"><button type="button" data-drawbtn>${opt.compact?'Tirer':'Tirer un élève'}</button><span class="who" aria-live="polite"></span></div>
+    <div class="slot"></div><div class="res" aria-live="polite"></div></div></section>`).join('');
+  const box=i=>el.querySelector(`[data-team="${i}"]`);
+  function refill(t){t.pool=shuffle(Array.from({length:size},(_,k)=>k+1));}
+  function draw(i){
+    const t=T[i];if(!t.pool.length)refill(t);
+    const n=t.pool.pop(),w=box(i).querySelector('.who');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){w.textContent='n°'+n;return;}
+    let k=0;const iv=setInterval(()=>{w.textContent='n°'+rnd(1,size);if(++k>9){clearInterval(iv);w.textContent='n°'+n;}},55);
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-drawbtn]');if(b)draw(+b.closest('[data-team]').dataset.team);});
+  const api={
+    slot:i=>box(i).querySelector('.slot'),
+    res(i,txt,ok){const r=box(i).querySelector('.res');r.textContent=txt||'';r.className='res'+(ok===true?' ok':ok===false?' ko':'');},
+    add(i,p=1){T[i].score+=p;box(i).querySelector('.ts').textContent=T[i].score;if(p>0){const b=box(i);b.classList.remove('win');void b.offsetWidth;b.classList.add('win');}},
+    setTurn(i){turn=i;T.forEach(t=>box(t.i).classList.toggle('turn',t.i===i));},
+    nextTurn(){api.setTurn(turn==null?0:(turn+1)%3);return turn;},
+    get turn(){return turn;},
+    scores:()=>T.map(t=>t.score),
+    reset(){T.forEach(t=>{t.score=0;box(t.i).querySelector('.ts').textContent=0;api.res(t.i,'');});},
+    clearWho(){T.forEach(t=>box(t.i).querySelector('.who').textContent='');},
+    name:i=>T[i].name,
+    settings(container){
+      container.innerHTML=`<label class="settings">Élèves par équipe <input type="number" id="teamsize" min="2" max="15" value="${size}"></label>`;
+      container.querySelector('input').addEventListener('change',e=>{size=Math.max(2,Math.min(15,+e.target.value||9));store.set('teamSize',size);T.forEach(refill);});
+    }
+  };
+  T.forEach(refill);
+  return api;
+}
+/* petit carré dessiné en SVG : n parts coloriées sur u (10 = bandes, 100 = quadrillage), plusieurs carrés si besoin */
+function squaresSVG(t,u,size=60){
+  const n=Math.max(1,Math.ceil(t/u)),gap=6,W=n*size+(n-1)*gap;
+  let s=`<svg viewBox="-1 -1 ${W+2} ${size+2}" width="${W+2}" height="${size+2}" role="img" aria-label="carré colorié">`;
+  for(let k=0;k<n;k++){const x0=k*(size+gap);
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="var(--paper)"/>`;
+    const c=size/10;
+    for(let j=0;j<u;j++){const idx=k*u+j;if(idx>=t)break;
+      if(u===10)s+=`<rect x="${x0}" y="${j*c}" width="${size}" height="${c}" fill="var(--fill)"/>`;
+      else s+=`<rect x="${x0+(j%10)*c}" y="${Math.floor(j/10)*c}" width="${c}" height="${c}" fill="var(--fill)"/>`;}
+    for(let j=1;j<10;j++){s+=`<line x1="${x0}" x2="${x0+size}" y1="${j*c}" y2="${j*c}" stroke="var(--grid)" stroke-width="1"/>`;
+      if(u===100)s+=`<line y1="0" y2="${size}" x1="${x0+j*c}" x2="${x0+j*c}" stroke="var(--grid)" stroke-width="1"/>`;}
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  return s+'</svg>';
+}
+return {$,$$,f,rnd,pick,shuffle,fmt,fmt2,parse,same,store,tabs,seg,Teams,squaresSVG};
+})();
+</script>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- tableaux de la séance : ligne du haut, flèches « × ? », ligne du bas ---- */
+.pt td{min-width:4.4em;font:700 1.2rem var(--f-num)}
+.pt th{text-align:left}
+.pt tr.k th,.pt tr.k td{border:0;background:none;padding:0 8px;font:700 1rem var(--f-num);height:2.1em}
+.pt tr.k td{color:var(--blue)}
+.pt .kk{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.pt .kk::before{content:"↓";font-size:1.25rem;line-height:1}
+.pt .kk.same{color:var(--ok)}.pt .kk.diff{color:var(--ko)}
+.pt td.vide{color:var(--amber-ink)}
+.pt td.neuf{animation:pop .45s}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.regle .titre{font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+.cas .btn.fait::after{content:" ✓";color:var(--ok)}
+.qs .hole{margin-left:.4em}
+.ex.show .hole.has{font-size:.95rem}
+.sub-q{margin:4px 0 0;font-weight:600}
+.ex.show .ga,.ex.show .gb{border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ex.show .ga{background:var(--fill)}.ex.show .gb{background:var(--blue-bg);box-shadow:inset 0 -2px 0 var(--blue)}
+.ex.show .pas{text-decoration:line-through;text-decoration-color:var(--ko);text-decoration-thickness:2px}
+.phr{font-size:1.1rem}
+.fig.petit svg{max-width:440px}
+.cartes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carte{font:600 1.05rem/1.3 var(--f-text);text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;min-height:5.2em;display:flex;flex-direction:column;gap:6px}
+.carte:hover{border-color:var(--amber)}
+.carte .rep{display:none;font:600 .9rem/1.3 var(--f-text)}
+.carte.vu .rep{display:block}
+.carte.vu.g{border-color:var(--ok);background:var(--ok-bg)}.carte.vu.g .rep{color:var(--ok)}
+.carte.vu.n{border-color:var(--muted);background:#f1f1f4}.carte.vu.n .rep{color:var(--muted)}
+.etape{font:800 1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);margin:0}
+@media (max-width:520px){.pt th,.pt td{padding:6px 8px}.pt th{font-size:.8rem;letter-spacing:.02em;max-width:8.5em}.pt td{min-width:3.2em;font-size:1.05rem}.pt tr.k td{font-size:.85rem;padding:0 4px}}
+</style>
+<style>
+/* ---- séance 2 : la machine ---- */
+.pt .kk.up::before{content:"↑"}
+.pt .kk.up{color:var(--blue)}
+.pt .kk.qq{color:var(--amber-ink)}
+.cm{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-width:620px}
+.cm span{font:700 1.3rem var(--f-num);text-align:center;background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:8px 4px}
+.etapes{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:6px;max-width:75ch}
+.etapes li::marker{font-weight:800;color:var(--amber-ink)}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+</style>
+<style>
+/* ---- séance 3 : la notation fléchée ---- */
+.fig.fl{align-items:flex-start}
+.fig.fl svg{max-width:780px}
+.fig .why{margin:4px 6px 2px;max-width:75ch}
+</style>
+<style>
+/* ---- séance 5 : plans et échelles ---- */
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dl .hint{max-width:46ch}
+.fig.salle svg{max-width:620px}
+.fig.maison svg{max-width:600px}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Plans <span>et échelles</span></h1>
+    <p class="sub">Chapitre 7, séance 5</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ 1 : LA CHAMBRE DE LOU (1/100) ================= -->
+  <section class="ex" id="act1">
+    <div class="ex-h"><h2>Activité 1 <small>la chambre de Lou</small></h2></div>
+    <p class="consigne">Réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="mot" hidden>
+    <div class="ex-h"><h2>Le mot <small>des mathématiciens</small></h2></div>
+    <div class="regle">
+      <p>« <b><span class="gl" data-t="echelle">Échelle</span> 1/100</b> » veut dire : <b>1 cm</b> sur le plan représente <b>100 cm</b> en vrai.</p>
+      <p>Les longueurs sur le plan et les longueurs en vrai sont <b><span class="gl" data-t="proportionnalite">proportionnelles</span></b> : le <b>nombre magique</b> est 100.</p>
+      <p>① Du plan vers le vrai, je <b>multiplie</b> par 100. ② Du vrai vers le plan, je <b>divise</b> par 100.</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>à l'échelle 1/100</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les deux plans sont à l'<span class="gl" data-t="echelle">échelle</span> 1/100. Dans ton cahier :<br>① recopie et complète les tableaux ; ② dans le tableau A, écris chaque longueur en vrai en m.</p>
+    <div id="t1" class="pane"></div>
+  </section>
+
+  <!-- ================= ACTIVITÉ 2 : LE PLAN D'ÉVACUATION (1/200) ================= -->
+  <section class="ex" id="act2">
+    <div class="ex-h"><h2>Activité 2 <small>le plan du collège</small></h2></div>
+    <p class="consigne">Réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="retenir" hidden>
+    <div class="ex-h"><h2>À retenir</h2></div>
+    <div class="regle">
+      <p>Sur un plan à l'<span class="gl" data-t="echelle">échelle</span> <b>1/200</b>, <b>1 cm</b> représente <b>200 cm</b> en vrai. Les longueurs sur le plan et en vrai sont <b><span class="gl" data-t="proportionnalite">proportionnelles</span></b> : le nombre magique est 200.</p>
+      <p>• Du plan vers le vrai, je <b>multiplie</b> par 200 ; du vrai vers le plan, je <b>divise</b> par 200.</p>
+      <p>• Je calcule en <b>cm</b>, comme sur le plan, puis je convertis : 1 800 cm = 18 m.</p>
+      <p>• Plus le nombre du bas est grand, plus le dessin est <b>petit</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICES ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>la maison de Lou</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Colle la demi-fiche dans ton cahier. Avec ta règle et ta calculatrice :<br>① mesure chaque longueur rouge ; ② calcule-la en vrai, en cm puis en m ; ③ réponds à la question du trampoline.</p>
+    <div class="dl"><a class="btn main" href="../../fiches/6e/6e-ch7-s5-demi-fiche.pdf" target="_blank" rel="noopener">Demi-fiche (PDF)</a><p class="hint">Une feuille A4 = deux demi-fiches à couper. Imprimer à 100 % (taille réelle) pour que les mesures tombent juste.</p></div>
+    <div class="fig maison" data-maison></div>
+    <table class="tb sol">
+      <tr><th></th><th>Sur le plan</th><th>En vrai (cm)</th><th>En vrai (m)</th></tr>
+      <tr><td class="l"><b>a</b> maison, longueur</td><td>9 cm</td><td>9 × 200 = 1 800</td><td>18 m</td></tr>
+      <tr><td class="l"><b>b</b> maison, largeur</td><td>6 cm</td><td>6 × 200 = 1 200</td><td>12 m</td></tr>
+      <tr><td class="l"><b>c</b> cuisine</td><td>4 cm</td><td>4 × 200 = 800</td><td>8 m</td></tr>
+      <tr><td class="l"><b>d</b> chambre de Lou</td><td>3,5 cm</td><td>3,5 × 200 = 700</td><td>7 m</td></tr>
+      <tr><td class="l"><b>e</b> piscine</td><td>3 cm</td><td>3 × 200 = 600</td><td>6 m</td></tr>
+    </table>
+    <p class="recit sol"><b>③</b> 4 m = 400 cm, et 400 ÷ 200 = <b>2 cm</b>. Sur le plan, le trampoline mesure 2 cm de large : au compas, je trace un cercle de rayon <b>1 cm</b>.</p>
+  </section>
+
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>dessine la salle de classe</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Dans ton cahier, dessine la salle vue de dessus, à l'échelle « <b>1 carreau = 50 cm</b> ».<br>① recopie et complète le tableau ; ② trace le contour de la salle : 8 m sur 6,5 m ; ③ ajoute le tableau (3 m), le bureau (2 m sur 1 m), la porte (1 m) et les tables (1,5 m sur 0,5 m).</p>
+    <div id="t3" class="pane"></div>
+    <div class="fig salle" data-salle></div>
+  </section>
+
+  <!-- ================= POUR LES RAPIDES ================= -->
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>qui a raison ?</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Sur un plan à l'échelle 1/200, une piscine mesure 3 cm. Tom, Inès et Noé cherchent sa longueur en vrai.</p>
+    <p class="recit"><b>Tom :</b> « 3 × 200 = 600. La piscine mesure 600 m ! »<br><b>Inès :</b> « 3 × 200 = 600 cm, donc 6 m. »<br><b>Noé :</b> « 1/200, ça veut dire 200 de plus : 3 + 200 = 203 cm. »</p>
+    <ol class="qs" type="a">
+      <li>Qui a raison ?<span class="sol s">Inès : la piscine mesure 600 cm, soit 6 m.</span></li>
+      <li>Explique l'erreur de Tom.<span class="sol s">Tom a oublié l'unité : sur le plan, on mesure en cm, donc 600 est en cm. 600 m, ce serait une piscine plus longue que cinq terrains de foot !</span></li>
+      <li>Explique l'erreur de Noé.<span class="sol s">Noé additionne. Mais les longueurs sont proportionnelles : on multiplie par 200, on n'ajoute pas 200.</span></li>
+    </ol>
+  </section>
+
+  <section class="ex" id="ex5">
+    <div class="ex-h"><h2>Défi <small>la voiture miniature</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les voitures miniatures sont souvent à l'échelle 1/43 : 1 cm sur la miniature représente 43 cm en vrai.<br>① La miniature mesure 10 cm de long. Combien mesure la vraie voiture ? ② La vraie roue mesure 64,5 cm de haut. Et la roue de la miniature ?</p>
+    <ol class="qs" type="a">
+      <li>Vraie voiture<span class="sol s">10 × 43 = 430 cm. La vraie voiture mesure 4,30 m.</span></li>
+      <li>Roue de la miniature<span class="sol s">Du vrai vers la miniature, je divise : 64,5 ÷ 43 = 1,5. La roue de la miniature mesure 1,5 cm.</span></li>
+    </ol>
+  </section>
+</div>
+<script>
+(function(){
+const {$,fmt,fmt2}=L4;
+const fv=(v,eu)=>eu&&v%1?fmt2(v):fmt(v,2);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}"${o.k?` class="${o.k}"`:''}${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const Q=t=>t.includes('?');
+const TF='Big Shoulders Display,Arial Narrow,sans-serif', MF='Space Mono,monospace';
+
+/* ---------- la machine (séance 2) ---------- */
+function machine(o){
+  const W=660,H=190,col='var(--amber-ink)';
+  let s='';
+  const carte=(x,t,nom)=>`<rect x="${x}" y="62" width="160" height="70" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`+
+    T(x+80,106,t,{w:700,s:24,c:Q(t)?'var(--amber-ink)':'var(--ink)'})+T(x+80,48,nom,{s:14,c:'var(--muted)'});
+  s+=carte(14,o.a,o.na)+carte(486,o.b,o.nb);
+  s+=`<rect x="234" y="34" width="192" height="126" rx="16" fill="var(--fill)" stroke="var(--ink)" stroke-width="3"/>`;
+  s+=`<rect x="256" y="70" width="148" height="56" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`+T(330,106,o.lab,{w:800,s:o.ls||32,c:col});
+  [262,398].forEach(cx=>s+=`<circle cx="${cx}" cy="50" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="144" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`);
+  const fl=(x1,x2)=>`<line x1="${x1}" y1="97" x2="${x2-10}" y2="97" stroke="${col}" stroke-width="5"/><path d="M${x2-14} 85L${x2} 97L${x2-14} 109Z" fill="${col}"/>`;
+  s+=fl(176,232)+fl(428,484);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.a} → machine ${o.lab} → ${o.b}">${s}</svg>`;
+}
+
+/* ---------- tableau avec la notation fléchée (séances 3 et 4) ----------
+   + o.co : flèche du nombre magique, à droite du tableau {lab, up:1 (du bas vers le haut), q:1 (« ? » puis correction)} */
+function fleche(o){
+  const n=o.h.length,HW=o.hw||180,CW=96,RH=50;
+  const dist=[...(o.fl||[]).map(a=>Math.abs(a.t-a.f)),...(o.ad||[]).flatMap(a=>[Math.abs(a.t-a.a),Math.abs(a.t-a.b)]),0];
+  const hh=d=>34+30*Math.min(d-1,3)+10*Math.max(d-4,0), pk=d=>d?.75*hh(d):0, md=Math.max(...dist);
+  const y0=Math.round(pk(md)+(md?22:6)), yb=y0+2*RH, H=yb+(md?Math.round(pk(md)+22):6), W=HW+n*CW+4+(o.co?96:0);
+  const cx=i=>HW+i*CW+CW/2;
+  let s='';
+  [[o.L1,y0],[o.L2,y0+RH]].forEach(([t,y])=>{
+    s+=`<rect x="2" y="${y}" width="${HW-2}" height="${RH}" fill="var(--fill-2)" stroke="var(--line)" stroke-width="2"/>`;
+    const L=t.split('|');
+    L.forEach((l,i)=>s+=T(HW/2+1,y+RH/2+5+(i-(L.length-1)/2)*17,l,{w:700,s:15}));});
+  const cell=(v,i,r)=>{
+    const x=HW+i*CW,y=y0+r*RH,eu=o.eu&&r===1,ob=v!==null&&typeof v==='object';
+    let fill=[].concat(o.ref).includes(i)?'var(--fill)':'var(--paper)';
+    if(ob&&v.n)fill='var(--ok-bg)';if(ob&&v.ko)fill='var(--ko-bg)';
+    s+=`<rect x="${x}" y="${y}" width="${CW}" height="${RH}" fill="${fill}" stroke="var(--line)" stroke-width="2"/>`;
+    const ty=y+RH/2+7,num={w:700,s:20,f:MF};
+    if(v==null)return;
+    if(v==='?'){s+=T(x+CW/2,ty,'?',{...num,s:22,c:'var(--amber-ink)'});return;}
+    if(!ob){s+=T(x+CW/2,ty,fv(v,eu),num);return;}
+    if(v.q){s+=T(x+CW/2,ty,'?',{...num,s:22,c:'var(--amber-ink)',k:'q'})+T(x+CW/2,ty,fv(v.v,eu),{...num,c:'var(--ok)',k:'sol'});return;}
+    s+=T(x+CW/2,ty,fv(v.v,eu),{...num,c:v.ko?'var(--ko)':v.n?'var(--ok)':'var(--ink)'});
+  };
+  o.h.forEach((v,i)=>cell(v,i,0));o.b.forEach((v,i)=>cell(v,i,1));
+  const arc=(i,j,sg,col,lab,q,dx)=>{
+    const d=Math.abs(j-i),h=hh(d),y=sg<0?y0-3:yb+3,sp=Math.max(-24,26-12*d),x1=cx(i)+(j>i?sp:-sp),x2=cx(j)+(dx||0)+(j>i?-6:6);
+    let g=`<path d="M${x1} ${y}C${x1} ${y+sg*h} ${x2} ${y+sg*h} ${x2} ${y+sg*10}" fill="none" stroke="${col}" stroke-width="3.5"/>`;
+    g+=`<path d="M${x2-7} ${y+sg*12}L${x2+7} ${y+sg*12}L${x2} ${y}Z" fill="${col}"/>`;
+    if(lab){const mx=(x1+x2)/2,my=y+sg*pk(d),w=16+10*Math.max(lab.length,q?1:0);
+      g+=`<rect x="${mx-w/2}" y="${my-13}" width="${w}" height="26" rx="13" fill="var(--paper)" stroke="${col}" stroke-width="2.5"/>`;
+      const st={w:800,s:lab.length<2?22:16,c:col,f:MF};
+      g+=q?T(mx,my+st.s*.36,'?',{...st,c:'var(--amber-ink)',k:'q'})+T(mx,my+st.s*.36,lab,{...st,k:'sol'}):T(mx,my+st.s*.36,lab,st);}
+    return g;
+  };
+  (o.fl||[]).forEach(a=>{
+    const col=a.q?'var(--amber-ink)':'var(--blue)';
+    let g=arc(a.f,a.t,-1,a.q?'var(--blue)':col,a.lab,a.q);
+    if(!a.haut)g+=arc(a.f,a.t,1,'var(--blue)',a.lb||a.lab,a.q);
+    s+=a.sol?`<g class="sol">${g}</g>`:g;});
+  (o.ad||[]).forEach(a=>{
+    const col='var(--magenta)',big=Math.abs(a.t-a.a)>=Math.abs(a.t-a.b);
+    let g='';
+    [-1,1].forEach(sg=>{g+=arc(a.a,a.t,sg,col,big?a.lab:'',0,a.a<a.t?-10:10)+arc(a.b,a.t,sg,col,big?'':a.lab,0,a.b<a.t?10:-10);});
+    s+=a.sol?`<g class="sol">${g}</g>`:g;});
+  if(o.co){/* la flèche du nombre magique, d'une ligne à l'autre */
+    const xr=HW+n*CW+2,ya=y0+RH/2,yz=y0+1.5*RH,s1=o.co.up?yz:ya,s2=o.co.up?ya:yz,col='var(--blue)',lab=o.co.lab,w=18+11*lab.length,mx=xr+56;
+    s+=`<path d="M${xr+4} ${s1}C${xr+64} ${s1} ${xr+64} ${s2} ${xr+17} ${s2}" fill="none" stroke="${col}" stroke-width="3.5"/><path d="M${xr+18} ${s2-7}L${xr+18} ${s2+7}L${xr+4} ${s2}Z" fill="${col}"/>`;
+    s+=`<rect x="${mx-w/2}" y="${y0+RH-13}" width="${w}" height="26" rx="13" fill="var(--paper)" stroke="${col}" stroke-width="2.5"/>`;
+    const st={w:800,s:16,c:col,f:MF};
+    s+=o.co.q?T(mx,y0+RH+5.8,'?',{...st,s:22,c:'var(--amber-ink)',k:'q'})+T(mx,y0+RH+5.8,lab,{...st,k:'sol'}):T(mx,y0+RH+5.8,lab,st);}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'tableau de proportionnalité'}">${s}</svg>`;
+}
+
+/* ---------- moteur pas à pas ---------- */
+function stepper(root,S,fin){
+  let st=0;
+  function show(){
+    const s=S[st];
+    $('[data-fig]',root).innerHTML=s.fig();
+    $('[data-q]',root).innerHTML=s.q;
+    const v=$('[data-v]',root);v.innerHTML=s.v||'';v.className='verdict'+(s.v?(s.ko?' ko':' ok'):'');
+    const nx=$('[data-next]',root);
+    if(st<S.length-1)nx.textContent=s.btn;else{nx.textContent='Recommencer';fin();}
+  }
+  $('[data-next]',root).addEventListener('click',()=>{st=st<S.length-1?st+1:0;show();});
+  show();
+}
+
+/* ---------- une cote : trait à deux pointes + étiquette ---------- */
+function cote(x1,y1,x2,y2,lab,o={}){
+  const col=o.c||'var(--ko)',a=Math.atan2(y2-y1,x2-x1),L=10,w=5;
+  const tip=(x,y,b)=>`<path d="M${x} ${y}L${x-L*Math.cos(b)+w*Math.sin(b)} ${y-L*Math.sin(b)-w*Math.cos(b)}L${x-L*Math.cos(b)-w*Math.sin(b)} ${y-L*Math.sin(b)+w*Math.cos(b)}Z" fill="${col}"/>`;
+  let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2"/>`+tip(x2,y2,a)+tip(x1,y1,a+Math.PI);
+  if(lab){const mx=(x1+x2)/2,my=(y1+y2)/2,wd=o.rond?26:14+9.5*lab.length;
+    s+=o.rond?`<circle cx="${mx}" cy="${my}" r="13" fill="var(--paper)" stroke="${col}" stroke-width="2"/>`:`<rect x="${mx-wd/2}" y="${my-13}" width="${wd}" height="26" rx="13" fill="var(--paper)" stroke="${col}" stroke-width="2"/>`;
+    s+=T(mx,my+5.5,lab,{w:800,s:16,c:Q(lab)?'var(--amber-ink)':col,f:MF});}
+  return s;
+}
+
+/* ---------- la chambre de Lou vue de dessus : 4,5 × 3 (K px par cm du plan) ---------- */
+function chambre(x,y,K,o={}){
+  const W=4.5*K,H=3*K,sw=Math.max(2.5,K/14);
+  let s=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="var(--paper)"/>`;
+  /* lit : 2 × 1,4 */
+  s+=`<rect x="${x}" y="${y}" width="${2*K}" height="${1.4*K}" fill="${o.lit||'var(--blue-bg)'}" stroke="var(--ink)" stroke-width="${sw*.55}"/>`;
+  s+=`<rect x="${x+.12*K}" y="${y+.2*K}" width="${.38*K}" height="${K}" rx="${.1*K}" fill="var(--paper)" stroke="var(--ink)" stroke-width="${sw*.45}"/>`;
+  s+=`<line x1="${x+.75*K}" y1="${y}" x2="${x+.75*K}" y2="${y+1.4*K}" stroke="var(--ink)" stroke-width="${sw*.4}"/>`;
+  /* bureau 1 × 0,5 et chaise */
+  s+=`<rect x="${x}" y="${y+H-.5*K}" width="${K}" height="${.5*K}" fill="#e6c79a" stroke="var(--ink)" stroke-width="${sw*.5}"/><circle cx="${x+.5*K}" cy="${y+H-.78*K}" r="${.17*K}" fill="var(--paper)" stroke="var(--ink)" stroke-width="${sw*.4}"/>`;
+  /* armoire 1,2 × 0,6 contre le mur du haut */
+  if(o.arm)s+=`<rect x="${x+2.6*K}" y="${y}" width="${1.2*K}" height="${.6*K}" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="${sw*.5}" stroke-dasharray="${K/10} ${K/14}"/>`+
+    (o.armLab?T(x+3.2*K,y+.6*K+18,o.armLab,{w:800,s:15,c:Q(o.armLab)?'var(--amber-ink)':'var(--ok)',f:MF}):'');
+  /* murs */
+  s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="none" stroke="var(--ink)" stroke-width="${sw}"/>`;
+  /* porte 0,8 sur le mur du bas, fenêtre sur le mur de droite */
+  const d0=x+3.3*K,d1=x+4.1*K;
+  s+=`<line x1="${d0}" y1="${y+H}" x2="${d1}" y2="${y+H}" stroke="var(--paper)" stroke-width="${sw+2}"/>`;
+  s+=`<path d="M${d0} ${y+H}V${y+H-.8*K}A${.8*K} ${.8*K} 0 0 1 ${d1} ${y+H}" fill="none" stroke="var(--muted)" stroke-width="${sw*.35}"/>`;
+  s+=`<line x1="${x+W}" y1="${y+.9*K}" x2="${x+W}" y2="${y+2.1*K}" stroke="var(--paper)" stroke-width="${sw+1}"/>`;
+  [-1,1].forEach(k=>s+=`<line x1="${x+W+k*sw*.45}" y1="${y+.9*K}" x2="${x+W+k*sw*.45}" y2="${y+2.1*K}" stroke="var(--ink)" stroke-width="${sw*.3}"/>`);
+  return s;
+}
+function cartouche(x,y,t,w=150){
+  return `<rect x="${x}" y="${y}" width="${w}" height="38" rx="8" fill="var(--fill-2)" stroke="var(--ink)" stroke-width="2.5"/>`+T(x+w/2,y+26,t,{w:800,s:21,f:TF});
+}
+function figChambre(o={}){
+  const K=60,RX=70,RY=96;
+  let s=`<rect x="14" y="10" width="572" height="${o.cotes?316:300}" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T(472,72,'CHAMBRE DE LOU',{w:800,s:24,f:TF});
+  s+=cartouche(397,92,'Échelle 1/100');
+  s+=chambre(RX,RY,K,{lit:o.reg?'var(--fill)':null,arm:o.arm,armLab:o.arm});
+  if(o.reg){/* règle posée au-dessus du plan, le 0 au bord du lit */
+    const y0=34,x0=RX;
+    s+=`<rect x="${x0-14}" y="${y0}" width="${3*K+40}" height="38" rx="4" fill="#fff8d6" stroke="var(--ink)" stroke-width="2"/>`;
+    for(let m=0;m<=30;m++){const x=x0+m*K/10,h=m%10?(m%5?8:13):18;s+=`<line x1="${x}" y1="${y0+38}" x2="${x}" y2="${y0+38-h}" stroke="var(--ink)" stroke-width="${m%10?1:1.8}"/>`;
+      if(m%10===0)s+=T(x,y0+15,m/10,{w:700,s:13,f:MF});}
+    [RX,RX+2*K].forEach(x=>s+=`<line x1="${x}" y1="${y0+40}" x2="${x}" y2="${RY}" stroke="var(--amber-ink)" stroke-width="2" stroke-dasharray="5 4"/>`);
+    s+=T(RX+K,RY+1.4*K+28,'2 cm',{w:800,s:20,c:'var(--amber-ink)',f:MF});
+  }
+  if(o.cotes){
+    s+=cote(RX,RY+3*K+22,RX+4.5*K,RY+3*K+22,o.cotes[0]);
+    s+=cote(RX-26,RY,RX-26,RY+3*K,'');
+    const lb=o.cotes[1],wd=14+9.5*lb.length;
+    s+=`<rect x="${RX-26-wd/2}" y="${RY+1.5*K-13}" width="${wd}" height="26" rx="13" fill="var(--paper)" stroke="var(--ko)" stroke-width="2"/>`+T(RX-26,RY+1.5*K+5.5,lb,{w:800,s:16,c:'var(--ko)',f:MF});
+  }
+  return `<svg viewBox="0 0 600 ${o.cotes?336:320}" role="img" aria-label="Plan de la chambre de Lou à l'échelle 1/100 : un lit, un bureau, une porte et une fenêtre">${s}</svg>`;
+}
+
+/* ---------- le plan d'évacuation du collège (1/200) ---------- */
+function figEvac(o={}){
+  const G='#0a7a3d';
+  let s=`<rect x="10" y="8" width="580" height="304" rx="10" fill="var(--paper)" stroke="${G}" stroke-width="6"/>`;
+  s+=`<path d="M10 18Q10 8 20 8H580Q590 8 590 18V48H10Z" fill="${G}"/>`+T(300,37,'PLAN D\'ÉVACUATION',{w:800,s:24,c:'#fff',f:TF});
+  /* bâtiment */
+  const wall='stroke="var(--ink)" stroke-width="4"';
+  s+=`<rect x="40" y="72" width="360" height="140" fill="${o.hl?'var(--fill)':'var(--paper)'}" ${wall}/>`;
+  s+=`<rect x="400" y="72" width="160" height="140" fill="var(--paper)" ${wall}/>`;
+  s+=`<rect x="40" y="212" width="520" height="44" fill="#f1f1f4" ${wall}/>`;
+  /* tables de la cantine */
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)s+=`<rect x="${70+c*110}" y="${92+r*36}" width="80" height="16" rx="3" fill="#e6c79a" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=T(220,206,'CANTINE',{w:800,s:18,f:TF});
+  /* étagères du CDI */
+  for(let r=0;r<3;r++)s+=`<rect x="420" y="${92+r*34}" width="120" height="10" fill="#c9d7f2" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=T(480,198,'CDI',{w:800,s:18,f:TF});
+  /* portes */
+  [[180,212],[450,212]].forEach(([x,y])=>s+=`<line x1="${x}" y1="${y}" x2="${x+32}" y2="${y}" stroke="var(--paper)" stroke-width="6"/>`);
+  s+=`<line x1="560" y1="222" x2="560" y2="248" stroke="var(--paper)" stroke-width="6"/>`;
+  /* vous êtes ici + sortie */
+  s+=`<circle cx="120" cy="234" r="9" fill="var(--ko)" stroke="#fff" stroke-width="2"/>`+T(136,240,'Vous êtes ici',{a:'start',w:700,s:14,c:'var(--ko)'});
+  s+=`<path d="M330 234H520" stroke="${G}" stroke-width="5" stroke-dasharray="10 7"/><path d="M518 222L540 234L518 246Z" fill="${G}"/>`;
+  s+=`<rect x="568" y="218" width="18" height="32" fill="${G}"/>`+T(500,274,'SORTIE',{w:800,s:15,c:G,f:TF});
+  s+=cartouche(40,266,'Échelle 1/200',160);
+  if(o.hl)s+=cote(40,160,400,160,'9 cm');
+  return `<svg viewBox="0 0 600 320" role="img" aria-label="Plan d'évacuation du collège à l'échelle 1/200 : la cantine, le CDI et le couloir">${s}</svg>`;
+}
+
+/* ---------- la même chambre à 1/100 et à 1/200 ---------- */
+function figCompare(rev){
+  const K=50;
+  let s='';
+  s+=T(152,30,'à l\'échelle 1/100',{w:800,s:22,f:TF});
+  s+=T(476,30,'à l\'échelle 1/200',{w:800,s:22,f:TF});
+  s+=chambre(52,60,K);
+  s+=cote(28,60,28,60+3*K,'');
+  s+=`<rect x="0" y="${60+1.5*K-13}" width="56" height="26" rx="13" fill="var(--paper)" stroke="var(--ko)" stroke-width="2"/>`+T(28,60+1.5*K+5.5,'3 cm',{w:800,s:16,c:'var(--ko)',f:MF});
+  s+=chambre(440,60,K/2);
+  s+=cote(420,60,420,60+1.5*K,'');
+  const lb=rev?'1,5 cm':'?',wd=rev?72:30;
+  s+=`<rect x="${414-wd}" y="${60+.75*K-13}" width="${wd}" height="26" rx="13" fill="var(--paper)" stroke="var(--ko)" stroke-width="2"/>`+T(414-wd/2,60+.75*K+5.5,lb,{w:800,s:16,c:rev?'var(--ko)':'var(--amber-ink)',f:MF});
+  if(rev)s+=T(496,172,'deux fois',{w:800,s:17,c:'var(--blue)'})+T(496,194,'plus petit',{w:800,s:17,c:'var(--blue)'});
+  return `<svg viewBox="0 0 600 230" role="img" aria-label="La chambre de Lou dessinée à l'échelle 1/100 puis à l'échelle 1/200, deux fois plus petite">${s}</svg>`;
+}
+
+/* ---------- activité 1 : la chambre de Lou ---------- */
+const P={L1:'Sur le plan|(en cm)',L2:'En vrai|(en cm)',ref:0};
+stepper($('#act1'),[
+  {fig:()=>figChambre(),q:'Lou déménage ! L\'architecte lui montre le <b>plan</b> de sa nouvelle chambre : la chambre vue de dessus, en tout petit. Dans la case jaune, il est écrit « Échelle 1/100 ». Quelles sont les <b>deux grandeurs</b> ?',btn:'Voir les deux grandeurs'},
+  {fig:()=>figChambre({reg:1}),q:'La <b>longueur sur le plan</b> (en cm) et la <b>longueur en vrai</b> (en cm). À la règle, le lit mesure <b>2 cm</b> sur le plan. Dans la vraie chambre, il mesure <b>200 cm</b>, soit 2 m. Quel est le nombre magique ?',btn:'Voir la machine'},
+  {fig:()=>machine({a:'2 cm',b:'200 cm',lab:'× 100',na:'Sur le plan',nb:'En vrai'}),q:'200 ÷ 2 = <b>100</b>. Sur un plan, tout est réduit de la même façon : chaque longueur en vrai est <b>100 fois</b> plus grande. C\'est ça, « 1/100 » : <b>1 cm</b> sur le plan représente <b>100 cm</b> en vrai.',btn:'Mesurer la chambre'},
+  {fig:()=>figChambre({cotes:['4,5 cm','3 cm']}),q:'Sur le plan, la chambre mesure <b>4,5 cm</b> de long et <b>3 cm</b> de large. Combien mesure-t-elle en vrai ?',btn:'Voir la réponse'},
+  {fig:()=>fleche({...P,h:[1,2,3,4.5],b:[100,200,{v:300,n:1},{v:450,n:1}],co:{lab:'× 100'}}),q:'3 × 100 = <b>300 cm</b>, soit 3 m. 4,5 × 100 = <b>450 cm</b>, soit 4,5 m. La vraie chambre mesure 4,5 m sur 3 m.',btn:'Et l\'armoire ?'},
+  {fig:()=>figChambre({arm:'?'}),q:'Lou veut ajouter son armoire. En vrai, elle mesure <b>1,20 m</b> de long, soit 120 cm. Combien doit-elle mesurer sur le plan ?',btn:'Voir la réponse'},
+  {fig:()=>machine({a:'120 cm',b:'1,2 cm',lab:'÷ 100',na:'En vrai',nb:'Sur le plan'}),q:'Dans l\'autre sens, c\'est la machine à l\'envers : 120 ÷ 100 = <b>1,2 cm</b>. Lou dessine son armoire de 1,2 cm sur le plan.',
+   v:'À l\'échelle 1/100, les longueurs sur le plan et en vrai sont proportionnelles : le nombre magique est 100.'}
+],()=>{$('#mot').hidden=false;});
+
+/* ---------- activité 2 : le plan d'évacuation ---------- */
+stepper($('#act2'),[
+  {fig:()=>figEvac(),q:'Dans le couloir du collège, il y a un <b>plan d\'évacuation</b>. Regarde la case jaune : il est à l\'échelle <b>1/200</b>. Que veut dire « 1/200 » ?',btn:'Voir la réponse'},
+  {fig:()=>figEvac({hl:1}),q:'<b>1 cm</b> sur le plan représente <b>200 cm</b> en vrai, soit 2 m : le nombre magique est 200. Sur le plan, la cantine mesure <b>9 cm</b> de long. Et en vrai ?',btn:'Voir la réponse'},
+  {fig:()=>fleche({...P,h:[1,9],b:[200,{v:1800,n:1}],co:{lab:'× 200'}}),q:'9 × 200 = <b>1 800 cm</b>. En m, je divise par 100 : <b>18 m</b>. La vraie cantine mesure 18 m de long.',btn:'Comparer avec la chambre de Lou'},
+  {fig:()=>figCompare(0),q:'Voici la chambre de Lou, 3 m de large, dessinée à l\'échelle 1/100, puis à l\'échelle 1/200. À 1/200, combien mesure sa largeur sur le plan ?',btn:'Voir la réponse'},
+  {fig:()=>figCompare(1),q:'3 m = 300 cm, et 300 ÷ 200 = <b>1,5 cm</b>, au lieu de 3 cm à 1/100. Le dessin est <b>deux fois plus petit</b>.',
+   v:'Plus le nombre du bas est grand, plus le dessin est petit.'}
+],()=>{$('#retenir').hidden=false;});
+
+/* ---------- tableaux des exercices ---------- */
+function tables(id,L){
+  $(id).innerHTML=L.map(t=>`<div class="fig fl"><span class="cap">Tableau ${t.n}</span>${fleche({ref:0,...t})}${t.why?`<p class="s sol why">${t.why}</p>`:''}</div>`).join('');
+}
+const q=v=>({v,q:1});
+tables('#t1',[
+  {n:'A',...P,h:[1,4,6.5,0.8],b:[100,q(400),q(650),q(80)],co:{lab:'× 100',q:1},
+   why:'Du plan vers le vrai, je multiplie par 100 : 4 × 100 = 400 cm = 4 m ; 6,5 × 100 = 650 cm = 6,5 m ; 0,8 × 100 = 80 cm = 0,8 m.'},
+  {n:'B',...P,h:[1,q(3),q(1.5),q(12)],b:[100,300,150,1200],co:{lab:'÷ 100',up:1,q:1},
+   why:'Du vrai vers le plan, je divise par 100 : 300 ÷ 100 = 3 cm ; 150 ÷ 100 = 1,5 cm ; 1 200 ÷ 100 = 12 cm.'}
+]);
+tables('#t3',[
+  {n:'',L1:'En vrai|(en m)',L2:'Sur le cahier|(en carreaux)',h:[0.5,1,1.5,2,3,6.5,8],b:[1,q(2),q(3),q(4),q(6),q(13),q(16)],co:{lab:'× 2',q:1},
+   why:'1 m, c\'est 2 fois 50 cm : 2 carreaux. Le nombre magique est 2. La salle : 16 carreaux sur 13. Le tableau : 6 carreaux. Le bureau : 4 sur 2. La porte : 2. Une table : 3 sur 1.'}
+]);
+
+/* ---------- exercice 2 : la maison de Lou (même dessin que la demi-fiche, 4 px par mm) ---------- */
+(function(){
+  const k=4,hx=64,hy=56,X=v=>hx+v*k,Y=v=>hy+v*k;
+  let s=`<rect x="8" y="8" width="584" height="${Y(108)}" rx="8" fill="#eaf5e4" stroke="#9cc98a" stroke-width="2" stroke-dasharray="8 6"/>`;
+  s+=`<rect x="${X(0)}" y="${Y(0)}" width="${90*k}" height="${60*k}" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>`;
+  s+=`<path d="M${X(50)} ${Y(0)}V${Y(60)}M${X(0)} ${Y(35)}H${X(50)}M${X(30)} ${Y(35)}V${Y(60)}M${X(50)} ${Y(25)}H${X(90)}" stroke="var(--ink)" stroke-width="3" fill="none"/>`;
+  [['Salon',25,19],['Cuisine',70,10],['Chambre',15,46],['des parents',15,50.5],['Salle',40,46],['de bain',40,50.5],['Chambre',66,46],['de Lou',66,50.5]].forEach(([t,x,y])=>s+=T(X(x),Y(y),t,{w:700,s:15}));
+  s+=`<rect x="${X(4)}" y="${Y(70)}" width="${30*k}" height="${15*k}" fill="#d6ecfa" stroke="var(--ink)" stroke-width="3"/>`+T(X(19),Y(79),'Piscine',{w:700,s:15});
+  s+=cartouche(X(60),Y(95),'Échelle 1/200',X(98)-X(60));
+  const L=[['a',[0,-6,90,-6],'9 cm → 18 m'],['b',[-6,0,-6,60],'6 cm → 12 m'],['c',[50,18,90,18],'4 cm → 8 m'],['d',[82,25,82,60],'3,5 cm → 7 m'],['e',[4,90,34,90],'3 cm → 6 m']];
+  L.forEach(([l,[x1,y1,x2,y2],sol])=>{
+    s+=cote(X(x1),Y(y1),X(x2),Y(y2),l,{rond:1});
+    const mx=(X(x1)+X(x2))/2,my=(Y(y1)+Y(y2))/2,w=14+9*sol.length,[bx,by]=l==='d'?[mx-w-14,my-45]:[mx+20,my-13];
+    s+=`<g class="sol"><rect x="${bx}" y="${by}" width="${w}" height="26" rx="13" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/>`+T(bx+w/2,by+18,sol,{w:700,s:15,c:'var(--ok)',f:MF})+'</g>';
+  });
+  s+=`<g class="sol"><circle cx="${X(62)}" cy="${Y(80)}" r="${10*k}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${X(62)}" cy="${Y(80)}" r="3" fill="var(--ok)"/>`+T(X(62),Y(80)+5-18,'trampoline',{w:700,s:13,c:'var(--ok)'})+T(X(62),Y(80)+24,'2 cm',{w:800,s:15,c:'var(--ok)',f:MF})+'</g>';
+  $('[data-maison]').innerHTML=`<svg viewBox="0 0 600 ${Y(108)+16}" role="img" aria-label="Plan de la maison de Lou à l'échelle 1/200, avec cinq longueurs à mesurer, a à e">${s}</svg>`;
+})();
+
+/* ---------- exercice 3 : la salle sur le quadrillage ---------- */
+(function(){
+  const C=22,ox=12,oy=12,cols=22,rows=18,rx=3,ry=3;
+  const X=c=>ox+c*C,Y=r=>oy+r*C,R=(x,y)=>[X(rx+x),Y(ry+y)];
+  let s=`<rect x="${ox}" y="${oy}" width="${cols*C}" height="${rows*C}" fill="var(--paper)"/>`;
+  for(let i=0;i<=cols;i++)s+=`<line x1="${X(i)}" y1="${oy}" x2="${X(i)}" y2="${Y(rows)}" stroke="var(--grid)" stroke-width="1"/>`;
+  for(let j=0;j<=rows;j++)s+=`<line x1="${ox}" y1="${Y(j)}" x2="${X(cols)}" y2="${Y(j)}" stroke="var(--grid)" stroke-width="1"/>`;
+  /* légende */
+  const lx=X(cols)+16;
+  s+=`<rect x="${lx}" y="${oy+8}" width="${C}" height="${C}" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/>`+T(lx,oy+60,'1 carreau',{a:'start',w:700,s:15})+T(lx,oy+80,'= 50 cm',{a:'start',w:800,s:16,f:MF});
+  /* au départ : une table pour l'exemple */
+  const [ex,ey]=R(1,5);
+  s+=`<g class="q"><rect x="${ex}" y="${ey}" width="${3*C}" height="${C}" fill="var(--blue-bg)" stroke="var(--ink)" stroke-width="2.5"/>`+
+     T(ex+1.5*C,ey-10,'une table : 1,5 m = 3 carreaux',{w:700,s:14,c:'var(--blue)'})+
+     T(X(rx+8),Y(ry+9),'À toi de dessiner la salle !',{w:700,s:16,c:'var(--muted)'})+'</g>';
+  /* la correction */
+  let g='';
+  const [x0,y0]=R(0,0);
+  for(const c of [1,6,11])for(const r of [5,7,9,11]){const [x,y]=R(c,r);g+=`<rect x="${x}" y="${y}" width="${3*C}" height="${C}" fill="var(--blue-bg)" stroke="var(--ink)" stroke-width="2"/>`;}
+  {const [x,y]=R(6,1);g+=`<rect x="${x}" y="${y}" width="${4*C}" height="${2*C}" fill="#e6c79a" stroke="var(--ink)" stroke-width="2"/>`+T(x+2*C,y+C+5,'bureau',{w:700,s:14});}
+  g+=`<rect x="${x0}" y="${y0}" width="${16*C}" height="${13*C}" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
+  {const [x,y]=R(5,0);g+=`<line x1="${x}" y1="${y+3}" x2="${x+6*C}" y2="${y+3}" stroke="var(--ok)" stroke-width="8"/>`+T(x+3*C,y-8,'tableau : 6 carreaux',{w:700,s:14,c:'var(--ok)'});}
+  {const [x,y]=R(14,13);g+=`<line x1="${x}" y1="${y}" x2="${x+2*C}" y2="${y}" stroke="var(--paper)" stroke-width="7"/><path d="M${x} ${y}V${y-2*C}A${2*C} ${2*C} 0 0 1 ${x+2*C} ${y}" fill="none" stroke="var(--muted)" stroke-width="2"/>`+T(x+C,y+20,'porte',{w:700,s:14,c:'var(--muted)'});}
+  for(const [a,b] of [[3,6],[8,11]]){const [x,y1]=R(0,a),[,y2]=R(0,b);g+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--paper)" stroke-width="6"/><path d="M${x-3} ${y1}V${y2}M${x+3} ${y1}V${y2}" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  g+=T(x0+8*C,Y(ry+13)+42,'8 m = 16 carreaux',{w:800,s:15,c:'var(--ko)',f:MF});
+  g+=T(x0-14,y0+6.5*C,'6,5 m = 13 carreaux',{w:800,s:15,c:'var(--ko)',f:MF,r:-90});
+  s+=`<g class="sol">${g}</g>`;
+  $('[data-salle]').innerHTML=`<svg viewBox="0 0 ${lx+110} ${Y(rows)+14}" role="img" aria-label="La salle de classe dessinée sur un quadrillage, 1 carreau pour 50 cm">${s}</svg>`;
+})();
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch7 */:root:root:root{--bg:#f4fbfc;--grid:#cbe7ec;--line:#b0d8df}</style>

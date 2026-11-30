@@ -179,6 +179,13 @@
       '<path class="s-i" d="M13 27C13 13 33 13 34 23M38 23C39 13 59 13 59 27" fill="none" stroke-width="2.4"/>' +
       '<path class="f-i" d="M30.5 21.5H37.5L34 27ZM55.5 22.5H62.5L59 28Z"/>' +
       lab(23, 10, '÷', 11) + lab(49, 10, '×', 11)),
+    "6e-ch7-s5": svg( // plans et échelles : un plan vu de dessus, une règle posée dessous
+      '<rect class="f-b s-i" x="6" y="6" width="60" height="40" stroke-width="3"/>' +
+      '<rect class="f-c" x="7.5" y="7.5" width="30.5" height="20.5"/>' +
+      '<path class="s-i" d="M38 6V46M6 28H38" fill="none" stroke-width="2.4"/>' +
+      lab(51, 26, '1/200', 8.5) +
+      '<rect class="f-s s-i" x="4" y="53" width="64" height="13" rx="2" stroke-width="2.2"/>' +
+      '<path class="s-i" d="M10 53v6M16 53v3.5M22 53v6M28 53v3.5M34 53v6M40 53v3.5M46 53v6M52 53v3.5M58 53v6M64 53v3.5" fill="none" stroke-width="1.5"/>'),
     // 6e ch.6 : Quotients
     "6e-ch6-s1": svg( // le quotient, un nombre à trouver : une tablette à partager, et ce que reçoit chacun ?
       '<rect class="f-c" x="6" y="10" width="60" height="34"/>' +
