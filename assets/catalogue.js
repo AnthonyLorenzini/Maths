@@ -107,6 +107,9 @@ window.SITE = {
         ,{ chapitre: "6e-ch5", etiquette: "Chapitre 5 · Petit test", titre: "Petit test — Le tour d'un cercle",
           resume: "Deux périmètres de cercle, l'un avec le rayon, l'autre avec le diamètre. Touche π, arrondi au centième. 8 min, sur 4.", ajout: "2026-11-10",
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch5-petit-test-cercle-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch5-petit-test-cercle-corrige-A-et-B.pdf" } ] }
+        ,{ chapitre: "6e-ch7", etiquette: "Chapitre 7 · Petit test", titre: "Petit test — Proportionnalité", prive: true,
+          resume: "Proportionnel ou pas ?, le nombre magique, les flèches et le retour à l'unité : un exercice par compétence. 10 min, sans calculatrice, sur 4.", ajout: "2026-11-30",
+          versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch7-petit-test-proportionnalite-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch7-petit-test-proportionnalite-corrige-A-et-B.pdf" } ] }
         ,{ etiquette: "Chapitres 5 et 6", titre: "Évaluation — Cercle et disque & Quotients", prive: true,
           resume: "Recto sans calculatrice (quotients), verso avec calculatrice (division, cercle, périmètres). 50 min, sur 20.", ajout: "2026-11-30",
           versions: [ { nom: "", sujet: "evaluations/6e/6e-ch5-6-sujet.pdf", corrige: "evaluations/6e/6e-ch5-6-corrige.pdf" } ] }
@@ -734,6 +737,22 @@ window.SITE = {
               ],
               exemple: "Plan à l'échelle 1/200 : la cantine mesure 9 cm sur le plan, donc 9 × 200 = 1 800 cm = 18 m en vrai. Un trampoline de 4 m = 400 cm mesure 400 ÷ 200 = 2 cm sur le plan.",
               savoir: "utiliser l'échelle d'un plan pour calculer une longueur réelle ou une longueur sur le plan."
+            },
+            {
+              titre: "Le grand marché de Noël", duree: "50 min",
+              contenu: [
+                "Petit test A/B (10 min, seul, sans calculatrice) : quatre exercices sur les séances 1 à 4, un par compétence (proportionnel ou pas ?, le nombre magique, les flèches, le retour à l'unité), sur 4. Sujets et corrigé dans l'onglet Évaluations ; correction projetée sur la page.",
+                "Le grand marché de Noël (35 min, par équipes, ardoises) : huit chalets (marrons chauds, pain d'épices, chocolat chaud, photo avec le Père Noël, guirlandes, plan du marché à 1/200, boules de Noël, petit train). À chaque chalet, chaque équipe écrit sa réponse et son calcul ; pas de course : on montre les ardoises ensemble à la fin du chrono (2 à 4 min). +1 point pour une réponse juste, +1 pour une 2e méthode juste. L'élève tiré au sort explique la méthode de son équipe.",
+                "Bilan (5 min) : pour chaque chalet, les méthodes ont été comparées ; on retient qu'on choisit son chemin et qu'une 2e méthode permet de vérifier."
+              ],
+              ressources: ["6e-ch7-s6"],
+              retenir: [
+                "Face à un problème, je commence par les **deux grandeurs**, puis je vérifie que la situation est **proportionnelle**.",
+                "Je choisis mon chemin : les **flèches**, le **coefficient** ou le **retour à l'unité**. Ils donnent tous la même réponse.",
+                "Une **2e méthode** me permet de **vérifier** ma réponse."
+              ],
+              exemple: "4 chocolats chauds coûtent 7 €. Pour 10 : 2 chocolats coûtent 7 ÷ 2 = 3,50 €, et 10 = 4 + 4 + 2, donc 7 + 7 + 3,50 = 17,50 €. Vérification : 1 chocolat coûte 7 ÷ 4 = 1,75 €, et 1,75 × 10 = 17,50 €.",
+              savoir: "résoudre un problème de proportionnalité de deux façons différentes."
             }
           ],
           ressources: [
@@ -741,7 +760,8 @@ window.SITE = {
             { id: "6e-ch7-s2", type: "exos", titre: "Séance 2 — Le nombre magique", resume: "La machine à œufs « × 6 » et la machine à l'envers, puis 4 kg de clémentines à 10 € : le nombre magique caché, 10 ÷ 4 = 2,5. Le coefficient de proportionnalité, des tableaux à compléter dans les deux sens, l'erreur d'Emma, un défi et le mini-jeu à deux « La machine cachée ». Avec corrections.", ajout: "2026-11-30" },
             { id: "6e-ch7-s3", type: "exos", titre: "Séance 3 — Quand le coefficient ne marche pas", resume: "Une recette de cookies pour 6 personnes avec 250 g de sucre : le nombre magique 250 ÷ 6 = 41,666… ne tombe pas juste. On passe d'une colonne à l'autre avec des flèches (× 2, × 3, ÷ 2) et en additionnant deux colonnes. L'erreur d'Hugo, des tableaux à compléter, trois problèmes, qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
             { id: "6e-ch7-s4", type: "exos", titre: "Séance 4 — Le retour à l'unité", resume: "Un sac de 5 kg de pommes de terre à 7 € : combien pour 13 kg ? Aucune flèche ne marche, on passe par 1 kg. Puis 8 croissants à 6 € : trois chemins (flèches, coefficient, retour à l'unité) pour la même réponse. Tableaux, problèmes où choisir son chemin, le mini-jeu seul « Le meilleur prix », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
-            { id: "6e-ch7-s5", type: "exos", titre: "Séance 5 — Plans et échelles", resume: "Le plan de la chambre de Lou à l'échelle 1/100 : 1 cm sur le plan représente 100 cm en vrai. Puis le plan d'évacuation du collège à 1/200 (la cantine, 9 cm → 18 m). Des tableaux dans les deux sens, la maison de Lou à mesurer sur une demi-fiche, la salle de classe à dessiner avec « 1 carreau = 50 cm », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" }
+            { id: "6e-ch7-s5", type: "exos", titre: "Séance 5 — Plans et échelles", resume: "Le plan de la chambre de Lou à l'échelle 1/100 : 1 cm sur le plan représente 100 cm en vrai. Puis le plan d'évacuation du collège à 1/200 (la cantine, 9 cm → 18 m). Des tableaux dans les deux sens, la maison de Lou à mesurer sur une demi-fiche, la salle de classe à dessiner avec « 1 carreau = 50 cm », qui a raison ? et un défi. Avec corrections.", ajout: "2026-11-30" },
+            { id: "6e-ch7-s6", type: "jeu", titre: "Séance 6 — Le grand marché de Noël", resume: "Un petit test A/B de 10 minutes sur les séances 1 à 4, puis le jeu par équipes : huit chalets du marché de Noël (marrons, chocolat chaud, photo avec le Père Noël, plan à 1/200…). Réponses écrites sur l'ardoise, sans course de vitesse, +1 point pour une 2e méthode juste. Avec corrections.", ajout: "2026-11-30" }
           ]
         },
         {

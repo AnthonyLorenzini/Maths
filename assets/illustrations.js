@@ -186,6 +186,13 @@
       lab(51, 26, '1/200', 8.5) +
       '<rect class="f-s s-i" x="4" y="53" width="64" height="13" rx="2" stroke-width="2.2"/>' +
       '<path class="s-i" d="M10 53v6M16 53v3.5M22 53v6M28 53v3.5M34 53v6M40 53v3.5M46 53v6M52 53v3.5M58 53v6M64 53v3.5" fill="none" stroke-width="1.5"/>'),
+    "6e-ch7-s6": svg( // le grand marché de Noël : un chalet au toit enneigé et une étiquette prix
+      '<rect class="f-c s-i" x="14" y="30" width="44" height="34" stroke-width="3"/>' +
+      '<path class="f-s s-i" d="M6 32L36 8L66 32Z" stroke-width="3"/>' +
+      '<circle class="f-b s-i" cx="20" cy="33" r="2.2" stroke-width="1.2"/><circle class="f-b s-i" cx="36" cy="33" r="2.2" stroke-width="1.2"/><circle class="f-b s-i" cx="52" cy="33" r="2.2" stroke-width="1.2"/>' +
+      '<rect class="f-b s-i" x="22" y="38" width="28" height="16" stroke-width="2.4"/>' +
+      '<rect class="f-i" x="18" y="54" width="36" height="4"/>' +
+      lab(36, 46.5, '€', 11)),
     // 6e ch.6 : Quotients
     "6e-ch6-s1": svg( // le quotient, un nombre à trouver : une tablette à partager, et ce que reçoit chacun ?
       '<rect class="f-c" x="6" y="10" width="60" height="34"/>' +
