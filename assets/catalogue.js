@@ -107,6 +107,9 @@ window.SITE = {
         ,{ chapitre: "6e-ch5", etiquette: "Chapitre 5 · Petit test", titre: "Petit test — Le tour d'un cercle",
           resume: "Deux périmètres de cercle, l'un avec le rayon, l'autre avec le diamètre. Touche π, arrondi au centième. 8 min, sur 4.", ajout: "2026-11-10",
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch5-petit-test-cercle-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch5-petit-test-cercle-corrige-A-et-B.pdf" } ] }
+        ,{ etiquette: "Chapitres 5 et 6", titre: "Évaluation — Cercle et disque & Quotients", prive: true,
+          resume: "Recto sans calculatrice (quotients), verso avec calculatrice (division, cercle, périmètres). 50 min, sur 20.", ajout: "2026-11-30",
+          versions: [ { nom: "", sujet: "evaluations/6e/6e-ch5-6-sujet.pdf", corrige: "evaluations/6e/6e-ch5-6-corrige.pdf" } ] }
       ],
       chapitres: [
         {
