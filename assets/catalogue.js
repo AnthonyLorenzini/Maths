@@ -113,7 +113,7 @@ window.SITE = {
         ,{ chapitre: "6e-ch7", etiquette: "Chapitre 7 · Petit test", titre: "Petit test — Proportionnalité", prive: true,
           resume: "Proportionnel ou pas ?, le nombre magique, les flèches et le retour à l'unité : un exercice par compétence. 10 min, sans calculatrice, sur 4.", ajout: "2026-11-30",
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch7-petit-test-proportionnalite-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch7-petit-test-proportionnalite-corrige-A-et-B.pdf" } ] }
-        ,{ etiquette: "Chapitres 5 et 6", titre: "Évaluation — Cercle et disque & Quotients", prive: true,
+        ,{ etiquette: "Chapitres 5 et 6", titre: "Évaluation — Cercle et disque & Quotients",
           resume: "Recto sans calculatrice (quotients), verso avec calculatrice (division, cercle, périmètres). 50 min, sur 20.", ajout: "2026-11-30",
           versions: [ { nom: "", sujet: "evaluations/6e/6e-ch5-6-sujet.pdf", corrige: "evaluations/6e/6e-ch5-6-corrige.pdf" } ] }
       ],
