@@ -803,11 +803,31 @@ window.SITE = {
               ],
               exemple: "Trois demi-droites partent de A et passent par B, C et D : il y a trois angles de sommet A, BAC, CAD et le grand BAD. Le nom « l'angle A » ne suffit pas.",
               savoir: "nommer un angle avec trois lettres, et repérer plusieurs angles qui ont le même sommet."
+            },
+            {
+              titre: "Aigu, droit, obtus, plat", duree: "50 min",
+              contenu: [
+                "Le coin de l'équerre (12 min, projeté, pas à pas) : le coin de l'équerre est un angle droit, il sert d'étalon. Pour chaque angle, les élèves disent s'il est moins ouvert, pareil ou plus ouvert que le coin, puis on pose l'équerre : le côté reste dedans (aigu), suit le bord (droit), dépasse (obtus), ou les deux côtés forment une droite (plat, deux coins d'équerre). Chaque angle se range dans sa famille. Puis quatre angles « à toi » sur l'ardoise, avec des pièges : 82° qui a l'air droit, un angle droit penché, 100°, 160° presque plat.",
+                "Exercice 1 (12 min, demi-fiche à coller, équerre) : huit angles à classer à l'équerre et à coder ; pièges : deux angles à 84° et 97° qui ont l'air droits, un angle droit penché à 45°, un angle obtus presque plat.",
+                "Exercice 2 (10 min, cahier, équerre) : je trace, je nomme ; un angle droit xOy codé, un angle aigu ABC, un angle obtus DEF, un angle plat RST (la lettre du milieu est le sommet).",
+                "Exercice 3 (8 min, cahier) : vrai ou faux ? (obtus plus ouvert que droit ; allonger les côtés ne change pas l'angle ; un angle droit peut être penché ; deux angles droits côte à côte font un angle plat). Pour les rapides : le défi du quadrilatère ABCD (nommer ses quatre angles et donner leur famille)."
+              ],
+              ressources: ["6e-ch8-s3"],
+              retenir: [
+                "Pour comparer un angle à un angle droit, je pose le **coin de mon équerre** sur le sommet, un bord le long d'un côté.",
+                "Un angle **aigu** est moins ouvert qu'un angle droit.",
+                "Un angle **droit** a l'ouverture du coin de l'équerre. Je le code par un **petit carré**.",
+                "Un angle **obtus** est plus ouvert qu'un angle droit, mais moins qu'un angle plat.",
+                "Un angle **plat** a ses deux côtés qui forment une droite : il vaut deux angles droits."
+              ],
+              exemple: "Un angle peut avoir l'air droit sans l'être : avec l'équerre, si le côté laisse un petit espace, il est aigu ; s'il dépasse, il est obtus. Et un angle droit penché reste droit.",
+              savoir: "reconnaître et tracer un angle aigu, droit, obtus ou plat avec l'équerre, et coder un angle droit."
             }
           ],
           ressources: [
             { id: "6e-ch8-s1", type: "exos", titre: "Séance 1 — C'est quoi, un angle ?", resume: "Une porte qui s'ouvre vue de dessus, des ciseaux et une horloge : un point et deux traits droits. Le sommet, les côtés et le petit arc. Angle ou pas ? (six figures), Nino et le papier calque (la taille d'un angle, c'est son ouverture), quatre angles à ranger, les angles autour de nous (ordinateur, compas, pizza, bras plié) et un défi. Avec corrections.", ajout: "2026-12-01" },
-            { id: "6e-ch8-s2", type: "exos", titre: "Séance 2 — Nommer un angle", resume: "Trois angles au même sommet A : « l'angle A » ne suffit pas. On lit trois lettres et l'angle s'allume ; la lettre du milieu est le sommet, et BAC = CAB. Le jeu par équipes « La chasse aux angles » (nomme-le sur l'ardoise, colorie-le au tableau en cliquant sur ses deux côtés), puis la maison, je lis je trace, qui a raison ? et le défi des six angles. Avec corrections.", ajout: "2026-12-01" }
+            { id: "6e-ch8-s2", type: "exos", titre: "Séance 2 — Nommer un angle", resume: "Trois angles au même sommet A : « l'angle A » ne suffit pas. On lit trois lettres et l'angle s'allume ; la lettre du milieu est le sommet, et BAC = CAB. Le jeu par équipes « La chasse aux angles » (nomme-le sur l'ardoise, colorie-le au tableau en cliquant sur ses deux côtés), puis la maison, je lis je trace, qui a raison ? et le défi des six angles. Avec corrections.", ajout: "2026-12-01" },
+            { id: "6e-ch8-s3", type: "exos", titre: "Séance 3 — Aigu, droit, obtus, plat", resume: "Le coin de l'équerre comme étalon : on pose l'équerre et chaque angle se range dans sa famille, aigu, droit, obtus ou plat, avec des pièges (un angle qui a l'air droit, un angle droit penché). Huit angles à classer sur une demi-fiche, je trace et je nomme, vrai ou faux ? et le défi du quadrilatère. Avec corrections.", ajout: "2026-12-01" }
           ]
         },
         {

@@ -165,6 +165,12 @@
       '<path class="f-c" d="M12 64L40 64A28 28 0 0 0 37.7 52.9Z"/>' +
       '<path class="s-i" d="M12 64H66M12 64L56 45" fill="none" stroke-width="3" stroke-linecap="round"/>' +
       '<circle class="f-s s-i" cx="12" cy="64" r="4" stroke-width="2.2"/>'),
+    "6e-ch8-s3": svg( // aigu, droit, obtus, plat : l'équerre posée sur le sommet, le côté de l'angle obtus dépasse
+      '<path class="f-c" d="M26 58L46 58A20 20 0 0 0 16 40.7Z"/>' +
+      '<path class="f-b s-i" d="M26 58H56L26 18Z M31 53H44L31 35.7Z" fill-rule="evenodd" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path class="s-i" d="M26 51H33V58" fill="none" stroke-width="2"/>' +
+      '<path class="s-i" d="M26 58H68M26 58L6 23.4" fill="none" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<circle class="f-s s-i" cx="26" cy="58" r="4.5" stroke-width="2.2"/>'),
     // 6e ch.7 : Proportionnalité
     "6e-ch7-s1": svg( // proportionnel… ou pas ? une balance : « × 2 » et « × 2 » sont-ils égaux ?
       '<line class="s-i" x1="36" y1="14" x2="36" y2="62" stroke-width="3.2"/>' +

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 3 — Aigu, droit, obtus, plat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<script>
+window.L4=(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* nombre en écriture française, sans zéros inutiles (dp = nb max de décimales) */
+const fmt=(x,dp=3)=>{let s=(Math.round(x*10**dp)/10**dp).toFixed(dp);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');const [a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'');};
+const fmt2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',');
+/* lecture d'une réponse : "3,5" "3.5" "35/100" "35 %" "1 + 3/10" ; NaN si illisible */
+function parse(v){
+  if(v==null)return NaN;v=String(v).trim().replace(/\s+/g,'').replace(/%$/,'');
+  if(!v)return NaN;
+  if(v.includes('+'))return v.split('+').reduce((s,p)=>s+parse(p),0);
+  const m=v.match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if(m){const d=+m[2].replace(',','.');return d?(+m[1].replace(',','.'))/d:NaN;}
+  if(!/^-?\d+(?:[.,]\d+)?$/.test(v)&&!/^-?[.,]\d+$/.test(v))return NaN;
+  return +v.replace(',','.');
+}
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const store={get(k,d){try{const v=localStorage.getItem('l4.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('l4.'+k,JSON.stringify(v));}catch(e){}}};
+/* onglets simples : <nav class="tabs"><button data-tab="x"> + éléments [data-pane="x"] */
+function tabs(nav,onChange){
+  nav.setAttribute('role','tablist');
+  const go=t=>{$$('[data-tab]',nav).forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.tab===t);});
+    $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);onChange&&onChange(t);};
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+  return go;
+}
+/* contrôle segmenté : boutons [data-v] */
+function seg(el,onChange,init){
+  const set=v=>{$$('[data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));onChange&&onChange(v);};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)set(b.dataset.v);});
+  if(init!=null)set(init);return set;
+}
+/* ---- trois équipes : bleu, magenta, turquoise, tirage au sort d'un élève ---- */
+const TEAMS=['Bleus','Magentas','Turquoises'];
+function Teams(el,opt={}){
+  let size=store.get('teamSize',9);
+  const T=TEAMS.map((n,i)=>({i,name:n,score:0,pool:[],who:null}));
+  let turn=null;
+  el.classList.add('teams');if(opt.compact)el.classList.add('compact');
+  el.innerHTML=T.map(t=>`<section class="team t${t.i}" data-team="${t.i}">
+    <div class="th"><span class="tn">${t.name}</span><span class="ts" aria-label="score">0</span></div>
+    <div class="tb"><div class="draw"><button type="button" data-drawbtn>${opt.compact?'Tirer':'Tirer un élève'}</button><span class="who" aria-live="polite"></span></div>
+    <div class="slot"></div><div class="res" aria-live="polite"></div></div></section>`).join('');
+  const box=i=>el.querySelector(`[data-team="${i}"]`);
+  function refill(t){t.pool=shuffle(Array.from({length:size},(_,k)=>k+1));}
+  function draw(i){
+    const t=T[i];if(!t.pool.length)refill(t);
+    const n=t.pool.pop(),w=box(i).querySelector('.who');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){w.textContent='n°'+n;return;}
+    let k=0;const iv=setInterval(()=>{w.textContent='n°'+rnd(1,size);if(++k>9){clearInterval(iv);w.textContent='n°'+n;}},55);
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-drawbtn]');if(b)draw(+b.closest('[data-team]').dataset.team);});
+  const api={
+    slot:i=>box(i).querySelector('.slot'),
+    res(i,txt,ok){const r=box(i).querySelector('.res');r.textContent=txt||'';r.className='res'+(ok===true?' ok':ok===false?' ko':'');},
+    add(i,p=1){T[i].score+=p;box(i).querySelector('.ts').textContent=T[i].score;if(p>0){const b=box(i);b.classList.remove('win');void b.offsetWidth;b.classList.add('win');}},
+    setTurn(i){turn=i;T.forEach(t=>box(t.i).classList.toggle('turn',t.i===i));},
+    nextTurn(){api.setTurn(turn==null?0:(turn+1)%3);return turn;},
+    get turn(){return turn;},
+    scores:()=>T.map(t=>t.score),
+    reset(){T.forEach(t=>{t.score=0;box(t.i).querySelector('.ts').textContent=0;api.res(t.i,'');});},
+    clearWho(){T.forEach(t=>box(t.i).querySelector('.who').textContent='');},
+    name:i=>T[i].name,
+    settings(container){
+      container.innerHTML=`<label class="settings">Élèves par équipe <input type="number" id="teamsize" min="2" max="15" value="${size}"></label>`;
+      container.querySelector('input').addEventListener('change',e=>{size=Math.max(2,Math.min(15,+e.target.value||9));store.set('teamSize',size);T.forEach(refill);});
+    }
+  };
+  T.forEach(refill);
+  return api;
+}
+/* petit carré dessiné en SVG : n parts coloriées sur u (10 = bandes, 100 = quadrillage), plusieurs carrés si besoin */
+function squaresSVG(t,u,size=60){
+  const n=Math.max(1,Math.ceil(t/u)),gap=6,W=n*size+(n-1)*gap;
+  let s=`<svg viewBox="-1 -1 ${W+2} ${size+2}" width="${W+2}" height="${size+2}" role="img" aria-label="carré colorié">`;
+  for(let k=0;k<n;k++){const x0=k*(size+gap);
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="var(--paper)"/>`;
+    const c=size/10;
+    for(let j=0;j<u;j++){const idx=k*u+j;if(idx>=t)break;
+      if(u===10)s+=`<rect x="${x0}" y="${j*c}" width="${size}" height="${c}" fill="var(--fill)"/>`;
+      else s+=`<rect x="${x0+(j%10)*c}" y="${Math.floor(j/10)*c}" width="${c}" height="${c}" fill="var(--fill)"/>`;}
+    for(let j=1;j<10;j++){s+=`<line x1="${x0}" x2="${x0+size}" y1="${j*c}" y2="${j*c}" stroke="var(--grid)" stroke-width="1"/>`;
+      if(u===100)s+=`<line y1="0" y2="${size}" x1="${x0+j*c}" x2="${x0+j*c}" stroke="var(--grid)" stroke-width="1"/>`;}
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  return s+'</svg>';
+}
+return {$,$$,f,rnd,pick,shuffle,fmt,fmt2,parse,same,store,tabs,seg,Teams,squaresSVG};
+})();
+</script>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.8 séance 3 : aigu, droit, obtus, plat ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.obj{margin:0;max-width:75ch;color:var(--muted);font-size:.95rem}
+.obj b{color:var(--ink)}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.ang{display:inline-block;position:relative;font:italic 700 1em/1 var(--f-text);padding:.46em .1em 0;letter-spacing:.05em;white-space:nowrap}
+.ang::before{content:"";position:absolute;left:.08em;right:.02em;top:.04em;height:.36em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M5 19L52 4L95 19' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M5 19L52 4L95 19' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ang .som{color:var(--amber-text)}
+/* couleurs des quatre familles */
+.c-aigu{--fc:var(--teal);--fb:var(--teal-bg)}.c-droit{--fc:var(--amber-ink);--fb:var(--fill-2)}
+.c-obtus{--fc:var(--magenta);--fb:var(--magenta-bg)}.c-plat{--fc:var(--blue);--fb:var(--blue-bg)}
+/* activité : le coin de l'équerre */
+.fig.large svg{max-width:760px}
+.mot{margin:0;font:800 clamp(2rem,7vw,3rem)/1 var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--fc);min-height:1em}
+.mot:empty{display:none}
+.mot.pop{animation:pop .45s}
+svg .pose{animation:pose .8s cubic-bezier(.2,.8,.3,1) both}
+svg .pose2{animation:pose2 .8s .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes pose{from{opacity:0;transform:translate(70px,-60px)}}
+@keyframes pose2{from{opacity:0;transform:translate(-70px,-60px)}}
+svg .app{animation:app .5s both}
+@keyframes app{from{opacity:0}}
+.familles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.familles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fam{border:2px dashed var(--line);border-radius:10px;background:var(--panel);padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-height:110px}
+.fam .fn{font:800 1.25rem var(--f-title);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fam .fd{font-size:.85rem;line-height:1.3;color:var(--muted)}
+.fam.on{border-style:solid;border-color:var(--fc);background:var(--fb)}
+.fam.on .fn{color:var(--fc)}
+.fam.on .fd{color:var(--ink)}
+.fam .vg{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.fam .vg svg{width:56px;height:40px;background:var(--panel);border-radius:6px;animation:app .5s both}
+/* à retenir : quatre cartes */
+.cartes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1000px}
+@media (max-width:760px){.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carte{border:2px solid var(--fc);background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.carte h3{margin:0;background:var(--fb);color:var(--fc);font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.06em;padding:5px 10px}
+.carte svg{display:block;width:100%;height:auto;padding:4px 8px 0}
+.carte p{margin:0;padding:4px 10px 10px;font-size:.95rem;line-height:1.35}
+/* exercices */
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dl .hint{max-width:46ch}
+.fiche svg{max-width:860px}
+.fig.petit svg{max-width:440px}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.qs .q{font:700 1.15rem var(--f-num);color:var(--amber-ink);margin-left:.3em}
+.qs .sol{display:inline!important}
+.ex.show .qs .q{display:none}
+.qs blockquote{margin:0;display:inline;font-weight:600}
+.aide{font-size:.9rem;color:var(--muted);margin:0;max-width:70ch}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Aigu, droit, <span>obtus, plat</span></h1>
+    <p class="sub">Chapitre 8, séance 3</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ : LE COIN DE L'ÉQUERRE ================= -->
+  <section class="ex" id="act">
+    <div class="ex-h"><h2>Activité <small>le coin de l'équerre</small></h2></div>
+    <p class="obj"><b>Objectif :</b> trier les angles en quatre familles, en les comparant au coin de l'équerre.</p>
+    <p class="consigne">① Observe l'angle. ② Réponds : moins ouvert, pareil, ou plus ouvert que le coin de l'équerre ? ③ Pose l'équerre pour vérifier.</p>
+    <div class="fig large" data-fig></div>
+    <p class="mot" data-mot aria-live="polite"></p>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+    <div class="familles" data-familles>
+      <div class="fam c-aigu" data-f="aigu"><span class="fn">?</span><span class="fd"></span><div class="vg"></div></div>
+      <div class="fam c-droit" data-f="droit"><span class="fn">?</span><span class="fd"></span><div class="vg"></div></div>
+      <div class="fam c-obtus" data-f="obtus"><span class="fn">?</span><span class="fd"></span><div class="vg"></div></div>
+      <div class="fam c-plat" data-f="plat"><span class="fn">?</span><span class="fd"></span><div class="vg"></div></div>
+    </div>
+  </section>
+
+  <section class="ex" id="retenir" hidden>
+    <div class="ex-h"><h2>À retenir</h2></div>
+    <p class="regle">Pour comparer un angle à un <span class="gl" data-t="angle-droit">angle droit</span>, je pose le coin de mon <span class="gl" data-t="equerre">équerre</span> sur le <span class="gl" data-t="sommet">sommet</span>, un bord le long d'un <span class="gl" data-t="cote-angle">côté</span>.</p>
+    <div class="cartes">
+      <div class="carte c-aigu"><h3><span class="gl" data-t="angle-aigu">Aigu</span></h3><div data-carte="aigu"></div><p>Moins ouvert qu'un angle droit : le côté reste dans l'équerre.</p></div>
+      <div class="carte c-droit"><h3><span class="gl" data-t="angle-droit">Droit</span></h3><div data-carte="droit"></div><p>Pile le coin de l'équerre. Je le code par un <b>petit carré</b>.</p></div>
+      <div class="carte c-obtus"><h3><span class="gl" data-t="angle-obtus">Obtus</span></h3><div data-carte="obtus"></div><p>Plus ouvert qu'un angle droit, mais moins qu'un angle plat.</p></div>
+      <div class="carte c-plat"><h3><span class="gl" data-t="angle-plat">Plat</span></h3><div data-carte="plat"></div><p>Ses deux côtés forment une <b>droite</b>. Il vaut deux angles droits.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 1 : LA DEMI-FICHE ================= -->
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>huit angles à l'équerre</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> reconnaître la famille d'un angle avec l'équerre, même quand l'œil se trompe.</p>
+    <p class="consigne">Colle la demi-fiche dans ton cahier. Pour chaque angle :<br>① pose le coin de ton <span class="gl" data-t="equerre">équerre</span> sur le sommet, un bord le long d'un côté ; ② écris aigu, droit, obtus ou plat ; ③ code les angles droits avec un petit carré.</p>
+    <div class="dl"><a class="btn main" href="../../fiches/6e/6e-ch8-s3-demi-fiche.pdf" target="_blank" rel="noopener">Demi-fiche (PDF)</a><p class="hint">Une feuille A4 = deux demi-fiches à couper.</p></div>
+    <div class="fig fiche" id="f1"></div>
+    <p class="s sol" style="margin:0;max-width:75ch">Les pièges : le ④ et le ⑥ ressemblent à des angles droits, mais l'équerre montre un petit espace. Le ⑦ est droit, même penché. Le ⑧ est presque plat… mais il est obtus.</p>
+  </section>
+
+  <!-- ================= EXERCICE 2 : JE TRACE ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>je trace, je nomme</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> tracer un angle de chaque famille avec l'équerre.</p>
+    <p class="consigne">Dans ton cahier, avec ton équerre, trace et nomme :</p>
+    <ol class="qs">
+      <li>un angle droit <span class="ang">x<span class="som">O</span>y</span>, codé par un petit carré ;</li>
+      <li>un angle aigu <span class="ang">A<span class="som">B</span>C</span> ;</li>
+      <li>un angle obtus <span class="ang">D<span class="som">E</span>F</span> ;</li>
+      <li>un angle plat <span class="ang">R<span class="som">S</span>T</span>.</li>
+    </ol>
+    <p class="aide">Aide : pour l'angle droit, trace le long des deux bords du coin de l'équerre. Le sommet, c'est la lettre du milieu.</p>
+    <div class="fig sol" id="f2"></div>
+  </section>
+
+  <!-- ================= EXERCICE 3 : VRAI OU FAUX ================= -->
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>vrai ou faux ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> vérifier que j'ai bien compris les quatre familles.</p>
+    <p class="consigne">① Écris vrai ou faux. ② Si c'est faux, explique avec une phrase ou un dessin.</p>
+    <ol class="qs" id="l3"></ol>
+  </section>
+
+  <!-- ================= DÉFI ================= -->
+  <section class="ex" id="defi">
+    <div class="ex-h"><h2>Défi <small>le quadrilatère</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les petits carrés codent des angles droits.<br>① Écris le nom des quatre angles du quadrilatère ABCD. ② Donne la famille de chacun.</p>
+    <div class="duo">
+      <div class="fig petit" id="f4"></div>
+      <ul class="qs sol" id="l4" style="list-style:none;padding-left:0"></ul>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+const {$,$$}=L4;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}"${o.i?' font-style="italic"':''}>${t}</text>`;
+const r1=v=>Math.round(v*10)/10;
+const rad=d=>d*Math.PI/180;
+const P=(c,r,a)=>[r1(c[0]+r*Math.cos(rad(a))),r1(c[1]-r*Math.sin(rad(a)))];
+const L=(p,q,o={})=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o.c||'var(--ink)'}" stroke-width="${o.w||3}" stroke-linecap="round"${o.d?` stroke-dasharray="${o.d}"`:''}/>`;
+const croix=p=>`<path d="M${p[0]-5} ${p[1]-5}L${p[0]+5} ${p[1]+5}M${p[0]-5} ${p[1]+5}L${p[0]+5} ${p[1]-5}" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+const nom=s=>`<span class="ang">${s[0]}<span class="som">${s[1]}</span>${s[2]}</span>`;
+
+/* ---------- les quatre familles ---------- */
+const FAM={aigu:{f:'#bfeee8',c:'var(--teal)',n:'aigu'},droit:{f:'var(--fill)',c:'var(--amber-ink)',n:'droit'},
+           obtus:{f:'#ffc9e6',c:'var(--magenta)',n:'obtus'},plat:{f:'#c9dbff',c:'var(--blue)',n:'plat'}};
+const NEUTRE={f:'#eceef5',c:'var(--muted)'};
+const famille=a=>a<89.5?'aigu':a<90.5?'droit':a<179.5?'obtus':'plat';
+const DEF={aigu:'Moins ouvert que le coin de l\'équerre.',droit:'Pile le coin de l\'équerre.',obtus:'Plus ouvert que l\'équerre, mais pas plat.',plat:'Ses deux côtés forment une droite.'};
+
+/* un angle : sommet V, premier côté dans la direction d1 (en degrés), ouverture a, côtés de longueur R */
+function marque(V,d1,a,st,r){
+  if(Math.abs(a-90)<.5){const k=r*.55,p=P(V,k,d1),q=P(V,k,d1+90),m=[r1(p[0]+q[0]-V[0]),r1(p[1]+q[1]-V[1])];
+    return `<path d="M${V[0]} ${V[1]}L${p[0]} ${p[1]}L${m[0]} ${m[1]}L${q[0]} ${q[1]}Z" fill="${st.f}" stroke="${st.c}" stroke-width="${st.w||3}" stroke-linejoin="round"/>`;}
+  const p1=P(V,r,d1),p2=P(V,r,d1+a),g=a>180?1:0;
+  return `<path d="M${V[0]} ${V[1]}L${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}Z" fill="${st.f}" stroke="none"/>`+
+         `<path d="M${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}" fill="none" stroke="${st.c}" stroke-width="${st.w||3}"/>`;
+}
+/* l'équerre : coin en V, un bord dans la direction da (longueur la), l'autre dans la direction db (longueur lb) */
+function equerre(V,da,db,la,lb,cl=''){
+  const A=P(V,la,da),B=P(V,lb,db),h=Math.hypot(A[0]-B[0],A[1]-B[1]),r=(la+lb-h)/2;
+  const ua=[(A[0]-V[0])/la,(A[1]-V[1])/la],ub=[(B[0]-V[0])/lb,(B[1]-V[1])/lb];
+  const I=[V[0]+r*(ua[0]+ub[0]),V[1]+r*(ua[1]+ub[1])],k=.42,In=p=>[r1(I[0]+k*(p[0]-I[0])),r1(I[1]+k*(p[1]-I[1]))];
+  const [V2,A2,B2]=[V,A,B].map(In);
+  let s=`<path d="M${V[0]} ${V[1]}L${A[0]} ${A[1]}L${B[0]} ${B[1]}ZM${V2[0]} ${V2[1]}L${A2[0]} ${A2[1]}L${B2[0]} ${B2[1]}Z" fill="rgba(120,165,235,.30)" fill-rule="evenodd" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>`;
+  /* graduations le long du grand bord */
+  const n=Math.floor(lb/12);for(let i=1;i<n-1;i++){const t=i*12,p=[V[0]+t*ub[0],V[1]+t*ub[1]],l=i%5?5:9;
+    s+=`<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(p[0]+l*ua[0])}" y2="${r1(p[1]+l*ua[1])}" stroke="var(--blue)" stroke-width="1.2"/>`;}
+  const c=Math.min(16,la*.18),p=[V[0]+c*ua[0],V[1]+c*ua[1]],q=[V[0]+c*ub[0],V[1]+c*ub[1]];
+  s+=`<path d="M${r1(p[0])} ${r1(p[1])}L${r1(p[0]+c*ub[0])} ${r1(p[1]+c*ub[1])}L${r1(q[0])} ${r1(q[1])}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+  return `<g${cl?` class="${cl}"`:''}>${s}</g>`;
+}
+/* dessin complet, recadré dans une boîte W×H (marge m) ; o.eq : poser l'équerre ; o.st : couleurs */
+function dessin(a,d1,W,H,o={}){
+  const m=o.m??20,fam=famille(a),la=.5,lb=.7;
+  let pts=[[0,0],P([0,0],1,d1),P([0,0],1,d1+a)];
+  if(o.eq){pts.push(P([0,0],la,d1),P([0,0],lb,d1+90));if(fam==='plat')pts.push(P([0,0],la,d1+180));}
+  pts.push(P([0,0],.2,d1+a/2));
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+  const R=Math.min((W-2*m)/w,(H-2*m)/h,o.max||1e9);
+  const V=[r1(W/2-R*(Math.min(...xs)+Math.max(...xs))/2),r1(H/2-R*(Math.min(...ys)+Math.max(...ys))/2)];
+  const st=o.st||NEUTRE,ra=o.ra||Math.min(70,R*.28);
+  let s=marque(V,d1,a,{...st,w:o.w},ra);
+  if(o.eq){s+=equerre(V,d1,d1+90,la*R,lb*R,o.anim?'pose':'');
+    if(fam==='plat')s+=equerre(V,d1+180,d1+90,la*R,lb*R,o.anim?'pose2':'');}
+  s+=L(V,P(V,R,d1),{w:o.lw||3})+L(V,P(V,R,d1+a),{w:o.eq?(o.lw||3)+2:(o.lw||3),c:o.eq?st.c:'var(--ink)'});
+  s+=`<circle cx="${V[0]}" cy="${V[1]}" r="${o.dot||5}" fill="var(--ink)"/>`;
+  return {s,V,R};
+}
+const svgBox=(W,H,s,lab)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab}">${s}</svg>`;
+
+/* ================= ACTIVITÉ ================= */
+(function(){
+  const root=$('#act'),W=680,H=340;
+  const DIT={
+    aigu:'Le côté reste <b>à l\'intérieur</b> de l\'équerre : l\'angle est moins ouvert que le coin. C\'est un angle <b>aigu</b>.',
+    droit:'Le côté suit <b>exactement</b> le bord de l\'équerre : c\'est un angle <b>droit</b>. On le code par un petit carré.',
+    obtus:'Le côté <b>dépasse</b> de l\'équerre : l\'angle est plus ouvert que le coin. C\'est un angle <b>obtus</b>.',
+    plat:'Les deux côtés forment une <b>droite</b>. Deux coins d\'équerre tiennent pile dedans : c\'est un angle <b>plat</b>.'};
+  const S=[
+    {intro:1},
+    {a:45,d:12},{a:90,d:22},{a:125,d:4},{a:180,d:0},
+    {a:82,d:6,toi:1,p:'Piège ! À l\'œil, on dirait un angle droit. L\'équerre montre un petit espace : il est <b>aigu</b>.'},
+    {a:90,d:45,toi:1,p:'Il est penché, mais le côté suit le bord de l\'équerre : il est <b>droit</b>. Un angle droit peut être tourné dans tous les sens.'},
+    {a:100,d:-14,toi:1,p:'Juste un peu plus ouvert que le coin : il est <b>obtus</b>.'},
+    {a:160,d:10,toi:1,p:'Presque une droite… mais pas tout à fait : il est <b>obtus</b>, pas plat.'}
+  ];
+  let st=0,pose=false;
+  const nx=$('[data-next]',root),mot=$('[data-mot]',root),q=$('[data-q]',root),v=$('[data-v]',root),fg=$('[data-fig]',root);
+  function vignette(a,d){const F=FAM[famille(a)];return svgBox(100,70,dessin(a,d,100,70,{st:F,m:8,lw:3,dot:3.5,ra:16}).s,'angle '+F.n);}
+  function range(a,d){const f=famille(a),b=$(`[data-f="${f}"]`,root);
+    if(!b.classList.contains('on')){b.classList.add('on');$('.fn',b).textContent=FAM[f].n;$('.fd',b).textContent=DEF[f];}
+    $('.vg',b).insertAdjacentHTML('beforeend',vignette(a,d));}
+  function vide(){$$('.fam',root).forEach(b=>{b.classList.remove('on');$('.fn',b).textContent='?';$('.fd',b).textContent='';$('.vg',b).innerHTML='';});}
+  function show(){
+    const s=S[st];mot.textContent='';mot.className='mot';v.innerHTML='';v.className='verdict';
+    if(s.intro){
+      const V=[250,290];
+      fg.innerHTML=svgBox(W,H,equerre(V,0,90,300,250)+
+        `<path d="M${V[0]} ${V[1]}h34v-34h-34z" fill="var(--fill)" stroke="var(--amber-text)" stroke-width="3"/>`+
+        `<circle cx="${V[0]}" cy="${V[1]}" r="6" fill="var(--amber-text)"/>`+
+        T(V[0]-16,V[1]+30,'le coin de l\'équerre',{a:'end',w:700,s:20,c:'var(--amber-ink)'}),'une équerre, son coin est un angle droit');
+      q.innerHTML='Voici ton <b>équerre</b>. Son coin est un <b>angle droit</b>. C\'est lui qui va nous servir à comparer tous les angles.';
+      nx.textContent='Premier angle';return;
+    }
+    const F=FAM[famille(s.a)];
+    fg.innerHTML=svgBox(W,H,dessin(s.a,s.d,W,H,{eq:pose,anim:pose,st:pose?F:NEUTRE,m:24,max:300}).s,pose?'l\'angle avec l\'équerre posée':'un angle à classer');
+    if(!pose){
+      q.innerHTML=s.toi?'À toi ! Écris sur l\'ardoise : <b>aigu</b>, <b>droit</b>, <b>obtus</b> ou <b>plat</b>. Puis on vérifie.':'Cet angle est-il <b>moins ouvert</b>, <b>pareil</b>, ou <b>plus ouvert</b> que le coin de l\'équerre ? Réponds à voix haute.';
+      nx.textContent='Poser l\'équerre';return;
+    }
+    const f=famille(s.a);
+    mot.className='mot pop c-'+f;mot.textContent='Angle '+FAM[f].n;
+    q.innerHTML=s.toi?s.p:DIT[f];
+    if(st===S.length-1){v.className='verdict ok';v.innerHTML='Quatre familles : aigu, droit, obtus, plat. Pour savoir, je pose le coin de l\'équerre.';nx.textContent='Recommencer';$('#retenir').hidden=false;}
+    else nx.textContent='Angle suivant';
+  }
+  nx.addEventListener('click',()=>{
+    const s=S[st];
+    if(s.intro||pose){if(st===S.length-1){st=0;vide();}else st++;pose=false;}
+    else{pose=true;range(s.a,s.d);}
+    show();
+  });
+  show();
+  /* les dessins des cartes « À retenir » */
+  const C={aigu:[50,0],droit:[90,0],obtus:[130,0],plat:[180,0]};
+  $$('[data-carte]').forEach(el=>{const f=el.dataset.carte,[a,d]=C[f];el.innerHTML=svgBox(200,120,dessin(a,d,200,120,{eq:1,st:FAM[f],m:12,ra:24,dot:4}).s,'angle '+f+' avec l\'équerre');});
+})();
+
+/* ================= EXERCICE 1 : LA DEMI-FICHE ================= */
+/* même dessin que la demi-fiche (4 px par mm) : ouverture, direction du 1er côté, longueur des côtés en mm */
+const FICHE=[[125,10,24],[40,20,30],[90,25,30],[84,3,30],[180,15,20],[97,-8,30],[90,45,28],[160,10,21]];
+(function(){
+  const k=4,cw=47.5,rh=50;let s='';
+  FICHE.forEach(([a,d,lg],i)=>{
+    const r=Math.floor(i/4),c=i%4,x=c*cw,yt=r*rh,yb=yt+rh,f=famille(a),F=FAM[f];
+    /* le sommet est placé comme sur la fiche : la figure (côtés + arc) est centrée dans la case */
+    const pts=[[0,0],P([0,0],lg,d),P([0,0],lg,d+a)];for(let j=0;j<=40;j++)pts.push(P([0,0],6,d+a*j/40));
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+    const cx=x+cw/2+1,cy=(yt+3+yb-9)/2;
+    const V=[r1(k*(cx-(Math.min(...xs)+Math.max(...xs))/2)),r1(k*(cy-(Math.min(...ys)+Math.max(...ys))/2))];
+    const A=P(V,k*lg,d),B=P(V,k*lg,d+a),p1=P(V,24,d),p2=P(V,24,d+a);
+    s+=`<g class="sol">${marque(V,d,a,{f:F.f,c:F.c,w:2.5},24)}${equerre(V,d,d+90,k*lg*.55,k*lg*.8)}${f==='plat'?equerre(V,d+180,d+90,k*lg*.55,k*lg*.8):''}</g>`;
+    s+=`<path class="q" d="M${p1[0]} ${p1[1]}A24 24 0 0 0 ${p2[0]} ${p2[1]}" fill="none" stroke="var(--amber-text)" stroke-width="2.2"/>`;
+    s+=L(V,A,{w:2.6})+L(V,B,{w:2.6})+`<circle cx="${V[0]}" cy="${V[1]}" r="3.2" fill="var(--ink)"/>`;
+    s+=`<circle cx="${k*(x+4)}" cy="${k*(yt+3.5)}" r="12" fill="#fff" stroke="var(--ink)" stroke-width="2"/>`+T(k*(x+4),k*(yt+3.5)+5.5,i+1,{w:700,s:15,f:'Space Mono,monospace'});
+    s+=`<line class="q" x1="${k*(x+9)}" x2="${k*(x+cw-6)}" y1="${k*(yb-4)}" y2="${k*(yb-4)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 5"/>`;
+    s+=`<g class="sol">${T(k*(x+cw/2+1.5),k*(yb-3),F.n,{w:800,s:22,c:F.c})}</g>`;
+  });
+  $('#f1').innerHTML=svgBox(760,400,s,'huit angles numérotés de 1 à 8, comme sur la demi-fiche');
+})();
+
+/* ================= EXERCICE 2 : JE TRACE, JE NOMME ================= */
+(function(){
+  /* [ouverture, direction, lettres (côté 1, sommet, côté 2), demi-droites ?] */
+  const A=[[90,0,'xOy',1],[50,0,'CBA'],[125,0,'FED'],[180,0,'TSR']];
+  let s='';
+  A.forEach(([a,d,n,dd],i)=>{
+    const f=famille(a),F=FAM[f],ox=i*190;
+    const r=dessin(a,d,170,175,{st:F,m:26,ra:26,lw:3,dot:0.01});
+    s+=`<g transform="translate(${ox+10},0)">${r.s}`;
+    /* chaque lettre est posée à l'extérieur : sous le 1er côté, au-dessus du 2e, derrière le sommet */
+    const lab=(p,t,dir)=>{const q=P(p,19,dir);return T(q[0],q[1]+7,t,{w:700,s:20,i:1});};
+    const q1=P(r.V,r.R*(dd?1:.85),d),q2=P(r.V,r.R*(dd?1:.85),d+a);
+    s+=croix(r.V)+(dd?'':croix(q1)+croix(q2))+lab(r.V,n[1],a===180?270:d+a/2+180)+lab(q1,n[0],d-90)+lab(q2,n[2],d+a+90);
+    s+=T(85,205,'angle '+F.n,{w:800,s:18,c:F.c})+'</g>';
+  });
+  $('#f2').innerHTML=svgBox(760,215,s,'un exemple de chaque angle : droit xOy, aigu ABC, obtus DEF, plat RST')+
+    `<p class="s why">Le sommet est la lettre du milieu : O, B, E et S. Ton dessin peut être différent : l'important, c'est la bonne famille et le bon sommet.</p>`;
+})();
+
+/* ================= EXERCICE 3 : VRAI OU FAUX ================= */
+(function(){
+  const V=[['Un angle obtus est plus ouvert qu\'un angle droit.',1,'il dépasse du coin de l\'équerre.'],
+    ['Si j\'allonge les côtés d\'un angle aigu, il devient obtus.',0,'la taille d\'un angle, c\'est son ouverture, pas la longueur de ses côtés.'],
+    ['Un angle droit a toujours un côté horizontal.',0,'si je tourne la feuille, l\'angle reste droit (comme le ⑦ de la demi-fiche).'],
+    ['Deux angles droits collés côte à côte forment un angle plat.',1,'deux coins d\'équerre côte à côte font une droite.']];
+  $('#l3').innerHTML=V.map(([t,ok,e])=>`<li><blockquote>« ${t} »</blockquote><span class="q">?</span><br><span class="sol"><span class="vf ${ok?'t':'f'}">${ok?'Vrai':'Faux'}</span> : ${e}</span></li>`).join('');
+})();
+
+/* ================= DÉFI ================= */
+(function(){
+  const A=[60,250],B=[400,250],D=[60,70],C=[r1(400-180/Math.tan(rad(60))),70];
+  const W=460,H=300,col=(V,d,a,f)=>marque(V,d,a,{f:FAM[f].f,c:FAM[f].c},a===90?40:42);
+  let s=col(A,0,90,'droit')+col(B,120,60,'aigu')+col(C,180,120,'obtus')+col(D,270,90,'droit');
+  s=`<g class="sol">${s}</g>`+[[A,B],[B,C],[C,D],[D,A]].map(([p,q])=>L(p,q)).join('');
+  /* sans correction : seuls les deux petits carrés sont dessinés */
+  s+=`<g class="q">${marque(A,0,90,{f:'none',c:'var(--ink)',w:2.5},40)}${marque(D,270,90,{f:'none',c:'var(--ink)',w:2.5},40)}</g>`;
+  [[A,'A',-18,22],[B,'B',18,22],[C,'C',14,-10],[D,'D',-18,-8]].forEach(([p,n,dx,dy])=>s+=croix(p)+T(p[0]+dx,p[1]+dy,n,{w:700,s:22,i:1}));
+  $('#f4').innerHTML=svgBox(W,H,s,'un quadrilatère ABCD avec deux angles droits codés en A et en D');
+  $('#l4').innerHTML=[['DAB','droit'],['ABC','aigu'],['BCD','obtus'],['CDA','droit']].map(([n,f])=>`<li class="c-${f}">${nom(n)} : <b style="color:var(--fc)">angle ${f}</b></li>`).join('')+
+    `<li style="font-weight:400">On peut aussi lire les noms à l'envers : ${nom('BAD')}, ${nom('CBA')}…</li>`;
+})();
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch8 */:root:root:root{--bg:#fdf7fb;--grid:#efd8e6;--line:#e3c3d6}</style>
