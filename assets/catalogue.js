@@ -765,6 +765,34 @@ window.SITE = {
           ]
         },
         {
+          id: "6e-ch8", num: 8, titre: "Vocabulaire des angles", prive: true,
+          resume: "Reconnaître un angle, son sommet et ses côtés, le nommer, et distinguer les angles aigus, droits, obtus et plats.",
+          seances: [
+            {
+              titre: "C'est quoi, un angle ?", duree: "50 min",
+              contenu: [
+                "La porte qui s'ouvre (10 min, projeté, pas à pas) : une porte vue de dessus tourne autour de ses gonds ; plus elle s'ouvre, plus l'angle est grand. Puis les ciseaux (la vis) et l'horloge à 2 h (le centre) : à chaque fois un point et deux traits droits qui en partent. Le dessin du mathématicien : le sommet O, les côtés [Ox) et [Oy), le petit arc. Le mot des mathématiciens : angle, sommet, côtés.",
+                "Exercice 1 (8 min, cahier) : angle ou pas ? Six figures ; écrire « angle » ou « pas un angle », et le sommet. Pièges : deux demi-droites qui ne partent pas du même point, un trait courbe, des côtés tout petits.",
+                "Lequel est le plus grand ? (8 min, projeté, pas à pas) : un angle bleu aux longs côtés et un angle rose plus ouvert aux côtés courts. Nino choisit le bleu ; le papier calque montre que le rose est plus ouvert, et on prolonge ses côtés. La taille d'un angle, c'est son ouverture.",
+                "Exercice 2 (8 min, cahier) : quatre angles E, F, G, H à ranger du plus petit au plus grand, le plus long ayant la plus petite ouverture ; correction avec les quatre angles posés au même sommet.",
+                "Exercice 3 (12 min, cahier) : les angles autour de nous ; pour l'ordinateur portable, le compas, la part de pizza et le bras plié, écrire le sommet et ce qui forme les côtés (correction repassée en rouge). Pour les rapides : le défi « combien d'angles ? » avec trois demi-droites de même origine (il y en a 3)."
+              ],
+              ressources: ["6e-ch8-s1"],
+              retenir: [
+                "Un **angle** est formé par **deux demi-droites qui partent du même point**.",
+                "Ce point est le **sommet** de l'angle ; les deux demi-droites sont les **côtés** de l'angle. On marque l'angle par un petit arc.",
+                "La taille d'un angle, c'est son **ouverture**. Elle **ne dépend pas de la longueur des côtés**.",
+                "Pour comparer deux angles, je les **superpose** (papier calque) : même sommet, un côté sur l'autre."
+              ],
+              exemple: "Les ciseaux ouverts : la vis est le sommet, les deux lames sont les côtés. Plus on écarte les lames, plus l'angle est grand, même avec de tout petits ciseaux.",
+              savoir: "reconnaître un angle, donner son sommet et ses côtés, et comparer deux angles par leur ouverture."
+            }
+          ],
+          ressources: [
+            { id: "6e-ch8-s1", type: "exos", titre: "Séance 1 — C'est quoi, un angle ?", resume: "Une porte qui s'ouvre vue de dessus, des ciseaux et une horloge : un point et deux traits droits. Le sommet, les côtés et le petit arc. Angle ou pas ? (six figures), Nino et le papier calque (la taille d'un angle, c'est son ouverture), quatre angles à ranger, les angles autour de nous (ordinateur, compas, pizza, bras plié) et un défi. Avec corrections.", ajout: "2026-12-01" }
+          ]
+        },
+        {
           id: "6e-defis", num: null, titre: "Défis calcul",
           resume: "Calculer avec les prix et les durées, en solo ou en équipes.",
           ressources: [

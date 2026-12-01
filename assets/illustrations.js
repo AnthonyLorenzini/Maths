@@ -151,6 +151,14 @@
     '<path class="f-b s-i" d="M12 54V18L60 54Z" stroke-width="3"/>' +
     '<path class="s-i" d="M12 47H19V54" fill="none" stroke-width="2.2"/>' + etiqs;
   const SEANCES = {
+    // 6e ch.8 : Vocabulaire des angles
+    "6e-ch8-s1": svg( // c'est quoi, un angle ? des ciseaux ouverts : la vis est le sommet, les lames sont les côtés
+      '<path class="f-c" d="M30 40L64 26A37 37 0 0 1 64 54Z"/>' +
+      '<path class="f-b s-i" d="M28 37L68 23L69 26L31 43Z" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path class="f-b s-i" d="M28 43L68 57L69 54L31 37Z" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle class="s-i" cx="14" cy="30" r="8" fill="none" stroke-width="4"/><circle class="s-i" cx="14" cy="50" r="8" fill="none" stroke-width="4"/>' +
+      '<path class="s-i" d="M21 33L30 40L21 47" fill="none" stroke-width="3.5"/>' +
+      '<circle class="f-s s-i" cx="30" cy="40" r="3.6" stroke-width="2"/>'),
     // 6e ch.7 : Proportionnalité
     "6e-ch7-s1": svg( // proportionnel… ou pas ? une balance : « × 2 » et « × 2 » sont-ils égaux ?
       '<line class="s-i" x1="36" y1="14" x2="36" y2="62" stroke-width="3.2"/>' +
@@ -520,6 +528,14 @@
     '<text class="tx f-i" x="36" y="54" text-anchor="middle" dominant-baseline="central" font-size="24">+</text>'
   );
 
+  // ----- 6e ch.8 : vocabulaire des angles — un angle colorié, son petit arc et son sommet
+  const angles = svg(
+    '<path class="f-c" d="M12 58L54 58A42 42 0 0 0 44.2 31Z"/>' +
+    '<path class="s-i" d="M12 58H66M12 58L58 19" fill="none" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<path class="s-s" d="M34 58A22 22 0 0 0 28.8 43.9" fill="none" stroke-width="4.5"/>' +
+    '<circle class="f-s s-i" cx="12" cy="58" r="5" stroke-width="2.4"/>'
+  );
+
   window.ILLU = {
     "6e-ch1": numeration,
     "6e-ch2": droites,
@@ -528,6 +544,7 @@
     "6e-ch5": cercle,
     "6e-ch6": quotients,
     "6e-ch7": proportionnalite,
+    "6e-ch8": angles,
     "6e-defis": defis,
     "5e-auto": auto,
     "4e-ch1": pourcentages,

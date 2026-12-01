@@ -43,6 +43,16 @@
     { id: "milieu", nom: "milieu d'un segment", chap: "6e · Points, droites, distances", court: "Le point du segment situé à égale distance de ses deux extrémités.",
       long: ["Si M est le milieu de [AB], alors AM = MB, et M est sur le segment [AB]."] },
 
+    /* ---------- 6e · Vocabulaire des angles ---------- */
+    { id: "cote-angle", nom: "côté d'un angle", chap: "6e · Vocabulaire des angles", court: "Chacune des deux demi-droites qui forment un angle. Elles partent toutes les deux du sommet.",
+      long: ["L'angle de sommet O formé par [Ox) et [Oy) a pour côtés [Ox) et [Oy).", "La longueur des côtés ne change pas la taille de l'angle : ce sont des demi-droites, on peut les prolonger."] },
+    { id: "angle-aigu", nom: "angle aigu", chap: "6e · Vocabulaire des angles", court: "Angle plus petit qu'un angle droit : il est moins ouvert que le coin de l'équerre.",
+      long: ["Ex : les aiguilles d'une horloge à 1 h forment un angle aigu."] },
+    { id: "angle-obtus", nom: "angle obtus", chap: "6e · Vocabulaire des angles", court: "Angle plus grand qu'un angle droit, mais plus petit qu'un angle plat.",
+      long: ["Ex : les aiguilles d'une horloge à 4 h forment un angle obtus."] },
+    { id: "angle-plat", nom: "angle plat", chap: "6e · Vocabulaire des angles", court: "Angle dont les deux côtés sont dans le prolongement l'un de l'autre : ils forment une droite.",
+      long: ["Un angle plat vaut deux angles droits. Ex : les aiguilles d'une horloge à 6 h."] },
+
     /* ---------- 6e · Cercle et disque ---------- */
     { id: "cercle", nom: "cercle", chap: "6e · Cercle et disque", court: "Ensemble des points situés à la même distance du centre. C'est la ligne, pas l'intérieur.",
       long: ["Tous les points du cercle sont à la même distance du centre. Cette distance, c'est le rayon.", "Pour le tracer au compas : on pique la pointe en O et on règle l'écartement sur le rayon."], schema: "cercle" },
