@@ -520,7 +520,14 @@
       '<text class="tx f-i" x="36" y="16.5" text-anchor="middle" dominant-baseline="central" font-size="20" font-style="italic">x</text>' +
       '<path class="s-i" d="M36 31V39" fill="none" stroke-width="3"/><path class="f-s s-i" d="M29 38H43L36 46Z" stroke-width="2"/>' +
       '<rect class="f-c s-i" x="6" y="47" width="60" height="22" rx="6" stroke-width="2.8"/>' +
-      '<text class="tx f-b" x="36" y="58.5" text-anchor="middle" dominant-baseline="central" font-size="16">(−3)</text>')
+      '<text class="tx f-b" x="36" y="58.5" text-anchor="middle" dominant-baseline="central" font-size="16">(−3)</text>'),
+    // 4e ch.6 : Égalité de Pythagore, reconnaître un triangle rectangle
+    "4e-ch6-s1": svg( // la corde à nœuds tendue en 3 – 4 – 5, l'angle droit marqué
+      '<path class="s-i" d="M14 60V24L62 60Z" fill="none" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path class="s-s" d="M14 52H22V60" fill="none" stroke-width="3"/>' +
+      [[14,60,1],[14,48],[14,36],[14,24],[23.6,31.2],[33.2,38.4],[42.8,45.6],[52.4,52.8],[62,60],[50,60],[38,60],[26,60]].map(function (q) {
+        return '<circle class="' + (q[2] ? 'f-c' : 'f-b') + ' s-i" cx="' + q[0] + '" cy="' + q[1] + '" r="4" stroke-width="2"/>';
+      }).join(''))
   };
 
   // ----- 4e ch.5 : relatifs — moins par moins donne plus
@@ -532,6 +539,14 @@
     '<text class="tx f-b" x="52.5" y="20" text-anchor="middle" dominant-baseline="central" font-size="22">−</text>' +
     '<rect class="f-s s-i" x="22" y="40" width="28" height="27" rx="6" stroke-width="3"/>' +
     '<text class="tx f-i" x="36" y="54" text-anchor="middle" dominant-baseline="central" font-size="24">+</text>'
+  );
+
+  // ----- 4e ch.6 : réciproque de Pythagore — un triangle, son angle droit à vérifier, et la coche
+  const reciproque = svg(
+    '<path class="f-b s-i" d="M10 60V16L58 60Z" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path class="s-c" d="M10 50H20V60" fill="none" stroke-width="3.5"/>' +
+    '<circle class="f-s s-i" cx="52" cy="22" r="14" stroke-width="3"/>' +
+    '<path class="s-i" d="M45 22L50.5 27.5L60 17" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
   );
 
   // ----- 6e ch.8 : vocabulaire des angles — un angle colorié, son petit arc et son sommet
@@ -557,7 +572,8 @@
     "4e-ch2": grandeurs,
     "4e-ch3": divisibilite,
     "4e-ch4": pythagore,
-    "4e-ch5": relatifsMul
+    "4e-ch5": relatifsMul,
+    "4e-ch6": reciproque
   };
   Object.assign(window.ILLU, SEANCES);
 })();

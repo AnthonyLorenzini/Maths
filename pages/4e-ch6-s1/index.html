@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 1 — Rectangle ou pas ?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+  /* couleurs du chapitre 6 : la terre cuite (corde, chantier) et le Nil */
+  --terre:#c2571a; --terre-bg:#fdeee4; --nil:#16798a; --nil-bg:#e2f4f6; --corde:#8a5a2b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.non{background:var(--ko-bg);color:var(--ko)}
+.res.oui{background:var(--ok-bg);color:var(--ok)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.k{border-radius:5px;padding:0 4px;background:var(--terre-bg);box-shadow:0 0 0 2px var(--terre);color:var(--terre)}
+.gl{cursor:help}
+
+/* ===== Flash ===== */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash div.txt .rep{font:700 1.2rem/1.25 var(--f-num);text-align:center}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+
+/* ===== Activité 1 : la corde ===== */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+@media (max-width:820px){.scene-in{grid-template-columns:minmax(0,1fr)}}
+.scene svg{display:block;width:100%;height:auto}
+#corde-svg{background:linear-gradient(#fff,#fff) padding-box;background-color:#fffaf2}
+.etapes{margin:0;padding:12px 16px 12px 34px;list-style:disc}
+@media (min-width:821px){.etapes{border-left:2px dashed var(--line)}}
+@media (max-width:820px){.etapes{border-top:2px dashed var(--line)}}
+.etapes li{margin:4px 0;font-size:1.05rem}
+.etapes li.neuf{animation:monte2 .45s ease}
+.etapes .calcul{font:700 1.3rem/1.3 var(--f-num)}
+.etapes .question{font-weight:700;color:var(--terre)}
+.etapes .question::before{content:"✎ ";}
+@keyframes monte2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Activité 2 : lignes qui apparaissent ===== */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--terre);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte2 .45s ease}
+.copie{font:700 clamp(1.2rem,3vw,1.6rem)/1.35 var(--f-num);background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block;transform:rotate(-.6deg)}
+.copie .faux{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+
+/* ===== Exercices ===== */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{position:relative;background:#fff;border:2px solid var(--ink);border-left-width:8px;border-radius:8px;padding:10px 14px 12px;transition:transform .15s}
+.ex:hover{transform:translateY(-2px)}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--amber-text)}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.3 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.lg{margin:6px 0}.lg p{margin:3px 0;font:700 1.2rem/1.3 var(--f-num)}.lg i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}.lg small{font:500 .85rem var(--f-text);color:var(--muted);margin-left:8px}
+.trip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.trip span{font:700 1.2rem/1.2 var(--f-num);border:2.5px solid var(--corde);border-radius:999px;padding:4px 12px;background:#fff7ea;white-space:nowrap}
+.trip span i{font:600 .85rem var(--f-text);font-style:normal;color:var(--muted);margin-right:5px}
+.copie-el{margin:6px 0;padding:6px 10px;border-left:4px solid var(--line);background:#fafbff;border-radius:0 6px 6px 0}
+.copie-el b{font:700 .9rem var(--f-text);color:var(--muted);display:block}
+.copie-el span{font:700 1.08rem/1.35 var(--f-num)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+.sol .n{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+
+/* ===== Bilan ===== */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fffbe6;padding:12px 16px;box-shadow:0 5px 0 #ffc61a}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+
+/* ===== Habillage joueur du chapitre 6 ===== */
+header.banniere{background:var(--terre);color:#fff;border-radius:12px;padding:18px 330px 16px 20px;min-height:150px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#fff3ea}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:124px;top:12px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:180px;transform:rotate(-2deg)}
+@media (max-width:980px){.bulle{display:none}header.banniere{padding-right:150px}}
+.mascotte .bras{transform-origin:80px 76px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}60%{transform:rotate(8deg)}}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-terre{background:var(--terre);color:#fff}.p-nil{background:var(--nil);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{border-top-width:6px;animation:monte .5s ease-out both}
+.panel.c-or{border-top-color:#ffc61a}.panel.c-terre{border-top-color:var(--terre)}.panel.c-nil{border-top-color:var(--nil)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras,.etapes li.neuf,.pr-l.neuf .pr-e{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 6 · Égalité de Pythagore</span><div class="bulle">Douze nœuds, une corde… et un angle droit parfait&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="arpenteur">
+  <ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/>
+  <line x1="52" y1="112" x2="48" y2="142" stroke="#8a4b22" stroke-width="9" stroke-linecap="round"/>
+  <line x1="68" y1="112" x2="72" y2="142" stroke="#8a4b22" stroke-width="9" stroke-linecap="round"/>
+  <path d="M38 98h44l6 22H32z" fill="#fff" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M60 98v22" stroke="#c3d1ec" stroke-width="2"/>
+  <line x1="42" y1="78" x2="26" y2="100" stroke="#8a4b22" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="24" cy="108" r="11" fill="none" stroke="#8a5a2b" stroke-width="4"/>
+  <circle cx="24" cy="97" r="2.6" fill="#5a3412"/><circle cx="34" cy="104" r="2.6" fill="#5a3412"/><circle cx="31" cy="116" r="2.6" fill="#5a3412"/><circle cx="17" cy="116" r="2.6" fill="#5a3412"/><circle cx="14" cy="104" r="2.6" fill="#5a3412"/>
+  <g class="bras"><line x1="80" y1="76" x2="98" y2="52" stroke="#8a4b22" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="49" r="5" fill="#b86b3a" stroke="#1b2a5e" stroke-width="2.5"/></g>
+  <rect x="40" y="66" width="40" height="36" rx="10" fill="#b86b3a" stroke="#1b2a5e" stroke-width="4"/>
+  <path d="M42 70q18 12 36 0" fill="none" stroke="#ffc61a" stroke-width="5"/>
+  <path d="M42 70q18 12 36 0" fill="none" stroke="#1f56d6" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M36 40Q36 18 60 18Q84 18 84 40L90 66H76L74 48H46L44 66H30Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M38 50H44M37 57H44M76 50H82M76 57H83" stroke="#1f56d6" stroke-width="3"/>
+  <circle cx="60" cy="44" r="16" fill="#b86b3a" stroke="#1b2a5e" stroke-width="4"/>
+  <path d="M40 30Q60 20 80 30" fill="none" stroke="#1f56d6" stroke-width="4"/>
+  <path d="M50 42h7M63 42h7" stroke="#1b2a5e" stroke-width="2"/>
+  <circle cx="54" cy="44" r="2.8" fill="#1b2a5e"/><circle cx="66" cy="44" r="2.8" fill="#1b2a5e"/>
+  <path d="M54 52q6 5 12 0" fill="none" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
+  <h1>Séance 1 · <span>Rectangle ou pas&nbsp;?</span></h1>
+  <p class="sub">Pas d'équerre, pas de rapporteur&nbsp;: juste une corde et trois longueurs. Comment savoir si un triangle a un angle droit&nbsp;?</p>
+</header>
+
+<!-- ======================= Flash ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Flash <span class="pill">de tête</span></h2>
+  <p style="margin:0">Écris seulement les résultats sur ton cahier.</p>
+  <div class="flash">
+    <div><i>a)</i>13²<span class="rep" hidden>169<small>13 × 13, et non 13 × 2</small></span></div>
+    <div><i>b)</i>6² + 8²<span class="rep" hidden>100<small>36 + 64</small></span></div>
+    <div><i>c)</i>(−4)² + 3<span class="rep" hidden>19<small>(−4) × (−4) = 16</small></span></div>
+    <div class="txt"><i>d)</i>Écris l'égalité de Pythagore.<svg class="tri" viewBox="0 0 140 104" role="img" aria-label="Triangle MNP rectangle en M : M en bas à droite, N en haut, P en bas à gauche."><path d="M110 82V20L26 82Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 82V72H110" fill="none" stroke="#1b2a5e" stroke-width="1.8"/><g font-family="Work Sans,sans-serif" font-weight="700" font-size="14" fill="#1b2a5e"><text x="114" y="98">M</text><text x="114" y="18">N</text><text x="12" y="98">P</text></g></svg><span class="rep" hidden>NP² = MN² + MP²<small>[NP] est en face de l'angle droit</small></span></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="flash-btn">Réponses</button></div>
+</section>
+
+<!-- ======================= Activité 1 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-terre" aria-hidden="true"><b>1</b></span>Activité 1 · La corde de Nefer</h2>
+  <p style="margin:0">Nefer est arpenteur au bord du Nil. Pour tracer ses champs, il n'a qu'une corde à nœuds.</p>
+  <div class="scene"><div class="scene-in">
+    <svg id="corde-svg" viewBox="0 0 560 320" role="img" aria-label="Une corde fermée de 12 intervalles, tendue en différents triangles.">
+      <g id="sol"><path d="M0 300Q140 290 280 300T560 298V320H0Z" fill="#f3e2c3"/><path d="M0 306Q140 298 280 306T560 304" fill="none" stroke="#7cc4d0" stroke-width="5" opacity=".6"/></g>
+      <g id="deco"></g>
+      <path id="corde" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g id="noeuds"></g>
+      <g id="infos"></g>
+    </svg>
+    <ul class="etapes" id="a1-lignes">
+      <li>Une corde fermée, avec <b>12 nœuds</b> régulièrement espacés&nbsp;: 12 intervalles égaux.</li>
+      <li data-e="1">Nefer la tend en triangle&nbsp;: <b>3</b> intervalles, puis <b>4</b>, puis <b>5</b>. Regarde l'angle&nbsp;!</li>
+      <li data-e="2" class="question">Sur ton cahier&nbsp;: calcule 3² + 4², puis 5².</li>
+      <li data-e="3"><span class="calcul">3² + 4² = 9 + 16 = 25 et 5² = 25</span> <span class="res oui">égalité</span></li>
+      <li data-e="4">Autre essai&nbsp;: <b>4 – 4 – 4</b>. L'angle mesure 60°. <span class="question">Calcule 4² + 4², puis 4².</span></li>
+      <li data-e="5"><span class="calcul">4² + 4² = 32 et 4² = 16</span> <span class="res non">pas d'égalité</span></li>
+      <li data-e="6">Dernier essai&nbsp;: <b>2 – 5 – 5</b>. Pas d'angle droit non plus. <span class="question">Calcule le carré du plus grand côté, puis la somme des deux autres carrés.</span></li>
+      <li data-e="7"><span class="calcul">5² = 25 et 2² + 5² = 29</span> <span class="res non">pas d'égalité</span></li>
+      <li data-e="8"><b>L'égalité n'apparaît qu'avec l'angle droit.</b> Nefer peut ranger son équerre&nbsp;!</li>
+    </ul>
+  </div></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn main" id="a1-next">Étape suivante ▶</button>
+    <button class="btn" id="a1-reset">Recommencer</button>
+    <button class="btn" id="a1-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a1-concl" hidden>
+    <p>On compare le <b>carré du plus grand côté</b> et la <b>somme des carrés des deux autres côtés</b>.</p>
+    <p>S'ils sont <b>égaux</b>, le triangle est <span class="gl" data-t="triangle-rectangle">rectangle</span>. Sinon, il ne l'est pas.</p>
+    <p>Les mathématiciens l'ont démontré&nbsp;: ça marche pour <b>tous</b> les triangles, pas seulement 3 – 4 – 5.</p>
+  </div>
+</section>
+
+<!-- ======================= Exercices 1 et 2 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de tendre la corde <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: le numéro de l'exercice et tes calculs, sans recopier l'énoncé.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Le tri des triangles</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Les longueurs sont rangées de la plus petite à la plus grande. Pour chaque triangle&nbsp;: le carré du plus grand côté, puis la somme des deux autres carrés.</p>
+        <div class="trip"><span><i>a)</i>6 ; 8 ; 10</span><span><i>b)</i>4 ; 5 ; 6</span><span><i>c)</i>5 ; 12 ; 13</span><span><i>d)</i>7 ; 7 ; 10</span><span><i>e)</i>9 ; 12 ; 15</span></div>
+        <p>Quels triangles sont rectangles&nbsp;?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Fais deux calculs séparés. Exemple pour a)&nbsp;: 10² = … puis 6² + 8² = … Si c'est égal, le triangle est rectangle.</div>
+        <div class="sol" hidden>
+          <p>a) <span class="n">10² = 100</span> et <span class="n">36 + 64 = 100</span>&nbsp;: rectangle.</p>
+          <p>b) <span class="n">6² = 36</span> et <span class="n">16 + 25 = 41</span>&nbsp;: pas rectangle.</p>
+          <p>c) <span class="n">13² = 169</span> et <span class="n">25 + 144 = 169</span>&nbsp;: rectangle.</p>
+          <p>d) <span class="n">10² = 100</span> et <span class="n">49 + 49 = 98</span>&nbsp;: pas rectangle. Presque… mais presque, ce n'est pas égal&nbsp;!</p>
+          <p>e) <span class="n">15² = 225</span> et <span class="n">81 + 144 = 225</span>&nbsp;: rectangle.</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Une corde plus longue</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Nefer a maintenant une corde de <b>24 intervalles</b>.</p>
+        <p>a) Il la tend en 6 – 8 – 10. Obtient-il un angle droit&nbsp;?</p>
+        <p>b) Sa sœur Meryt propose 7 – 8 – 9. Et elle&nbsp;?</p>
+        <p>c) Avec une corde de <b>30 intervalles</b>, quel triangle donnerait un angle droit&nbsp;?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>c) Les trois longueurs doivent faire 30 en tout. Cherche dans l'exercice 1 un triangle rectangle qui convient.</div>
+        <div class="sol" hidden>
+          <p>a) <span class="n">10² = 100</span> et <span class="n">6² + 8² = 36 + 64 = 100</span>&nbsp;: oui, angle droit.</p>
+          <p>b) <span class="n">9² = 81</span> et <span class="n">7² + 8² = 49 + 64 = 113</span>&nbsp;: non.</p>
+          <p>c) 5 – 12 – 13&nbsp;: <span class="n">5 + 12 + 13 = 30</span> et <span class="n">25 + 144 = 169 = 13²</span>.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Activité 2 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-nil" aria-hidden="true"><b>2</b></span>Activité 2 · Le piège du plus grand côté</h2>
+  <p style="margin:0">Cette fois, les côtés ont des noms… et ils arrivent dans le désordre.</p>
+  <div class="scene"><div class="preuve" id="a2">
+    <div class="pr-l"><div class="pr-e">ABC&nbsp;: AB = 5&nbsp;cm, BC = 3&nbsp;cm, AC = 4&nbsp;cm</div><div class="pr-n">Ce sont les longueurs de la corde de Nefer, dans un autre ordre.</div></div>
+    <div class="pr-l" data-e="1"><div class="pr-e"><span class="copie">AB² + BC² = 25 + 9 = 34<br>AC² = 16<br><span class="faux">34 ≠ 16, donc pas rectangle.</span></span></div><div class="pr-n">Voici la copie de Léo. Pourtant, c'est le triangle 3 – 4 – 5&nbsp;! Où est l'erreur&nbsp;?</div></div>
+    <div class="pr-l" data-e="2"><div class="pr-e">Le plus grand côté est <span class="k">[AB]</span>&nbsp;: 5&nbsp;cm.</div><div class="pr-n">Léo l'a mis <b>avec</b> les autres. Or si l'angle droit existe, le plus grand côté est l'<span class="gl" data-t="hypotenuse">hypoténuse</span>&nbsp;: il doit être <b>tout seul</b>.</div></div>
+    <div class="pr-l" data-e="3"><div class="pr-e">D'un côté&nbsp;: <span class="k">AB²</span> = 5² = <span class="res">25</span></div><div class="pr-n">Le carré du plus grand côté, à part.</div></div>
+    <div class="pr-l" data-e="4"><div class="pr-e">De l'autre&nbsp;: BC² + AC² = 9 + 16 = <span class="res">25</span></div><div class="pr-n">La somme des carrés des deux autres côtés.</div></div>
+    <div class="pr-l" data-e="5"><div class="pr-e">25 = 25 <span class="res oui">ABC est rectangle</span></div><div class="pr-n">On compare seulement à la fin.</div></div>
+    <div class="pr-t" data-e="6">À toi</div>
+    <div class="pr-l" data-e="6"><div class="pr-e">DEF&nbsp;: DE = 13&nbsp;cm, EF = 12&nbsp;cm, DF = 5&nbsp;cm</div><div class="pr-n">Sur ton cahier&nbsp;: le plus grand côté, puis les deux calculs séparés.</div></div>
+    <div class="pr-l" data-e="7"><div class="pr-e"><span class="k">DE²</span> = 169 &nbsp;;&nbsp; EF² + DF² = 144 + 25 = 169</div><div class="pr-n">Égalité&nbsp;: DEF est rectangle.</div></div>
+  </div></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn main" id="a2-next">Étape suivante ▶</button>
+    <button class="btn" id="a2-reset">Recommencer</button>
+    <button class="btn" id="a2-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a2-concl" hidden>
+    <p><b>1.</b> On repère le <b>plus grand côté</b>.</p>
+    <p><b>2.</b> On calcule <b>séparément</b> son carré, puis la somme des carrés des deux autres.</p>
+    <p><b>3.</b> On <b>compare</b>&nbsp;: égaux, le triangle est rectangle&nbsp;; différents, il ne l'est pas.</p>
+  </div>
+</section>
+
+<!-- ======================= Exercices 3 à 5 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer, suite <span class="pill">sans calculatrice</span></h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 3 · Trouve le plus grand</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Pour chaque triangle&nbsp;: repère le plus grand côté, fais les deux calculs, puis conclus.</p>
+        <div class="lg">
+          <p><i>a)</i>EFG&nbsp;: EF = 15 ; FG = 9 ; EG = 12</p>
+          <p><i>b)</i>KLM&nbsp;: KL = 7 ; LM = 11 ; KM = 9</p>
+          <p><i>c)</i>UVW&nbsp;: UV = 4 ; VW = 8 ; UW = 7</p>
+        </div>
+        <p style="font-size:.9rem;color:var(--muted)">Toutes les longueurs sont en cm.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Le plus grand côté n'est pas forcément écrit en premier. a) C'est [EF]&nbsp;: calcule EF², puis FG² + EG².</div>
+        <div class="sol" hidden>
+          <p>a) Plus grand&nbsp;: [EF]. <span class="n">EF² = 225</span> et <span class="n">FG² + EG² = 81 + 144 = 225</span>&nbsp;: EFG est rectangle.</p>
+          <p>b) Plus grand&nbsp;: [LM]. <span class="n">LM² = 121</span> et <span class="n">KL² + KM² = 49 + 81 = 130</span>&nbsp;: KLM n'est pas rectangle.</p>
+          <p>c) Plus grand&nbsp;: [VW]. <span class="n">VW² = 64</span> et <span class="n">UV² + UW² = 16 + 49 = 65</span>&nbsp;: UVW n'est pas rectangle (à 1 près&nbsp;!).</p>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 4 · Inès et Malo se sont trompés</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Pour chaque copie&nbsp;: explique l'erreur en une phrase, puis donne la bonne conclusion.</p>
+        <div class="copie-el"><b>Inès · triangle IJK, IJ = 8 cm, JK = 10 cm, IK = 6 cm</b><span>IJ² + JK² = 64 + 100 = 164 et IK² = 36. Pas égal&nbsp;: IJK n'est pas rectangle.</span></div>
+        <div class="copie-el"><b>Malo · triangle RST, RS = 9 cm, ST = 12 cm, RT = 15 cm</b><span>9 + 12 = 21 et 21 ≠ 15. RST n'est pas rectangle.</span></div>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Inès&nbsp;: quel est le plus grand côté&nbsp;? Malo&nbsp;: qu'a-t-il oublié sur chaque longueur&nbsp;?</div>
+        <div class="sol" hidden>
+          <p>Inès n'a pas isolé le plus grand côté, [JK]. <span class="n">JK² = 100</span> et <span class="n">IJ² + IK² = 64 + 36 = 100</span>&nbsp;: IJK est rectangle.</p>
+          <p>Malo a oublié les carrés. <span class="n">RT² = 225</span> et <span class="n">RS² + ST² = 81 + 144 = 225</span>&nbsp;: RST est rectangle.</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 5 · Le côté qui manque</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>Trouve la longueur ? pour que le triangle soit rectangle. C'est un nombre entier de cm.</p>
+        <div class="lg">
+          <p><i>a)</i>12 ; 16 ; ? <small>? est le plus grand côté</small></p>
+          <p><i>b)</i>5 ; ? ; 13 <small>13 est le plus grand côté</small></p>
+          <p><i>c)</i>8 ; 10 ; ?</p>
+        </div>
+        <p style="font-size:.9rem;color:var(--muted)">c) Attention&nbsp;: le côté qui manque n'est pas forcément le plus grand.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>C'est le chapitre 4 à l'envers&nbsp;: plus grand côté² = somme des deux autres carrés. b) 13² = 5² + ?², donc ?² = 169 − 25.</div>
+        <div class="sol" hidden>
+          <p>a) <span class="n">12² + 16² = 144 + 256 = 400 = 20²</span>&nbsp;: <b>20&nbsp;cm</b>.</p>
+          <p>b) <span class="n">169 − 25 = 144 = 12²</span>&nbsp;: <b>12&nbsp;cm</b>.</p>
+          <p>c) Si 10&nbsp;cm est le plus grand côté&nbsp;: <span class="n">100 − 64 = 36 = 6²</span>&nbsp;: <b>6&nbsp;cm</b>. Si le côté manquant était le plus grand, son carré vaudrait <span class="n">64 + 100 = 164</span>&nbsp;: ce n'est le carré d'aucun nombre entier.</p>
+        </div>
+      </article>
+
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · La famille 3 – 4 – 5</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>a) Multiplie 3, 4 et 5 par 2, puis par 3, puis par 10. Les triangles obtenus sont-ils rectangles&nbsp;?</p>
+        <p>b) Ajoute 1 à chaque longueur&nbsp;: 4 – 5 – 6. Rectangle&nbsp;?</p>
+        <p>c) Pourquoi multiplier garde l'angle droit, mais pas ajouter&nbsp;?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>c) Multiplier toutes les longueurs par 2, c'est comme agrandir la figure à la photocopieuse.</div>
+        <div class="sol" hidden>
+          <p>a) <span class="n">6 – 8 – 10&nbsp;: 36 + 64 = 100</span>. <span class="n">9 – 12 – 15&nbsp;: 81 + 144 = 225</span>. <span class="n">30 – 40 – 50&nbsp;: 900 + 1 600 = 2 500</span>. Les trois sont rectangles.</p>
+          <p>b) <span class="n">36 ≠ 16 + 25 = 41</span>&nbsp;: non.</p>
+          <p>c) Multiplier toutes les longueurs agrandit la figure sans la déformer&nbsp;: les angles restent les mêmes. Ajouter 1 change la forme.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Bilan ======================= -->
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Le bilan à apprendre<span class="carte">carte à retenir</span></h2>
+  <ul>
+    <li>Pour savoir si un triangle est rectangle, on repère son <b>plus grand côté</b>.</li>
+    <li>On calcule <b>séparément</b> le carré du plus grand côté et la somme des carrés des deux autres.</li>
+    <li><b>Égaux</b>&nbsp;: le triangle est rectangle. <b>Différents</b>&nbsp;: il ne l'est pas. «&nbsp;Presque égal&nbsp;» ne suffit pas.</li>
+  </ul>
+  <p class="ex-b">Exemple&nbsp;: 5 ; 12 ; 13. 13² = 169 et 5² + 12² = 25 + 144 = 169&nbsp;: le triangle est rectangle.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function el(nom, attrs, parent){ var e = document.createElementNS(NS, nom); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function bascule(id){ var b = document.getElementById(id + "-concl-btn"), z = document.getElementById(id + "-concl"); b.onclick = function(){ z.hidden = !z.hidden; b.setAttribute("aria-pressed", String(!z.hidden)); }; }
+
+  /* ---------- flash ---------- */
+  (function(){
+    var b = document.getElementById("flash-btn");
+    b.onclick = function(){ var ouvert = b.getAttribute("aria-pressed") !== "true"; document.querySelectorAll(".flash .rep").forEach(function(r){ r.hidden = !ouvert; }); b.setAttribute("aria-pressed", String(ouvert)); };
+  })();
+
+  /* ---------- activité 1 : la corde à 12 intervalles ---------- */
+  (function(){
+    var U = 58, CX = 280, CY = 150, N = 12;
+    var corde = document.getElementById("corde"), gN = document.getElementById("noeuds"), gI = document.getElementById("infos");
+    var ronds = []; for (var i = 0; i < N; i++) ronds.push(el("circle", { r: 7, fill: "#5a3412", stroke: "#fff", "stroke-width": 2 }, gN));
+    ronds[0].setAttribute("fill", "#d62839");
+
+    // la boucle de départ : 12 nœuds sur un cercle de même longueur
+    function boucle(){ var r = N * U / (2 * Math.PI), p = []; for (var i = 0; i < N; i++){ var t = Math.PI / 2 + 2 * Math.PI * i / N; p.push([CX + r * Math.cos(t), CY + r * Math.sin(t)]); } return { pts: p }; }
+    // triangle de côtés a (base, à partir du nœud rouge), b, c : l'angle observé est au nœud rouge, en face de b
+    function triangle(a, b, c){
+      var ang = Math.acos((a * a + c * c - b * b) / (2 * a * c));
+      var S = [[0, 0], [a, 0], [c * Math.cos(ang), -c * Math.sin(ang)]], L = [a, b, c], p = [];
+      for (var s = 0; s < 3; s++){ var A = S[s], B = S[(s + 1) % 3]; for (var k = 0; k < L[s]; k++) p.push([A[0] + (B[0] - A[0]) * k / L[s], A[1] + (B[1] - A[1]) * k / L[s]]); }
+      var xs = p.map(function(q){ return q[0]; }), ys = p.map(function(q){ return q[1]; });
+      var mx = (Math.min.apply(0, xs) + Math.max.apply(0, xs)) / 2, my = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+      function T(q){ return [CX + (q[0] - mx) * U, CY + 10 + (q[1] - my) * U]; }
+      return { pts: p.map(T), som: S.map(T), cotes: L, angle: ang * 180 / Math.PI };
+    }
+    var FORMES = { t345: triangle(4, 5, 3), t444: triangle(4, 4, 4), t552: triangle(5, 5, 2) };
+    var actuel = boucle().pts, anim = 0;
+
+    function dessine(p){
+      corde.setAttribute("d", "M" + p.map(function(q){ return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L") + "Z");
+      p.forEach(function(q, i){ ronds[i].setAttribute("cx", q[0].toFixed(1)); ronds[i].setAttribute("cy", q[1].toFixed(1)); });
+    }
+    function infos(f){
+      gI.innerHTML = ""; if (!f) return;
+      var S = f.som, A = S[0], B = S[1], C = S[2], G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+      // longueurs des côtés, à l'extérieur
+      for (var s = 0; s < 3; s++){
+        var P = S[s], Q = S[(s + 1) % 3], M = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], dx = M[0] - G[0], dy = M[1] - G[1], d = Math.hypot(dx, dy) || 1;
+        el("text", { x: M[0] + dx / d * 26, y: M[1] + dy / d * 26 + 7, "text-anchor": "middle", "font-family": "Source Sans 3,sans-serif", "font-weight": 700, "font-size": 24, fill: "#1b2a5e" }, gI).textContent = f.cotes[s];
+      }
+      // l'angle au nœud rouge
+      var u = [B[0] - A[0], B[1] - A[1]], v = [C[0] - A[0], C[1] - A[1]], nu = Math.hypot(u[0], u[1]), nv = Math.hypot(v[0], v[1]);
+      u = [u[0] / nu, u[1] / nu]; v = [v[0] / nv, v[1] / nv];
+      var droit = Math.abs(f.angle - 90) < 0.5, coul = droit ? "#17703f" : "#d62839", r = 30;
+      if (droit){
+        var c = 22;
+        el("path", { d: "M" + (A[0] + u[0] * c) + " " + (A[1] + u[1] * c) + "L" + (A[0] + u[0] * c + v[0] * c) + " " + (A[1] + u[1] * c + v[1] * c) + "L" + (A[0] + v[0] * c) + " " + (A[1] + v[1] * c), fill: "rgba(32,163,90,.18)", stroke: coul, "stroke-width": 3 }, gI);
+      } else {
+        el("path", { d: "M" + (A[0] + u[0] * r) + " " + (A[1] + u[1] * r) + "A" + r + " " + r + " 0 0 0 " + (A[0] + v[0] * r) + " " + (A[1] + v[1] * r), fill: "none", stroke: coul, "stroke-width": 3 }, gI);
+      }
+      var bx = [(u[0] + v[0]), (u[1] + v[1])], nb = Math.hypot(bx[0], bx[1]);
+      var lx = A[0] + bx[0] / nb * 72, ly = A[1] + bx[1] / nb * 72 + 7;
+      var txt = droit ? "90°" : (Math.abs(f.angle - Math.round(f.angle)) < 0.05 ? Math.round(f.angle) + "°" : "≈ " + Math.round(f.angle) + "°");
+      var t = el("text", { x: lx, y: ly, "text-anchor": "middle", "font-family": "Source Sans 3,sans-serif", "font-weight": 700, "font-size": 22, fill: coul }, gI); t.textContent = txt;
+      var bb = t.getBBox(); var fond = el("rect", { x: bb.x - 5, y: bb.y - 1, width: bb.width + 10, height: bb.height + 2, rx: 6, fill: "#fff", stroke: coul, "stroke-width": 2 }); gI.insertBefore(fond, t);
+      if (droit){ var t2 = el("text", { x: CX + 150, y: 40, "text-anchor": "middle", "font-family": "Big Shoulders Display,Impact,sans-serif", "font-weight": 800, "font-size": 30, fill: "#17703f" }, gI); t2.textContent = "ANGLE DROIT !"; }
+    }
+    function tendre(nom, instant){
+      var but = nom ? FORMES[nom].pts : boucle().pts, dep = actuel.map(function(q){ return q.slice(); }), t0 = null, D = instant ? 0 : 1000, jeton = ++anim;
+      infos(null);
+      function pas(ts){
+        if (jeton !== anim) return;
+        if (t0 === null) t0 = ts;
+        var x = D ? Math.min(1, (ts - t0) / D) : 1, e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        actuel = dep.map(function(q, i){ return [q[0] + (but[i][0] - q[0]) * e, q[1] + (but[i][1] - q[1]) * e]; });
+        dessine(actuel);
+        if (x < 1) requestAnimationFrame(pas); else if (nom) infos(FORMES[nom]);
+      }
+      if (instant){ actuel = but; dessine(actuel); if (nom) infos(FORMES[nom]); } else requestAnimationFrame(pas);
+    }
+
+    var lignes = Array.prototype.slice.call(document.querySelectorAll("#a1-lignes [data-e]")), etape = 0;
+    var FORME_A = { 1: "t345", 4: "t444", 6: "t552", 8: "t345" };
+    function maj(){ lignes.forEach(function(l){ var n = +l.dataset.e; l.hidden = n > etape; l.classList.toggle("neuf", n === etape); }); }
+    var next = document.getElementById("a1-next");
+    next.onclick = function(){ if (etape >= 8) return; etape++; maj(); if (FORME_A[etape]) tendre(FORME_A[etape]); next.disabled = etape >= 8; };
+    function zero(){ etape = 0; maj(); anim++; actuel = boucle().pts; tendre(null, true); next.disabled = false; }
+    document.getElementById("a1-reset").onclick = zero;
+    zero(); bascule("a1");
+  })();
+
+  /* ---------- activité 2 : lignes qui apparaissent une à une ---------- */
+  (function(){
+    var lignes = Array.prototype.slice.call(document.querySelectorAll("#a2 [data-e]")), etape = 0, max = 0;
+    lignes.forEach(function(l){ max = Math.max(max, +l.dataset.e); });
+    function maj(){ lignes.forEach(function(l){ var n = +l.dataset.e; l.hidden = n > etape; l.classList.toggle("neuf", n === etape); }); }
+    var next = document.getElementById("a2-next");
+    next.onclick = function(){ if (etape >= max) return; etape++; maj(); next.disabled = etape >= max; };
+    document.getElementById("a2-reset").onclick = function(){ etape = 0; maj(); next.disabled = false; };
+    maj(); bascule("a2");
+  })();
+
+  /* ---------- astuces / solutions, tampon ---------- */
+  var mots = ["Validé !", "Bien tendu !", "Angle OK", "Top !"];
+  document.querySelectorAll("[data-ouvre]").forEach(function(b, i){
+    b.addEventListener("click", function(){
+      var ex = b.closest(".ex"), bloc = ex.querySelector("." + b.dataset.ouvre);
+      bloc.hidden = !bloc.hidden; b.setAttribute("aria-pressed", String(!bloc.hidden));
+      if (b.dataset.ouvre !== "sol") return;
+      var t = ex.querySelector(".tampon");
+      if (!t){ t = document.createElement("span"); t.className = "tampon"; t.textContent = mots[i % mots.length]; ex.appendChild(t); }
+      t.classList.remove("go");
+      if (!bloc.hidden){ void t.offsetWidth; t.classList.add("go"); }
+    });
+  });
+
+  /* ---------- habillage : étoiles → couleur, couleur des panneaux ---------- */
+  document.querySelectorAll(".ex").forEach(function(e){ var s = e.querySelector(".stars"); if (!s) return; e.classList.add("s" + (s.textContent.match(/★/g) || []).length); });
+  document.querySelectorAll(".panel .ph2 .picto").forEach(function(i){ var p = i.closest(".panel"); p.classList.add("c-" + i.className.split(" p-")[1]); });
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

@@ -1382,6 +1382,33 @@ window.SITE = {
             { id: "4e-ch5-minijeux", type: "jeu", titre: "Mini-jeu — Sprint des relatifs", resume: "Calcul mental tiré au hasard : ajouter, soustraire, puis multiplier et diviser au fil du chapitre. Seul en 60 s ou au tableau.", ajout: "2026-11-23" }
           ]
         }
+        ,{
+          id: "4e-ch6", num: 6, titre: "Égalité de Pythagore : reconnaître un triangle rectangle", prive: true,
+          resume: "Prouver qu'un triangle est rectangle, ou qu'il ne l'est pas, à partir des longueurs de ses côtés.",
+          seances: [
+            {
+              titre: "Rectangle ou pas ?", duree: "50 min",
+              contenu: [
+                "Flash sans calculatrice : 13², 6² + 8², (−4)² + 3, puis l'égalité de Pythagore à écrire sur un triangle tourné.",
+                "Activité 1 : la corde de Nefer. Une corde fermée de 12 intervalles égaux, tendue en 3 – 4 – 5 : l'angle est droit, et 3² + 4² = 25 = 5². En 4 – 4 – 4 et en 2 – 5 – 5, pas d'angle droit et pas d'égalité.",
+                "Exercices 1 et 2, tout de suite après : le tri de cinq triangles (dont un « presque égal »), puis des cordes de 24 et de 30 intervalles.",
+                "Activité 2 : le piège du plus grand côté. La copie de Léo, avec les côtés dans le désordre, puis la méthode : repérer le plus grand côté, faire deux calculs séparés, comparer.",
+                "Exercices 3 à 5, faits sur le cahier sans calculatrice : trouver le plus grand côté, les erreurs d'Inès et de Malo, le côté qui manque, et un « pour aller plus loin » sur la famille 3 – 4 – 5."
+              ],
+              ressources: ["4e-ch6-s1"],
+              retenir: [
+                "Pour savoir si un triangle est rectangle, on repère son **plus grand côté**.",
+                "On calcule **séparément** le carré du plus grand côté et la somme des carrés des deux autres.",
+                "**Égaux** : le triangle est rectangle. **Différents** : il ne l'est pas. « Presque égal » ne suffit pas."
+              ],
+              exemple: "5 ; 12 ; 13 : 13² = 169 et 5² + 12² = 25 + 144 = 169, le triangle est rectangle.",
+              savoir: "dire si un triangle est rectangle à partir des longueurs de ses trois côtés, en isolant le plus grand côté."
+            }
+          ],
+          ressources: [
+            { id: "4e-ch6-s1", type: "exos", titre: "Séance 1 — Rectangle ou pas ?", resume: "La corde à 12 nœuds de Nefer tendue en 3 – 4 – 5, 4 – 4 – 4 et 2 – 5 – 5, le piège du plus grand côté, puis des exercices corrigés : trier des triangles, les erreurs d'Inès et de Malo, le côté qui manque.", ajout: "2026-12-01" }
+          ]
+        }
       ]
     }
     ,{
