@@ -338,6 +338,8 @@
       long: [] },
     { id: "reciproque", nom: "réciproque", chap: "Tous niveaux · Raisonnement", court: "La réciproque de « si A alors B » est « si B alors A ». Elle n'est pas toujours vraie.",
       long: ["Ex : « si un nombre est multiple de 4, alors il est pair » est vrai ; sa réciproque est fausse (6 est pair, pas multiple de 4)."] },
+    { id: "contraposee", nom: "contraposée", chap: "Tous niveaux · Raisonnement", court: "La contraposée de « si A alors B » est « si non B alors non A ». Elle est toujours vraie quand la phrase de départ l'est.",
+      long: ["Ex : « s'il pleut, la cour est mouillée » devient « si la cour n'est pas mouillée, il ne pleut pas »."] },
     { id: "egalite", nom: "égalité", chap: "Tous niveaux · Raisonnement", court: "Écriture avec un signe = : les deux membres ont la même valeur.",
       long: ["Ex : BC² = AB² + AC²."] },
     { id: "formule", nom: "formule", chap: "Tous niveaux · Raisonnement", court: "Écriture avec des lettres qui donne le calcul à faire. Ex : P ≈ 3,14 × d.",

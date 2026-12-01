@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 3 — L'œil ment</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+  /* couleurs du chapitre 6 : la terre cuite (corde, chantier) et le Nil */
+  --terre:#c2571a; --terre-bg:#fdeee4; --nil:#16798a; --nil-bg:#e2f4f6; --corde:#8a5a2b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.non{background:var(--ko-bg);color:var(--ko)}
+.res.oui{background:var(--ok-bg);color:var(--ok)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.k{border-radius:5px;padding:0 4px;background:var(--terre-bg);box-shadow:0 0 0 2px var(--terre);color:var(--terre)}
+.gl{cursor:help}
+
+/* ===== Flash ===== */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash div.txt .rep{font:700 1.2rem/1.25 var(--f-num);text-align:center}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+
+/* ===== Activité 1 : la corde ===== */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+@media (max-width:820px){.scene-in{grid-template-columns:minmax(0,1fr)}}
+.scene svg{display:block;width:100%;height:auto}
+#corde-svg{background:linear-gradient(#fff,#fff) padding-box;background-color:#fffaf2}
+.etapes{margin:0;padding:12px 16px 12px 34px;list-style:disc}
+@media (min-width:821px){.etapes{border-left:2px dashed var(--line)}}
+@media (max-width:820px){.etapes{border-top:2px dashed var(--line)}}
+.etapes li{margin:4px 0;font-size:1.05rem}
+.etapes li.neuf{animation:monte2 .45s ease}
+.etapes .calcul{font:700 1.3rem/1.3 var(--f-num)}
+.etapes .question{font-weight:700;color:var(--terre)}
+.etapes .question::before{content:"✎ ";}
+@keyframes monte2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Activité 2 : lignes qui apparaissent ===== */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--terre);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte2 .45s ease}
+.copie{font:700 clamp(1.2rem,3vw,1.6rem)/1.35 var(--f-num);background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block;transform:rotate(-.6deg)}
+.copie .faux{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+
+/* ===== Exercices ===== */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{position:relative;background:#fff;border:2px solid var(--ink);border-left-width:8px;border-radius:8px;padding:10px 14px 12px;transition:transform .15s}
+.ex:hover{transform:translateY(-2px)}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--amber-text)}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.3 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.lg{margin:6px 0}.lg p{margin:3px 0;font:700 1.2rem/1.3 var(--f-num)}.lg i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}.lg small{font:500 .85rem var(--f-text);color:var(--muted);margin-left:8px}
+.trip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.trip span{font:700 1.2rem/1.2 var(--f-num);border:2.5px solid var(--corde);border-radius:999px;padding:4px 12px;background:#fff7ea;white-space:nowrap}
+.trip span i{font:600 .85rem var(--f-text);font-style:normal;color:var(--muted);margin-right:5px}
+.copie-el{margin:6px 0;padding:6px 10px;border-left:4px solid var(--line);background:#fafbff;border-radius:0 6px 6px 0}
+.copie-el b{font:700 .9rem var(--f-text);color:var(--muted);display:block}
+.copie-el span{font:700 1.08rem/1.35 var(--f-num)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+.sol .n{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+
+/* ===== Bilan ===== */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fffbe6;padding:12px 16px;box-shadow:0 5px 0 #ffc61a}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+
+/* ===== Habillage joueur du chapitre 6 ===== */
+header.banniere{background:var(--terre);color:#fff;border-radius:12px;padding:18px 330px 16px 20px;min-height:150px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#fff3ea}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:124px;top:12px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:180px;transform:rotate(-2deg)}
+@media (max-width:980px){.bulle{display:none}header.banniere{padding-right:150px}}
+.mascotte .bras{transform-origin:80px 76px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}60%{transform:rotate(8deg)}}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-terre{background:var(--terre);color:#fff}.p-nil{background:var(--nil);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{border-top-width:6px;animation:monte .5s ease-out both}
+.panel.c-or{border-top-color:#ffc61a}.panel.c-terre{border-top-color:var(--terre)}.panel.c-nil{border-top-color:var(--nil)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras,.etapes li.neuf,.pr-l.neuf .pr-e{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+
+/* ===== Séance 2 : la machine à échanger (activité 1) ===== */
+.machine{align-self:stretch;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:#fffaf2;min-height:290px}
+.slot{display:flex;align-items:center;gap:12px;min-height:66px}
+.lab{flex:none;width:92px;text-align:center;font:800 1.5rem/1 var(--f-title);letter-spacing:.05em;color:#fff;background:var(--ink);border-radius:8px;padding:9px 0}
+.chip{font:700 clamp(1.1rem,2.6vw,1.45rem)/1.25 var(--f-num);background:#fff;border:3px solid var(--ink);border-radius:10px;padding:9px 14px;box-shadow:0 3px 0 var(--ink);will-change:transform}
+.chip.x{background:var(--terre-bg);border-color:var(--terre)}
+.chip.y{background:var(--nil-bg);border-color:var(--nil)}
+.chip.fondu{animation:fondu .45s ease}
+@keyframes fondu{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.verdict{align-self:flex-start;font:700 1rem/1.3 var(--f-text);border-radius:20px;padding:5px 14px;border:2px solid var(--line);background:#fff;min-height:34px}
+.verdict.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.verdict.ko{color:var(--ko);background:var(--ko-bg);border-color:var(--ko)}
+.verdict.q{color:var(--terre);background:#fff;border-color:var(--terre);border-style:dashed}
+.encadre{margin-top:10px;border:3px solid var(--terre);border-radius:8px;background:#fff;padding:10px 14px;box-shadow:0 4px 0 var(--terre)}
+.encadre b.t{display:block;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--terre);margin-bottom:2px}
+.encadre p{margin:2px 0;font-size:1.08rem}
+
+/* ===== Activité 2 : le triangle qui tourne ===== */
+#tri-svg{background:#f6fbfc}
+.lettre{display:inline-block;font:700 1.1rem/1 var(--f-num);border-radius:5px;padding:3px 7px;margin:0 1px}
+.lettre.cote{background:var(--terre-bg);box-shadow:0 0 0 2px var(--terre);color:var(--terre)}
+.lettre.manque{background:var(--ok-bg);box-shadow:0 0 0 2px var(--ok);color:var(--ok)}
+
+/* ===== Exercices : le guide qui s'efface ===== */
+.guide{display:inline-flex;align-items:center;gap:8px;font:600 .85rem var(--f-text);color:var(--muted);margin:0 0 4px}
+.guide b{font-size:1rem;letter-spacing:2px;color:var(--terre)}
+.gab{margin:6px 0;padding:6px 12px;border-left:4px solid var(--terre);background:#fffaf5;border-radius:0 6px 6px 0}
+.gab p{margin:3px 0;font-size:1.02rem}
+.gab .n{font-family:var(--f-num);font-weight:700;font-size:1.1em}
+.trou{display:inline-block;min-width:58px;border-bottom:2px dotted var(--muted);height:1em;vertical-align:baseline}
+.trou.l{min-width:110px}
+.trou{text-align:center}
+.gab .r{color:var(--ok);font-weight:700}
+.trou .r{visibility:hidden}
+.ex.corrige .trou{border-bottom-color:transparent}
+.ex.corrige .trou .r{visibility:visible}
+.gab p>.r{display:none}
+.ex.corrige .gab p>.r{display:inline}
+.ex.corrige .gab .pts{display:none}
+.mots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mots span{font:600 .9rem var(--f-text);border:2px dashed var(--terre);color:var(--terre);border-radius:20px;padding:2px 10px;background:#fff}
+.fig-ex{float:right;width:132px;margin:0 0 4px 10px}
+@media (max-width:520px){.fig-ex{float:none;display:block;margin:6px auto}}
+
+/* ===== Séance 3 : les morceaux faux, le dessin de l'accroche ===== */
+.chip.faux{background:var(--ko-bg);border-color:var(--ko);color:var(--ko);box-shadow:0 3px 0 var(--ko)}
+.chip.faux::before{content:"✗ "}
+#hook-svg{background:#f6fbfc}
+
+.deux{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.v{border-radius:8px;padding:6px 10px;border:2px solid var(--line);background:#fff}
+.v p{margin:3px 0 0;font-size:1rem}
+.v.att{border-color:var(--ok);background:var(--ok-bg)}
+.v.exp{border-color:var(--nil);background:var(--nil-bg)}
+.badge{display:inline-block;font:700 .72rem var(--f-text);letter-spacing:.04em;text-transform:uppercase;border-radius:20px;padding:1px 9px;color:#fff}
+.v.att .badge{background:var(--ok)}.v.exp .badge{background:var(--nil)}
+.v .plus{font-size:.92rem;color:var(--muted);margin-top:2px}
+.gab .ver{margin-top:6px}
+.gab .ver b{color:var(--terre)}
+.sol b{font-weight:700}
+
+/* ===== Séance 3 : le cahier qui se construit (comme les séances 4 et 5 du chapitre 4) ===== */
+.act-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:900px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+.fig{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px}
+.fig svg{display:block;width:100%;height:auto}
+.ctrl{margin-top:8px}
+.etape{font:700 .95rem var(--f-text);color:var(--muted);min-width:5.4em;text-align:center}
+.ta{color:#C23B27;font-weight:700}.tb{color:#A8780A;font-weight:700}.tc{color:#1E7A4C;font-weight:700}
+.neq{color:var(--ko);font-weight:700;background:var(--ko-bg);border-radius:4px;padding:0 4px}
+.mini{font-size:.85rem;color:var(--muted)}
+.cahier{position:relative;background-color:#FFFEF8;border:2px solid #D9CFB8;border-radius:10px;padding:6px 14px 6px 52px;min-height:238px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,#D6E4F2 33px,#D6E4F2 34px)}
+.cahier::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#E8A0A0}
+.bloc{position:relative;opacity:0;transition:opacity .45s ease}
+.bloc .l{min-height:34px;line-height:34px;font:600 1.12rem/34px var(--f-num)}
+.bloc .num{position:absolute;left:-44px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#FFD75E;font:800 .9rem var(--f-title);display:flex;align-items:center;justify-content:center}
+.bloc .note{font:italic 500 .8rem var(--f-text);color:#8A7A5A;margin-left:8px;white-space:nowrap}
+.bloc.on{opacity:1}
+.egal{font-size:1rem;line-height:1.5;padding:9px 13px;border-radius:10px;background:var(--ok-bg);border:2px solid #4CAF7D;margin:8px 0 0}
+.egal.neutre{background:#EEF3FA;border-color:#9DB8D8}
+.egal .piege{display:block;margin-top:6px;color:#9A3412}
+@media (prefers-reduced-motion:reduce){.bloc{transition:none}}
+.ctrl{justify-content:center}
+.bloc .l{font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 6 · Égalité de Pythagore</span><div class="bulle">Prouve-le&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="sceptique">
+  <ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/>
+  <line x1="52" y1="114" x2="49" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <line x1="68" y1="114" x2="71" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M42 140h12M66 140h12" stroke="#5a3412" stroke-width="6" stroke-linecap="round"/>
+  <!-- bras gauche croisé -->
+  <path d="M42 78L34 98L62 100" fill="none" stroke="#0f5a68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="62" cy="100" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/>
+  <!-- bras droit levé avec la loupe -->
+  <g class="bras"><line x1="80" y1="76" x2="92" y2="58" stroke="#16798a" stroke-width="9" stroke-linecap="round"/>
+    <line x1="93" y1="56" x2="98" y2="46" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="101" cy="30" r="16" fill="#e2f4f6" stroke="#ffc61a" stroke-width="5"/>
+    <circle cx="101" cy="30" r="16" fill="none" stroke="#1b2a5e" stroke-width="2"/>
+    <path d="M91 26Q94 19 101 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M94 36l7-9h7" fill="none" stroke="#1b2a5e" stroke-width="2"/>
+    <circle cx="92" cy="58" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/></g>
+  <!-- pull -->
+  <path d="M40 64h40l8 54H32z" fill="#16798a" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M52 64q8 10 16 0" fill="#fff" stroke="#1b2a5e" stroke-width="2.5"/>
+  <path d="M33 104h54" stroke="#0f5a68" stroke-width="4"/>
+  <path d="M60 86v8h8" fill="none" stroke="#ffc61a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- tête -->
+  <circle cx="60" cy="44" r="17" fill="#f1c59b" stroke="#1b2a5e" stroke-width="4"/>
+  <path d="M43 40Q44 24 60 24Q77 24 77 40Q72 32 60 33Q48 32 43 40Z" fill="#5a3412" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M49 40l9 1" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M63 36Q69 33 73 37" fill="none" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="54" cy="46" r="2.4" fill="#1b2a5e"/><circle cx="67" cy="46" r="3.4" fill="#fff" stroke="#1b2a5e" stroke-width="2"/><circle cx="67.6" cy="46.4" r="1.4" fill="#1b2a5e"/>
+  <path d="M52 56q8 -3 16 1" fill="none" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
+  <h1>Séance 3 · <span>L'œil ment</span></h1>
+  <p class="sub">Le dessin a l'air rectangle. Le sceptique à la loupe, lui, ne croit que les calculs. Et il sait aussi dire <b>non</b>.</p>
+</header>
+
+<!-- ======================= Accroche ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Accroche · Fais confiance à ton œil <span class="pill">si tu l'oses</span></h2>
+  <div class="scene"><div class="scene-in">
+    <svg id="hook-svg" viewBox="0 10 460 245" role="img" aria-label="Un triangle qui a l'air rectangle, puis un autre dessiné de travers.">
+      <g id="gA"><g transform="translate(0,-40)">
+        <path d="M70 225L358 225L68.75 141Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>
+        <line id="hlA" x1="68.75" y1="141" x2="358" y2="225" stroke="#c2571a" stroke-width="8" stroke-linecap="round" hidden/>
+        <g font-family="Work Sans,sans-serif" font-weight="700" font-size="20" fill="#1b2a5e" text-anchor="middle"><text x="50" y="132">B</text><text x="50" y="248">A</text><text x="376" y="240">C</text></g>
+        <g id="labA" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="24" fill="#1b2a5e" text-anchor="middle"><text x="42" y="188">7</text><text x="214" y="254">24</text><text x="238" y="162">25,1</text></g>
+        <text x="452" y="62" text-anchor="end" font-family="Work Sans,sans-serif" font-size="14" fill="#56608a">dessin à l'échelle (en cm)</text>
+      </g></g>
+      <g id="gB" hidden>
+        <path d="M80 215Q215 222 350 226Q268 138 190 52Q132 130 80 215Z" fill="#e2f4f6" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path id="hlB" d="M350 226Q268 138 190 52" fill="none" stroke="#c2571a" stroke-width="8" stroke-linecap="round" hidden/>
+        <g font-family="Work Sans,sans-serif" font-weight="700" font-size="20" fill="#1b2a5e" text-anchor="middle"><text x="62" y="232">S</text><text x="368" y="240">T</text><text x="190" y="38">R</text></g>
+        <g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="24" fill="#1b2a5e" text-anchor="middle"><text x="112" y="136">15</text><text x="215" y="250">36</text><text x="294" y="130">39</text></g>
+        <text x="452" y="22" text-anchor="end" font-family="Work Sans,sans-serif" font-size="14" fill="#56608a">dessin à main levée (en cm)</text>
+      </g>
+    </svg>
+    <ul class="etapes" id="h-lignes">
+      <li>Ce triangle ABC est dessiné <b>à l'échelle</b>. <span class="question">Est-il rectangle en A&nbsp;? Vote à main levée.</span></li>
+      <li data-e="1">Le sceptique sort sa loupe et mesure&nbsp;: <span class="num">AB = 7</span>, <span class="num">AC = 24</span>, <span class="num">BC = 25,1</span>.</li>
+      <li data-e="2">«&nbsp;Prouve-le&nbsp;!&nbsp;» Deux calculs séparés.<br><span class="calcul">BC² = 25,1² = 630,01</span><br><span class="calcul">AB² + AC² = 49 + 576 = 625</span></li>
+      <li data-e="3"><span class="num">630,01 ≠ 625</span>. <b>ABC n'est pas rectangle</b>&nbsp;! Son angle en A fait 90,9°&nbsp;: l'œil ne voit pas 0,9°.</li>
+      <li data-e="4">Et dans l'autre sens&nbsp;? Ce dessin à main levée a l'air tout de travers. <span class="question">Rectangle en S&nbsp;?</span></li>
+      <li data-e="5"><span class="calcul">RT² = 39² = 1&nbsp;521</span><br><span class="calcul">RS² + ST² = 225 + 1&nbsp;296 = 1&nbsp;521</span></li>
+      <li data-e="6">Égaux&nbsp;: RST <b>est</b> rectangle. L'œil se trompe dans les deux sens, <b>seul le calcul décide</b>.</li>
+    </ul>
+  </div></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn main" id="h-next">Étape suivante ▶</button>
+    <button class="btn" id="h-reset">Recommencer</button>
+  </div>
+</section>
+
+<!-- ======================= Activité 1 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-terre" aria-hidden="true"><b>1</b></span>Activité 1 · La rédaction du «&nbsp;non&nbsp;», pas à pas</h2>
+  <p style="margin:0">Le sceptique a mesuré, mais il veut une preuve écrite. Choisis un triangle, puis avance étape par étape&nbsp;: <b>la rédaction se construit dans le cahier à droite</b>. Recopie-la au fur et à mesure.</p>
+  <div class="row" id="a1-choix" role="group" aria-label="Choisir un triangle" style="margin-top:8px"></div>
+  <div class="act-grid">
+    <div>
+      <div class="fig"><svg id="a1-svg" viewBox="0 0 560 360" role="img" aria-label="Un triangle qui a l'air rectangle, avec ses longueurs et la comparaison des deux calculs"></svg></div>
+    </div>
+    <div>
+      <div class="cahier" id="a1-cahier" aria-label="La rédaction qui se construit"></div>
+      <div class="egal neutre" id="a1-txt" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="row ctrl">
+    <button type="button" class="btn" id="a1-prec">◀ Précédente</button>
+    <span class="etape" id="a1-etape">Étape 0 / 6</span>
+    <button type="button" class="btn main" id="a1-suiv">Étape suivante ▶</button>
+    <button type="button" class="btn" id="a1-tout">Tout afficher</button>
+    <button type="button" class="btn" id="a1-rec">↺ Recommencer</button>
+  </div>
+</section>
+
+<div class="encadre" style="margin-top:0">
+  <b class="t">À retenir · Prouver qu'un triangle n'est pas rectangle</b>
+  <p style="line-height:1.8">Dans le triangle ABC, le plus grand côté est <span class="tc">[BC]</span>.<br>
+  D'une part, <span class="tc">BC²</span> = …<br>
+  D'autre part, <span class="ta">AB²</span> + <span class="tb">AC²</span> = …<br>
+  On constate que <span class="tc">BC²</span> <span class="neq">≠</span> <span class="ta">AB²</span> + <span class="tb">AC²</span>.</p>
+  <p><b>Version courte</b> <span class="mini">(attendue en 4e et en 3e)</span>&nbsp;: l'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle.</p>
+  <p><b>Version contraposée</b> <span class="mini">(bonne habitude pour plus tard)</span>&nbsp;: d'après la contraposée du théorème de Pythagore, ABC n'est pas rectangle.</p>
+</div>
+
+<!-- ======================= Exercices 1 et 2 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>Le sceptique veut un «&nbsp;non&nbsp;» bien rédigé <span class="pill">calculatrice autorisée</span></h2>
+  <p class="consigne-cahier">Sur ton cahier&nbsp;: la rédaction complète, sans recopier l'énoncé. Quand le triangle n'est pas rectangle, écris <b>les deux conclusions</b>. Le guide s'efface d'un exercice à l'autre (<b style="color:var(--terre);letter-spacing:2px">●●●●</b> très guidé, <b style="color:var(--terre);letter-spacing:2px">○○○○</b> aucune aide).</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Le pignon de la cabane</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p class="guide"><b aria-hidden="true">●●●●</b> Rédaction à compléter</p>
+        <p>Zoé jure que le pignon ABC de sa cabane est rectangle en A. Le sceptique en doute&nbsp;: <span class="num">AB = 1,5&nbsp;m</span>, <span class="num">AC = 2&nbsp;m</span>, <span class="num">BC = 2,6&nbsp;m</span>. Prouve que ABC n'est pas rectangle.</p>
+        <div class="gab">
+          <p>Dans le triangle ABC, le plus grand côté est <span class="trou"><span class="r">[BC]</span></span>.</p>
+          <p>D'une part, <span class="n">BC² = <span class="trou"><span class="r">2,6</span></span>² = <span class="trou"><span class="r">6,76</span></span></span>.</p>
+          <p>D'autre part, <span class="n">AB² + AC² = <span class="trou"><span class="r">2,25</span></span> + <span class="trou"><span class="r">4</span></span> = <span class="trou"><span class="r">6,25</span></span></span>.</p>
+          <p>On constate que <span class="n">BC² <span class="trou"><span class="r">≠</span></span> AB² + AC²</span>.</p>
+          <p class="ver"><b>Version courte</b> : l'égalité de Pythagore n'est <span class="trou l"><span class="r">pas vérifiée</span></span>, donc ABC <span class="trou l"><span class="r">n'est pas rectangle</span></span>.</p>
+          <p class="ver"><b>Version contraposée</b> : d'après la <span class="trou l"><span class="r">contraposée</span></span> du théorème de Pythagore, ABC <span class="trou l"><span class="r">n'est pas rectangle</span></span>.</p>
+        </div>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Les deux calculs restent séparés, comme toujours. Cette fois, ils ne donnent pas le même nombre.</div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Les fanions de Maya</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p class="guide"><b aria-hidden="true">●●○○</b> Le début des phrases</p>
+        <p>Maya a cousu deux fanions (en dm). Le rouge RST&nbsp;: <span class="num">RS = 1,6</span>, <span class="num">ST = 3</span>, <span class="num">RT = 3,4</span>. Le bleu EFG&nbsp;: <span class="num">EF = 2,1</span>, <span class="num">FG = 2,8</span>, <span class="num">EG = 3,6</span>. Elle jure qu'ils sont rectangles en S et en F. A-t-elle raison&nbsp;?</p>
+        <div class="gab"><p><b>Fanion rouge</b></p><p>Dans le triangle RST, le plus grand côté est <span class="pts">…</span><span class="r">[RT].</span></p><p>D'une part, <span class="pts">…</span><span class="r"><span class="n">RT² = 3,4² = 11,56</span>.</span></p><p>D'autre part, <span class="pts">…</span><span class="r"><span class="n">RS² + ST² = 2,56 + 9 = 11,56</span>.</span></p><p>On constate que <span class="pts">…</span><span class="r"><span class="n">RT² = RS² + ST²</span>.</span></p><p>Conclusion&nbsp;: d'après la <span class="pts">…</span><span class="r">réciproque du théorème de Pythagore, RST est rectangle en S. Maya a raison.</span></p></div>
+        <div class="gab"><p><b>Fanion bleu</b></p><p>Dans le triangle EFG, le plus grand côté est <span class="pts">…</span><span class="r">[EG].</span></p><p>D'une part, <span class="pts">…</span><span class="r"><span class="n">EG² = 3,6² = 12,96</span>.</span></p><p>D'autre part, <span class="pts">…</span><span class="r"><span class="n">EF² + FG² = 4,41 + 7,84 = 12,25</span>.</span></p><p>On constate que <span class="pts">…</span><span class="r"><span class="n">EG² ≠ EF² + FG²</span>.</span></p><p class="ver"><b>Version courte</b> : l'égalité de Pythagore <span class="pts">…</span><span class="r">n'est pas vérifiée, donc EFG n'est pas rectangle. Maya a tort.</span></p><p class="ver"><b>Version contraposée</b> : d'après la <span class="pts">…</span><span class="r">contraposée du théorème de Pythagore, EFG n'est pas rectangle.</span></p></div>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Tu ne sais pas encore si c'est «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;». Fais les deux calculs, puis compare&nbsp;: c'est eux qui choisissent la fin de la rédaction.</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Activité 2 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-nil" aria-hidden="true"><b>2</b></span>Activité 2 · Pourquoi a-t-on le droit&nbsp;?</h2>
+  <p style="margin:0">Une phrase vraie, sa <span class="gl" data-t="reciproque">réciproque</span>, sa <span class="gl" data-t="contraposee">contraposée</span>. Le sceptique cherche un contre-exemple&nbsp;: laquelle résiste&nbsp;? Choisis une phrase, puis avance étape par étape.</p>
+  <div class="row" id="a2-choix" role="group" aria-label="Choisir une phrase" style="margin-top:8px"></div>
+  <div class="act-grid">
+    <div>
+      <div class="machine" id="mach2" style="border:2px solid var(--line);border-radius:8px;min-height:250px">
+        <div class="slot" id="slot-si2"><span class="lab">Si</span></div>
+        <div class="slot" id="slot-alors2"><span class="lab">alors</span></div>
+        <div class="verdict" id="verdict2"></div>
+      </div>
+    </div>
+    <div>
+      <div class="cahier" id="a2-cahier" aria-label="Les phrases qui se construisent"></div>
+      <div class="egal neutre" id="a2-txt" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="row ctrl">
+    <button type="button" class="btn" id="a2-prec">◀ Précédente</button>
+    <span class="etape" id="a2-etape">Étape 0 / 5</span>
+    <button type="button" class="btn main" id="a2-suiv">Étape suivante ▶</button>
+    <button type="button" class="btn" id="a2-tout">Tout afficher</button>
+    <button type="button" class="btn" id="a2-rec">↺ Recommencer</button>
+  </div>
+</section>
+
+<!-- ======================= Exercices 3 et plus loin ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>Le sceptique contre-attaque <span class="pill">calculatrice autorisée</span></h2>
+  <p class="consigne-cahier">Rédaction complète, sans recopier l'énoncé. Pour un «&nbsp;non&nbsp;», écris les deux conclusions.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 3 · Le vieux mur du verger</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p class="guide"><b aria-hidden="true">○○○○</b> Aucune aide</p>
+        <svg class="fig-ex" viewBox="0 0 140 120" role="img" aria-label="Une échelle [PS] posée contre un mur : P au sol, M au pied du mur, S sur le mur."><rect x="112" y="12" width="18" height="92" fill="#e9e2d4"/><path d="M6 104H134" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M30 104L112 30" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><g font-family="Work Sans,sans-serif" font-weight="700" font-size="13" fill="#1b2a5e"><text x="24" y="118">P</text><text x="108" y="118">M</text><text x="96" y="30">S</text></g></svg>
+        <p>Dans le verger, une échelle [PS] de <span class="num">3,7&nbsp;m</span> est posée contre un vieux mur. Son pied P est à <span class="num">120&nbsp;cm</span> du pied M du mur. Son sommet S touche le mur à <span class="num">3,4&nbsp;m</span> de M, mesurés le long du mur.</p>
+        <p>Le sol est horizontal. Le mur est-il perpendiculaire au sol&nbsp;? Conclus avec <b>les deux versions</b>.</p>
+        <div class="tools" style="clear:both"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Une longueur n'est pas dans la même unité que les autres. Convertis d'abord. Le mur est perpendiculaire au sol si PMS est rectangle en M.</div>
+        <div class="sol" hidden>
+          <p><span class="n">120&nbsp;cm = 1,2&nbsp;m</span>. Dans le triangle PMS, le plus grand côté est [PS].</p>
+          <p><span class="n">PS² = 3,7² = 13,69</span> et <span class="n">PM² + MS² = 1,44 + 11,56 = 13</span>.</p>
+          <p>On constate que <span class="n">PS² ≠ PM² + MS²</span>.</p>
+          <p><b>Version courte</b>&nbsp;: l'égalité de Pythagore n'est pas vérifiée, donc PMS n'est pas rectangle en M.</p>
+          <p><b>Version contraposée</b>&nbsp;: d'après la contraposée du théorème de Pythagore, PMS n'est pas rectangle en M.</p>
+          <p>Le mur <b>n'est pas</b> perpendiculaire au sol, il penche.</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · La copie de Noa</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>Triangle ABC&nbsp;: <span class="num">AB = 1,5</span>, <span class="num">AC = 3,6</span>, <span class="num">BC = 3,9</span>. Les calculs de Noa sont justes, mais le sceptique ne la croit pas.</p>
+        <div class="copie-el"><b>Copie de Noa</b><span>Le plus grand côté est [AC].<br>AC² = 3,6² = 12,96<br>AB² + BC² = 2,25 + 15,21 = 17,46<br>L'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle.</span></div>
+        <p>a) Trouve son erreur. Que penser vraiment d'ABC&nbsp;?</p>
+        <p>b) Le triangle EFG a <span class="num">EF = 2,1</span> et <span class="num">FG = 2,8</span>. Quelle longueur donner à [EG] pour qu'il soit rectangle en F&nbsp;? Prouve-le.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>a) Compare 3,6 et 3,9&nbsp;: quel est vraiment le plus grand côté&nbsp;? b) Cherche le nombre dont le carré vaut 2,1² + 2,8².</div>
+        <div class="sol" hidden>
+          <p><b>a)</b> Le plus grand côté est [BC] (3,9 &gt; 3,6), pas [AC]. <span class="n">BC² = 15,21</span> et <span class="n">AB² + AC² = 2,25 + 12,96 = 15,21</span>&nbsp;: d'après la réciproque du théorème de Pythagore, ABC <b>est</b> rectangle en A.</p>
+          <p><b>b)</b> <span class="n">2,1² + 2,8² = 4,41 + 7,84 = 12,25 = 3,5²</span>. Il faut <b>EG = 3,5</b>. Alors <span class="n">EG² = EF² + FG²</span>, et d'après la réciproque du théorème de Pythagore, EFG est rectangle en F.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Bilan ======================= -->
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Le bilan à apprendre<span class="carte">carte à retenir</span></h2>
+  <ul>
+    <li>Le dessin ne prouve rien&nbsp;: <b>seul le calcul décide</b>.</li>
+    <li>Plus grand côté au carré <b>égal</b> à la somme des deux autres carrés&nbsp;: le triangle est rectangle (réciproque). <b>Différent</b>&nbsp;: il n'est pas rectangle.</li>
+    <li>Pour conclure «&nbsp;non&nbsp;», deux versions&nbsp;: <b>courte</b> (attendue en 4e et en 3e) ou <b>contraposée</b> (bonne habitude pour plus tard).</li>
+    <li>La <b>contraposée</b> d'une phrase&nbsp;: on échange le si et le alors <b>et</b> on met un «&nbsp;non&nbsp;» partout. Elle est toujours vraie si la phrase l'est. La réciproque, non.</li>
+  </ul>
+  <p class="ex-b">Modèle&nbsp;: Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = 2,6² = 6,76. D'autre part, AB² + AC² = 2,25 + 4 = 6,25. On constate que BC² ≠ AB² + AC².</p>
+  <p class="ex-b"><b>Version courte&nbsp;:</b> l'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle.</p>
+  <p class="ex-b"><b>Version contraposée&nbsp;:</b> d'après la contraposée du théorème de Pythagore, ABC n'est pas rectangle.</p>
+</section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var CALME = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lignesPasAPas(idListe, idNext, idReset, surEtape){
+    var lignes = Array.prototype.slice.call(document.querySelectorAll("#" + idListe + " [data-e]")), etape = 0, max = 0;
+    lignes.forEach(function(l){ max = Math.max(max, +l.dataset.e); });
+    function maj(){ lignes.forEach(function(l){ var n = +l.dataset.e; l.hidden = n > etape; l.classList.toggle("neuf", n === etape); }); }
+    var next = document.getElementById(idNext);
+    next.onclick = function(){ if (etape >= max) return; etape++; maj(); surEtape(etape, true); next.disabled = etape >= max; };
+    document.getElementById(idReset).onclick = function(){ etape = 0; maj(); surEtape(0, false); next.disabled = false; };
+    maj(); surEtape(0, false);
+  }
+
+  /* ---------- accroche : deux dessins qui mentent ---------- */
+  (function(){
+    var gA = document.getElementById("gA"), gB = document.getElementById("gB");
+    var labA = document.getElementById("labA"), hlA = document.getElementById("hlA"), hlB = document.getElementById("hlB");
+    lignesPasAPas("h-lignes", "h-next", "h-reset", function(n){
+      function vis(e, v){ if (v) e.removeAttribute("hidden"); else e.setAttribute("hidden", ""); }
+      vis(gA, n < 4); vis(gB, n >= 4); vis(labA, n >= 1); vis(hlA, n >= 2); vis(hlB, n >= 5);
+    });
+  })();
+
+  /* ---------- outils communs ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function el(nom, attrs, parent){ var e = document.createElementNS(NS, nom); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function $(id){ return document.getElementById(id); }
+  function fr(x){ return String(x).replace(".", ","); }
+  function carre(x){ return Math.round(x * x * 1e6) / 1e6; }
+  function etapier(p, max, rendre){
+    var etat = 0;
+    function maj(){ $(p + "-etape").textContent = "Étape " + etat + " / " + max; $(p + "-prec").disabled = etat === 0; $(p + "-suiv").disabled = etat === max; }
+    $(p + "-suiv").onclick = function(){ if (etat < max){ etat++; maj(); rendre(etat, true); } };
+    $(p + "-prec").onclick = function(){ if (etat > 0){ etat--; maj(); rendre(etat, false); } };
+    $(p + "-tout").onclick = function(){ etat = max; maj(); rendre(etat, false); };
+    $(p + "-rec").onclick = function(){ etat = 0; maj(); rendre(etat, false); };
+    return { raz: function(){ etat = 0; maj(); rendre(0, false); } };
+  }
+  function cahier(id, blocs){
+    var cah = $(id); cah.innerHTML = "";
+    blocs.forEach(function(b){
+      var d = document.createElement("div"); d.className = "bloc"; d.setAttribute("data-e", b.e);
+      d.innerHTML = '<span class="num">' + b.e + '</span><div class="l">' + b.l + '<span class="note">' + b.note + '</span></div>';
+      cah.appendChild(d);
+    });
+  }
+  function montreBlocs(id, n){ Array.prototype.forEach.call($(id).children, function(b){ b.classList.toggle("on", +b.getAttribute("data-e") <= n); }); }
+  function choix(id, noms, quand){
+    var box = $(id);
+    noms.forEach(function(nom, k){
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = nom;
+      b.addEventListener("click", function(){ Array.prototype.forEach.call(box.children, function(x, j){ x.setAttribute("aria-pressed", j === k ? "true" : "false"); }); quand(k); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- la machine à si / alors, avec « non » ---------- */
+  function fabrique(idSi, idAlors, idVerdict, JEUX){
+    var sSi = $(idSi), sAlors = $(idAlors), verdict = $(idVerdict);
+    var X = document.createElement("div"), Y = document.createElement("div");
+    X.className = "chip x"; Y.className = "chip y";
+    var etat = null;
+    function place(ech){ sSi.appendChild(ech ? Y : X); sAlors.appendChild(ech ? X : Y); }
+    function raz(){ [X, Y].forEach(function(c){ c.style.transition = "none"; c.style.transform = ""; }); }
+    function echange(ech){
+      var avant = [X.getBoundingClientRect(), Y.getBoundingClientRect()];
+      place(ech);
+      if (CALME) return;
+      [X, Y].forEach(function(c, i){
+        var apres = c.getBoundingClientRect();
+        c.style.transition = "none";
+        c.style.transform = "translate(" + (avant[i].left - apres.left) + "px," + (avant[i].top - apres.top) + "px)";
+        void c.offsetWidth;
+        c.style.transition = "transform .9s cubic-bezier(.55,0,.3,1)";
+        c.style.transform = "";
+      });
+    }
+    function textes(J, t, anime){
+      X.textContent = t === "pos" ? J.A : J.nA; Y.textContent = t === "pos" ? J.B : J.nB;
+      [X, Y].forEach(function(c){ c.classList.remove("fondu"); if (anime && !CALME){ void c.offsetWidth; c.classList.add("fondu"); } });
+    }
+    return {
+      montre: function(e, anime){
+        var J = JEUX[e.j];
+        if (!anime) etat = null;
+        if (!etat){ raz(); textes(J, e.t, false); place(e.ech); }
+        else if (e.j !== etat.j){ raz(); textes(J, e.t, anime); place(e.ech); }
+        else {
+          if (e.t !== etat.t) textes(J, e.t, anime);
+          if (e.ech !== etat.ech){ if (anime) echange(e.ech); else place(e.ech); }
+        }
+        etat = { j: e.j, t: e.t, ech: e.ech };
+        verdict.className = "verdict " + e.v[0]; verdict.textContent = e.v[1];
+      }
+    };
+  }
+
+  /* ---------- activité 1 : la rédaction du « non », pas à pas ---------- */
+  (function(){
+    var T = [
+      { nom: "ABC", S: "A", B: "B", C: "C", n1: "AB", v1: 7,   n2: "AC", v2: 24,  nh: "BC", vh: 25.1 },
+      { nom: "DEF", S: "D", B: "E", C: "F", n1: "DE", v1: 4.8, n2: "DF", v2: 6.4, nh: "EF", vh: 8.2 }
+    ];
+    var k = 0, d = null, scene = null, n = 0;
+    function donnees(t){
+      var q1 = carre(t.v1), q2 = carre(t.v2), qh = carre(t.vh), S = Math.round((q1 + q2) * 1e6) / 1e6;
+      return { t: t, q1: q1, q2: q2, qh: qh, S: S };
+    }
+    function dessine(svg, d){
+      var t = d.t;
+      var cs = (t.v1 * t.v1 + t.v2 * t.v2 - t.vh * t.vh) / (2 * t.v1 * t.v2), sn = Math.sqrt(1 - cs * cs);
+      var P = { S: [0, 0], C: [t.v2, 0], B: [t.v1 * cs, t.v1 * sn] };
+      var xs = [P.S[0], P.C[0], P.B[0]], ys = [P.S[1], P.C[1], P.B[1]];
+      var w = Math.max.apply(null, xs) - Math.min.apply(null, xs), h = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+      var sc = Math.min(400 / w, 150 / h), x0 = 80 + (400 - w * sc) / 2, y0 = 86 + 150 - (150 - h * sc) / 2 - 8;
+      function f(p){ return [x0 + (p[0] - Math.min.apply(null, xs)) * sc, y0 - (p[1] - Math.min.apply(null, ys)) * sc]; }
+      var S = f(P.S), B = f(P.B), C = f(P.C), cen = [(S[0] + B[0] + C[0]) / 3, (S[1] + B[1] + C[1]) / 3];
+      function ext(p, r){ var dx = p[0] - cen[0], dy = p[1] - cen[1], L = Math.hypot(dx, dy) || 1; return [p[0] + dx / L * r, p[1] + dy / L * r]; }
+      function txt(x, y, s, size, fill, parent, extra){ var a = { x: x.toFixed(1), y: y.toFixed(1), "text-anchor": "middle", "dominant-baseline": "central", "font-family": "Source Sans 3,sans-serif", "font-weight": 700, "font-size": size, fill: fill }; for (var q in extra) a[q] = extra[q]; var e = el("text", a, parent); e.textContent = s; return e; }
+      var banniere = txt(280, 26, "", 24, "#1b2a5e", svg, { "font-family": "Work Sans,sans-serif" });
+      el("path", { d: "M" + S + "L" + C + "L" + B + "Z", fill: "#fff4b8", stroke: "#1b2a5e", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      var hl = el("line", { x1: B[0], y1: B[1], x2: C[0], y2: C[1], stroke: "#1E7A4C", "stroke-width": 8, "stroke-linecap": "round", opacity: 0 }, svg);
+      [[S, t.S], [B, t.B], [C, t.C]].forEach(function(s){ var p = ext(s[0], 22); txt(p[0], p[1], s[1], 22, "#1b2a5e", svg, { "font-family": "Work Sans,sans-serif" }); });
+      [[S, B, fr(t.v1) + " cm"], [S, C, fr(t.v2) + " cm"], [B, C, fr(t.vh) + " cm"]].forEach(function(c, i){
+        var m = [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2], ux = c[1][0] - c[0][0], uy = c[1][1] - c[0][1], L = Math.hypot(ux, uy) || 1, nx = -uy / L, ny = ux / L;
+        if ((m[0] + nx - cen[0]) * nx + (m[1] + ny - cen[1]) * ny < 0){ nx = -nx; ny = -ny; }
+        var p = [m[0] + nx * (i === 2 ? 28 : 24), m[1] + ny * (i === 2 ? 28 : 24)];
+        txt(p[0], p[1], c[2], 19, i === 2 ? "#1E7A4C" : "#1b2a5e", svg);
+      });
+      /* les deux calculs et le signe */
+      var g1 = el("g", { opacity: 0 }, svg), g2 = el("g", { opacity: 0 }, svg), gs = el("g", { opacity: 0 }, svg);
+      el("rect", { x: 20, y: 290, width: 236, height: 52, rx: 10, fill: "#E8F6EE", stroke: "#1E7A4C", "stroke-width": 3 }, g1);
+      txt(138, 316, t.nh + "² = " + fr(d.qh), 24, "#1E7A4C", g1);
+      el("rect", { x: 304, y: 290, width: 236, height: 52, rx: 10, fill: "#FFF6D6", stroke: "#A8780A", "stroke-width": 3 }, g2);
+      txt(422, 316, t.n1 + "² + " + t.n2 + "² = " + fr(d.S), 22, "#8a5a00", g2);
+      var sg = txt(280, 316, "?", 44, "#b3261e", gs);
+      return {
+        set: function(n){
+          function v(e, o){ e.setAttribute("opacity", o ? 1 : 0); }
+          v(hl, n >= 1);
+          v(g1, n >= 2); v(g2, n >= 3); v(gs, n >= 3); sg.textContent = n >= 4 ? "≠" : "?";
+          banniere.textContent = n >= 5 ? t.nom + " n'est pas rectangle" : "Rectangle en " + t.S + " ?";
+          banniere.setAttribute("fill", n >= 5 ? "#b3261e" : "#1b2a5e");
+        }
+      };
+    }
+    function blocs(d){
+      var t = d.t, H = t.nh;
+      return [
+        { e: 1, note: "le plus grand côté", l: 'Dans le triangle <b>' + t.nom + '</b>, le plus grand côté est <span class="tc">[' + H + ']</span>.' },
+        { e: 2, note: "d'une part", l: 'D\'une part, <span class="tc">' + H + '²</span> = ' + fr(t.vh) + '² = <span class="tc">' + fr(d.qh) + '</span>.' },
+        { e: 3, note: "d'autre part", l: 'D\'autre part, <span class="ta">' + t.n1 + '²</span> + <span class="tb">' + t.n2 + '²</span> = ' + fr(t.v1) + '² + ' + fr(t.v2) + '² = ' + fr(d.q1) + ' + ' + fr(d.q2) + ' = ' + fr(d.S) + '.' },
+        { e: 4, note: "je compare", l: 'On constate que <span class="tc">' + H + '²</span> <span class="neq">≠</span> <span class="ta">' + t.n1 + '²</span> + <span class="tb">' + t.n2 + '²</span>.' },
+        { e: 5, note: "version courte", l: 'L\'égalité de Pythagore n\'est pas vérifiée, donc ' + t.nom + ' n\'est pas rectangle.' },
+        { e: 6, note: "version contraposée", l: 'D\'après la <b>contraposée</b> du théorème de Pythagore, ' + t.nom + ' n\'est pas rectangle.' }
+      ];
+    }
+    function explications(n, d){
+      var t = d.t, H = t.nh;
+      if (n === 0) return "Voici le triangle <b>" + t.nom + "</b> : <b>" + t.n1 + " = " + fr(t.v1) + " cm</b>, <b>" + t.n2 + " = " + fr(t.v2) + " cm</b>, <b>" + H + " = " + fr(t.vh) + " cm</b>. Il a l'air rectangle en " + t.S + ". <b>Comment rédiger la preuve qu'il ne l'est pas ?</b> Réponse en 6 étapes.";
+      if (n === 1) return "<b>Étape 1.</b> On commence par le <b>plus grand côté</b>, [" + H + "] : s'il y avait un angle droit, il serait en face. On le repère, on ne le devine pas.";
+      if (n === 2) return "<b>Étape 2.</b> <b>D'une part</b> : le carré du plus grand côté. " + fr(t.vh) + "² = " + fr(d.qh) + ".";
+      if (n === 3) return "<b>Étape 3.</b> <b>D'autre part</b> : la somme des carrés des deux autres côtés. On calcule à part, on ne met pas de signe = entre les deux." + '<span class="piege">⚠️ Chaque longueur au carré <u>avant</u> d\'additionner : ' + fr(t.v1) + "² + " + fr(t.v2) + "² = " + fr(d.S) + ", et non (" + fr(t.v1) + " + " + fr(t.v2) + ")².</span>";
+      if (n === 4) return "<b>Étape 4.</b> On compare : " + fr(d.qh) + " et " + fr(d.S) + " ne sont <b>pas égaux</b>. On écrit le signe <b>≠</b>. « Presque égal » ne suffit pas : un seul nombre qui diffère suffit pour dire non.";
+      if (n === 5) return "<b>Étape 5.</b> <b>Version courte</b>, attendue en 4e et en 3e : l'égalité n'est pas vérifiée, donc le triangle n'est pas rectangle.";
+      return "<b>Étape 6.</b> <b>Version contraposée</b> : c'est la bonne habitude pour plus tard. Si " + t.nom + " était rectangle, on aurait l'égalité (théorème de Pythagore). On ne l'a pas : on applique la <b>contraposée</b>. <i>Pourquoi a-t-on le droit ? Activité 2.</i>";
+    }
+    var ctl = etapier("a1", 6, function(e){ n = e; rendre(); });
+    function rendre(){
+      var c = $("a1-txt"); c.className = "egal" + (n === 0 ? " neutre" : ""); c.innerHTML = explications(n, d);
+      montreBlocs("a1-cahier", n); scene.set(n);
+    }
+    function choisir(i){
+      k = i; d = donnees(T[i]);
+      var svg = $("a1-svg"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+      scene = dessine(svg, d); cahier("a1-cahier", blocs(d)); ctl.raz();
+    }
+    choix("a1-choix", ["Triangle ABC (le dessin trompeur)", "Triangle DEF (des décimaux)"], choisir);
+    $("a1-choix").children[0].setAttribute("aria-pressed", "true");
+    choisir(0);
+  })();
+
+  /* ---------- activité 2 : réciproque ou contraposée ? ---------- */
+  (function(){
+    var JEUX = {
+      W: { A: "le Wi-Fi est coupé", B: "la vidéo ne charge pas", nA: "le Wi-Fi n'est pas coupé", nB: "la vidéo charge",
+           contre: "le serveur de la vidéo est en panne : le Wi-Fi marche, mais la vidéo ne charge pas.",
+           piege: "« Si le Wi-Fi n'est pas coupé, alors la vidéo charge » est fausse aussi (serveur en panne).",
+           fin: "si la vidéo charge, le Wi-Fi marche forcément." },
+      C: { A: "c'est un carré", B: "il a 4 angles droits", nA: "ce n'est pas un carré", nB: "il n'a pas 4 angles droits",
+           contre: "un rectangle a 4 angles droits sans être un carré.",
+           piege: "« Si ce n'est pas un carré, alors il n'a pas 4 angles droits » est fausse aussi (un rectangle).",
+           fin: "sans 4 angles droits, impossible d'être un carré." },
+      P: { A: "ABC est rectangle en A", B: "BC² = AB² + AC²", nA: "ABC n'est pas rectangle en A", nB: "BC² ≠ AB² + AC²", pyth: true }
+    };
+    var ORDRE = ["W", "C", "P"], j = "W", n = 0;
+    function Si(x, maj){ var s = x.indexOf("il ") === 0 ? "s'" + x : "si " + x; return maj ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    var m = fabrique("slot-si2", "slot-alors2", "verdict2", JEUX);
+    function etatMachine(J, n){
+      var base = { j: j, t: "pos", ech: false };
+      if (n <= 1) return { j: j, t: "pos", ech: false, v: n === 0 ? ["q", "Une phrase vraie"] : ["ok", "✓ Vraie"] };
+      if (n === 2) return { j: j, t: "pos", ech: true, v: ["q", "? Vraie ou fausse ?"] };
+      if (n === 3) return { j: j, t: "pos", ech: true, v: J.pyth ? ["ok", "✓ Vraie : démontrée"] : ["ko", "✗ Fausse : contre-exemple"] };
+      if (n === 4) return { j: j, t: "neg", ech: true, v: ["q", "? Vraie ou fausse ?"] };
+      return { j: j, t: "neg", ech: true, v: ["ok", "✓ Toujours vraie"] };
+    }
+    function blocs(J){
+      return [
+        { e: 1, note: "la phrase, vraie", l: Si(J.A, true) + ", alors " + J.B + "." },
+        { e: 2, note: "la réciproque", l: Si(J.B, true) + ", alors " + J.A + "." },
+        { e: 3, note: "vraie ou fausse ?", l: J.pyth ? "<b>Vraie ✓</b> Pas de contre-exemple : elle a été démontrée en séance 2." : "<b>Fausse ✗</b> Contre-exemple : " + J.contre },
+        { e: 4, note: "la contraposée", l: Si(J.nB, true) + ", alors " + J.nA + "." },
+        { e: 5, note: "vraie ou fausse ?", l: "<b>Toujours vraie ✓</b> Aucun contre-exemple possible." }
+      ];
+    }
+    function explications(n, J){
+      if (n === 0) return J.pyth ? "Le <b>théorème de Pythagore</b>, découpé en si et alors. Sa réciproque ? Sa contraposée ? Réponse en 5 étapes." : "Une phrase vraie. On fabrique sa <b>réciproque</b> et sa <b>contraposée</b>, et le sceptique cherche un contre-exemple. Réponse en 5 étapes.";
+      if (n === 1) return "<b>Étape 1.</b> " + (J.pyth ? "C'est le théorème : on part de l'angle droit, on obtient l'égalité." : "La phrase de départ est vraie. Le « si » est à gauche, le « alors » à droite.");
+      if (n === 2) return "<b>Étape 2.</b> On <b>échange</b> le si et le alors : c'est la <b>réciproque</b>. Est-elle toujours vraie ? Le sceptique cherche un contre-exemple.";
+      if (n === 3) return J.pyth ? "<b>Étape 3.</b> Cette fois, pas de contre-exemple : cette réciproque a été <b>démontrée</b> en séance 2. Elle est vraie, mais il a fallu la démontrer à part." : "<b>Étape 3.</b> Il en trouve un. <b>Un seul contre-exemple suffit : la réciproque est fausse.</b> Une réciproque n'est pas toujours vraie.";
+      if (n === 4) return "<b>Étape 4.</b> Autre idée : on échange <b>et</b> on met un <b>non</b> dans chaque morceau. C'est la <b>contraposée</b>." + (J.pyth ? " C'est elle qui prouve les « non » de l'activité 1." : '<span class="piege">⚠️ Il faut les deux gestes. Un « non » sans échange ne marche pas : ' + J.piege + "</span>");
+      return J.pyth ? "<b>Étape 5.</b> Elle est vraie, <b>toujours</b>, sans rien démontrer de plus. C'est ce qui rend nos « non » sûrs." : "<b>Étape 5.</b> Plus de contre-exemple : " + J.fin + " <b>La contraposée d'une phrase vraie est toujours vraie.</b>";
+    }
+    var ctl = etapier("a2", 5, function(e, anime){ n = e; rendre(anime); });
+    function rendre(anime){
+      var J = JEUX[j], c = $("a2-txt"); c.className = "egal" + (n === 0 ? " neutre" : ""); c.innerHTML = explications(n, J);
+      montreBlocs("a2-cahier", n); m.montre(etatMachine(J, n), anime);
+    }
+    function choisir(i){ j = ORDRE[i]; cahier("a2-cahier", blocs(JEUX[j])); ctl.raz(); }
+    choix("a2-choix", ["Le Wi-Fi et la vidéo", "Le carré", "Pythagore"], choisir);
+    $("a2-choix").children[0].setAttribute("aria-pressed", "true");
+    choisir(0);
+  })();
+
+  /* ---------- astuces / solutions, tampon ---------- */
+  var mots = ["Validé !", "Preuve OK", "Dossier clos", "Bien rédigé !"];
+  document.querySelectorAll("[data-ouvre]").forEach(function(b, i){
+    b.addEventListener("click", function(){
+      var ex = b.closest(".ex"), bloc = ex.querySelector("." + b.dataset.ouvre), ouvert;
+      if (bloc){ bloc.hidden = !bloc.hidden; ouvert = !bloc.hidden; }
+      else ouvert = ex.classList.toggle("corrige"); // solution écrite à même l'énoncé
+      b.setAttribute("aria-pressed", String(ouvert));
+      if (b.dataset.ouvre !== "sol") return;
+      var t = ex.querySelector(".tampon");
+      if (!t){ t = document.createElement("span"); t.className = "tampon"; t.textContent = mots[i % mots.length]; ex.appendChild(t); }
+      t.classList.remove("go");
+      if (ouvert){ void t.offsetWidth; t.classList.add("go"); }
+    });
+  });
+
+  /* ---------- habillage : étoiles → couleur, couleur des panneaux ---------- */
+  document.querySelectorAll(".ex").forEach(function(e){ var s = e.querySelector(".stars"); if (!s) return; e.classList.add("s" + (s.textContent.match(/★/g) || []).length); });
+  document.querySelectorAll(".panel .ph2 .picto").forEach(function(i){ var p = i.closest(".panel"); p.classList.add("c-" + i.className.split(" p-")[1]); });
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

@@ -1441,11 +1441,31 @@ window.SITE = {
               ],
               exemple: "Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = 10² = 100. D'autre part, AB² + AC² = 36 + 64 = 100. On constate que BC² = AB² + AC². D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.",
               savoir: "rédiger la preuve qu'un triangle est rectangle avec la réciproque du théorème de Pythagore, et trouver le sommet de l'angle droit."
+            },
+            {
+              titre: "L'œil ment", duree: "50 min",
+              contenu: [
+                "Accroche : un triangle 7 ; 24 ; 25,1 dessiné à l'échelle a l'air rectangle, et ne l'est pas (630,01 ≠ 625). Dans l'autre sens, un dessin de travers 15 ; 36 ; 39 est bien rectangle : seul le calcul décide.",
+                "Activité 1 : la rédaction du « non », pas à pas. Sur deux triangles (7 ; 24 ; 25,1 puis des décimaux), le cahier se construit en six étapes : plus grand côté, d'une part, d'autre part, le signe ≠, puis deux conclusions : la version courte (attendue en 4e et en 3e) et la version contraposée (bonne habitude pour plus tard).",
+                "Exercices 1 et 2, calculatrice autorisée : le pignon de la cabane (rédaction à trous, avec les deux conclusions d'un « non »), puis les deux fanions de Maya (début des phrases, un « oui » et un « non »).",
+                "Activité 2 : pourquoi a-t-on le droit ? Réciproque et contraposée en cinq étapes, avec le sceptique qui cherche un contre-exemple, sur trois phrases (Wi-Fi et vidéo, le carré, Pythagore) : la réciproque n'est pas toujours vraie, la contraposée d'une phrase vraie l'est toujours.",
+                "Exercice 3 et pour aller plus loin, sans aide : le vieux mur du verger (unités à convertir, les deux conclusions), puis la copie de Noa (le mauvais plus grand côté) et la longueur qui rend EFG rectangle."
+              ],
+              ressources: ["4e-ch6-s3"],
+              retenir: [
+                "Le dessin ne prouve rien : **seul le calcul décide**.",
+                "Carré du plus grand côté **égal** à la somme des deux autres carrés : le triangle est rectangle. **Différent** : il ne l'est pas.",
+                "Pour conclure « non », deux versions : **courte** (attendue en 4e et en 3e) ou **contraposée** (bonne habitude pour plus tard).",
+                "La **contraposée** d'une phrase : on échange le si et le alors **et** on met un « non » partout. Elle est toujours vraie si la phrase l'est ; la réciproque, non."
+              ],
+              exemple: "Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = 2,6² = 6,76. D'autre part, AB² + AC² = 2,25 + 4 = 6,25. On constate que BC² ≠ AB² + AC². Version courte : l'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle. Version contraposée : d'après la contraposée du théorème de Pythagore, ABC n'est pas rectangle.",
+              savoir: "rédiger la preuve qu'un triangle n'est pas rectangle, et distinguer la réciproque de la contraposée d'une phrase."
             }
           ],
           ressources: [
             { id: "4e-ch6-s1", type: "exos", titre: "Séance 1 — Rectangle ou pas ?", resume: "La corde à 12 nœuds de Nefer tendue en 3 – 4 – 5, 4 – 4 – 4 et 2 – 5 – 5, le piège du plus grand côté, puis des exercices corrigés : trier des triangles, les erreurs d'Inès et de Malo, le côté qui manque.", ajout: "2026-12-01" },
-            { id: "4e-ch6-s2", type: "exos", titre: "Séance 2 — Prouver qu'il est rectangle", resume: "Le si et le alors qui échangent leur place : la réciproque du théorème de Pythagore. La rédaction de l'inspecteur Équerre avec un guide qui s'efface, l'angle droit en face du plus grand côté, puis des enquêtes à la calculatrice : étagère, voile, côté caché, mètre du menuisier.", ajout: "2026-12-01" }
+            { id: "4e-ch6-s2", type: "exos", titre: "Séance 2 — Prouver qu'il est rectangle", resume: "Le si et le alors qui échangent leur place : la réciproque du théorème de Pythagore. La rédaction de l'inspecteur Équerre avec un guide qui s'efface, l'angle droit en face du plus grand côté, puis des enquêtes à la calculatrice : étagère, voile, côté caché, mètre du menuisier.", ajout: "2026-12-01" },
+            { id: "4e-ch6-s3", type: "exos", titre: "Séance 3 — L'œil ment", resume: "Un triangle qui a l'air rectangle et ne l'est pas, le sceptique à la loupe, la contraposée du théorème de Pythagore et deux façons de conclure « pas rectangle ». Réciproque ou contraposée sur des phrases de la vie courante, puis le vieux mur du verger et la copie de Noa.", ajout: "2026-12-01" }
           ]
         }
       ]

@@ -541,7 +541,12 @@
       '<text class="tx f-i" x="27" y="53.5" text-anchor="middle" dominant-baseline="central" font-size="15">alors</text>' +
       '<path class="s-i" d="M54 19Q68 36 54 53" fill="none" stroke-width="3" stroke-linecap="round"/>' +
       '<path class="f-s s-i" d="M50 14L58 15L54 22Z" stroke-width="2" stroke-linejoin="round"/>' +
-      '<path class="f-s s-i" d="M50 58L58 57L54 50Z" stroke-width="2" stroke-linejoin="round"/>')
+      '<path class="f-s s-i" d="M50 58L58 57L54 50Z" stroke-width="2" stroke-linejoin="round"/>'),
+    "4e-ch6-s3": svg( // l'œil ment : un triangle qui a l'air rectangle, sous la loupe du sceptique, avec ≠
+      '<path class="f-b s-i" d="M8 60V28L50 60Z" stroke-width="3.6" stroke-linejoin="round"/>' +
+      '<circle class="f-c s-i" cx="46" cy="30" r="17" fill-opacity=".92" stroke-width="3.2"/>' +
+      '<path class="s-i" d="M58 42L68 54" stroke-width="5" stroke-linecap="round"/>' +
+      '<text class="tx f-b" x="46" y="31" text-anchor="middle" dominant-baseline="central" font-size="24">≠</text>')
   };
 
   // ----- 4e ch.5 : relatifs — moins par moins donne plus
