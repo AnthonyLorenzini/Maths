@@ -642,7 +642,7 @@ window.SITE = {
           ]
         },
         {
-          id: "6e-ch7", num: 7, titre: "Proportionnalité", prive: true,
+          id: "6e-ch7", num: 7, titre: "Proportionnalité",
           resume: "Reconnaître une situation de proportionnalité, compléter un tableau, la linéarité, le passage à l'unité et les échelles.",
           seances: [
             {
