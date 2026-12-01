@@ -162,7 +162,7 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
 .encadre b.t{display:block;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--terre);margin-bottom:2px}
 .encadre p{margin:2px 0;font-size:1.08rem}
 
-/* ===== Activité 2 : le triangle qui tourne ===== */
+/* ===== Activité 3 : le triangle qui tourne ===== */
 #tri-svg{background:#f6fbfc}
 .lettre{display:inline-block;font:700 1.1rem/1 var(--f-num);border-radius:5px;padding:3px 7px;margin:0 1px}
 .lettre.cote{background:var(--terre-bg);box-shadow:0 0 0 2px var(--terre);color:var(--terre)}
@@ -188,6 +188,33 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
 .mots span{font:600 .9rem var(--f-text);border:2px dashed var(--terre);color:var(--terre);border-radius:20px;padding:2px 10px;background:#fff}
 .fig-ex{float:right;width:132px;margin:0 0 4px 10px}
 @media (max-width:520px){.fig-ex{float:none;display:block;margin:6px auto}}
+/* ===== Le cahier qui se construit (comme les séances 4 et 5 du chapitre 4) ===== */
+.act-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:900px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+.fig{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px}
+.fig svg{display:block;width:100%;height:auto}
+.ctrl{margin-top:8px}
+.etape{font:700 .95rem var(--f-text);color:var(--muted);min-width:5.4em;text-align:center}
+.ta{color:#C23B27;font-weight:700}.tb{color:#A8780A;font-weight:700}.tc{color:#1E7A4C;font-weight:700}
+.neq{color:var(--ko);font-weight:700;background:var(--ko-bg);border-radius:4px;padding:0 4px}
+.mini{font-size:.85rem;color:var(--muted)}
+.cahier{position:relative;background-color:#FFFEF8;border:2px solid #D9CFB8;border-radius:10px;padding:6px 14px 6px 52px;min-height:238px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,#D6E4F2 33px,#D6E4F2 34px)}
+.cahier::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#E8A0A0}
+.bloc{position:relative;opacity:0;transition:opacity .45s ease}
+.bloc .l{min-height:34px;line-height:34px;font:600 1.12rem/34px var(--f-num)}
+.bloc .num{position:absolute;left:-44px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#FFD75E;font:800 .9rem var(--f-title);display:flex;align-items:center;justify-content:center}
+.bloc .note{font:italic 500 .8rem var(--f-text);color:#8A7A5A;margin-left:8px;white-space:nowrap}
+.bloc.on{opacity:1}
+.egal{font-size:1rem;line-height:1.5;padding:9px 13px;border-radius:10px;background:var(--ok-bg);border:2px solid #4CAF7D;margin:8px 0 0}
+.egal.neutre{background:#EEF3FA;border-color:#9DB8D8}
+.egal .piege{display:block;margin-top:6px;color:#9A3412}
+@media (prefers-reduced-motion:reduce){.bloc{transition:none}}
+.ctrl{justify-content:center}
+.bloc .l{font-size:1.05rem}
+.ctrl{justify-content:center}
+.bloc .l{font-size:1.05rem}
+.egal .piege{display:block;margin-top:6px;color:#9A3412}
+.ta{color:#C23B27;font-weight:700}.tb{color:#A8780A;font-weight:700}.tc{color:#1E7A4C;font-weight:700}
 </style>
 </head>
 <body>
@@ -276,6 +303,38 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
   </div>
 </section>
 
+<!-- ======================= Activité 2 : la rédaction, pas à pas ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-nil" aria-hidden="true"><b>2</b></span>Activité 2 · La rédaction de l'inspecteur, pas à pas</h2>
+  <p style="margin:0">L'inspecteur veut une preuve écrite. Choisis un triangle, puis avance étape par étape&nbsp;: <b>la rédaction se construit dans le cahier à droite</b>. Recopie-la au fur et à mesure.</p>
+  <div class="row" id="r-choix" role="group" aria-label="Choisir un triangle" style="margin-top:8px"></div>
+  <div class="act-grid">
+    <div>
+      <div class="fig"><svg id="r-svg" viewBox="0 0 560 360" role="img" aria-label="Un triangle avec ses longueurs et la comparaison des deux calculs"></svg></div>
+    </div>
+    <div>
+      <div class="cahier" id="r-cahier" aria-label="La rédaction qui se construit"></div>
+      <div class="egal neutre" id="r-txt" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="row ctrl">
+    <button type="button" class="btn" id="r-prec">◀ Précédente</button>
+    <span class="etape" id="r-etape">Étape 0 / 5</span>
+    <button type="button" class="btn main" id="r-suiv">Étape suivante ▶</button>
+    <button type="button" class="btn" id="r-tout">Tout afficher</button>
+    <button type="button" class="btn" id="r-rec">↺ Recommencer</button>
+  </div>
+</section>
+
+<div class="encadre" style="margin-top:0">
+  <b class="t">À retenir · Prouver qu'un triangle est rectangle</b>
+  <p style="line-height:1.8">Dans le triangle ABC, le plus grand côté est <span class="tc">[BC]</span>.<br>
+  D'une part, <span class="tc">BC²</span> = …<br>
+  D'autre part, <span class="ta">AB²</span> + <span class="tb">AC²</span> = …<br>
+  On constate que <span class="tc">BC²</span> = <span class="ta">AB²</span> + <span class="tb">AC²</span>.<br>
+  D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.</p>
+</div>
+
 <!-- ======================= Exercices 1 à 3 ======================= -->
 <section>
   <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>L'inspecteur veut une preuve <span class="pill">sans calculatrice</span></h2>
@@ -339,9 +398,9 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
   </div>
 </section>
 
-<!-- ======================= Activité 2 ======================= -->
+<!-- ======================= Activité 3 ======================= -->
 <section class="panel">
-  <h2 class="ph2"><span class="picto p-nil" aria-hidden="true"><b>2</b></span>Activité 2 · Où se cache l'angle droit&nbsp;?</h2>
+  <h2 class="ph2"><span class="picto p-terre" aria-hidden="true"><b>3</b></span>Activité 3 · Où se cache l'angle droit&nbsp;?</h2>
   <p style="margin:0">Jusqu'ici, l'énoncé te disait «&nbsp;rectangle en D&nbsp;». Et s'il ne dit rien&nbsp;?</p>
   <div class="scene"><div class="scene-in">
     <svg id="tri-svg" viewBox="0 0 560 320" role="img" aria-label="Le triangle MNP, de côtés 3, 4 et 5, qui tourne sur lui-même."><g id="tri"></g></svg>
@@ -590,6 +649,104 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
       if (n === 3) tourne();
     });
     bascule("a2");
+  })();
+
+  /* ---------- activité 2 : la rédaction de l'inspecteur, pas à pas ---------- */
+  (function(){
+    var CALME2 = CALME;
+    function $(id){ return document.getElementById(id); }
+    function fr(x){ return String(x).replace(".", ","); }
+    function carre(x){ return Math.round(x * x * 1e6) / 1e6; }
+    var T = [
+      { nom: "ABC", S: "A", B: "B", C: "C", n1: "AB", v1: 8,   n2: "AC", v2: 15, nh: "BC", vh: 17 },
+      { nom: "DEF", S: "D", B: "E", C: "F", n1: "DE", v1: 3.5, n2: "DF", v2: 12, nh: "EF", vh: 12.5 }
+    ];
+    var d = null, scene = null, n = 0;
+    function donnees(t){ var q1 = carre(t.v1), q2 = carre(t.v2), qh = carre(t.vh); return { t: t, q1: q1, q2: q2, qh: qh, S: Math.round((q1 + q2) * 1e6) / 1e6 }; }
+    function dessine(svg, d){
+      var t = d.t, P = { S: [0, 0], C: [t.v2, 0], B: [0, t.v1] };
+      var w = t.v2, h = t.v1, sc = Math.min(400 / w, 150 / h), x0 = 80 + (400 - w * sc) / 2, y0 = 86 + 150 - (150 - h * sc) / 2 - 8;
+      function f(p){ return [x0 + p[0] * sc, y0 - p[1] * sc]; }
+      var S = f(P.S), B = f(P.B), C = f(P.C), cen = [(S[0] + B[0] + C[0]) / 3, (S[1] + B[1] + C[1]) / 3];
+      function ext(p, r){ var dx = p[0] - cen[0], dy = p[1] - cen[1], L = Math.hypot(dx, dy) || 1; return [p[0] + dx / L * r, p[1] + dy / L * r]; }
+      function txt(x, y, s, size, fill, parent, extra){ var a = { x: x.toFixed(1), y: y.toFixed(1), "text-anchor": "middle", "dominant-baseline": "central", "font-family": "Source Sans 3,sans-serif", "font-weight": 700, "font-size": size, fill: fill }; for (var q in extra) a[q] = extra[q]; var e = el("text", a, parent); e.textContent = s; return e; }
+      var banniere = txt(280, 26, "", 24, "#1b2a5e", svg, { "font-family": "Work Sans,sans-serif" });
+      el("path", { d: "M" + S + "L" + C + "L" + B + "Z", fill: "#fff4b8", stroke: "#1b2a5e", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      var hl = el("line", { x1: B[0], y1: B[1], x2: C[0], y2: C[1], stroke: "#1E7A4C", "stroke-width": 8, "stroke-linecap": "round", opacity: 0 }, svg);
+      var ang = el("path", { d: "M" + (S[0] + 20) + " " + S[1] + "L" + (S[0] + 20) + " " + (S[1] - 20) + "L" + S[0] + " " + (S[1] - 20), fill: "rgba(32,163,90,.25)", stroke: "#17703f", "stroke-width": 3, opacity: 0 }, svg);
+      [[S, t.S], [B, t.B], [C, t.C]].forEach(function(s){ var p = ext(s[0], 22); txt(p[0], p[1], s[1], 22, "#1b2a5e", svg, { "font-family": "Work Sans,sans-serif" }); });
+      [[S, B, fr(t.v1) + " cm"], [S, C, fr(t.v2) + " cm"], [B, C, fr(t.vh) + " cm"]].forEach(function(c, i){
+        var m = [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2], ux = c[1][0] - c[0][0], uy = c[1][1] - c[0][1], L = Math.hypot(ux, uy) || 1, nx = -uy / L, ny = ux / L;
+        if ((m[0] + nx - cen[0]) * nx + (m[1] + ny - cen[1]) * ny < 0){ nx = -nx; ny = -ny; }
+        txt(m[0] + nx * (i === 2 ? 28 : 24), m[1] + ny * (i === 2 ? 28 : 24), c[2], 19, i === 2 ? "#1E7A4C" : "#1b2a5e", svg);
+      });
+      var g1 = el("g", { opacity: 0 }, svg), g2 = el("g", { opacity: 0 }, svg), gs = el("g", { opacity: 0 }, svg);
+      el("rect", { x: 20, y: 290, width: 236, height: 52, rx: 10, fill: "#E8F6EE", stroke: "#1E7A4C", "stroke-width": 3 }, g1);
+      txt(138, 316, t.nh + "² = " + fr(d.qh), 24, "#1E7A4C", g1);
+      el("rect", { x: 304, y: 290, width: 236, height: 52, rx: 10, fill: "#FFF6D6", stroke: "#A8780A", "stroke-width": 3 }, g2);
+      txt(422, 316, t.n1 + "² + " + t.n2 + "² = " + fr(d.S), 22, "#8a5a00", g2);
+      var sg = txt(280, 316, "?", 44, "#b3261e", gs);
+      return { set: function(n){
+        function v(e, o){ e.setAttribute("opacity", o ? 1 : 0); }
+        v(hl, n >= 1); v(g1, n >= 2); v(g2, n >= 3); v(gs, n >= 3); v(ang, n >= 5);
+        sg.textContent = n >= 4 ? "=" : "?"; sg.setAttribute("fill", n >= 4 ? "#17703f" : "#b3261e");
+        banniere.textContent = n >= 5 ? t.nom + " est rectangle en " + t.S : "Rectangle en " + t.S + " ?";
+        banniere.setAttribute("fill", n >= 5 ? "#17703f" : "#1b2a5e");
+      } };
+    }
+    function blocs(d){
+      var t = d.t, H = t.nh;
+      return [
+        { e: 1, note: "le plus grand côté", l: 'Dans le triangle <b>' + t.nom + '</b>, le plus grand côté est <span class="tc">[' + H + ']</span>.' },
+        { e: 2, note: "d'une part", l: 'D\'une part, <span class="tc">' + H + '²</span> = ' + fr(t.vh) + '² = <span class="tc">' + fr(d.qh) + '</span>.' },
+        { e: 3, note: "d'autre part", l: 'D\'autre part, <span class="ta">' + t.n1 + '²</span> + <span class="tb">' + t.n2 + '²</span> = ' + fr(t.v1) + '² + ' + fr(t.v2) + '² = ' + fr(d.q1) + ' + ' + fr(d.q2) + ' = ' + fr(d.S) + '.' },
+        { e: 4, note: "je constate", l: 'On constate que <span class="tc">' + H + '²</span> = <span class="ta">' + t.n1 + '²</span> + <span class="tb">' + t.n2 + '²</span>.' },
+        { e: 5, note: "je conclus", l: 'D\'après la <b>réciproque</b> du théorème de Pythagore, ' + t.nom + ' est rectangle en ' + t.S + '.' }
+      ];
+    }
+    function explications(n, d){
+      var t = d.t, H = t.nh;
+      if (n === 0) return "Voici le triangle <b>" + t.nom + "</b> : <b>" + t.n1 + " = " + fr(t.v1) + " cm</b>, <b>" + t.n2 + " = " + fr(t.v2) + " cm</b>, <b>" + H + " = " + fr(t.vh) + " cm</b>. On veut prouver qu'il est rectangle en " + t.S + ". <b>Comment rédiger la preuve ?</b> Réponse en 5 étapes.";
+      if (n === 1) return "<b>Étape 1.</b> On commence par le <b>plus grand côté</b>, [" + H + "] : s'il y a un angle droit, il est en face. On le repère, on ne le devine pas.";
+      if (n === 2) return "<b>Étape 2.</b> <b>D'une part</b> : le carré du plus grand côté. " + fr(t.vh) + "² = " + fr(d.qh) + ".";
+      if (n === 3) return "<b>Étape 3.</b> <b>D'autre part</b> : la somme des carrés des deux autres côtés. On calcule à part, sans écrire d'égalité entre les deux." + '<span class="piege">⚠️ Chaque longueur au carré <u>avant</u> d\'additionner : ' + fr(t.v1) + "² + " + fr(t.v2) + "² = " + fr(d.S) + ", et non (" + fr(t.v1) + " + " + fr(t.v2) + ")².</span>";
+      if (n === 4) return "<b>Étape 4.</b> On compare : " + fr(d.qh) + " et " + fr(d.S) + " sont <b>égaux</b>. On écrit « On constate que… », pas « donc » : on ne le savait pas avant de calculer." + '<span class="piege">⚠️ On n\'écrit jamais l\'égalité au début : c\'est justement ce qu\'on cherche à prouver.</span>';
+      return "<b>Étape 5.</b> L'égalité est vraie, on peut donc utiliser la <b>réciproque</b> du théorème de Pythagore : " + t.nom + " est rectangle en <b>" + t.S + "</b>, en face du plus grand côté.";
+    }
+    function etapier(max, rendre){
+      var etat = 0;
+      function maj(){ $("r-etape").textContent = "Étape " + etat + " / " + max; $("r-prec").disabled = etat === 0; $("r-suiv").disabled = etat === max; }
+      $("r-suiv").onclick = function(){ if (etat < max){ etat++; maj(); rendre(etat); } };
+      $("r-prec").onclick = function(){ if (etat > 0){ etat--; maj(); rendre(etat); } };
+      $("r-tout").onclick = function(){ etat = max; maj(); rendre(etat); };
+      $("r-rec").onclick = function(){ etat = 0; maj(); rendre(etat); };
+      return { raz: function(){ etat = 0; maj(); rendre(0); } };
+    }
+    var ctl = etapier(5, function(e){ n = e; rendre(); });
+    function rendre(){
+      var c = $("r-txt"); c.className = "egal" + (n === 0 ? " neutre" : ""); c.innerHTML = explications(n, d);
+      Array.prototype.forEach.call($("r-cahier").children, function(b){ b.classList.toggle("on", +b.getAttribute("data-e") <= n); });
+      scene.set(n);
+    }
+    function choisir(i){
+      d = donnees(T[i]);
+      var svg = $("r-svg"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+      scene = dessine(svg, d);
+      var cah = $("r-cahier"); cah.innerHTML = "";
+      blocs(d).forEach(function(b){
+        var x = document.createElement("div"); x.className = "bloc"; x.setAttribute("data-e", b.e);
+        x.innerHTML = '<span class="num">' + b.e + '</span><div class="l">' + b.l + '<span class="note">' + b.note + '</span></div>'; cah.appendChild(x);
+      });
+      ctl.raz();
+    }
+    var box = $("r-choix");
+    ["Triangle ABC (des entiers)", "Triangle DEF (des décimaux)"].forEach(function(nom, k){
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = nom;
+      b.addEventListener("click", function(){ Array.prototype.forEach.call(box.children, function(x, j){ x.setAttribute("aria-pressed", j === k ? "true" : "false"); }); choisir(k); });
+      box.appendChild(b);
+    });
+    box.children[0].setAttribute("aria-pressed", "true");
+    choisir(0);
   })();
 
   /* ---------- astuces / solutions, tampon ---------- */

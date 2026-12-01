@@ -1429,8 +1429,9 @@ window.SITE = {
               contenu: [
                 "Flash : (−4) × (−6) − 30, −12 + 20 − 3, une fréquence en %, puis l'égalité de Pythagore à écrire sur un triangle RST.",
                 "Activité 1 : le si et le alors échangent leur place. Le théorème de Pythagore découpé en deux étiquettes qu'on échange : c'est la réciproque. Le contre-exemple du chat montre qu'une réciproque n'est pas toujours vraie ; celle de Pythagore a été démontrée.",
+                "Activité 2 : la rédaction de l'inspecteur, pas à pas. Sur deux triangles (8 ; 15 ; 17 puis des décimaux), le cahier se construit en cinq étapes : plus grand côté, d'une part, d'autre part, « on constate que », conclusion avec la réciproque.",
                 "Exercices 1 à 3, sans calculatrice : la rédaction de l'inspecteur Équerre, avec un guide qui s'efface (rédaction à trous, début des phrases, aucune aide), puis la copie refusée de Sami.",
-                "Activité 2 : où se cache l'angle droit ? Le triangle 3 – 4 – 5 tourne et se retourne : l'angle droit reste en face du plus grand côté. L'astuce de la lettre qui manque.",
+                "Activité 3 : où se cache l'angle droit ? Le triangle 3 – 4 – 5 tourne et se retourne : l'angle droit reste en face du plus grand côté. L'astuce de la lettre qui manque.",
                 "Exercices 4 à 7, calculatrice autorisée : des longueurs décimales, l'étagère de Yanis, la voile d'Inaya (unités à convertir), le côté caché par le périmètre, et le mètre du menuisier."
               ],
               ressources: ["4e-ch6-s2"],
