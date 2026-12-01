@@ -171,6 +171,11 @@
       '<path class="s-i" d="M26 51H33V58" fill="none" stroke-width="2"/>' +
       '<path class="s-i" d="M26 58H68M26 58L6 23.4" fill="none" stroke-width="3.2" stroke-linecap="round"/>' +
       '<circle class="f-s s-i" cx="26" cy="58" r="4.5" stroke-width="2.2"/>'),
+    "6e-ch8-s4": svg( // les angles autour de nous : une horloge à 4 h, l'angle des aiguilles colorié
+      '<circle class="f-b s-i" cx="36" cy="38" r="28" stroke-width="3.2"/>' +
+      '<path class="f-c" d="M36 38L36 20A18 18 0 0 1 51.6 47Z"/>' +
+      '<path class="s-i" d="M36 38V16M36 38L47.5 44.6" fill="none" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<circle class="f-s s-i" cx="36" cy="38" r="3.6" stroke-width="2"/>'),
     // 6e ch.7 : Proportionnalité
     "6e-ch7-s1": svg( // proportionnel… ou pas ? une balance : « × 2 » et « × 2 » sont-ils égaux ?
       '<line class="s-i" x1="36" y1="14" x2="36" y2="62" stroke-width="3.2"/>' +

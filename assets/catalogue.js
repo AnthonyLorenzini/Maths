@@ -107,6 +107,9 @@ window.SITE = {
         ,{ chapitre: "6e-ch5", etiquette: "Chapitre 5 · Petit test", titre: "Petit test — Le tour d'un cercle",
           resume: "Deux périmètres de cercle, l'un avec le rayon, l'autre avec le diamètre. Touche π, arrondi au centième. 8 min, sur 4.", ajout: "2026-11-10",
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch5-petit-test-cercle-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch5-petit-test-cercle-corrige-A-et-B.pdf" } ] }
+        ,{ chapitre: "6e-ch8", etiquette: "Chapitre 8 · Petit test", titre: "Petit test — Vocabulaire des angles", prive: true,
+          resume: "Nommer quatre angles sur une figure, tracer en couleur des angles donnés par leur nom, tracer un angle aigu, un droit et un obtus à partir d'une même demi-droite, puis classer cinq angles (équerre, puis famille). Des points sont accessibles sans le vocabulaire des familles. 15 min, avec équerre et crayons de couleur, sur 8 (note sur 20 = note × 2,5 : un clin d'œil à la proportionnalité).", ajout: "2026-12-01",
+          versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch8-petit-test-angles-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch8-petit-test-angles-corrige-A-et-B.pdf" } ] }
         ,{ chapitre: "6e-ch7", etiquette: "Chapitre 7 · Petit test", titre: "Petit test — Proportionnalité", prive: true,
           resume: "Proportionnel ou pas ?, le nombre magique, les flèches et le retour à l'unité : un exercice par compétence. 10 min, sans calculatrice, sur 4.", ajout: "2026-11-30",
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch7-petit-test-proportionnalite-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch7-petit-test-proportionnalite-corrige-A-et-B.pdf" } ] }
@@ -822,12 +825,31 @@ window.SITE = {
               ],
               exemple: "Un angle peut avoir l'air droit sans l'être : avec l'équerre, si le côté laisse un petit espace, il est aigu ; s'il dépasse, il est obtus. Et un angle droit penché reste droit.",
               savoir: "reconnaître et tracer un angle aigu, droit, obtus ou plat avec l'équerre, et coder un angle droit."
+            },
+            {
+              titre: "Les angles autour de nous", duree: "50 min",
+              contenu: [
+                "Le cadran en couleurs (12 min, projeté, les élèves choisissent l'heure) : les aiguilles d'une horloge sont les côtés d'un angle, le centre O en est le sommet, M le bout de la grande aiguille, H celui de la petite : l'angle MOH. Un élève choisit une heure pile sur le cadran, la classe donne la famille (aigu, droit, obtus ou plat), puis on clique sur la réponse ; en cas d'erreur, l'équerre se pose sur O pour vérifier. Le nombre de l'heure se colorie : 1 h aigu, 3 h droit, 4 h obtus, 6 h plat. À 12 h, les aiguilles sont superposées : pas d'angle. Quand tout est colorié, on remarque que la gauche est le miroir de la droite (9 h est droit comme 3 h, 8 h obtus comme 4 h).",
+                "Exercice 1 (15 min, demi-fiche à coller, équerre) : le carnet du reporter, six objets de tous les jours avec un angle colorié (le toit de la cabane, la bascule, la chaise, le cadre penché, les bras en croix, la tente). Pour chacun : écrire son nom à trois lettres, trouver sa famille avec l'équerre, coder les angles droits. Pièges : la chaise (dossier un peu penché) et la tente (82°) ressemblent à des angles droits ; le cadre est penché mais son angle reste droit.",
+                "Exercice 2 (8 min, cahier) : quelle heure est-il ? Le problème inverse du cadran : donner toutes les heures pile pour un angle droit (3 h ou 9 h), plat (6 h), obtus avec la petite aiguille à gauche (7 h ou 8 h), aigu avec la petite aiguille à droite (1 h ou 2 h). Pour les rapides : le défi de la bascule (l'autre angle de sommet L, obtus). S'il reste du temps : la chasse aux angles dans la classe, un angle de chaque famille à trouver avec l'équerre.",
+                "Petit test (15 min, A et B, équerre et crayons de couleur, sur 8) : nommer quatre angles sur une figure, tracer en couleur quatre angles donnés par leur nom, tracer un angle aigu, un droit et un obtus à partir d'une même demi-droite, puis classer cinq angles (équerre, puis famille). Le barème donne des points sans le vocabulaire des familles, et la note sur 20 se calcule par proportionnalité. Voir l'évaluation du chapitre."
+              ],
+              ressources: ["6e-ch8-s4"],
+              retenir: [
+                "Pour décrire un angle, je donne son **nom** (trois lettres, le sommet au milieu) et sa **famille**.",
+                "Pour trouver la famille, je compare à l'**angle droit** : je pose le coin de l'équerre sur le sommet.",
+                "Les angles sont partout : les aiguilles d'une horloge, le toit d'une maison, un cadre, les bras écartés.",
+                "À une heure pile, les aiguilles forment un angle : **aigu** à 1 h, **droit** à 3 h, **obtus** à 4 h, **plat** à 6 h."
+              ],
+              exemple: "À 4 h, les aiguilles de l'horloge forment l'angle MOH : le centre O est le sommet, M et H sont les bouts des aiguilles. Il est plus ouvert que le coin de l'équerre : c'est un angle obtus.",
+              savoir: "nommer un angle, trouver sa famille avec l'équerre et reconnaître des angles dans des objets de tous les jours."
             }
           ],
           ressources: [
             { id: "6e-ch8-s1", type: "exos", titre: "Séance 1 — C'est quoi, un angle ?", resume: "Une porte qui s'ouvre vue de dessus, des ciseaux et une horloge : un point et deux traits droits. Le sommet, les côtés et le petit arc. Angle ou pas ? (six figures), Nino et le papier calque (la taille d'un angle, c'est son ouverture), quatre angles à ranger, les angles autour de nous (ordinateur, compas, pizza, bras plié) et un défi. Avec corrections.", ajout: "2026-12-01" },
             { id: "6e-ch8-s2", type: "exos", titre: "Séance 2 — Nommer un angle", resume: "Trois angles au même sommet A : « l'angle A » ne suffit pas. On lit trois lettres et l'angle s'allume ; la lettre du milieu est le sommet, et BAC = CAB. Le jeu par équipes « La chasse aux angles » (nomme-le sur l'ardoise, colorie-le au tableau en cliquant sur ses deux côtés), puis la maison, je lis je trace, qui a raison ?, la toile d'angles (quatre droites entremêlées) et le défi des six angles. Avec corrections.", ajout: "2026-12-01" },
-            { id: "6e-ch8-s3", type: "exos", titre: "Séance 3 — Aigu, droit, obtus, plat", resume: "Le coin de l'équerre comme étalon : on pose l'équerre et chaque angle se range dans sa famille, aigu, droit, obtus ou plat, avec des pièges (un angle qui a l'air droit, un angle droit penché). Huit angles à classer sur une demi-fiche, je trace et je nomme, vrai ou faux ? et le défi du quadrilatère. Avec corrections.", ajout: "2026-12-01" }
+            { id: "6e-ch8-s3", type: "exos", titre: "Séance 3 — Aigu, droit, obtus, plat", resume: "Le coin de l'équerre comme étalon : on pose l'équerre et chaque angle se range dans sa famille, aigu, droit, obtus ou plat, avec des pièges (un angle qui a l'air droit, un angle droit penché). Huit angles à classer sur une demi-fiche, je trace et je nomme, vrai ou faux ? et le défi du quadrilatère. Avec corrections.", ajout: "2026-12-01" },
+            { id: "6e-ch8-s4", type: "exos", titre: "Séance 4 — Les angles autour de nous", resume: "Le cadran en couleurs : à chaque heure pile, les aiguilles forment un angle MOH ; on choisit l'heure, on donne sa famille (1 h aigu, 3 h droit, 4 h obtus, 6 h plat) et le cadran se colorie. Puis le carnet du reporter, six objets de tous les jours (toit, bascule, chaise, cadre penché, bras en croix, tente) : nom de l'angle et famille à l'équerre, sur une demi-fiche. Quelle heure est-il ? (le problème inverse du cadran), la chasse aux angles dans la classe et le défi de la bascule. Avec corrections.", ajout: "2026-12-01" }
           ]
         },
         {
