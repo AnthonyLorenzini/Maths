@@ -377,6 +377,18 @@ svg .app{animation:app .5s both}
     </div>
   </section>
 
+  <!-- ================= EXERCICE 4 ================= -->
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>la toile d'angles</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> retrouver un angle au milieu de beaucoup d'autres.</p>
+    <p class="consigne">Quatre droites s'entremêlent et forment plein d'angles.<br>① Écris le nom des angles ①, ② et ③. ② Chaque nom de la liste désigne un angle colorié : écris son numéro.</p>
+    <div class="fig large" id="f5"></div>
+    <div class="duo">
+      <ol class="qs" id="l5a" style="list-style:none;padding-left:0"></ol>
+      <ul class="qs" id="l5b" style="list-style:none;padding-left:0"></ul>
+    </div>
+  </section>
+
   <!-- ================= DÉFI ================= -->
   <section class="ex" id="defi">
     <div class="ex-h"><h2>Défi <small>six angles cachés</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
@@ -637,6 +649,23 @@ manche();
   $('#f3').innerHTML=fig(F,{col:[['BAC',BL,56]],sous:[nino],lab:'un triangle ABC ; l\'angle de sommet A est colorié en bleu'});
   const E=[['Léa','BAC','Juste : le sommet A est au milieu.'],['Tom','CAB','Juste : c\'est le même angle, lu dans l\'autre sens.'],['Nino','ABC','Faux : avec B au milieu, il parle de l\'angle de sommet B (en rouge).']];
   $('#l3').innerHTML=E.map(([n,a,c])=>`<li><b>${n}</b> écrit ${nom(a)}<span class="q">?</span><br><span class="sol s">${c}</span></li>`).join('');
+})();
+
+/* ================= EXERCICE 4 : LA TOILE D'ANGLES ================= */
+(function(){
+  const F={vb:[860,620],ls:22,pts:{A:[178,201,-16,-14],B:[305,49,-20,6],C:[672,114,16,-10],D:[722,399,16,12],E:[595,551,20,4],F:[228,486,-20,8],
+    O:[450,300,-16,34],G:[262,232,0,32],H:[397,208,20,-20],K:[603,171,-2,-26],M:[144,253,-22,2],N:[721,151,20,0]},
+    segs:[['A','D'],['B','E'],['C','F'],['M','N']]};
+  const OR={f:'#ffd9b8',c:'#c25a00',op:1},VI={f:'#e3d4ff',c:'#6a3fc1',op:1};
+  const A=[['AOB',BL,52,'#1f56d6'],['HGO',MG,62,'#b8217a'],['DOE',TL,56,'#08766f'],['AGH',AM,40,'#d62839'],['GHB',OR,44,'#c25a00'],['COD',VI,56,'#6a3fc1']];
+  const sur=A.map(([a,st,r,c],i)=>{const {V,d1,dl}=angleDe(F,a),p=P(V,r+20,d1+dl/2);
+    return `<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${c}"/>`+T(p[0],p[1]+5.5,i+1,{w:700,s:16,c:'#fff',f:'Space Mono,monospace'});});
+  $('#f5').innerHTML=fig(F,{col:A.map(x=>x.slice(0,3)),sur,lab:'quatre droites qui se croisent, douze points et six angles coloriés numérotés de 1 à 6'});
+  const pa=(i,t)=>`<span class="num-c" style="background:${A[i][3]}">${i+1}</span>`;
+  $('#l5a').innerHTML=[['AOB','BOA','et aussi '+nom('GOH')+' : G et H sont sur ses côtés'],['HGO','OGH',''],['DOE','EOD','']].map(([x,y,z],i)=>
+    `<li>${pa(i)}Angle ${i+1} :<span class="q">?</span><span class="sol s">${nom(x)} ou ${nom(y)}${z?' ('+z+')':''}</span></li>`).join('');
+  $('#l5b').innerHTML=[['COD',5,'sommet O, côtés vers C et vers D'],['AGH',3,'sommet G : le grand angle au-dessus de la droite (MN)'],['GHB',4,'sommet H, côtés vers G et vers B']].map(([x,i,z])=>
+    `<li>${nom(x)} → angle n°<span class="q">?</span><span class="sol s">${pa(i)} ${z}</span></li>`).join('');
 })();
 
 /* ================= DÉFI ================= */
