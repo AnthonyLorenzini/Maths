@@ -1423,10 +1423,29 @@ window.SITE = {
               ],
               exemple: "5 ; 12 ; 13 : 13² = 169 et 5² + 12² = 25 + 144 = 169, le triangle est rectangle.",
               savoir: "dire si un triangle est rectangle à partir des longueurs de ses trois côtés, en isolant le plus grand côté."
+            },
+            {
+              titre: "Prouver qu'il est rectangle", duree: "50 min",
+              contenu: [
+                "Flash : (−4) × (−6) − 30, −12 + 20 − 3, une fréquence en %, puis l'égalité de Pythagore à écrire sur un triangle RST.",
+                "Activité 1 : le si et le alors échangent leur place. Le théorème de Pythagore découpé en deux étiquettes qu'on échange : c'est la réciproque. Le contre-exemple du chat montre qu'une réciproque n'est pas toujours vraie ; celle de Pythagore a été démontrée.",
+                "Exercices 1 à 3, sans calculatrice : la rédaction de l'inspecteur Équerre, avec un guide qui s'efface (rédaction à trous, début des phrases, aucune aide), puis la copie refusée de Sami.",
+                "Activité 2 : où se cache l'angle droit ? Le triangle 3 – 4 – 5 tourne et se retourne : l'angle droit reste en face du plus grand côté. L'astuce de la lettre qui manque.",
+                "Exercices 4 à 7, calculatrice autorisée : des longueurs décimales, l'étagère de Yanis, la voile d'Inaya (unités à convertir), le côté caché par le périmètre, et le mètre du menuisier."
+              ],
+              ressources: ["4e-ch6-s2"],
+              retenir: [
+                "Échanger le **si** et le **alors** d'une phrase, c'est écrire sa **réciproque**. Une réciproque n'est pas toujours vraie.",
+                "**Réciproque du théorème de Pythagore** : si, dans un triangle ABC, BC² = AB² + AC², alors ce triangle est rectangle en A.",
+                "L'angle droit est **en face du plus grand côté**."
+              ],
+              exemple: "Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = 10² = 100. D'autre part, AB² + AC² = 36 + 64 = 100. On constate que BC² = AB² + AC². D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.",
+              savoir: "rédiger la preuve qu'un triangle est rectangle avec la réciproque du théorème de Pythagore, et trouver le sommet de l'angle droit."
             }
           ],
           ressources: [
-            { id: "4e-ch6-s1", type: "exos", titre: "Séance 1 — Rectangle ou pas ?", resume: "La corde à 12 nœuds de Nefer tendue en 3 – 4 – 5, 4 – 4 – 4 et 2 – 5 – 5, le piège du plus grand côté, puis des exercices corrigés : trier des triangles, les erreurs d'Inès et de Malo, le côté qui manque.", ajout: "2026-12-01" }
+            { id: "4e-ch6-s1", type: "exos", titre: "Séance 1 — Rectangle ou pas ?", resume: "La corde à 12 nœuds de Nefer tendue en 3 – 4 – 5, 4 – 4 – 4 et 2 – 5 – 5, le piège du plus grand côté, puis des exercices corrigés : trier des triangles, les erreurs d'Inès et de Malo, le côté qui manque.", ajout: "2026-12-01" },
+            { id: "4e-ch6-s2", type: "exos", titre: "Séance 2 — Prouver qu'il est rectangle", resume: "Le si et le alors qui échangent leur place : la réciproque du théorème de Pythagore. La rédaction de l'inspecteur Équerre avec un guide qui s'efface, l'angle droit en face du plus grand côté, puis des enquêtes à la calculatrice : étagère, voile, côté caché, mètre du menuisier.", ajout: "2026-12-01" }
           ]
         }
       ]

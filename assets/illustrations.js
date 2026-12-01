@@ -533,7 +533,15 @@
       '<path class="s-s" d="M14 52H22V60" fill="none" stroke-width="3"/>' +
       [[14,60,1],[14,48],[14,36],[14,24],[23.6,31.2],[33.2,38.4],[42.8,45.6],[52.4,52.8],[62,60],[50,60],[38,60],[26,60]].map(function (q) {
         return '<circle class="' + (q[2] ? 'f-c' : 'f-b') + ' s-i" cx="' + q[0] + '" cy="' + q[1] + '" r="4" stroke-width="2"/>';
-      }).join(''))
+      }).join('')),
+    "4e-ch6-s2": svg( // la réciproque : les étiquettes « si » et « alors » qui échangent leur place
+      '<rect class="f-c s-i" x="5" y="7" width="44" height="24" rx="6" stroke-width="2.8"/>' +
+      '<text class="tx f-b" x="27" y="19.5" text-anchor="middle" dominant-baseline="central" font-size="15">si</text>' +
+      '<rect class="f-b s-i" x="5" y="41" width="44" height="24" rx="6" stroke-width="2.8"/>' +
+      '<text class="tx f-i" x="27" y="53.5" text-anchor="middle" dominant-baseline="central" font-size="15">alors</text>' +
+      '<path class="s-i" d="M54 19Q68 36 54 53" fill="none" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="f-s s-i" d="M50 14L58 15L54 22Z" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path class="f-s s-i" d="M50 58L58 57L54 50Z" stroke-width="2" stroke-linejoin="round"/>')
   };
 
   // ----- 4e ch.5 : relatifs — moins par moins donne plus
