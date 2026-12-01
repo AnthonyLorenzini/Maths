@@ -159,6 +159,12 @@
       '<circle class="s-i" cx="14" cy="30" r="8" fill="none" stroke-width="4"/><circle class="s-i" cx="14" cy="50" r="8" fill="none" stroke-width="4"/>' +
       '<path class="s-i" d="M21 33L30 40L21 47" fill="none" stroke-width="3.5"/>' +
       '<circle class="f-s s-i" cx="30" cy="40" r="3.6" stroke-width="2"/>'),
+    "6e-ch8-s2": svg( // nommer un angle : trois lettres sous un chapeau, au-dessus de l'angle qu'elles désignent
+      '<path class="s-s" d="M18 23L37 15L56 23" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      lab(24, 33, 'B', 15) + '<text class="tx f-c" x="37" y="33" text-anchor="middle" dominant-baseline="central" font-size="15">A</text>' + lab(50, 33, 'C', 15) +
+      '<path class="f-c" d="M12 64L40 64A28 28 0 0 0 37.7 52.9Z"/>' +
+      '<path class="s-i" d="M12 64H66M12 64L56 45" fill="none" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle class="f-s s-i" cx="12" cy="64" r="4" stroke-width="2.2"/>'),
     // 6e ch.7 : Proportionnalité
     "6e-ch7-s1": svg( // proportionnel… ou pas ? une balance : « × 2 » et « × 2 » sont-ils égaux ?
       '<line class="s-i" x1="36" y1="14" x2="36" y2="62" stroke-width="3.2"/>' +

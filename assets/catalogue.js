@@ -786,10 +786,28 @@ window.SITE = {
               ],
               exemple: "Les ciseaux ouverts : la vis est le sommet, les deux lames sont les côtés. Plus on écarte les lames, plus l'angle est grand, même avec de tout petits ciseaux.",
               savoir: "reconnaître un angle, donner son sommet et ses côtés, et comparer deux angles par leur ouverture."
+            },
+            {
+              titre: "Nommer un angle", duree: "50 min",
+              contenu: [
+                "L'angle qui s'allume (10 min, projeté, pas à pas) : trois demi-droites partent de A, donc « l'angle A » ne suffit pas (il y en a trois). On lit trois lettres, B, A, C, et l'angle s'allume ; on met un chapeau. Lu à l'envers, C, A, B, c'est le même angle. Les élèves nomment l'angle rose puis le grand angle vert (le point C, à l'intérieur, ne sert pas). Avec des demi-droites [Ox) et [Oy) : l'angle xOy.",
+                "La chasse aux angles (25 min, par équipes, ardoises) : dix manches sur trois figures projetées (un triangle avec sa hauteur, un cerf-volant et sa diagonale, quatre demi-droites de même origine). « Nomme-le » : toutes les équipes écrivent le nom de l'angle colorié, +1 par équipe juste. « Colorie-le » : chacun son tour, l'élève tiré au sort clique au tableau sur les deux côtés de l'angle demandé ; s'il se trompe, la page affiche le nom de l'angle qu'il a colorié et l'équipe suivante tente sa chance. Pièges : la lettre du milieu, plusieurs angles au même sommet, un point sur le côté (manche finale).",
+                "Exercices (15 min, cahier) : la maison (nommer quatre angles coloriés, dont un angle droit et le grand angle de sommet D), je lis, je trace (tracer l'angle RST puis l'angle SRT), qui a raison ? (Léa, Tom et Nino : la lettre du milieu). Pour les rapides : le défi des six angles cachés (quatre demi-droites de même origine)."
+              ],
+              ressources: ["6e-ch8-s2"],
+              retenir: [
+                "Pour nommer un angle, j'écris **trois lettres** sous un **chapeau**.",
+                "La lettre du milieu est **toujours le sommet**. Les deux autres : un point sur chaque côté.",
+                "Je peux lire dans les deux sens : l'angle BAC et l'angle CAB, c'est le **même angle**.",
+                "Si les côtés sont les demi-droites [Ox) et [Oy), l'angle s'écrit **xOy**."
+              ],
+              exemple: "Trois demi-droites partent de A et passent par B, C et D : il y a trois angles de sommet A, BAC, CAD et le grand BAD. Le nom « l'angle A » ne suffit pas.",
+              savoir: "nommer un angle avec trois lettres, et repérer plusieurs angles qui ont le même sommet."
             }
           ],
           ressources: [
-            { id: "6e-ch8-s1", type: "exos", titre: "Séance 1 — C'est quoi, un angle ?", resume: "Une porte qui s'ouvre vue de dessus, des ciseaux et une horloge : un point et deux traits droits. Le sommet, les côtés et le petit arc. Angle ou pas ? (six figures), Nino et le papier calque (la taille d'un angle, c'est son ouverture), quatre angles à ranger, les angles autour de nous (ordinateur, compas, pizza, bras plié) et un défi. Avec corrections.", ajout: "2026-12-01" }
+            { id: "6e-ch8-s1", type: "exos", titre: "Séance 1 — C'est quoi, un angle ?", resume: "Une porte qui s'ouvre vue de dessus, des ciseaux et une horloge : un point et deux traits droits. Le sommet, les côtés et le petit arc. Angle ou pas ? (six figures), Nino et le papier calque (la taille d'un angle, c'est son ouverture), quatre angles à ranger, les angles autour de nous (ordinateur, compas, pizza, bras plié) et un défi. Avec corrections.", ajout: "2026-12-01" },
+            { id: "6e-ch8-s2", type: "exos", titre: "Séance 2 — Nommer un angle", resume: "Trois angles au même sommet A : « l'angle A » ne suffit pas. On lit trois lettres et l'angle s'allume ; la lettre du milieu est le sommet, et BAC = CAB. Le jeu par équipes « La chasse aux angles » (nomme-le sur l'ardoise, colorie-le au tableau en cliquant sur ses deux côtés), puis la maison, je lis je trace, qui a raison ? et le défi des six angles. Avec corrections.", ajout: "2026-12-01" }
           ]
         },
         {

@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 2 — Nommer un angle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<script>
+window.L4=(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* nombre en écriture française, sans zéros inutiles (dp = nb max de décimales) */
+const fmt=(x,dp=3)=>{let s=(Math.round(x*10**dp)/10**dp).toFixed(dp);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');const [a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'');};
+const fmt2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',');
+/* lecture d'une réponse : "3,5" "3.5" "35/100" "35 %" "1 + 3/10" ; NaN si illisible */
+function parse(v){
+  if(v==null)return NaN;v=String(v).trim().replace(/\s+/g,'').replace(/%$/,'');
+  if(!v)return NaN;
+  if(v.includes('+'))return v.split('+').reduce((s,p)=>s+parse(p),0);
+  const m=v.match(/^(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if(m){const d=+m[2].replace(',','.');return d?(+m[1].replace(',','.'))/d:NaN;}
+  if(!/^-?\d+(?:[.,]\d+)?$/.test(v)&&!/^-?[.,]\d+$/.test(v))return NaN;
+  return +v.replace(',','.');
+}
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const store={get(k,d){try{const v=localStorage.getItem('l4.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem('l4.'+k,JSON.stringify(v));}catch(e){}}};
+/* onglets simples : <nav class="tabs"><button data-tab="x"> + éléments [data-pane="x"] */
+function tabs(nav,onChange){
+  nav.setAttribute('role','tablist');
+  const go=t=>{$$('[data-tab]',nav).forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.tab===t);});
+    $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);onChange&&onChange(t);};
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+  return go;
+}
+/* contrôle segmenté : boutons [data-v] */
+function seg(el,onChange,init){
+  const set=v=>{$$('[data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));onChange&&onChange(v);};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)set(b.dataset.v);});
+  if(init!=null)set(init);return set;
+}
+/* ---- trois équipes : bleu, magenta, turquoise, tirage au sort d'un élève ---- */
+const TEAMS=['Bleus','Magentas','Turquoises'];
+function Teams(el,opt={}){
+  let size=store.get('teamSize',9);
+  const T=TEAMS.map((n,i)=>({i,name:n,score:0,pool:[],who:null}));
+  let turn=null;
+  el.classList.add('teams');if(opt.compact)el.classList.add('compact');
+  el.innerHTML=T.map(t=>`<section class="team t${t.i}" data-team="${t.i}">
+    <div class="th"><span class="tn">${t.name}</span><span class="ts" aria-label="score">0</span></div>
+    <div class="tb"><div class="draw"><button type="button" data-drawbtn>${opt.compact?'Tirer':'Tirer un élève'}</button><span class="who" aria-live="polite"></span></div>
+    <div class="slot"></div><div class="res" aria-live="polite"></div></div></section>`).join('');
+  const box=i=>el.querySelector(`[data-team="${i}"]`);
+  function refill(t){t.pool=shuffle(Array.from({length:size},(_,k)=>k+1));}
+  function draw(i){
+    const t=T[i];if(!t.pool.length)refill(t);
+    const n=t.pool.pop(),w=box(i).querySelector('.who');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){w.textContent='n°'+n;return;}
+    let k=0;const iv=setInterval(()=>{w.textContent='n°'+rnd(1,size);if(++k>9){clearInterval(iv);w.textContent='n°'+n;}},55);
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-drawbtn]');if(b)draw(+b.closest('[data-team]').dataset.team);});
+  const api={
+    slot:i=>box(i).querySelector('.slot'),
+    res(i,txt,ok){const r=box(i).querySelector('.res');r.textContent=txt||'';r.className='res'+(ok===true?' ok':ok===false?' ko':'');},
+    add(i,p=1){T[i].score+=p;box(i).querySelector('.ts').textContent=T[i].score;if(p>0){const b=box(i);b.classList.remove('win');void b.offsetWidth;b.classList.add('win');}},
+    setTurn(i){turn=i;T.forEach(t=>box(t.i).classList.toggle('turn',t.i===i));},
+    nextTurn(){api.setTurn(turn==null?0:(turn+1)%3);return turn;},
+    get turn(){return turn;},
+    scores:()=>T.map(t=>t.score),
+    reset(){T.forEach(t=>{t.score=0;box(t.i).querySelector('.ts').textContent=0;api.res(t.i,'');});},
+    clearWho(){T.forEach(t=>box(t.i).querySelector('.who').textContent='');},
+    name:i=>T[i].name,
+    settings(container){
+      container.innerHTML=`<label class="settings">Élèves par équipe <input type="number" id="teamsize" min="2" max="15" value="${size}"></label>`;
+      container.querySelector('input').addEventListener('change',e=>{size=Math.max(2,Math.min(15,+e.target.value||9));store.set('teamSize',size);T.forEach(refill);});
+    }
+  };
+  T.forEach(refill);
+  return api;
+}
+/* petit carré dessiné en SVG : n parts coloriées sur u (10 = bandes, 100 = quadrillage), plusieurs carrés si besoin */
+function squaresSVG(t,u,size=60){
+  const n=Math.max(1,Math.ceil(t/u)),gap=6,W=n*size+(n-1)*gap;
+  let s=`<svg viewBox="-1 -1 ${W+2} ${size+2}" width="${W+2}" height="${size+2}" role="img" aria-label="carré colorié">`;
+  for(let k=0;k<n;k++){const x0=k*(size+gap);
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="var(--paper)"/>`;
+    const c=size/10;
+    for(let j=0;j<u;j++){const idx=k*u+j;if(idx>=t)break;
+      if(u===10)s+=`<rect x="${x0}" y="${j*c}" width="${size}" height="${c}" fill="var(--fill)"/>`;
+      else s+=`<rect x="${x0+(j%10)*c}" y="${Math.floor(j/10)*c}" width="${c}" height="${c}" fill="var(--fill)"/>`;}
+    for(let j=1;j<10;j++){s+=`<line x1="${x0}" x2="${x0+size}" y1="${j*c}" y2="${j*c}" stroke="var(--grid)" stroke-width="1"/>`;
+      if(u===100)s+=`<line y1="0" y2="${size}" x1="${x0+j*c}" x2="${x0+j*c}" stroke="var(--grid)" stroke-width="1"/>`;}
+    s+=`<rect x="${x0}" y="0" width="${size}" height="${size}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  return s+'</svg>';
+}
+return {$,$$,f,rnd,pick,shuffle,fmt,fmt2,parse,same,store,tabs,seg,Teams,squaresSVG};
+})();
+</script>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.8 séance 2 : nommer un angle ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.regle .titre{font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.obj{margin:0;max-width:75ch;color:var(--muted);font-size:.95rem}
+.obj b{color:var(--ink)}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+/* la notation : trois lettres sous un chapeau */
+.ang{display:inline-block;position:relative;font:italic 700 1em/1 var(--f-text);padding:.46em .1em 0;letter-spacing:.05em;white-space:nowrap}
+.ang::before{content:"";position:absolute;left:.08em;right:.02em;top:.04em;height:.36em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M5 19L52 4L95 19' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M5 19L52 4L95 19' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ang .som{color:var(--amber-text)}
+.ang.anim>span{animation:lettre .35s both}
+.ang.anim::before{animation:app .45s 1.6s both}
+@keyframes lettre{from{opacity:.12;transform:translateY(.15em)}}
+@keyframes app{from{opacity:0}}
+.gros{margin:0;font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.1;min-height:1.3em;display:flex;flex-wrap:wrap;align-items:flex-end;gap:.2em .5em}
+.gros .egal{font:700 .8em var(--f-num)}
+.gros:empty{display:none}
+/* animations dans les figures */
+svg .lit{animation:lit .35s ease-out both;transform-box:fill-box;transform-origin:center}
+svg .trait{stroke-dasharray:1;stroke-dashoffset:1;animation:trait .6s linear forwards}
+svg .app{animation:app .5s both}
+@keyframes lit{from{opacity:0;transform:scale(.3)}}
+@keyframes trait{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){svg .trait{stroke-dashoffset:0}.ang.anim::before{animation:none}}
+/* figures */
+.fig.large svg{max-width:820px}
+.fig.moyen svg{max-width:520px}
+.fig.petit svg{max-width:440px}
+.fig .why{margin:4px 6px 2px;max-width:75ch}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.qs .q{font:700 1.15rem var(--f-num);color:var(--amber-ink);margin-left:.3em}
+.qs .sol{display:inline!important}
+.ex.show .qs .q{display:none}
+.num-c{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;color:#fff;font:700 .9rem var(--f-num);margin-right:.35em;vertical-align:.05em}
+/* le jeu */
+.stand{display:flex;flex-direction:column;gap:12px}
+.jeu-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.manche{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+.type{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.06em;border-radius:20px;padding:4px 14px;border:2px solid currentColor}
+.type.n{color:var(--amber-ink);background:var(--fill-2)}
+.type.c{color:var(--blue);background:var(--blue-bg)}
+.question{margin:0;font:600 clamp(1.2rem,3.2vw,1.55rem)/1.4 var(--f-text);max-width:60ch}
+.question .ang{font-size:1.2em}
+.stand .fig{background:var(--paper)}
+.stand .fig svg{max-width:860px}
+.hit{stroke:transparent;stroke-width:28;stroke-linecap:round;pointer-events:stroke}
+.joue .hit{cursor:pointer}
+.joue .hit:hover{stroke:rgba(255,198,26,.45)}
+.corr{display:flex;flex-direction:column;gap:6px}
+.corr[hidden]{display:none!important}
+.corr .gros{color:var(--ok)}
+.corr p{margin:0;max-width:75ch}
+.piege{font-weight:600;color:var(--ko)}
+.pts{display:flex;flex-wrap:wrap;gap:6px}
+.pts button{font:600 .85rem var(--f-text);border:2px solid var(--tc);background:var(--panel);color:var(--tc);border-radius:20px;padding:5px 12px;cursor:pointer;min-height:36px}
+.pts button[aria-pressed="true"]{background:var(--tc);color:#fff}
+.pts button:disabled{opacity:.35;cursor:default}
+.podium{margin:0;font:800 1.4rem/1.4 var(--f-text)}
+.podium:empty{display:none}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Le nom <span>d'un angle</span></h1>
+    <p class="sub">Chapitre 8, séance 2</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ : L'ANGLE QUI S'ALLUME ================= -->
+  <section class="ex" id="act">
+    <div class="ex-h"><h2>Activité <small>l'angle qui s'allume</small></h2></div>
+    <p class="obj"><b>Objectif :</b> donner à chaque angle un nom précis, que tout le monde comprend.</p>
+    <p class="consigne">Observe, réponds à voix haute, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig large" data-fig></div>
+    <p class="gros" data-nom aria-live="polite"></p>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button><button class="btn" data-relire hidden>Relire les lettres</button></div>
+  </section>
+
+  <section class="ex" id="retenir" hidden>
+    <div class="ex-h"><h2>À retenir</h2></div>
+    <div class="regle">
+      <p>① Pour nommer un <span class="gl" data-t="angle">angle</span>, j'écris <b>trois lettres</b> sous un <b>chapeau</b> : <span class="ang">B<span class="som">A</span>C</span>.</p>
+      <p>② La lettre du milieu est <b>toujours le <span class="gl" data-t="sommet">sommet</span></b>. Les deux autres : un point sur chaque <span class="gl" data-t="cote-angle">côté</span>.</p>
+      <p>③ Je peux lire dans les deux sens : <span class="ang">B<span class="som">A</span>C</span> et <span class="ang">C<span class="som">A</span>B</span>, c'est le <b>même angle</b>.</p>
+      <p>④ Si les côtés sont les <span class="gl" data-t="demi-droite">demi-droites</span> [O<i>x</i>) et [O<i>y</i>), l'angle s'écrit <span class="ang">x<span class="som">O</span>y</span>.</p>
+    </div>
+  </section>
+
+  <!-- ================= JEU : LA CHASSE AUX ANGLES ================= -->
+  <section class="ex" id="jeu">
+    <div class="ex-h"><h2>La chasse aux angles <small>par équipes</small></h2></div>
+    <p class="obj"><b>Objectif :</b> lire et écrire le nom d'un angle sans se tromper de sommet.</p>
+    <div class="regle">
+      <p class="titre">Les règles</p>
+      <p>① <b>Nomme-le</b> : toutes les équipes écrivent le nom de l'angle colorié sur l'ardoise, et la lèvent ensemble au signal. +1 point par équipe juste.</p>
+      <p>② <b>Colorie-le</b> : chacun son tour. L'élève tiré au sort vient au tableau et clique sur les <b>deux côtés</b> de l'angle demandé. Juste : +1. Raté : l'équipe suivante tente sa chance.</p>
+      <p>③ L'élève tiré au sort doit dire : « le sommet, c'est… ».</p>
+    </div>
+    <div id="teams"></div>
+    <div id="tset"></div>
+    <div class="panel stand">
+      <div class="jeu-haut"><span class="manche" data-manche></span><span class="type" data-type></span></div>
+      <p class="question" data-qq></p>
+      <div class="fig" data-fig></div>
+      <p class="verdict" data-v aria-live="polite"></p>
+      <div class="corr" data-corr hidden></div>
+      <div class="row"><button class="btn main" data-voir>Montrer la réponse</button><button class="btn" data-suiv hidden>Manche suivante</button></div>
+      <p class="podium" data-podium aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 1 ================= -->
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>la maison</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> écrire le nom d'un angle colorié.</p>
+    <p class="consigne">Pour chaque angle colorié de ① à ④ :<br>① repère son <span class="gl" data-t="sommet">sommet</span> ; ② écris son nom dans ton cahier, avec le chapeau.</p>
+    <div class="duo">
+      <div class="fig moyen" id="f1"></div>
+      <ol class="qs" id="l1" style="list-style:none;padding-left:0"></ol>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 2 ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>je lis, je trace</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> lire le nom d'un angle pour le tracer.</p>
+    <ol class="qs">
+      <li>Place trois points R, S et T qui ne sont pas alignés.</li>
+      <li>Trace l'angle <span class="ang">R<span class="som">S</span>T</span> : son sommet est la lettre du milieu.</li>
+      <li>Marque-le d'un petit arc.</li>
+      <li>Avec une autre couleur, trace et marque l'angle <span class="ang">S<span class="som">R</span>T</span>.</li>
+    </ol>
+    <div class="fig moyen sol" id="f2"></div>
+  </section>
+
+  <!-- ================= EXERCICE 3 ================= -->
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>qui a raison ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> repérer l'erreur sur la lettre du milieu.</p>
+    <p class="consigne">Trois élèves ont écrit le nom de l'angle bleu.<br>① Repère son sommet. ② Pour chaque élève, écris « juste » ou « faux » et explique en une phrase.</p>
+    <div class="duo">
+      <div class="fig petit" id="f3"></div>
+      <ul class="qs" id="l3" style="list-style:none;padding-left:0"></ul>
+    </div>
+  </section>
+
+  <!-- ================= DÉFI ================= -->
+  <section class="ex" id="defi">
+    <div class="ex-h"><h2>Défi <small>six angles cachés</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Quatre demi-droites partent du point A.<br>① Combien d'angles de sommet A vois-tu ? ② Écris le nom de chacun.</p>
+    <div class="fig petit" id="f4"></div>
+    <p class="s sol" style="margin:0;max-width:75ch" id="s4"></p>
+  </section>
+</div>
+<script>
+(function(){
+const {$,$$,shuffle}=L4;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}"${o.i?' font-style="italic"':''}${o.cl?` class="${o.cl}"`:''}${o.st?` style="${o.st}"`:''}>${t}</text>`;
+const r1=v=>Math.round(v*10)/10;
+const rad=d=>d*Math.PI/180;
+const P=(c,r,a)=>[r1(c[0]+r*Math.cos(rad(a))),r1(c[1]-r*Math.sin(rad(a)))];
+const L=(p,q,o={})=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o.c||'var(--ink)'}" stroke-width="${o.w||3}" stroke-linecap="round"${o.d?` stroke-dasharray="${o.d}"`:''}${o.cl?` class="${o.cl}"`:''}${o.st?` style="${o.st}"`:''}/>`;
+const dir=(v,p)=>Math.atan2(v[1]-p[1],p[0]-v[0])*180/Math.PI;
+function secteur(c,r,a1,a2,o={}){
+  const p1=P(c,r,a1),p2=P(c,r,a2),g=(a2-a1)>180?1:0;
+  return `<path d="M${c[0]} ${c[1]}L${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}Z" fill="${o.f||'var(--fill)'}" opacity="${o.op||.85}"/>`+
+         `<path d="M${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}" fill="none" stroke="${o.c||'var(--amber-text)'}" stroke-width="${o.w||3}"${o.d?` stroke-dasharray="${o.d}"`:''}/>`;
+}
+const croix=(p,c='var(--ink)')=>`<path d="M${p[0]-5} ${p[1]-5}L${p[0]+5} ${p[1]+5}M${p[0]-5} ${p[1]+5}L${p[0]+5} ${p[1]-5}" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+/* couleurs */
+const AM={f:'var(--fill)',c:'var(--amber-text)',op:.9},BL={f:'#c9dbff',c:'var(--blue)',op:1},MG={f:'#ffc9e6',c:'var(--magenta)',op:1},
+      TL={f:'#bfeee8',c:'var(--teal)',op:1},OK={f:'#bfe9cc',c:'var(--ok)',op:1},KO={f:'var(--ko-bg)',c:'var(--ko)',op:1,d:'7 6'};
+const EQ=[BL,MG,TL];
+
+/* ---------- la notation : trois lettres sous un chapeau (la lettre du milieu en couleur) ---------- */
+const DEL=[0,.75,1.35];
+function nom(s,o={}){
+  return `<span class="ang${o.anim?' anim':''}">`+[...s].map((l,i)=>`<span${i===1?' class="som"':''}${o.anim?` style="animation-delay:${DEL[i]}s"`:''}>${l}</span>`).join('')+'</span>';
+}
+const deux=(s,o={})=>nom(s,o)+'<span class="egal">=</span>'+nom(s[2]+s[1]+s[0],o);
+
+/* ---------- figures : points, segments (ou demi-droites), angles coloriés ---------- */
+/* pts : nom → [x, y, décalage de l'étiquette dx, dy] ; les minuscules (x, y…) sont des bouts de demi-droites, sans croix */
+function angleDe(F,s){
+  const V=F.pts[s[1]],A=F.pts[s[0]],B=F.pts[s[2]];
+  let d1=dir(V,A),d2=dir(V,B),dl=((d2-d1)%360+360)%360;
+  if(dl>180){d1=d2;dl=360-dl;}
+  return {V,d1,dl};
+}
+/* un angle colorié : petit arc (ou petit carré s'il est droit) */
+function colorie(F,s,st,r=52){
+  const {V,d1,dl}=angleDe(F,s);
+  if(Math.abs(dl-90)<.6){const k=r*.42,a=P(V,k,d1),c=P(V,k,d1+90),b=[r1(a[0]+c[0]-V[0]),r1(a[1]+c[1]-V[1])];
+    return `<path d="M${V[0]} ${V[1]}L${a[0]} ${a[1]}L${b[0]} ${b[1]}L${c[0]} ${c[1]}Z" fill="${st.f}" stroke="${st.c}" stroke-width="3" stroke-linejoin="round"/>`;}
+  return secteur(V,r,d1,d1+dl,st);
+}
+function fig(F,o={}){
+  const W=F.vb[0],H=F.vb[1];let s='';
+  (o.sous||[]).forEach(x=>s+=x);
+  (o.col||[]).forEach(([a,st,r])=>s+=colorie(F,a,st,r));
+  (F.droits||[]).forEach(a=>{if(!(o.col||[]).some(c=>c[0]===a))s+=colorie(F,a,{f:'none',c:'var(--ink)'},38);});
+  F.segs.forEach(([a,b,e])=>{const p=F.pts[a],q=F.pts[b];let q2=q;
+    if(e){const d=dir(p,q),l=Math.hypot(q[0]-p[0],q[1]-p[1]);q2=P(p,l+e,d);}
+    s+=L(p,q2);});
+  (o.sur||[]).forEach(x=>s+=x);
+  Object.entries(F.pts).forEach(([n,p])=>{
+    if(n===n.toUpperCase())s+=croix(p);
+    s+=T(p[0]+p[2],p[1]+p[3]+7,n,{w:700,s:F.ls||22,i:1});});
+  if(o.hit)F.segs.forEach(([a,b])=>{const p=F.pts[a],q=F.pts[b];s+=`<line class="hit" data-s="${a}${b}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.lab||'figure avec des points nommés'}">${s}</svg>`;
+}
+/* l'angle s'allume : 1re lettre, trait jusqu'au sommet, sommet, trait jusqu'à la 3e lettre, puis l'arc */
+function lire(F,s,st,r=52){
+  const [a,v,b]=[...s].map(n=>F.pts[n]),et=p=>[p[0]+p[2],p[1]+p[3]];
+  const halo=(p,t)=>{const e=et(p);return `<circle class="lit" style="animation-delay:${t}s" cx="${e[0]}" cy="${e[1]}" r="17" fill="var(--fill)" stroke="var(--amber-text)" stroke-width="2.5"/>`;};
+  const tr=(p,q,t)=>`<path class="trait" style="animation-delay:${t}s" pathLength="1" d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="${st.c}" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>`;
+  return {sous:[`<g class="app" style="animation-delay:1.6s">${colorie(F,s,st,r)}</g>`,halo(a,0),halo(v,.75),halo(b,1.35)],
+          sur:[tr(a,v,.15),tr(v,b,.85)]};
+}
+const mix=(...os)=>os.reduce((m,o)=>({sous:[...(m.sous||[]),...(o.sous||[])],sur:[...(m.sur||[]),...(o.sur||[])],col:[...(m.col||[]),...(o.col||[])],hit:m.hit||o.hit,lab:o.lab||m.lab}),{});
+
+/* ---------- les figures ---------- */
+const FA={vb:[620,330],pts:{A:[90,300,-14,14],B:[417,254,4,26],C:[326,115,20,10],D:[145,108,-20,2]},segs:[['A','B',140],['A','C',100],['A','D',60]]};
+const FX={vb:[620,330],pts:{O:[90,300,-14,14],x:[575,300,12,0],y:[400,40,16,6]},segs:[['O','x'],['O','y']]};
+const FIGS={
+  m:{vb:[760,400],pts:{M:[290,95,0,-26],N:[20,345,4,30],P:[290,345,0,32],R:[740,345,-4,30]},segs:[['M','N'],['M','P'],['M','R'],['N','P'],['P','R']],droits:['MPR'],
+     lab:'un triangle MNR ; le point P est sur le côté [NR] et [MP] est perpendiculaire à [NR]'},
+  k:{vb:[760,400],pts:{E:[90,200,-24,0],F:[340,50,0,-24],G:[640,200,24,0],H:[340,350,0,28]},segs:[['E','F'],['F','G'],['G','H'],['H','E'],['E','G']],
+     lab:'un cerf-volant EFGH avec sa diagonale [EG]'},
+  o:{vb:[760,392],pts:{O:[380,330,-4,28],x:[710,330,18,0],y:[625,124,14,-12],z:[330,44,-8,-20],t:[71,247,-16,-12]},segs:[['O','x'],['O','y'],['O','z'],['O','t']],
+     lab:'quatre demi-droites [Ox), [Oy), [Oz) et [Ot) qui partent du point O'}
+};
+
+/* ================= ACTIVITÉ ================= */
+(function(){
+  const root=$('#act');
+  const nested=()=>({col:[['BAD',TL,118],['BAC',BL,64],['CAD',MG,64]]});
+  const S=[
+    {fig:()=>fig(FA),q:'Léa montre la figure : « Regarde l\'angle de <b>sommet A</b> ! » Mais… lequel ? Combien d\'angles ont pour sommet A ?',btn:'Montrer les angles'},
+    {fig:()=>fig(FA,nested()),q:'Il y en a <b>trois</b> : le bleu, le rose et le grand vert qui contient les deux autres. Dire « l\'angle A » ne suffit pas : il faut un nom plus précis.',btn:'Lire un nom'},
+    {fig:()=>fig(FA,lire(FA,'BAC',BL,64)),nom:()=>nom('BAC',{anim:1}),anim:1,q:'On lit <b>trois lettres</b> : je pars de <b>B</b>, je passe par le sommet <b>A</b>, j\'arrive sur <b>C</b>. L\'angle s\'allume ! On met un <b>chapeau</b> sur les trois lettres.',btn:'Et à l\'envers ?'},
+    {fig:()=>fig(FA,lire(FA,'CAB',BL,64)),nom:()=>deux('BAC',{anim:1}),anim:1,q:'Je pars de C, je passe par A, j\'arrive sur B : c\'est le <b>même angle</b>. On peut lire dans les deux sens.',btn:'À toi !'},
+    {fig:()=>fig(FA,{col:[['CAD',MG,64]]}),q:'Comment s\'appelle l\'angle <b>rose</b> ? Réponds à voix haute.',btn:'Vérifier'},
+    {fig:()=>fig(FA,lire(FA,'CAD',MG,64)),nom:()=>deux('CAD',{anim:1}),anim:1,q:'D, A, C ou C, A, D : le sommet <b>A</b> est toujours <b>au milieu</b>.',btn:'Et le grand vert ?'},
+    {fig:()=>fig(FA,{col:[['BAD',TL,118]]}),q:'Et le grand angle <b>vert</b> ? Ses côtés passent par quels points ?',btn:'Vérifier'},
+    {fig:()=>fig(FA,lire(FA,'BAD',TL,118)),nom:()=>deux('BAD',{anim:1}),anim:1,q:'Un point sur un côté, le sommet, un point sur l\'autre côté. Le point C est <b>à l\'intérieur</b> : il ne sert pas.',btn:'Et sans points ?'},
+    {fig:()=>fig(FX,lire(FX,'xOy',AM,62)),nom:()=>deux('xOy',{anim:1}),anim:1,q:'Si les côtés sont les demi-droites [O<i>x</i>) et [O<i>y</i>), on utilise leurs lettres : l\'angle se lit <i>x</i>, O, <i>y</i>.',
+     v:'Pour nommer un angle : trois lettres sous un chapeau, et le sommet toujours au milieu.'}
+  ];
+  let st=0;
+  const rl=$('[data-relire]',root);
+  function show(){
+    const s=S[st];
+    $('[data-fig]',root).innerHTML=s.fig();
+    $('[data-nom]',root).innerHTML=s.nom?s.nom():'';
+    $('[data-q]',root).innerHTML=s.q;
+    const v=$('[data-v]',root);v.innerHTML=s.v||'';v.className='verdict'+(s.v?' ok':'');
+    rl.hidden=!s.anim;
+    const nx=$('[data-next]',root);
+    if(st<S.length-1)nx.textContent=s.btn;else{nx.textContent='Recommencer';$('#retenir').hidden=false;}
+  }
+  $('[data-next]',root).addEventListener('click',()=>{st=st<S.length-1?st+1:0;show();});
+  rl.addEventListener('click',show);
+  show();
+})();
+
+/* ================= JEU : LA CHASSE AUX ANGLES ================= */
+/* t : N = nomme-le (toutes les équipes), C = colorie-le (une équipe, au tableau) */
+const MAN=[
+  {f:'m',t:'N',a:'NMP',p:'Attention : <span class="ang">MNP</span> a pour sommet N, ce n\'est pas cet angle.'},
+  {f:'m',t:'C',a:'PMR',e:0},
+  {f:'m',t:'C',a:'NMR',e:1,p:'Trois angles ont pour sommet M : celui-ci est le grand, avec les côtés [MN] et [MR].'},
+  {f:'k',t:'N',a:'EGH',p:'Attention : <span class="ang">GEH</span> a pour sommet E, à l\'autre bout de la figure.'},
+  {f:'k',t:'C',a:'EFG',e:2,p:'Le sommet est F, la lettre du milieu, même si E vient en premier.'},
+  {f:'k',t:'C',a:'HGF',e:0,p:'Trois angles ont pour sommet G : celui-ci est le grand, avec les côtés [GH] et [GF].'},
+  {f:'o',t:'N',a:'yOz',p:'Attention : <span class="ang">Oyz</span> n\'a pas de sens, le sommet O doit être au milieu.'},
+  {f:'o',t:'C',a:'xOz',e:1,p:'Il contient l\'angle <span class="ang">xOy</span> et l\'angle <span class="ang">yOz</span>.'},
+  {f:'o',t:'C',a:'tOz',e:2},
+  {f:'m',t:'N',a:'MNP',autres:['MNR'],fin:1,p:'Les points P et R sont sur le même côté, [NR) : <span class="ang">MNP</span> et <span class="ang">MNR</span> sont justes tous les deux !'}
+];
+const TM=L4.Teams($('#teams'));TM.settings($('#tset'));
+const J=$('#jeu');
+let k=0,etat=null;
+const qq=$('[data-qq]',J),fg=$('[data-fig]',J),vd=$('[data-v]',J),cr=$('[data-corr]',J);
+const verdict=(t,ok)=>{vd.innerHTML=t;vd.className='verdict'+(t?(ok?' ok':' ko'):'');};
+const meme=(F,a,b)=>{if(a[1]!==b[1])return false;const A=angleDe(F,a),B=angleDe(F,b);
+  const n=x=>((x%360)+360)%360,eq=(x,y)=>Math.abs(n(x-y+180)-180)<.6;return eq(A.dl,B.dl)&&eq(A.d1,B.d1);};
+function dessine(){
+  const m=MAN[k],F=FIGS[m.f];let o={hit:m.t==='C'&&!etat.fini,lab:F.lab};
+  if(m.t==='N')o=mix(o,etat.rep?lire(F,m.a,AM,58):{col:[[m.a,AM,58]]});
+  (etat.rates||[]).forEach(a=>o=mix(o,{col:[[a,KO,52]]}));
+  if(etat.bon)o=mix(o,{col:[[etat.bon,EQ[etat.eq],58]]});
+  if(etat.rep&&m.t==='C')o=mix(o,lire(F,m.a,OK,58));
+  /* côtés choisis : repassés à la couleur de l'équipe */
+  (etat.sel||[]).forEach(sg=>{const p=F.pts[sg[0]],q=F.pts[sg[1]];o=mix(o,{sur:[L(p,q,{c:EQ[etat.eq].c,w:9})]});});
+  fg.innerHTML=fig(F,o);
+  fg.classList.toggle('joue',!!o.hit);
+}
+function corrige(){
+  const m=MAN[k];
+  cr.innerHTML=`<p class="gros">${deux(m.a)}${(m.autres||[]).map(a=>'<span class="egal">=</span>'+deux(a)).join('')}</p>`+
+    `<p>Le sommet <b>${m.a[1]}</b> est au milieu.</p>`+(m.p?`<p${m.p.startsWith('Attention')?' class="piege"':''}>${m.p}</p>`:'');
+  cr.hidden=false;
+}
+function finManche(){
+  $('[data-voir]',J).hidden=true;$('[data-suiv]',J).hidden=false;
+  $('[data-suiv]',J).textContent=k<MAN.length-1?'Manche suivante':'Voir le podium';
+}
+function manche(){
+  const m=MAN[k];
+  etat={eq:m.t==='C'?m.e:0,essai:0,sel:[],rates:[],fini:false,rep:false,bon:null};
+  $('[data-manche]',J).textContent=(m.fin?'Manche finale · ':'')+`Manche ${k+1} / ${MAN.length}`;
+  const ty=$('[data-type]',J);ty.textContent=m.t==='N'?'Nomme-le':'Colorie-le';ty.className='type '+(m.t==='N'?'n':'c');
+  verdict('');cr.hidden=true;$('[data-podium]',J).textContent='';
+  $('[data-voir]',J).hidden=false;$('[data-suiv]',J).hidden=true;
+  TM.clearWho();[0,1,2].forEach(i=>{TM.res(i,'');TM.slot(i).innerHTML='';});
+  if(m.t==='N'){
+    TM.setTurn(null);
+    qq.innerHTML='Toutes les équipes : écrivez sur l\'ardoise le <b>nom de l\'angle colorié</b>.';
+    $('[data-voir]',J).textContent='Montrer la réponse';
+    [0,1,2].forEach(i=>{TM.slot(i).innerHTML=`<div class="pts"><button data-t="${i}" aria-pressed="false" disabled>Juste +1</button></div>`;});
+  }else{
+    TM.setTurn(m.e);
+    qq.innerHTML=`Au tour des <b>${TM.name(m.e)}</b> ! Colorie l'angle ${nom(m.a)} : clique sur ses <b>deux côtés</b>.`;
+    $('[data-voir]',J).textContent='Montrer la réponse';
+  }
+  dessine();
+}
+/* nomme-le : points donnés par le professeur */
+J.addEventListener('click',e=>{
+  const b=e.target.closest('.pts button');if(!b||b.disabled)return;
+  const i=+b.dataset.t,on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);TM.add(i,on?1:-1);
+});
+$('[data-voir]',J).addEventListener('click',()=>{
+  const m=MAN[k];etat.rep=true;etat.fini=true;etat.sel=[];
+  if(m.t==='N')$$('.pts button',J).forEach(b=>b.disabled=false);
+  else verdict('Voici l\'angle '+nom(m.a)+'.',true);
+  dessine();corrige();finManche();
+});
+/* colorie-le : on clique sur deux côtés qui partent du même point */
+fg.addEventListener('click',e=>{
+  const h=e.target.closest('.hit');if(!h||etat.fini)return;
+  const m=MAN[k],F=FIGS[m.f],sg=h.dataset.s;
+  const i=etat.sel.indexOf(sg);
+  if(i>=0)etat.sel.splice(i,1);else etat.sel.push(sg);
+  if(etat.sel.length<2){verdict('');dessine();return;}
+  const [s1,s2]=etat.sel,V=[...s1].find(c=>s2.includes(c));etat.sel=[];
+  if(!V){verdict('Ces deux côtés ne partent pas du même point : ce n\'est pas un angle. Choisis encore.',false);dessine();return;}
+  const a=s1.replace(V,'')+V+s2.replace(V,'');
+  if(Math.abs(angleDe(F,a).dl-180)<.6){verdict('Ces deux côtés forment une ligne droite. Choisis encore.',false);dessine();return;}
+  if(meme(F,a,m.a)){
+    etat.bon=a;etat.fini=true;TM.add(etat.eq,1);TM.res(etat.eq,'Juste ! +1',true);
+    verdict(`Bravo les ${TM.name(etat.eq)} ! +1 point.`,true);
+    dessine();corrige();finManche();return;
+  }
+  etat.rates.push(a);TM.res(etat.eq,'Raté',false);etat.essai++;
+  if(etat.essai<2){
+    etat.eq=(etat.eq+1)%3;TM.setTurn(etat.eq);
+    verdict(`Raté : c'est l'angle ${nom(a)}, de sommet ${V}. Les <b>${TM.name(etat.eq)}</b> tentent leur chance : tirez un élève !`,false);
+    qq.innerHTML=`Au tour des <b>${TM.name(etat.eq)}</b> ! Colorie l'angle ${nom(m.a)} : clique sur ses <b>deux côtés</b>.`;
+    dessine();return;
+  }
+  etat.fini=true;etat.rep=true;
+  verdict(`Raté aussi : c'est l'angle ${nom(a)}. Voici l'angle ${nom(m.a)}.`,false);
+  dessine();corrige();finManche();
+});
+$('[data-suiv]',J).addEventListener('click',()=>{
+  if(k<MAN.length-1){k++;manche();return;}
+  const sc=TM.scores(),max=Math.max(...sc),win=sc.map((v,i)=>v===max?TM.name(i):null).filter(Boolean);
+  $('[data-podium]',J).textContent=`Fin de la chasse ! ${win.length>1?'Égalité entre les '+win.join(' et les '):'Victoire des '+win[0]} avec ${max} point${max>1?'s':''}.`;
+  $('[data-suiv]',J).hidden=true;
+  const r=document.createElement('button');r.className='btn';r.textContent='Rejouer';
+  r.addEventListener('click',()=>{r.remove();k=0;TM.reset();manche();});
+  $('[data-suiv]',J).after(r);
+});
+manche();
+
+/* ================= EXERCICE 1 : LA MAISON ================= */
+(function(){
+  const F={vb:[420,380],ls:20,pts:{A:[70,340,-18,14],B:[330,340,18,14],C:[330,170,20,-6],D:[70,170,-20,-6],E:[200,70,0,-24]},
+    segs:[['A','B'],['B','C'],['C','D'],['D','A'],['D','E'],['E','C']]};
+  const A=[['DAB',BL,60,'#1f56d6',['DAB','BAD']],['EDC',MG,48,'#b8217a',['EDC','CDE']],['ADE',TL,74,'#08766f',['ADE','EDA']],['DEC',AM,40,'#d62839',['DEC','CED']]];
+  let sur=[];
+  A.forEach(([a,st,r,c],i)=>{const {V,d1,dl}=angleDe(F,a),p=P(V,r+(Math.abs(dl-90)<1?4:a==='EDC'?36:22),d1+dl/2);
+    sur.push(`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="${c}"/>`+T(p[0],p[1]+5.5,i+1,{w:700,s:15,c:'#fff',f:'Space Mono,monospace'}));});
+  $('#f1').innerHTML=fig(F,{col:[2,0,1,3].map(i=>A[i].slice(0,3)),sur,lab:'une maison ABCDE avec quatre angles coloriés et numérotés'});
+  $('#l1').innerHTML=A.map(([a,,,c,n],i)=>`<li><span class="num-c" style="background:${c}">${i+1}</span>Angle ${i+1} :<span class="q">?</span><span class="sol s">${nom(n[0])} ou ${nom(n[1])}${i===2?' : le grand angle de sommet D':''}</span></li>`).join('')+
+    `<li class="sol s" style="font-weight:400;color:var(--ink)">L'angle ① est un angle droit : le petit carré remplace l'arc.</li>`;
+})();
+
+/* ================= EXERCICE 2 : JE LIS, JE TRACE ================= */
+(function(){
+  const F={vb:[480,300],ls:20,pts:{R:[110,70,-18,-6],S:[70,250,-18,12],T:[380,200,10,24]},segs:[['S','R',50],['S','T',70]]};
+  const tR=[F.pts.R,P(F.pts.R,Math.hypot(270,130)+60,dir(F.pts.R,F.pts.T))];
+  const o={col:[['RST',BL,50],['SRT',TL,44]],sous:[],sur:[L(tR[0],tR[1],{c:'var(--teal)',w:3,d:'10 7'})],lab:'l\'angle RST de sommet S en bleu, et l\'angle SRT de sommet R en vert'};
+  $('#f2').innerHTML=fig(F,o)+`<p class="s why">En bleu, <span class="ang">R<span class="som">S</span>T</span> : sommet S, côtés [SR) et [ST). En vert, <span class="ang">S<span class="som">R</span>T</span> : sommet R, côtés [RS) et [RT). Ton dessin peut être différent : l'important, c'est le bon sommet !</p>`;
+})();
+
+/* ================= EXERCICE 3 : QUI A RAISON ? ================= */
+(function(){
+  const F={vb:[440,290],ls:20,pts:{A:[50,240,-16,14],B:[400,255,16,14],C:[260,40,4,-22]},segs:[['A','B'],['B','C'],['C','A']]};
+  const nino=`<g class="sol">${colorie(F,'ABC',KO,46)}${T(330,190,'l\'angle de Nino',{a:'end',w:700,s:15,c:'var(--ko)'})}</g>`;
+  $('#f3').innerHTML=fig(F,{col:[['BAC',BL,56]],sous:[nino],lab:'un triangle ABC ; l\'angle de sommet A est colorié en bleu'});
+  const E=[['Léa','BAC','Juste : le sommet A est au milieu.'],['Tom','CAB','Juste : c\'est le même angle, lu dans l\'autre sens.'],['Nino','ABC','Faux : avec B au milieu, il parle de l\'angle de sommet B (en rouge).']];
+  $('#l3').innerHTML=E.map(([n,a,c])=>`<li><b>${n}</b> écrit ${nom(a)}<span class="q">?</span><br><span class="sol s">${c}</span></li>`).join('');
+})();
+
+/* ================= DÉFI ================= */
+(function(){
+  const A=[150,270],D=[4,34,68,112],F={vb:[430,300],ls:20,pts:{A:[...A,-16,12]},segs:[]};
+  'BCDE'.split('').forEach((n,i)=>{const p=P(A,190,D[i]),l=[[12,22],[16,8],[16,4],[-18,0]][i];F.pts[n]=[p[0],p[1],l[0],l[1]];F.segs.push(['A',n,50]);});
+  $('#f4').innerHTML=fig(F,{lab:'quatre demi-droites [AB), [AC), [AD) et [AE) qui partent du point A'});
+  $('#s4').innerHTML=`Il y a <b>6 angles</b> ! Trois petits : ${nom('BAC')}, ${nom('CAD')}, ${nom('DAE')}. Deux moyens : ${nom('BAD')}, ${nom('CAE')}. Un grand : ${nom('BAE')}.`;
+})();
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch8 */:root:root:root{--bg:#fdf7fb;--grid:#efd8e6;--line:#e3c3d6}</style>
