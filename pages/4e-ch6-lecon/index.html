@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon — Réciproque et contraposée de Pythagore (4e)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#22303F; --rouge:#C23B27; --jaune:#A8780A; --vert:#1E7A4C; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Work Sans',Arial,sans-serif; color:var(--ink); background:#EFEAE0; padding:18px 12px 90px; }
+  .page { max-width:1000px; margin:0 auto; background:#FFFFFF; border-radius:18px; padding:24px 22px 18px; box-shadow:0 10px 30px rgba(34,48,63,0.12); }
+  header { display:flex; align-items:center; gap:16px; border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:18px; }
+  .badge { flex:0 0 auto; width:64px; height:64px; border-radius:16px; background:var(--ink); color:#FFD75E; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:30px; display:flex; align-items:center; justify-content:center; transform:rotate(-4deg); }
+  h1 { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:26px; margin:0; line-height:1.1; }
+  .subtitle { font-size:14px; color:#6B7A8A; margin-top:4px; font-weight:500; }
+  [hidden] { display:none !important; }
+  .imprimer { display:inline-block; margin:0 0 16px; padding:8px 16px; border-radius:18px; border:2px solid var(--ink); background:#fff; color:var(--ink); font-family:'Baloo 2',sans-serif; font-size:15px; text-decoration:none; }
+  .imprimer:hover { background:#FFF8D6; }
+  @media print { .imprimer { display:none; } }
+
+  .card { border-radius:14px; padding:14px 18px 16px; margin-bottom:18px; border:2px solid transparent; }
+  .card h2 { font-family:'Baloo 2',sans-serif; font-size:19px; margin:0 0 8px 0; padding-left:10px; border-left:5px solid currentColor; line-height:1.2; }
+  .card p { font-size:16px; line-height:1.5; margin:6px 0; }
+  .c1 { background:#FEF2E3; border-color:#F0B25B; color:#B5680A; }
+  .c2 { background:#E9F7EF; border-color:#4CAF7D; color:#1E7A4C; }
+  .c3 { background:#F3ECFB; border-color:#8B5CF6; color:#5B21B6; }
+  .c4 { background:#FDEBEC; border-color:#E5544F; color:#B5322E; }
+  .c5 { background:#EAF1FB; border-color:#2B6CB0; color:#2B6CB0; }
+  .card p, .card .formule, .card label, .card .res { color:var(--ink); }
+
+  .ta { color:var(--rouge); font-weight:700; } .tb { color:var(--jaune); font-weight:700; } .tc { color:var(--vert); font-weight:700; }
+  svg text { font-family:'Work Sans',Arial,sans-serif; font-weight:700; fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-linejoin:round; }
+
+  /* énoncés encadrés */
+  .rappel { background:#fff; border:2px dashed #B5680A; border-radius:10px; padding:8px 14px; margin:4px 0 22px; font-size:16px; line-height:1.5; }
+  .theoreme { background:#FFF8D6; border:3px solid #C79A00; border-radius:14px; padding:16px 20px 14px; margin:0 0 24px; position:relative; }
+  .theoreme .tag { position:absolute; top:-14px; left:16px; background:var(--ink); color:#FFD75E; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15px; letter-spacing:.06em; padding:2px 14px; border-radius:12px; }
+  .theoreme .enonce { font-size:18px; line-height:1.55; margin:6px 0 8px; }
+  .theoreme .formule { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:24px; text-align:center; background:#fff; border:2px solid #C79A00; border-radius:10px; padding:6px 10px; margin:8px 0; }
+  .theoreme .autre { font-size:15.5px; line-height:1.5; color:#3B4C5E; margin:6px 0 0; }
+  .theoreme.contra { background:#FDEBEC; border-color:#C23B27; }
+  .theoreme.contra .tag { color:#FFC2BB; }
+  .theoreme.contra .formule { border-color:#C23B27; }
+  .astuce-plus { background:#fff; border-left:5px solid #B5680A; border-radius:8px; padding:6px 12px; font-size:15px; line-height:1.5; margin:4px 0 0; }
+
+  /* les deux conclusions */
+  .deux { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:14px; margin-top:8px; }
+  @media (max-width:760px) { .deux { grid-template-columns:minmax(0,1fr); } }
+  .concl { background:#fff; border:2px solid currentColor; border-radius:12px; padding:10px 14px 8px; }
+  .concl h3 { font-family:'Baloo 2',sans-serif; font-size:17px; margin:0 0 4px; }
+  .concl p { font-size:16px; line-height:1.45; margin:6px 0; }
+  .concl .mini { font-size:13.5px; color:#51657A; font-weight:500; }
+  .concl .v { display:inline-block; font-family:'Baloo 2',sans-serif; font-size:14px; padding:0 9px; border-radius:10px; background:currentColor; margin-right:6px; }
+  .concl .v span { color:#fff; }
+  .concl.oui { color:#1E7A4C; } .concl.non { color:#B5322E; }
+
+  /* rédaction écrite + schéma */
+  .btn { font-family:'Baloo 2',sans-serif; font-size:15px; padding:7px 16px; border-radius:18px; border:2px solid currentColor; background:#fff; color:inherit; cursor:pointer; margin:4px 6px 4px 0; }
+  .btn:hover { filter:brightness(0.95); }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .res { min-height:24px; font-size:16px; line-height:1.5; margin:6px 0; font-weight:600; }
+  .ok { color:#1E7A4C !important; } .ko { color:#B5322E !important; }
+  .redac { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:16px; align-items:start; margin-top:8px; }
+  @media (max-width:860px) { .redac { grid-template-columns:minmax(0,1fr); } .redac .schema { order:-1; } }
+  .schema { background:#fff; border:1px solid #D8DEE4; border-radius:10px; padding:6px; position:sticky; top:10px; }
+  .schema svg { display:block; width:100%; height:auto; }
+  .lignes { background:#FFFEF8; border:2px solid #D9CFB8; border-radius:10px; padding:2px 12px 2px 12px; }
+  .row { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:6px 14px; align-items:center; padding:7px 0 7px 42px; position:relative; border-bottom:1px solid #D6E4F2; }
+  .row:last-child { border-bottom:none; }
+  .row .n { position:absolute; left:0; top:50%; margin-top:-13px; min-width:28px; height:26px; padding:0 4px; border-radius:13px; background:var(--ink); color:#FFD75E; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; line-height:1; }
+  .row .txt { font-size:18px; line-height:1.4; }
+  .row .note { font-size:14px; line-height:1.35; color:#51657A; font-style:italic; border-left:3px solid #D9CFB8; padding-left:10px; }
+  .row .txt { color:var(--ink); }
+  .row.fin .txt { font-weight:700; }
+  @media (max-width:560px) { .row { grid-template-columns:minmax(0,1fr); } .row .note { border-left:none; padding-left:0; } }
+  .regle { background:#fff; border:2px solid currentColor; border-radius:10px; padding:8px 12px; margin:8px 0; font-size:16px; line-height:1.5; }
+
+  /* quel outil ? */
+  .outils { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:8px 0 10px; }
+  @media (max-width:700px) { .outils { grid-template-columns:minmax(0,1fr); } }
+  .outil { background:#fff; border:2px solid currentColor; border-radius:12px; padding:8px 14px 6px; }
+  .outil h3 { font-family:'Baloo 2',sans-serif; font-size:17px; margin:0 0 2px; }
+  .outil p { font-size:15.5px; line-height:1.45; margin:4px 0; }
+
+  .retenir { background:#FFF8D6; border:2px solid #E3C44C; border-radius:14px; padding:14px 18px 10px; margin-bottom:10px; }
+  .retenir h2 { font-family:'Baloo 2',sans-serif; font-size:19px; margin:0 0 6px; color:#7A5C00; }
+  .retenir ul { margin:4px 0; padding-left:20px; font-size:16px; line-height:1.5; }
+  .retenir li { margin-bottom:6px; }
+  footer { margin-top:10px; font-size:12px; color:#8894A0; border-top:1.5px dashed #D8DEE4; padding-top:8px; }
+</style>
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="badge">=?</div>
+    <div>
+      <h1>Réciproque et contraposée de Pythagore</h1>
+      <div class="subtitle">Chapitre 6 — Classe de 4e — Fiche leçon interactive</div>
+    </div>
+  </header>
+
+  <a class="imprimer" href="../../fiches/4e/4e-ch6-lecon-reciproque-contraposee.pdf" target="_blank" rel="noopener">🖨 Version imprimable (PDF, 1 page)</a>
+
+  <!-- 1. Les énoncés -->
+  <section class="card c1" id="s1">
+    <h2>1. Deux énoncés à connaître</h2>
+    <div class="rappel"><b>Rappel.</b> <span class="gl" data-t="pythagore">Pythagore</span> : si ABC est <span class="gl" data-t="rectangle">rectangle</span> en A, alors BC² = AB² + AC². <i>On part de l'<span class="gl" data-t="angle-droit">angle droit</span>.</i></div>
+
+    <div class="theoreme">
+      <div class="tag">RÉCIPROQUE DE PYTHAGORE</div>
+      <p class="enonce">Si, dans un <span class="gl" data-t="triangle">triangle</span> <b>ABC</b>, <b>BC² = AB² + AC²</b>, alors le <span class="gl" data-t="triangle">triangle</span> ABC est <b><span class="gl" data-t="rectangle">rectangle</span> en A</b>.</p>
+      <div class="formule">BC² = AB² + AC² &nbsp;⟹&nbsp; rectangle en A</div>
+      <p class="autre">On part de l'<span class="gl" data-t="egalite">égalité</span> et on arrive à l'<span class="gl" data-t="angle-droit">angle droit</span>.</p>
+    </div>
+
+    <div class="theoreme contra">
+      <div class="tag">CONTRAPOSÉE DE PYTHAGORE</div>
+      <p class="enonce">Si, dans un <span class="gl" data-t="triangle">triangle</span> <b>ABC</b>, <b>BC² ≠ AB² + AC²</b>, alors le <span class="gl" data-t="triangle">triangle</span> ABC <b>n'est pas <span class="gl" data-t="rectangle">rectangle</span> en A</b>.</p>
+      <div class="formule">BC² ≠ AB² + AC² &nbsp;⟹&nbsp; pas rectangle en A</div>
+      <p class="autre">Les carrés sont différents : il n'y a pas d'<span class="gl" data-t="angle-droit">angle droit</span>.</p>
+    </div>
+
+    <div class="astuce-plus">Dans les deux cas, on teste le <b>plus grand côté</b> : s'il y a un <span class="gl" data-t="angle-droit">angle droit</span>, il est <b>en face</b> de lui.</div>
+  </section>
+
+  <!-- 2. Les deux conclusions -->
+  <section class="card c2" id="s2">
+    <h2>2. Comment conclure ?</h2>
+    <p>On calcule d'une part, d'autre part, puis on compare.</p>
+    <div class="deux">
+      <div class="concl oui">
+        <h3>Les deux nombres sont égaux</h3>
+        <p>D'après la <b><span class="gl" data-t="reciproque">réciproque</span></b> du <span class="gl" data-t="pythagore">théorème de Pythagore</span>, <b>ABC est rectangle en A</b>.</p>
+      </div>
+      <div class="concl non">
+        <h3>Les deux nombres sont différents</h3>
+        <p><span class="v"><span>attendue</span></span><span class="mini">en 4e et en 3e</span><br>L'<span class="gl" data-t="egalite">égalité</span> de Pythagore n'est pas vérifiée, donc <b>ABC n'est pas rectangle</b>.</p>
+        <p><span class="v"><span>contraposée</span></span><span class="mini">bonne habitude pour plus tard</span><br>D'après la <b><span class="gl" data-t="contraposee">contraposée</span></b> du <span class="gl" data-t="pythagore">théorème de Pythagore</span>, <b>ABC n'est pas rectangle</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Rédaction : il est rectangle -->
+  <section class="card c3" id="s3">
+    <h2>3. Rédiger : « il est rectangle »</h2>
+    <p>Le <span class="gl" data-t="triangle">triangle</span> existe : à toi de dire s'il est <span class="gl" data-t="rectangle">rectangle</span>.</p>
+    <button class="btn" id="t3-new" type="button">Changer de triangle</button>
+    <div class="redac">
+      <div><div class="lignes" id="t3-c"></div><div class="res" id="t3-r" aria-live="polite"></div></div>
+      <div class="schema"><svg id="t3-svg" viewBox="0 0 310 230" role="img" aria-label="Schéma du triangle"></svg></div>
+    </div>
+  </section>
+
+  <!-- 4. Rédaction : il n'est pas rectangle -->
+  <section class="card c4" id="s4">
+    <h2>4. Rédiger : « il n'est pas rectangle »</h2>
+    <p>Le dessin est à l'échelle, mais il ne prouve rien : <b>seul le calcul décide</b>.</p>
+    <button class="btn" id="t4-new" type="button">Changer de triangle</button>
+    <div class="redac">
+      <div><div class="lignes" id="t4-c"></div><div class="res" id="t4-r" aria-live="polite"></div></div>
+      <div class="schema"><svg id="t4-svg" viewBox="0 0 310 230" role="img" aria-label="Schéma du triangle"></svg></div>
+    </div>
+  </section>
+
+  <!-- 5. Quel outil ? -->
+  <section class="card c5" id="s5">
+    <h2>5. Quel outil ?</h2>
+    <div class="outils">
+      <div class="outil" style="color:#5B21B6">
+        <h3>Calculer une longueur</h3>
+        <p>On <b>sait</b> que le <span class="gl" data-t="triangle">triangle</span> est <span class="gl" data-t="rectangle">rectangle</span>.</p>
+        <p>Il manque un <span class="gl" data-t="cote">côté</span> : on utilise le <b><span class="gl" data-t="pythagore">théorème de Pythagore</span></b>.</p>
+      </div>
+      <div class="outil" style="color:#B5322E">
+        <h3>Prouver un angle droit</h3>
+        <p>On connaît <b>les trois côtés</b>. On veut <b>savoir</b> si le <span class="gl" data-t="triangle">triangle</span> est <span class="gl" data-t="rectangle">rectangle</span>.</p>
+        <p>On teste l'<span class="gl" data-t="egalite">égalité</span> : <b><span class="gl" data-t="reciproque">réciproque</span></b> ou <b><span class="gl" data-t="contraposee">contraposée</span></b>.</p>
+      </div>
+    </div>
+    <p>Teste-toi : quel outil faut-il ?</p>
+    <div class="regle" id="t5-q"></div>
+    <button class="btn" id="t5-calc" type="button">Calculer une longueur</button>
+    <button class="btn" id="t5-prouve" type="button">Prouver un angle droit</button>
+    <div class="res" id="t5-r" aria-live="polite"></div>
+    <button class="btn" id="t5-next" type="button">Question suivante ▶</button>
+  </section>
+
+  <div class="retenir">
+    <h2>À retenir</h2>
+    <ul>
+      <li><span class="gl" data-t="pythagore">Pythagore</span> : <span class="gl" data-t="triangle">triangle</span> <span class="gl" data-t="rectangle">rectangle</span> ⟹ on <b>calcule</b> une <span class="gl" data-t="longueur">longueur</span>.</li>
+      <li><span class="gl" data-t="reciproque">Réciproque</span> : carrés <b>égaux</b> ⟹ le <span class="gl" data-t="triangle">triangle</span> <b>est</b> <span class="gl" data-t="rectangle">rectangle</span>.</li>
+      <li><span class="gl" data-t="contraposee">Contraposée</span> : carrés <b>différents</b> ⟹ le <span class="gl" data-t="triangle">triangle</span> <b>n'est pas</b> <span class="gl" data-t="rectangle">rectangle</span>.</li>
+      <li>On teste le <b>plus grand côté</b>, avec deux calculs séparés : « d'une part », « d'autre part ».</li>
+      <li>Le dessin ne prouve rien : <b>seul le calcul décide</b>.</li>
+    </ul>
+  </div>
+
+  <footer>Cahier de leçons — Chapitre 6 — Réciproque et <span class="gl" data-t="contraposee">contraposée</span> de Pythagore. Change de triangle pour t'entraîner.</footer>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function fmt(x) { return String(x).replace(".", ","); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function r4(x) { return Math.round(x * 10000) / 10000; }
+  function sq(x) { return r4(x * x); }
+  function nb(x) { return fmt(r4(x)); }
+  function nom(a, b) { return [a, b].sort().join(""); }
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  var LETTRES = [["A", "B", "C"], ["D", "E", "F"], ["E", "F", "G"], ["K", "L", "M"], ["P", "Q", "R"], ["R", "S", "T"], ["M", "N", "P"]];
+  /* [petit côté, petit côté, plus grand côté] */
+  var RECT = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [20, 21, 29], [12, 16, 20], [10, 24, 26], [1.5, 2, 2.5], [2.5, 6, 6.5], [4.5, 6, 7.5]];
+  var NONR = [[3, 4, 5.2], [6, 8, 9], [4, 7, 8], [9, 12, 16], [1.5, 2, 2.4], [2.5, 6, 6.8], [10, 24, 25], [20, 21, 30], [5, 12, 12.5], [8, 15, 18]];
+
+  /* un triangle : lettres, sommet V en face du plus grand côté, longueurs */
+  function composer(a, b, c) {
+    var L = LETTRES[rnd(LETTRES.length)];
+    var V = L[rnd(3)], o = L.filter(function (x) { return x !== V; });
+    if (rnd(2)) o.reverse();
+    if (rnd(2)) { var t = a; a = b; b = t; }
+    return { T: L.join(""), V: V, G: o[0], D: o[1], p: a, q: b, c: c };
+  }
+  function cle(g) { return [g.T, g.V, g.G, g.p, g.q, g.c].join("|"); }
+  function tirage(liste, avant) {
+    var g, i = 0;
+    do { var t = liste[rnd(liste.length)]; g = composer(t[0], t[1], t[2]); i++; }
+    while (avant && cle(g) === cle(avant) && i < 30);
+    return g;
+  }
+
+  /* ---------- schéma à l'échelle : plus grand côté en bas ---------- */
+  function schema(svg, g, droit) {
+    svg.innerHTML = "";
+    var x = (g.c * g.c + g.p * g.p - g.q * g.q) / (2 * g.c), y = Math.sqrt(Math.max(g.p * g.p - x * x, 0.0001));
+    var K = Math.min(165 / g.c, 120 / y), by = 168, bx0 = 70 + (165 - g.c * K) / 2;
+    var P = { G: [bx0, by], D: [bx0 + g.c * K, by], V: [bx0 + x * K, by - y * K] };
+    var cen = [(P.G[0] + P.D[0] + P.V[0]) / 3, (P.G[1] + P.D[1] + P.V[1]) / 3];
+    var n1 = nom(g.G, g.V), n2 = nom(g.V, g.D), nb_ = nom(g.G, g.D);
+    var tri = [n1, n2].sort(), col = {}; col[tri[0]] = "#C23B27"; col[tri[1]] = "#A8780A"; col[nb_] = "#1E7A4C";
+    var val = {}; val[n1] = g.p; val[n2] = g.q; val[nb_] = g.c;
+    el("polygon", { points: [P.G, P.D, P.V].map(function (p) { return p.join(","); }).join(" "), fill: "#FFF6E6", stroke: "none" }, svg);
+    var segs = [[n1, P.G, P.V], [n2, P.V, P.D], [nb_, P.G, P.D]];
+    segs.forEach(function (s) {
+      el("line", { x1: s[1][0], y1: s[1][1], x2: s[2][0], y2: s[2][1], stroke: col[s[0]], "stroke-width": s[0] === nb_ ? 6 : 4, "stroke-linecap": "round" }, svg);
+    });
+    if (droit) {
+      var u = [P.G[0] - P.V[0], P.G[1] - P.V[1]], w = [P.D[0] - P.V[0], P.D[1] - P.V[1]];
+      var lu = Math.hypot(u[0], u[1]), lw = Math.hypot(w[0], w[1]);
+      u = [u[0] / lu * 14, u[1] / lu * 14]; w = [w[0] / lw * 14, w[1] / lw * 14];
+      el("polyline", { points: [P.V[0] + u[0], P.V[1] + u[1], P.V[0] + u[0] + w[0], P.V[1] + u[1] + w[1], P.V[0] + w[0], P.V[1] + w[1]].join(","), fill: "none", stroke: "#22303F", "stroke-width": 2 }, svg);
+    }
+    function etiqCote(nm, A, B) {
+      var m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], d = [m[0] - cen[0], m[1] - cen[1]], l = Math.hypot(d[0], d[1]) || 1;
+      d = [d[0] / l, d[1] / l];
+      var anc = d[0] < -0.3 ? "end" : d[0] > 0.3 ? "start" : "middle";
+      var tx = m[0] + d[0] * 12, ty = m[1] + d[1] * 12 + 4;
+      var t = el("text", { x: tx, y: ty - 8, "text-anchor": anc, "font-size": 15, "stroke-width": 4, style: "fill:" + col[nm] }, svg, nm);
+      el("text", { x: tx, y: ty + 8, "text-anchor": anc, "font-size": 14, "stroke-width": 4, style: "fill:" + col[nm] }, svg, nb(val[nm]) + " cm");
+    }
+    etiqCote(n1, P.G, P.V); etiqCote(n2, P.V, P.D);
+    el("text", { x: (P.G[0] + P.D[0]) / 2, y: by + 24, "text-anchor": "middle", "font-size": 15, "stroke-width": 4, style: "fill:#1E7A4C" }, svg, nb_ + " = " + nb(g.c) + " cm");
+    el("text", { x: (P.G[0] + P.D[0]) / 2, y: by + 41, "text-anchor": "middle", "font-size": 12.5, "stroke-width": 4, style: "fill:#1E7A4C;font-weight:600" }, svg, "plus grand côté");
+    [["G", P.G], ["D", P.D], ["V", P.V]].forEach(function (s) {
+      var d = [s[1][0] - cen[0], s[1][1] - cen[1]], l = Math.hypot(d[0], d[1]) || 1;
+      el("text", { x: s[1][0] + d[0] / l * 17, y: s[1][1] + d[1] / l * 17 + 6, "text-anchor": "middle", "font-size": 20, "stroke-width": 4 }, svg, g[s[0]]);
+    });
+  }
+
+  /* ---------- rédaction écrite : une étape par ligne ---------- */
+  function afficher(boxId, lignes) {
+    document.getElementById(boxId).innerHTML = lignes.map(function (l, i) {
+      return '<div class="row' + (i === lignes.length - 1 && !l[2] ? " fin" : "") + '"><span class="n">' + (l[2] || (i + 1)) + '</span><div class="txt">' + l[0] + '</div><div class="note">' + l[1] + "</div></div>";
+    }).join("");
+  }
+  function calculs(g) {
+    var B = nom(g.G, g.D), a = nom(g.G, g.V), b = nom(g.V, g.D);
+    var va = g.p, vb = g.q;
+    if (a > b) { var t = a; a = b; b = t; t = va; va = vb; vb = t; }
+    var s = r4(sq(va) + sq(vb));
+    return {
+      B: B, a: a, b: b, ta: '<span class="ta">' + a + "²</span>", tb: '<span class="tb">' + b + "²</span>", tcb: '<span class="tc">' + B + "²</span>",
+      debut: [
+        ["Dans le triangle <b>" + g.T + "</b>, le plus grand côté est <span class=\"tc\">[" + B + "]</span>.", "Je repère le plus grand côté : l'angle droit, s'il existe, est en face."],
+        ["D'une part, <span class=\"tc\">" + B + "²</span> = " + nb(g.c) + "² = " + nb(sq(g.c)) + ".", "Je calcule le carré du plus grand côté."],
+        ["D'autre part, <span class=\"ta\">" + a + "²</span> + <span class=\"tb\">" + b + "²</span> = " + nb(va) + "² + " + nb(vb) + "² = " + nb(sq(va)) + " + " + nb(sq(vb)) + " = " + nb(s) + ".", "Je calcule à part la somme des deux autres carrés."]
+      ]
+    };
+  }
+
+  var gR = null, gN = null;
+  function majR(pre) {
+    gR = pre || tirage(RECT, gR);
+    var c = calculs(gR);
+    afficher("t3-c", c.debut.concat([
+      ["On constate que " + c.tcb + " = " + c.ta + " + " + c.tb + ".", "Je compare : c'est égal."],
+      ["D'après la <b>réciproque</b> du théorème de Pythagore,", "Je cite la propriété qui prouve l'angle droit."],
+      [gR.T + " est rectangle en <b>" + gR.V + "</b>.", "Je conclus : l'angle droit est en face du plus grand côté."]
+    ]));
+    schema(document.getElementById("t3-svg"), gR, true);
+    document.getElementById("t3-r").textContent = "Contrôle : " + nb(gR.c) + " est bien le plus grand des trois côtés.";
+  }
+  function majN(pre) {
+    gN = pre || tirage(NONR, gN);
+    var c = calculs(gN);
+    afficher("t4-c", c.debut.concat([
+      ["On constate que " + c.tcb + " ≠ " + c.ta + " + " + c.tb + ".", "Je compare : ce n'est pas égal."],
+      ["<b>Version attendue :</b> l'égalité de Pythagore n'est pas vérifiée, donc " + gN.T + " n'est pas rectangle.", "Au choix. Celle qu'on attend en 4e et en 3e.", "5a"],
+      ["<b>Version contraposée :</b> d'après la <b>contraposée</b> du théorème de Pythagore, " + gN.T + " n'est pas rectangle.", "Ou celle-ci. Bonne habitude pour plus tard.", "5b"]
+    ]));
+    schema(document.getElementById("t4-svg"), gN, false);
+    document.getElementById("t4-r").textContent = "Contrôle : " + nb(gN.c) + " est bien le plus grand des trois côtés.";
+  }
+  document.getElementById("t3-new").addEventListener("click", function () { majR(); });
+  document.getElementById("t4-new").addEventListener("click", function () { majN(); });
+  /* premiers triangles : les mêmes que sur la fiche PDF */
+  majR({ T: "ABC", V: "A", G: "B", D: "C", p: 6, q: 8, c: 10 });
+  majN({ T: "DEF", V: "D", G: "E", D: "F", p: 3, q: 4, c: 5.2 });
+
+  /* ---------- 5. Quel outil ? ---------- */
+  var q5 = document.getElementById("t5-q"), r5 = document.getElementById("t5-r"), bCalc = document.getElementById("t5-calc"), bProuve = document.getElementById("t5-prouve");
+  var exp5 = "", rep5 = "", derniere = "";
+  var TRIPLES = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [7, 24, 25], [20, 21, 29], [12, 16, 20]];
+  function question5() {
+    r5.textContent = ""; r5.className = "res"; bCalc.disabled = bProuve.disabled = false;
+    var L = LETTRES[rnd(LETTRES.length)], V = L[rnd(3)], o = L.filter(function (x) { return x !== V; });
+    if (rnd(2)) o.reverse();
+    var T = L.join(""), txt, kind;
+    do {
+      if (rnd(2)) {
+        var t = TRIPLES[rnd(TRIPLES.length)], c1 = nom(V, o[0]), c2 = nom(V, o[1]), h = nom(o[0], o[1]);
+        if (rnd(2)) { txt = "Le triangle " + T + " est rectangle en " + V + ".<br>" + c1 + " = " + t[0] + " cm et " + c2 + " = " + t[1] + " cm. On cherche <b>" + h + "</b>."; }
+        else { txt = "Le triangle " + T + " est rectangle en " + V + ".<br>" + h + " = " + t[2] + " cm et " + c1 + " = " + t[0] + " cm. On cherche <b>" + c2 + "</b>."; }
+        exp5 = "calc"; rep5 = "On sait déjà que le triangle est rectangle : on calcule une longueur avec le théorème de Pythagore.";
+        kind = "c" + txt;
+      } else {
+        var u = rnd(2) ? RECT[rnd(RECT.length)] : NONR[rnd(NONR.length)];
+        var lc = [u[0], u[1]]; if (rnd(2)) lc.reverse();
+        var egal = sq(u[0]) + sq(u[1]) === sq(u[2]);
+        txt = "Dans le triangle " + T + " : " + nom(V, o[0]) + " = " + nb(lc[0]) + " cm, " + nom(V, o[1]) + " = " + nb(lc[1]) + " cm et " + nom(o[0], o[1]) + " = " + nb(u[2]) + " cm.<br>Ce triangle est-il rectangle ?";
+        exp5 = "prouve"; rep5 = "On ne sait pas s'il est rectangle : on teste l'égalité de Pythagore. Ici les carrés sont " + (egal ? "égaux, c'est la réciproque." : "différents, c'est la contraposée.");
+        kind = "p" + txt;
+      }
+    } while (kind === derniere);
+    derniere = kind;
+    q5.innerHTML = txt;
+  }
+  function repondre(choix) {
+    if (choix === exp5) { r5.className = "res ok"; r5.textContent = "Bravo ! " + rep5; bCalc.disabled = bProuve.disabled = true; }
+    else {
+      r5.className = "res ko";
+      r5.textContent = exp5 === "calc" ? "Pas tout à fait. L'énoncé dit que le triangle est rectangle : on le sait déjà." : "Pas tout à fait. L'énoncé ne dit pas que le triangle est rectangle : c'est justement ce qu'on cherche.";
+    }
+  }
+  bCalc.addEventListener("click", function () { repondre("calc"); });
+  bProuve.addEventListener("click", function () { repondre("prouve"); });
+  document.getElementById("t5-next").addEventListener("click", question5);
+  question5();
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>

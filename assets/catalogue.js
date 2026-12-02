@@ -1491,7 +1491,8 @@ window.SITE = {
           ressources: [
             { id: "4e-ch6-s1", type: "exos", titre: "Séance 1 — Rectangle ou pas ?", resume: "La corde à 12 nœuds de Nefer tendue en 3 – 4 – 5, 4 – 4 – 4 et 2 – 5 – 5, le piège du plus grand côté, puis des exercices corrigés : trier des triangles, les erreurs d'Inès et de Malo, le côté qui manque.", ajout: "2026-12-01" },
             { id: "4e-ch6-s2", type: "exos", titre: "Séance 2 — Prouver qu'il est rectangle", resume: "Le si et le alors qui échangent leur place : la réciproque du théorème de Pythagore. La rédaction de l'inspecteur Équerre avec un guide qui s'efface, l'angle droit en face du plus grand côté, puis des enquêtes à la calculatrice : étagère, voile, côté caché, mètre du menuisier.", ajout: "2026-12-01" },
-            { id: "4e-ch6-s3", type: "exos", titre: "Séance 3 — L'œil ment", resume: "Un triangle qui a l'air rectangle et ne l'est pas, le sceptique à la loupe, la contraposée du théorème de Pythagore et deux façons de conclure « pas rectangle ». Réciproque ou contraposée sur des phrases de la vie courante, puis le vieux mur du verger et la copie de Noa.", ajout: "2026-12-01" }
+            { id: "4e-ch6-s3", type: "exos", titre: "Séance 3 — L'œil ment", resume: "Un triangle qui a l'air rectangle et ne l'est pas, le sceptique à la loupe, la contraposée du théorème de Pythagore et deux façons de conclure « pas rectangle ». Réciproque ou contraposée sur des phrases de la vie courante, puis le vieux mur du verger et la copie de Noa.", ajout: "2026-12-01" },
+            { id: "4e-ch6-lecon", type: "lecon", titre: "Leçon — Réciproque et contraposée de Pythagore", resume: "Les deux énoncés encadrés, les rédactions « il est rectangle » et « il n'est pas rectangle » pas à pas avec des triangles à changer, et le choix du bon outil.", ajout: "2026-12-02" }
           ]
         }
       ]
