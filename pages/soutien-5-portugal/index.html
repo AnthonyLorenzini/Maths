@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soutien · Séance 5 — Voyage au Portugal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Concept : un voyage au Portugal, de Porto à Lagos, projeté au tableau sur papier de cahier (numération décimale, droite graduée, comparaison).
+   4 étapes = 4 tampons dans le carnet de voyage : Porto (panneaux d'azulejos : dixièmes, centièmes), Coimbra (cadenas : rangs jusqu'aux millièmes),
+   Lisbonne (tram 28 sur une droite graduée, zoom), Lagos (concours de saut : comparer et ranger). Bonus : 4 défis. Guide : le coq de Barcelos. */
+:root{
+  --paper:#fffdf0; --grid:#d3dcf3; --ink:#1f2a5c; --soft:#5a6494; --hl:#ffe45c; --red:#d9383a; --ok:#1f8a5b; --okbg:#d9f3e6; --badbg:#fde4e3;
+  --i1:#2b59c3; --i2:#8a3fb5; --i3:#c8571d; --i4:#0f7c8c; --i5:#1f8a5b;
+  --u:#2b59c3; --d:#f29d38; --c:#d9383a;
+  --display:'Caveat Brush','Segoe Print','Comic Sans MS',cursive;
+  --body:'Nunito','Trebuchet MS',Verdana,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:auto}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:30px 30px;
+  color:var(--ink); font-family:var(--body); font-weight:700; font-size:clamp(17px,1.55vw,24px); line-height:1.35;
+  padding-block:0; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-block:14px 40px}
+h3{font-family:var(--display);font-weight:400;font-size:1.5em;margin:10px 0 4px}
+
+/* barre du haut : titre, étapes, carnet de voyage (4 tampons) */
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink)}
+.brand{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,40px);margin:0;line-height:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2.5px solid var(--ink);background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:.85em}
+.tab[aria-current="true"]{background:var(--hl)}
+.tab .tick{display:none;color:var(--ok)}
+.tab.done .tick{display:inline}
+.salle{display:flex;gap:8px;align-items:flex-end}
+.tb{width:62px;text-align:center;font-size:.55em;line-height:1.1}
+.tb svg{width:50px;height:50px;display:block;margin:0 auto 2px;border:2.5px dashed var(--soft);border-radius:12px;background:#f6f6f6;padding:3px}
+.tb svg .on{display:none}
+.tb.on svg{border:2.5px solid var(--ok);background:var(--okbg)}
+.tb.on svg .on{display:inline}
+.tb.on svg .off{display:none}
+.tb span{color:var(--soft)}
+.tb.on span{color:var(--ink)}
+
+/* fenêtre de réussite */
+.win{position:fixed;inset:0;background:rgba(31,42,92,.55);display:grid;place-items:center;z-index:60;padding:16px}
+.win[hidden]{display:none!important}
+.win .box{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:20px 26px;max-width:760px;width:100%;text-align:center;box-shadow:6px 6px 0 var(--ink);animation:pop .6s ease-out}
+.win h3{font-size:clamp(30px,3.6vw,52px);margin:0 0 4px}
+.win .pics{display:flex;gap:22px;justify-content:center;align-items:center;margin:8px 0}
+@keyframes pop{0%{opacity:0;transform:translateY(-30px) rotate(-3deg)}60%{opacity:1}100%{transform:none}}
+
+/* écrans */
+.scr{display:none;margin-top:18px}
+.scr.show{display:block}
+.card{background:#fff;border:3px solid var(--c,var(--ink));border-radius:18px;padding:clamp(14px,2vw,26px);box-shadow:5px 5px 0 var(--c,var(--ink))}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:6px}
+.head h2{font-family:var(--display);font-size:clamp(28px,3.2vw,46px);margin:0;color:var(--c);line-height:1.05;font-weight:400}
+.head .ico{width:56px;height:56px;flex:none}
+.but{margin:0 0 10px;font-style:italic;color:var(--soft)}
+.but b{font-style:normal;background:var(--hl);color:var(--ink);padding:0 6px;border-radius:4px}
+.dur{display:none;margin-left:auto;font-size:.7em;color:var(--soft)}
+body.prof .dur{display:block}
+.pr{display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.pr svg{width:70px;height:70px;flex:none}
+.pr p{margin:0;background:#f4f7ff;border:3px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 14px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pill{border:2.5px solid var(--c);background:#fff;color:var(--c);border-radius:999px;padding:4px 16px;font-weight:800}
+.pill[aria-selected="true"]{background:var(--c);color:#fff}
+.sub{display:none}
+.sub.show{display:block}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.cols>*{min-width:0}
+.btn{border:3px solid var(--ink);background:var(--hl);border-radius:12px;padding:8px 18px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn[hidden]{display:none}
+.msg{min-height:1.5em;margin:8px 0 0;font-weight:800}
+.msg.ok{color:var(--ok)}
+.msg.no{color:var(--red)}
+.rule{margin:0 0 10px;padding-left:1.2em}
+.rule li{margin:3px 0}
+.hl{background:var(--hl);padding:0 5px;border-radius:4px}
+.help{margin-top:10px;font-size:.85em;background:#fff8d6;border:2px dashed var(--ink);border-radius:10px;padding:6px 12px}
+.help[hidden]{display:none!important}
+.mini{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:4px 12px;font-size:.8em;font-weight:800;margin-top:8px}
+.nx{margin-top:14px;padding-top:12px;border-top:3px dashed var(--c)}
+.nx[hidden]{display:none}
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:3px dashed var(--c)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:2px;line-height:1.05;margin:0 2px}
+.frac i{font-style:normal}
+.frac span.fb{width:100%;height:3px;background:currentColor;border-radius:2px}
+.big{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.15;margin:8px 0}
+.box{border:3px solid var(--c);border-radius:14px;background:#fffbe0;padding:8px 16px;margin:10px 0}
+.box[hidden]{display:none}
+.box b.t{font-family:var(--display);font-weight:400;font-size:1.3em;color:var(--c)}
+.recette{border:3px dashed var(--red);border-radius:14px;background:#fff6f5;padding:10px 16px;margin:10px 0;font-size:1.1em}
+.recette b.t{color:var(--red)}
+.fig{width:100%;height:auto;background:#fff;border-radius:12px;border:2px solid #e2e8fa;touch-action:manipulation}
+.rdfig{width:100%;max-width:640px;height:auto;background:#fff;border-radius:12px;border:2px solid #e2e8fa;display:block;margin:4px 0}
+
+.todo{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px;margin:4px 0 14px}
+.ti{display:flex;gap:14px;align-items:baseline;margin:5px 0}
+.tg{flex:none;min-width:6.2em;text-align:center;font-size:.68em;letter-spacing:.6px;text-transform:uppercase;font-weight:800;border:2.5px solid var(--ink);border-radius:8px;padding:0 8px}
+.tg.c{background:var(--hl)}
+.tg.o{background:#cfe3ff}
+.tg.t{background:#c9efd9}
+
+/* choix */
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.cb{border:3px solid var(--c);background:#fff;border-radius:12px;padding:6px 18px;min-width:80px;min-height:52px;font-size:1.05em;font-weight:800;box-shadow:3px 3px 0 var(--c)}
+.cb.ok{background:var(--okbg);border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.cb.bad{background:var(--badbg);border-color:var(--red);box-shadow:none;opacity:.6;animation:sh .3s}
+.cb[disabled]{cursor:default}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q{margin:8px 0 2px;font-size:1.12em}
+.q b{background:var(--hl);padding:0 6px;border-radius:4px}
+.step[hidden]{display:none}
+
+/* ticket / commande */
+.ticket{display:inline-block;background:#fffef6;border:3px solid var(--ink);border-radius:6px 6px 14px 14px;padding:6px 18px 8px;margin:6px 0 10px;box-shadow:3px 3px 0 var(--ink);position:relative;transform:rotate(-1deg)}
+.ticket:before{content:"";position:absolute;left:8px;right:8px;top:-9px;height:9px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.25}
+.ticket b.t{font-family:var(--display);font-weight:400;font-size:1.25em;color:var(--red)}
+
+/* ÉTAPE 1 : panneau d'azulejos */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 8px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;border:2px solid var(--ink);border-radius:3px;flex:none}
+.sw.u{width:26px;height:26px;background:var(--u)}
+.sw.d{width:12px;height:26px;background:var(--d)}
+.sw.c{width:12px;height:12px;background:var(--c)}
+.bld{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.bld .bfig{flex:1 1 560px;min-width:0}
+.bld .bside{flex:1 1 300px;min-width:0}
+.ctr{display:flex;align-items:center;gap:10px;margin:7px 0;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:5px 10px}
+.ctr .nm{flex:1;font-size:.82em;line-height:1.15}
+.ctr .nm small{display:block;color:var(--soft);font-size:.82em}
+.ctr .v{font-family:var(--display);font-size:1.7em;min-width:1.2em;text-align:center;line-height:1}
+.ctr button{border:2.5px solid var(--ink);background:#fff;border-radius:8px;width:2.1em;height:2em;font-weight:800;padding:0}
+.ctr button.plus{background:var(--hl)}
+.num{font-family:var(--display);font-size:clamp(34px,4.4vw,64px);line-height:1;border:3px solid var(--ink);border-radius:14px;background:#fff;display:inline-block;padding:6px 22px;box-shadow:4px 4px 0 var(--ink);min-width:2.3em;text-align:center}
+.num.good{background:var(--okbg);border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+
+/* ÉTAPE 2 : tableau, cadenas */
+.pv{border-collapse:separate;border-spacing:5px;margin:6px 0}
+.pv th{font-size:.62em;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;background:#fff}
+.pv th.U{background:var(--hl)}
+.pv th.vir{border:none;background:none;min-width:.4em}
+.pv td{border:3px solid var(--ink);border-radius:8px;background:#fff;font-family:var(--display);font-size:2.1em;text-align:center;min-width:1.6em;height:1.4em;line-height:1.2;padding:0}
+.pv td.U{background:#fff8d0}
+.pv td.vir{border:none;background:none;min-width:.4em;color:var(--red)}
+.pv td.nil{border-style:dashed;border-color:#b0b6cc}
+.pv td button{width:100%;height:100%;border:0;background:transparent;font:inherit;padding:0 .3em;border-radius:6px}
+.pv td button:hover{background:#fff3c4}
+.pv td.good{background:var(--okbg);border-color:var(--ok)}
+.pv td.nope{animation:sh .3s;background:var(--badbg)}
+.lock{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;justify-content:center;background:linear-gradient(#e9c46a,#c8962e);border:4px solid var(--ink);border-radius:18px;padding:12px 18px 8px;box-shadow:4px 4px 0 var(--ink);width:max-content;max-width:100%;margin:8px 0}
+.lock .wh{display:flex;flex-direction:column;align-items:center;gap:3px;width:78px}
+.lock .wh button{border:2.5px solid var(--ink);background:#fff;border-radius:8px;width:100%;height:1.5em;font-size:.9em;font-weight:800;padding:0;line-height:1}
+.lock .wh b{display:block;font-family:var(--display);font-weight:400;font-size:2.6em;line-height:1.05;background:#fffdf0;border:3px solid var(--ink);border-radius:10px;width:100%;text-align:center}
+.lock .wh span{font-size:.58em;font-weight:800;color:var(--ink)}
+.lock .wh.bad b{animation:sh .3s;background:var(--badbg)}
+.lock .wh.ok b{background:var(--okbg)}
+.lock .vg{font-family:var(--display);font-size:3em;line-height:1.1;align-self:center;margin-bottom:1em;color:var(--red)}
+.chain{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-end;margin:6px 0 4px}
+.chain .ln{text-align:center;font-size:.8em;line-height:1.15}
+.chain .ar{font-size:1.1em;color:var(--soft);align-self:center;padding-bottom:1.2em}
+
+/* ÉTAPE 4 : saut, podium */
+.duel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0}
+.tag{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:10px 26px;font-family:var(--display);font-size:clamp(34px,4.4vw,64px);box-shadow:4px 4px 0 var(--ink);min-width:160px;line-height:1.1}
+.tag small{display:block;font-family:var(--body);font-size:.28em;color:var(--soft);font-weight:800}
+.tag.good{background:var(--okbg);border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.tag.nope{animation:sh .3s;background:var(--badbg)}
+.tag.used{opacity:.25;box-shadow:none;cursor:default}
+.podium{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin:10px 0 6px;min-height:200px}
+.pd{width:150px;text-align:center}
+.pd .who{min-height:64px;font-family:var(--display);font-size:1.25em;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4px}
+.pd .who small{display:block;font-family:var(--body);font-size:.62em;font-weight:800;color:var(--soft)}
+.pd .blk{border:3px solid var(--ink);border-radius:10px 10px 0 0;background:#ffd36b;font-family:var(--display);font-size:2em;line-height:1.1;padding-top:4px}
+.pd.p1 .blk{height:110px;background:#ffd23f}
+.pd.p2 .blk{height:80px;background:#d9dee8}
+.pd.p3 .blk{height:56px;background:#e0a97a}
+.pd.p4 .blk,.pd.p5 .blk{height:46px;background:#eef3ff;font-size:1.3em}
+.pd.p4,.pd.p5{width:110px}
+.vf .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;margin:8px 0;background:#fff}
+.vf .row.done{background:#f1fbf6;border-color:var(--ok)}
+.vf .stmt{flex:1 1 320px}
+.vf .opts{margin:0}
+.vf .why{flex-basis:100%;font-size:.85em;color:var(--ok);margin:0}
+.cartes{display:flex;gap:12px;margin:6px 0}
+.cartes span{border:3px solid var(--ink);background:#fff;border-radius:10px;font-family:var(--display);font-size:2.2em;line-height:1;padding:6px 16px;box-shadow:3px 3px 0 var(--ink)}
+
+/* final */
+.reveal{text-align:center}
+.know{list-style:none;padding:0;margin:10px auto;max-width:780px;text-align:left}
+.know li{border:3px solid var(--ink);border-radius:12px;background:#fff;margin:8px 0;padding:6px 14px;opacity:.35;transition:opacity .4s}
+.know li.on{opacity:1;background:#f1fbf6;border-color:var(--ok)}
+.fav{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;justify-content:center}
+.fav button{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:8px 14px;min-width:130px;box-shadow:3px 3px 0 var(--ink)}
+.fav button svg{width:50px;height:50px;display:block;margin:0 auto}
+.fav button.sel{background:var(--hl)}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover{fill:rgba(255,228,92,.7)}
+.bob{animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
+
+/* immersion : décors, cartes postales, voyage */
+.ban{margin:-4px 0 12px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;height:clamp(130px,17vw,230px);background:#bfe0ff}
+.ban svg{display:block;width:100%;height:100%}
+.card.te{background:var(--bg,#fff)}
+.pc{position:relative;width:min(440px,78vw);border:6px solid #fff;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--ink);transform:rotate(-2deg);background:#fff;margin:6px 14px 26px}
+.pc svg.pcs{display:block;width:100%;height:auto}
+.pc .stp{position:absolute;right:-34px;bottom:-34px;transform:rotate(8deg)}
+.pc .stp svg{width:120px;height:120px}
+.cards{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:44px 0 8px}
+.cards .pc{width:262px;margin:16px 10px 30px}
+.cards .pc:nth-child(even){transform:rotate(2.5deg)}
+.cards .pc .stp svg{width:52px;height:52px}
+.cards .pc .stp{right:-12px;bottom:-16px}
+.trip{position:fixed;inset:0;background:rgba(31,42,92,.72);display:grid;place-items:center;z-index:70;padding:16px}
+.trip[hidden]{display:none!important}
+.tbox{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:12px 14px 14px;max-width:980px;width:100%;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.tbox h3{font-size:clamp(28px,3.4vw,48px);margin:0 0 4px}
+.tbox p{margin:4px 0 8px}
+.pass{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.pass .ph{display:flex;justify-content:space-between;align-items:center;background:var(--i1);color:#fff;padding:5px 16px;font-size:.78em;letter-spacing:.5px;text-transform:uppercase}
+.pass .rt{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px 0;font-family:var(--display);font-size:clamp(28px,3vw,42px);line-height:1.1}
+.pass .rt i{font-style:normal;color:var(--red)}
+.pass ol{margin:6px 16px 10px}
+.cl{animation:drift 36s linear infinite alternate}
+.cl2{animation:drift2 50s linear infinite alternate}
+@keyframes drift{to{transform:translateX(90px)}}
+@keyframes drift2{to{transform:translateX(-70px)}}
+.wv{animation:wave 3.2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-22px)}}
+.flick{animation:flick 2.6s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.22}50%{opacity:.5}100%{opacity:.34}}
+.patrol{animation:patrol 16s ease-in-out infinite alternate}
+@keyframes patrol{to{transform:translateX(620px)}}
+.glide{animation:glide 9s ease-in-out infinite alternate}
+@keyframes glide{to{transform:translate(140px,-14px)}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow .9s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}}
+.fadein{animation:fadein .5s ease-out .8s both}
+@keyframes fadein{from{opacity:0}}
+.slide{animation:slideIn 1.3s ease-out both}
+@keyframes slideIn{from{transform:translateX(var(--dx))}}
+@media (prefers-reduced-motion:reduce){.cl,.cl2,.wv,.flick,.patrol,.glide,.grow,.fadein,.slide{animation:none!important}.tbox *{transition:none!important}}
+.cartes span{color:#2b59c3;border-color:#2b59c3;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #9fb6e6,3px 3px 0 var(--ink);background:#fff}
+.box b.t::before{content:"";display:inline-block;width:24px;height:24px;margin-right:8px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1' y='1' width='18' height='18' fill='white' stroke='%232b59c3' stroke-width='2'/%3E%3Cpath d='M10 2.5 L17.5 10 L10 17.5 L2.5 10Z' fill='%232b59c3'/%3E%3Ccircle cx='10' cy='10' r='3' fill='white'/%3E%3Ccircle cx='10' cy='10' r='1.3' fill='%23f29d38'/%3E%3C/svg%3E") center/contain no-repeat}
+.rdfig{margin:6px 0}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.cb.bad,.win .box,.bob,.tag.nope,.pv td.nope,.lock .wh.bad b{animation:none!important}}
+</style>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <h1 class="brand">Voyage au Portugal</h1>
+    <nav class="tabs" id="tabs" aria-label="Étapes"></nav>
+    <div class="salle" id="salle" aria-label="Le carnet de voyage : 4 tampons"></div>
+  </header>
+
+  <!-- ACCUEIL -->
+  <section class="scr show" id="s0" style="--c:var(--ink)">
+    <div class="card">
+      <div class="head"><h2>Bem-vindos ! En route pour le Portugal</h2><span class="dur">0 → 4 min</span></div>
+      <p class="but"><b>Mission :</b> traverser le Portugal du nord au sud en 4 étapes et remplir ton carnet de voyage de 4 tampons.</p>
+      <div class="pr" data-pr="Bem-vindos ! Je suis le coq de Barcelos, ton guide. Prends ta carte d'embarquement : on part de Porto pour arriver à Lagos !"></div>
+      <svg class="fig" id="scene" viewBox="0 0 900 330" role="img" aria-label="La route du Portugal : Porto, Coimbra, Lisbonne et Lagos"></svg>
+      <div class="cols" style="margin-top:12px">
+        <div style="flex:1 1 420px">
+          <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris la date et le titre : <span class="hl">Voyage au Portugal</span>.</span></div><div class="ti"><span class="tg o">Oral</span><span>Dans 24,7, quel chiffre est juste avant la virgule ? Comment s'appelle son rang ?</span></div></div>
+        </div>
+        <div style="flex:1 1 420px">
+          <div class="pass"><div class="ph"><span><svg width="30" height="20" viewBox="0 0 30 20" style="vertical-align:middle;margin-right:8px;border:1.5px solid #fff"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="5" fill="none" stroke="#ffd23f" stroke-width="1.6"/><path d="M10 7 H14 V11 Q14 13 12 14 Q10 13 10 11Z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg><b>Carte d'embarquement</b></span><span>Soutien maths · 6e</span></div>
+            <div class="rt"><span>Porto</span><i>→</i><span>Lagos</span></div>
+            <ol class="rule">
+              <li>Chaque étape a <span class="hl">2 ou 3 missions</span>.</li>
+              <li>Étape réussie = <span class="hl">un tampon</span> et une carte postale.</li>
+              <li>On a le droit de se tromper et de demander un <span class="hl">coup de pouce</span>.</li>
+            </ol></div>
+        </div>
+      </div>
+      <div class="ask"><button class="btn" id="go1">Décoller pour Porto →</button></div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 1 : PORTO -->
+  <section class="scr" id="s1" style="--c:var(--i1)">
+    <div class="card te" style="--bg:#f1f7ff">
+      <div class="ban" data-ban="0"></div>
+      <div class="head"><span class="ico" data-ico="e1"></span><h2>Étape 1 · Porto, les azulejos</h2><span class="dur">4 → 16 min</span></div>
+      <p class="but"><b>But :</b> comprendre ce que valent un dixième et un centième, grâce aux carreaux d'azulejos.</p>
+      <div class="pr" data-pr="Bom dia ! (Bonjour !) Tu arrives à Porto au lever du soleil. Sur les quais, les murs brillent d'azulejos : le maître carreleur a besoin de toi pour colorier ses panneaux ! Un panneau de 100 carreaux, c'est 1 entier."></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Je colorie le panneau</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Je lis le panneau</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg t">Tableau</span><span>Un élève vient manipuler les boutons + et −.</span></div><div class="ti"><span class="tg c">Cahier</span><span>Écris chaque nombre trouvé et ce que tu as colorié. Exemple : 0,25 → 2 bandes + 5 carreaux.</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi une bande vaut-elle 0,1 ?</span></div></div>
+        <div class="legend"><span><i class="sw u"></i>1 panneau entier = <b>1</b></span><span><i class="sw d"></i>1 bande de 10 carreaux = <b>0,1</b></span><span><i class="sw c"></i>1 carreau seul = <b>0,01</b></span></div>
+        <div class="bld">
+          <div class="bfig"><svg class="fig" id="bfig" viewBox="0 0 720 220" role="img" aria-label="Trois panneaux d'azulejos à colorier"></svg></div>
+          <div class="bside">
+            <div class="ticket"><b class="t" id="bt1">Commande n° 1</b> · colorie <b id="bt2" style="font-size:1.3em"></b></div>
+            <div class="ctr"><span class="nm">Panneaux entiers<small>chacun vaut 1</small></span><button data-k="U" data-s="-1" aria-label="un panneau de moins">−</button><span class="v" id="nU">0</span><button class="plus" data-k="U" data-s="1" aria-label="un panneau de plus">+</button></div>
+            <div class="ctr"><span class="nm">Bandes de 10<small>chacune vaut 0,1</small></span><button data-k="d" data-s="-1" aria-label="une bande de moins">−</button><span class="v" id="nD">0</span><button class="plus" data-k="d" data-s="1" aria-label="une bande de plus">+</button></div>
+            <div class="ctr"><span class="nm">Carreaux seuls<small>chacun vaut 0,01</small></span><button data-k="c" data-s="-1" aria-label="un carreau de moins">−</button><span class="v" id="nC">0</span><button class="plus" data-k="c" data-s="1" aria-label="un carreau de plus">+</button></div>
+            <p class="q">Ton panneau : <span class="num" id="bnum">0</span></p>
+            <button class="btn" id="bval">Valider</button>
+          </div>
+        </div>
+        <div class="msg" id="mb"></div>
+        <button class="mini" data-help="hb">Coup de pouce</button>
+        <div class="help" id="hb" hidden></div>
+        <div class="box" id="ret1" hidden><b class="t">Je retiens</b><br>1 bande = <b>1 dixième</b> = 0,1. 1 carreau = <b>1 centième</b> = 0,01.<br>10 carreaux font 1 bande, et 10 bandes font 1 panneau entier.<br>Pas de bande ? On écrit <b>0</b> aux dixièmes : 2,05.</div>
+        <div class="nx" id="nx10" hidden><button class="btn alt" data-e="1" data-k="0">Suite : je lis le panneau →</button></div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris le nombre représenté par chaque panneau.</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi écrit-on un 0 juste après la virgule dans 2,04 ?</span></div></div>
+        <div class="step" id="r1a"><svg class="rdfig" id="rd1a" viewBox="0 0 640 190" role="img" aria-label="1 panneau entier, 3 bandes et 6 carreaux"></svg><p class="q">Quel nombre est représenté ?</p><div class="opts" id="o1a"></div></div>
+        <div class="step" id="r1b" hidden><svg class="rdfig" id="rd1b" viewBox="0 0 640 190" role="img" aria-label="2 panneaux entiers et 4 carreaux"></svg><p class="q">Quel nombre est représenté ?</p><div class="opts" id="o1b"></div></div>
+        <div class="step" id="r1c" hidden><svg class="rdfig" id="rd1c" viewBox="0 0 640 190" role="img" aria-label="7 bandes"></svg><p class="q">Quel nombre est représenté ?</p><div class="opts" id="o1c"></div></div>
+        <div class="step" id="r1d" hidden><svg class="rdfig" id="rd1d" viewBox="0 0 640 190" role="img" aria-label="1 panneau entier et 12 carreaux en vrac"></svg><p class="q">Il y a des carreaux <b>en vrac</b>. Quel nombre est représenté ?</p><div class="opts" id="o1d"></div></div>
+        <div class="msg" id="m1r"></div>
+        <button class="mini" data-help="h1r">Coup de pouce</button>
+        <div class="help" id="h1r" hidden>Compte les <b>panneaux entiers</b> (avant la virgule), puis les <b>bandes</b> (1<sup>er</sup> chiffre après la virgule), puis les <b>carreaux</b> (2<sup>e</sup> chiffre). Pas de bande : on écrit 0. Plus de 9 carreaux ? Fais des bandes !</div>
+        <div class="nx" id="nx11" hidden><button class="btn" data-e="1" data-k="1">Tamponner le carnet : Porto ✓</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2 : COIMBRA -->
+  <section class="scr" id="s2" style="--c:var(--i2)">
+    <div class="card te" style="--bg:#fff6e4">
+      <div class="ban" data-ban="1"></div>
+      <div class="head"><span class="ico" data-ico="e2"></span><h2>Étape 2 · Coimbra, le cadenas</h2><span class="dur">16 → 27 min</span></div>
+      <p class="but"><b>But :</b> connaître le rang de chaque chiffre, jusqu'aux millièmes, et savoir où sont les unités.</p>
+      <div class="pr" data-pr="Silêncio ! (Silence !) Tu pousses la grande porte de la vieille bibliothèque de Coimbra. Un livre rare est enfermé… mais le bibliothécaire a perdu le code du cadenas ! Aide-le."></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Je lis le tableau</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Le cadenas</button>
+        <button class="pill" role="tab" data-s="2" aria-selected="false">3 · Les échanges</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Trace le tableau (dizaines, unités, dixièmes, centièmes, millièmes) et place 15,708 dedans.</span></div><div class="ti"><span class="tg o">Oral</span><span>Que vaut le 0 de 15,708 ? Pourquoi est-il là ?</span></div></div>
+        <p class="q" id="dq"></p>
+        <table class="pv" id="pv" aria-label="Tableau de numération"></table>
+        <div class="msg" id="m2a"></div>
+        <button class="mini" data-help="h2a">Coup de pouce</button>
+        <div class="help" id="h2a" hidden>Pose ton doigt sur la virgule. Juste à <b>gauche</b> : les unités. Juste à <b>droite</b> : les dixièmes, puis les centièmes, puis les millièmes. Les mots se terminent par « -ièmes » après la virgule.</div>
+        <div class="box" id="ret2a" hidden><b class="t">Je retiens</b><br>Les <b>unités</b> sont toujours <span class="hl">juste avant la virgule</span>.<br>Après la virgule : <b>dixièmes</b>, <b>centièmes</b>, <b>millièmes</b>.<br>Attention : « le chiffre des centièmes » (un chiffre) n'est pas « un centième » (une valeur).</div>
+        <div class="nx" id="nx20" hidden><button class="btn alt" data-e="2" data-k="0">Suite : le cadenas →</button></div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg t">Tableau</span><span>Un élève tourne les molettes pour chaque indice.</span></div><div class="ti"><span class="tg c">Cahier</span><span>Écris le code de chaque indice avec sa virgule.</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi y a-t-il des 0 dans certains codes ?</span></div></div>
+        <div class="ticket"><b class="t" id="lt1">Indice n° 1</b> · <span id="lt2"></span></div>
+        <div class="lock" id="lock" aria-label="Cadenas à 4 molettes"></div>
+        <button class="btn" id="lval">Ouvrir le cadenas</button>
+        <div class="msg" id="m2b"></div>
+        <button class="mini" data-help="h2b">Coup de pouce</button>
+        <div class="help" id="h2b" hidden>Une molette par rang. Un rang qui n'est pas dans l'indice ? On met <b>0</b>.</div>
+        <div class="nx" id="nx21" hidden><button class="btn alt" data-e="2" data-k="1">Suite : les échanges →</button></div>
+      </div>
+
+      <div class="sub" data-s="2">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Recopie : 10 centièmes = 1 dixième · 10 millièmes = 1 centième.</span></div><div class="ti"><span class="tg o">Oral</span><span>Et 10 dixièmes, ça fait combien ?</span></div></div>
+        <svg class="rdfig" id="chainfig" viewBox="0 0 660 204" style="max-width:820px" role="img" aria-label="Chaque rang est 10 fois plus petit que le précédent"></svg>
+        <div class="step" id="x2a"><p class="q">10 carreaux (centièmes) font 1 …</p><div class="opts" id="o2a"></div></div>
+        <div class="step" id="x2b" hidden><p class="q">10 éclats (millièmes) font 1 …</p><div class="opts" id="o2b"></div></div>
+        <div class="step" id="x2c" hidden><p class="q">1 bande (dixième) = combien de carreaux (centièmes) ?</p><div class="opts" id="o2c"></div></div>
+        <div class="step" id="x2d" hidden><p class="q">3 bandes (3 dixièmes) = combien de carreaux (centièmes) ?</p><div class="opts" id="o2d"></div></div>
+        <div class="msg" id="m2c"></div>
+        <button class="mini" data-help="h2c">Coup de pouce</button>
+        <div class="help" id="h2c" hidden>Une bande, c'est <b>10 carreaux</b>. Pour 3 bandes : 10 + 10 + 10.</div>
+        <div class="box" id="ret2c" hidden><b class="t">Je retiens</b><br>Chaque rang est <b>10 fois plus petit</b> que celui d'avant.<br>10 millièmes = 1 centième · 10 centièmes = 1 dixième · 10 dixièmes = 1 unité.<br>Donc 0,3 = 0,30 : 3 dixièmes, c'est 30 centièmes.</div>
+        <div class="nx" id="nx22" hidden><button class="btn" data-e="2" data-k="2">Tamponner le carnet : Coimbra ✓</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 : LISBONNE -->
+  <section class="scr" id="s3" style="--c:var(--i3)">
+    <div class="card te" style="--bg:#fff8dc">
+      <div class="ban" data-ban="2"></div>
+      <div class="head"><span class="ico" data-ico="e3"></span><h2>Étape 3 · Lisbonne, le tram 28</h2><span class="dur">27 → 38 min</span></div>
+      <p class="but"><b>But :</b> lire et placer un nombre décimal sur une droite graduée, puis zoomer pour être plus précis.</p>
+      <div class="pr" data-pr="Olá Lisboa ! Le tram 28 serpente entre les collines. Le conducteur ne sait plus à quel arrêt il se trouve : il y a un arrêt tous les dixièmes. Aide-le !"></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Où est le tram ?</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Je place le tram</button>
+        <button class="pill" role="tab" data-s="2" aria-selected="false">3 · Je zoome</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris la position du tram sur chaque ligne.</span></div><div class="ti"><span class="tg o">Oral</span><span>Combien d'arrêts entre 3 et 4 ? Quel rang représente chaque arrêt ?</span></div></div>
+        <div class="step" id="l3a"><div id="ln3a"></div><p class="q">Où est le tram ?</p><div class="opts" id="o3a"></div></div>
+        <div class="step" id="l3b" hidden><div id="ln3b"></div><p class="q">Où est le tram ?</p><div class="opts" id="o3b"></div></div>
+        <div class="step" id="l3c" hidden><div id="ln3c"></div><p class="q">Où est le tram ?</p><div class="opts" id="o3c"></div></div>
+        <div class="msg" id="m3a"></div>
+        <button class="mini" data-help="h3a">Coup de pouce</button>
+        <div class="help" id="h3a" hidden>La ligne va d'un nombre entier au suivant, coupée en <b>10 morceaux égaux</b> : chaque arrêt avance d'<b>un dixième</b>. Compte les arrêts depuis la gauche.</div>
+        <div class="nx" id="nx30" hidden><button class="btn alt" data-e="3" data-k="0">Suite : je place le tram →</button></div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg t">Tableau</span><span>Un élève touche l'arrêt demandé.</span></div><div class="ti"><span class="tg c">Cahier</span><span>Trace une ligne de 10 cm de 5 à 6 (1 cm = 1 dixième) et place 5,6.</span></div><div class="ti"><span class="tg o">Oral</span><span>Où placerais-tu 5,06 ? Près de 5 ou près de 6 ?</span></div></div>
+        <div class="ticket"><b class="t" id="pt1">Arrêt n° 1</b> · touche l'arrêt <b id="pt2" style="font-size:1.3em"></b></div>
+        <div id="lnp"></div>
+        <div class="msg" id="m3b"></div>
+        <button class="mini" data-help="h3b">Coup de pouce</button>
+        <div class="help" id="h3b" hidden>Pars du nombre entier à gauche. Le 1<sup>er</sup> chiffre après la virgule te dit <b>combien d'arrêts</b> avancer.</div>
+        <div class="nx" id="nx31" hidden><button class="btn alt" data-e="3" data-k="1">Suite : je zoome →</button></div>
+      </div>
+
+      <div class="sub" data-s="2">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris l'encadrement : … &lt; 4,36 &lt; …</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi zoomer ? Que devient chaque arrêt quand on zoome ?</span></div></div>
+        <div class="step" id="z3a"><div id="znA"></div><p class="q" id="zq1"></p><div class="opts" id="o3d"></div></div>
+        <div class="step" id="z3b" hidden><div id="znB"></div><p class="q" id="zq2"></p><div class="opts" id="o3e"></div></div>
+        <div class="msg" id="m3c"></div>
+        <button class="mini" data-help="h3c">Coup de pouce</button>
+        <div class="help" id="h3c" hidden>Le tram est <b>entre deux arrêts</b> : on regarde d'abord entre quels dixièmes. Puis on <b>zoome</b> : les arrêts sont maintenant des <b>centièmes</b>.</div>
+        <div class="box" id="ret3" hidden><b class="t">Je retiens</b><br>Sur une droite graduée, on avance <b>un rang à la fois</b> : d'abord les dixièmes, puis, en zoomant, les centièmes.<br>4,36 est entre 4,3 et 4,4.</div>
+        <div class="nx" id="nx32" hidden><button class="btn" data-e="3" data-k="2">Tamponner le carnet : Lisbonne ✓</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 4 : LAGOS -->
+  <section class="scr" id="s4" style="--c:var(--i4)">
+    <div class="card te" style="--bg:#eefafb">
+      <div class="ban" data-ban="3"></div>
+      <div class="head"><span class="ico" data-ico="e4"></span><h2>Étape 4 · Lagos, le concours de saut</h2><span class="dur">38 → 47 min</span></div>
+      <p class="but"><b>But :</b> comparer et ranger des nombres décimaux, rang par rang.</p>
+      <div class="pr" data-pr="Que calor ! (Quelle chaleur !) Dernière étape : la plage de Lagos, au sud ! Les enfants organisent un concours de saut en longueur et il faut désigner les gagnants."></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Les duels</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Le podium</button>
+        <button class="pill" role="tab" data-s="2" aria-selected="false">3 · Entre deux sauts</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Pour chaque duel, écris les deux sauts avec &lt;, &gt; ou =.</span></div><div class="ti"><span class="tg o">Oral</span><span>Le nombre le plus long est-il toujours le plus grand ?</span></div></div>
+        <p class="q" id="dq4"></p>
+        <div class="duel"><button class="tag" id="tgL"></button><button class="tag" id="tgR"></button><button class="btn alt" id="same">Même saut</button></div>
+        <div id="ruler"></div>
+        <div class="msg" id="m4a"></div>
+        <button class="mini" data-help="h4a">Coup de pouce</button>
+        <div class="help" id="h4a" hidden></div>
+        <div class="ask" id="dnext" style="border:0;margin-top:6px;padding:0" hidden><button class="btn">Duel suivant →</button></div>
+        <div class="nx" id="nx40" hidden><button class="btn alt" data-e="4" data-k="0">Suite : le podium →</button></div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris le classement du 1<sup>er</sup> au dernier avec le signe &gt;.</span></div><div class="ti"><span class="tg o">Oral</span><span>Comment départager 3,2 et 3,19 ?</span></div></div>
+        <p class="q">Touche les sauteurs <b>du plus loin au moins loin</b>.</p>
+        <div class="duel" id="jc"></div>
+        <div class="podium" id="pod"></div>
+        <div class="msg" id="m4b"></div>
+        <button class="mini" data-help="h4b">Coup de pouce</button>
+        <div class="help" id="h4b" hidden>Regarde d'abord les unités. Quand elles sont égales, compare les dixièmes. Écris 3,2 = 3,20 pour comparer avec 3,19.</div>
+        <div class="box" id="ret4" hidden><b class="t">Je retiens</b><br>Pour comparer, on regarde <b>rang par rang</b> : unités, puis dixièmes, puis centièmes.<br>On peut ajouter des 0 à la fin : 3,2 = 3,20. Donc <b>3,2 &gt; 3,19</b>.<br>Un nombre plus long n'est pas forcément plus grand.</div>
+        <div class="nx" id="nx41" hidden><button class="btn alt" data-e="4" data-k="1">Suite : entre deux sauts →</button></div>
+      </div>
+
+      <div class="sub" data-s="2">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris le nombre trouvé et vérifie avec &lt; et &gt;.</span></div><div class="ti"><span class="tg o">Oral</span><span>Y a-t-il d'autres sauts possibles entre 3,2 et 3,3 ? Lesquels ?</span></div></div>
+        <div class="step" id="y4a"><p class="q">Un saut est <b>entre 3,2 m et 3,3 m</b>. Lequel ?</p><div class="opts" id="o4a"></div></div>
+        <div class="step" id="y4b" hidden><p class="q">Un saut est <b>entre 1,4 m et 1,5 m</b>. Lequel ?</p><div class="opts" id="o4b"></div></div>
+        <div class="step" id="y4c" hidden><p class="q">Un saut est <b>entre 7,8 m et 7,9 m</b>. Lequel ?</p><div class="opts" id="o4c"></div></div>
+        <div class="msg" id="m4c"></div>
+        <button class="mini" data-help="h4c">Coup de pouce</button>
+        <div class="help" id="h4c" hidden>Écris les deux bornes avec 2 chiffres après la virgule : 3,2 = 3,20 et 3,3 = 3,30. Cherche un nombre entre 3,20 et 3,30.</div>
+        <div class="nx" id="nx42" hidden><button class="btn" data-e="4" data-k="2">Tamponner le carnet : Lagos ✓</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BONUS : 4 DÉFIS -->
+  <section class="scr" id="s5" style="--c:var(--i5)">
+    <div class="card te" style="--bg:#fff7ec">
+      <div class="ban" data-ban="4"></div>
+      <div class="head"><span class="ico" data-ico="pastel"></span><h2>Bonus · Les souvenirs du Portugal</h2><span class="dur">4 défis, sautables · si on est en avance</span></div>
+      <p class="but"><b>But :</b> t'entraîner encore, avec des pièges à éviter.</p>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · La pastelaria</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Le carnet distrait</button>
+        <button class="pill" role="tab" data-s="2" aria-selected="false">3 · Les énigmes du coq</button>
+        <button class="pill" role="tab" data-s="3" aria-selected="false">4 · Les cartes azulejos</button>
+      </div>
+      <div class="sub" data-s="1">
+        <div class="pr" data-pr="Le touriste distrait a noté des phrases dans son carnet. Certaines sont fausses !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Corrige chaque phrase fausse.</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi est-ce faux ?</span></div></div>
+        <div class="vf" id="vf"></div>
+        <div class="msg" id="m5a"></div>
+      </div>
+      <div class="sub" data-s="2">
+        <div class="pr" data-pr="Je suis le coq de Barcelos et je cache des nombres. Devine-les avec mes indices !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris chaque nombre mystère.</span></div><div class="ti"><span class="tg o">Oral</span><span>Quel indice t'a le plus aidé ?</span></div></div>
+        <div class="step" id="e5a"><div class="recette"><b class="t">Énigme 1 :</b> mon chiffre des unités est 4, je n'ai aucun dixième et j'ai 7 centièmes.</div><div class="opts" id="o5a"></div></div>
+        <div class="step" id="e5b" hidden><div class="recette"><b class="t">Énigme 2 :</b> je suis plus grand que 2,3 et plus petit que 2,4. Mon chiffre des centièmes est 5.</div><div class="opts" id="o5b"></div></div>
+        <div class="step" id="e5c" hidden><div class="recette"><b class="t">Énigme 3 :</b> j'ai 9 dixièmes et 2 millièmes, et rien d'autre.</div><div class="opts" id="o5c"></div></div>
+        <div class="msg" id="m5b"></div>
+      </div>
+      <div class="sub" data-s="3">
+        <div class="pr" data-pr="Avec 3 cartes chiffres et une virgule après le premier chiffre, fabrique le plus grand et le plus petit nombre !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris les 6 nombres possibles et range-les.</span></div><div class="ti"><span class="tg o">Oral</span><span>Quelle carte faut-il mettre avant la virgule pour le plus grand nombre ?</span></div></div>
+        <div class="step" id="k5a"><div class="cartes"><span>2</span><span>6</span><span>9</span></div><p class="q">Le <b>plus grand</b> nombre possible : _ , _ _</p><div class="opts" id="o5d"></div></div>
+        <div class="step" id="k5b" hidden><div class="cartes"><span>0</span><span>5</span><span>8</span></div><p class="q">Le <b>plus petit</b> nombre possible : _ , _ _</p><div class="opts" id="o5e"></div></div>
+        <div class="msg" id="m5c"></div>
+      </div>
+      <div class="sub show" data-s="0">
+        <div class="pr" data-pr="Bem-vindo à la pastelaria ! Ici, les pastéis de nata se vendent par boîtes de 10 et par plateaux de 100. Lis les fractions et passe à la virgule !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris la fraction puis le nombre avec une virgule.</span></div><div class="ti"><span class="tg o">Oral</span><span>Sur 10 : quel rang après la virgule ? Et sur 100 ?</span></div></div>
+        <div class="step" id="f5a"><svg class="rdfig" id="pb1" viewBox="0 0 400 180" style="max-width:440px" role="img" aria-label="Boîte de 10 pastéis : 3 ont été mangés"></svg><p class="q">Dans cette boîte de 10, on a mangé <b>3</b> pastéis. Quelle part de la boîte a été mangée ?</p><div class="opts" id="o5f"></div></div>
+        <div class="step" id="f5b" hidden><svg class="rdfig" id="pb2" viewBox="0 0 268 268" style="max-width:300px" role="img" aria-label="Plateau de 100 : il reste 9 pastéis"></svg><p class="q">Sur ce grand plateau de 100, il reste <b>9</b> pastéis. Quel nombre est égal à <span class="frac"><i>9</i><span class="fb"></span><i>100</i></span> ?</p><div class="opts" id="o5g"></div></div>
+        <div class="step" id="f5c" hidden><svg class="rdfig" id="pb3" viewBox="0 0 400 180" style="max-width:440px" role="img" aria-label="Boîte de 10 : il reste 6 pastéis"></svg><p class="q">Il reste <b>0,6</b> de la boîte. Quelle fraction est égale à <b>0,6</b> ?</p><div class="opts" id="o5h"></div></div>
+        <div class="msg" id="m5d"></div>
+      </div>
+      <div class="ask"><button class="btn alt" id="toFin">Vers le retour →</button></div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="scr" id="s6" style="--c:var(--ink)">
+    <div class="card reveal">
+      <div class="head"><h2>Boa viagem : retour à la maison !</h2><span class="dur">47 → 50 min</span></div>
+      <svg class="fig" id="fin" viewBox="0 0 900 330" role="img" aria-label="La route du Portugal parcourue"></svg>
+      <div id="r0">
+        <p class="big">Le carnet de voyage est-il complet ?</p>
+        <div class="msg" id="rmsg"></div>
+        <button class="btn" id="rbtn">Regarder mon carnet</button>
+        <button class="btn alt" id="rforce" hidden>Rentrer quand même</button>
+      </div>
+      <div id="r1" hidden>
+        <p class="big" id="rname"></p>
+        <div class="cards" id="cards"></div>
+        <h3>Ce que je sais faire maintenant</h3>
+        <ul class="know" id="know"></ul>
+        <h3>Mon étape préférée était…</h3>
+        <div class="fav" id="fav"></div>
+        <div class="msg" id="mfav"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="trip" id="trip" hidden><div class="tbox"><h3 id="tripT"></h3><svg class="fig" id="tripsvg" viewBox="0 0 900 330" role="img" aria-label="Le tram roule vers la prochaine ville"></svg><p id="tripF"></p><button class="btn alt" id="tripSkip">Passer →</button></div></div>
+<div class="win" id="win" hidden><div class="box"><h3 id="winT"></h3><p id="winS" style="margin:0 0 6px"></p><div class="pics" id="winP"></div><div style="margin-top:8px"><button class="btn" id="winOk">Continuer</button></div></div></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function say(id,txt,cls){var m=$('#'+id);m.innerHTML=txt;m.className='msg'+(cls?' '+cls:'')}
+  function fr(a,b){return '<span class="frac"><i>'+a+'</i><span class="fb"></span><i>'+b+'</i></span>'}
+  var BRAVO=["Muito bem ! (Très bien !)","Exact !","Boa ! (Bien joué !)","Bien vu !","Perfeito ! (Parfait !)","Oui, c'est ça !"],bi=0;
+  function bravo(){bi=(bi+1)%BRAVO.length;return BRAVO[bi]}
+  var NS='http://www.w3.org/2000/svg',INK='#1f2a5c';
+  function reveal(id){var e=$('#'+id);if(e)e.hidden=false}
+  /* entier n écrit avec k décimales : dec(436,2) = "4,36" */
+  function dec(n,k){var s=String(n);if(k<=0)return s;while(s.length<=k)s='0'+s;return s.slice(0,-k)+','+s.slice(-k)}
+  if(/[?&]prof/.test(location.search))document.body.classList.add('prof');
+
+  /* ====================== PERSONNAGE : le coq de Barcelos ====================== */
+  function galoInner(){
+    return '<circle cx="50" cy="50" r="48" fill="#fff3b8" stroke="'+INK+'" stroke-width="3"/>'+
+      '<path d="M26 46 Q8 40 10 62 Q14 54 22 60 Q12 66 20 76 Q26 66 32 64Z" fill="#d9383a" stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M18 52 Q10 54 12 62" fill="none" stroke="#2b59c3" stroke-width="3" stroke-linecap="round"/>'+
+      '<ellipse cx="50" cy="66" rx="25" ry="21" fill="#2a2a3d" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<circle cx="42" cy="68" r="4" fill="#ffd23f"/><circle cx="55" cy="75" r="4" fill="#d9383a"/><circle cx="60" cy="62" r="3.4" fill="#ffffff"/><circle cx="47" cy="80" r="3" fill="#2b59c3"/>'+
+      '<path d="M44 88 V96 M56 88 V96 M38 97 H46 M54 97 H62" stroke="#f29d38" stroke-width="3.5" stroke-linecap="round"/>'+
+      '<circle cx="56" cy="38" r="17" fill="#2a2a3d" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<circle cx="46" cy="20" r="6" fill="#d9383a" stroke="'+INK+'" stroke-width="2"/><circle cx="56" cy="16" r="7" fill="#d9383a" stroke="'+INK+'" stroke-width="2"/><circle cx="66" cy="20" r="6" fill="#d9383a" stroke="'+INK+'" stroke-width="2"/>'+
+      '<path d="M70 34 L88 40 L70 46Z" fill="#f29d38" stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<ellipse cx="68" cy="52" rx="4" ry="6" fill="#d9383a" stroke="'+INK+'" stroke-width="2"/>'+
+      '<circle cx="60" cy="34" r="4.6" fill="#fff"/><circle cx="61" cy="34" r="2.4" fill="'+INK+'"/>';
+  }
+  function pr(){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+galoInner()+'</svg>'}
+  $$('[data-pr]').forEach(function(d){d.innerHTML=pr()+'<p>'+d.getAttribute('data-pr')+'</p>'});
+
+  /* ====================== ICÔNES ====================== */
+
+  function tramG(x,y,sc,stroke){
+    var sw=stroke||2.5;
+    return '<g transform="translate('+x+','+y+') scale('+sc+')"><path d="M8 -16 L24 -31" stroke="'+INK+'" stroke-width="2" fill="none"/><circle cx="24" cy="-31" r="2" fill="'+INK+'"/>'+
+      '<path d="M-31 -9 Q-31 -16 -24 -16 H24 Q31 -16 31 -9 V12 Q31 16 26 16 H-26 Q-31 16 -31 12Z" fill="#f2c230" stroke="'+INK+'" stroke-width="'+sw+'"/>'+
+      '<path d="M-29 -11 H29" stroke="#fff" stroke-width="3"/>'+
+      '<rect x="-25" y="-7" width="12" height="10" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><rect x="-10" y="-7" width="12" height="10" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><rect x="5" y="-7" width="10" height="10" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/>'+
+      '<rect x="18" y="-7" width="9" height="19" rx="1.5" fill="#e0a92a" stroke="'+INK+'" stroke-width="1.6"/>'+
+      '<rect x="-31" y="7" width="49" height="3" fill="#fff"/>'+
+      '<rect x="-15" y="-25" width="20" height="9" rx="2" fill="'+INK+'"/><text x="-5" y="-18" text-anchor="middle" font-size="8" font-weight="800" fill="#ffd23f" font-family="Nunito,sans-serif">28</text>'+
+      '<circle cx="-17" cy="18" r="4.5" fill="'+INK+'"/><circle cx="17" cy="18" r="4.5" fill="'+INK+'"/></g>';
+  }
+  var ICO={
+    e1:'<rect x="4" y="4" width="42" height="42" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M25 8 Q31 19 42 25 Q31 31 25 42 Q19 31 8 25 Q19 19 25 8Z" fill="#2b59c3"/><circle cx="25" cy="25" r="5" fill="#fff"/><circle cx="25" cy="25" r="2.2" fill="#f29d38"/>',
+    e2:'<path d="M15 24 V16 Q15 5 25 5 Q35 5 35 16 V24" fill="none" stroke="'+INK+'" stroke-width="4.5" stroke-linecap="round"/><rect x="9" y="22" width="32" height="24" rx="5" fill="#e9c46a" stroke="'+INK+'" stroke-width="2.5"/><circle cx="25" cy="32" r="4" fill="'+INK+'"/><path d="M25 34 V40" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/>',
+    e3:tramG(25,26,.8),
+    e4:'<circle cx="34" cy="16" r="8" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.2"/><path d="M3 30 Q10 24 17 30 T31 30 T47 30 V47 H3Z" fill="#0f7c8c" stroke="'+INK+'" stroke-width="2.2"/><path d="M3 40 Q10 35 17 40 T31 40 T47 40" fill="none" stroke="#fff" stroke-width="2"/>',
+    pastel:'<ellipse cx="25" cy="30" rx="19" ry="12" fill="#f2c230" stroke="'+INK+'" stroke-width="2.5"/><path d="M8 28 Q25 14 42 28 Q25 36 8 28Z" fill="#fff3b8" stroke="'+INK+'" stroke-width="2"/><circle cx="19" cy="26" r="2.5" fill="#8f3a14"/><circle cx="27" cy="23" r="2.5" fill="#8f3a14"/><circle cx="32" cy="29" r="2.5" fill="#8f3a14"/>'
+  };
+  function ico(k){return '<svg viewBox="0 0 50 50" aria-hidden="true">'+ICO[k]+'</svg>'}
+  $$('[data-ico]').forEach(function(s){s.innerHTML=ico(s.getAttribute('data-ico'))});
+  var CITY=['Porto','Coimbra','Lisbonne','Lagos'],EK=['e1','e2','e3','e4'];
+  function stamp(i){return '<svg viewBox="0 0 120 120" style="width:130px;height:130px" aria-hidden="true"><g transform="rotate(-12 60 60)"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#d9383a" stroke-width="5"/><circle cx="60" cy="60" r="43" fill="none" stroke="#d9383a" stroke-width="2" stroke-dasharray="4 4"/><text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#d9383a" font-family="Nunito,sans-serif">'+CITY[i].toUpperCase()+'</text><text x="60" y="82" text-anchor="middle" font-size="22" font-weight="800" fill="#d9383a" font-family="Nunito,sans-serif">✓</text></g></svg>'}
+
+  /* ====================== LE CARNET (barre du haut) ====================== */
+  var have=[false,false,false,false],bonus=false;
+  function nSrv(){return have.filter(Boolean).length}
+  $('#salle').innerHTML=CITY.map(function(c,i){
+    return '<div class="tb" id="tb'+i+'"><svg viewBox="0 0 50 50" aria-hidden="true"><g class="off" opacity=".3" style="filter:grayscale(1)">'+ICO[EK[i]]+'</g><g class="on">'+ICO[EK[i]]+'<circle cx="25" cy="25" r="23" fill="none" stroke="#d9383a" stroke-width="2.5" stroke-dasharray="5 3"/></g></svg><span>'+c+'</span></div>';
+  }).join('');
+  function paint(){have.forEach(function(h,i){$('#tb'+i).classList.toggle('on',h)})}
+
+  /* ====================== FENÊTRE DE RÉUSSITE ====================== */
+  var winCb=null;
+  function openWin(title,sub,pics,cb){
+    $('#winT').textContent=title;$('#winS').innerHTML=sub;$('#winP').innerHTML=pics;
+    $('#win').hidden=false;winCb=cb||null;$('#winOk').focus();
+  }
+  $('#winOk').addEventListener('click',function(){$('#win').hidden=true;var c=winCb;winCb=null;if(c)c()});
+  var TXT=['Le panneau d\'azulejos est terminé : tu sais lire et construire un nombre décimal.','Le cadenas est ouvert : tu connais le rang de chaque chiffre.','Le tram est arrivé à bon port : tu sais lire et placer un nombre sur une droite graduée.','Le concours est jugé : tu sais comparer et ranger des nombres décimaux.'];
+  function serve(i,next){
+    if(have[i]){if(next)next();return}
+    var left=3-nSrv();
+    openWin(CITY[i]+' : tampon !','<b>'+TXT[i]+'</b> '+(left?'Encore '+left+' étape'+(left>1?'s':'')+' à faire.':'<b>Les 4 tampons sont dans le carnet !</b>'),
+      postcard(i),next);
+    setTimeout(function(){have[i]=true;markDone(i+1);paint();drawScenes()},700);
+  }
+
+  /* ====================== NAVIGATION ====================== */
+  var names=['Accueil','1 · Porto','2 · Coimbra','3 · Lisbonne','4 · Lagos','Bonus','Retour'];
+  var cur=0,LAST=names.length-1,tabs=$('#tabs');
+  names.forEach(function(n,i){var b=document.createElement('button');b.className='tab';b.innerHTML=n+' <span class="tick">✓</span>';b.addEventListener('click',function(){go(i)});tabs.appendChild(b)});
+  function go(i){cur=i;$$('.scr').forEach(function(s,k){s.classList.toggle('show',k===i)});$$('.tab').forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false')});window.scrollTo(0,0)}
+  function markDone(i){$$('.tab')[i].classList.add('done')}
+  document.addEventListener('keydown',function(e){if(!$('#win').hidden)return;if(e.key==='ArrowRight'&&cur<LAST)go(cur+1);if(e.key==='ArrowLeft'&&cur>0)go(cur-1)});
+  $$('.card').forEach(function(card){
+    var nav=$('.subnav',card);if(!nav)return;
+    $$('.pill',nav).forEach(function(p){p.addEventListener('click',function(){showSub(card,p.getAttribute('data-s'))})});
+  });
+  function showSub(card,s){
+    $$('.pill',card).forEach(function(q){q.setAttribute('aria-selected',q.getAttribute('data-s')===String(s)?'true':'false')});
+    $$('.sub',card).forEach(function(x){x.classList.toggle('show',x.getAttribute('data-s')===String(s))});
+  }
+  $$('[data-help]').forEach(function(b){b.addEventListener('click',function(){var h=$('#'+b.getAttribute('data-help'));h.hidden=!h.hidden})});
+  $('#go1').addEventListener('click',function(){travel(-1,0,function(){go(1)})});
+  $('#toFin').addEventListener('click',function(){go(6)});
+
+  /* sous-parties terminées : bouton « Suite » ; la dernière sous-partie d'une étape donne le tampon */
+  var NSUB=[2,3,3,3],flag=[[],[],[],[]];
+  function subDone(e,k){flag[e-1][k]=true;reveal('nx'+e+k)}
+  $$('.nx button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var e=+b.getAttribute('data-e'),k=+b.getAttribute('data-k');
+      if(k<NSUB[e-1]-1){showSub($('#s'+e+' .card'),k+1);window.scrollTo(0,0);return}
+      var miss=[];for(var j=0;j<NSUB[e-1];j++)if(!flag[e-1][j])miss.push(j+1);
+      if(miss.length){alert('Il reste la sous-partie '+miss.join(' et ')+' de cette étape.');return}
+      serve(e-1,function(){if(e<4)travel(e-1,e,function(){go(e+1)});else go(e+1)});
+    });
+  });
+
+  /* ====================== QUESTIONS À CHOIX ====================== */
+  function choice(boxId,opts,ans,cfg){
+    var box=$('#'+boxId),errs=0;box.innerHTML='';
+    opts.forEach(function(o,i){
+      var b=document.createElement('button');b.className='cb';b.innerHTML=o;
+      b.addEventListener('click',function(){
+        if(i===ans){
+          b.classList.add('ok');$$('.cb',box).forEach(function(x){x.disabled=true});
+          if(cfg.msg)say(cfg.msg,(cfg.okTxt&&cfg.okTxt[i])||bravo(),'ok');
+          if(cfg.ok)cfg.ok();
+        }else{
+          b.classList.add('bad');b.disabled=true;errs++;
+          var t=(cfg.why&&cfg.why[i])?cfg.why[i]:(errs>1?'Pas encore. Regarde le coup de pouce, puis réessaie.':'Presque ! Regarde bien et réessaie.');
+          if(cfg.msg)say(cfg.msg,t,'no');
+          if(errs>=2&&cfg.help){var h=$('#'+cfg.help);if(h)h.hidden=false}
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+  /* enchaîne une série de questions : spec = [{step,box,opts,ans,why}], à la fin → done() */
+  function chain(spec,msg,help,done,after){
+    spec.forEach(function(s,i){
+      choice(s.box,s.opts,s.ans,{msg:msg,help:help,why:s.why,ok:function(){
+        if(s.onok)s.onok();
+        if(i<spec.length-1){setTimeout(function(){reveal(spec[i+1].step);if(spec[i+1].onshow)spec[i+1].onshow()},650)}
+        else{if(after)after();done()}
+      }});
+    });
+  }
+
+  /* ====================== DÉCORS : la route du Portugal ====================== */
+  var SX=[120,340,560,780];
+
+  function landmark(i,x,done){
+    var a=done?'#2b59c3':'#cfd5e6',b=done?'#f29d38':'#e3e6f0',c=done?'#fff':'#f6f7fb',ir=done?'#3b3f58':'#9aa3c4',st=done?'#d9c9a0':'#e3e6f0',k,t,y,
+        o='<g transform="translate('+x+',150)" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round">';
+    if(i===0){ /* pont Dom Luís I : arche de fer, deux tabliers */
+      o+='<path d="M-50 44 Q0 -40 50 44" fill="none" stroke="'+ir+'" stroke-width="6"/><path d="M-42 44 Q0 -26 42 44" fill="none" stroke="'+ir+'" stroke-width="3"/>';
+      [-38,-28,28,38].forEach(function(px){t=(px+50)/100;y=(1-t)*(1-t)*44+2*t*(1-t)*-40+t*t*44;o+='<path d="M'+px+' -1 V'+y.toFixed(1)+'" stroke="'+ir+'" stroke-width="2"/>'});
+      [-28,-16,-4,8,20,30].forEach(function(px){t=(px+42)/84;y=(1-t)*(1-t)*44+2*t*(1-t)*-26+t*t*44;if(y<20)o+='<path d="M'+px+' '+y.toFixed(1)+' V20" stroke="'+ir+'" stroke-width="2"/>'});
+      o+='<path d="M-72 -2 H72" stroke="'+ir+'" stroke-width="5"/><path d="M-46 20 H46" stroke="'+ir+'" stroke-width="4"/>';
+      o+='<rect x="-58" y="-2" width="10" height="46" fill="'+st+'" stroke-width="2"/><rect x="48" y="-2" width="10" height="46" fill="'+st+'" stroke-width="2"/>';
+    }
+    if(i===1){ /* tour de l'université de Coimbra */
+      o+='<rect x="-46" y="14" width="92" height="30" fill="'+c+'"/>';
+      for(k=-38;k<=30;k+=12)if(Math.abs(k+3)>16)o+='<rect x="'+k+'" y="22" width="6" height="9" fill="'+a+'" stroke-width="1.5"/>';
+      o+='<rect x="-14" y="-30" width="28" height="74" fill="'+c+'"/><circle cx="0" cy="-12" r="8" fill="#fff"/><path d="M0 -17 V-12 H4" fill="none" stroke-width="2"/>'+
+         '<rect x="-10" y="-44" width="20" height="14" fill="'+c+'"/><path d="M-6 -30 V-38 Q0 -44 6 -38 V-30" fill="'+b+'" stroke-width="1.8"/>'+
+         '<path d="M-12 -44 Q0 -60 12 -44Z" fill="'+b+'"/><path d="M0 -59 V-66" fill="none"/><rect x="-6" y="30" width="12" height="14" fill="'+a+'"/>';
+    }
+    if(i===2){ /* tour de Belém */
+      o+='<path d="M-44 44 V8 H44 V44Z" fill="'+c+'"/>';
+      for(k=-40;k<=36;k+=10)o+='<rect x="'+k+'" y="2" width="5" height="6" fill="'+c+'" stroke-width="1.5"/>';
+      o+='<path d="M-10 44 V30 Q0 20 10 30 V44Z" fill="'+a+'"/>';
+      o+='<rect x="-50" y="-6" width="12" height="14" fill="'+c+'" stroke-width="2"/><path d="M-50 -6 Q-44 -18 -38 -6Z" fill="'+b+'" stroke-width="2"/><rect x="38" y="-6" width="12" height="14" fill="'+c+'" stroke-width="2"/><path d="M38 -6 Q44 -18 50 -6Z" fill="'+b+'" stroke-width="2"/>';
+      o+='<rect x="-18" y="-40" width="36" height="48" fill="'+c+'"/>';
+      for(k=-16;k<=12;k+=7)o+='<rect x="'+k+'" y="-46" width="4" height="6" fill="'+c+'" stroke-width="1.5"/>';
+      o+='<rect x="-24" y="-54" width="9" height="12" fill="'+c+'" stroke-width="2"/><path d="M-24 -54 Q-19.5 -63 -15 -54Z" fill="'+b+'" stroke-width="2"/><rect x="15" y="-54" width="9" height="12" fill="'+c+'" stroke-width="2"/><path d="M15 -54 Q19.5 -63 24 -54Z" fill="'+b+'" stroke-width="2"/>';
+      o+='<path d="M-13 -10 V-20 Q-6.5 -28 0 -20 Q6.5 -28 13 -20 V-10Z" fill="'+a+'" stroke-width="2"/><path d="M-15 -10 H15" stroke-width="3"/><circle cx="0" cy="-32" r="4" fill="'+b+'" stroke-width="1.8"/>';
+    }
+    if(i===3){ /* Ponta da Piedade : rocher percé et phare */
+      o+='<path d="M-52 44 V8 Q-50 -20 -22 -22 Q-4 -22 -2 -2 Q10 -30 30 -14 Q52 -2 52 44Z" fill="'+(done?'#e0a45a':'#d5d9e6')+'"/>'+
+         '<path d="M-14 44 V22 Q-8 4 6 22 V44Z" fill="'+(done?'#1fa1b8':'#e3e6f0')+'"/>'+
+         '<path d="M-48 18 Q-30 12 -20 18 M20 6 Q34 2 46 10 M26 30 Q36 26 48 30" fill="none" stroke="'+(done?'#b97a35':'#c3c8d6')+'" stroke-width="2"/>'+
+         '<rect x="-40" y="-44" width="11" height="28" fill="'+c+'" stroke-width="2"/><rect x="-42" y="-47" width="15" height="3" fill="'+INK+'" stroke-width="1"/>'+
+         '<rect x="-39" y="-55" width="9" height="8" fill="'+(done?'#ffd23f':'#e3e6f0')+'" stroke-width="1.8"/><path d="M-40 -55 Q-34.5 -63 -29 -55Z" fill="'+(done?'#d9383a':'#e3e6f0')+'" stroke-width="1.8"/>';
+    }
+    return o+'</g>';
+  }
+  function scene(uid,state,banner,noTram){
+    var o='<defs><linearGradient id="sk'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>'+
+      '<pattern id="az'+uid+'" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#fff"/><rect x=".75" y=".75" width="28.5" height="28.5" fill="none" stroke="#2b59c3" stroke-width="1.5"/><path d="M15 4 Q18 12 26 15 Q18 18 15 26 Q12 18 4 15 Q12 12 15 4Z" fill="#2b59c3"/><circle cx="15" cy="15" r="3" fill="#fff"/></pattern></defs>'+
+      '<rect width="900" height="330" fill="url(#sk'+uid+')"/><circle cx="820" cy="60" r="30" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/>'+
+      '<g class="cl"><path d="M120 54 q10 -16 28 -8 q14 -14 30 2 q16 0 14 14 H116Z" fill="#fff" opacity=".9"/></g><g class="cl2"><path d="M450 40 q10 -14 26 -6 q14 -12 28 2 q14 0 12 12 H446Z" fill="#fff" opacity=".9"/></g>'+
+      '<path d="M0 230 Q120 150 250 205 T520 195 T780 190 T900 215 V330 H0Z" fill="#9bc27a" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<path d="M0 262 Q150 215 300 250 T620 240 T900 258 V330 H0Z" fill="#d6b76f" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<path d="M30 266 Q75 252 120 252 C200 270 270 270 340 252 S490 236 560 252 S710 270 780 252 Q830 252 870 266" fill="none" stroke="#fff8e0" stroke-width="16" stroke-linecap="round"/>'+
+      '<path d="M30 266 Q75 252 120 252 C200 270 270 270 340 252 S490 236 560 252 S710 270 780 252 Q830 252 870 266" fill="none" stroke="'+INK+'" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/>'+
+      '<rect y="300" width="900" height="30" fill="url(#az'+uid+')"/><line x1="0" y1="300" x2="900" y2="300" stroke="'+INK+'" stroke-width="3"/>';
+    SX.forEach(function(x,i){
+      var d=state[i];
+      o+=landmark(i,x,d)+'<circle cx="'+x+'" cy="252" r="10" fill="'+(d?'#1f8a5b':'#fff')+'" stroke="'+INK+'" stroke-width="3"/>'+
+        '<rect x="'+(x-46)+'" y="270" width="92" height="24" rx="12" fill="'+(d?'#d9f3e6':'#fff')+'" stroke="'+INK+'" stroke-width="2.5"/><text x="'+x+'" y="287" text-anchor="middle" font-size="16" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+CITY[i]+(d?' ✓':'')+'</text>';
+    });
+    var k=0;state.forEach(function(d,i){if(d)k=i+1});
+    var tx=k===0?60:SX[k-1]+((k<4)?60:0);
+    if(!noTram)o+='<g class="bob">'+tramG(tx,233,1.1)+'</g>';
+    o+='<svg x="14" y="8" width="96" height="96" viewBox="0 0 100 100">'+galoInner()+'</svg>';
+    if(banner)o+='<g transform="translate(300,16) rotate(-3)"><rect x="0" y="0" width="240" height="54" rx="14" fill="#fff" stroke="#1f8a5b" stroke-width="5"/><text x="120" y="39" text-anchor="middle" font-size="34" fill="#1f8a5b" font-family="Caveat Brush,cursive">Boa viagem !</text></g>';
+    return o;
+  }
+  function drawScenes(){$('#scene').innerHTML=scene('a',have,false);$('#fin').innerHTML=scene('b',have,opened)}
+  var opened=false;
+
+
+  /* ====================== DÉCORS DES ÉTAPES (animés) ====================== */
+  function rnd(seed){var x=seed;return function(){x=(x*9301+49297)%233280;return x/233280}}
+  var PAL=['#f4a259','#e76f51','#f2c230','#8ecae6','#e9c46a','#d9383a','#f6e3b4'];
+  function houseRow(x0,x1,base,seed,hmin,hmax,w0,w1){
+    var r=rnd(seed),o='',x=x0;
+    while(x<x1){var w=w0+r()*(w1-w0),h=hmin+r()*(hmax-hmin),c=PAL[Math.floor(r()*PAL.length)];
+      o+='<rect x="'+x.toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/>'+
+         '<path d="M'+(x-3).toFixed(1)+' '+(base-h).toFixed(1)+' l'+(w/2+3).toFixed(1)+' -12 l'+(w/2+3).toFixed(1)+' 12Z" fill="#c8571d" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>'+
+         '<rect x="'+(x+w*.2).toFixed(1)+'" y="'+(base-h+10).toFixed(1)+'" width="'+(w*.2).toFixed(1)+'" height="11" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><rect x="'+(x+w*.6).toFixed(1)+'" y="'+(base-h+10).toFixed(1)+'" width="'+(w*.2).toFixed(1)+'" height="11" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/>';
+      x+=w;}
+    return o;
+  }
+
+  var BU=0;
+  function waves(y,op){var d='M-40 '+y;for(var k=0;k<32;k++)d+=' q15 -8 30 0';return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="3" opacity="'+op+'"/>'}
+  function plate(x,y,w,txt,stone){
+    return '<g transform="translate('+x+','+y+')"><rect width="'+w+'" height="26" rx="3" fill="'+(stone?'#f4efe4':'#fff')+'" stroke="'+(stone?INK:'#2b59c3')+'" stroke-width="3"/>'+
+      (stone?'':'<rect x="4" y="4" width="'+(w-8)+'" height="18" fill="none" stroke="#2b59c3" stroke-width="1.2"/>')+
+      '<text x="'+(w/2)+'" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="'+(stone?INK:'#2b59c3')+'" font-family="'+(stone?'Georgia,serif':'Nunito,sans-serif')+'">'+txt+'</text></g>';
+  }
+  function flagPT(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')"><rect width="8" height="12" fill="#046a38"/><rect x="8" width="12" height="12" fill="#da291c"/><circle cx="8" cy="6" r="2.8" fill="none" stroke="#ffd23f" stroke-width="1.2"/><rect width="20" height="12" fill="none" stroke="'+INK+'" stroke-width="1"/></g>'}
+  function escudo(x,y,s){
+    var o='<g transform="translate('+x+','+y+') scale('+s+')" stroke="'+INK+'" stroke-width="1.3"><path d="M-12 -14 H12 V2 Q12 14 0 18 Q-12 14 -12 2Z" fill="#d9383a"/><path d="M-8 -10 H8 V2 Q8 10 0 13 Q-8 10 -8 2Z" fill="#fff"/>';
+    [[0,-6],[0,1],[0,8],[-4.5,1],[4.5,1]].forEach(function(p){o+='<rect x="'+(p[0]-1.6)+'" y="'+(p[1]-2.2)+'" width="3.2" height="4.4" fill="#2b59c3" stroke="none"/>'});
+    [[-10,-11],[10,-11],[-10,-3],[10,-3],[-8,7],[8,7]].forEach(function(p){o+='<rect x="'+(p[0]-1.5)+'" y="'+(p[1]-1.5)+'" width="3" height="3" fill="#ffd23f" stroke="none"/>'});
+    return o+'</g>';
+  }
+  /* façades : Porto (Ribeira) et Lisbonne (Alfama), avec azulejos */
+  function facades(x0,x1,base,seed,hmin,hmax,u,lis){
+    var r=rnd(seed),o='',x=x0,C=lis?['#f6e3b4','#f4b8a8','#f2c230','#e9a55b','#b9d7ea','#fbfaf5']:['#e9b44c','#d9603b','#f2d7a6','#b5523b','#7fb3d5','#f4a259','#c94f4f'];
+    while(x<x1){
+      var w=(lis?26:22)+r()*(lis?16:12),h=hmin+r()*(hmax-hmin),t=r(),f=t<.28?'url(#az'+u+')':t<.4?'url(#azg'+u+')':C[Math.floor(r()*C.length)],top=base-h;
+      o+='<rect x="'+x.toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+f+'" stroke="'+INK+'" stroke-width="1.8"/>'+
+         '<path d="M'+(x-2).toFixed(1)+' '+top.toFixed(1)+' l'+(w/2+2).toFixed(1)+' -7 l'+(w/2+2).toFixed(1)+' 7Z" fill="#b5523b" stroke="'+INK+'" stroke-width="1.6" stroke-linejoin="round"/>';
+      for(var wy=top+7;wy<base-20;wy+=16){
+        [.16,.58].forEach(function(px){var wx=x+w*px,ww=w*.26;
+          o+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="'+ww.toFixed(1)+'" height="10" fill="#fff" stroke="'+INK+'" stroke-width="1.2"/><path d="M'+(wx-1.5).toFixed(1)+' '+(wy+11).toFixed(1)+' h'+(ww+3).toFixed(1)+'" stroke="'+INK+'" stroke-width="1.6"/>'});
+      }
+      if(!lis)o+='<path d="M'+(x+w*.3).toFixed(1)+' '+base+' V'+(base-9)+' Q'+(x+w*.5).toFixed(1)+' '+(base-16)+' '+(x+w*.7).toFixed(1)+' '+(base-9)+' V'+base+'Z" fill="'+INK+'"/>';
+      if(lis&&r()<.3&&h>34){var ly=top+20,lc=['#d9383a','#2b59c3','#fff','#f2c230'];
+        o+='<path d="M'+(x+3).toFixed(1)+' '+ly.toFixed(1)+' H'+(x+w-3).toFixed(1)+'" stroke="'+INK+'" stroke-width="1"/>';
+        for(var q=0;q<3;q++)o+='<rect x="'+(x+6+q*(w-12)/3).toFixed(1)+'" y="'+ly.toFixed(1)+'" width="5" height="7" fill="'+lc[(q+seed)%4]+'" stroke="'+INK+'" stroke-width=".8"/>';
+      }
+      x+=w;
+    }
+    return o;
+  }
+  function rabelo(){
+    return '<g stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round"><path d="M-46 -4 Q-36 12 -10 12 H28 Q40 10 48 -12 L40 -6 Q30 -2 -40 -2Z" fill="#5b3417"/>'+
+      '<ellipse cx="-24" cy="-7" rx="6" ry="5" fill="#a8672e"/><ellipse cx="-11" cy="-7" rx="6" ry="5" fill="#a8672e"/><ellipse cx="2" cy="-7" rx="6" ry="5" fill="#a8672e"/>'+
+      '<path d="M-6 -3 V-62" fill="none" stroke-width="3"/><path d="M-28 -60 H16 V-20 H-28Z" fill="#f4ead0"/><path d="M-28 -36 H16" stroke="#c94f4f" stroke-width="4"/>'+
+      '<rect x="28" y="-20" width="16" height="6" fill="#7a4a22"/><path d="M40 -20 L60 -40" stroke-width="3" fill="none"/></g>';
+  }
+  function barco(col){
+    return '<g stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"><path d="M-30 -8 H30 Q24 8 0 8 Q-22 8 -30 -8Z" fill="'+col+'"/><path d="M-29 -8 H29" stroke="#fff" stroke-width="3"/><circle cx="20" cy="-1" r="3.4" fill="#fff" stroke-width="1.2"/><circle cx="21" cy="-1" r="1.7" fill="'+INK+'" stroke="none"/></g>';
+  }
+  function joanina(x0,x1,seed){
+    var r=rnd(seed),o='<rect x="'+x0+'" y="40" width="'+(x1-x0)+'" height="110" fill="#1d4d34" stroke="'+INK+'" stroke-width="2"/>',
+        BC=['#6b3a1c','#8a4f24','#a8672e','#c9a46a','#5a3417','#e0caa0','#7a2e1c'],bays=Math.round((x1-x0)/78),bw=(x1-x0)/bays;
+    for(var b=0;b<bays;b++){var bx=x0+b*bw;
+      [[48,88],[102,146]].forEach(function(tr){
+        o+='<rect x="'+(bx+7).toFixed(1)+'" y="'+tr[0]+'" width="'+(bw-14).toFixed(1)+'" height="'+(tr[1]-tr[0])+'" fill="#2a1408"/>';
+        var x=bx+8;while(x<bx+bw-12){var w=4+r()*4,h=(tr[1]-tr[0])*(.72+r()*.24);o+='<rect x="'+x.toFixed(1)+'" y="'+(tr[1]-h).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+BC[Math.floor(r()*BC.length)]+'" stroke="#2a1408" stroke-width=".8"/><rect x="'+x.toFixed(1)+'" y="'+(tr[1]-h+3).toFixed(1)+'" width="'+w.toFixed(1)+'" height="1.4" fill="#d4a62a"/>';x+=w+.6}
+      });
+    }
+    for(b=0;b<=bays;b++){var px=x0+b*bw;o+='<rect x="'+(px-4).toFixed(1)+'" y="40" width="8" height="110" fill="#1d4d34" stroke="#d4a62a" stroke-width="1.5"/>';for(var cy=52;cy<146;cy+=14)o+='<circle cx="'+px.toFixed(1)+'" cy="'+cy+'" r="1.8" fill="#d4a62a"/>'}
+    o+='<rect x="'+x0+'" y="90" width="'+(x1-x0)+'" height="8" fill="#d4a62a" stroke="'+INK+'" stroke-width="1.5"/>';
+    for(var bx2=x0+4;bx2<x1;bx2+=7)o+='<path d="M'+bx2+' 91 V97" stroke="#8a6a1a" stroke-width="1.5"/>';
+    var d='M'+x0+' 40';for(var s=x0;s<x1;s+=20)d+=' q10 -10 20 0';o+='<path d="'+d+'Z" fill="#d4a62a" stroke="'+INK+'" stroke-width="1.5"/>';
+    return o;
+  }
+  function chamine(cx,top){
+    return '<rect x="'+(cx-4)+'" y="'+(top-16)+'" width="8" height="16" fill="#fff" stroke="'+INK+'" stroke-width="1.4"/><rect x="'+(cx-2.6)+'" y="'+(top-13)+'" width="1.6" height="2.4" fill="'+INK+'"/><rect x="'+(cx+1)+'" y="'+(top-13)+'" width="1.6" height="2.4" fill="'+INK+'"/><rect x="'+(cx-.8)+'" y="'+(top-8)+'" width="1.6" height="2.4" fill="'+INK+'"/>'+
+      '<path d="M'+(cx-6)+' '+(top-16)+' L'+cx+' '+(top-23)+' L'+(cx+6)+' '+(top-16)+'Z" fill="#fff" stroke="'+INK+'" stroke-width="1.4" stroke-linejoin="round"/>';
+  }
+  function maisonAlg(x,base,w,h,trim,chim){
+    return '<rect x="'+x+'" y="'+(base-h)+'" width="'+w+'" height="'+h+'" fill="#fbfaf5" stroke="'+INK+'" stroke-width="1.8"/><rect x="'+x+'" y="'+(base-h)+'" width="'+w+'" height="4" fill="'+trim+'" stroke="'+INK+'" stroke-width="1.2"/>'+
+      '<rect x="'+(x+w*.18)+'" y="'+(base-h+9)+'" width="'+(w*.24)+'" height="9" fill="#2a3152" stroke="'+trim+'" stroke-width="1.6"/><rect x="'+(x+w*.6)+'" y="'+(base-12)+'" width="'+(w*.22)+'" height="12" fill="'+trim+'" stroke="'+INK+'" stroke-width="1.2"/>'+
+      (chim?chamine(x+w*.72,base-h):'');
+  }
+  function banner(i,card){
+    var u='b'+(BU++),k,t,y,x,o='<svg viewBox="0 0 900 170" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Décor : '+(CITY[i]||'Pastelaria')+'"><defs>'+
+      '<pattern id="az'+u+'" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><path d="M4 .8 L7.2 4 L4 7.2 L.8 4Z" fill="#2b59c3"/><rect width="8" height="8" fill="none" stroke="#9fb6e6" stroke-width=".6"/></pattern>'+
+      '<pattern id="azg'+u+'" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e7f3ea"/><path d="M4 .8 L7.2 4 L4 7.2 L.8 4Z" fill="#1f8a5b"/><rect width="8" height="8" fill="none" stroke="#9fcdb2" stroke-width=".6"/></pattern>'+
+      '<pattern id="cal'+u+'" width="36" height="14" patternUnits="userSpaceOnUse"><rect width="36" height="14" fill="#f4f1ea"/><path d="M0 7 Q9 0 18 7 T36 7" fill="none" stroke="#2b2b33" stroke-width="3.2"/></pattern>'+
+      '<linearGradient id="g'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+['#a9d4ff','#fff2c2','#a9d8ff','#8fd3ff','#fff'][i]+'"/><stop offset="1" stop-color="'+['#ffd9a8','#e8b850','#fff1d6','#eaf8ff','#fff'][i]+'"/></linearGradient></defs>';
+    if(i===0){ /* PORTO : Ribeira, pont Dom Luís I, caves de Gaia, barcos rabelos */
+      var IR='#3b3f58';
+      o+='<rect width="900" height="170" fill="url(#g'+u+')"/><circle cx="866" cy="40" r="20" fill="#ffd23f"/>'+
+         '<g class="cl"><path d="M380 30 q10 -14 26 -6 q14 -12 28 2 q14 0 12 12 H376Z" fill="#fff" opacity=".9"/></g>';
+      o+='<path d="M-10 134 V84 Q80 56 200 66 Q260 72 300 96 V134Z" fill="#c9b98f" stroke="'+INK+'" stroke-width="2"/>';
+      o+='<g transform="translate(118,0)" stroke="'+INK+'" stroke-width="2" fill="#efe3c4"><rect x="-9" y="38" width="18" height="34"/><rect x="-7" y="28" width="14" height="10"/><path d="M-7 28 Q0 12 7 28Z"/><path d="M0 14 V4 M-3 8 H3" fill="none"/><rect x="-3" y="44" width="6" height="10" fill="#2a3152"/></g>';
+      o+=facades(-4,282,134,5,50,86,u,false);
+      o+='<path d="M632 134 V96 Q700 70 780 78 Q860 84 906 72 V134Z" fill="#c2b088" stroke="'+INK+'" stroke-width="2"/>';
+      [[650,62,30],[720,82,40],[812,90,30]].forEach(function(c){o+='<rect x="'+c[0]+'" y="'+(134-c[2])+'" width="'+c[1]+'" height="'+c[2]+'" fill="#f6f0e2" stroke="'+INK+'" stroke-width="1.8"/><path d="M'+(c[0]-3)+' '+(134-c[2])+' h'+(c[1]+6)+' l-6 -7 h-'+(c[1]-6)+'Z" fill="#b5523b" stroke="'+INK+'" stroke-width="1.6"/>';
+        for(var wx=c[0]+8;wx<c[0]+c[1]-8;wx+=14)o+='<path d="M'+wx+' 134 V'+(134-c[2]*.5)+' q4 -6 8 0 V134" fill="#5b3417" stroke="'+INK+'" stroke-width="1.2"/>'});
+      o+='<text x="761" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#2a3152" font-family="Nunito,sans-serif" letter-spacing="1">VINHO DO PORTO</text>';
+      function ay(x){var t=(x-300)/320;return (1-t)*(1-t)*134+2*t*(1-t)*-46+t*t*134}
+      function ay2(x){var t=(x-312)/296;return (1-t)*(1-t)*134+2*t*(1-t)*-26+t*t*134}
+      o+='<path d="M300 134 Q460 -46 620 134" fill="none" stroke="'+IR+'" stroke-width="6"/><path d="M312 134 Q460 -26 608 134" fill="none" stroke="'+IR+'" stroke-width="4"/>';
+      var zz='';for(k=0;k<=24;k++){t=k/24;if(k%2){x=312+296*t;zz+=(k?' L':'M')+x.toFixed(1)+' '+ay2(x).toFixed(1)}else{x=300+320*t;zz+=(k?' L':'M')+x.toFixed(1)+' '+ay(x).toFixed(1)}}
+      o+='<path d="'+zz+'" fill="none" stroke="'+IR+'" stroke-width="1.8"/>';
+      for(x=344;x<=580;x+=16){y=ay2(x);if(y<108)o+='<path d="M'+x+' '+y.toFixed(1)+' V112" stroke="'+IR+'" stroke-width="2"/>'}
+      o+='<rect x="300" y="110" width="320" height="6" fill="'+IR+'"/>';
+      for(x=322;x<=600;x+=22){y=ay(x);if(y>48)o+='<path d="M'+x+' 42 V'+y.toFixed(1)+'" stroke="'+IR+'" stroke-width="2.5"/>'}
+      o+='<rect x="224" y="35" width="472" height="8" fill="'+IR+'"/>';for(x=228;x<694;x+=12)o+='<path d="M'+x+' 36 l6 6" stroke="#8e93b0" stroke-width="1.2"/>';
+      o+='<rect x="288" y="40" width="18" height="94" fill="#cbbd98" stroke="'+INK+'" stroke-width="2"/><rect x="614" y="40" width="18" height="94" fill="#cbbd98" stroke="'+INK+'" stroke-width="2"/>';
+      o+='<rect y="130" width="900" height="40" fill="#3d6fa6"/><g class="wv">'+waves(146,.6)+waves(160,.4)+'</g>';
+      o+='<g transform="translate(470,142)"><g class="bob">'+rabelo()+'</g></g><g transform="translate(770,150) scale(.75)"><g class="bob" style="animation-delay:.6s">'+rabelo()+'</g></g>';
+      if(!card)o+=plate(16,96,138,'Cais da Ribeira');
+    }
+    if(i===1){ /* COIMBRA : Biblioteca Joanina (bois doré, laque verte, portrait du roi) */
+      o+='<rect width="900" height="170" fill="#2e1a10"/><rect width="900" height="40" fill="#8fb9d4"/><path d="M0 28 Q60 14 120 28 T240 28 T360 28 T480 28 T600 28 T720 28 T840 28 T960 28" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><rect y="34" width="900" height="6" fill="#d4a62a"/>';
+      o+='<rect y="150" width="900" height="20" fill="#efe6d2"/>';for(k=0;k<900;k+=24)o+='<rect x="'+k+'" y="150" width="12" height="10" fill="#6b5a48"/><rect x="'+(k+12)+'" y="160" width="12" height="10" fill="#6b5a48"/>';
+      o+=joanina(8,312,41)+joanina(588,892,57);
+      o+='<path d="M335 150 V82 Q450 -6 565 82 V150Z" fill="url(#g'+u+')"/><circle cx="450" cy="104" r="70" fill="#fff6d0" class="flick"/>';
+      o+='<path d="M392 150 V96 Q450 44 508 96 V150" fill="none" stroke="#d4a62a" stroke-width="9"/>';
+      o+='<rect x="432" y="70" width="36" height="46" fill="#9b1c1c" stroke="#d4a62a" stroke-width="4"/><circle cx="450" cy="86" r="6" fill="#f2d2b0" stroke="'+INK+'" stroke-width="1"/><path d="M440 116 Q450 94 460 116Z" fill="#2a3152"/>';
+      o+='<path d="M335 150 V82 Q450 -6 565 82 V150" fill="none" stroke="#d4a62a" stroke-width="16"/><path d="M327 150 V82 Q450 -22 573 82 V150" fill="none" stroke="'+INK+'" stroke-width="2"/><path d="M343 150 V82 Q450 10 557 82 V150" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+      for(k=0;k<=12;k++){t=k/12;x=(1-t)*(1-t)*335+2*t*(1-t)*450+t*t*565;y=(1-t)*(1-t)*82+2*t*(1-t)*-6+t*t*82;o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.4" fill="#fff3b8"/>'}
+      o+='<rect x="314" y="40" width="16" height="110" fill="#d4a62a" stroke="'+INK+'" stroke-width="2"/><rect x="570" y="40" width="16" height="110" fill="#d4a62a" stroke="'+INK+'" stroke-width="2"/>'+escudo(450,44,1.1);
+      o+='<path d="M396 146 H504 V160 H396Z" fill="#8f5a2e" stroke="#2a160b" stroke-width="2"/><path d="M406 146 Q430 128 450 140 Q470 128 494 146Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+         '<g transform="translate(450,118)"><path d="M-9 8 V0 Q-9 -10 0 -10 Q9 -10 9 0 V8" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="-13" y="6" width="26" height="18" rx="4" fill="#e9c46a" stroke="'+INK+'" stroke-width="2.5"/><circle cx="0" cy="14" r="3" fill="'+INK+'"/></g>';
+      if(!card)o+=plate(16,138,168,'Biblioteca Joanina');
+    }
+    if(i===2){ /* LISBONNE : Alfama, castelo, ponte 25 de Abril, Cristo Rei, tram 28, calçada, arraial */
+      o+='<rect width="900" height="170" fill="url(#g'+u+')"/><circle cx="560" cy="44" r="18" fill="#ffd23f"/>';
+      o+='<rect x="600" y="94" width="306" height="36" fill="#7fb6dc"/><path d="M600 96 Q760 80 906 88 V96Z" fill="#b9c48f" stroke="'+INK+'" stroke-width="1.5"/>';
+      o+='<g stroke="'+INK+'" stroke-width="1.2" fill="#f4efe4"><rect x="876" y="66" width="8" height="22"/><rect x="871" y="58" width="18" height="3"/><rect x="878" y="55" width="4" height="12"/><circle cx="880" cy="53" r="2.4"/></g>';
+      var BR='#c8382c';
+      [690,830].forEach(function(tx){o+='<rect x="'+(tx-6)+'" y="46" width="4" height="84" fill="'+BR+'" stroke="'+INK+'" stroke-width="1"/><rect x="'+(tx+2)+'" y="46" width="4" height="84" fill="'+BR+'" stroke="'+INK+'" stroke-width="1"/><path d="M'+(tx-6)+' 56 H'+(tx+6)+' M'+(tx-6)+' 78 H'+(tx+6)+' M'+(tx-6)+' 104 H'+(tx+6)+'" stroke="'+BR+'" stroke-width="3"/>'});
+      o+='<path d="M600 84 L690 46 Q760 92 830 46 L906 76" fill="none" stroke="'+BR+'" stroke-width="2.4"/>';
+      for(x=700;x<=820;x+=10){t=(x-690)/140;y=(1-t)*(1-t)*46+2*t*(1-t)*92+t*t*46;o+='<path d="M'+x+' '+y.toFixed(1)+' V90" stroke="'+BR+'" stroke-width="1"/>'}
+      o+='<rect x="600" y="89" width="306" height="4" fill="'+BR+'" stroke="'+INK+'" stroke-width="1"/>';
+      o+='<path d="M-10 128 V76 Q140 40 300 60 Q420 70 560 96 L620 128Z" fill="#d6c08e" stroke="'+INK+'" stroke-width="2"/>';
+      o+='<g stroke="'+INK+'" stroke-width="1.8" fill="#e8dcbc"><rect x="110" y="40" width="98" height="16"/><rect x="108" y="40" width="16" height="20"/><rect x="194" y="40" width="16" height="20"/><rect x="150" y="34" width="18" height="24"/>';
+      for(k=112;k<206;k+=8)o+='<rect x="'+k+'" y="36" width="4" height="4"/>';
+      o+='</g><path d="M159 34 V18" stroke="'+INK+'" stroke-width="1.6"/>'+flagPT(160,18,.8);
+      o+=facades(230,600,98,22,20,34,u,true)+facades(-6,622,128,21,30,52,u,true);
+      o+='<rect y="126" width="900" height="30" fill="#bfb7a8"/><line x1="0" y1="127" x2="900" y2="127" stroke="'+INK+'" stroke-width="2.5"/>';
+      for(k=0;k<900;k+=26)o+='<line x1="'+k+'" y1="140" x2="'+k+'" y2="156" stroke="#7a6a52" stroke-width="4"/>';
+      o+='<line x1="0" y1="144" x2="900" y2="144" stroke="#555" stroke-width="3"/><line x1="0" y1="153" x2="900" y2="153" stroke="#555" stroke-width="3"/>';
+      o+='<rect y="156" width="900" height="14" fill="url(#cal'+u+')"/><line x1="0" y1="156" x2="900" y2="156" stroke="'+INK+'" stroke-width="2"/>';
+      o+='<g class="patrol">'+tramG(80,126,1.5)+'</g>';
+      o+='<path d="M0 28 Q450 64 900 28" fill="none" stroke="'+INK+'" stroke-width="1.5"/>';
+      var GC=['#d9383a','#2b59c3','#1f8a5b','#f2c230','#ff7ab8'];
+      for(k=1;k<30;k++){t=k/30;x=900*t;y=(1-t)*(1-t)*28+2*t*(1-t)*64+t*t*28;
+        if(k%5===0)o+='<g transform="translate('+x.toFixed(1)+','+(y+9).toFixed(1)+')"><path d="M-12 0 Q0 -6 10 0 Q0 6 -12 0Z" fill="#b9c7d6" stroke="'+INK+'" stroke-width="1.4"/><path d="M10 0 L16 -5 V5Z" fill="#b9c7d6" stroke="'+INK+'" stroke-width="1.4"/><circle cx="-7" cy="-1" r="1.2" fill="'+INK+'"/></g>';
+        else o+='<path d="M'+(x-7).toFixed(1)+' '+y.toFixed(1)+' L'+(x+7).toFixed(1)+' '+y.toFixed(1)+' L'+x.toFixed(1)+' '+(y+13).toFixed(1)+'Z" fill="'+GC[k%5]+'" stroke="'+INK+'" stroke-width="1"/>';}
+      if(!card)o+=plate(470,100,124,'Rua da Graça',true);
+    }
+    if(i===3){ /* LAGOS : Ponta da Piedade, phare, village blanc aux cheminées, barques */
+      o+='<rect width="900" height="170" fill="url(#g'+u+')"/><circle cx="520" cy="44" r="22" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/>'+
+         '<g class="cl2"><path d="M300 40 q10 -14 26 -6 q14 -12 28 2 q14 0 12 12 H296Z" fill="#fff" opacity=".95"/></g>';
+      o+='<rect y="82" width="900" height="70" fill="#1fa1b8"/><g class="wv">'+waves(100,.75)+waves(118,.55)+'</g>';
+      o+='<path d="M560 112 Q620 80 700 76 Q800 70 906 62 V132 H560Z" fill="#d7b46a" stroke="'+INK+'" stroke-width="2"/>';
+      [[640,100,30,22,'#2b59c3',1],[676,98,26,20,'#f2c230',0],[706,96,32,24,'#2b59c3',1],[748,92,28,20,'#1f8a5b',0],[782,90,34,24,'#f2c230',1],[826,88,30,22,'#2b59c3',0],[862,86,34,24,'#2b59c3',1]].forEach(function(h){o+=maisonAlg(h[0],h[1],h[2],h[3],h[4],h[5])});
+      [[596,126,34,24,'#f2c230',1],[634,126,30,20,'#2b59c3',0],[668,126,36,26,'#2b59c3',1],[710,126,30,22,'#1f8a5b',1],[746,126,34,22,'#f2c230',0],[786,126,36,26,'#2b59c3',1],[828,126,30,20,'#f2c230',0],[862,126,40,24,'#2b59c3',1]].forEach(function(h){o+=maisonAlg(h[0],h[1],h[2],h[3],h[4],h[5])});
+      o+='<path d="M-10 150 V58 Q20 48 60 62 Q100 56 122 76 Q150 86 160 110 Q168 134 200 150Z" fill="#e0a45a" stroke="'+INK+'" stroke-width="2.5"/>'+
+         '<path d="M40 150 V124 Q60 100 84 124 V150Z" fill="#1fa1b8" stroke="'+INK+'" stroke-width="2.5"/>'+
+         '<path d="M-6 84 Q30 78 60 88 Q90 84 120 96 M-6 104 Q20 98 40 108 M100 110 Q120 106 140 118" fill="none" stroke="#b97a35" stroke-width="2.2"/>'+
+         '<path d="M-10 58 Q20 48 60 62 Q100 56 122 76 L118 80 Q98 62 60 68 Q20 54 -10 64Z" fill="#7c9b4b" stroke="'+INK+'" stroke-width="1.8"/>';
+      o+='<g stroke="'+INK+'" stroke-width="1.8"><rect x="34" y="30" width="12" height="26" fill="#fff"/><rect x="31" y="27" width="18" height="3" fill="'+INK+'"/><rect x="35" y="19" width="10" height="8" fill="#ffd23f"/><path d="M34 19 Q40 11 46 19Z" fill="#d9383a"/></g>';
+      o+='<path d="M230 142 L238 90 Q256 66 274 92 L286 142Z" fill="#d8944a" stroke="'+INK+'" stroke-width="2.5"/><path d="M244 112 Q258 108 270 116" fill="none" stroke="#b97a35" stroke-width="2"/>';
+      o+='<path d="M330 142 V98 Q350 74 380 82 Q408 90 410 142 H392 V122 Q376 104 360 122 V142Z" fill="#e0a45a" stroke="'+INK+'" stroke-width="2.5"/><path d="M336 104 Q352 92 372 96" fill="none" stroke="#7c9b4b" stroke-width="4"/>';
+      o+='<g transform="translate(470,120)"><g class="bob">'+barco('#2b59c3')+'</g></g><g transform="translate(548,118) scale(.8)"><g class="bob" style="animation-delay:.7s">'+barco('#d9383a')+'</g></g>';
+      o+='<path d="M0 134 Q300 118 600 130 T900 128 V170 H0Z" fill="#f6dfa5" stroke="'+INK+'" stroke-width="2.5"/>';
+      o+='<path d="M650 104 V146" stroke="'+INK+'" stroke-width="3"/><path d="M618 108 L650 88 L682 108Z" fill="#d8b56a" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>';
+      for(k=620;k<=680;k+=6)o+='<path d="M'+k+' 107 V113" stroke="#a0803a" stroke-width="2"/>';
+      o+='<g fill="#d8b878">'+[0,1,2,3,4,5].map(function(n){return '<ellipse cx="'+(300+n*34)+'" cy="'+(150+(n%2)*8)+'" rx="7" ry="3.5"/>'}).join('')+'</g>';
+      o+='<g class="glide"><path d="M420 40 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><path d="M480 58 q8 -8 16 0 q8 -8 16 0" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/></g>';
+      if(!card)o+='<path d="M780 136 V164" stroke="'+INK+'" stroke-width="3"/><rect x="712" y="116" width="136" height="24" rx="3" fill="#c48a4a" stroke="'+INK+'" stroke-width="2.5"/><text x="780" y="133" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">Ponta da Piedade</text>';
+    }
+
+    if(i===4){ /* PASTELARIA : mur d'azulejos, vitrine de pastéis de nata, cannelle, bica */
+      o+='<rect width="900" height="170" fill="url(#az'+u+')"/><rect width="900" height="170" fill="#fff" opacity=".25"/>';
+      o+='<rect x="290" y="16" width="320" height="46" rx="8" fill="#2b59c3" stroke="'+INK+'" stroke-width="3"/><rect x="298" y="22" width="304" height="34" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><text x="450" y="50" text-anchor="middle" font-size="34" fill="#fff" font-family="Caveat Brush,cursive" letter-spacing="3">PASTELARIA</text>';
+      o+='<rect y="112" width="900" height="58" fill="#8f5a2e" stroke="'+INK+'" stroke-width="2.5"/>';for(k=40;k<900;k+=90)o+='<rect x="'+k+'" y="124" width="60" height="36" rx="4" fill="none" stroke="#6b3f1c" stroke-width="2.5"/>';
+      o+='<rect y="104" width="900" height="10" fill="#f4efe4" stroke="'+INK+'" stroke-width="2.5"/>';
+      o+='<path d="M150 104 V74 Q150 66 160 66 H740 Q750 66 750 74 V104Z" fill="#e6f6ff" fill-opacity=".75" stroke="'+INK+'" stroke-width="2.5"/><path d="M170 72 L210 100 M520 72 L560 100" stroke="#fff" stroke-width="4" opacity=".8"/>';
+      o+='<rect x="162" y="94" width="576" height="6" rx="3" fill="#c8ccd8" stroke="'+INK+'" stroke-width="1.5"/>';
+      for(k=0;k<21;k++)o+=pastel(180+k*27,86,11,true);
+      o+='<g stroke="'+INK+'" stroke-width="2"><path d="M790 104 V84 Q790 76 798 76 H812 Q820 76 820 84 V104Z" fill="#a0522d"/><rect x="792" y="68" width="26" height="8" rx="2" fill="#c8ccd8"/><path d="M830 104 V84 Q830 76 838 76 H852 Q860 76 860 84 V104Z" fill="#fff"/><rect x="832" y="68" width="26" height="8" rx="2" fill="#c8ccd8"/></g>'+
+         '<text x="805" y="96" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">canela</text><text x="845" y="96" text-anchor="middle" font-size="7.5" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">açúcar</text>';
+      o+='<g stroke="'+INK+'" stroke-width="2"><ellipse cx="80" cy="102" rx="30" ry="5" fill="#fff"/><path d="M62 82 H98 V92 Q98 100 80 100 Q62 100 62 92Z" fill="#fff"/><path d="M98 85 Q108 86 98 94" fill="none"/></g><path d="M74 76 q-5 -8 0 -14 M86 76 q-5 -8 0 -14" fill="none" stroke="#9aa3c4" stroke-width="2" stroke-linecap="round" class="flick"/>';
+    }
+    if(card)o+='<text x="22" y="152" font-size="40" font-family="Caveat Brush,cursive" fill="#fff" stroke="'+INK+'" stroke-width="6" paint-order="stroke" transform="rotate(-3 22 152)">Bons baisers de '+CITY[i]+' !</text>';
+    return o+'</svg>';
+  }
+  function postcard(i,small){return '<div class="pc"><span style="display:block" class="pcs-w">'+banner(i,true).replace('<svg ','<svg class="pcs" ')+'</span><span class="stp">'+stamp(i)+'</span></div>'}
+  $$('[data-ban]').forEach(function(d){d.innerHTML=banner(+d.getAttribute('data-ban'),false)});
+
+  /* ====================== LE VOYAGE ENTRE DEUX VILLES ====================== */
+  var FACT=['Porto : des milliers d\'azulejos décorent les murs, les églises et même les gares.','Coimbra : sa célèbre université est l\'une des plus anciennes d\'Europe.','Lisbonne : le tram 28, tout jaune, grimpe dans les ruelles étroites de la ville.','Lagos : au sud, dans l\'Algarve, des falaises dorées plongent dans l\'océan.'];
+  var tripTimer=null;
+  function travel(from,to,cb){
+    var st=[0,1,2,3].map(function(k){return k<=from}),x0=from<0?60:SX[from]+60,x1=SX[to]+4,fin=false;
+    $('#tripsvg').innerHTML=scene('t',st,false,true)+'<g id="trv" style="transform:translateX('+x0+'px);transition:transform 2.6s ease-in-out"><g class="bob">'+tramG(0,233,1.1)+'</g></g>';
+    $('#tripT').textContent='En route pour '+CITY[to]+' !';$('#tripF').textContent=FACT[to];
+    $('#trip').hidden=false;
+    setTimeout(function(){var g=$('#trv');if(g)g.style.transform='translateX('+x1+'px)'},80);
+    function end(){if(fin)return;fin=true;clearTimeout(tripTimer);$('#trip').hidden=true;cb()}
+    tripTimer=setTimeout(end,3500);
+    $('#tripSkip').onclick=end;
+  }
+
+  /* ====================== ÉTAPE 1 · panneaux d'azulejos ====================== */
+  var COL=['#f1f6ff','#2b59c3','#f29d38','#d9383a'];
+  function panelSVG(x,y,ts,fn){
+    var s='';
+    for(var c=0;c<10;c++)for(var r=0;r<10;r++){
+      var t=fn(c,r);
+      var cx=x+c*ts+ts/2,cy=y+r*ts+ts/2,q=ts*.26;
+      s+='<rect x="'+(x+c*ts)+'" y="'+(y+r*ts)+'" width="'+ts+'" height="'+ts+'" fill="'+COL[t]+'" stroke="'+(t?'#fff':'#b4c6ee')+'" stroke-width="'+(t?1.5:1)+'"/><path d="M'+cx+' '+(cy-q)+' L'+(cx+q)+' '+cy+' L'+cx+' '+(cy+q)+' L'+(cx-q)+' '+cy+'Z" fill="'+(t?'#fff':'#cfdcf7')+'" opacity="'+(t?.55:.7)+'"/>';
+    }
+    return s+'<rect x="'+x+'" y="'+y+'" width="'+(ts*10)+'" height="'+(ts*10)+'" fill="none" stroke="'+INK+'" stroke-width="3.5"/>';
+  }
+  var B={U:0,d:0,c:0,ti:0,busy:false};
+  var BT=[
+    {u:0,d:3,c:0,txt:'0,3',h:'0,3 = <b>3 dixièmes</b> : 3 bandes. Aucun carreau seul.'},
+    {u:0,d:0,c:7,txt:'0,07',h:'0,07 = <b>0 dixième</b> et <b>7 centièmes</b> : 7 carreaux seuls, aucune bande.'},
+    {u:0,d:2,c:5,txt:'0,25',h:'0,25 = <b>2 dixièmes</b> et <b>5 centièmes</b> : 2 bandes et 5 carreaux.'},
+    {u:1,d:4,c:0,txt:'1,4',h:'1,4 = <b>1 unité</b> et <b>4 dixièmes</b> : 1 panneau entier et 4 bandes.'},
+    {u:2,d:0,c:5,txt:'2,05',h:'2,05 = <b>2 unités</b>, <b>0 dixième</b>, <b>5 centièmes</b> : 2 panneaux entiers, aucune bande, 5 carreaux.'}
+  ];
+  function fmtB(){var s=''+B.U;if(B.d||B.c)s+=','+B.d+(B.c?B.c:'');return s}
+  function drawB(){
+    var s='';
+    for(var i=0;i<3;i++){
+      s+=panelSVG(20+i*240,10,20,function(c,r){
+        if(i<B.U)return 1; if(i>B.U)return 0;
+        if(c<B.d)return 2; if(c===B.d&&r<B.c)return 3; return 0;
+      });
+    }
+    $('#bfig').innerHTML=s;
+    $('#nU').textContent=B.U;$('#nD').textContent=B.d;$('#nC').textContent=B.c;
+    var n=$('#bnum');n.textContent=fmtB();n.classList.remove('good');
+  }
+  function showTarget(){
+    var t=BT[B.ti];
+    $('#bt1').textContent='Commande n° '+(B.ti+1)+'/'+BT.length;$('#bt2').textContent=t.txt;
+    $('#hb').innerHTML=t.h;$('#hb').hidden=true;
+    B.U=B.d=B.c=0;drawB();
+  }
+  $$('.ctr button').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(B.busy)return;
+      var k=b.getAttribute('data-k'),s=+b.getAttribute('data-s'),m='';
+      if(s>0){
+        if(k==='c'){
+          if(B.c===9){
+            if(B.d===9){if(B.U>=2){say('mb','Il y a déjà 3 panneaux : c\'est le maximum.','no');return}B.c=0;B.d=0;B.U++;m='10 carreaux = 1 bande, et 10 bandes = 1 panneau entier : échange !'}
+            else{B.c=0;B.d++;m='10 carreaux = 1 bande : échange !'}
+          }else B.c++;
+        }
+        if(k==='d'){
+          if(B.d===9){if(B.U>=2){say('mb','Il y a déjà 3 panneaux : c\'est le maximum.','no');return}B.d=0;B.U++;m='10 bandes = 1 panneau entier : échange !'}
+          else B.d++;
+        }
+        if(k==='U'){if(B.U>=2){say('mb','Il y a déjà 3 panneaux : c\'est le maximum.','no');return}B.U++}
+      }else if(B[k]>0)B[k]--;
+      drawB();say('mb',m,m?'ok':'');
+    });
+  });
+  $('#bval').addEventListener('click',function(){
+    if(B.busy)return;
+    var t=BT[B.ti];
+    if(B.U===t.u&&B.d===t.d&&B.c===t.c){
+      $('#bnum').classList.add('good');
+      B.busy=true;
+      if(B.ti<BT.length-1){
+        say('mb',bravo()+' '+t.txt+' est bien colorié.','ok');
+        setTimeout(function(){B.ti++;B.busy=false;say('mb','');showTarget()},1300);
+      }else{
+        say('mb',bravo()+' Les 5 commandes sont livrées.','ok');reveal('ret1');subDone(1,0);
+      }
+    }else{
+      var w=B.U!==t.u?'les panneaux entiers (les unités)':B.d!==t.d?'les bandes (les dixièmes)':'les carreaux seuls (les centièmes)';
+      say('mb','Tu as colorié '+fmtB()+', il faut '+t.txt+'. Regarde '+w+'.','no');
+      if(!$('#hb').hidden===false)$('#hb').hidden=false;
+    }
+  });
+
+
+  function readFig(id,sp){
+    var ts=16,ps=160,gap=26,x=16,y=14,s='',np=sp.U+((sp.d||sp.c)?1:0);
+    for(var i=0;i<np;i++){
+      var full=i<sp.U;
+      s+=panelSVG(x,y,ts,function(c,r){if(full)return 1;if(c<sp.d)return 2;if(c===sp.d&&r<sp.c)return 3;return 0});
+      x+=ps+gap;
+    }
+    if(sp.loose){
+      var rr=rnd(7);
+      for(var j=0;j<sp.loose;j++){var lx=x+(j%4)*34+rr()*12,ly=y+12+Math.floor(j/4)*48+rr()*14,rot=(rr()*50-25).toFixed(0);
+        s+='<rect x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" width="'+ts+'" height="'+ts+'" fill="'+COL[3]+'" stroke="'+INK+'" stroke-width="1.2" transform="rotate('+rot+' '+(lx+8).toFixed(1)+' '+(ly+8).toFixed(1)+')"/>'}
+      x+=150;
+    }
+    var W=x-gap+16,el=$('#'+id);
+    el.setAttribute('viewBox','0 0 '+W+' 188');el.style.maxWidth=Math.round(W*1.25)+'px';
+    el.innerHTML=s;
+  }
+  readFig('rd1a',{U:1,d:3,c:6});readFig('rd1b',{U:2,d:0,c:4});readFig('rd1c',{U:0,d:7,c:0});readFig('rd1d',{U:1,d:0,c:0,loose:12});
+
+  (function(){
+    var s='',T='#2b59c3',y0=22;
+    function lab(x,a,b){return '<text x="'+x+'" y="172" text-anchor="middle" font-size="17" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+a+'</text><text x="'+x+'" y="194" text-anchor="middle" font-size="19" font-weight="800" fill="#d9383a" font-family="Nunito,sans-serif">'+b+'</text>'}
+    function arr(x1,x2){return '<path d="M'+x1+' 82 H'+x2+'" stroke="'+INK+'" stroke-width="3" marker-end="url(#ah)"/><text x="'+((x1+x2)/2)+'" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#8a3fb5" font-family="Nunito,sans-serif">÷ 10</text>'}
+    s+='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="'+INK+'"/></marker></defs>';
+    s+=panelSVG(20,y0,12,function(c,r){return c===9?2:1});
+    s+=arr(152,214);
+    for(var r=0;r<10;r++)s+='<rect x="230" y="'+(y0+r*12)+'" width="12" height="12" fill="'+(r===0?'#d9383a':'#f29d38')+'" stroke="#fff" stroke-width="1.2"/>';
+    s+='<rect x="230" y="'+y0+'" width="12" height="120" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+    s+=arr(258,320);
+    s+='<circle cx="392" cy="82" r="54" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M430 120 L452 142" stroke="'+INK+'" stroke-width="7" stroke-linecap="round"/>';
+    for(var k=0;k<10;k++)s+='<rect x="'+(362+k*6)+'" y="52" width="6" height="60" fill="'+(k===0?'#8a3fb5':'#d9383a')+'" stroke="#fff" stroke-width=".8"/>';
+    s+='<rect x="362" y="52" width="60" height="60" fill="none" stroke="'+INK+'" stroke-width="3"/><text x="392" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#5a6494" font-family="Nunito,sans-serif">loupe</text>';
+    s+=arr(468,530);
+    s+='<circle cx="590" cy="82" r="44" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M621 113 L641 133" stroke="'+INK+'" stroke-width="7" stroke-linecap="round"/><rect x="587" y="52" width="6" height="60" fill="#8a3fb5" stroke="'+INK+'" stroke-width="2"/>';
+    s+=lab(80,'1 panneau','1')+lab(236,'1 bande','0,1')+lab(392,'1 carreau','0,01')+lab(590,'1 éclat','0,001');
+    $('#chainfig').innerHTML=s;
+  })();
+
+  function pastel(x,y,r,on){
+    if(!on)return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f6ecd2" stroke="#c9b48a" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="'+(x-r*.3)+'" cy="'+(y+r*.2)+'" r="'+(r*.1)+'" fill="#d98f2b"/><circle cx="'+(x+r*.25)+'" cy="'+(y-r*.25)+'" r="'+(r*.08)+'" fill="#d98f2b"/>';
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#d98f2b" stroke="'+INK+'" stroke-width="1.6"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.72)+'" fill="#f7cf5a"/>'+
+      '<circle cx="'+(x-r*.25)+'" cy="'+(y-r*.15)+'" r="'+(r*.18)+'" fill="#7a3510"/><circle cx="'+(x+r*.28)+'" cy="'+(y+r*.05)+'" r="'+(r*.14)+'" fill="#7a3510"/><circle cx="'+(x)+'" cy="'+(y+r*.35)+'" r="'+(r*.11)+'" fill="#7a3510"/>';
+  }
+  function boite10(id,n,mode){ /* mode 'mange' : n cases vides (mangés) ; mode 'reste' : n pastéis présents */
+    var s='<rect x="20" y="20" width="360" height="150" rx="12" fill="#fff" stroke="'+INK+'" stroke-width="3"/><rect x="20" y="20" width="360" height="150" rx="12" fill="none" stroke="#2b59c3" stroke-width="2" stroke-dasharray="10 6" transform="translate(0,0)"/>'+
+      '<rect x="120" y="6" width="160" height="26" rx="6" fill="#2b59c3" stroke="'+INK+'" stroke-width="2.5"/><text x="200" y="25" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">PASTÉIS DE NATA</text>';
+    for(var k=0;k<10;k++){var on=mode==='mange'?k>=n:k<n;s+=pastel(66+(k%5)*67,68+Math.floor(k/5)*62,26,on)}
+    $('#'+id).innerHTML=s;
+  }
+  function plateau100(id,n){
+    var s='<rect x="10" y="10" width="248" height="248" rx="16" fill="#d9dde6" stroke="'+INK+'" stroke-width="3"/><rect x="18" y="18" width="232" height="232" rx="10" fill="#eef1f6" stroke="#9aa3c4" stroke-width="1.5"/>';
+    for(var k=0;k<100;k++)s+=pastel(35+(k%10)*22.2,35+Math.floor(k/10)*22.2,9.5,k<n);
+    $('#'+id).innerHTML=s;
+  }
+  boite10('pb1',3,'mange');plateau100('pb2',9);boite10('pb3',6,'reste');
+  chain([
+    {step:'r1a',box:'o1a',opts:['1,63','13,6','1,36','1,306'],ans:2,why:{0:'Tu as inversé : il y a 3 bandes (dixièmes) et 6 carreaux (centièmes).',1:'Il n\'y a qu\'un seul panneau entier : un seul chiffre avant la virgule.',3:'Les carreaux sont des centièmes, pas des millièmes.'}},
+    {step:'r1b',box:'o1b',opts:['2,4','24','2,04','2,004'],ans:2,why:{0:'2,4 voudrait dire 4 bandes. Ici, aucune bande : on met 0 aux dixièmes.',1:'Les carreaux sont après la virgule.',3:'Les carreaux sont des centièmes (2 chiffres après la virgule), pas des millièmes.'}},
+    {step:'r1c',box:'o1c',opts:['0,07','7','0,17','0,7'],ans:3,why:{0:'0,07 = 7 carreaux seuls. Ici ce sont 7 bandes de 10.',1:'Il n\'y a aucun panneau entier : on est entre 0 et 1.',2:'Il n\'y a ni panneau entier, ni carreau seul.'}},
+    {step:'r1d',box:'o1d',opts:['1,012','1,12','1,2','12,1'],ans:1,why:{0:'Les carreaux sont des centièmes : 2 chiffres après la virgule, pas 3.',2:'12 carreaux = 1 bande + 2 carreaux : 1 dixième et 2 centièmes, donc 1,12.',3:'Il n\'y a qu\'un seul panneau entier.'}}
+  ],'m1r','h1r',function(){subDone(1,1)});
+  showTarget();
+
+  /* ====================== ÉTAPE 2 · Coimbra ====================== */
+  var HEAD=['dizaines','unités','','dixièmes','centièmes','millièmes'],
+      PQ=[
+        {n:'15,708',q:[['unités',1],['centièmes',4],['millièmes',5]]},
+        {n:'6,194',q:[['dixièmes',3],['centièmes',4],['millièmes',5]]}
+      ];
+  var pq=0,pj=0;
+  function digitsOf(n){ /* 6 cases : dizaines, unités, virgule, dixièmes, centièmes, millièmes */
+    var p=n.split(','),ent=p[0],dc=p[1];
+    return [ent.length>1?ent.charAt(ent.length-2):'',ent.charAt(ent.length-1),',',dc.charAt(0),dc.charAt(1),dc.charAt(2)];
+  }
+  function drawPV(){
+    var P=PQ[pq],ds=digitsOf(P.n),h='<tr>',r='<tr>';
+    HEAD.forEach(function(t,i){h+='<th class="'+(i===1?'U':i===2?'vir':'')+'">'+t+'</th>'});
+    ds.forEach(function(d,i){
+      if(i===2)r+='<td class="vir">,</td>';
+      else if(d==='')r+='<td class="nil"></td>';
+      else r+='<td class="'+(i===1?'U':'')+'"><button data-i="'+i+'">'+d+'</button></td>';
+    });
+    $('#pv').innerHTML=h+'</tr>'+r+'</tr>';
+    $('#dq').innerHTML='<b>'+P.n+'</b> : touche le chiffre des <b>'+P.q[pj][0]+'</b>.';
+    $$('#pv button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var i=+b.getAttribute('data-i'),td=b.parentNode;
+        if(i===P.q[pj][1]){
+          td.classList.add('good');
+          say('m2a',bravo()+' Le chiffre des '+P.q[pj][0]+' est <b>'+b.textContent+'</b>.','ok');
+          $$('#pv button').forEach(function(x){x.disabled=true});
+          setTimeout(function(){
+            pj++;
+            if(pj>=P.q.length){pq++;pj=0}
+            if(pq>=PQ.length){$('#dq').innerHTML='Tableau complété !';reveal('ret2a');subDone(2,0);return}
+            drawPV();say('m2a','');
+          },1300);
+        }else{
+          td.classList.add('nope');setTimeout(function(){td.classList.remove('nope')},350);
+          say('m2a','Pas ce chiffre-là. Cherche la colonne « '+P.q[pj][0]+' ».','no');
+        }
+      });
+    });
+  }
+  drawPV();
+
+  var W=[0,0,0,0],LK=[
+    {t:'3 unités, 0 dixième, 5 centièmes et 2 millièmes',c:[3,0,5,2]},
+    {t:'8 dixièmes et 4 millièmes',c:[0,8,0,4]},
+    {t:'7 centièmes',c:[0,0,7,0]},
+    {t:'2 unités et 9 millièmes',c:[2,0,0,9]}
+  ],li=0,LN=['unités','dixièmes','centièmes','millièmes'];
+  function drawLock(){
+    var h='';
+    LN.forEach(function(n,i){
+      if(i===1)h+='<div class="vg">,</div>';
+      h+='<div class="wh" data-i="'+i+'"><button data-s="1" aria-label="augmenter">▲</button><b>'+W[i]+'</b><button data-s="-1" aria-label="diminuer">▼</button><span>'+n+'</span></div>';
+    });
+    $('#lock').innerHTML=h;
+    $$('#lock .wh').forEach(function(w){
+      var i=+w.getAttribute('data-i');
+      $$('button',w).forEach(function(b){b.addEventListener('click',function(){W[i]=(W[i]+(+b.getAttribute('data-s'))+10)%10;drawLock()})});
+    });
+  }
+  function showLock(){$('#lt1').textContent='Indice n° '+(li+1)+'/'+LK.length;$('#lt2').textContent=LK[li].t;W=[0,0,0,0];drawLock()}
+  $('#lval').addEventListener('click',function(){
+    var c=LK[li].c,bad=-1;
+    for(var i=0;i<4;i++)if(W[i]!==c[i]){bad=i;break}
+    var mine=W[0]+','+W[1]+W[2]+W[3];
+    if(bad<0){
+      $$('#lock .wh').forEach(function(w){w.classList.add('ok')});
+      if(li<LK.length-1){say('m2b',bravo()+' Code '+mine+' : le cadenas s\'ouvre un peu…','ok');setTimeout(function(){li++;say('m2b','');showLock()},1400)}
+      else{say('m2b',bravo()+' Le cadenas est ouvert : le livre rare est à toi !','ok');subDone(2,1)}
+    }else{
+      var w=$$('#lock .wh')[bad];w.classList.add('bad');setTimeout(function(){w.classList.remove('bad')},350);
+      say('m2b','Ton code : '+mine+'. Vérifie la molette des <b>'+LN[bad]+'</b>.','no');
+    }
+  });
+  showLock();
+
+  chain([
+    {step:'x2a',box:'o2a',opts:['dixième','unité','millième'],ans:0,why:{1:'10 dixièmes font 1 unité. Ici, ce sont des centièmes : on monte d\'un seul rang.',2:'Un millième est encore plus petit qu\'un centième.'}},
+    {step:'x2b',box:'o2b',opts:['dixième','unité','centième'],ans:2,why:{0:'Il faut 10 centièmes pour faire 1 dixième. Ici ce sont des millièmes : on monte d\'un seul rang.',1:'Trop grand : on monte d\'un seul rang à la fois.'}},
+    {step:'x2c',box:'o2c',opts:['1','100','10'],ans:2,why:{0:'1 bande est faite de plusieurs carreaux : combien ?',1:'100 carreaux, c\'est tout le panneau.'}},
+    {step:'x2d',box:'o2d',opts:['3','13','300','30'],ans:3,why:{0:'3 bandes de 10 carreaux, ça fait plus de 3 carreaux !',1:'13 = 10 + 3 : mais il y a 3 bandes de 10.',2:'300 carreaux, ce serait 3 panneaux entiers. Ici : 3 bandes.'}}
+  ],'m2c','h2c',function(){reveal('ret2c');subDone(2,2)});
+
+  /* ====================== ÉTAPE 3 · Lisbonne ====================== */
+  /* ligne graduée : lo (entier), k décimales de l'extrémité gauche ; 10 arrêts d'un rang de plus ; tram à l'arrêt fractionnaire pos */
+  function lineSVG(o){
+    var x0=50,x1=710,y=130,st=(x1-x0)/10,s='<svg class="fig" viewBox="'+((o.tram==null&&o.hl==null)?'0 96 760 96':(o.ticks?'0 24 760 170':'0 24 760 '+(o.hl!=null?196:160)))+'" role="img" aria-label="'+(o.alt||'Droite graduée')+'">';
+    if(o.hl!=null)s+='<rect x="'+(x0+o.hl*st)+'" y="'+(y-24)+'" width="'+st+'" height="'+(86)+'" fill="#fff3a0" stroke="#c8571d" stroke-width="2" stroke-dasharray="6 4" rx="6"/><text x="'+(x0+o.hl*st+st/2)+'" y="'+(y+80)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#c8571d" font-family="Nunito,sans-serif">on zoome ici</text>';
+    s+='<line x1="'+(x0-14)+'" y1="'+y+'" x2="'+(x1+14)+'" y2="'+y+'" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/>';
+    for(var i=0;i<=10;i++){
+      var x=x0+i*st,e=(i===0||i===10);
+      s+='<line x1="'+x+'" y1="'+(y-(e?20:12))+'" x2="'+x+'" y2="'+(y+(e?20:12))+'" stroke="'+INK+'" stroke-width="'+(e?5:3)+'" stroke-linecap="round"/>';
+      if(o.ticks)s+='<text x="'+x+'" y="'+(y+42)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+dec(o.lo*10+i,o.k+1)+'</text>';
+    }
+    s+='<text x="'+x0+'" y="'+(y+46)+'" text-anchor="middle" font-size="22" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif" style="display:'+(o.ticks?'none':'inline')+'">'+dec(o.lo,o.k)+'</text>';
+    s+='<text x="'+x1+'" y="'+(y+46)+'" text-anchor="middle" font-size="22" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif" style="display:'+(o.ticks?'none':'inline')+'">'+dec(o.lo+1,o.k)+'</text>';
+    if(o.tram!=null){var tx=x0+o.tram*st;s+='<g class="slide" style="--dx:'+(-o.tram*st).toFixed(1)+'px"><line x1="'+tx+'" y1="'+(y-34)+'" x2="'+tx+'" y2="'+(y-3)+'" stroke="#c8571d" stroke-width="3" stroke-dasharray="4 3"/><circle cx="'+tx+'" cy="'+y+'" r="7" fill="#c8571d" stroke="'+INK+'" stroke-width="2.5"/>'+tramG(tx,y-62,1.15)+'</g>'}
+    if(o.click){for(var j=0;j<=10;j++)s+='<circle class="hit" data-i="'+j+'" cx="'+(x0+j*st)+'" cy="'+y+'" r="21"/>'}
+    return s+'</svg>';
+  }
+  $('#ln3a').innerHTML=lineSVG({lo:3,k:0,tram:7,alt:'Ligne de 3 à 4, tram au 7e arrêt'});
+  $('#ln3b').innerHTML=lineSVG({lo:0,k:0,tram:4,alt:'Ligne de 0 à 1, tram au 4e arrêt'});
+  $('#ln3c').innerHTML=lineSVG({lo:7,k:0,tram:9,alt:'Ligne de 7 à 8, tram au 9e arrêt'});
+  chain([
+    {step:'l3a',box:'o3a',opts:['3,07','4,7','3,7','3,17'],ans:2,why:{0:'3,07 serait tout près de 3. Ici le tram est au 7e arrêt : 7 dixièmes.',1:'On est entre 3 et 4 : ça commence par 3.',3:'3,17 est au 2e arrêt après 3,1. Compte les arrêts depuis 3.'}},
+    {step:'l3b',box:'o3b',opts:['0,04','0,4','4','1,4'],ans:1,why:{0:'0,04 serait tout près de 0 : un arrêt = 1 dixième, pas 1 centième.',2:'On est entre 0 et 1, pas à 4.',3:'On est entre 0 et 1 : ça commence par 0.'}},
+    {step:'l3c',box:'o3c',opts:['7,09','8,9','7,9','9,7'],ans:2,why:{0:'7,09 serait tout près de 7. Le tram est au 9e arrêt : 9 dixièmes.',1:'La ligne va de 7 à 8 : ça commence par 7.',3:'On est entre 7 et 8.'}}
+  ],'m3a','h3a',function(){subDone(3,0)});
+
+  var PL=[{lo:5,i:6},{lo:2,i:1},{lo:0,i:8}],pi=0;
+  function showPL(){
+    var p=PL[pi];
+    $('#pt1').textContent='Arrêt n° '+(pi+1)+'/'+PL.length;$('#pt2').textContent=dec(p.lo*10+p.i,1);
+    $('#lnp').innerHTML=lineSVG({lo:p.lo,k:0,alt:'Ligne de '+p.lo+' à '+(p.lo+1)+' : touche l\'arrêt demandé',click:true});
+    $$('#lnp .hit').forEach(function(h){
+      h.addEventListener('click',function(){
+        var j=+h.getAttribute('data-i');
+        if(j===p.i){
+          var x=50+j*66;
+          $('#lnp svg').insertAdjacentHTML('beforeend','<g class="slide" style="--dx:-'+(j*66)+'px"><circle cx="'+x+'" cy="130" r="7" fill="#c8571d" stroke="'+INK+'" stroke-width="2.5"/>'+tramG(x,68,1.15)+'</g>');
+          $$('#lnp .hit').forEach(function(z){z.style.pointerEvents='none'});
+          if(pi<PL.length-1){say('m3b',bravo()+' '+dec(p.lo*10+p.i,1)+' est bien le '+p.i+(p.i===1?'er':'e')+' arrêt après '+p.lo+'.','ok');setTimeout(function(){pi++;say('m3b','');showPL()},1500)}
+          else{say('m3b',bravo()+' Le tram est arrivé au terminus !','ok');subDone(3,1)}
+        }else{
+          say('m3b','Tu as touché '+dec(p.lo*10+j,1)+'. Il faut '+dec(p.lo*10+p.i,1)+'. Combien d\'arrêts après '+p.lo+' ?','no');
+        }
+      });
+    });
+  }
+  showPL();
+
+  var ZP=[
+    {lo:4,tram:3.6,q1:'Le tram est entre deux arrêts. <b>Entre quels nombres ?</b>',o1:['4,6 et 4,7','4,3 et 4,4','3,6 et 3,7','4,36 et 4,37'],a1:1,w1:{0:'4,6 est bien plus loin à droite.',2:'Le tram est entre 4 et 5, pas entre 3 et 4.',3:'Les arrêts sont des dixièmes : 4,36 n\'est pas un arrêt de cette ligne.'},zlo:43,q2:'On zoome : chaque arrêt est maintenant un <b>centième</b>. Où est le tram ?',o2:['4,6','4,63','4,36','4,306'],a2:2,w2:{0:'4,6 = 6 dixièmes. Ici on est entre 4,3 et 4,4.',1:'On a inversé 3 et 6 : le tram est après 4,3.',3:'Les arrêts sont des centièmes : 2 chiffres après la virgule.'},ztram:6},
+    {lo:6,tram:.2,q1:'Le tram est entre deux arrêts. <b>Entre quels nombres ?</b>',o1:['6,2 et 6,3','5,9 et 6,0','6,0 et 6,1','6,1 et 6,2'],a1:2,w1:{0:'Le tram est tout près du 6, pas du 6,2.',1:'Le tram est après le 6, pas avant.',3:'Le tram est avant le 1er arrêt (6,1).'},zlo:60,q2:'On zoome : chaque arrêt est maintenant un <b>centième</b>. Où est le tram ?',o2:['6,2','6,002','6,20','6,02'],a2:3,w2:{0:'6,2 = 2 dixièmes. Ici le tram est au 2e arrêt après 6,0 : 2 centièmes.',1:'Les arrêts sont des centièmes, pas des millièmes.',2:'6,20 = 6,2 : c\'est 2 dixièmes, pas 2 centièmes.'},ztram:2}
+  ],zi=0;
+  function showZ(){
+    var z=ZP[zi];
+    $('#znA').innerHTML=lineSVG({lo:z.lo,k:0,tram:z.tram,hl:Math.floor(z.tram),alt:'Ligne de '+z.lo+' à '+(z.lo+1)+', tram entre deux arrêts'});
+    $('#zq1').innerHTML=z.q1;$('#zq2').innerHTML=z.q2;
+    $('#znB').innerHTML=lineSVG({lo:z.zlo,k:1,tram:z.ztram,ticks:true,alt:'Zoom entre '+dec(z.zlo,1)+' et '+dec(z.zlo+1,1)});
+    $('#z3b').hidden=true;
+    choice('o3d',z.o1,z.a1,{msg:'m3c',help:'h3c',why:z.w1,ok:function(){setTimeout(function(){reveal('z3b')},650)}});
+    choice('o3e',z.o2,z.a2,{msg:'m3c',help:'h3c',why:z.w2,ok:function(){
+      if(zi<ZP.length-1){setTimeout(function(){zi++;say('m3c','');showZ()},1500)}
+      else{reveal('ret3');subDone(3,2)}
+    }});
+  }
+  showZ();
+
+  /* ====================== ÉTAPE 4 · Lagos ====================== */
+  var DU=[
+    {a:['João',2080,'2,08'],b:['Mariana',2800,'2,8'],h:'Compare d\'abord les unités : 2 et 2. Puis les dixièmes : 0 et 8.'},
+    {a:['Afonso',3500,'3,5'],b:['Leonor',3450,'3,45'],h:'Écris 3,5 = <b>3,50</b> pour avoir 2 chiffres après la virgule, puis compare les centièmes.'},
+    {a:['Rodrigo',4600,'4,6'],b:['Matilde',4600,'4,60'],h:'Écris 4,6 = 4,60. Les deux nombres sont-ils différents ?'},
+    {a:['Gonçalo',5100,'5,1'],b:['Carolina',5090,'5,09'],h:'Écris 5,1 = <b>5,10</b>. Compare 10 centièmes et 9 centièmes.'},
+    {a:['Tiago',750,'0,75'],b:['Francisca',705,'0,705'],h:'Écris 0,75 = <b>0,750</b> pour avoir 3 chiffres après la virgule.'}
+  ],di=0,ddone=false;
+  function rulerSVG(a,b){
+    var lo=Math.floor(Math.min(a[1],b[1])/1000)*1000,x0=50,W=640,y1=40,y2=96,
+        X=function(v){return x0+(v-lo)/1000*W},s='<svg class="fig" viewBox="0 0 740 200" role="img" aria-label="Les deux sauts sur la règle">';
+    s+='<rect x="'+x0+'" y="14" width="'+W+'" height="110" fill="#fbe9bd" stroke="'+INK+'" stroke-width="2.5" rx="8"/>';
+    [[a,y1,'#2b59c3'],[b,y2,'#d9383a']].forEach(function(r){
+      var x=X(r[0][1]);
+      s+='<rect class="grow" x="'+x0+'" y="'+(r[1]-5)+'" width="'+(x-x0)+'" height="10" rx="5" fill="'+r[2]+'"/><g class="fadein"><circle cx="'+x+'" cy="'+r[1]+'" r="9" fill="#fff" stroke="'+INK+'" stroke-width="3"/><text x="'+(x+16)+'" y="'+(r[1]+6)+'" font-size="19" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+r[0][0]+' · '+r[0][2]+' m</text></g>';
+    });
+    s+='<line x1="'+x0+'" y1="148" x2="'+(x0+W)+'" y2="148" stroke="'+INK+'" stroke-width="4"/>';
+    for(var i=0;i<=10;i++){
+      var x=x0+i*W/10;
+      s+='<line x1="'+x+'" y1="140" x2="'+x+'" y2="156" stroke="'+INK+'" stroke-width="3"/><text x="'+x+'" y="178" text-anchor="middle" font-size="15" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+dec(lo/100+i,1)+'</text>';
+    }
+    return s+'</svg>';
+  }
+  function showDuel(){
+    var d=DU[di];ddone=false;
+    $('#dq4').innerHTML='Duel '+(di+1)+'/'+DU.length+' · <b>qui a sauté le plus loin ?</b>';
+    $('#tgL').innerHTML=d.a[2]+' m<small>'+d.a[0]+'</small>';$('#tgR').innerHTML=d.b[2]+' m<small>'+d.b[0]+'</small>';
+    $('#tgL').className='tag';$('#tgR').className='tag';$('#same').disabled=false;
+    $('#ruler').innerHTML='';$('#h4a').innerHTML=d.h;$('#h4a').hidden=true;say('m4a','');
+    $('#dnext').hidden=true;
+  }
+  function duelAns(which){
+    if(ddone)return;
+    var d=DU[di],ok=false,btn=which==='L'?$('#tgL'):which==='R'?$('#tgR'):null;
+    if(which==='S')ok=d.a[1]===d.b[1];
+    else if(d.a[1]!==d.b[1])ok=which==='L'?d.a[1]>d.b[1]:d.b[1]>d.a[1];
+    if(ok){
+      ddone=true;if(btn)btn.classList.add('good');
+      say('m4a',which==='S'?bravo()+' 4,6 = 4,60 : même saut.':bravo()+' '+(which==='L'?d.a[2]:d.b[2])+' &gt; '+(which==='L'?d.b[2]:d.a[2])+'.','ok');
+      $('#ruler').innerHTML=rulerSVG(d.a,d.b);
+      if(di<DU.length-1)$('#dnext').hidden=false;else{subDone(4,0)}
+    }else{
+      if(btn){btn.classList.add('nope');setTimeout(function(){btn.classList.remove('nope')},350)}
+      say('m4a',which==='S'?'Ces deux nombres ne sont pas égaux. Regarde le coup de pouce.':'Pas celui-là. Compare rang par rang (coup de pouce).','no');
+      $('#h4a').hidden=false;
+    }
+  }
+  $('#tgL').addEventListener('click',function(){duelAns('L')});
+  $('#tgR').addEventListener('click',function(){duelAns('R')});
+  $('#same').addEventListener('click',function(){duelAns('S')});
+  $('#dnext button').addEventListener('click',function(){di++;showDuel()});
+  showDuel();
+
+  var JP=[{n:'Rita',v:3200,t:'3,2'},{n:'Tomás',v:3020,t:'3,02'},{n:'Inês',v:3250,t:'3,25'},{n:'Duarte',v:2950,t:'2,95'},{n:'Beatriz',v:3190,t:'3,19'}],
+      JS=JP.slice().sort(function(a,b){return b.v-a.v}),placed=[];
+  function drawPod(){
+    var by=function(i){return placed[i]?placed[i].n+'<small>'+placed[i].t+' m</small>':''};
+    $('#pod').innerHTML=[['p4',3],['p2',1],['p1',0],['p3',2],['p5',4]].map(function(p){return '<div class="pd '+p[0]+'"><div class="who">'+by(p[1])+'</div><div class="blk">'+(p[1]+1)+'</div></div>'}).join('');
+  }
+  JP.forEach(function(j){
+    var b=document.createElement('button');b.className='tag';b.style.fontSize='clamp(22px,2.6vw,38px)';b.style.minWidth='120px';b.innerHTML=j.t+' m<small>'+j.n+'</small>';
+    b.addEventListener('click',function(){
+      if(b.classList.contains('used'))return;
+      if(j===JS[placed.length]){
+        placed.push(j);b.classList.add('used');drawPod();
+        if(placed.length===JS.length){say('m4b',bravo()+' Classement complet : 3,25 &gt; 3,2 &gt; 3,19 &gt; 3,02 &gt; 2,95.','ok');reveal('ret4');subDone(4,1)}
+        else say('m4b',bravo()+' Et le suivant ?','ok');
+      }else{
+        b.classList.add('nope');setTimeout(function(){b.classList.remove('nope')},350);
+        say('m4b','Il y a un saut plus long que '+j.t+' m. Cherche-le rang par rang.','no');
+      }
+    });
+    $('#jc').appendChild(b);
+  });
+  drawPod();
+
+  chain([
+    {step:'y4a',box:'o4a',opts:['3,02','3,3','3,4','3,25'],ans:3,why:{0:'3,02 = 3,02 est plus petit que 3,20 : il est avant 3,2.',1:'3,3 est la borne de droite, pas « entre ».',2:'3,4 est plus grand que 3,3.'}},
+    {step:'y4b',box:'o4b',opts:['1,05','1,54','1,45','1,6'],ans:2,why:{0:'1,05 est plus petit que 1,4.',1:'1,54 est plus grand que 1,5.',3:'1,6 est plus grand que 1,5.'}},
+    {step:'y4c',box:'o4c',opts:['7,08','7,95','8,5','7,85'],ans:3,why:{0:'7,08 est plus petit que 7,8.',1:'7,95 est plus grand que 7,9.',2:'8,5 est beaucoup plus grand que 7,9.'}}
+  ],'m4c','h4c',function(){subDone(4,2)});
+
+  /* ====================== BONUS ====================== */
+  var bdone=[false,false,false,false];
+  function bd(i){bdone[i]=true;if(bdone.every(Boolean)){bonus=true}}
+  var VF=[
+    {s:'Dans 4,23, le chiffre 2 est le chiffre des <b>centièmes</b>.',v:false,w:'C\'est le chiffre des <b>dixièmes</b> : il est juste après la virgule.'},
+    {s:'0,5 = 0,50',v:true,w:'5 bandes de 10 carreaux = 50 carreaux : 5 dixièmes = 50 centièmes.'},
+    {s:'Dans 12,6, le chiffre des unités est 1.',v:false,w:'Les unités sont juste avant la virgule : c\'est le <b>2</b>. Le 1 est le chiffre des dizaines.'},
+    {s:'3,4 &gt; 3,29',v:true,w:'3,4 = 3,40, et 40 centièmes &gt; 29 centièmes.'},
+    {s:'Un millième est plus grand qu\'un centième.',v:false,w:'1 centième = 10 millièmes : un millième est <b>plus petit</b>.'}
+  ],vfn=0;
+  $('#vf').innerHTML=VF.map(function(r,i){return '<div class="row" id="vr'+i+'"><span class="stmt">'+r.s+'</span><span class="opts"><button class="cb" data-i="'+i+'" data-v="1">Vrai</button><button class="cb" data-i="'+i+'" data-v="0">Faux</button></span><p class="why" id="vw'+i+'" hidden></p></div>'}).join('');
+  $$('#vf .cb').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-i'),r=VF[i],row=$('#vr'+i);
+      if(row.classList.contains('done'))return;
+      if((b.getAttribute('data-v')==='1')===r.v){
+        row.classList.add('done');b.classList.add('ok');$$('.cb',row).forEach(function(x){x.disabled=true});
+        $('#vw'+i).innerHTML=(r.v?'Vrai. ':'Faux. ')+r.w;$('#vw'+i).hidden=false;vfn++;
+        say('m5a',vfn<VF.length?bravo():bravo()+' Le carnet est corrigé.','ok');if(vfn===VF.length)bd(0);
+      }else{b.classList.add('bad');b.disabled=true;say('m5a','Relis la phrase, rang par rang.','no')}
+    });
+  });
+  chain([
+    {step:'e5a',box:'o5a',opts:['4,7','47','4,07','4,007'],ans:2,why:{0:'4,7 = 7 dixièmes. Ici il y a 7 centièmes et aucun dixième : on met 0.',1:'Il y a une virgule : les centièmes sont après.',3:'Les centièmes sont à la 2e place après la virgule, pas à la 3e.'}},
+    {step:'e5b',box:'o5b',opts:['2,53','2,45','2,305','2,35'],ans:3,why:{0:'2,53 est plus grand que 2,4.',1:'2,45 est plus grand que 2,4.',2:'2,305 a 0 centième, et on veut 5 centièmes.'}},
+    {step:'e5c',box:'o5c',opts:['0,92','0,029','9,2','0,902'],ans:3,why:{0:'0,92 : le 2 serait aux centièmes. Il faut 0 centième.',1:'0,029 : le 9 serait aux centièmes. Il faut 9 dixièmes.',2:'Il n\'y a aucune unité : on est entre 0 et 1.'}}
+  ],'m5b',null,function(){bd(1)});
+  chain([
+    {step:'k5a',box:'o5d',opts:['2,69','9,26','9,62','6,92'],ans:2,why:{0:'C\'est le plus petit, pas le plus grand.',1:'9,26 < 9,62 : mets le 6 aux dixièmes.',3:'Mets la plus grande carte avant la virgule.'}},
+    {step:'k5b',box:'o5e',opts:['0,85','5,08','0,58','5,80'],ans:2,why:{0:'0,85 est plus grand que 0,58.',1:'Mets la plus petite carte (0) avant la virgule.',3:'Mets la plus petite carte (0) avant la virgule.'}}
+  ],'m5c',null,function(){bd(2)});
+  chain([
+    {step:'f5a',box:'o5f',opts:[fr(3,100)+' = 0,03',fr(3,10)+' = 0,3',fr(3,10)+' = 0,03',fr(10,3)+' = 0,3'],ans:1,why:{0:'Dans une boîte de 10, chaque pastel est un dixième : on écrit sur 10.',2:fr(3,10)+' = 3 dixièmes = 0,3 (et pas 0,03).',3:'Le nombre du bas est le nombre de parts : 10.'}},
+    {step:'f5b',box:'o5g',opts:['0,9','0,009','0,09','9,100'],ans:2,why:{0:'0,9 = 9 dixièmes. Ici : 9 centièmes.',1:'Sur 100 : centièmes (2 chiffres après la virgule), pas millièmes.',3:'Une fraction plus petite que 1 donne un nombre plus petit que 1.'}},
+    {step:'f5c',box:'o5h',opts:[fr(6,100),fr(1,6),fr(6,10),fr(60,10)],ans:2,why:{0:'6 sur 100 = 0,06.',1:'1 sur 6, ce n\'est pas 0,6.',3:'60 sur 10 = 6, pas 0,6.'}}
+  ],'m5d',null,function(){bd(3)});
+
+  /* ====================== RETOUR : FIN ====================== */
+  var FAV=[['e1','Porto, les azulejos'],['e2','Coimbra, le cadenas'],['e3','Lisbonne, le tram 28'],['e4','Lagos, le concours de saut'],['pastel','Le bonus']];
+  FAV.forEach(function(f){
+    var b=document.createElement('button');b.innerHTML=ico(f[0])+'<b>'+f[1]+'</b>';
+    b.addEventListener('click',function(){$$('#fav button').forEach(function(x){x.classList.toggle('sel',x===b)});say('mfav','Noté : '+f[1].toLowerCase()+' !','ok')});
+    $('#fav').appendChild(b);
+  });
+  function confetti(){
+    var cols=['#ffe45c','#d9383a','#2b59c3','#1f8a5b','#8a3fb5','#ff7ab8'];
+    for(var i=0;i<70;i++){var c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%6];c.style.animationDuration=(2.2+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},6000,c)}
+  }
+  function finish(){
+    var KNOW=[];
+    if(have[0])KNOW.push('Je sais lire et construire un nombre décimal : <b>1 bande = 0,1</b> (un dixième) et <b>1 carreau = 0,01</b> (un centième).');
+    if(have[1])KNOW.push('Je sais que les <b>unités</b> sont juste avant la virgule, puis viennent les <b>dixièmes</b>, <b>centièmes</b> et <b>millièmes</b>. Un rang vide s\'écrit <b>0</b>.');
+    if(have[2])KNOW.push('Je sais placer et lire un nombre sur une <b>droite graduée</b>, et zoomer : 4,36 est entre 4,3 et 4,4.');
+    if(have[3])KNOW.push('Je sais <b>comparer</b> des nombres décimaux, rang par rang : 3,2 &gt; 3,19 car 3,20 &gt; 3,19.');
+    if(bonus)KNOW.push('Je sais passer de '+fr(3,10)+' à 0,3 et corriger des phrases fausses sur les décimaux.');
+    $('#know').innerHTML=KNOW.map(function(k){return '<li>'+k+'</li>'}).join('');
+    $('#r0').hidden=true;$('#r1').hidden=false;
+    $('#rname').innerHTML=nSrv()===4?'Le carnet est complet : 4 tampons'+(bonus?', et tous les souvenirs sont rapportés !':' !'):'Voyage terminé : '+nSrv()+' tampon'+(nSrv()>1?'s':'')+' dans le carnet.';
+    $('#cards').innerHTML=have.map(function(h,i){return h?postcard(i):''}).join('');
+    opened=true;drawScenes();markDone(6);confetti();
+    $$('#know li').forEach(function(li,i){setTimeout(function(){li.classList.add('on')},1200+i*900)});
+  }
+  $('#rbtn').addEventListener('click',function(){
+    if(nSrv()<4){
+      var miss=[];have.forEach(function(h,i){if(!h)miss.push(CITY[i])});
+      say('rmsg','Il manque des tampons : '+miss.join(', ')+'.','no');$('#rforce').hidden=false;return;
+    }
+    finish();
+  });
+  $('#rforce').addEventListener('click',finish);
+
+  /* ====================== DÉMARRAGE ====================== */
+  drawScenes();paint();go(0);
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+</html>

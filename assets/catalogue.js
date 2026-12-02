@@ -97,7 +97,9 @@ window.SITE = {
         { id: "soutien-3-labo", etiquette: "Nombres décimaux", titre: "Séance 3 — Le labo du Pr Virgule",
           resume: "Aide le Pr Virgule à fabriquer sa potion : lis des nombres à virgule, utilise la loupe, dose au millième près et range des fioles pour faire réapparaître Milli le chat.", ajout: "2026-11-25" },
         { id: "soutien-4-pizzeria", etiquette: "Fractions et nombres décimaux", titre: "Séance 4 — La pizzeria du Chef Gino",
-          resume: "Sers les 4 tables de la pizzeria : coupe des pizzas en parts égales, lis des fractions, compose des prix avec des pièces, passe des fractions aux nombres à virgule et compare des prix.", ajout: "2026-12-02" }
+          resume: "Sers les 4 tables de la pizzeria : coupe des pizzas en parts égales, lis des fractions, compose des prix avec des pièces, passe des fractions aux nombres à virgule et compare des prix.", ajout: "2026-12-02" },
+        { id: "soutien-5-portugal", etiquette: "Nombres décimaux et droite graduée", titre: "Séance 5 — Voyage au Portugal",
+          resume: "Traverse le Portugal de Porto à Lagos : colorie des azulejos, ouvre un cadenas au millième près, place le tram 28 sur une droite graduée et départage un concours de saut.", ajout: "2026-12-02" }
       ],
       evaluations: [
         { etiquette: "Chapitres 1 et 2", titre: "Évaluation — Numération & Géométrie",
