@@ -95,7 +95,9 @@ window.SITE = {
         { id: "soutien-2-enquete", etiquette: "Fractions, cercle, décimaux", titre: "Séance 2 — Mission Agence Pi-6",
           resume: "Mène l'enquête : lis des fractions, repère un point par rapport à un cercle, compare des nombres décimaux et trouve qui a volé le diamant.", ajout: "2026-11-18" },
         { id: "soutien-3-labo", etiquette: "Nombres décimaux", titre: "Séance 3 — Le labo du Pr Virgule",
-          resume: "Aide le Pr Virgule à fabriquer sa potion : lis des nombres à virgule, utilise la loupe, dose au millième près et range des fioles pour faire réapparaître Milli le chat.", ajout: "2026-11-25" }
+          resume: "Aide le Pr Virgule à fabriquer sa potion : lis des nombres à virgule, utilise la loupe, dose au millième près et range des fioles pour faire réapparaître Milli le chat.", ajout: "2026-11-25" },
+        { id: "soutien-4-pizzeria", etiquette: "Fractions et nombres décimaux", titre: "Séance 4 — La pizzeria du Chef Gino",
+          resume: "Sers les 4 tables de la pizzeria : coupe des pizzas en parts égales, lis des fractions, compose des prix avec des pièces, passe des fractions aux nombres à virgule et compare des prix.", ajout: "2026-12-02" }
       ],
       evaluations: [
         { etiquette: "Chapitres 1 et 2", titre: "Évaluation — Numération & Géométrie",

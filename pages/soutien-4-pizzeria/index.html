@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soutien · Séance 4 — La pizzeria du Chef Gino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Concept : la pizzeria du Chef Gino, projetée au tableau sur papier de cahier (fractions simples et numération décimale).
+   4 tables à servir (fractions simples, numération décimale, comparaison). Chaque table réussie remplit la salle de clients contents.
+   Mécaniques : la classe choisit la pizza du jour, on coupe et on sert soi-même, on compose la monnaie avec échanges automatiques,
+   des duels de prix, et un bonus de phrases vrai/faux. */
+:root{
+  --paper:#fffdf0; --grid:#d3dcf3; --ink:#1f2a5c; --soft:#5a6494; --hl:#ffe45c; --red:#d9383a; --ok:#1f8a5b; --okbg:#d9f3e6; --badbg:#fde4e3;
+  --i1:#d9383a; --i2:#2b59c3; --i3:#c8571d; --i4:#8a3fb5; --i5:#1f8a5b;
+  --display:'Caveat Brush','Segoe Print','Comic Sans MS',cursive;
+  --body:'Nunito','Trebuchet MS',Verdana,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:auto}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:30px 30px;
+  color:var(--ink); font-family:var(--body); font-weight:700; font-size:clamp(17px,1.55vw,24px); line-height:1.35;
+  padding-block:0; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-block:14px 40px}
+h3{font-family:var(--display);font-weight:400;font-size:1.5em;margin:10px 0 4px}
+
+/* barre du haut : titre, étapes, la salle (4 tables) */
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink)}
+.brand{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,40px);margin:0;line-height:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2.5px solid var(--ink);background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:.85em}
+.tab[aria-current="true"]{background:var(--hl)}
+.tab .tick{display:none;color:var(--ok)}
+.tab.done .tick{display:inline}
+.salle{display:flex;gap:8px;align-items:flex-end}
+.tb{width:58px;text-align:center;font-size:.55em;line-height:1.1}
+.tb svg{width:50px;height:50px;display:block;margin:0 auto 2px;border:2.5px dashed var(--soft);border-radius:12px;background:#f6f6f6;padding:3px}
+.tb svg .on{display:none}
+.tb.on svg{border:2.5px solid var(--ok);background:var(--okbg)}
+.tb.on svg .on{display:inline}
+.tb.on svg .off{display:none}
+.tb span{color:var(--soft)}
+.tb.on span{color:var(--ink)}
+
+/* fenêtre de réussite */
+.win{position:fixed;inset:0;background:rgba(31,42,92,.55);display:grid;place-items:center;z-index:60;padding:16px}
+.win[hidden]{display:none!important}
+.win .box{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:20px 26px;max-width:760px;width:100%;text-align:center;box-shadow:6px 6px 0 var(--ink);animation:pop .6s ease-out}
+.win h3{font-size:clamp(30px,3.6vw,52px);margin:0 0 4px}
+.win .pics{display:flex;gap:22px;justify-content:center;align-items:center;margin:8px 0}
+.win .pics svg{width:150px;height:150px}
+.win .arrow{font-size:2.2em;color:var(--soft)}
+@keyframes pop{0%{opacity:0;transform:translateY(-30px) rotate(-3deg)}60%{opacity:1}100%{transform:none}}
+
+/* écrans */
+.scr{display:none;margin-top:18px}
+.scr.show{display:block}
+.card{background:#fff;border:3px solid var(--c,var(--ink));border-radius:18px;padding:clamp(14px,2vw,26px);box-shadow:5px 5px 0 var(--c,var(--ink))}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:6px}
+.head h2{font-family:var(--display);font-size:clamp(28px,3.2vw,46px);margin:0;color:var(--c);line-height:1.05;font-weight:400}
+.head .ico{width:56px;height:56px;flex:none}
+.but{margin:0 0 10px;font-style:italic;color:var(--soft)}
+.but b{font-style:normal;background:var(--hl);color:var(--ink);padding:0 6px;border-radius:4px}
+.dur{display:none;margin-left:auto;font-size:.7em;color:var(--soft)}
+body.prof .dur{display:block}
+.pr{display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.pr svg{width:70px;height:70px;flex:none}
+.pr p{margin:0;background:#f4f7ff;border:3px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 14px;position:relative}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pill{border:2.5px solid var(--c);background:#fff;color:var(--c);border-radius:999px;padding:4px 16px;font-weight:800}
+.pill[aria-selected="true"]{background:var(--c);color:#fff}
+.sub{display:none}
+.sub.show{display:block}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.cols>*{min-width:0}
+.btn{border:3px solid var(--ink);background:var(--hl);border-radius:12px;padding:8px 18px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn[hidden]{display:none}
+.msg{min-height:1.5em;margin:8px 0 0;font-weight:800}
+.msg.ok{color:var(--ok)}
+.msg.no{color:var(--red)}
+.rule{margin:0 0 10px;padding-left:1.2em}
+.rule li{margin:3px 0}
+.hl{background:var(--hl);padding:0 5px;border-radius:4px}
+.help{margin-top:10px;font-size:.85em;background:#fff8d6;border:2px dashed var(--ink);border-radius:10px;padding:6px 12px}
+.help[hidden]{display:none!important}
+.mini{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:4px 12px;font-size:.8em;font-weight:800;margin-top:8px}
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:3px dashed var(--c)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:2px;line-height:1.05;margin:0 2px}
+.frac i{font-style:normal}
+.frac span.fb{width:100%;height:3px;background:currentColor;border-radius:2px}
+.big{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.15;margin:8px 0}
+.box{border:3px solid var(--c);border-radius:14px;background:#fffbe0;padding:8px 16px;margin:10px 0}
+.box[hidden]{display:none}
+.box b.t{font-family:var(--display);font-weight:400;font-size:1.3em;color:var(--c)}
+.recette{border:3px dashed var(--red);border-radius:14px;background:#fff6f5;padding:10px 16px;margin:10px 0;font-size:1.1em}
+.recette b.t{color:var(--red)}
+.fig{width:100%;height:auto;background:#fff;border-radius:12px;border:2px solid #e2e8fa;touch-action:manipulation}
+
+.todo{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px;margin:4px 0 14px}
+.ti{display:flex;gap:14px;align-items:baseline;margin:5px 0}
+.tg{flex:none;min-width:6.2em;text-align:center;font-size:.68em;letter-spacing:.6px;text-transform:uppercase;font-weight:800;border:2.5px solid var(--ink);border-radius:8px;padding:0 8px}
+.tg.c{background:var(--hl)}
+.tg.o{background:#cfe3ff}
+.tg.t{background:#c9efd9}
+
+/* choix */
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.cb{border:3px solid var(--c);background:#fff;border-radius:12px;padding:6px 18px;min-width:80px;min-height:52px;font-size:1.05em;font-weight:800;box-shadow:3px 3px 0 var(--c)}
+.cb.ok{background:var(--okbg);border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.cb.bad{background:var(--badbg);border-color:var(--red);box-shadow:none;opacity:.6;animation:sh .3s}
+.cb[disabled]{cursor:default}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q{margin:8px 0 2px;font-size:1.12em}
+.q b{background:var(--hl);padding:0 6px;border-radius:4px}
+.step[hidden]{display:none}
+
+/* ticket de commande */
+.ticket{display:inline-block;background:#fffef6;border:3px solid var(--ink);border-radius:6px 6px 14px 14px;padding:6px 18px 8px;margin:6px 0 10px;box-shadow:3px 3px 0 var(--ink);position:relative;transform:rotate(-1deg)}
+.ticket:before{content:"";position:absolute;left:8px;right:8px;top:-9px;height:9px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.25}
+.ticket b.t{font-family:var(--display);font-weight:400;font-size:1.25em;color:var(--red)}
+
+/* pizza du jour */
+.vote{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.vote button{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:6px 12px;min-width:130px;box-shadow:3px 3px 0 var(--ink);text-align:center;font-weight:800;font-size:.9em}
+.vote button svg{width:72px;height:72px;display:block;margin:0 auto 2px}
+.vote button.sel{background:var(--hl)}
+
+/* pizzas et parts */
+.sg{transition:transform 1.1s cubic-bezier(.5,1.25,.5,1)}
+.sg.fade{opacity:0;transition:opacity .6s}
+.gst{cursor:pointer}
+.gst:hover .gbody{filter:drop-shadow(0 0 6px #ffe45c)}
+.gst.served{cursor:default}
+.gst.served:hover .gbody{filter:none}
+.hint{display:none}
+.ready .gst:not(.served) .hint{display:block;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.m-happy{display:none}
+.served .m-happy{display:inline}
+.served .m-wait{display:none}
+.win .pics svg .off{display:none}
+.fl{animation:fl .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+@keyframes fl{to{transform:scaleY(1.15)}}
+.cutbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.cutbar .lab{font-weight:800}
+
+/* tableau de numération */
+.pv{border-collapse:separate;border-spacing:5px;margin:6px 0}
+.pv th{font-size:.62em;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;background:#fff}
+.pv th.U,.pv td.U{background:var(--hl)}
+.pv td{border:3px solid var(--ink);border-radius:8px;background:#fff;font-family:var(--display);font-size:2em;text-align:center;min-width:1.6em;height:1.4em;line-height:1.2}
+.pv td.empty{color:#b0b6cc}
+.pv td.now{animation:pulse 1s ease-in-out infinite alternate;border-color:var(--red)}
+@keyframes pulse{to{background:#fff3c4}}
+.pv th.vir{border:none;background:none;min-width:.4em}
+.pv td.vir{border:none;background:none;min-width:.4em;color:var(--red)}
+.pv td.dots{border:none;background:none;color:var(--red);min-width:1.4em}
+
+/* monnaie */
+.coin{animation:drop .55s ease-out}
+@keyframes drop{0%{transform:translateY(-26px);opacity:0}100%{transform:none;opacity:1}}
+.moncols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.moncols>.mfig{flex:1 1 560px;min-width:0}
+.moncols>.mside{flex:1 1 300px;min-width:0}
+
+/* tri */
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;min-height:64px}
+.cd{border:3px solid var(--ink);background:#fff;border-radius:12px;padding:6px 16px;font-size:1.2em;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.cd.sel{background:var(--hl)}
+.cd.nope{animation:sh .3s;background:var(--badbg)}
+.bins{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.bin{flex:1 1 220px;border:3px dashed var(--i3);border-radius:16px;background:#fff9f2;padding:8px 12px;min-height:130px;cursor:pointer;text-align:center}
+.bin:hover{background:#fff1de}
+.bin h4{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:1.3em;color:var(--i3)}
+.bin small{display:block;color:var(--soft);font-weight:700;font-size:.72em;margin-bottom:6px}
+.bin .chip{display:block;border:2.5px solid var(--ok);background:var(--okbg);border-radius:10px;padding:2px 10px;margin:5px 0;font-size:.85em;text-align:left}
+
+/* final */
+.reveal{text-align:center}
+.know{list-style:none;padding:0;margin:10px auto;max-width:780px;text-align:left}
+.know li{border:3px solid var(--ink);border-radius:12px;background:#fff;margin:8px 0;padding:6px 14px;opacity:.35;transition:opacity .4s}
+.know li.on{opacity:1;background:#f1fbf6;border-color:var(--ok)}
+.fav{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;justify-content:center}
+.fav button{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:8px 14px;min-width:130px;box-shadow:3px 3px 0 var(--ink)}
+.fav button svg{width:50px;height:50px;display:block;margin:0 auto}
+.fav button.sel{background:var(--hl)}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.bounce{animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.coin,.cb.bad,.win .box,.bounce,.hint,.fl,.pv td.now{animation:none!important}.sg{transition:none}}
+
+/* chiffres à toucher, monnaie, prix */
+.digits{display:flex;align-items:flex-end;gap:4px;margin:10px 0;font-family:var(--display);font-size:clamp(54px,7vw,96px);line-height:1}
+.digits button{border:3px solid var(--ink);border-radius:12px;background:#fff;min-width:1.05em;padding:2px 6px;font-family:inherit;font-weight:400;box-shadow:3px 3px 0 var(--ink);line-height:1}
+.digits button.good{background:var(--okbg);border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.digits button.nope{animation:sh .3s;background:var(--badbg)}
+.digits .cm{color:var(--red);padding:0 2px}
+.digits .gap{width:.3em}
+.digits .lbl{display:block;font-family:var(--body);font-size:.16em;font-weight:800;margin-top:2px;min-height:1.2em;color:var(--ok)}
+.pv td.ic{font-family:var(--body);font-size:1em;height:auto;vertical-align:bottom;padding:4px;min-width:4.2em}
+.pv td.ic div{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:8em;margin:0 auto}
+.pv td.pm{border:none;background:none;height:auto;font-family:var(--body);font-size:1em;padding:0}
+.pv td.pm button{border:2.5px solid var(--ink);background:#fff;border-radius:8px;width:2.2em;height:1.9em;font-weight:800;margin:1px;padding:0}
+.pv td.pm button.plus{background:var(--hl)}
+.pv td.vir{border:none;background:none;min-width:.4em;color:var(--red)}
+.duel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0}
+.tag{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:10px 26px;font-family:var(--display);font-size:clamp(34px,4.4vw,64px);box-shadow:4px 4px 0 var(--ink);min-width:160px}
+.tag small{display:block;font-family:var(--body);font-size:.28em;color:var(--soft);font-weight:800}
+.tag.good{background:var(--okbg);border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.tag.nope{animation:sh .3s;background:var(--badbg)}
+.tag.used{opacity:.25;box-shadow:none;cursor:default}
+.rack{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:72px;border:3px solid var(--i4);border-radius:14px;padding:6px 12px;background:#faf5ff;margin-top:8px}
+.rack .sl{min-width:100px;height:52px;border:2.5px dashed var(--i4);border-radius:10px;display:grid;place-items:center;font-size:1.05em}
+.rack .sl.f{border-style:solid;background:#fff}
+.rack .lt{color:var(--i4);font-size:1.1em}
+.vf .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;margin:8px 0;background:#fff}
+.vf .row.done{background:#f1fbf6;border-color:var(--ok)}
+.vf .stmt{flex:1 1 320px}
+.vf .opts{margin:0}
+.vf .why{flex-basis:100%;font-size:.85em;color:var(--ok);margin:0}
+.rdfig{width:100%;max-width:300px;height:auto;background:#fff;border-radius:12px;border:2px solid #e2e8fa;display:block;margin:4px 0}
+</style>
+<body class="">
+<div class="wrap">
+  <header class="bar">
+    <h1 class="brand">La pizzeria du Chef Gino</h1>
+    <nav class="tabs" id="tabs" aria-label="Étapes"></nav>
+    <div class="salle" id="salle" aria-label="Les 4 tables à servir"></div>
+  </header>
+
+  <!-- ACCUEIL -->
+  <section class="scr show" id="s0" style="--c:var(--ink)">
+    <div class="card">
+      <div class="head"><h2>Le Chef Gino a besoin de toi !</h2><span class="dur">0 → 4 min</span></div>
+      <p class="but"><b>Mission :</b> servir les 4 tables de la pizzeria avant la fermeture de la cuisine.</p>
+      <svg class="fig" id="scene" viewBox="0 0 900 330" role="img" aria-label="La pizzeria : le Chef Gino devant son four et 4 tables de clients affamés"></svg>
+      <div class="cols" style="margin-top:12px">
+        <div style="flex:1 1 400px">
+          <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris la date et le titre : <span class="hl">La pizzeria du Chef Gino</span>.</span></div><div class="ti"><span class="tg o">Oral</span><span>1 pizza pour 2 amis : que reçoit chacun ?</span></div></div>
+          <h3>Les règles de la cuisine</h3>
+          <ol class="rule">
+            <li>Chaque table a <span class="hl">une commande</span>.</li>
+            <li>Bonne réponse = les clients <span class="hl">mangent et sourient</span>.</li>
+            <li>On a le droit de se tromper et de demander un <span class="hl">coup de pouce</span>.</li>
+          </ol>
+        </div>
+        <div style="flex:1 1 400px">
+          <h3>La classe choisit la pizza du jour !</h3>
+          <p style="margin:0 0 4px">Levez la main : c'est cette pizza que tout le monde va partager.</p>
+          <div class="vote" id="vote"></div>
+        </div>
+      </div>
+      <div class="ask"><button class="btn" id="go1">Ouvrir la pizzeria →</button></div>
+    </div>
+  </section>
+
+  <!-- TABLE 1 : LES FRACTIONS -->
+  <section class="scr" id="s1" style="--c:var(--i1)">
+    <div class="card">
+      <div class="head"><span class="ico" data-ico="t1"></span><h2>Table 1 · Les parts de pizza</h2><span class="dur">4 → 16 min</span></div>
+      <p class="but"><b>But :</b> comprendre ce que veut dire une fraction : le nombre du bas, c'est le nombre de parts <b>égales</b>.</p>
+      <div class="pr" data-pr="Table 1 ! Des clients veulent partager une pizza. À toi de la couper en parts égales."></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Je coupe et je sers</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Je lis la fraction</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg t">Tableau</span><span>Un élève vient couper puis servir les clients.</span></div><div class="ti"><span class="tg c">Cahier</span><span>Écris : <span class="frac"><i>1</i><span class="fb"></span><i>4</i></span> puis <span class="frac"><i>1</i><span class="fb"></span><i>3</i></span> (une part sur 4, une part sur 3).</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi faut-il des parts <b>égales</b> ?</span></div></div>
+        <div class="ticket"><b class="t" id="cutT">Commande n° 1</b> <span id="cutD"></span></div>
+        <svg class="fig" id="cut" viewBox="0 0 900 405" role="img" aria-label="Une pizza à couper et des clients à servir"></svg>
+        <div class="cutbar" id="cutbar"></div>
+        <div class="msg" id="m1a"></div>
+        <button class="mini" data-help="h1a">Coup de pouce</button>
+        <div class="help" id="h1a" hidden>Il faut <b>autant de parts que de clients</b>, toutes <b>égales</b> : chacun reçoit la même chose.</div>
+        <div class="box" id="ret1a" hidden><b class="t">Je retiens</b><br>Quand on coupe une pizza en <b>4 parts égales</b>, chaque part est <span class="frac"><i>1</i><span class="fb"></span><i>4</i></span> de la pizza.<br>Le nombre du bas dit en <b>combien de parts égales</b> on a coupé.</div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris la fraction de chaque pizza : mangée, restante…</span></div><div class="ti"><span class="tg o">Oral</span><span>Que dit le nombre du haut ? Et celui du bas ?</span></div></div>
+        <div class="step" id="r1a">
+          <svg class="rdfig" id="rd1" viewBox="0 0 300 200" role="img" aria-label="Pizza de 8 parts dont 3 mangées"></svg>
+          <p class="q">Quelle fraction de la pizza a été <b>mangée</b> ? (les parts en pointillés)</p>
+          <div class="opts" id="o1a"></div>
+        </div>
+        <div class="step" id="r1b" hidden>
+          <svg class="rdfig" id="rd2" viewBox="0 0 300 200" role="img" aria-label="Pizza de 4 parts dont 1 mangée"></svg>
+          <p class="q">Quelle fraction de la pizza <b>reste</b> dans le plat ?</p>
+          <div class="opts" id="o1b"></div>
+        </div>
+        <div class="step" id="r1c" hidden>
+          <svg class="rdfig" id="rd3" viewBox="0 0 300 200" role="img" aria-label="Pizza de 5 parts dont 2 mangées"></svg>
+          <p class="q">Quelle fraction de la pizza a été <b>mangée</b> ?</p>
+          <div class="opts" id="o1c"></div>
+        </div>
+        <div class="msg" id="m1b"></div>
+        <button class="mini" data-help="h1b">Coup de pouce</button>
+        <div class="help" id="h1b" hidden>Compte <b>toutes</b> les parts : c'est le nombre du bas. Puis compte celles dont on parle : c'est le nombre du haut.</div>
+        <div class="box" id="ret1b" hidden><b class="t">Je retiens</b><br>En bas : le nombre de parts <b>égales</b> de la pizza entière.<br>En haut : le nombre de parts qu'on <b>prend</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE 2 : LA CAISSE (numération) -->
+  <section class="scr" id="s2" style="--c:var(--i2)">
+    <div class="card">
+      <div class="head"><span class="ico" data-ico="t2"></span><h2>Table 2 · La caisse</h2><span class="dur">16 → 30 min</span></div>
+      <p class="but"><b>But :</b> savoir ce que vaut chaque chiffre d'un prix avec une virgule.</p>
+      <div class="pr" data-pr="Table 2 ! À la caisse, tout est une question de rang : les euros, les dixièmes, les centièmes."></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Où sont les unités ?</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Je lis la monnaie</button>
+        <button class="pill" role="tab" data-s="2" aria-selected="false">3 · Je paie l'addition</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Trace le tableau (dizaines, unités, virgule, dixièmes, centièmes). Écris 25,38 dedans.</span></div><div class="ti"><span class="tg o">Oral</span><span>Où sont toujours les unités ?</span></div></div>
+        <div class="ticket"><b class="t">Addition</b> · 25,38 €</div>
+        <p class="q" id="dq1"></p>
+        <div class="digits" id="dg1"></div>
+        <div class="msg" id="m2a"></div>
+        <div class="box" id="tab2" hidden><b class="t">Dans le tableau</b>
+          <table class="pv" aria-label="25,38 dans le tableau de numération"><tr><th>dizaines</th><th class="U">unités</th><th class="vir"></th><th>dixièmes</th><th>centièmes</th></tr><tr><td>2</td><td class="U">5</td><td class="vir">,</td><td>3</td><td>8</td></tr></table>
+          Les <b>unités</b> sont toujours <span class="hl">juste avant la virgule</span>.
+        </div>
+        <button class="mini" data-help="h2a">Coup de pouce</button>
+        <div class="help" id="h2a" hidden>Pose ton doigt sur la virgule. Le chiffre juste à <b>gauche</b> : les unités. Juste à <b>droite</b> : les dixièmes. Encore après : les centièmes.</div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris le prix de chaque tiroir-caisse.</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi écrit-on un 0 dans le deuxième prix ?</span></div></div>
+        <div class="step" id="c2a">
+          <p class="q">Tiroir A : quel prix ?</p>
+          <svg class="fig" id="shA" viewBox="0 0 760 140" role="img" aria-label="Tiroir A"></svg>
+          <div class="opts" id="o2a"></div>
+        </div>
+        <div class="step" id="c2b" hidden>
+          <p class="q">Tiroir B : quel prix ?</p>
+          <svg class="fig" id="shB" viewBox="0 0 760 140" role="img" aria-label="Tiroir B"></svg>
+          <div class="opts" id="o2b"></div>
+        </div>
+        <div class="msg" id="m2b"></div>
+        <button class="mini" data-help="h2b">Coup de pouce</button>
+        <div class="help" id="h2b" hidden>Pièces de 1 € : <b>unités</b>. Pièces de 10 c : <b>dixièmes</b>. Pièces de 1 c : <b>centièmes</b>. <b>Pas de pièce de 10 c ? On écrit 0.</b></div>
+      </div>
+
+      <div class="sub" data-s="2">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg t">Tableau</span><span>Un élève compose la somme avec les boutons + et −.</span></div><div class="ti"><span class="tg c">Cahier</span><span>Écris : 3,07 = 3 unités, 0 dixième, 7 centièmes.</span></div><div class="ti"><span class="tg o">Oral</span><span>Que se passe-t-il si on met 10 pièces de 1 c ?</span></div></div>
+        <div class="recette"><b class="t">À payer :</b> <b>3,07 €</b>. Utilise les boutons <b>+</b> et <b>−</b>.</div>
+        <table class="pv" id="bld" aria-label="Composer la somme avec les pièces"></table>
+        <p class="q">Ta somme : <b id="bnum">0,00 €</b></p>
+        <div class="ask" style="border:0;margin-top:4px;padding:0"><button class="btn" id="pay">Payer</button></div>
+        <div class="msg" id="m2c"></div>
+        <button class="mini" data-help="h2c">Coup de pouce</button>
+        <div class="help" id="h2c" hidden>3,07 : <b>3</b> pièces de 1 €, <b>0</b> pièce de 10 c, <b>7</b> pièces de 1 c. Si tu mets 10 pièces de 1 c, elles se changent en 1 pièce de 10 c !</div>
+        <div class="box" id="ret2" hidden><b class="t">Je retiens</b><br>Les unités sont <b>juste avant la virgule</b>. Après : les <b>dixièmes</b>, puis les <b>centièmes</b>.<br>10 centièmes = 1 dixième · 10 dixièmes = 1 unité.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE 3 : FRACTIONS DÉCIMALES -->
+  <section class="scr" id="s3" style="--c:var(--i3)">
+    <div class="card">
+      <div class="head"><span class="ico" data-ico="t3"></span><h2>Table 3 · Les prix en fractions</h2><span class="dur">30 → 40 min</span></div>
+      <p class="but"><b>But :</b> passer d'une fraction sur 10 ou sur 100 à un nombre avec une virgule.</p>
+      <div class="pr" data-pr="Table 3 ! Mon comptable écrit les prix avec des fractions. Aide-moi à les écrire avec une virgule !"></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Les pièces</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Les prix du comptable</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris : 1 pièce de 10 c = <span class="frac"><i>1</i><span class="fb"></span><i>10</i></span> € = 0,1 €</span></div><div class="ti"><span class="tg o">Oral</span><span>Combien de pièces de 10 c dans 1 € ? Et de pièces de 1 c ?</span></div></div>
+        <div class="recette"><b class="t">À savoir :</b> 1 € = <b>10</b> pièces de 10 c = <b>100</b> pièces de 1 c.</div>
+        <div class="step" id="f3a">
+          <p class="q">1 pièce de <b>10 c</b>, c'est quelle fraction d'un euro ?</p>
+          <div class="opts" id="o3a"></div>
+        </div>
+        <div class="step" id="f3b" hidden>
+          <p class="q">1 pièce de <b>1 c</b>, c'est quelle fraction d'un euro ?</p>
+          <div class="opts" id="o3b"></div>
+        </div>
+        <div class="msg" id="m3a"></div>
+        <button class="mini" data-help="h3a">Coup de pouce</button>
+        <div class="help" id="h3a" hidden>Il faut <b>10</b> pièces de 10 c pour faire 1 €. Il faut <b>100</b> pièces de 1 c pour faire 1 €.</div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris chaque prix avec une virgule.</span></div><div class="ti"><span class="tg o">Oral</span><span>Sur 10, sur 100 : quel rang après la virgule ?</span></div></div>
+        <div class="step" id="p3a">
+          <div class="recette"><b class="t">Prix 1 :</b> <span id="pa"></span> d'euro</div>
+          <div class="opts" id="o3c"></div>
+        </div>
+        <div class="step" id="p3b" hidden>
+          <div class="recette"><b class="t">Prix 2 :</b> <span id="pb"></span> d'euro</div>
+          <div class="opts" id="o3d"></div>
+        </div>
+        <div class="step" id="p3c" hidden>
+          <div class="recette"><b class="t">Prix 3 :</b> <span id="pc"></span> d'euro</div>
+          <div class="opts" id="o3e"></div>
+        </div>
+        <div class="msg" id="m3b"></div>
+        <button class="mini" data-help="h3b">Coup de pouce</button>
+        <div class="help" id="h3b" hidden>Sur 10 : <b>dixièmes</b> (1<sup>er</sup> chiffre après la virgule). Sur 100 : <b>centièmes</b> (2<sup>e</sup> chiffre). <b>Un rang vide ? On écrit 0.</b></div>
+        <div class="box" id="ret3" hidden><b class="t">Je retiens</b><br><span class="frac"><i>1</i><span class="fb"></span><i>10</i></span> = 0,1 · <span class="frac"><i>1</i><span class="fb"></span><i>100</i></span> = 0,01.<br>2 + <span class="frac"><i>4</i><span class="fb"></span><i>10</i></span> + <span class="frac"><i>5</i><span class="fb"></span><i>100</i></span> = 2,45</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE 4 : COMPARER -->
+  <section class="scr" id="s4" style="--c:var(--i4)">
+    <div class="card">
+      <div class="head"><span class="ico" data-ico="t4"></span><h2>Table 4 · Le client pressé</h2><span class="dur">40 → 48 min</span></div>
+      <p class="but"><b>But :</b> comparer et ranger des prix avec une virgule.</p>
+      <div class="pr" data-pr="Table 4 ! Ce client est pressé et très radin. Il veut toujours le plat le moins cher !"></div>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Les duels</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Ranger le menu</button>
+      </div>
+
+      <div class="sub show" data-s="0">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Pour chaque duel, écris les deux prix avec &lt;, &gt; ou =.</span></div><div class="ti"><span class="tg o">Oral</span><span>Le nombre le plus long est-il toujours le plus grand ?</span></div></div>
+        <p class="q" id="dq4"></p>
+        <div class="duel"><button class="tag" id="tgL"></button><button class="tag" id="tgR"></button><button class="btn alt" id="same">Même prix</button></div>
+        <div class="msg" id="m4a"></div>
+        <button class="mini" data-help="h4a">Coup de pouce</button>
+        <div class="help" id="h4a" hidden></div>
+      </div>
+
+      <div class="sub" data-s="1">
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Range les 4 prix du moins cher au plus cher avec &lt;.</span></div><div class="ti"><span class="tg o">Oral</span><span>Quel est le moins cher ? Comment le sais-tu ?</span></div></div>
+        <p class="q">Touche les prix <b>du moins cher au plus cher</b>.</p>
+        <div class="duel" id="tags"></div>
+        <div class="rack" id="rack"></div>
+        <div class="msg" id="m4b"></div>
+        <button class="mini" data-help="h4b">Coup de pouce</button>
+        <div class="help" id="h4b" hidden>Regarde d'abord les unités : deux prix ont <b>1</b> unité, deux prix ont <b>2</b> unités. Ensuite compare les dixièmes : 1,6 = 1,60 et 2,5 = 2,50.</div>
+        <div class="box" id="ret4" hidden><b class="t">Je retiens</b><br>Pour comparer, on regarde <b>rang par rang</b> : unités, puis dixièmes, puis centièmes.<br>On peut ajouter un 0 à la fin : 2,5 = 2,50. Donc <b>2,5 &gt; 2,35</b>.<br>Un nombre plus long n'est pas forcément plus grand.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BONUS : 3 DÉFIS -->
+  <section class="scr" id="s5" style="--c:var(--i5)">
+    <div class="card">
+      <div class="head"><span class="ico" data-ico="menu"></span><h2>Bonus · Le menu du chef</h2><span class="dur">48 → 60 min · 3 défis, sautables</span></div>
+      <p class="but"><b>But :</b> t'entraîner encore sur les fractions et les nombres avec une virgule.</p>
+      <div class="subnav" role="tablist">
+        <button class="pill" role="tab" data-s="0" aria-selected="true">1 · Les erreurs de Gaston</button>
+        <button class="pill" role="tab" data-s="1" aria-selected="false">2 · Les prix mystères</button>
+        <button class="pill" role="tab" data-s="2" aria-selected="false">3 · Moitiés et quarts</button>
+      </div>
+      <div class="sub show" data-s="0">
+        <div class="pr" data-pr="Mon serveur Gaston a écrit des phrases sur l'ardoise du menu. Certaines sont fausses !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Corrige chaque phrase fausse.</span></div><div class="ti"><span class="tg o">Oral</span><span>Pourquoi est-ce faux ?</span></div></div>
+        <div class="vf" id="vf"></div>
+        <div class="msg" id="m5"></div>
+      </div>
+      <div class="sub" data-s="1">
+        <div class="pr" data-pr="Mon coffre contient des prix secrets. Devine-les avec mes indices !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris chaque prix trouvé avec sa virgule.</span></div><div class="ti"><span class="tg o">Oral</span><span>Quel rang est vide ? Que met-on à sa place ?</span></div></div>
+        <div id="en"></div>
+        <div class="msg" id="m6"></div>
+      </div>
+      <div class="sub" data-s="2">
+        <div class="pr" data-pr="Une pizza, un euro : coupons en moitiés, en quarts et en dixièmes !"></div>
+        <div class="todo" aria-label="Questions"><div class="ti"><span class="tg c">Cahier</span><span>Écris la fraction puis le prix avec une virgule.</span></div><div class="ti"><span class="tg o">Oral</span><span>Combien de quarts dans 1 € ?</span></div></div>
+        <div id="dm"></div>
+        <div class="msg" id="m7"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="scr" id="s6" style="--c:var(--ink)">
+    <div class="card reveal">
+      <div class="head"><h2>La salle est pleine !</h2><span class="dur">47 → 50 min</span></div>
+      <svg class="fig" id="fin" viewBox="0 0 900 330" role="img" aria-label="La pizzeria remplie de clients contents"></svg>
+      <div id="r0">
+        <p class="big">Le restaurant peut-il ouvrir ?</p>
+        <div class="msg" id="rmsg"></div>
+        <button class="btn" id="rbtn">Le Chef Gino ouvre les portes</button>
+      </div>
+      <div id="r1" hidden>
+        <p class="big" id="rname"></p>
+        <h3>Ce que je sais faire maintenant</h3>
+        <ul class="know" id="know"></ul>
+        <h3>Ma table préférée était…</h3>
+        <div class="fav" id="fav"></div>
+        <div class="msg" id="mfav"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="win" id="win" hidden><div class="box"><h3 id="winT"></h3><p id="winS" style="margin:0 0 6px"></p><div class="pics" id="winP"></div><div style="margin-top:8px"><button class="btn" id="winOk">Continuer</button></div></div></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function say(id,txt,cls){var m=$('#'+id);m.innerHTML=txt;m.className='msg'+(cls?' '+cls:'')}
+  function fr(a,b){return '<span class="frac"><i>'+a+'</i><span class="fb"></span><i>'+b+'</i></span>'}
+  var BRAVO=['Bravo !','Exact !','Bien vu !','Oui, c\'est ça !','Parfait !'],bi=0;
+  function bravo(){bi=(bi+1)%BRAVO.length;return BRAVO[bi]}
+  var NS='http://www.w3.org/2000/svg',INK='#1f2a5c';
+  function reveal(id){var e=$('#'+id);if(e)e.hidden=false}
+
+  /* ====================== PIZZAS ====================== */
+  var TOPS={
+    marg:{n:'Margherita',base:'#e8613a'},
+    four:{n:'4 fromages',base:'#ffd36b'},
+    pep:{n:'Pepperoni',base:'#ffc857'}
+  };
+  var PZ='marg';
+  function pt(cx,cy,r,a){return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}
+  function sectorPath(cx,cy,R,a0,a1){
+    if(a1-a0>=2*Math.PI-1e-6)return 'M'+(cx-R)+' '+cy+'a'+R+' '+R+' 0 1 0 '+(2*R)+' 0a'+R+' '+R+' 0 1 0 '+(-2*R)+' 0Z';
+    return 'M'+cx+' '+cy+'L'+pt(cx,cy,R,a0)+'A'+R+' '+R+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+pt(cx,cy,R,a1)+'Z';
+  }
+  function topping(key,x,y,R,i,a){
+    x=x.toFixed(1);y=y.toFixed(1);var k=i%3,deg=(a*180/Math.PI).toFixed(0);
+    if(key==='marg'){
+      if(k===1)return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.11*R).toFixed(1)+'" ry="'+(.06*R).toFixed(1)+'" transform="rotate('+deg+' '+x+' '+y+')" fill="#2f9e55" stroke="#1e6f3a" stroke-width="1.5"/>';
+      return '<circle cx="'+x+'" cy="'+y+'" r="'+((k===0?.15:.1)*R).toFixed(1)+'" fill="#fff8e6" stroke="#e3d2a6" stroke-width="1.5"/>';
+    }
+    if(key==='four'){
+      var col=['#fff4cc','#f29d38','#dfe7f5'][k];
+      return '<circle cx="'+x+'" cy="'+y+'" r="'+(.12*R).toFixed(1)+'" fill="'+col+'" stroke="#c98a3b" stroke-width="1.5"/>'+(k===2?'<circle cx="'+x+'" cy="'+y+'" r="'+(.03*R).toFixed(1)+'" fill="#7a8cc4"/>':'');
+    }
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+(.14*R).toFixed(1)+'" fill="#c8321f" stroke="#8f1f12" stroke-width="1.5"/><circle cx="'+(+x-.04*R).toFixed(1)+'" cy="'+(+y-.03*R).toFixed(1)+'" r="'+(.025*R).toFixed(1)+'" fill="#8f1f12"/>';
+  }
+  /* part j d'une pizza coupée en n (n=1 : pizza entière) */
+  function sliceInner(cx,cy,R,j,n,key){
+    key=key||PZ;var K=TOPS[key],sp=2*Math.PI/n,a0=-Math.PI/2+j*sp,a1=a0+sp;
+    var o='<path d="'+sectorPath(cx,cy,R,a0,a1)+'" fill="'+K.base+'" stroke="#b87333" stroke-width="2.5" stroke-linejoin="round"/>';
+    if(n===1)o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-3.5)+'" fill="none" stroke="#d9a05b" stroke-width="7"/>';
+    else o+='<path d="M'+pt(cx,cy,R-3.5,a0)+'A'+(R-3.5)+' '+(R-3.5)+' 0 '+(sp>Math.PI?1:0)+' 1 '+pt(cx,cy,R-3.5,a1)+'" fill="none" stroke="#d9a05b" stroke-width="7"/>';
+    var pts=n===1?[[.34,.05],[.34,.38],[.34,.72],[.66,.15],[.66,.5],[.66,.85]]:[[.36,.5],[.68,.28],[.68,.72]];
+    pts.forEach(function(p,i){var a=a0+p[1]*sp;o+=topping(key,cx+p[0]*R*Math.cos(a),cy+p[0]*R*Math.sin(a),R,i,a)});
+    return o;
+  }
+  function pizzaIcon(key){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+sliceInner(50,50,45,0,1,key)+'</svg>'}
+  /* crée les parts de chaque pizza dans un calque ; place(k,j) renvoie [x,y,échelle] pour une position de départ */
+  function makePizzas(layer,centers,R,n,start){
+    var out=[];
+    centers.forEach(function(c,k){
+      out[k]=[];
+      for(var j=0;j<n;j++){
+        var g=document.createElementNS(NS,'g'),am=-Math.PI/2+(j+.5)*2*Math.PI/n;
+        g.setAttribute('class','sg');
+        g.innerHTML=sliceInner(c[0],c[1],R,j,n);
+        g._mx=c[0]+.55*R*Math.cos(am);g._my=c[1]+.55*R*Math.sin(am);
+        g.style.transformOrigin=g._mx.toFixed(1)+'px '+g._my.toFixed(1)+'px';
+        if(start){var s=start(k,j);g.style.transform='translate('+(s[0]-g._mx).toFixed(1)+'px,'+(s[1]-g._my).toFixed(1)+'px) scale('+s[2]+')'}
+        layer.appendChild(g);out[k][j]=g;
+      }
+    });
+    return out;
+  }
+  function place(g,tx,ty,s){g.style.transform='translate('+(tx-g._mx).toFixed(1)+'px,'+(ty-g._my).toFixed(1)+'px) scale('+s+')'}
+
+  /* ====================== PERSONNAGES ====================== */
+  var SKIN=['#f3cfae','#e0a97a','#b9764a','#f6d9bf'],SHIRT=['#2b59c3','#1f8a5b','#c8571d','#8a3fb5','#d9383a','#0f7c8c'],HAIR=['#5a3a22','#1b1b2f','#c8571d','#e8c15a'];
+  /* un client : x,y = centre de la tête ; happy = content ; click = cliquable ; hint = bulle « touche ! » */
+  function guest(x,y,i,happy,sc,click,hint){
+    var sk=SKIN[i%4],sh=SHIRT[i%6],hr=HAIR[(i+1)%4],v=i%4;
+    var o='<g class="'+(click?'gst':'gx')+(happy?' served':'')+'" data-i="'+i+'" transform="translate('+x+','+y+') scale('+sc+')"><g class="gbody">'+
+      '<path d="M-36 64 Q-36 26 0 26 Q36 26 36 64Z" fill="'+sh+'" stroke="'+INK+'" stroke-width="3"/>'+
+      '<circle cx="0" cy="0" r="24" fill="'+sk+'" stroke="'+INK+'" stroke-width="3"/>';
+    if(v===0)o+='<path d="M-24 -4 Q-24 -29 0 -29 Q24 -29 24 -4 Q14 -17 0 -17 Q-14 -17 -24 -4Z" fill="'+hr+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    if(v===1)o+='<path d="M-24 -2 Q-26 -30 0 -30 Q26 -30 24 -2 Q12 -20 0 -18 Q-12 -20 -24 -2Z" fill="'+hr+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    if(v===2)o+='<path d="M-25 -6 Q-24 -32 0 -32 Q24 -32 25 -6Z" fill="#d9383a" stroke="'+INK+'" stroke-width="2.5"/><path d="M-4 -8 L30 -8 L30 -3 L-4 -3Z" fill="#a82626" stroke="'+INK+'" stroke-width="2"/>';
+    if(v===3)o+='<path d="M-24 -2 Q-26 -30 0 -30 Q26 -30 24 -2 Q22 -18 0 -18 Q-22 -18 -24 -2Z" fill="'+hr+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="-26" cy="8" r="8" fill="'+hr+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="26" cy="8" r="8" fill="'+hr+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    o+='<circle cx="-9" cy="-1" r="3.2" fill="'+INK+'"/><circle cx="9" cy="-1" r="3.2" fill="'+INK+'"/>';
+    if(v===1)o+='<circle cx="-9" cy="-1" r="7.5" fill="none" stroke="'+INK+'" stroke-width="2"/><circle cx="9" cy="-1" r="7.5" fill="none" stroke="'+INK+'" stroke-width="2"/><path d="M-1.5 -1H1.5" stroke="'+INK+'" stroke-width="2"/>';
+    o+='<g class="m-wait"><ellipse cx="0" cy="12" rx="5" ry="6.5" fill="#8a2f2f" stroke="'+INK+'" stroke-width="2"/></g>'+
+       '<g class="m-happy"><path d="M-10 8 Q0 21 10 8Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-16" cy="8" r="4" fill="#ff9db4" opacity=".7"/><circle cx="16" cy="8" r="4" fill="#ff9db4" opacity=".7"/></g>'+
+       '</g>';
+    if(hint)o+='<g class="hint"><rect x="-40" y="-72" width="80" height="26" rx="9" fill="#ffe45c" stroke="'+INK+'" stroke-width="2.5"/><path d="M-6 -46 L0 -36 L6 -46Z" fill="#ffe45c" stroke="'+INK+'" stroke-width="2.5"/><rect x="-5" y="-47" width="10" height="4" fill="#ffe45c"/><text x="0" y="-53" text-anchor="middle" font-size="16" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">touche !</text></g>';
+    return o+'</g>';
+  }
+  function chefInner(){
+    return '<circle cx="50" cy="50" r="48" fill="#fff3b8" stroke="'+INK+'" stroke-width="3"/>'+
+      '<path d="M16 98 Q18 74 50 72 Q82 74 84 98Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<path d="M38 74 L50 90 L62 74Z" fill="#d9383a" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<circle cx="50" cy="53" r="24" fill="#f3cfae" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<rect x="32" y="28" width="36" height="9" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<circle cx="35" cy="22" r="10" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="65" cy="22" r="10" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="50" cy="15" r="13" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<rect x="33" y="27" width="34" height="8" rx="3" fill="#fff"/>'+
+      '<circle cx="41" cy="51" r="3.2" fill="'+INK+'"/><circle cx="59" cy="51" r="3.2" fill="'+INK+'"/>'+
+      '<circle cx="33" cy="60" r="4.5" fill="#ff9db4" opacity=".7"/><circle cx="67" cy="60" r="4.5" fill="#ff9db4" opacity=".7"/>'+
+      '<path d="M35 62 Q43 55 50 62 Q57 55 65 62 Q57 69 50 65 Q43 69 35 62Z" fill="#3a2a22" stroke="'+INK+'" stroke-width="1.8"/>'+
+      '<path d="M43 69 Q50 75 57 69" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/>';
+  }
+  function pr(){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+chefInner()+'</svg>'}
+  $$('[data-pr]').forEach(function(d){d.innerHTML=pr()+'<p>'+d.getAttribute('data-pr')+'</p>'});
+
+  /* ====================== ICÔNES ====================== */
+  var ICO={
+    t1:'<circle cx="25" cy="25" r="21" fill="#e8613a" stroke="'+INK+'" stroke-width="2.5"/><path d="M25 4V46M4 25H46" stroke="'+INK+'" stroke-width="2.5"/><circle cx="15" cy="15" r="4.5" fill="#fff8e6"/><circle cx="35" cy="35" r="4.5" fill="#fff8e6"/><ellipse cx="36" cy="14" rx="5" ry="3" fill="#2f9e55"/>',
+    t2:'<circle cx="25" cy="25" r="21" fill="#f2c230" stroke="'+INK+'" stroke-width="2.5"/><circle cx="25" cy="25" r="15" fill="none" stroke="#b8860b" stroke-width="2"/><text x="25" y="33" text-anchor="middle" font-size="22" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">€</text>',
+    t3:'<circle cx="25" cy="25" r="21" fill="#d9f3e6" stroke="'+INK+'" stroke-width="2.5"/><text x="25" y="23" text-anchor="middle" font-size="17" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">1</text><path d="M14 26H36" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><text x="25" y="42" text-anchor="middle" font-size="17" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">10</text>',
+    t4:'<circle cx="25" cy="25" r="21" fill="#ffd9a8" stroke="'+INK+'" stroke-width="2.5"/><path d="M31 14 L17 25 L31 36" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    menu:'<circle cx="25" cy="27" r="17" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="25" cy="27" r="10" fill="none" stroke="#b0b6cc" stroke-width="2"/><path d="M6 8 V22 M10 8 V22 M14 8 V22 M10 22 V44" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M44 8 Q38 14 40 24 H44 V44" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function ico(k){return '<svg viewBox="0 0 50 50" aria-hidden="true">'+ICO[k]+'</svg>'}
+  $$('[data-ico]').forEach(function(s){s.innerHTML=ico(s.getAttribute('data-ico'))});
+  function tableInner(on){
+    var o='<ellipse cx="25" cy="36" rx="19" ry="7" fill="#d49a52" stroke="'+INK+'" stroke-width="2.5"/><rect x="23" y="42" width="4" height="5" fill="#8a5a2b"/>';
+    o+='<g class="off"><circle cx="15" cy="21" r="7" fill="#d8d8e4" stroke="'+INK+'" stroke-width="2"/><circle cx="35" cy="21" r="7" fill="#d8d8e4" stroke="'+INK+'" stroke-width="2"/><ellipse cx="15" cy="23" rx="1.8" ry="2.4" fill="'+INK+'"/><ellipse cx="35" cy="23" rx="1.8" ry="2.4" fill="'+INK+'"/></g>';
+    o+='<g class="on"><circle cx="15" cy="21" r="7" fill="#f3cfae" stroke="'+INK+'" stroke-width="2"/><circle cx="35" cy="21" r="7" fill="#e0a97a" stroke="'+INK+'" stroke-width="2"/><path d="M11 22 Q15 28 19 22Z M31 22 Q35 28 39 22Z" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><circle cx="25" cy="34" r="6" fill="#e8613a" stroke="#b87333" stroke-width="1.5"/><circle cx="23" cy="33" r="1.7" fill="#fff8e6"/><circle cx="27" cy="35" r="1.7" fill="#fff8e6"/></g>';
+    return o;
+  }
+  function stamp(){return '<svg viewBox="0 0 120 80" style="width:170px;height:110px" aria-hidden="true"><g transform="rotate(-10 60 40)"><rect x="8" y="14" width="104" height="52" rx="10" fill="#fff" stroke="#d9383a" stroke-width="5"/><text x="60" y="51" text-anchor="middle" font-size="30" font-weight="800" fill="#d9383a" font-family="Nunito,sans-serif">SERVI !</text></g></svg>'}
+
+  /* ====================== LA SALLE (barre du haut) ====================== */
+  var have=[false,false,false,false],bonus=false;
+  function nSrv(){return have.filter(Boolean).length}
+  $('#salle').innerHTML=[1,2,3,4].map(function(n,i){return '<div class="tb" id="tb'+i+'"><svg viewBox="0 0 50 50" aria-hidden="true">'+tableInner()+'</svg><span>Table '+n+'</span></div>'}).join('');
+  function paint(){have.forEach(function(h,i){$('#tb'+i).classList.toggle('on',h)})}
+
+  /* ====================== FENÊTRE DE RÉUSSITE ====================== */
+  var winCb=null;
+  function openWin(title,sub,pics,cb){
+    $('#winT').textContent=title;$('#winS').innerHTML=sub;$('#winP').innerHTML=pics;
+    $('#win').hidden=false;winCb=cb||null;$('#winOk').focus();
+  }
+  $('#winOk').addEventListener('click',function(){$('#win').hidden=true;var c=winCb;winCb=null;if(c)c()});
+  var TXT=['Les clients de la table 1 ont chacun leur part égale : tout le monde est content.','Table 2 : l\'addition est payée au centime près.','Table 3 : le comptable a ses prix bien écrits.','Table 4 : le client pressé a trouvé le moins cher.'];
+  function serve(i,next){
+    if(have[i]){if(next)next();return}
+    var left=3-nSrv();
+    openWin('Table '+(i+1)+' servie !','<b>'+TXT[i]+'</b> '+(left?'Encore '+left+' table'+(left>1?'s':'')+' à servir.':'<b>Les 4 tables sont servies !</b>'),
+      '<svg viewBox="0 0 50 50" aria-hidden="true">'+tableInner()+'</svg><span class="arrow">→</span>'+stamp(),next);
+    setTimeout(function(){have[i]=true;markDone(i+1);paint();drawFin(false)},700);
+  }
+
+  /* ====================== NAVIGATION ====================== */
+  var names=['Accueil','1 · Fractions','2 · La caisse','3 · Fractions décimales','4 · Comparer','Bonus','Salle'];
+  var cur=0,LAST=names.length-1;
+  var tabs=$('#tabs');
+  names.forEach(function(n,i){var b=document.createElement('button');b.className='tab';b.innerHTML=n+' <span class="tick">✓</span>';b.addEventListener('click',function(){go(i)});tabs.appendChild(b)});
+  function go(i){cur=i;$$('.scr').forEach(function(s,k){s.classList.toggle('show',k===i)});$$('.tab').forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false')});window.scrollTo(0,0)}
+  function markDone(i){$$('.tab')[i].classList.add('done')}
+  document.addEventListener('keydown',function(e){if(!$('#win').hidden)return;if(e.key==='ArrowRight'&&cur<LAST)go(cur+1);if(e.key==='ArrowLeft'&&cur>0)go(cur-1)});
+  $$('.card').forEach(function(card){
+    var nav=$('.subnav',card);if(!nav)return;
+    $$('.pill',nav).forEach(function(p){p.addEventListener('click',function(){showSub(card,p.getAttribute('data-s'))})});
+  });
+  function showSub(card,s){
+    $$('.pill',card).forEach(function(q){q.setAttribute('aria-selected',q.getAttribute('data-s')===String(s)?'true':'false')});
+    $$('.sub',card).forEach(function(x){x.classList.toggle('show',x.getAttribute('data-s')===String(s))});
+  }
+  function nextSub(n,s){return function(){showSub($('#s'+n+' .card'),s)}}
+  $$('[data-help]').forEach(function(b){b.addEventListener('click',function(){var h=$('#'+b.getAttribute('data-help'));h.hidden=!h.hidden})});
+  $('#go1').addEventListener('click',function(){go(1)});
+  [[1,'Table suivante →'],[2,'Table suivante →'],[3,'Table suivante →'],[4,'Vers le menu du chef (bonus) →'],[5,'Vers la salle →']].forEach(function(p){
+    var n=p[0],d=document.createElement('div');d.className='ask';d.innerHTML='<button class="btn alt">'+p[1]+'</button>';
+    if(n===4)d.innerHTML+=' <button class="btn alt">Aller directement à la salle →</button>';
+    $('#s'+n+' .card').appendChild(d);
+    var bs=$$('button',d);bs[0].addEventListener('click',function(){go(n+1)});
+    if(bs[1])bs[1].addEventListener('click',function(){go(6)});
+  });
+
+  /* ====================== QUESTIONS À CHOIX ====================== */
+  function choice(boxId,opts,ans,cfg){
+    var box=$('#'+boxId),errs=0;box.innerHTML='';
+    opts.forEach(function(o,i){
+      var b=document.createElement('button');b.className='cb';b.innerHTML=o;
+      b.addEventListener('click',function(){
+        if(i===ans){
+          b.classList.add('ok');$$('.cb',box).forEach(function(x){x.disabled=true});
+          if(cfg.msg)say(cfg.msg,cfg.okTxt||bravo(),'ok');
+          if(cfg.ok)cfg.ok();
+        }else{
+          b.classList.add('bad');b.disabled=true;errs++;
+          var t=(cfg.why&&cfg.why[i])?cfg.why[i]:(errs>1?'Pas encore. Regarde le coup de pouce, puis réessaie.':'Presque ! Regarde bien et réessaie.');
+          if(cfg.msg)say(cfg.msg,t,'no');
+          if(errs>=2&&cfg.help){var h=$('#'+cfg.help);if(h)h.hidden=false}
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ====================== DÉCORS ====================== */
+  var TX=[420,555,690,825],HUNGRY=['J\'ai faim !','À manger !','Vite, vite !','Ça sent bon…'];
+  function room(uid,state,open){
+    var o='<defs><pattern id="chk'+uid+'" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#fff"/><rect width="30" height="30" fill="#efb9b0"/><rect x="30" y="30" width="30" height="30" fill="#efb9b0"/></pattern></defs>'+
+      '<rect width="900" height="330" fill="#fff0d6"/>'+
+      '<rect y="250" width="900" height="80" fill="url(#chk'+uid+')"/><line x1="0" y1="250" x2="900" y2="250" stroke="'+INK+'" stroke-width="3"/>';
+    for(var i=0;i<10;i++){var x=i*90;o+='<path d="M'+x+' 0H'+(x+90)+'V40Q'+(x+67)+' 66 '+(x+45)+' 40Q'+(x+22)+' 66 '+x+' 40Z" fill="'+(i%2?'#fff':'#d9383a')+'" stroke="'+INK+'" stroke-width="2.5"/>'}
+    /* four à bois */
+    o+='<rect x="162" y="64" width="40" height="60" fill="#b5532f" stroke="'+INK+'" stroke-width="3.5"/><rect x="28" y="110" width="226" height="152" rx="6" fill="#b5532f" stroke="'+INK+'" stroke-width="4"/>';
+    for(var r=0;r<7;r++){o+='<path d="M30 '+(124+r*20)+'H252" stroke="#8c3b1d" stroke-width="2.5"/>';for(var c=0;c<6;c++){var bx=48+c*40+(r%2?20:0);if(bx<246)o+='<path d="M'+bx+' '+(124+r*20)+'v-14" stroke="#8c3b1d" stroke-width="2.5"/>'}}
+    o+='<path d="M72 262 V196 Q141 128 210 196 V262Z" fill="#3a1f14" stroke="'+INK+'" stroke-width="4"/>'+
+      '<path class="fl" d="M92 262 Q100 226 112 244 Q118 214 132 240 Q142 212 152 240 Q164 222 172 246 Q184 232 190 262Z" fill="#f28c28" stroke="'+INK+'" stroke-width="2.5"/>'+
+      '<path class="fl" style="animation-delay:.25s" d="M112 262 Q122 238 134 252 Q144 232 156 252 Q166 242 170 262Z" fill="#ffe45c"/>';
+    /* menu du jour */
+    o+='<rect x="400" y="66" width="160" height="96" rx="8" fill="#2f5d50" stroke="#8a5a2b" stroke-width="6"/>'+
+      '<text x="480" y="88" text-anchor="middle" font-size="17" fill="#fff" font-family="Caveat Brush,cursive">PIZZA DU JOUR</text>'+
+      '<g>'+sliceInner(480,118,22,0,1)+'</g>'+
+      '<text x="480" y="155" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">'+TOPS[PZ].n+'</text>';
+    /* le chef */
+    o+='<svg x="228" y="146" width="128" height="128" viewBox="0 0 100 100">'+chefInner()+'</svg>';
+    /* tables et clients */
+    TX.forEach(function(tx,t){
+      var ok=state[t];
+      o+=guest(tx-30,224,t*2,ok,.8)+guest(tx+30,224,t*2+1,ok,.8);
+      if(!ok)o+='<g><rect x="'+(tx-56)+'" y="166" width="112" height="28" rx="10" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M'+(tx-6)+' 194 L'+tx+' 203 L'+(tx+6)+' 194Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><rect x="'+(tx-8)+'" y="192" width="16" height="4" fill="#fff"/><text x="'+tx+'" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+HUNGRY[t]+'</text></g>';
+      o+='<ellipse cx="'+tx+'" cy="284" rx="50" ry="14" fill="#d49a52" stroke="'+INK+'" stroke-width="3"/><rect x="'+(tx-6)+'" y="292" width="12" height="30" fill="#8a5a2b" stroke="'+INK+'" stroke-width="2"/><ellipse cx="'+tx+'" cy="323" rx="22" ry="5" fill="#8a5a2b"/>';
+      o+=ok?'<ellipse cx="'+tx+'" cy="282" rx="24" ry="8" fill="#fff" stroke="'+INK+'" stroke-width="2"/>'+sliceInner(tx,281,13,0,1):'<ellipse cx="'+tx+'" cy="283" rx="22" ry="6" fill="#fff" stroke="'+INK+'" stroke-width="2"/>';
+      o+='<circle cx="'+tx+'" cy="306" r="12" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><text x="'+tx+'" y="311" text-anchor="middle" font-size="15" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+(t+1)+'</text>';
+    });
+    if(open)o+='<g transform="translate(40,40) rotate(-6)"><rect x="0" y="0" width="190" height="52" rx="12" fill="#fff" stroke="#1f8a5b" stroke-width="5"/><text x="95" y="38" text-anchor="middle" font-size="34" fill="#1f8a5b" font-family="Caveat Brush,cursive">OUVERT !</text></g>';
+    return o;
+  }
+  function drawScene(){$('#scene').innerHTML=room('a',[false,false,false,false],false)}
+  var opened=false;
+  function drawFin(open){if(open)opened=true;$('#fin').innerHTML=room('b',have,opened)}
+
+  /* ====================== TABLE 1 : COUPER ET SERVIR ====================== */
+  var PH=[{g:4,btn:[2,3,4,5],f:[1,4]},{g:3,btn:[2,3,4,6],f:[1,3]}];
+  var CUT={phase:0,cut:false,served:[],sl:[]};
+  function gx(i){return Math.round(900*(i+1)/(PH[CUT.phase].g+1))}
+  function cutReset(){
+    var P=PH[CUT.phase],g=P.g;
+    CUT.cut=false;CUT.served=[];CUT.sl=[];
+    for(var i=0;i<g;i++)CUT.served.push(false);
+    $('#cutT').textContent='Commande n° '+(CUT.phase+1);
+    $('#cutD').textContent='· 1 pizza pour '+g+' clients';
+    var o='<rect width="900" height="405" fill="#fff7e6"/><rect y="300" width="900" height="105" fill="#f1dcb0"/><line x1="0" y1="300" x2="900" y2="300" stroke="'+INK+'" stroke-width="3"/>';
+    o+='<circle cx="450" cy="100" r="82" fill="#fff" stroke="'+INK+'" stroke-width="3"/>';
+    for(var k=0;k<g;k++){var x=gx(k);o+=guest(x,244,k,false,1.1,true,true)+'<ellipse cx="'+x+'" cy="338" rx="58" ry="22" fill="#fff" stroke="'+INK+'" stroke-width="3"/><text id="pl'+k+'" x="'+x+'" y="394" text-anchor="middle" font-size="26" font-weight="800" fill="#d9383a" font-family="Nunito,sans-serif"></text>'}
+    o+='<g id="cutpz"><g class="whole">'+sliceInner(450,100,72,0,1)+'</g></g>';
+    var s=$('#cut');s.innerHTML=o;s.setAttribute('class','fig');
+    $$('#cut .gst').forEach(function(el,i){el.addEventListener('click',function(){serveGuest(i)})});
+    var bar=$('#cutbar');bar.innerHTML='';
+    P.btn.forEach(function(n){
+      var b=document.createElement('button');b.className='cb';b.textContent='Couper en '+n;
+      b.addEventListener('click',function(){
+        if(CUT.cut)return;
+        if(n===g){
+          CUT.cut=true;b.classList.add('ok');$$('#cutbar .cb').forEach(function(x){x.disabled=true});
+          $$('#cutpz .whole').forEach(function(w){w.remove()});
+          CUT.sl=makePizzas($('#cutpz'),[[450,100]],72,g);
+          $('#cut').setAttribute('class','fig ready');
+          say('m1a','Bien coupé ! 4 parts <b>égales</b> ? Maintenant, <b>touche un client</b> pour le servir.'.replace('4',g),'ok');
+        }else{
+          b.classList.add('bad');b.disabled=true;
+          say('m1a',n<g?'Avec '+n+' parts, des clients n\'auraient rien. Il faut <b>une part par client</b>.':'Avec '+n+' parts, il y aurait trop de parts : chaque client doit recevoir <b>une seule</b> part, toutes égales.','no');
+          if($$('#cutbar .cb.bad').length>=2)reveal('h1a');
+        }
+      });
+      bar.appendChild(b);
+    });
+    say('m1a','','');
+  }
+  function serveGuest(j){
+    if(!CUT.cut||CUT.served[j])return;
+    CUT.served[j]=true;var g=PH[CUT.phase].g;
+    place(CUT.sl[0][j],gx(j),336,.8);
+    $$('#cut .gst')[j].classList.add('served');
+    $('#pl'+j).innerHTML='1/'+g;
+    var n=CUT.served.filter(Boolean).length;
+    if(n<g){say('m1a','Bien ! '+n+' client'+(n>1?'s':'')+' servi'+(n>1?'s':'')+' sur '+g+'.','ok');return}
+    $('#cut').setAttribute('class','fig');
+    if(CUT.phase===0){
+      say('m1a',bravo()+' 4 parts égales : chaque client reçoit '+fr(1,4)+' de la pizza. <button class="btn" id="nc">Commande suivante →</button>','ok');
+      $('#nc').addEventListener('click',function(){CUT.phase=1;cutReset();$('#h1a').hidden=true});
+    }else{
+      say('m1a',bravo()+' 3 parts égales : chaque client reçoit '+fr(1,3)+' de la pizza. <button class="btn" id="nc">Je lis les fractions →</button>','ok');
+      reveal('ret1a');
+      $('#nc').addEventListener('click',nextSub(1,1));
+    }
+  }
+
+  /* ====================== TABLE 1 : LIRE UNE FRACTION ====================== */
+  function rdFig(id,n,e){
+    var o='<circle cx="150" cy="100" r="92" fill="#fff" stroke="'+INK+'" stroke-width="3"/>';
+    for(var j=0;j<n;j++){
+      if(j<e){var sp=2*Math.PI/n,a0=-Math.PI/2+j*sp;o+='<path d="'+sectorPath(150,100,80,a0,a0+sp)+'" fill="#fffdf0" stroke="#7a86b8" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>'}
+      else o+=sliceInner(150,100,80,j,n);
+    }
+    $('#'+id).innerHTML=o;
+  }
+  rdFig('rd1',8,3);rdFig('rd2',4,1);rdFig('rd3',5,2);
+  choice('o1a',[fr(3,8),fr(3,5),fr(5,8)],0,{msg:'m1b',help:'h1b',okTxt:'Bravo ! 8 parts égales en tout, 3 sont mangées : '+fr(3,8)+'.',ok:function(){reveal('r1b')},
+    why:{1:'Le nombre du bas, c\'est <b>toutes</b> les parts de la pizza (8), pas seulement celles qui restent.',2:'5 parts restent : ça, c\'est la fraction qui <b>reste</b>. On demande celle qui est mangée.'}});
+  choice('o1b',[fr(1,4),fr(3,4),fr(3,1)],1,{msg:'m1b',help:'h1b',okTxt:'Exact ! Il reste 3 parts sur 4 : '+fr(3,4)+'.',ok:function(){reveal('r1c')},
+    why:{0:'Ça, c\'est la part <b>mangée</b>. On demande ce qui <b>reste</b>.',2:'Le nombre du bas est le nombre de parts de la pizza : 4, pas 1.'}});
+  choice('o1c',[fr(2,3),fr(2,5),fr(3,5)],1,{msg:'m1b',help:'h1b',okTxt:'Parfait ! 2 parts mangées sur 5 : '+fr(2,5)+'.',
+    ok:function(){reveal('ret1b');setTimeout(function(){serve(0,function(){go(2)})},1600)},
+    why:{0:'Compte toutes les parts de la pizza : 5, pas 3.',2:'3 parts restent : c\'est la fraction qui reste, pas celle qui est mangée.'}});
+
+  /* ====================== TABLE 2 : LA CAISSE ====================== */
+  var RK={'-2':'centièmes','-1':'dixièmes','0':'unités','1':'dizaines','2':'centaines'};
+  function digitPick(boxId,qId,str,asks,msgId,helpId,done){
+    var box=$('#'+boxId),k=0,errs=0,ci=str.indexOf(',');
+    str.split('').forEach(function(ch,i){
+      if(ch===','){var s=document.createElement('span');s.className='cm';s.textContent=',';box.appendChild(s);return}
+      var off=i<ci?ci-1-i:-(i-ci);
+      var b=document.createElement('button');b.innerHTML=ch+'<span class="lbl"></span>';b.setAttribute('aria-label','chiffre '+ch);
+      b.addEventListener('click',function(){
+        if(k>=asks.length||b.classList.contains('good'))return;
+        if(off===asks[k]){
+          b.classList.add('good');$('.lbl',b).textContent=RK[off];errs=0;k++;
+          say(msgId,bravo()+' '+ch+' est le chiffre des '+RK[off]+'.','ok');
+          if(k<asks.length)ask();else{$('#'+qId).innerHTML='Tous les rangs sont trouvés !';if(done)done()}
+        }else{
+          b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');errs++;
+          var t='Non : ce '+ch+' est le chiffre des '+RK[off]+'.';
+          if(asks[k]===0&&off>0)t+=' Les unités ne sont pas tout à gauche : elles sont <b>juste avant la virgule</b>.';
+          say(msgId,t,'no');if(errs>=2&&helpId)reveal(helpId);
+        }
+      });
+      box.appendChild(b);
+    });
+    function ask(){$('#'+qId).innerHTML='Touche le chiffre des <b>'+RK[asks[k]]+'</b>.'}
+    ask();
+  }
+  digitPick('dg1','dq1','25,38',[0,-1,-2,1],'m2a','h2a',function(){reveal('tab2');setTimeout(nextSub(2,1),3000)});
+
+  var KIND=[
+    {col:'#f2c230',edge:'#b8860b',r:17,lab:'1 €',nm:'pièces de 1 €'},
+    {col:'#e0a458',edge:'#9c6a2a',r:14,lab:'10c',nm:'pièces de 10 c'},
+    {col:'#d9825b',edge:'#8f4a2b',r:11,lab:'1c',nm:'pièces de 1 c'}
+  ];
+  function coinSvg(cx,cy,k,sc){
+    var K=KIND[k],r=K.r*(sc||1);
+    return '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+K.col+'" stroke="'+K.edge+'" stroke-width="2.5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(r-3.5).toFixed(1)+'" fill="none" stroke="'+K.edge+'" stroke-width="1" opacity=".6"/><text x="'+cx.toFixed(1)+'" y="'+(cy+r*.3).toFixed(1)+'" text-anchor="middle" font-size="'+(r*.78).toFixed(1)+'" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+K.lab+'</text>';
+  }
+  function shelf(id,cnt){
+    var o='';
+    cnt.forEach(function(n,k){
+      var x0=12+k*250;
+      o+='<rect x="'+x0+'" y="8" width="236" height="124" rx="12" fill="#fff" stroke="'+INK+'" stroke-width="3"/><text x="'+(x0+118)+'" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="'+INK+'" font-family="Nunito,sans-serif">'+KIND[k].nm+'</text>';
+      if(!n)o+='<text x="'+(x0+118)+'" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#b0b6cc" font-family="Nunito,sans-serif">aucune</text>';
+      var r=KIND[k].r*.9,sp=2*r+4,xs=x0+118-(n*sp-4)/2+r;
+      for(var c=0;c<n;c++)o+=coinSvg(xs+c*sp,88,k,.9);
+    });
+    $('#'+id).innerHTML=o;
+  }
+  shelf('shA',[2,4,7]);shelf('shB',[3,0,5]);
+  choice('o2a',['2,47 €','7,42 €','2,74 €'],0,{msg:'m2b',help:'h2b',okTxt:'Bravo ! 2 unités, 4 dixièmes, 7 centièmes : <b>2,47 €</b>.',ok:function(){reveal('c2b')},
+    why:{1:'Les pièces de 1 € sont les unités : il y en a 2, pas 7.',2:'Il y a 4 pièces de 10 c (dixièmes) et 7 pièces de 1 c (centièmes), pas l\'inverse.'}});
+  choice('o2b',['3,5 €','3,05 €','35 €'],1,{msg:'m2b',help:'h2b',okTxt:'Bravo ! Pas de pièce de 10 c : <b>0 dixième</b>. On écrit 3,<b>0</b>5 €.',ok:function(){setTimeout(nextSub(2,2),2200)},
+    why:{0:'3,5 c\'est 3 € et 5 pièces de <b>10 c</b>. Ici, les 5 pièces valent 1 c chacune : il faut écrire le 0 des dixièmes.',2:'Il y a une virgule : les pièces de 1 c sont des centièmes, pas des unités.'}});
+
+  var B=[0,0,0],bErr=0;
+  function bTable(){
+    var o='<tr>'+KIND.map(function(K){return '<th>'+K.nm+'</th>'}).join('')+'</tr><tr>';
+    B.forEach(function(n,k){
+      var s='';for(var c=0;c<n;c++)s+='<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">'+coinSvg(18,18,k,.95)+'</svg>';
+      o+='<td class="ic"><div>'+(s||'<span style="color:#b0b6cc;font-weight:800">0</span>')+'</div></td>';
+    });
+    o+='</tr><tr>';
+    B.forEach(function(n,k){o+='<td class="pm"><button data-k="'+k+'" data-d="-1" aria-label="enlever">−</button><button class="plus" data-k="'+k+'" data-d="1" aria-label="ajouter">+</button></td>'});
+    o+='</tr>';$('#bld').innerHTML=o;
+    var c=B[0]*100+B[1]*10+B[2];
+    $('#bnum').textContent=Math.floor(c/100)+','+('0'+(c%100)).slice(-2)+' €';
+    $$('#bld button').forEach(function(b){b.addEventListener('click',function(){bMove(+b.getAttribute('data-k'),+b.getAttribute('data-d'))})});
+  }
+  function bMove(k,d){
+    if(d<0){if(B[k]>0)B[k]--;say('m2c','','')}
+    else{
+      B[k]++;
+      if(k>0&&B[k]>=10){B[k]=0;B[k-1]++;say('m2c','<b>10 '+KIND[k].nm+' = 1 '+KIND[k-1].nm.replace('pièces','pièce')+'</b> : échange automatique !','ok')}
+      else if(k===0&&B[0]>9){B[0]=9;say('m2c','Inutile d\'aller plus loin : 9 pièces de 1 € suffisent ici.','no')}
+      else say('m2c','','');
+    }
+    bTable();
+  }
+  bTable();
+  $('#pay').addEventListener('click',function(){
+    if(B[0]*100+B[1]*10+B[2]===307){
+      say('m2c',bravo()+' 3 unités, 0 dixième, 7 centièmes : <b>3,07 €</b>.','ok');reveal('ret2');$('#pay').disabled=true;
+      setTimeout(function(){serve(1,function(){go(3)})},1800);return;
+    }
+    bErr++;
+    say('m2c',B[0]!==3?'Regarde les unités : il faut <b>3</b> pièces de 1 €.':(B[1]!==0?'Dans 3,07 il y a <b>0 dixième</b> : aucune pièce de 10 c.':'Les centièmes : il faut <b>7</b> pièces de 1 c.'),'no');
+    if(bErr>=2)reveal('h2c');
+  });
+
+  /* ====================== TABLE 3 : FRACTIONS DÉCIMALES ====================== */
+  choice('o3a',[fr(1,10),fr(1,100),fr(10,1)],0,{msg:'m3a',help:'h3a',okTxt:'Bravo ! 10 pièces font 1 € : une pièce, c\'est '+fr(1,10)+' € = <b>0,1 €</b>.',ok:function(){reveal('f3b')},
+    why:{1:'Il faut 10 pièces de 10 c pour faire 1 €, pas 100.',2:'Une seule pièce, c\'est <b>un petit morceau</b> d\'euro : le 1 va en haut, et 10 en bas.'}});
+  choice('o3b',[fr(1,10),fr(1,100),fr(1,1)],1,{msg:'m3a',help:'h3a',okTxt:'Bravo ! 100 pièces font 1 € : une pièce, c\'est '+fr(1,100)+' € = <b>0,01 €</b>.',ok:function(){setTimeout(nextSub(3,1),2200)},
+    why:{0:'Ça, c\'est la pièce de 10 c. Il faut <b>100</b> pièces de 1 c pour faire 1 €.',2:'1/1, c\'est 1 € en entier !'}});
+  $('#pa').innerHTML=fr(3,10);$('#pb').innerHTML=fr(7,100);$('#pc').innerHTML='2 + '+fr(4,10)+' + '+fr(5,100);
+  choice('o3c',['0,3 €','0,03 €','3,10 €'],0,{msg:'m3b',help:'h3b',okTxt:'Bravo ! Sur 10 : des <b>dixièmes</b>. '+fr(3,10)+' = 0,3.',ok:function(){reveal('p3b')},
+    why:{1:'0,03 ce sont 3 centièmes ('+fr(3,100)+'). Ici c\'est sur 10 : des dixièmes.',2:'On ne garde pas le 10 : 3 dixièmes, c\'est 0,3.'}});
+  choice('o3d',['0,7 €','0,07 €','0,007 €'],1,{msg:'m3b',help:'h3b',okTxt:'Bravo ! Sur 100 : des <b>centièmes</b>, donc le 7 va au 2<sup>e</sup> rang : '+fr(7,100)+' = 0,07.',ok:function(){reveal('p3c')},
+    why:{0:'0,7 ce sont 7 dixièmes ('+fr(7,10)+'). Ici c\'est sur 100 : des centièmes, donc on écrit un 0 avant le 7.',2:'Sur 100, ce sont des centièmes (2<sup>e</sup> rang), pas des millièmes.'}});
+  choice('o3e',['2,45 €','2,9 €','245 €'],0,{msg:'m3b',help:'h3b',okTxt:'Parfait ! 2 unités, 4 dixièmes, 5 centièmes : <b>2,45 €</b>.',
+    ok:function(){reveal('ret3');setTimeout(function(){serve(2,function(){go(4)})},1800)},
+    why:{1:'On n\'additionne pas les chiffres : chacun garde son <b>rang</b> (unités, dixièmes, centièmes).',2:'Les fractions donnent des chiffres <b>après</b> la virgule : 2,45.'}});
+
+  /* ====================== TABLE 4 : COMPARER ====================== */
+  var DU=[
+    {a:'3,4',b:'1,9',ans:1,h:'Regarde d\'abord les <b>unités</b> : 3 est plus grand que 1.',w:'3,4 a 3 unités, 1,9 en a seulement 1 : <b>1,9 &lt; 3,4</b>.'},
+    {a:'1,6',b:'1,62',ans:0,h:'Même unités. Compare les dixièmes (6 et 6), puis les centièmes : 1,6 = 1,60.',w:'1,6 = 1,60 et 60 centièmes &lt; 62 centièmes : <b>1,6 &lt; 1,62</b>.'},
+    {a:'2,5',b:'2,35',ans:1,h:'Même unités. Les dixièmes : 5 ou 3 ? Le nombre le plus long n\'est pas le plus grand !',w:'2,5 a 5 dixièmes, 2,35 en a seulement 3 : <b>2,35 &lt; 2,5</b>.'},
+    {a:'0,8',b:'0,75',ans:1,h:'Compare les dixièmes : 8 ou 7 ? Ajoute un 0 : 0,8 = 0,80.',w:'0,8 = 0,80 et 75 centièmes &lt; 80 centièmes : <b>0,75 &lt; 0,8</b>.'},
+    {a:'3,4',b:'3,40',ans:-1,h:'Ajoute un 0 à la fin de 3,4 : que remarques-tu ?',w:'On peut ajouter un 0 à la fin sans changer le nombre : <b>3,4 = 3,40</b>.'}
+  ];
+  var du=0,duErr=0;
+  function duShow(){
+    var D=DU[du];duErr=0;
+    $('#dq4').innerHTML='Duel '+(du+1)+' sur '+DU.length+' : touche le prix <b>le moins cher</b>, ou « Même prix ».';
+    $('#tgL').innerHTML=D.a+' €';$('#tgR').innerHTML=D.b+' €';
+    ['tgL','tgR','same'].forEach(function(i){var e=$('#'+i);e.className=i==='same'?'btn alt':'tag';e.disabled=false});
+    $('#h4a').innerHTML=D.h;$('#h4a').hidden=true;say('m4a','','');
+  }
+  function duPick(v){
+    var D=DU[du],btn=v===0?$('#tgL'):(v===1?$('#tgR'):$('#same'));
+    if(v===D.ans){
+      if(v>=0)btn.classList.add('good');
+      ['tgL','tgR','same'].forEach(function(i){$('#'+i).disabled=true});
+      say('m4a',bravo()+' '+D.w,'ok');du++;
+      setTimeout(function(){if(du<DU.length)duShow();else{say('m4a','Tous les duels sont gagnés !','ok');setTimeout(nextSub(4,1),1400)}},2600);
+    }else{
+      btn.classList.remove('nope');void btn.offsetWidth;btn.classList.add('nope');duErr++;
+      say('m4a','Pas tout à fait. '+(duErr>=2?D.w:'Regarde rang par rang.'),'no');if(duErr>=2)reveal('h4a');
+    }
+  }
+  $('#tgL').addEventListener('click',function(){duPick(0)});
+  $('#tgR').addEventListener('click',function(){duPick(1)});
+  $('#same').addEventListener('click',function(){duPick(-1)});
+  duShow();
+
+  var RO=['1,6','1,62','2,35','2,5'],rk=0,rkErr=0;
+  (function(){
+    var rack=$('#rack'),tags=$('#tags'),slots=[];
+    for(var i=0;i<4;i++){
+      if(i){var l=document.createElement('span');l.className='lt';l.textContent='<';rack.appendChild(l)}
+      var s=document.createElement('span');s.className='sl';rack.appendChild(s);slots.push(s);
+    }
+    ['2,5','1,62','1,6','2,35'].forEach(function(v){
+      var b=document.createElement('button');b.className='tag';b.innerHTML=v+' €';
+      b.addEventListener('click',function(){
+        if(b.classList.contains('used'))return;
+        if(v===RO[rk]){
+          slots[rk].className='sl f tag';slots[rk].innerHTML=v;b.classList.add('used');b.disabled=true;rk++;rkErr=0;
+          if(rk<4)say('m4b',bravo()+' Et le suivant ?','ok');
+          else{say('m4b',bravo()+' <b>1,6 &lt; 1,62 &lt; 2,35 &lt; 2,5</b>','ok');reveal('ret4');setTimeout(function(){serve(3,function(){go(5)})},2200)}
+        }else{
+          b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');rkErr++;
+          say('m4b','Ce n\'est pas le moins cher des prix restants.','no');if(rkErr>=2)reveal('h4b');
+        }
+      });
+      tags.appendChild(b);
+    });
+  })();
+
+  /* ====================== BONUS : LES ERREURS DE GASTON ====================== */
+  var VF=[
+    ['Dans 47,3, le chiffre des unités est 4.',false,'Les unités sont juste avant la virgule : c\'est le <b>7</b>.'],
+    ['3/10 s\'écrit 0,3.',true,'3 dixièmes = 0,3.'],
+    ['2,35 est plus grand que 2,5.',false,'2,5 = 2,50, et 50 centièmes, c\'est plus que 35 centièmes.'],
+    ['1,6 = 1,60.',true,'On peut ajouter un 0 à la fin sans changer le nombre.'],
+    ['Si je coupe une pizza en 4 parts inégales, chaque part est 1/4.',false,'Pour une fraction, les parts doivent être <b>égales</b>.']
+  ],vfDone=0;
+  VF.forEach(function(v,i){
+    var r=document.createElement('div');r.className='row';
+    r.innerHTML='<div class="stmt q">« '+v[0]+' »</div><div class="opts" id="vf'+i+'"></div><p class="why" id="vfw'+i+'" hidden>'+v[2]+'</p>';
+    $('#vf').appendChild(r);
+    choice('vf'+i,['Vrai','Faux'],v[1]?0:1,{ok:function(){
+      $('#vfw'+i).hidden=false;r.classList.add('done');vfDone++;
+      if(vfDone===VF.length){say('m5','Bravo ! Gaston a retrouvé ses esprits. <button class="btn" id="nb1">Défi suivant →</button>','ok');$('#nb1').addEventListener('click',nextSub(5,1));bonusStep()}
+    }});
+  });
+
+
+  /* ----- bonus : défis 2 et 3 ----- */
+  var bonusN=0;
+  function bonusStep(){bonusN++;if(bonusN>=3){bonus=true;markDone(5);paint()}}
+  function qSeq(box,items,msg,last){
+    var cont=$('#'+box);
+    items.forEach(function(it,i){
+      var d=document.createElement('div');d.className='step';d.id=box+i;if(i)d.hidden=true;
+      d.innerHTML='<p class="q">'+it.q+'</p><div class="opts" id="'+box+'o'+i+'"></div>';
+      cont.appendChild(d);
+      choice(box+'o'+i,it.o,it.a,{msg:msg,okTxt:it.t,why:it.w,ok:function(){
+        if(i<items.length-1)$('#'+box+(i+1)).hidden=false;
+        else{say(msg,items[i].t+' <b>Défi terminé !</b>'+(last?' <button class="btn" id="nb'+box+'">'+last[0]+'</button>':''),'ok');if(last)$('#nb'+box).addEventListener('click',last[1]);bonusStep()}
+      }});
+    });
+  }
+  qSeq('en',[
+    {q:'Indice : <b>3 unités, 4 dixièmes, 0 centième</b>. Quel prix ?',o:['3,40 €','3,04 €','0,34 €'],a:0,t:'Bravo ! 3 unités, 4 dixièmes, 0 centième : <b>3,40 €</b>.',w:{1:'3,04 : ce sont 0 dixième et 4 centièmes. Les dixièmes viennent avant les centièmes.',2:'Les unités sont avant la virgule : 3 unités, donc 3,…'}},
+    {q:'Indice : <b>0 unité, 0 dixième, 9 centièmes</b>. Quel prix ?',o:['0,9 €','0,09 €','9,00 €'],a:1,t:'Exact ! Le 9 est au 2<sup>e</sup> rang après la virgule : <b>0,09 €</b>.',w:{0:'0,9 ce sont 9 dixièmes. Ici, 0 dixième : il faut un 0 avant le 9.',2:'9,00 ce sont 9 unités.'}},
+    {q:'Je suis un prix <b>entre 2,3 € et 2,4 €</b>. Lequel suis-je ?',o:['2,25 €','2,35 €','2,5 €'],a:1,t:'Bien vu ! 2,3 = 2,30 et 2,4 = 2,40 : 2,35 est entre les deux.',w:{0:'2,25 est plus petit que 2,3 (= 2,30).',2:'2,5 = 2,50 est plus grand que 2,4.'}},
+    {q:'J\'ajoute <b>1 centime</b> à 4,09 €. Quel prix ?',o:['4,10 €','4,010 €','5,09 €'],a:0,t:'Parfait ! 10 centièmes = 1 dixième : on échange, et on obtient <b>4,10 €</b>.',w:{1:'On a 9 centièmes + 1 centième = 10 centièmes, soit 1 dixième.',2:'Un centime est un centième : il ne change pas les unités.'}}
+  ],'m6',['Dernier défi →',nextSub(5,2)]);
+  qSeq('dm',[
+    {q:'Une pizza coupée en <b>2 parts égales</b> : une part, c\'est quelle fraction ?',o:[fr(1,2),fr(2,1),fr(1,3)],a:0,t:'Bravo ! 1 part sur 2 : '+fr(1,2)+', la <b>moitié</b>.',w:{1:'Le nombre du bas est le nombre de parts : 2.',2:'Il y a 2 parts, pas 3.'}},
+    {q:'La moitié d\'1 €, c\'est combien de pièces de <b>10 c</b> ?',o:['2 pièces','5 pièces','50 pièces'],a:1,t:'Exact ! 5 pièces de 10 c : '+fr(1,2)+' = '+fr(5,10)+' = <b>0,5 €</b> (soit 0,50 €).',w:{0:'2 pièces de 10 c font 20 c, pas la moitié d\'1 €.',2:'50 pièces de 10 c font 5 €.'}},
+    {q:'Un quart d\'euro ('+fr(1,4)+' €) : combien ça fait avec une virgule ?',o:['0,14 €','0,25 €','0,4 €'],a:1,t:'Bravo ! 4 pièces de 25 c font 1 € : '+fr(1,4)+' € = <b>0,25 €</b>.',w:{0:'1/4 n\'est pas 1/10 + 4/100.',2:'0,4 ce sont 4 dixièmes : 4 pièces de 10 c ne font que 40 c.'}},
+    {q:'Pizza en <b>10 parts égales</b>, on en mange 7. Quelle fraction a été mangée, avec une virgule ?',o:['0,07','0,7','7,10'],a:1,t:'Parfait ! '+fr(7,10)+' = <b>0,7</b> : 7 dixièmes.',w:{0:'0,07 ce sont 7 centièmes. Ici on coupe en 10 : des dixièmes.',2:'On ne garde pas le 10 : 7 dixièmes, c\'est 0,7.'}}
+  ],'m7',null);
+
+  /* ====================== LA PIZZA DU JOUR (vote) ====================== */
+  Object.keys(TOPS).forEach(function(k){
+    var b=document.createElement('button');b.innerHTML=pizzaIcon(k)+TOPS[k].n;
+    b.addEventListener('click',function(){
+      PZ=k;$$('#vote button').forEach(function(x){x.classList.toggle('sel',x===b)});
+      drawScene();CUT.phase=0;cutReset();drawFin(false);
+    });
+    $('#vote').appendChild(b);
+  });
+
+  /* ====================== LA SALLE : FIN ====================== */
+  var FAV=[['t1','Les parts de pizza'],['t2','La caisse'],['t3','Les prix en fractions'],['t4','Le client pressé'],['menu','Le menu du chef (bonus)']];
+  FAV.forEach(function(f){
+    var b=document.createElement('button');b.innerHTML=ico(f[0])+'<b>'+f[1]+'</b>';
+    b.addEventListener('click',function(){$$('#fav button').forEach(function(x){x.classList.toggle('sel',x===b)});say('mfav','Noté : '+f[1].toLowerCase()+' !','ok')});
+    $('#fav').appendChild(b);
+  });
+  function confetti(){
+    var cols=['#ffe45c','#d9383a','#2b59c3','#1f8a5b','#8a3fb5','#ff7ab8'];
+    for(var i=0;i<70;i++){var c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%6];c.style.animationDuration=(2.2+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},6000,c)}
+  }
+  $('#rbtn').addEventListener('click',function(){
+    if(nSrv()<4){
+      var miss=[];have.forEach(function(h,i){if(!h)miss.push('Table '+(i+1))});
+      say('rmsg','Il reste à servir : '+miss.join(', ')+'. Retourne voir ces tables !','no');return;
+    }
+    var KNOW=[
+      'Je sais lire une <b>fraction</b> : en bas, le nombre de parts <b>égales</b> ; en haut, les parts qu\'on prend. Exemple : '+fr(3,8)+'.',
+      'Je sais que les <b>unités</b> sont juste avant la virgule, puis viennent les <b>dixièmes</b> et les <b>centièmes</b>.',
+      'Je sais que '+fr(1,10)+' = 0,1 et '+fr(1,100)+' = 0,01, et que 10 centièmes = 1 dixième.',
+      'Je sais <b>comparer</b> des nombres avec une virgule, rang par rang : 2,5 &gt; 2,35.'
+    ];
+    if(bonus)KNOW.push('Je sais que '+fr(1,2)+' = 0,5 et '+fr(1,4)+' = 0,25, et trouver un prix à partir d\'indices.');
+    $('#know').innerHTML=KNOW.map(function(k){return '<li>'+k+'</li>'}).join('');
+    $('#r0').hidden=true;$('#r1').hidden=false;
+    $('#rname').innerHTML='La pizzeria est ouverte'+(bonus?', et le menu du chef est complet !':' !');
+    drawFin(true);markDone(6);confetti();
+    $$('#know li').forEach(function(li,i){setTimeout(function(){li.classList.add('on')},1200+i*900)});
+  });
+
+  /* ====================== DÉMARRAGE ====================== */
+  drawScene();cutReset();drawFin(false);paint();go(0);
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+</html>
