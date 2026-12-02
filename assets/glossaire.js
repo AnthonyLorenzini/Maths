@@ -3,8 +3,8 @@
 
    Dans une page de séance, un mot-clé s'écrit :
         <span class="gl" data-t="rayon">rayon</span>
-   (le texte affiché est libre : « rayons », « Rayon »…). Au survol (ordinateur) ou au toucher
-   (téléphone, tablette), une petite carte affiche la définition courte, avec un lien « En savoir plus »
+   (le texte affiché est libre : « rayons », « Rayon »…). Au clic (ordinateur) ou au toucher
+   (téléphone, tablette) — jamais au survol —, une petite carte affiche la définition courte, avec un lien « En savoir plus »
    vers la page du glossaire (pages/glossaire/).
 
    Pour ajouter un mot : ajoute une entrée dans TERMES ci-dessous (court = la carte, long = la page glossaire),
@@ -436,8 +436,6 @@
   carte.hidden = true;
   document.body.appendChild(carte);
   var actif = null;
-  var minuteur = null;
-  var survol = window.matchMedia && window.matchMedia("(hover: hover)").matches;
 
   function fermer() {
     carte.hidden = true;
@@ -483,20 +481,14 @@
     el.setAttribute("tabindex", "0");
     el.setAttribute("role", "button");
     el.addEventListener("click", function () {
-      if (!survol && actif === el && !carte.hidden) fermer(); else ouvrir(el);
+      if (actif === el && !carte.hidden) fermer(); else ouvrir(el);
     });
     el.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrir(el); }
     });
-    if (survol) {
-      el.addEventListener("mouseenter", function () { clearTimeout(minuteur); ouvrir(el); });
-      el.addEventListener("mouseleave", function () { minuteur = setTimeout(fermer, 300); });
-    }
   });
 
 
-  carte.addEventListener("mouseenter", function () { clearTimeout(minuteur); });
-  carte.addEventListener("mouseleave", function () { if (survol) minuteur = setTimeout(fermer, 300); });
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(".gl, .gl-carte")) return;
     fermer();
