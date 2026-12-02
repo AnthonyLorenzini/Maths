@@ -1505,6 +1505,24 @@ window.SITE = {
               ],
               exemple: "Mât de 3,5 m, câble au sol à 1,2 m. Mât vertical : BC = 3,7 m (voie 1). Câble mesuré à 3,8 m : 3,8² ≠ 3,5² + 1,2², le mât n'est pas vertical (voie 2).",
               savoir: "choisir entre calculer une longueur et prouver ou réfuter qu'un triangle est rectangle, puis rédiger."
+            },
+            {
+              titre: "Au chantier !", duree: "50 min",
+              contenu: [
+                "Flash de tête et boîte à outils : calculer un côté, prouver l'angle droit, le refuser, conclure par une phrase qui répond à la question.",
+                "Cinq ceintures de cinq exercices, en autonomie sur téléphone : blanche et orange classiques, verte, marron et noire en situations de la vie courante (étagère, raccourci par le parc, module de skate, cerf-volant, échelle et gouttière…).",
+                "Un exercice interactif par ceinture : la rédaction à remettre dans l'ordre, le détecteur d'équerre, la corde des arpenteurs, la bibliothèque à redresser, l'échelle à placer.",
+                "La ceinture noire mélange le théorème et sa réciproque dans un même problème, type brevet."
+              ],
+              ressources: ["4e-ch6-s5"],
+              retenir: [
+                "Je repère le triangle à tester et son **plus grand côté**.",
+                "Il manque une longueur ? Je la **calcule d'abord** avec le théorème de Pythagore.",
+                "Deux calculs séparés, puis je compare : **=** rectangle (réciproque), **≠** pas rectangle.",
+                "Je termine par une **phrase** qui répond à la question posée."
+              ],
+              exemple: "Échelle de 6,5 m, pied à 2,5 m, haut à 6 m : 6,5² = 42,25 = 2,5² + 6², le mur est vertical (réciproque). Pour atteindre 5,6 m : d² = 6,5² − 5,6² = 10,89, donc d = 3,3 m (théorème).",
+              savoir: "résoudre un problème de la vie courante qui mélange le théorème de Pythagore et sa réciproque."
             }
           ],
           ressources: [
@@ -1512,7 +1530,8 @@ window.SITE = {
             { id: "4e-ch6-s2", type: "exos", titre: "Séance 2 — Prouver qu'il est rectangle", resume: "Le si et le alors qui échangent leur place : la réciproque du théorème de Pythagore. La rédaction de l'inspecteur Équerre avec un guide qui s'efface, l'angle droit en face du plus grand côté, puis des enquêtes à la calculatrice : étagère, voile, côté caché, mètre du menuisier.", ajout: "2026-12-01" },
             { id: "4e-ch6-s3", type: "exos", titre: "Séance 3 — L'œil ment", resume: "Un triangle qui a l'air rectangle et ne l'est pas, le sceptique à la loupe, la contraposée du théorème de Pythagore et deux façons de conclure « pas rectangle ». Réciproque ou contraposée sur des phrases de la vie courante, puis le vieux mur du verger et la copie de Noa.", ajout: "2026-12-01" },
             { id: "4e-ch6-lecon", type: "lecon", titre: "Leçon — Réciproque et contraposée de Pythagore", resume: "Les deux énoncés encadrés, les rédactions « il est rectangle » et « il n'est pas rectangle » pas à pas avec des triangles à changer, et le choix du bon outil.", ajout: "2026-12-02" },
-            { id: "4e-ch6-s4", type: "exos", titre: "Séance 4 — Quel outil ?", resume: "Un petit test A/B, puis l'aiguilleur : calculer une longueur (voie 1) ou vérifier un angle droit (voie 2). Le même mât en deux histoires, quatre problèmes à aiguiller dont un feu rouge, puis le jardin du collège en trois questions. Avec corrections.", ajout: "2026-12-02" }
+            { id: "4e-ch6-s4", type: "exos", titre: "Séance 4 — Quel outil ?", resume: "Un petit test A/B, puis l'aiguilleur : calculer une longueur (voie 1) ou vérifier un angle droit (voie 2). Le même mât en deux histoires, quatre problèmes à aiguiller dont un feu rouge, puis le jardin du collège en trois questions. Avec corrections.", ajout: "2026-12-02" },
+            { id: "4e-ch6-s5", type: "exos", titre: "Séance 5 — Au chantier !", resume: "Cinq ceintures, de la blanche à la noire, avec la charpentière : exercices classiques, puis problèmes de la vie courante illustrés et exercices interactifs (détecteur d'équerre, corde à 12 nœuds, bibliothèque et échelle à placer). La ceinture noire mélange théorème et réciproque. Avec corrections.", ajout: "2026-12-02" }
           ]
         }
       ]

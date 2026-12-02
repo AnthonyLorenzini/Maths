@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 5 — Au chantier !</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+  --terre:#c2571a; --nil:#16798a;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.2rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gl{cursor:help}
+
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash div.txt{font:500 1.05rem/1.35 var(--f-text);text-align:left}
+.flash .rep{display:block;margin-top:4px;font:700 1.15rem/1.25 var(--f-num);color:var(--ok);text-align:center}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+
+.outils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.outils{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.outils{grid-template-columns:minmax(0,1fr)}}
+.o{border:2px solid var(--line);border-top:6px solid var(--terre);border-radius:8px;background:#fff;padding:8px 12px 10px}
+.o b{display:block;font:800 1.15rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;color:var(--terre)}
+.o span{display:block;margin-top:3px;font-size:1rem;line-height:1.3}
+.o.fin{border-top-color:var(--ok)}.o.fin b{color:var(--ok)}
+.neq{color:var(--ko);font-weight:700;background:var(--ko-bg);border-radius:4px;padding:0 4px}
+
+.objectif{border:4px solid var(--terre);border-radius:22px;padding:10px 22px;text-align:center;margin:0 auto;max-width:760px;background:#fff;line-height:1.25}
+.objectif b{font:800 clamp(1.3rem,4vw,1.7rem) var(--f-title);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.objectif span{font-size:1.1rem;margin-left:4px;font-weight:500}
+.regles{background:#fffbe6;border:2px solid #e8c25a;border-radius:10px;padding:10px 16px 8px;font-size:.98rem;line-height:1.5}
+.regles b.tag{font:800 1.1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:#8a6200;display:block;margin-bottom:2px}
+.regles ol{margin:4px 0 6px;padding-left:22px}
+.regles li{margin-bottom:3px}
+.regles p{margin:4px 0}
+
+.ceint-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.cb{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:800 1.15rem var(--f-title);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.cb:hover{filter:brightness(.97)}
+.cb .ruban{flex:0 0 auto;width:30px;height:13px;border:2px solid var(--ink);border-radius:3px}
+.cb .cb-c{font:700 .85rem var(--f-text);letter-spacing:0;color:var(--muted)}
+.cb.fait .cb-c{color:var(--ok)}
+.cb[aria-selected="true"]{background:var(--ink);color:#fff}
+.cb[aria-selected="true"] .ruban{border-color:#fff}
+.cb[aria-selected="true"] .cb-c{color:var(--fill)}
+.ceint-resume{background:#fff;border:2px solid var(--ink);border-left-width:8px;border-radius:8px;padding:8px 14px;margin:0 0 12px;font-size:1rem;line-height:1.5}
+.cp-tete{background:#fff;border:2px solid var(--line);border-left:10px solid var(--cc,var(--ink));border-radius:8px;padding:8px 14px;margin:0 0 12px}
+.cp-tete h2{margin:0;font-size:1.5rem}
+.cp-tete p{margin:3px 0 0;font-size:.98rem;line-height:1.45;color:var(--muted)}
+.cp-valide{background:var(--ok-bg);border:2px solid var(--ok);border-radius:8px;padding:8px 14px;margin:0 0 12px;font-weight:600;color:var(--ok);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cp-valide .btn{margin-left:auto}
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.exgrid{grid-template-columns:minmax(0,1fr)}}
+.ex{position:relative;background:#fff;border:2px solid var(--ink);border-left-width:8px;border-radius:8px;padding:10px 14px 12px;min-width:0}
+.ex.reussi{border-color:#20a35a;background:#f6fcf8}
+.ex-t{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.ex-nom{flex:1 1 auto}
+.ex-etat{flex:0 0 auto;font:700 .8rem var(--f-text);color:var(--ok);text-transform:none;letter-spacing:0}
+.fx-n{flex:0 0 auto;min-width:28px;height:28px;background:var(--terre);color:#fff;font:800 1.1rem var(--f-num);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.ex-but{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted);background:#f1f4fb;border:1px solid var(--line);border-radius:12px;padding:2px 10px;margin:0 0 8px}
+.ex-enonce{font-size:1.02rem;line-height:1.5;margin:0 0 8px}
+.ex-enonce p{margin:0 0 6px}
+.copie-el{margin:6px 0;padding:6px 10px;border-left:4px solid var(--line);background:#fafbff;border-radius:0 6px 6px 0;font:700 1.05rem/1.4 var(--f-num)}
+.fxfig{border:2px solid var(--line);padding:0;overflow:hidden;background:#fff;max-width:420px;margin:6px 0 10px;border-radius:6px}
+.fxfig svg{display:block;width:100%;height:auto}
+.fxfig svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.champs{margin:8px 0 4px;display:flex;flex-direction:column;gap:8px}
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.05rem}
+.champ .pre{font-weight:600}
+.champ input[type="text"]{font:700 1.15rem var(--f-num);width:6.2em;padding:7px 10px;border:2px solid #9db8d8;border-radius:8px;background:#fff;color:var(--ink)}
+.champ.ok input[type="text"]{border-color:#20a35a;background:var(--ok-bg)}
+.champ.ko input[type="text"]{border-color:#e4553f;background:#fdeeea}
+.choix{border:0;padding:0;margin:0;min-width:0}
+.choix legend{padding:0;font-weight:600;margin-bottom:2px}
+.opt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0 0;cursor:pointer;min-height:44px;background:#fff}
+.opt input{width:20px;height:20px;flex:0 0 auto;margin:0}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-bg)}
+.choix.ok .opt:has(input:checked){border-color:#20a35a;background:var(--ok-bg)}
+.choix.ko .opt:has(input:checked){border-color:#e4553f;background:#fdeeea}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.vbtn{font:800 1.1rem var(--f-title);letter-spacing:.05em;text-transform:uppercase;padding:8px 20px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--amber);color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.vbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.retour{margin-top:8px;font-size:.98rem;line-height:1.45}
+.retour:empty{display:none}
+.retour .bon{background:var(--ok-bg);border-left:5px solid #20a35a;border-radius:8px;padding:8px 12px;font-weight:600;color:#1e5e3c}
+.retour .non{background:#fff3e6;border-left:5px solid #e08a2e;border-radius:8px;padding:8px 12px;color:#7a4a0a}
+.retour .non p{margin:0 0 4px}.retour .non p:last-child{margin:0}
+.btn-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.toggle-btn{font:600 .9rem var(--f-text);padding:6px 14px;min-height:38px;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.toggle-btn.astuce{border-color:#d8934c;color:#b5680a}
+.toggle-btn.solution{border-color:#20a35a;color:var(--ok)}
+.toggle-btn:disabled{opacity:.45;cursor:default}
+.btn-note{font-size:.8rem;color:var(--muted)}
+.pnl{display:none;margin-top:8px;background:#fff;border-radius:8px;padding:10px 12px;font-size:.98rem;line-height:1.55}
+.pnl.show{display:block}
+.pnl.astuce-panel{border:2px dashed #d8934c;color:#7a5210}
+.pnl .label{font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px;color:#b5680a}
+.pnl p{margin:0 0 6px}
+.pnl .autre{font:600 .85rem var(--f-text);padding:3px 12px;border-radius:8px;border:2px solid #d8934c;background:#fff;color:#b5680a;cursor:pointer}
+.pnl.corrige{border-left:5px solid #20a35a;background:var(--ok-bg);line-height:1.75}
+.pnl.corrige .n{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.pnl.corrige .phrase{display:block;margin-top:6px;padding:4px 8px;border-radius:6px;background:#fff;border:2px solid #20a35a;font-weight:600;line-height:1.5}
+.ceint-bas{margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+.ceint-bas button{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;cursor:pointer;margin-left:6px}
+
+.ex-inter{display:inline-block;margin:0 0 8px 6px;font:700 .8rem var(--f-text);color:#fff;background:#9b5de5;border-radius:12px;padding:2px 10px}
+.wid{border:2px dashed #9b5de5;border-radius:10px;padding:10px;background:#faf6ff}
+.wid.ok{border-color:#20a35a;background:#f2fbf5}.wid.ko{border-color:#e08a2e}
+.w-q{margin:0 0 6px;font-weight:600}.w-q small{font-weight:400;color:var(--muted)}
+.w-rep{margin:0 0 8px;padding-left:24px;min-height:30px}.w-rep li{margin:4px 0}.w-vide{color:var(--muted);font-style:italic;list-style:none;margin-left:-24px}
+.w-pool{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.w-tag{font:500 .95rem/1.3 var(--f-text);text-align:left;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:6px 10px;cursor:pointer;min-height:40px}
+.w-tag.in{border-color:#9b5de5;background:#f1e8ff;width:100%}
+.w-serie{display:flex;align-items:center;gap:6px;margin-bottom:8px}.w-pt{width:18px;height:18px;border-radius:50%;border:2px solid #9b5de5;background:#fff}.w-pt.on{background:#9b5de5}
+.w-tri{font-size:1.15rem;text-align:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 8px;margin-bottom:8px}.w-tri b{font-family:var(--f-num);font-size:1.25rem}
+.w-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w-big{font:800 1.15rem var(--f-title);letter-spacing:.04em;text-transform:uppercase;min-height:52px;border-radius:10px;border:2px solid var(--ink);background:#dff5e6;color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}.w-big.non{background:#ffe5e2}
+.w-big:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.w-msg{margin-top:8px;font-size:.95rem;min-height:1.4em}.w-ok{color:var(--ok);font-weight:600}.w-ko{color:var(--ko);font-weight:600}
+.w-gagne{background:#fff4b8;border:2px solid #ffc61a;border-radius:8px;padding:6px 10px;font-weight:700;margin-bottom:8px}
+.w-step{display:flex;flex-wrap:wrap;gap:8px}.w-st{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 8px}
+.w-st span{font-weight:600;font-size:.9rem}.w-st b{font:700 1.3rem var(--f-num);min-width:1.2em;text-align:center}.w-st small{color:var(--muted)}
+.w-st button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:#ffc61a;font:800 1.2rem var(--f-text);color:var(--ink);cursor:pointer}
+.wid input[type=range]{width:100%;height:32px;accent-color:#9b5de5}
+.w-lr{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fffbe6;padding:12px 16px;box-shadow:0 5px 0 #ffc61a}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+
+header.banniere{background:var(--terre);color:#fff;border-radius:12px;padding:18px 330px 16px 20px;min-height:150px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#fff3ea}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:124px;top:12px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:180px;transform:rotate(-2deg)}
+@media (max-width:980px){.bulle{display:none}header.banniere{padding-right:150px}}
+.mascotte .bras{transform-origin:80px 76px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}60%{transform:rotate(8deg)}}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.p-or{background:#ffc61a;color:var(--ink)}.p-terre{background:var(--terre);color:#fff}.p-nil{background:var(--nil);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{border-top-width:6px;animation:monte .5s ease-out both}
+.panel.c-or{border-top-color:#ffc61a}.panel.c-terre{border-top-color:var(--terre)}.panel.c-nil{border-top-color:var(--nil)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 6 · Égalité de Pythagore</span><div class="bulle">Calcule avant de clouer&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="charpentiere">
+  <ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/>
+  <line x1="52" y1="114" x2="49" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <line x1="68" y1="114" x2="71" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M41 140h13M66 140h13" stroke="#5a3412" stroke-width="6" stroke-linecap="round"/>
+  <path d="M42 78L32 96L44 106" fill="none" stroke="#e2f4f6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="106" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/>
+  <g class="bras">
+    <line x1="80" y1="76" x2="92" y2="62" stroke="#e2f4f6" stroke-width="9" stroke-linecap="round"/>
+    <path d="M94 62V18h9v34h15v10z" fill="#e0a458" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M94 26h4M94 34h4M94 42h4M110 52v4M104 52v4" stroke="#1b2a5e" stroke-width="1.6"/>
+    <circle cx="92" cy="62" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/>
+  </g>
+  <path d="M40 64h40l8 54H32z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M46 64l-2 14M74 64l2 14" stroke="#e2f4f6" stroke-width="6" stroke-linecap="round"/>
+  <rect x="52" y="80" width="16" height="12" rx="2" fill="#1b2a5e" opacity=".25"/>
+  <path d="M33 106h54" stroke="#8a5a2b" stroke-width="7"/>
+  <path d="M78 106l6 12" stroke="#5a3412" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 118h10" stroke="#8a95a8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M44 50Q34 56 36 68" fill="none" stroke="#5a3412" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="60" cy="44" r="17" fill="#f1c59b" stroke="#1b2a5e" stroke-width="4"/>
+  <circle cx="54" cy="47" r="2.4" fill="#1b2a5e"/><circle cx="67" cy="47" r="2.4" fill="#1b2a5e"/>
+  <path d="M53 53q7 6 14 0" fill="none" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="43" y1="50" x2="39" y2="38" stroke="#ffc61a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 38Q43 21 60 21Q77 21 78 38Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M38 38H82" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 21V33" stroke="#1b2a5e" stroke-width="2.5"/>
+</svg>
+  <h1>Séance 5 · <span>Au chantier&nbsp;!</span></h1>
+  <p class="sub">La charpentière ne cloue rien avant d'avoir vérifié l'angle droit. Elle calcule, elle décide, et elle conclut par une phrase du chantier.</p>
+</header>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Flash <span class="pill">de tête</span></h2>
+  <p style="margin:0">Écris seulement les résultats sur ton cahier.</p>
+  <div class="flash">
+    <div><i>a)</i>1,5²<span class="rep" hidden>2,25<small>15 × 15 = 225</small></span></div>
+    <div><i>b)</i>45 cm = … m<span class="rep" hidden>0,45 m<small>on divise par 100</small></span></div>
+    <div><i>c)</i>(−8) + 3 × (−2)<span class="rep" hidden>−14<small>la multiplication d'abord</small></span></div>
+    <div class="txt"><i>d)</i>Un triangle a pour côtés 6&nbsp;cm, 8&nbsp;cm et 9&nbsp;cm. Est-il rectangle&nbsp;?<span class="rep" hidden>Non<small>36 + 64 = 100, et 9² = 81</small></span></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="flash-btn">Réponses</button></div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-terre" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l9-9 3 3-9 9H4zM14 4a5 5 0 0 1 5 5l-3 1-3-3z"/></svg></span>La boîte à outils <span class="pill">pour tout le chantier</span></h2>
+  <div class="outils">
+    <div class="o"><b>Calculer un côté</b><span>Je connais l'angle droit&nbsp;: <strong>Pythagore</strong>.</span></div>
+    <div class="o"><b>Prouver l'angle droit</b><span>Deux calculs <strong>égaux</strong>&nbsp;: réciproque.</span></div>
+    <div class="o"><b>Refuser l'angle droit</b><span>Deux calculs <strong class="neq">≠</strong>&nbsp;: l'égalité n'est pas vérifiée.</span></div>
+    <div class="o fin"><b>Conclure</b><span>Une phrase qui répond à la question&nbsp;: «&nbsp;le plan est bon&nbsp;».</span></div>
+  </div>
+</section>
+
+<div class="objectif"><b>Objectif&nbsp;:</b> <span>Trouver ma ceinture du chantier</span></div>
+<div class="regles">
+  <b class="tag">Comment ça marche&nbsp;?</b>
+  <ol>
+    <li>Choisis une <b>ceinture</b>. Commence par la <b>blanche</b>, ou plus haut si c'est facile pour toi.</li>
+    <li>Dans ton <b>cahier</b>&nbsp;: un schéma, ta rédaction complète et ta phrase du chantier. Pour un «&nbsp;non&nbsp;», écris les deux conclusions. Ici, tu cliques ou tu tapes seulement les <b>résultats</b>.</li>
+    <li>Tous les exercices de la ceinture sont réussis&nbsp;? <b>La ceinture est à toi</b>. Passe à la suivante&nbsp;!</li>
+    <li>Tu bloques&nbsp;? Ouvre l'<b>astuce</b>. Puis la <b>solution</b>, et recommence.</li>
+  </ol>
+  <p>Ta ceinture, c'est la <b>plus haute</b> que tu as validée. Tu n'as pas à tout faire.</p>
+</div>
+
+<div class="ceint" id="ceint">
+  <noscript><p><b>Cette partie a besoin de JavaScript&nbsp;: active-le dans ton navigateur.</b></p></noscript>
+  <div class="ceint-tabs" id="ceint-tabs" role="tablist" aria-label="Les cinq ceintures"></div>
+  <div class="ceint-resume" id="ceint-resume" role="status" aria-live="polite"></div>
+  <div id="ceint-panels"></div>
+  <p class="ceint-bas">Ta progression reste sur cet appareil. Personne d'autre ne la voit.<button type="button" id="ceint-reset">Effacer ma progression</button></p>
+</div>
+
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Le bilan du chapitre<span class="carte">carte à retenir</span></h2>
+  <ul>
+    <li>Je repère le triangle à tester et son <b>plus grand côté</b>.</li>
+    <li>Il manque une longueur&nbsp;? Je la <b>calcule d'abord</b> avec Pythagore.</li>
+    <li>Deux calculs séparés, puis je compare&nbsp;: <b>=</b> (rectangle, réciproque) ou <b>≠</b> (pas rectangle).</li>
+    <li>Je termine par une <b>phrase du chantier</b> qui répond à la question.</li>
+  </ul>
+  <p class="ex-b">Modèle&nbsp;: Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = 7,5² = 56,25. D'autre part, AB² + AC² = 20,25 + 36 = 56,25. On constate que BC² = AB² + AC². D'après la réciproque du théorème de Pythagore, ABC est rectangle en A. Le plan est bon.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var b = document.getElementById("flash-btn");
+  b.onclick = function(){ var ouvert = b.getAttribute("aria-pressed") !== "true"; document.querySelectorAll(".flash .rep").forEach(function(r){ r.hidden = !ouvert; }); b.setAttribute("aria-pressed", String(ouvert)); };
+  document.querySelectorAll(".panel .ph2 .picto").forEach(function(i){ var p = i.closest(".panel"); p.classList.add("c-" + i.className.split(" p-")[1]); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "pyth-ch6-s5-ceintures-v1";
+  function $(id) { return document.getElementById(id); }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function nb(s) { return s.replace(/ ([?!:;»])/g, "&nbsp;$1").replace(/« /g, "«&nbsp;"); }
+
+  var FW = 'font-family="Work Sans,sans-serif" font-weight="700" font-size="13" fill="#1b2a5e"';
+  var FN = 'font-family="Source Sans 3,sans-serif" font-weight="700" font-size="13" fill="#1b2a5e"';
+  function svg(vb, alt, inner) { return '<svg viewBox="' + vb + '" role="img" aria-label="' + alt + '">' + inner + "</svg>"; }
+  var TRI = 'fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"';
+  var FIG = {
+    terrain: function () { return svg("-24 0 164 110", "Un terrain triangulaire ABC : AB = 28 m, AC = 45 m, BC = 54 m.",
+      '<path d="M20 92L111 92L17.6 34.1Z" ' + TRI + '/><g ' + FW + '><text x="6" y="30">B</text><text x="8" y="102">A</text><text x="116" y="102">C</text></g><g ' + FN + '><text x="-20" y="68">28 m</text><text x="50" y="106">45 m</text><text x="66" y="56">54 m</text></g>'); },
+    gousset: function () { return svg("-28 0 168 110", "Un gousset triangulaire ABC : AB = 25 cm, AC = 60 cm, BC = 65 cm.",
+      '<path d="M18 92L102 92L18 57Z" ' + TRI + '/><g ' + FW + '><text x="4" y="56">B</text><text x="6" y="102">A</text><text x="106" y="102">C</text></g><g ' + FN + '><text x="-26" y="80">25 cm</text><text x="44" y="106">60 cm</text><text x="62" y="66">65 cm</text></g>'); },
+    ecran: function () { return svg("0 0 166 110", "Un parallélogramme ABCD avec la diagonale [AC] : AB = 2,4 m, BC = 1,8 m, AC = 3 m.",
+      '<path d="M12 92L104 92L128 22L36 22Z" ' + TRI + '/><path d="M12 92L128 22" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="2" y="104">A</text><text x="106" y="104">B</text><text x="131" y="20">C</text><text x="24" y="18">D</text></g><g ' + FN + '><text x="38" y="106">2,4 m</text><text x="124" y="70">1,8 m</text><text x="40" y="60">3 m</text></g>'); },
+    fenetre: function () { return svg("0 0 176 124", "Un cadre de fenêtre ABCD avec la diagonale [AC] : AB = 90 cm, BC = 1,2 m, AC = 1,5 m.",
+      '<path d="M30 104H102V10H30Z" ' + TRI + '/><path d="M30 104L102 10" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="16" y="116">A</text><text x="106" y="116">B</text><text x="106" y="12">C</text><text x="16" y="12">D</text></g><g ' + FN + '><text x="38" y="119">90 cm</text><text x="110" y="62">1,2 m</text><text x="36" y="60">1,5 m</text></g>'); },
+    logo: function () { return svg("-34 0 160 112", "Un logo triangulaire ABC : AB = racine de 5 cm, AC = racine de 20 cm, BC = 5 cm.",
+      '<path d="M16 96V56L96 96Z" ' + TRI + '/><g ' + FW + '><text x="4" y="52">B</text><text x="4" y="106">A</text><text x="100" y="106">C</text></g><g ' + FN + '><text x="-30" y="80">√5 cm</text><text x="38" y="108">√20 cm</text><text x="62" y="68">5 cm</text></g>'); },
+    ferme: function () { return svg("0 -8 230 142", "Une ferme de charpente ABC : A au sommet, H sur la base [BC], [AH] vertical de 3,6 m, BH = 2,7 m, HC = 4,8 m.",
+      '<path d="M15 104L210 104L85 10Z" ' + TRI + '/><path d="M85 10V104" stroke="#c2571a" stroke-width="3" stroke-dasharray="7 4"/><path d="M85 94H95V104" fill="none" stroke="#1b2a5e" stroke-width="2"/><g ' + FW + '><text x="76" y="6">A</text><text x="2" y="108">B</text><text x="82" y="120">H</text><text x="214" y="108">C</text></g><g ' + FN + '><text x="90" y="88">AH = 3,6 m</text><text x="34" y="120">2,7 m</text><text x="132" y="120">4,8 m</text></g><g font-family="Work Sans,sans-serif" font-size="11" font-style="italic" fill="#56608a"><text x="96" y="14">faîtage</text><text x="92" y="64">poinçon</text><text x="163" y="132">entrait [BC]</text></g>'); },
+    plaque: function () { return svg("0 0 176 112", "Une plaque de contreplaqué ABCD avec la diagonale [AC] : AB = 30 cm, BC = 40 cm, AC = 50 cm, CD = 120 cm, AD = 130 cm.",
+      '<path d="M25.5 51L18.4 75.5L51 85L132.6 23.8Z" ' + TRI + '/><path d="M25.5 51L51 85" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="18" y="46">A</text><text x="4" y="86">B</text><text x="48" y="100">C</text><text x="136" y="22">D</text></g><g ' + FN + '><text x="-2" y="64">30</text><text x="20" y="98">40</text><text x="22" y="76">50</text><text x="102" y="68">120</text><text x="70" y="30">130</text></g>'); },
+    orient: function () { return svg("-40 0 190 124", "Une zone d'orientation ABC : AB = 1,2 km, AC = 0,9 km, BC = 1,5 km.",
+      '<path d="M25 100L92.5 100L25 10Z" ' + TRI + '/><g ' + FW + '><text x="10" y="14">B</text><text x="10" y="112">A</text><text x="96" y="112">C</text></g><g ' + FN + '><text x="-38" y="58">1,2 km</text><text x="40" y="118">0,9 km</text><text x="66" y="48">1,5 km</text></g>'); },
+    voile: function () { return svg("-20 0 150 126", "Une voile triangulaire ABC : mât AB = 6 m, bôme BC = 2,5 m, bord AC = 6,5 m.",
+      '<path d="M30 105L30 15L67.5 105Z" ' + TRI + '/><g ' + FW + '><text x="36" y="18">A</text><text x="14" y="112">B</text><text x="72" y="112">C</text></g><g ' + FN + '><text x="-16" y="64">6 m</text><text x="32" y="122">2,5 m</text><text x="56" y="56">6,5 m</text></g><g font-family="Work Sans,sans-serif" font-size="11" font-style="italic" fill="#56608a"><text x="-14" y="76">mât</text><text x="72" y="100">bôme</text></g>'); },
+    jardin: function () { return svg("-16 0 156 112", "Un jardin ABCD avec la diagonale [AC] : AB = 6 m, BC = 8 m, AC à calculer, CD = 24 m, AD = 25 m, angle droit en B.",
+      '<path d="M20 66L20 90L52 90L101 7.5Z" ' + TRI + '/><path d="M20 66L52 90" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M20 82H28V90" fill="none" stroke="#1b2a5e" stroke-width="2"/><g ' + FW + '><text x="6" y="62">A</text><text x="6" y="102">B</text><text x="54" y="104">C</text><text x="104" y="12">D</text></g><g ' + FN + '><text x="-14" y="82">6 m</text><text x="26" y="104">8 m</text><text x="82" y="58">24 m</text><text x="46" y="32">25 m</text></g>'); },
+    echelle: function () { return svg("-10 0 140 126", "Une échelle de 6,5 m contre un mur : pied à 2,5 m du mur, haut à 6 m du sol. Position suivante en pointillés : pied à 3,9 m.",
+      '<path d="M25 105L55 105L25 33Z" ' + TRI + '/><path d="M71.8 105L25 42.6" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M25 14V105H110" fill="none" stroke="#1b2a5e" stroke-width="3"/><g ' + FN + '><text x="-6" y="72">6 m</text><text x="26" y="121">2,5 m</text><text x="72" y="121">3,9 m</text><text x="46" y="62">6,5 m</text></g>'); },
+    poteau: function () { return svg("-14 0 120 126", "Un poteau AB de 4,8 m maintenu par un hauban AC de 5,2 m ; BC = 2 m.",
+      '<path d="M30 105L30 37.8L58 105Z" ' + TRI + '/><path d="M-4 105H100" stroke="#1b2a5e" stroke-width="3"/><g ' + FW + '><text x="36" y="40">A</text><text x="18" y="119">B</text><text x="62" y="119">C</text></g><g ' + FN + '><text x="-10" y="74">4,8 m</text><text x="34" y="119">2 m</text><text x="48" y="64">5,2 m</text></g>'); },
+    etagere: function () { return svg("-36 0 166 110", "Une étagère fixée au mur vertical, tenue par un support ABC : AB = 32 cm, AC = 24 cm, BC = 40 cm.",
+      '<path d="M24 4V106" stroke="#8a95a8" stroke-width="6"/><path d="M27 12H122V20H27Z" fill="#e0a458" stroke="#1b2a5e" stroke-width="2"/><path d="M30 20H110L30 80Z" ' + TRI + '/><g ' + FW + '><text x="32" y="34">A</text><text x="112" y="34">B</text><text x="32" y="96">C</text></g><g ' + FN + '><text x="56" y="34">32 cm</text><text x="-34" y="54">24 cm</text><text x="72" y="64">40 cm</text></g><g font-family="Work Sans,sans-serif" font-size="11" font-style="italic" fill="#56608a"><text x="60" y="9">étagère</text><text x="-10" y="104">mur</text></g>'); },
+    bac: function () { return svg("-10 0 170 112", "Un bac à sable ABCD avec la diagonale [AC] : AB = 1,6 m, BC = 1,2 m, AC = 2,1 m.",
+      '<path d="M20 90H100V30H20Z" fill="#f3e2b3" stroke="#1b2a5e" stroke-width="2.5"/><path d="M20 90L100 30" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="6" y="104">A</text><text x="104" y="104">B</text><text x="104" y="26">C</text><text x="6" y="26">D</text></g><g ' + FN + '><text x="44" y="106">1,6 m</text><text x="106" y="64">1,2 m</text><text x="38" y="58">2,1 m</text></g>'); },
+    porte: function () { return svg("-20 0 150 124", "Un cadre de porte ABCD avec la diagonale [AC] : AB = 80 cm, BC = 1,5 m, AC = 1,7 m.",
+      '<path d="M30 104H70V25H30Z" ' + TRI + '/><path d="M30 104L70 25" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="16" y="116">A</text><text x="74" y="116">B</text><text x="74" y="24">C</text><text x="16" y="24">D</text></g><g ' + FN + '><text x="32" y="120">80 cm</text><text x="76" y="68">1,5 m</text><text x="-16" y="68">1,7 m</text></g>'); },
+    parasol: function () { return svg("-14 0 120 126", "Un parasol : mât AB de 2,4 m, corde AC de 2,6 m, BC = 1 m.",
+      '<path d="M0 40Q30 14 60 40Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2"/><path d="M30 105L30 38L58 105Z" ' + TRI + '/><path d="M-4 105H100" stroke="#1b2a5e" stroke-width="3"/><g ' + FW + '><text x="36" y="52">A</text><text x="18" y="119">B</text><text x="62" y="119">C</text></g><g ' + FN + '><text x="-10" y="78">2,4 m</text><text x="36" y="119">1 m</text><text x="50" y="70">2,6 m</text></g>'); },
+    stade: function () { return svg("0 0 166 110", "Un terrain ABCD avec la diagonale [AC] : AB = 40 m, BC = 30 m, AC = 50 m.",
+      '<path d="M12 92L104 92L128 22L36 22Z" fill="#dff5e6" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 92L128 22" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="2" y="104">A</text><text x="106" y="104">B</text><text x="131" y="20">C</text><text x="24" y="18">D</text></g><g ' + FN + '><text x="44" y="106">40 m</text><text x="124" y="70">30 m</text><text x="44" y="60">50 m</text></g>'); },
+    pelouse: function () { return svg("-30 0 150 112", "Un coin de jardin ABC : AB = 12 m, AC = 16 m, BC = 20 m.",
+      '<path d="M18 92L82 92L18 44Z" fill="#dff5e6" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/><g ' + FW + '><text x="6" y="42">B</text><text x="6" y="104">A</text><text x="86" y="104">C</text></g><g ' + FN + '><text x="-26" y="72">12 m</text><text x="36" y="108">16 m</text><text x="54" y="62">20 m</text></g>'); },
+    trajet: function () { return svg("-34 0 190 112", "Le trajet de Léa : maison M, boulangerie B, collège C. MB = 0,6 km, BC = 0,8 km, MC = 1 km par le parc.",
+      '<path d="M20 20L100 80L20 80Z" fill="#dff5e6"/><path d="M20 12V80H112" fill="none" stroke="#8a95a8" stroke-width="7"/><path d="M20 20L100 80" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="8" y="18">M</text><text x="6" y="96">B</text><text x="102" y="96">C</text></g><g ' + FN + '><text x="-32" y="54">0,6 km</text><text x="44" y="96">0,8 km</text><text x="64" y="42">1 km</text></g><g font-family="Work Sans,sans-serif" font-size="11" font-style="italic" fill="#56608a"><text x="28" y="14">maison</text><text x="108" y="74">collège</text><text x="30" y="72">parc</text><text x="-30" y="108">boulangerie</text></g>'); },
+    skate: function () { return svg("-20 0 140 112", "Un module de skate ABC : AB = 0,9 m, BC = 1,2 m, AC = 1,5 m.",
+      '<path d="M30 40L30 94L102 94Z" ' + TRI + '/><path d="M0 94H120" stroke="#1b2a5e" stroke-width="3"/><g ' + FW + '><text x="18" y="36">A</text><text x="16" y="108">B</text><text x="104" y="108">C</text></g><g ' + FN + '><text x="-16" y="70">0,9 m</text><text x="50" y="108">1,2 m</text><text x="70" y="60">1,5 m</text></g>'); },
+    biblio: function () { return svg("-20 0 150 120", "Une bibliothèque ABCD avec sa diagonale : largeur 1,2 m, hauteur 1,6 m, diagonale 2,02 m.",
+      '<path d="M30 100H84V28H30Z" fill="#f3e2b3" stroke="#1b2a5e" stroke-width="2.5"/><path d="M30 52H84M30 76H84" stroke="#8a5a2b" stroke-width="1.5"/><path d="M30 100L84 28" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FN + '><text x="42" y="114">1,2 m</text><text x="88" y="66">1,6 m</text><text x="-18" y="66">2,02 m</text></g>'); },
+    cerf: function () { return svg("0 -6 130 134", "Un cerf-volant ABCD, baguettes [AC] et [BD] qui se croisent en O : AO = 30 cm, BO = 40 cm, AB = 50 cm, OC = 96 cm.",
+      '<path d="M60 10L28 34L60 110.8L92 34Z" ' + TRI + '/><path d="M60 10V110.8M28 34H92" stroke="#8a5a2b" stroke-width="2.5"/><g ' + FW + '><text x="56" y="4">A</text><text x="14" y="38">B</text><text x="56" y="126">C</text><text x="96" y="38">D</text><text x="64" y="48">O</text></g><g ' + FN + '><text x="64" y="26">30</text><text x="36" y="30">40</text><text x="20" y="18">50</text><text x="64" y="82">96</text></g>'); },
+    armoire: function () { return svg("-20 0 130 126", "Le côté d'une armoire ABCD : AB = 0,7 m, BC = 2,4 m, diagonale AC = 2,5 m.",
+      '<path d="M30 110H58V14H30Z" fill="#f3e2b3" stroke="#1b2a5e" stroke-width="2.5"/><path d="M30 110L58 14" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="16" y="122">A</text><text x="62" y="122">B</text><text x="62" y="14">C</text><text x="16" y="14">D</text></g><g ' + FN + '><text x="30" y="124">0,7 m</text><text x="62" y="66">2,4 m</text><text x="-18" y="66">2,5 m</text></g>'); },
+    parc: function () { return svg("0 0 196 122", "Un parc : triangle ABC avec le point D sur [BC] : AB = 39 m, AD = 36 m, BD = 15 m, DC = 48 m.",
+      '<path d="M15 100L166 100L51 14Z" ' + TRI + '/><path d="M51 14V100" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="6 4"/><g ' + FW + '><text x="46" y="10">A</text><text x="2" y="104">B</text><text x="46" y="116">D</text><text x="170" y="104">C</text></g><g ' + FN + '><text x="4" y="52">39 m</text><text x="56" y="62">36 m</text><text x="6" y="118">15 m</text><text x="96" y="116">48 m</text></g>'); }
+  };
+
+  /* ===== scènes illustrées ===== */
+  var SEG = 'fill="rgba(194,87,26,.14)" stroke="#c2571a" stroke-width="3" stroke-linejoin="round"';
+  var DASH = 'fill="none" stroke="#c2571a" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"';
+  function L(x, y, t) { var w = t.length * 6.4 + 12; return '<rect x="' + (x - w / 2) + '" y="' + (y - 10) + '" width="' + w + '" height="19" rx="6" fill="#fff" stroke="#c2571a" stroke-width="1.6"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="12.5" fill="#1b2a5e">' + t + "</text>"; }
+  function P(x, y, t) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="800" font-size="14" fill="#1b2a5e">' + t + "</text>"; }
+  function Wd(x, y, t, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Work Sans,sans-serif" font-style="italic" font-weight="600" font-size="10.5" fill="' + (c || "#56608a") + '">' + t + "</text>"; }
+  function T(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#5fae4e" stroke="#3d7d33" stroke-width="1.5"/>'; }
+  function lad(x1, y1, x2, y2, op) {
+    var dx = x2 - x1, dy = y2 - y1, l = Math.sqrt(dx * dx + dy * dy), nx = -dy / l * 4, ny = dx / l * 4, h = '<g opacity="' + (op || 1) + '" stroke="#8a5a2b" stroke-linecap="round">';
+    h += '<path d="M' + (x1 + nx) + " " + (y1 + ny) + "L" + (x2 + nx) + " " + (y2 + ny) + "M" + (x1 - nx) + " " + (y1 - ny) + "L" + (x2 - nx) + " " + (y2 - ny) + '" stroke-width="3"/>';
+    for (var k = 1; k < l / 11; k++) { var t = k * 11 / l, x = x1 + dx * t, y = y1 + dy * t; h += '<path d="M' + (x + nx) + " " + (y + ny) + "L" + (x - nx) + " " + (y - ny) + '" stroke-width="2"/>'; }
+    return h + "</g>";
+  }
+  function books(x, y, n) { var c = ["#e63946", "#1f56d6", "#ffc61a", "#2a9d8f", "#8a5a2b", "#9b5de5"], h = ""; for (var i = 0; i < n; i++) { var hh = 16 + (i * 7) % 8; h += '<rect x="' + (x + i * 7) + '" y="' + (y - hh) + '" width="6" height="' + hh + '" fill="' + c[i % 6] + '" stroke="#1b2a5e" stroke-width=".8"/>'; } return h; }
+  var SC = {
+    etagere: function () { return svg("0 0 240 156", "Dans une chambre, une étagère avec des livres tenue au mur par un support ABC : AB = 32 cm, AC = 24 cm, BC = 40 cm.",
+      '<rect width="240" height="156" fill="#fbefe0"/><rect width="40" height="156" fill="#e3cfb2"/><path d="M40 0V156" stroke="#b99a74" stroke-width="2"/>' + books(60, 40, 12) + '<path d="M150 40v-14h14v14" fill="#7fbf6a" stroke="#3d7d33" stroke-width="1.2"/><path d="M146 40h22l-3 -10h-16z" fill="#d9774a" stroke="#1b2a5e" stroke-width="1"/><rect x="40" y="40" width="160" height="8" fill="#d9a066" stroke="#1b2a5e" stroke-width="1.5"/><path d="M40 48H168L40 144Z" ' + SEG + '/>' + P(52, 64, "A") + P(176, 62, "B") + P(52, 152, "C") + L(110, 62, "32 cm") + L(22, 100, "24 cm") + L(122, 104, "40 cm") + Wd(20, 16, "mur") + Wd(120, 14, "étagère")); },
+    bac: function () { return svg("0 0 240 156", "Vu de dessus, un bac à sable ABCD dans le jardin, avec un seau et une pelle : AB = 1,6 m, BC = 1,2 m, diagonale AC = 2,1 m.",
+      '<rect width="240" height="156" fill="#b8e0a0"/><circle cx="214" cy="30" r="10" fill="#e63946" stroke="#1b2a5e" stroke-width="1.5"/><path d="M204 30h20M214 20v20" stroke="#fff" stroke-width="2"/><rect x="40" y="29" width="128" height="96" fill="#f3dc9a" stroke="#a8743f" stroke-width="7"/><path d="M64 56l4 18h16l4 -18z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="1.5"/><path d="M130 96l18 12" stroke="#ffc61a" stroke-width="4" stroke-linecap="round"/><circle cx="146" cy="58" r="4" fill="#d9a066"/><circle cx="72" cy="104" r="3" fill="#d9a066"/><path d="M40 125L168 29" ' + DASH + '/>' + P(30, 142, "A") + P(180, 142, "B") + P(180, 22, "C") + P(30, 22, "D") + L(104, 142, "1,6 m") + L(200, 78, "1,2 m") + L(100, 70, "2,1 m")); },
+    porte: function () { return svg("0 0 240 160", "Dans un couloir, le cadre ABCD d'une porte de placard : AB = 80 cm, BC = 1,5 m, diagonale AC = 1,7 m.",
+      '<rect width="240" height="160" fill="#f2e6d8"/><rect y="140" width="240" height="20" fill="#c9a77c"/><path d="M0 146h240M0 152h240" stroke="#a88758" stroke-width="1"/><rect x="90" y="50" width="48" height="90" fill="#fff7e6" stroke="#8a5a2b" stroke-width="4"/><circle cx="130" cy="98" r="2.5" fill="#1b2a5e"/><rect x="190" y="112" width="22" height="28" fill="#d9774a" stroke="#1b2a5e" stroke-width="1.2"/><path d="M201 112c-12 -16 -6 -30 0 -38c6 8 12 22 0 38" fill="#7fbf6a" stroke="#3d7d33" stroke-width="1.2"/><rect x="24" y="118" width="26" height="16" rx="3" fill="#ffc61a" stroke="#1b2a5e" stroke-width="1.5"/><circle cx="37" cy="126" r="4" fill="#fff" stroke="#1b2a5e"/><path d="M90 140L138 50" ' + DASH + '/>' + P(80, 136, "A") + P(148, 136, "B") + P(148, 46, "C") + P(80, 46, "D") + L(114, 152, "80 cm") + L(166, 95, "1,5 m") + L(102, 82, "1,7 m")); },
+    parasol: function () { return svg("0 0 240 156", "Sur une terrasse, un parasol : mât AB de 2,4 m, corde AC de 2,6 m fixée au sol à 1 m du pied B.",
+      '<rect width="240" height="156" fill="#dff1fb"/><circle cx="210" cy="24" r="13" fill="#ffd166"/><rect y="128" width="240" height="28" fill="#e9d8bf"/><path d="M0 128h240M40 128v28M80 128v28M120 128v28M160 128v28M200 128v28" stroke="#c9b08a" stroke-width="1.2"/><path d="M40 40Q100 2 160 40Z" fill="#e63946" stroke="#1b2a5e" stroke-width="2"/><path d="M70 40Q100 12 130 40" fill="none" stroke="#fff" stroke-width="5"/><path d="M14 112h40M20 112v16M48 112v16" stroke="#8a5a2b" stroke-width="4"/><rect x="186" y="104" width="10" height="24" fill="#2a9d8f"/><path d="M100 128V32" stroke="#1b2a5e" stroke-width="4"/><path d="M100 32L140 128" stroke="#8a5a2b" stroke-width="2"/><path d="M100 128V32L140 128Z" ' + SEG + '/>' + P(88, 54, "A") + P(92, 146, "B") + P(146, 146, "C") + L(74, 86, "2,4 m") + L(120, 146, "1 m") + L(140, 76, "2,6 m")); },
+    stade: function () { return svg("0 0 240 160", "Vu de dessus, un city stade ABCD avec ses lignes et un ballon : AB = 40 m, BC = 30 m, diagonale AC = 50 m.",
+      '<rect width="240" height="160" fill="#9aa7b3"/><path d="M24 130L152 130L176 34L48 34Z" fill="#3fa766" stroke="#fff" stroke-width="3"/><path d="M88 130L112 34" stroke="#fff" stroke-width="2"/><circle cx="100" cy="82" r="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M33 96l8 -32M167 96l8 -32" stroke="#fff" stroke-width="4"/><circle cx="140" cy="60" r="5" fill="#fff" stroke="#1b2a5e"/><path d="M24 130L176 34" ' + DASH + '/>' + P(16, 148, "A") + P(160, 148, "B") + P(186, 30, "C") + P(40, 28, "D") + L(88, 146, "40 m") + L(198, 86, "30 m") + L(110, 74, "50 m")); },
+    pelouse: function () { return svg("0 0 240 156", "Vu de dessus, un coin de jardin triangulaire ABC à semer de gazon, avec un sac de graines : AB = 12 m, AC = 16 m, BC = 20 m.",
+      '<rect width="240" height="156" fill="#e8dcc6"/><path d="M40 132L152 132L40 48Z" fill="#8fd17a" stroke="#3d7d33" stroke-width="2"/><path d="M52 120l3 -6l3 6M70 110l3 -6l3 6M60 92l3 -6l3 6M90 122l3 -6l3 6M48 74l3 -6l3 6M110 124l3 -6l3 6" fill="none" stroke="#3d7d33" stroke-width="1.5"/><path d="M34 40V138H160" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="2 4"/><rect x="186" y="66" width="36" height="46" rx="4" fill="#ffc61a" stroke="#1b2a5e" stroke-width="1.5"/><path d="M186 76h36" stroke="#1b2a5e"/>' + Wd(204, 92, "graines", "#1b2a5e") + Wd(204, 104, "25 m²", "#1b2a5e") + '<path d="M40 132L152 132L40 48Z" ' + SEG + '/>' + P(28, 48, "B") + P(28, 150, "A") + P(162, 150, "C") + L(18, 92, "12 m") + L(96, 146, "16 m") + L(108, 82, "20 m")); },
+    trajet: function () { return svg("0 0 240 156", "Plan du quartier : maison M, boulangerie B, collège C. La rue MB = 0,6 km, l'avenue BC = 0,8 km, le raccourci par le parc MC = 1 km.",
+      '<rect width="240" height="156" fill="#f4f1e8"/><path d="M46 30L172 118L46 118Z" fill="#a8d88a"/>' + T(70, 96, 8) + T(90, 104, 7) + T(62, 70, 7) + T(110, 108, 6) + '<circle cx="80" cy="84" r="6" fill="#7cc3e8" stroke="#1b2a5e"/><path d="M40 0V124H240" fill="none" stroke="#8a95a8" stroke-width="12"/><path d="M40 0V124H240" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/><path d="M52 18l10 -10l10 10v12h-20z" fill="#e63946" stroke="#1b2a5e" stroke-width="1.3"/><rect x="4" y="132" width="26" height="18" fill="#fff4b8" stroke="#1b2a5e" stroke-width="1.3"/><path d="M2 132h30l-3 -6h-24z" fill="#e63946" stroke="#1b2a5e"/><rect x="182" y="90" width="40" height="26" fill="#bcd3f5" stroke="#1b2a5e" stroke-width="1.3"/><path d="M188 98h6M200 98h6M212 98h6M200 116v-8h8v8M202 90V78" stroke="#1b2a5e"/><path d="M202 78h10l-3 4l3 4h-10" fill="#e63946"/><path d="M40 24L173 124" ' + DASH + '/>' + P(28, 22, "M") + P(48, 146, "B") + P(176, 142, "C") + L(40, 74, "0,6 km") + L(132, 124, "0,8 km") + L(122, 66, "1 km") + Wd(96, 22, "maison") + Wd(202, 72, "collège") + Wd(86, 148, "boulangerie")); },
+    terrasse: function () { return svg("0 0 240 156", "Vu de dessus, la terrasse en bois de Kevin : AB = 2,1 m, AC = 2,8 m, diagonale BC = 3,5 m.",
+      '<rect width="240" height="156" fill="#b8e0a0"/><rect x="40" y="46" width="112" height="84" fill="#d9a066" stroke="#8a5a2b" stroke-width="2"/><path d="M40 58h112M40 70h112M40 82h112M40 94h112M40 106h112M40 118h112" stroke="#b07a42" stroke-width="1.2"/><rect x="118" y="54" width="22" height="22" rx="4" fill="#fff" stroke="#1b2a5e" stroke-width="1.3"/><circle cx="64" cy="112" r="9" fill="#2a9d8f" stroke="#1b2a5e" stroke-width="1.3"/><rect x="186" y="60" width="30" height="40" rx="3" fill="#ffc61a" stroke="#1b2a5e" stroke-width="1.5"/>' + Wd(201, 84, "mètre", "#1b2a5e") + '<path d="M40 130V46M40 130H152" fill="none" stroke="#c2571a" stroke-width="3"/><path d="M40 46L152 130" ' + DASH + '/>' + P(28, 148, "A") + P(28, 44, "B") + P(164, 148, "C") + L(20, 88, "2,1 m") + L(96, 146, "2,8 m") + L(112, 82, "3,5 m")); },
+    skate: function () { return svg("0 0 240 156", "Au skatepark, le profil ABC d'un module : hauteur AB = 0,9 m, base BC = 1,2 m, pente AC = 1,5 m.",
+      '<rect width="240" height="156" fill="#dff1fb"/><rect y="120" width="240" height="36" fill="#b9c2cc"/><path d="M0 120h240" stroke="#1b2a5e" stroke-width="2"/><path d="M190 120v-34h40v34" fill="#e3cfb2" stroke="#1b2a5e" stroke-width="1.5"/><text x="210" y="108" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="800" font-size="14" fill="#9b5de5">SK8</text><path d="M60 48L60 120L156 120Z" fill="#c7cdd6" stroke="#1b2a5e" stroke-width="2"/><path d="M60 48h-6" stroke="#8a95a8" stroke-width="5"/><g transform="rotate(37 116 84)"><rect x="100" y="80" width="30" height="4" rx="2" fill="#e63946"/><circle cx="105" cy="87" r="2.5" fill="#1b2a5e"/><circle cx="125" cy="87" r="2.5" fill="#1b2a5e"/><path d="M110 80l4 -16l6 16M114 64v-14M114 56l-8 6M114 56l8 -6" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><circle cx="114" cy="45" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="1.5"/></g><path d="M60 48L60 120L156 120Z" ' + SEG + '/>' + P(48, 46, "A") + P(48, 138, "B") + P(164, 138, "C") + L(34, 86, "0,9 m") + L(108, 138, "1,2 m") + L(92, 72, "1,5 m")); },
+    biblio: function () { return svg("0 0 240 160", "Dans une chambre, une bibliothèque qui penche un peu : 1,2 m de large, 1,6 m de haut, diagonale mesurée 2,02 m.",
+      '<rect width="240" height="160" fill="#fbe9d7"/><rect y="140" width="240" height="20" fill="#c9a77c"/><path d="M70 140L142 140L148 44L76 44Z" fill="#f3e2b3" stroke="#8a5a2b" stroke-width="4"/><path d="M74 108h70M72 76h74" stroke="#8a5a2b" stroke-width="3"/>' + books(80, 76, 8) + books(80, 108, 9) + books(78, 140, 6) + '<rect x="180" y="112" width="40" height="28" fill="#d9a066" stroke="#1b2a5e" stroke-width="1.3"/>' + Wd(200, 130, "KIT", "#1b2a5e") + '<path d="M70 140L148 44" ' + DASH + '/>' + L(106, 152, "1,2 m") + L(170, 92, "1,6 m") + L(96, 60, "2,02 m")); },
+    cerf: function () { return svg("0 0 240 160", "Dans le ciel, le cerf-volant ABCD de Nour, baguettes [AC] et [BD] croisées en O : AO = 30 cm, BO = 40 cm, AB = 50 cm, OC = 96 cm.",
+      '<rect width="240" height="160" fill="#cfe9fb"/><path d="M150 26a10 10 0 0 1 20 0a8 8 0 0 1 16 4h-40a6 6 0 0 1 4 -4z" fill="#fff"/><path d="M0 150Q120 128 240 150V160H0Z" fill="#8fd17a"/><path d="M80 20L48 44L80 120.8Z" fill="#ff6b6b" stroke="#1b2a5e" stroke-width="2"/><path d="M80 20L112 44L80 120.8Z" fill="#ffd166" stroke="#1b2a5e" stroke-width="2"/><path d="M80 20V120.8M48 44H112" stroke="#8a5a2b" stroke-width="2.5"/><path d="M80 121c-8 8 8 14 0 22" fill="none" stroke="#1f56d6" stroke-width="2"/><path d="M80 121L206 138" stroke="#56608a" stroke-width="1"/><path d="M206 138l6 -8M210 138v14" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><circle cx="210" cy="132" r="4" fill="#f1c59b" stroke="#1b2a5e"/><path d="M80 20L48 44L80 44Z" ' + SEG + '/>' + P(80, 14, "A") + P(36, 48, "B") + P(70, 134, "C") + P(124, 48, "D") + P(94, 60, "O") + L(110, 28, "30 cm") + L(56, 62, "40 cm") + L(34, 26, "50 cm") + L(104, 92, "96 cm")); },
+    echelle: function () { return svg("0 0 240 156", "Une échelle de 6,5 m contre le mur d'une maison : pied à 2,5 m du mur, haut à 6 m du sol. Après avoir glissé, pied à 3,9 m. Gouttière à 5,5 m.",
+      '<rect width="240" height="156" fill="#dff1fb"/><path d="M0 26L58 10L58 30L0 30Z" fill="#b5442c" stroke="#1b2a5e" stroke-width="1.5"/><rect y="30" width="50" height="104" fill="#f2d7b6" stroke="#1b2a5e" stroke-width="1.5"/><rect x="12" y="66" width="20" height="24" fill="#bcd3f5" stroke="#1b2a5e" stroke-width="1.3"/><path d="M0 46h54" stroke="#56608a" stroke-width="5" stroke-linecap="round"/><rect y="134" width="240" height="22" fill="#8fd17a"/>' + lad(90, 134, 50, 38) + lad(112.4, 134, 50, 50.8, 0.45) + '<path d="M50 134V38L90 134Z" ' + SEG + '/><path d="M50 134L112.4 134" stroke="#c2571a" stroke-width="2" stroke-dasharray="4 4"/>' + P(42, 150, "") + L(30, 100, "6 m") + L(70, 147, "2,5 m") + L(124, 147, "3,9 m") + L(92, 82, "6,5 m") + Wd(90, 42, "gouttière : 5,5 m", "#1b2a5e")); },
+    armoire: function () { return svg("0 0 240 160", "Dans une chambre, une armoire couchée ABCD : AB = 0,7 m, BC = 2,4 m, diagonale AC = 2,5 m. Le plafond est à 2,45 m.",
+      '<rect width="240" height="160" fill="#fbefe0"/><rect width="240" height="17" fill="#e3cfb2"/><path d="M0 17.5h240" stroke="#1b2a5e" stroke-width="2"/><rect y="140" width="240" height="20" fill="#c9a77c"/><path d="M14 20V138" stroke="#56608a" stroke-width="1.5"/><path d="M10 20h8M10 138h8" stroke="#56608a" stroke-width="1.5"/><rect x="40" y="105" width="120" height="35" fill="#e0a458" stroke="#8a5a2b" stroke-width="3"/><path d="M80 105v35M120 105v35" stroke="#8a5a2b" stroke-width="1.5"/><path d="M76 120v6M84 120v6M116 120v6M124 120v6" stroke="#1b2a5e" stroke-width="2"/><path d="M160 140L40 140" stroke="#c2571a" stroke-width="3"/><path d="M160 105V140" stroke="#c2571a" stroke-width="3"/><path d="M160 105L40 140" ' + DASH + '/>' + P(172, 104, "A") + P(172, 152, "B") + P(32, 152, "C") + P(32, 104, "D") + L(196, 124, "0,7 m") + L(100, 152, "2,4 m") + L(100, 96, "2,5 m") + L(30, 74, "2,45 m") + Wd(120, 13, "plafond")); },
+    parc: function () { return svg("0 0 240 156", "Le parc de la ville : allées [AB], [AC], [BC] et [AD], fontaine en A, banc en D sur [BC]. AB = 39 m, AD = 36 m, BD = 15 m, DC = 48 m.",
+      '<rect width="240" height="156" fill="#a8d88a"/>' + T(150, 40, 12) + T(176, 60, 10) + T(20, 50, 10) + T(214, 100, 9) + T(120, 30, 8) + '<path d="M20 128L201 128L63 24ZM63 24V128" fill="none" stroke="#e8d3a8" stroke-width="11" stroke-linejoin="round"/><circle cx="63" cy="24" r="9" fill="#7cc3e8" stroke="#1b2a5e" stroke-width="1.5"/><rect x="56" y="132" width="16" height="5" fill="#8a5a2b"/><path d="M20 128L201 128L63 24Z" fill="none" stroke="#c2571a" stroke-width="2.5" stroke-linejoin="round"/><path d="M63 24V128" ' + DASH + '/>' + P(80, 18, "A") + P(10, 132, "B") + P(64, 150, "D") + P(214, 132, "C") + L(30, 74, "39 m") + L(84, 84, "36 m") + L(40, 146, "15 m") + L(134, 146, "48 m") + Wd(102, 30, "fontaine") + Wd(96, 140, "banc")); },
+    planches: function () { return svg("0 0 240 150", "Les cinq planches de Tom : 9 dm, 12 dm, 15 dm, 20 dm, 25 dm.",
+      '<rect width="240" height="150" fill="#fbefe0"/>' + [[9, 18], [12, 44], [15, 70], [20, 96], [25, 122]].map(function (q) { var w = q[0] * 7; return '<rect x="14" y="' + (q[1] - 8) + '" width="' + w + '" height="14" rx="2" fill="#d9a066" stroke="#8a5a2b" stroke-width="1.5"/><path d="M20 ' + (q[1] - 2) + "h" + (w - 14) + '" stroke="#b07a42" stroke-width="1"/>' + L(14 + w + 24, q[1] - 1, q[0] + " dm"); }).join("") + '<path d="M200 30l20 -14M214 12l10 8" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/>'); }
+  };
+  /* ===== exercices interactifs ===== */
+  function fr(x, d) { var s = (+x.toFixed(d === undefined ? 4 : d)).toString().replace(".", ","); return s.replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function sq(x) { return Math.round(x * x * 1e6) / 1e6; }
+  var WID = {
+    ordre: {
+      et: [["a", "Dans le triangle ABC, le plus grand côté est [BC]."], ["x", "D'après le théorème de Pythagore,"], ["c", "D'autre part, AB² + AC² = 36 + 64 = 100."], ["f", "ABC est rectangle en A."], ["d", "On constate que BC² = AB² + AC²."], ["y", "ABC est rectangle en B."], ["b", "D'une part, BC² = 10² = 100."], ["e", "D'après la réciproque du théorème de Pythagore,"]],
+      init: function (box) {
+        var W = this; box.__s = { rep: [] };
+        function draw() {
+          var s = box.__s, h = '<p class="w-q">Ta rédaction <small>(touche une étiquette pour la retirer)</small></p><ol class="w-rep">';
+          s.rep.forEach(function (id) { h += '<li><button type="button" class="w-tag in" data-id="' + id + '">' + W.txt(id) + "</button></li>"; });
+          if (!s.rep.length) h += '<li class="w-vide">Touche les étiquettes ci-dessous…</li>';
+          h += '</ol><div class="w-pool">';
+          W.et.forEach(function (e) { if (s.rep.indexOf(e[0]) < 0) h += '<button type="button" class="w-tag" data-id="' + e[0] + '">' + e[1] + "</button>"; });
+          box.innerHTML = h + "</div>";
+        }
+        box.onclick = function (ev) { var b = ev.target.closest(".w-tag"); if (!b) return; var s = box.__s, id = b.getAttribute("data-id"), k = s.rep.indexOf(id); if (k >= 0) s.rep.splice(k, 1); else s.rep.push(id); draw(); };
+        draw();
+      },
+      txt: function (id) { return this.et.filter(function (e) { return e[0] === id; })[0][1]; },
+      check: function (box) {
+        var r = box.__s.rep, bon = ["a", "b", "c", "d", "e", "f"];
+        if (!r.length) return { vide: true, m: "Touche les étiquettes pour écrire ta rédaction." };
+        if (r.indexOf("x") >= 0) return { m: "Piège ! Le théorème de Pythagore suppose déjà l'angle droit. Ici, on veut le prouver : c'est la réciproque." };
+        if (r.indexOf("y") >= 0) return { m: "Piège ! L'angle droit est en face du plus grand côté [BC] : il est en A, pas en B." };
+        if (r.length < 6) return { m: "Il manque des étiquettes : ta rédaction n'est pas finie." };
+        if (r.join("") !== bon.join("")) return { m: "Toutes les étiquettes sont bonnes, mais pas dans le bon ordre : plus grand côté, deux calculs, comparaison, puis conclusion." };
+        return { ok: true };
+      }
+    },
+    detecteur: {
+      R: [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [0.6, 0.8, 1], [1.5, 2, 2.5], [2.4, 3.2, 4], [20, 21, 29], [12, 16, 20], [10, 24, 26], [0.9, 1.2, 1.5], [3.6, 4.8, 6]],
+      N: [[4, 5, 6], [6, 8, 11], [5, 12, 14], [7, 8, 10], [9, 12, 16], [0.6, 0.8, 1.1], [1.5, 2, 2.6], [8, 15, 18], [10, 11, 15], [2, 3, 4], [20, 21, 30], [11, 12, 16], [5, 6, 8], [7, 24, 26]],
+      init: function (box) {
+        var W = this; box.__s = { serie: 0, done: false, msg: "", cur: null, last: -1 };
+        function tirer() { var s = box.__s, t, k; do { var rect = Math.random() < 0.5, L = rect ? W.R : W.N; k = Math.floor(Math.random() * L.length) + (rect ? 0 : 100); t = { c: L[k % 100].slice(), r: rect }; } while (k === s.last); s.last = k; var o = t.c.slice().sort(function () { return Math.random() - 0.5; }); t.o = o; s.cur = t; }
+        function draw() {
+          var s = box.__s, t = s.cur, pts = "";
+          for (var i = 0; i < 6; i++) pts += '<span class="w-pt' + (i < s.serie ? " on" : "") + '"></span>';
+          var h = '<div class="w-serie">' + pts + "<b>" + s.serie + "/6</b></div>";
+          if (s.done) h += '<div class="w-gagne">🏆 Détecteur validé ! Tu peux continuer à t\'entraîner.</div>';
+          h += '<div class="w-tri">Triangle de côtés <b>' + t.o.map(function (x) { return fr(x) + " cm"; }).join(" ; ") + "</b></div>";
+          h += '<div class="w-btns"><button type="button" class="w-big" data-r="1">📐 Rectangle</button><button type="button" class="w-big non" data-r="0">✖ Pas rectangle</button></div>';
+          h += '<div class="w-msg">' + s.msg + "</div>";
+          box.innerHTML = h;
+        }
+        box.onclick = function (ev) {
+          var b = ev.target.closest("[data-r]"); if (!b) return;
+          var s = box.__s, t = s.cur, c = t.c, rep = b.getAttribute("data-r") === "1";
+          var expl = fr(c[2]) + "² = " + fr(sq(c[2])) + " et " + fr(c[0]) + "² + " + fr(c[1]) + "² = " + fr(sq(c[0])) + " + " + fr(sq(c[1])) + " = " + fr(sq(c[0]) + sq(c[1]));
+          if (rep === t.r) { s.serie++; s.msg = '<span class="w-ok">✔ Juste ! ' + expl + ".</span>"; }
+          else { s.serie = 0; s.msg = '<span class="w-ko">✘ Raté, la série repart à 0. ' + expl + " : " + (t.r ? "c'est égal, donc rectangle." : "ce n'est pas égal, donc pas rectangle.") + "</span>"; }
+          var fin = false; if (s.serie >= 6 && !s.done) { s.done = true; fin = true; }
+          tirer(); draw();
+          if (fin) { var f = box.closest("form"); if (f) f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
+        };
+        tirer(); draw();
+      },
+      check: function (box) { var s = box.__s; return s.done ? { ok: true } : { m: "Il te faut 6 bonnes réponses d'affilée. Ta série : " + s.serie + "/6." }; }
+    },
+    corde: {
+      init: function (box) {
+        box.__s = { a: 4, b: 4 };
+        function draw() {
+          var s = box.__s, a = s.a, b = s.b, c = 12 - a - b, h = '<div class="w-step">';
+          [["a", "Côté 1", a], ["b", "Côté 2", b]].forEach(function (q) { h += '<div class="w-st"><span>' + q[1] + '</span><button type="button" data-k="' + q[0] + '" data-d="-1" aria-label="moins">−</button><b>' + q[2] + '</b><button type="button" data-k="' + q[0] + '" data-d="1" aria-label="plus">+</button></div>'; });
+          h += '<div class="w-st"><span>Côté 3</span><b>' + c + "</b><small>(le reste)</small></div></div>";
+          var ok = c >= 1 && a < b + c && b < a + c && c < a + b, svg = '<svg viewBox="0 0 240 150" role="img" aria-label="La corde à 12 nœuds"><rect width="240" height="150" fill="#f3e2b3"/><path d="M0 128Q60 118 120 126T240 122V150H0Z" fill="#7cc3e8"/>';
+          if (ok) {
+            var u = 26, x = (a * a + c * c - b * b) / (2 * a), y = Math.sqrt(Math.max(0, c * c - x * x)), P = [[0, 0], [a, 0], [x, -y]];
+            var minx = Math.min(0, x), maxx = Math.max(a, x), ox = 120 - (minx + maxx) / 2 * u, oy = 75 + y * u / 2;
+            var Q = P.map(function (p) { return [ox + p[0] * u, oy + p[1] * u]; });
+            svg += '<path d="M' + Q[0] + "L" + Q[1] + "L" + Q[2] + 'Z" fill="rgba(194,87,26,.12)" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/>';
+            var seg = [[0, 1, a], [1, 2, b], [2, 0, c]];
+            seg.forEach(function (g) { for (var k = 0; k < g[2]; k++) { var t = k / g[2], px = Q[g[0]][0] + (Q[g[1]][0] - Q[g[0]][0]) * t, py = Q[g[0]][1] + (Q[g[1]][1] - Q[g[0]][1]) * t; svg += '<circle cx="' + px + '" cy="' + py + '" r="' + (k ? 3.5 : 5.5) + '" fill="' + (k ? "#5a3412" : "#c2571a") + '" stroke="#fff" stroke-width="1"/>'; } });
+            var mid = function (i, j) { return [(Q[i][0] + Q[j][0]) / 2, (Q[i][1] + Q[j][1]) / 2]; };
+            [[0, 1, a, 14], [1, 2, b, 0], [2, 0, c, 0]].forEach(function (g) { var m = mid(g[0], g[1]); svg += L(m[0], m[1] + g[3], String(g[2])); });
+          } else svg += '<text x="120" y="70" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="700" font-size="14" fill="#b3261e">La corde ne se ferme pas en triangle !</text>';
+          box.innerHTML = '<p class="w-q">Règle les deux premiers côtés (en intervalles). Le troisième prend le reste de la corde.</p>' + h + '<div class="fxfig" style="margin:8px 0 0">' + svg + "</svg></div>";
+        }
+        box.onclick = function (ev) { var b = ev.target.closest("[data-k]"); if (!b) return; var s = box.__s, k = b.getAttribute("data-k"); s[k] = Math.max(1, Math.min(10, s[k] + +b.getAttribute("data-d"))); draw(); };
+        draw();
+      },
+      check: function (box) {
+        var s = box.__s, t = [s.a, s.b, 12 - s.a - s.b].sort(function (x, y) { return x - y; });
+        if (t[0] < 1 || t[2] >= t[0] + t[1]) return { m: "Avec ces longueurs, la corde ne se ferme pas en triangle : le plus grand côté est trop long." };
+        if (t.join() === "3,4,5") return { ok: true };
+        return { m: "Le plus grand côté a " + t[2] + " intervalles : " + t[2] + "² = " + t[2] * t[2] + ", mais " + t[0] + "² + " + t[1] + "² = " + (t[0] * t[0] + t[1] * t[1]) + ". Pas d'angle droit." };
+      }
+    },
+    biblio: {
+      init: function (box) {
+        box.__s = { p: 88.8 };
+        function diag(p) { return Math.sqrt(4 + 3.84 * Math.cos(p * Math.PI / 180)); }
+        function draw() {
+          var s = box.__s, p = s.p, pv = (90 + (p - 90) * 5) * Math.PI / 180, A = [70, 136], B = [142, 136], dx = 96 * Math.cos(pv), dy = -96 * Math.sin(pv), D = [A[0] + dx, A[1] + dy], C = [B[0] + dx, B[1] + dy];
+          var sh = function (t) { return [A[0] + dx * t, A[1] + dy * t]; }, s1 = sh(1 / 3), s2 = sh(2 / 3);
+          var svg = '<svg viewBox="0 0 240 156" role="img" aria-label="La bibliothèque d\'Emma"><rect width="240" height="156" fill="#fbe9d7"/><rect y="136" width="240" height="20" fill="#c9a77c"/><path d="M' + A + "L" + B + "L" + C + "L" + D + 'Z" fill="#f3e2b3" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/><path d="M' + s1 + "l72 0M" + s2 + 'l72 0" stroke="#8a5a2b" stroke-width="3"/><path d="M' + A + "L" + C + '" fill="none" stroke="#c2571a" stroke-width="3" stroke-dasharray="7 5"/>';
+          if (Math.abs(p - 90) < 0.05) svg += '<path d="M70 124h12v12" fill="none" stroke="#17703f" stroke-width="3"/>';
+          svg += '<rect x="166" y="14" width="68" height="30" rx="6" fill="#1b2a5e"/><text x="200" y="35" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="16" fill="#ffe45e" style="stroke:none">' + fr(diag(p), 3).replace(/,(\d)$/, ",$100").replace(/,(\d\d)$/, ",$10") + ' m</text><text x="200" y="56" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="10" fill="#56608a">mètre laser</text></svg>';
+          var sv = box.querySelector(".w-svg"); if (sv) sv.innerHTML = svg; else box.innerHTML = '<p class="w-q">Fais glisser pour pousser la bibliothèque. Le mètre laser mesure la diagonale.</p><div class="fxfig w-svg" style="margin:6px 0">' + svg + '</div><input type="range" min="86" max="94" step="0.2" value="' + p + '" aria-label="Pousser la bibliothèque"><div class="w-lr"><span>◀ à gauche</span><span>à droite ▶</span></div>';
+        }
+        box.oninput = function (ev) { if (ev.target.type === "range") { box.__s.p = Math.round(+ev.target.value * 10) / 10; draw(); } };
+        draw();
+      },
+      check: function (box) {
+        var p = box.__s.p, d = Math.sqrt(4 + 3.84 * Math.cos(p * Math.PI / 180));
+        if (Math.abs(p - 90) < 0.05) return { ok: true };
+        return { m: "Le mètre affiche " + fr(d, 3) + " m. Ce n'est pas encore la diagonale qu'il faut. Pousse encore." };
+      }
+    },
+    echelle: {
+      init: function (box) {
+        box.__s = { d: 2.5 };
+        function draw() {
+          var s = box.__s, d = s.d, hh = Math.sqrt(42.25 - d * d), u = 16, x0 = 50, y0 = 138, F = [x0 + d * u, y0], T = [x0, y0 - hh * u], gy = y0 - 5.6 * u;
+          var svg = '<svg viewBox="0 0 240 156" role="img" aria-label="Échelle contre le mur"><rect width="240" height="156" fill="#dff1fb"/><path d="M0 22L58 6L58 26L0 26Z" fill="#b5442c" stroke="#1b2a5e" stroke-width="1.5"/><rect y="26" width="50" height="112" fill="#f2d7b6" stroke="#1b2a5e" stroke-width="1.5"/><rect x="12" y="70" width="20" height="24" fill="#bcd3f5" stroke="#1b2a5e" stroke-width="1.3"/><path d="M0 ' + gy + "h56" + '" stroke="#56608a" stroke-width="6" stroke-linecap="round"/><rect y="138" width="240" height="18" fill="#8fd17a"/>' + lad(F[0], F[1], T[0], T[1]) + Wd(110, gy + 4, "gouttière : 5,6 m", "#1b2a5e") + L(x0 + d * u / 2, 148, fr(d, 1) + " m");
+          var ok = Math.abs(d - 3.3) < 0.01; if (ok) svg += '<circle cx="' + T[0] + '" cy="' + T[1] + '" r="9" fill="none" stroke="#17703f" stroke-width="3"/>';
+          svg += "</svg>";
+          var sv = box.querySelector(".w-svg"); if (sv) sv.innerHTML = svg; else box.innerHTML = '<p class="w-q">Fais glisser pour déplacer le pied de l\'échelle, au dixième de mètre près.</p><div class="fxfig w-svg" style="margin:6px 0">' + svg + '</div><input type="range" min="1" max="5" step="0.1" value="' + d + '" aria-label="Distance du pied au mur"><div class="w-lr"><span>près du mur</span><span>loin du mur</span></div>';
+        }
+        box.oninput = function (ev) { if (ev.target.type === "range") { box.__s.d = Math.round(+ev.target.value * 10) / 10; draw(); } };
+        draw();
+      },
+      check: function (box) {
+        var d = box.__s.d, h = Math.sqrt(42.25 - d * d);
+        if (Math.abs(d - 3.3) < 0.01) return { ok: true };
+        return { m: "Pied à " + fr(d, 1) + " m : le haut arrive à " + fr(h, 2) + " m, " + (h > 5.6 ? "plus haut" : "plus bas") + " que la gouttière (5,6 m)." };
+      }
+    }
+  };
+  var CEINT = [
+    { id: "blanche", nom: "Blanche", col: "#FFFFFF", titre: "Les bases", but: "Je repère le plus grand côté, je choisis le bon théorème et je me méfie du « presque »." },
+    { id: "orange", nom: "Orange", col: "#F28C28", titre: "Je rédige un oui ou un non", but: "Je teste un triangle et je conclus : angle droit, pas d'angle droit, ou lequel." },
+    { id: "verte", nom: "Verte", col: "#3FA766", titre: "Je décide dans la vie courante", but: "Étagère, bac à sable, porte, parasol, city stade : je traduis la situation en triangle et je réponds." },
+    { id: "marron", nom: "Marron", col: "#8B5A2B", titre: "Type brevet", but: "Je prouve (ou je refuse) un angle droit, puis je m'en sers : quantité, trajet, longueur." },
+    { id: "noire", nom: "Noire", col: "#22303F", titre: "Le brevet", but: "Je mélange le théorème et sa réciproque dans un même problème de la vie courante." }
+  ];
+
+  var EX = [
+    /* ===== BLANCHE : classique, les bases ===== */
+    { id: "B1", c: 0, titre: "Le plus grand côté", but: "Je repère le plus grand côté",
+      enonce: "<p>Pour chaque triangle, écris la longueur de son plus grand côté (en cm).</p><p>a) 6 ; 8 ; 10<br>b) 3,2 ; 3,15 ; 2,9<br>c) 12 ; 13 ; 5</p>",
+      champs: [
+        { k: "num", nom: "a)", pre: "a)", post: "cm", ans: 10, p: [] },
+        { k: "num", nom: "b)", pre: "b)", post: "cm", ans: 3.2, p: [{ v: 3.15, m: "3,2 = 3,20, et 3,20 est plus grand que 3,15 : compare les centièmes." }] },
+        { k: "num", nom: "c)", pre: "c)", post: "cm", ans: 13, p: [{ v: 12, m: "13 est plus grand que 12." }] }],
+      astuces: ["Le plus grand côté est le plus grand nombre. Pour les décimaux, écris les mêmes chiffres après la virgule : 3,2 = 3,20."],
+      sol: "a) <b>10</b>. b) 3,2 = 3,20 et 3,20 &gt; 3,15 &gt; 2,90 : <b>3,2</b>. c) <b>13</b>.<br>L'angle droit, s'il existe, est toujours en face de ce côté." },
+    { id: "B2", c: 0, titre: "Quel théorème ?", but: "Je choisis entre Pythagore et sa réciproque",
+      enonce: "<p>Pour chaque situation, choisis le théorème à utiliser.</p>",
+      champs: [
+        { k: "ch", q: "a) ABC est rectangle en A. AB = 3 cm et AC = 4 cm. On cherche BC.", o: [
+          { t: "Le théorème de Pythagore", ok: true },
+          { t: "La réciproque du théorème de Pythagore", m: "La réciproque sert à prouver un angle droit. Ici, on sait déjà que ABC est rectangle." }] },
+        { k: "ch", q: "b) DEF : DE = 5 cm, DF = 12 cm, EF = 13 cm. On veut savoir si DEF est rectangle.", o: [
+          { t: "Le théorème de Pythagore", m: "On ne sait pas encore que DEF est rectangle : on ne peut pas partir de là." },
+          { t: "La réciproque du théorème de Pythagore", ok: true }] },
+        { k: "ch", q: "c) RST est rectangle en S. RS = 9 cm et ST = 12 cm. On cherche RT.", o: [
+          { t: "Le théorème de Pythagore", ok: true },
+          { t: "La réciproque du théorème de Pythagore", m: "On sait déjà que RST est rectangle : on calcule une longueur." }] }],
+      astuces: ["Angle droit connu : on calcule une longueur, c'est Pythagore. Angle droit à prouver : c'est la réciproque."],
+      sol: "a) <b>Pythagore</b> : BC² = 9 + 16 = 25, donc BC = 5 cm.<br>b) <b>La réciproque</b> : 13² = 169 = 25 + 144.<br>c) <b>Pythagore</b> : RT² = 81 + 144 = 225, donc RT = 15 cm." },
+    { id: "B3", c: 0, titre: "La bonne phrase", but: "Je choisis la bonne conclusion",
+      enonce: "<p>Pour chaque triangle, les deux calculs sont déjà faits. Choisis la bonne conclusion.</p>",
+      champs: [
+        { k: "ch", q: "a) Triangle ABC : BC² = 100 et AB² + AC² = 100.", o: [
+          { t: "D'après le théorème de Pythagore, ABC est rectangle en A.", m: "Le théorème de Pythagore part d'un triangle qu'on sait déjà rectangle. Ici, on veut le prouver." },
+          { t: "D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.", ok: true },
+          { t: "D'après la contraposée du théorème de Pythagore, ABC est rectangle en A.", m: "La contraposée sert à dire « non », pas « oui »." }] },
+        { k: "ch", q: "b) Triangle DEF : EF² = 25 et DE² + DF² = 26.", o: [
+          { t: "D'après la réciproque du théorème de Pythagore, DEF n'est pas rectangle.", m: "La réciproque sert à dire « oui », quand l'égalité est vérifiée. Ici, elle ne l'est pas." },
+          { t: "L'égalité de Pythagore n'est pas vérifiée, donc DEF n'est pas rectangle.", ok: true },
+          { t: "D'après la contraposée du théorème de Pythagore, DEF n'est pas rectangle.", ok: true },
+          { t: "Les deux nombres sont proches, donc DEF est presque rectangle.", m: "« Presque » n'existe pas : si l'égalité n'est pas vérifiée, le triangle n'est pas rectangle." }] }],
+      astuces: ["« Oui » : on utilise la réciproque. « Non » : on dit que l'égalité n'est pas vérifiée, ou on cite la contraposée."],
+      sol: "a) L'égalité est vérifiée : <b>d'après la réciproque</b> du théorème de Pythagore, ABC est rectangle en A.<br>b) 25 ≠ 26 : <b>l'égalité n'est pas vérifiée</b>, donc DEF n'est pas rectangle. On peut aussi citer la contraposée." },
+    { id: "B4", c: 0, titre: "La rédaction en désordre", but: "Je remets une preuve dans l'ordre", inter: true,
+      enonce: "<p>Dans le triangle ABC : AB = 6 cm, AC = 8 cm et BC = 10 cm. Touche les étiquettes pour écrire la preuve dans l'ordre. Attention, deux étiquettes sont des pièges.</p>",
+      champs: [{ k: "w", w: "ordre", nom: "Rédaction" }],
+      astuces: ["Une preuve se lit comme une recette : le plus grand côté, les deux calculs, la comparaison, puis la conclusion avec le bon théorème.", "On veut prouver l'angle droit : c'est la réciproque. Et l'angle droit est en face de [BC]."],
+      sol: "Dans le triangle ABC, le plus grand côté est [BC].<br>D'une part, <span class=\"n\">BC² = 10² = 100</span>.<br>D'autre part, <span class=\"n\">AB² + AC² = 36 + 64 = 100</span>.<br>On constate que BC² = AB² + AC².<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en A." },
+    { id: "B5", c: 0, titre: "Presque rectangle", but: "Je compare deux nombres sans me laisser tromper",
+      enonce: "<p>Une fiche annonce un triangle de côtés 5 cm, 12 cm et 13,1 cm. Est-il rectangle ?</p>",
+      champs: [
+        { k: "num", nom: "13,1²", pre: "13,1² =", ans: 171.61, p: [{ v: 26.2, m: "26,2 = 13,1 × 2. Le carré, c'est 13,1 × 13,1." }] },
+        { k: "num", nom: "5² + 12²", pre: "5² + 12² =", ans: 169, p: [{ v: 17, m: "17 = 5 + 12. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "Le triangle est…", o: [
+          { t: "rectangle", m: "171,61 et 169 ne sont pas égaux. « Presque égal » ne suffit pas." },
+          { t: "pas rectangle", ok: true }] }],
+      astuces: ["Le plus grand côté est 13,1. Calcule son carré, puis la somme des deux autres carrés, sans arrondir."],
+      sol: "Le plus grand côté est 13,1.<br>D'une part, <span class=\"n\">13,1² = 171,61</span>. D'autre part, <span class=\"n\">5² + 12² = 25 + 144 = 169</span>.<br>171,61 ≠ 169 : l'égalité n'est pas vérifiée, donc le triangle <b>n'est pas rectangle</b>. Avec 13 cm, il l'aurait été." },
+
+    /* ===== ORANGE : classique, je rédige ===== */
+    { id: "O1", c: 1, titre: "Le triangle EFG", but: "Je prouve un angle droit",
+      enonce: "<p>Dans le triangle EFG : EF = 7,5 cm, EG = 4,5 cm et FG = 6 cm. Fais un schéma à main levée.</p>",
+      champs: [
+        { k: "num", nom: "EF²", pre: "EF² =", ans: 56.25, p: [{ v: 15, m: "15 = 7,5 × 2. Le carré, c'est 7,5 × 7,5." }] },
+        { k: "num", nom: "EG² + FG²", pre: "EG² + FG² =", ans: 56.25, p: [{ v: 10.5, m: "10,5 = 4,5 + 6. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "Le triangle EFG est…", o: [
+          { t: "rectangle en G", ok: true },
+          { t: "rectangle en E", m: "L'angle droit est en face du plus grand côté, [EF] : il est donc en G." },
+          { t: "rectangle en F", m: "L'angle droit est en face du plus grand côté, [EF] : il est donc en G." },
+          { t: "pas rectangle", m: "Les deux calculs donnent 56,25 : l'égalité est vérifiée." }] }],
+      astuces: ["Le plus grand côté est [EF]. L'angle droit est en face : quel sommet n'est pas sur [EF] ?"],
+      sol: "Dans EFG, le plus grand côté est [EF].<br>D'une part, <span class=\"n\">EF² = 7,5² = 56,25</span>. D'autre part, <span class=\"n\">EG² + FG² = 20,25 + 36 = 56,25</span>.<br>On constate que <span class=\"n\">EF² = EG² + FG²</span>. D'après la réciproque du théorème de Pythagore, EFG est rectangle en G." },
+    { id: "O2", c: 1, titre: "Le triangle qui ne ferme pas", but: "Je refuse un angle droit",
+      enonce: "<p>Dans le triangle ABC : AB = 5 cm, AC = 6 cm et BC = 8 cm. ABC est-il rectangle en A ?</p>",
+      champs: [
+        { k: "num", nom: "BC²", pre: "BC² =", ans: 64, p: [{ v: 16, m: "16 = 8 × 2. Le carré, c'est 8 × 8." }] },
+        { k: "num", nom: "AB² + AC²", pre: "AB² + AC² =", ans: 61, p: [{ v: 11, m: "11 = 5 + 6. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "Le triangle ABC…", o: [
+          { t: "est rectangle en A", m: "64 et 61 ne sont pas égaux : l'égalité n'est pas vérifiée." },
+          { t: "n'est pas rectangle en A", ok: true }] }],
+      astuces: ["Fais deux calculs séparés, puis compare. Les deux nombres sont-ils égaux ?"],
+      sol: "Dans ABC, le plus grand côté est [BC].<br>D'une part, <span class=\"n\">BC² = 64</span>. D'autre part, <span class=\"n\">AB² + AC² = 25 + 36 = 61</span>.<br>On constate que <span class=\"n\">BC² ≠ AB² + AC²</span>.<br><b>Version courte</b> : l'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle en A.<br><b>Version contraposée</b> : d'après la contraposée du théorème de Pythagore, ABC n'est pas rectangle en A." },
+    { id: "O3", c: 1, titre: "Le sommet caché", but: "Je trouve le sommet de l'angle droit",
+      enonce: "<p>Dans le triangle RST : RS = 20 cm, RT = 21 cm et ST = 29 cm.</p>",
+      champs: [
+        { k: "num", nom: "ST²", pre: "ST² =", ans: 841, p: [{ v: 58, m: "58 = 29 × 2. Le carré, c'est 29 × 29." }] },
+        { k: "num", nom: "RS² + RT²", pre: "RS² + RT² =", ans: 841, p: [{ v: 41, m: "41 = 20 + 21. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "Le triangle RST est…", o: [
+          { t: "rectangle en R", ok: true },
+          { t: "rectangle en S", m: "L'angle droit est en face du plus grand côté, [ST]. S est une extrémité de [ST]." },
+          { t: "rectangle en T", m: "L'angle droit est en face du plus grand côté, [ST]. T est une extrémité de [ST]." },
+          { t: "pas rectangle", m: "Les deux calculs donnent le même nombre : l'égalité est vérifiée." }] }],
+      astuces: ["Le plus grand côté est [ST]. L'angle droit est en face : quel sommet n'est pas sur [ST] ?"],
+      sol: "Dans RST, le plus grand côté est [ST].<br>D'une part, <span class=\"n\">ST² = 29² = 841</span>. D'autre part, <span class=\"n\">RS² + RT² = 400 + 441 = 841</span>.<br>D'après la réciproque du théorème de Pythagore, RST est rectangle <b>en R</b> : le sommet en face de [ST]." },
+    { id: "O4", c: 1, titre: "Le détecteur d'équerre", but: "Je décide vite et juste", inter: true,
+      enonce: "<p>Des triangles arrivent un par un. Pour chacun, calcule dans ton cahier, puis décide : rectangle ou pas ?</p><p>Objectif : <b>6 bonnes réponses d'affilée</b>. À la maison, tu peux rejouer : les triangles changent à chaque fois.</p>",
+      champs: [{ k: "w", w: "detecteur", nom: "Détecteur" }],
+      astuces: ["Repère le plus grand côté. Compare son carré avec la somme des carrés des deux autres. Égal : rectangle. Différent : pas rectangle."],
+      sol: "Pour chaque triangle : le carré du plus grand côté, puis la somme des deux autres carrés.<br>Égalité vérifiée : rectangle (réciproque). Égalité pas vérifiée : pas rectangle (contraposée).<br>Exemple : <span class=\"n\">13² = 169 = 25 + 144</span>, le triangle 5 ; 12 ; 13 est rectangle." },
+    { id: "O5", c: 1, titre: "Le gousset", but: "Je prouve un angle droit, puis je m'en sers", fig: "gousset",
+      enonce: "<p>Un <b>gousset</b> est une plaque triangulaire qui assemble deux poutres. Celui de la charpentière doit avoir un angle droit en A.</p><p>AB = 25 cm, AC = 60 cm, BC = 65 cm.</p><p>a) Montre que ABC est rectangle en A.<br>b) En déduire l'aire du gousset.</p>",
+      champs: [
+        { k: "num", nom: "BC²", pre: "a) BC² =", ans: 4225, p: [{ v: 130, m: "130 = 65 × 2. Le carré, c'est 65 × 65." }] },
+        { k: "num", nom: "AB² + AC²", pre: "a) AB² + AC² =", ans: 4225, p: [{ v: 85, m: "85 = 25 + 60. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "num", nom: "Aire", pre: "b) Aire =", post: "cm²", ans: 750, p: [{ v: 1500, m: "1 500 = 25 × 60. L'aire d'un triangle, c'est la moitié : il faut diviser par 2." }, { v: 1625, m: "Pour l'aire, on utilise les deux côtés de l'angle droit : AB et AC." }] }],
+      astuces: ["b) Dans un triangle rectangle, les deux côtés de l'angle droit sont la base et la hauteur."],
+      sol: "<b>a)</b> Dans ABC, le plus grand côté est [BC].<br>D'une part, <span class=\"n\">BC² = 65² = 4&nbsp;225</span>. D'autre part, <span class=\"n\">AB² + AC² = 625 + 3&nbsp;600 = 4&nbsp;225</span>.<br>On constate que <span class=\"n\">BC² = AB² + AC²</span>. D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.<br><b>b)</b> <span class=\"n\">Aire = 60 × 25 ÷ 2 = 750 cm²</span>.<span class=\"phrase\">Le gousset est bien d'équerre. Son aire est de 750 cm².</span>" },
+
+    /* ===== VERTE : je décide dans une situation de tous les jours ===== */
+    { id: "V1", c: 2, titre: "L'étagère de Yanis", but: "Je vérifie qu'une étagère est horizontale", fig: "etagere",
+      enonce: "<p>Yanis fixe une étagère sur le mur vertical de sa chambre. Un support triangulaire ABC la tient : AB = 32 cm, AC = 24 cm et BC = 40 cm.</p><p>L'étagère est-elle bien horizontale ?</p>",
+      champs: [
+        { k: "num", nom: "BC²", pre: "BC² =", ans: 1600, p: [{ v: 80, m: "80 = 40 × 2. Le carré, c'est 40 × 40." }] },
+        { k: "num", nom: "AB² + AC²", pre: "AB² + AC² =", ans: 1600, p: [{ v: 56, m: "56 = 32 + 24. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "L'étagère est…", o: [
+          { t: "horizontale", ok: true },
+          { t: "penchée", m: "Les deux calculs donnent 1 600 : l'égalité est vérifiée, donc l'angle en A est droit." }] }],
+      astuces: ["Le mur est vertical. L'étagère est horizontale si elle fait un angle droit avec le mur, en A."],
+      sol: "Dans ABC, le plus grand côté est [BC].<br>D'une part, <span class=\"n\">BC² = 40² = 1&nbsp;600</span>. D'autre part, <span class=\"n\">AB² + AC² = 1&nbsp;024 + 576 = 1&nbsp;600</span>.<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.<span class=\"phrase\">L'étagère fait un angle droit avec le mur vertical : elle est bien horizontale.</span>" },
+    { id: "V2", c: 2, titre: "Le bac à sable", but: "Je refuse un angle droit, puis je corrige", fig: "bac",
+      enonce: "<p>Lina construit un bac à sable rectangulaire pour son petit frère. Elle mesure AB = 1,6 m, BC = 1,2 m et la diagonale AC = 2,1 m.</p><p>a) Le coin B est-il droit ?<br>b) Quelle longueur aurait dû mesurer la diagonale ?</p>",
+      champs: [
+        { k: "num", nom: "AC²", pre: "a) AC² =", ans: 4.41, p: [{ v: 4.2, m: "4,2 = 2,1 × 2. Le carré, c'est 2,1 × 2,1." }] },
+        { k: "num", nom: "AB² + BC²", pre: "a) AB² + BC² =", ans: 4, p: [{ v: 2.8, m: "2,8 = 1,6 + 1,2. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "a) Le coin B est…", o: [
+          { t: "droit", m: "4,41 et 4 ne sont pas égaux : l'égalité n'est pas vérifiée." },
+          { t: "pas droit", ok: true }] },
+        { k: "num", nom: "Diagonale", pre: "b) Diagonale =", post: "m", ans: 2, p: [{ v: 4, m: "4, c'est le carré de la diagonale. Prends la racine carrée." }] }],
+      astuces: ["b) Pour un coin droit, il faut AC² = AB² + BC²."],
+      sol: "<b>a)</b> Dans ABC, le plus grand côté est [AC].<br>D'une part, <span class=\"n\">AC² = 2,1² = 4,41</span>. D'autre part, <span class=\"n\">AB² + BC² = 2,56 + 1,44 = 4</span>.<br>On constate que <span class=\"n\">AC² ≠ AB² + BC²</span> : l'égalité n'est pas vérifiée, donc ABC n'est pas rectangle en B.<br><b>b)</b> Il faudrait <span class=\"n\">AC² = 4</span>, donc <span class=\"n\">AC = 2 m</span>.<span class=\"phrase\">Le coin B n'est pas droit : la diagonale devrait mesurer 2 m, pas 2,1 m.</span>" },
+    { id: "V3", c: 2, titre: "La porte du placard", but: "Je convertis avant de calculer", fig: "porte",
+      enonce: "<p>Avant de poser une porte de placard, M. Diallo vérifie le cadre. Largeur AB = 80 cm, hauteur BC = 1,5 m, diagonale AC = 1,7 m.</p><p>Le coin B est-il droit ? Sinon, la porte frottera.</p>",
+      champs: [
+        { k: "num", nom: "AB en m", pre: "AB =", post: "m", ans: 0.8, p: [{ v: 80, m: "80 est en cm. Les autres longueurs sont en m : convertis." }, { v: 8, m: "1 m = 100 cm : 80 cm = 0,8 m." }] },
+        { k: "num", nom: "AB² + BC²", pre: "AB² + BC² =", ans: 2.89, p: [{ v: 6402.25, t: 0.01, m: "Tu as mélangé des cm et des m. Convertis d'abord 80 cm en m." }, { v: 2.3, m: "2,3 = 0,8 + 1,5. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "La porte…", o: [
+          { t: "fermera bien : le coin B est droit", ok: true },
+          { t: "frottera : le coin B n'est pas droit", m: "1,7² = 2,89 aussi : l'égalité est vérifiée." }] }],
+      astuces: ["Toutes les longueurs doivent être dans la même unité. Passe tout en m."],
+      sol: "<span class=\"n\">80 cm = 0,8 m</span>. Dans ABC, le plus grand côté est [AC].<br>D'une part, <span class=\"n\">AC² = 1,7² = 2,89</span>. D'autre part, <span class=\"n\">AB² + BC² = 0,64 + 2,25 = 2,89</span>.<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en B.<span class=\"phrase\">Le cadre est d'équerre : la porte fermera bien.</span>" },
+    { id: "V4", c: 2, titre: "La corde des arpenteurs", but: "Je fabrique un angle droit avec une corde", inter: true,
+      enonce: "<p>Au bord du Nil, les arpenteurs traçaient des angles droits avec une corde fermée, partagée en <b>12 intervalles égaux</b> par des nœuds. Le jardinier de l'école veut faire pareil pour son potager.</p><p>1) Choisis le nombre d'intervalles de chaque côté pour obtenir un triangle rectangle.<br>2) Sa corde mesure 60 m. Quelle est la longueur du plus grand côté ?</p>",
+      champs: [{ k: "w", w: "corde", nom: "1) La corde" },
+        { k: "num", nom: "2) Plus grand côté", pre: "2) Plus grand côté =", post: "m", ans: 25, p: [{ v: 5, m: "5, c'est le nombre d'intervalles. Un intervalle mesure 60 ÷ 12 = 5 m." }, { v: 20, m: "20 m, c'est le côté moyen. Le plus grand a 5 intervalles." }] }],
+      astuces: ["1) Le plus grand côté doit vérifier : son carré = la somme des carrés des deux autres. Teste avec des petits nombres dont la somme fait 12.", "2) Un intervalle mesure 60 ÷ 12 m."],
+      sol: "<b>1)</b> 3 + 4 + 5 = 12 et <span class=\"n\">5² = 25 = 9 + 16 = 3² + 4²</span>. D'après la réciproque du théorème de Pythagore, le triangle 3 ; 4 ; 5 est rectangle.<br><b>2)</b> Un intervalle mesure <span class=\"n\">60 ÷ 12 = 5 m</span>, donc le plus grand côté mesure <span class=\"n\">5 × 5 = 25 m</span>.<span class=\"phrase\">Avec 3, 4 et 5 intervalles, le jardinier obtient un angle droit. Le plus grand côté mesure 25 m.</span>" },
+    { id: "V5", c: 2, titre: "Le city stade", but: "Je relie un angle droit à un quadrilatère", fig: "stade",
+      enonce: "<p>Pour un tournoi, les élèves tracent un terrain ABCD. Leurs côtés opposés ont la même longueur : c'est un parallélogramme.</p><p>AB = 40 m, BC = 30 m et la diagonale AC = 50 m. Le terrain est-il un rectangle ?</p>",
+      champs: [
+        { k: "num", nom: "AC²", pre: "AC² =", ans: 2500, p: [{ v: 100, m: "100 = 50 × 2. Le carré, c'est 50 × 50." }] },
+        { k: "num", nom: "AB² + BC²", pre: "AB² + BC² =", ans: 2500, p: [{ v: 70, m: "70 = 40 + 30. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "Le terrain ABCD est…", o: [
+          { t: "un rectangle", ok: true },
+          { t: "seulement un parallélogramme", m: "ABC est rectangle en B. Un parallélogramme qui a un angle droit est un rectangle." }] }],
+      astuces: ["Un parallélogramme qui a un angle droit est un rectangle. Teste le triangle ABC."],
+      sol: "Dans ABC, le plus grand côté est [AC].<br>D'une part, <span class=\"n\">AC² = 2&nbsp;500</span>. D'autre part, <span class=\"n\">AB² + BC² = 1&nbsp;600 + 900 = 2&nbsp;500</span>.<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en B.<br>ABCD est un parallélogramme qui a un angle droit : c'est un rectangle.<span class=\"phrase\">Le terrain est bien un rectangle.</span>" },
+
+    /* ===== MARRON : type brevet, vie courante ===== */
+    { id: "M1", c: 3, titre: "Le gazon du jardin", but: "Je prouve un angle droit, puis je calcule une quantité", fig: "pelouse",
+      enonce: "<p>Les parents de Léo veulent semer du gazon sur un coin de jardin triangulaire ABC. AB = 12 m, AC = 16 m et BC = 20 m.</p><p>1) Montre que ABC est rectangle en A.<br>2) Calcule l'aire du coin de jardin.<br>3) Un sac de graines couvre 25 m². Combien de sacs faut-il acheter ?</p>",
+      champs: [
+        { k: "num", nom: "BC²", pre: "1) BC² =", ans: 400, p: [{ v: 40, m: "40 = 20 × 2. Le carré, c'est 20 × 20." }] },
+        { k: "num", nom: "AB² + AC²", pre: "1) AB² + AC² =", ans: 400, p: [{ v: 28, m: "28 = 12 + 16. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "num", nom: "Aire", pre: "2) Aire =", post: "m²", ans: 96, p: [{ v: 192, m: "192 = 12 × 16. L'aire d'un triangle, c'est la moitié : divise par 2." }] },
+        { k: "num", nom: "Sacs", pre: "3) Nombre de sacs :", ans: 4, p: [{ v: 3, m: "3 sacs couvrent seulement 75 m². Ce n'est pas assez." }, { v: 3.84, t: 0.01, m: "On ne peut pas acheter 3,84 sacs. Il faut arrondir… au-dessus !" }] }],
+      astuces: ["2) Les deux côtés de l'angle droit sont la base et la hauteur.", "3) 96 ÷ 25 ne tombe pas juste. Il faut assez de graines pour tout couvrir."],
+      sol: "<b>1)</b> Dans ABC, le plus grand côté est [BC].<br>D'une part, <span class=\"n\">BC² = 400</span>. D'autre part, <span class=\"n\">AB² + AC² = 144 + 256 = 400</span>.<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.<br><b>2)</b> <span class=\"n\">Aire = 12 × 16 ÷ 2 = 96 m²</span>.<br><b>3)</b> <span class=\"n\">96 ÷ 25 = 3,84</span> : 3 sacs ne suffisent pas.<span class=\"phrase\">Il faut acheter 4 sacs de graines.</span>" },
+    { id: "M2", c: 3, titre: "Le raccourci de Léa", but: "Je prouve un angle droit, puis je compare deux trajets", fig: "trajet",
+      enonce: "<p>Pour aller au collège C, Léa part de chez elle (M). Elle peut suivre la rue jusqu'à la boulangerie B, puis l'avenue jusqu'au collège. Elle peut aussi couper tout droit par le parc.</p><p>MB = 0,6 km, BC = 0,8 km. Sur son téléphone, l'application indique MC = 1 km.</p><p>1) La rue et l'avenue sont-elles perpendiculaires ?<br>2) Combien de mètres Léa gagne-t-elle par le parc ?<br>3) Elle marche à 80 m par minute. Combien de minutes gagne-t-elle ?</p>",
+      champs: [
+        { k: "num", nom: "MB² + BC²", pre: "1) MB² + BC² =", ans: 1, p: [{ v: 1.4, m: "1,4 = 0,6 + 0,8. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) La rue et l'avenue sont…", o: [
+          { t: "perpendiculaires", ok: true },
+          { t: "pas perpendiculaires", m: "MC² = 1² = 1, et MB² + BC² = 0,36 + 0,64 = 1 : l'égalité est vérifiée." }] },
+        { k: "num", nom: "Mètres", pre: "2) Elle gagne", post: "m", ans: 400, p: [{ v: 0.4, m: "0,4 km, c'est juste ! Mais on demande des mètres." }, { v: 1400, m: "1 400 m, c'est le trajet par les rues. Enlève le trajet par le parc." }] },
+        { k: "num", nom: "Minutes", pre: "3) Elle gagne", post: "min", ans: 5, p: [{ v: 17.5, m: "17,5 min, c'est le temps par les rues. On demande le temps gagné." }, { v: 12.5, m: "12,5 min, c'est le temps par le parc. On demande le temps gagné." }] }],
+      astuces: ["1) Teste le triangle MBC, son plus grand côté est [MC].", "3) Combien de minutes pour faire les mètres gagnés, à 80 m par minute ?"],
+      sol: "<b>1)</b> Dans MBC, le plus grand côté est [MC].<br>D'une part, <span class=\"n\">MC² = 1</span>. D'autre part, <span class=\"n\">MB² + BC² = 0,36 + 0,64 = 1</span>.<br>D'après la réciproque du théorème de Pythagore, MBC est rectangle en B.<br><b>2)</b> Par les rues : <span class=\"n\">0,6 + 0,8 = 1,4 km</span>. Par le parc : 1 km. Elle gagne <span class=\"n\">0,4 km = 400 m</span>.<br><b>3)</b> <span class=\"n\">400 ÷ 80 = 5 min</span>.<span class=\"phrase\">La rue et l'avenue sont perpendiculaires. Par le parc, Léa gagne 400 m, soit 5 minutes.</span>" },
+    { id: "M3", c: 3, titre: "La terrasse de Kevin", but: "Je repère l'erreur d'un calcul", fig: "terrasse",
+      enonce: "<p>Kevin a posé une terrasse rectangulaire. Pour vérifier le coin A, il mesure AB = 2,1 m, AC = 2,8 m et la diagonale BC = 3,5 m. Voici son calcul :</p><div class=\"copie-el\">BC² = 3,5² = 12,25<br>AB² + AC² = (2,1 + 2,8)² = 4,9² = 24,01<br>12,25 ≠ 24,01 : ma terrasse n'est pas d'équerre !</div>",
+      champs: [
+        { k: "ch", q: "Quelle est l'erreur de Kevin ?", o: [
+          { t: "Le calcul de BC²", m: "3,5² = 12,25 est juste." },
+          { t: "Le calcul de AB² + AC²", ok: true },
+          { t: "Le choix du plus grand côté", m: "[BC] est bien le plus grand côté : 3,5 est le plus grand nombre." }] },
+        { k: "num", nom: "AB² + AC²", pre: "Le bon calcul : AB² + AC² =", ans: 12.25, p: [{ v: 24.01, m: "24,01, c'est le résultat de Kevin : (2,1 + 2,8)². Calcule 2,1² + 2,8²." }] },
+        { k: "ch", q: "La terrasse est…", o: [
+          { t: "d'équerre : le coin A est droit", ok: true },
+          { t: "pas d'équerre", m: "Avec le bon calcul, 12,25 = 12,25 : l'égalité est vérifiée." }] }],
+      astuces: ["On met chaque longueur au carré, puis on additionne : AB² + AC², et non (AB + AC)²."],
+      sol: "Kevin a calculé le carré de la <b>somme</b> : (2,1 + 2,8)². Il faut la somme des <b>carrés</b>.<br><span class=\"n\">AB² + AC² = 4,41 + 7,84 = 12,25</span>, et <span class=\"n\">BC² = 12,25</span>.<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.<span class=\"phrase\">Kevin peut être rassuré : sa terrasse est bien d'équerre.</span>" },
+    { id: "M4", c: 3, titre: "Le module de skate", but: "Je prouve un angle droit, puis j'utilise Pythagore", fig: "skate",
+      enonce: "<p>Au skatepark, un module a pour profil le triangle ABC. La hauteur AB = 0,9 m, la longueur au sol BC = 1,2 m et la pente AC = 1,5 m.</p><p>1) La face [AB] est-elle verticale ?<br>2) Tom veut une pente plus douce. Il garde la hauteur de 0,9 m et allonge la base au sol à 4 m. Quelle sera la longueur de la nouvelle pente ?</p>",
+      champs: [
+        { k: "num", nom: "AC²", pre: "1) AC² =", ans: 2.25, p: [{ v: 3, m: "3 = 1,5 × 2. Le carré, c'est 1,5 × 1,5." }] },
+        { k: "num", nom: "AB² + BC²", pre: "1) AB² + BC² =", ans: 2.25, p: [{ v: 2.1, m: "2,1 = 0,9 + 1,2. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) La face [AB] est…", o: [
+          { t: "verticale", ok: true },
+          { t: "penchée", m: "Les deux calculs donnent 2,25 : l'égalité est vérifiée, donc l'angle en B est droit." }] },
+        { k: "num", nom: "Pente", pre: "2) Nouvelle pente =", post: "m", ans: 4.1, p: [{ v: 16.81, m: "16,81, c'est le carré de la pente. Prends la racine carrée." }, { v: 4.9, m: "4,9 = 0,9 + 4. Il faut additionner les carrés, pas les longueurs." }] }],
+      astuces: ["2) Le nouveau module est rectangle en B. La pente est l'hypoténuse : Pythagore."],
+      sol: "<b>1)</b> Dans ABC, le plus grand côté est [AC].<br>D'une part, <span class=\"n\">AC² = 2,25</span>. D'autre part, <span class=\"n\">AB² + BC² = 0,81 + 1,44 = 2,25</span>.<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en B : la face [AB] est verticale.<br><b>2)</b> D'après le théorème de Pythagore : <span class=\"n\">pente² = 0,9² + 4² = 0,81 + 16 = 16,81</span>, donc <span class=\"n\">pente = 4,1 m</span>.<span class=\"phrase\">La nouvelle pente mesurera 4,1 m.</span>" },
+    { id: "M5", c: 3, titre: "La bibliothèque qui penche", but: "Je refuse un angle droit, puis je redresse", inter: true,
+      enonce: "<p>Emma a monté une bibliothèque en kit. Elle doit être rectangulaire : 1,2 m de large et 1,6 m de haut. Emma mesure la diagonale : 2,02 m.</p><p>1) La bibliothèque est-elle d'équerre ?<br>2) Quelle diagonale faut-il obtenir ? Calcule-la, puis pousse la bibliothèque jusqu'à cette mesure.</p>",
+      champs: [
+        { k: "num", nom: "2,02²", pre: "1) 2,02² =", ans: 4.0804, p: [{ v: 4.04, m: "4,04 = 2,02 × 2. Le carré, c'est 2,02 × 2,02." }] },
+        { k: "num", nom: "1,2² + 1,6²", pre: "1) 1,2² + 1,6² =", ans: 4, p: [{ v: 2.8, m: "2,8 = 1,2 + 1,6. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) La bibliothèque est…", o: [
+          { t: "d'équerre", m: "4,0804 et 4 sont proches, mais pas égaux : l'égalité n'est pas vérifiée." },
+          { t: "pas d'équerre : elle penche", ok: true }] },
+        { k: "w", w: "biblio", nom: "2) Redresse-la" }],
+      astuces: ["1) Ne t'arrête pas à « presque égal ». 2) Pour un coin droit, il faut diagonale² = 1,2² + 1,6² = 4."],
+      sol: "<b>1)</b> D'une part, <span class=\"n\">2,02² = 4,0804</span>. D'autre part, <span class=\"n\">1,2² + 1,6² = 1,44 + 2,56 = 4</span>. L'égalité n'est pas vérifiée : le coin n'est pas droit.<br><b>2)</b> Il faut <span class=\"n\">diagonale² = 4</span>, donc <span class=\"n\">diagonale = 2 m</span>. Quand le mètre affiche 2,000 m, d'après la réciproque du théorème de Pythagore, le coin est droit.<span class=\"phrase\">La bibliothèque penchait. Emma la redresse jusqu'à une diagonale de 2 m.</span>" },
+
+    /* ===== NOIRE : le brevet, théorème + réciproque ===== */
+    { id: "N1", c: 4, titre: "Les allées du parc", but: "Je mélange le théorème et sa réciproque", fig: "parc",
+      enonce: "<p>Dans le parc de la ville, trois allées [AB], [AC] et [BC] forment un triangle. Une allée [AD] relie la fontaine A à un banc D, sur [BC].</p><p>AB = 39 m, AD = 36 m, BD = 15 m et DC = 48 m.</p><p>1) L'allée [AD] est-elle perpendiculaire à [BC] ?<br>2) Calcule AC.<br>3) Les allées [AB] et [AC] forment-elles un angle droit en A ?</p>",
+      champs: [
+        { k: "num", nom: "AD² + BD²", pre: "1) AD² + BD² =", ans: 1521, p: [{ v: 51, m: "51 = 36 + 15. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) ABD est…", o: [
+          { t: "rectangle en D : [AD] est perpendiculaire à [BC]", ok: true },
+          { t: "pas rectangle : [AD] n'est pas perpendiculaire à [BC]", m: "AB² = 39² = 1 521, c'est aussi AD² + BD² : l'égalité est vérifiée." }] },
+        { k: "num", nom: "AC", pre: "2) AC =", post: "m", ans: 60, p: [{ v: 3600, m: "3 600, c'est AC². Il reste à prendre la racine carrée." }, { v: 84, m: "84 = 36 + 48. Il faut additionner les carrés, pas les longueurs." }] },
+        { k: "ch", q: "3) L'angle en A est…", o: [
+          { t: "droit", m: "BC = 15 + 48 = 63 m. BC² = 3 969, mais AB² + AC² = 1 521 + 3 600 = 5 121 : l'égalité n'est pas vérifiée." },
+          { t: "pas droit", ok: true }] }],
+      astuces: ["1) Teste le triangle ABD avec la réciproque. 2) Maintenant que D est un angle droit, utilise Pythagore dans ACD. 3) Il te faut BC : additionne BD et DC.", "3) Compare BC² avec AB² + AC², sans rien supposer."],
+      sol: "<b>1)</b> Dans ABD, le plus grand côté est [AB] : <span class=\"n\">AB² = 1&nbsp;521</span> et <span class=\"n\">AD² + BD² = 1&nbsp;296 + 225 = 1&nbsp;521</span>. D'après la réciproque du théorème de Pythagore, ABD est rectangle en D : [AD] ⟂ [BC].<br><b>2)</b> ACD est rectangle en D. D'après le théorème de Pythagore : <span class=\"n\">AC² = 1&nbsp;296 + 2&nbsp;304 = 3&nbsp;600</span>, donc <span class=\"n\">AC = 60 m</span>.<br><b>3)</b> <span class=\"n\">BC = 15 + 48 = 63 m</span>. D'une part, <span class=\"n\">BC² = 3&nbsp;969</span>. D'autre part, <span class=\"n\">AB² + AC² = 1&nbsp;521 + 3&nbsp;600 = 5&nbsp;121</span>. L'égalité n'est pas vérifiée, donc ABC n'est pas rectangle en A.<span class=\"phrase\">L'allée [AD] est perpendiculaire à [BC], mais les allées [AB] et [AC] ne forment pas un angle droit.</span>" },
+    { id: "N2", c: 4, titre: "Le cerf-volant", but: "Je prouve un angle droit, puis je calcule", fig: "cerf",
+      enonce: "<p>Nour fabrique un cerf-volant ABCD avec deux baguettes [AC] et [BD] qui se croisent en O. Il est symétrique : AD = AB et CD = CB.</p><p>AO = 30 cm, BO = 40 cm, AB = 50 cm et OC = 96 cm.</p><p>1) Les baguettes sont-elles perpendiculaires ?<br>2) Calcule BC.<br>3) Nour colle un ruban sur tout le tour du cerf-volant. Quelle longueur de ruban lui faut-il ?</p>",
+      champs: [
+        { k: "num", nom: "AO² + BO²", pre: "1) AO² + BO² =", ans: 2500, p: [{ v: 70, m: "70 = 30 + 40. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) Les baguettes sont…", o: [
+          { t: "perpendiculaires", ok: true },
+          { t: "pas perpendiculaires", m: "AB² = 50² = 2 500, c'est aussi AO² + BO² : l'égalité est vérifiée." }] },
+        { k: "num", nom: "BC", pre: "2) BC =", post: "cm", ans: 104, p: [{ v: 10816, m: "10 816, c'est BC². Il reste à prendre la racine carrée." }, { v: 136, m: "136 = 40 + 96. Il faut additionner les carrés, pas les longueurs." }] },
+        { k: "num", nom: "Ruban", pre: "3) Ruban =", post: "cm", ans: 308, p: [{ v: 154, m: "154 cm, c'est seulement AB + BC. Il y a aussi AD et CD." }] }],
+      astuces: ["1) Teste le triangle AOB. 2) Maintenant, l'angle en O est droit : Pythagore dans BOC.", "3) Le tour, c'est AB + BC + CD + DA. Utilise la symétrie."],
+      sol: "<b>1)</b> Dans AOB, le plus grand côté est [AB] : <span class=\"n\">AB² = 2&nbsp;500</span> et <span class=\"n\">AO² + BO² = 900 + 1&nbsp;600 = 2&nbsp;500</span>. D'après la réciproque du théorème de Pythagore, AOB est rectangle en O : les baguettes sont perpendiculaires.<br><b>2)</b> BOC est rectangle en O. D'après le théorème de Pythagore : <span class=\"n\">BC² = 40² + 96² = 1&nbsp;600 + 9&nbsp;216 = 10&nbsp;816</span>, donc <span class=\"n\">BC = 104 cm</span>.<br><b>3)</b> <span class=\"n\">2 × (50 + 104) = 308 cm</span>.<span class=\"phrase\">Les baguettes sont perpendiculaires. Il faut 308 cm de ruban, soit 3,08 m.</span>" },
+    { id: "N3", c: 4, titre: "L'échelle et la gouttière", but: "J'utilise la réciproque, puis le théorème", inter: true,
+      enonce: "<p>Pour nettoyer la gouttière, Malik pose une échelle de 6,5 m contre le mur de la maison. Le pied est à 2,5 m du mur et le haut touche le mur à 6 m du sol.</p><p>1) Le mur est-il perpendiculaire au sol ?<br>2) La gouttière est à 5,6 m du sol. Malik veut que le haut de l'échelle arrive pile à la gouttière. À quelle distance du mur doit-il placer le pied ?<br>3) Place l'échelle et vérifie !</p>",
+      champs: [
+        { k: "num", nom: "2,5² + 6²", pre: "1) 2,5² + 6² =", ans: 42.25, p: [{ v: 8.5, m: "8,5 = 2,5 + 6. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) Le mur est…", o: [
+          { t: "perpendiculaire au sol", ok: true },
+          { t: "pas perpendiculaire au sol", m: "6,5² = 42,25 aussi : l'égalité est vérifiée." }] },
+        { k: "num", nom: "Distance", pre: "2) Distance =", post: "m", ans: 3.3, p: [{ v: 10.89, m: "10,89, c'est la distance au carré. Prends la racine carrée." }, { v: 8.58, t: 0.01, m: "L'échelle (6,5 m) est l'hypoténuse : la distance est plus petite. Il faut soustraire les carrés." }, { v: 0.9, m: "0,9 = 6,5 − 5,6. Il faut travailler avec les carrés." }] },
+        { k: "w", w: "echelle", nom: "3) L'échelle" }],
+      astuces: ["1) Teste le triangle avec la réciproque.", "2) Le mur est vertical : Pythagore. L'échelle est l'hypoténuse : distance² = 6,5² − 5,6²."],
+      sol: "<b>1)</b> Le plus grand côté est l'échelle : <span class=\"n\">6,5² = 42,25</span> et <span class=\"n\">2,5² + 6² = 6,25 + 36 = 42,25</span>. D'après la réciproque du théorème de Pythagore, le mur est perpendiculaire au sol.<br><b>2)</b> D'après le théorème de Pythagore : <span class=\"n\">d² = 6,5² − 5,6² = 42,25 − 31,36 = 10,89</span>, donc <span class=\"n\">d = 3,3 m</span>.<span class=\"phrase\">Le mur est vertical. Malik doit placer le pied de l'échelle à 3,3 m du mur.</span>" },
+    { id: "N4", c: 4, titre: "L'armoire du déménagement", but: "Je prouve un angle droit, puis je décide", fig: "armoire",
+      enonce: "<p>Nadia monte une armoire en kit, couchée sur le sol. De côté, c'est un rectangle ABCD : profondeur AB = 0,7 m, hauteur BC = 2,4 m. Elle mesure la diagonale AC : 2,5 m.</p><p>1) L'armoire est-elle d'équerre ?<br>2) Pour la redresser, Nadia la fait pivoter sur un coin. Le plafond est à 2,45 m. Peut-elle la redresser dans la pièce ?</p>",
+      champs: [
+        { k: "num", nom: "AB² + BC²", pre: "1) AB² + BC² =", ans: 6.25, p: [{ v: 3.1, m: "3,1 = 0,7 + 2,4. Il faut d'abord mettre chaque nombre au carré." }] },
+        { k: "ch", q: "1) L'armoire est…", o: [
+          { t: "d'équerre", ok: true },
+          { t: "pas d'équerre", m: "AC² = 2,5² = 6,25, c'est aussi AB² + BC² : l'égalité est vérifiée." }] },
+        { k: "ch", q: "2) Nadia…", o: [
+          { t: "peut la redresser : l'armoire mesure 2,4 m de haut", m: "Pendant qu'elle pivote, l'armoire monte plus haut que 2,4 m : à un moment, la diagonale est verticale." },
+          { t: "ne peut pas la redresser : la diagonale mesure 2,5 m", ok: true }] }],
+      astuces: ["2) Imagine l'armoire qui pivote sur le coin B : quel segment devient vertical à un moment ?"],
+      sol: "<b>1)</b> Dans ABC, le plus grand côté est [AC]. D'une part, <span class=\"n\">AC² = 6,25</span>. D'autre part, <span class=\"n\">AB² + BC² = 0,49 + 5,76 = 6,25</span>. D'après la réciproque du théorème de Pythagore, ABC est rectangle en B.<br><b>2)</b> En pivotant, la diagonale [AC] devient verticale à un moment : l'armoire atteint <span class=\"n\">2,5 m &gt; 2,45 m</span>.<span class=\"phrase\">L'armoire est d'équerre, mais elle touchera le plafond : Nadia doit la monter debout.</span>" },
+    { id: "N5", c: 4, titre: "Les planches de la cabane", but: "Je décide sans triangle dessiné, en m'organisant", fig: "planches",
+      enonce: "<p>Tom construit une cabane. Il lui reste cinq planches, de longueurs en dm : 9 ; 12 ; 15 ; 20 ; 25.</p><p>Pour renforcer un coin à angle droit, il assemble trois planches en triangle rectangle. Aucun triangle n'est dessiné : organise tes essais.</p>",
+      champs: [
+        { k: "num", nom: "Nombre", pre: "Nombre de triangles rectangles possibles :", ans: 2, p: [{ v: 1, m: "Il y en a plus d'un. Teste aussi les triangles qui contiennent 25 dm." }, { v: 10, m: "10 est le nombre de triangles possibles, pas le nombre de triangles rectangles." }] },
+        { k: "ch", q: "Lesquels ?", o: [
+          { t: "9 ; 12 ; 15 et 15 ; 20 ; 25", ok: true },
+          { t: "9 ; 12 ; 15 seulement", m: "Teste aussi les triangles qui contiennent 25 dm." },
+          { t: "15 ; 20 ; 25 seulement", m: "Teste aussi les plus petits : 9 ; 12 ; 15, par exemple." },
+          { t: "12 ; 16 ; 20 et 9 ; 12 ; 15", m: "Tom n'a pas de planche de 16 dm." }] }],
+      astuces: ["Il y a 10 choix de trois planches. Pour chacun, repère la plus longue. Range tes calculs dans un tableau."],
+      sol: "Pour chaque choix, on compare le carré de la plus longue planche et la somme des deux autres carrés.<br><span class=\"n\">9 ; 12 ; 15 : 225 = 81 + 144</span> ✔<br><span class=\"n\">15 ; 20 ; 25 : 625 = 225 + 400</span> ✔<br>Les huit autres ne vérifient pas l'égalité, par exemple <span class=\"n\">12 ; 15 ; 20 : 400 ≠ 144 + 225 = 369</span>.<span class=\"phrase\">Tom peut faire 2 renforts rectangles : 9 ; 12 ; 15 et 15 ; 20 ; 25.</span>" }
+  ];
+
+  var etat = {};
+  function lire() { try { var s = localStorage.getItem(KEY); if (s) { var o = JSON.parse(s); if (o && typeof o === "object") return o; } } catch (e) {} return {}; }
+  function ecrire() { try { localStorage.setItem(KEY, JSON.stringify(etat)); } catch (e) {} }
+  function eEx(id) { if (!has(etat, id)) etat[id] = { ok: false, sa: false, a: false, n: 0 }; return etat[id]; }
+
+  var tabs = $("ceint-tabs"), panels = $("ceint-panels"), resume = $("ceint-resume");
+  var parCeint = CEINT.map(function () { return []; });
+  EX.forEach(function (e) { parCeint[e.c].push(e); });
+
+  function champHtml(e, f, i) {
+    var id = e.id + "-" + i;
+    if (f.k === "w") return '<div class="wid" data-f="' + i + '" data-w="' + f.w + '"></div>';
+    if (f.k === "num") {
+      return '<label class="champ" data-f="' + i + '" for="in-' + id + '"><span class="pre">' + nb(f.pre) + '</span><input id="in-' + id + '" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + (f.nom || "Réponse") + '">' + (f.post ? '<span class="post">' + f.post + "</span>" : "") + "</label>";
+    }
+    var h = '<fieldset class="choix" data-f="' + i + '"><legend>' + nb(f.q) + "</legend>";
+    f.o.forEach(function (o, j) { h += '<label class="opt"><input type="radio" name="r-' + id + '" value="' + j + '"><span>' + o.t + "</span></label>"; });
+    return h + "</fieldset>";
+  }
+  function exHtml(e, k) {
+    var h = '<article class="ex" id="ex-' + e.id + '" data-id="' + e.id + '">';
+    h += '<h3 class="ex-t"><span class="fx-n">' + (k + 1) + '</span><span class="ex-nom">' + e.titre + '</span><span class="ex-etat"></span></h3>';
+    h += '<div class="ex-but"><span aria-hidden="true">🎯</span> ' + e.but + "</div>" + (e.inter ? '<span class="ex-inter">🎮 interactif</span>' : "");
+    h += '<div class="ex-enonce">' + nb(e.enonce) + "</div>";
+    if (e.fig) h += '<div class="fxfig">' + (SC[e.fig] || FIG[e.fig])() + "</div>";
+    h += '<form class="champs" novalidate>';
+    e.champs.forEach(function (f, i) { h += champHtml(e, f, i); });
+    h += '<div class="vrow"><button type="submit" class="vbtn">Vérifier</button></div></form>';
+    h += '<div class="retour" role="status" aria-live="polite"></div>';
+    h += '<div class="btn-row"><button type="button" class="toggle-btn astuce" data-act="astuce">💡 Astuce</button><button type="button" class="toggle-btn solution" data-act="sol" disabled>✅ Solution</button><span class="btn-note" data-note>La solution s’ouvre après un essai.</span></div>';
+    h += '<div class="pnl astuce-panel" data-panel="astuce"></div>';
+    h += '<div class="pnl corrige" data-panel="sol"><span class="label" style="color:#17703f">Solution</span>' + nb(e.sol) + "</div>";
+    return h + "</article>";
+  }
+
+  CEINT.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cb"; b.id = "tab-" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "cp-" + i);
+    b.innerHTML = '<span class="ruban" style="background:' + c.col + '"></span><span class="cb-n">' + c.nom + '</span><span class="cb-c"></span>';
+    b.addEventListener("click", function () { choisir(i); });
+    b.addEventListener("keydown", function (ev) {
+      var d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (d) { ev.preventDefault(); var j = (i + d + CEINT.length) % CEINT.length; choisir(j); $("tab-" + j).focus(); }
+    });
+    tabs.appendChild(b);
+    var s = document.createElement("section");
+    s.id = "cp-" + i; s.setAttribute("role", "tabpanel"); s.setAttribute("aria-labelledby", "tab-" + i); s.hidden = true;
+    var hh = '<div class="cp-tete" style="--cc:' + (c.col === "#FFFFFF" ? "#B8C2CC" : c.col) + '"><h2>Ceinture ' + c.nom.toLowerCase() + " — " + c.titre + "</h2><p>" + nb(c.but) + "</p></div>";
+    hh += '<div class="cp-valide" data-valide hidden></div><div class="exgrid">';
+    parCeint[i].forEach(function (e, k) { hh += exHtml(e, k); });
+    s.innerHTML = hh + "</div>";
+    Array.prototype.forEach.call(s.querySelectorAll(".fxfig svg"), function (v) { var w = +v.getAttribute("viewBox").split(" ")[2]; if (w < 200) v.style.maxWidth = Math.round(w * 1.7) + "px"; });
+    panels.appendChild(s);
+  });
+  function initWid(root) { Array.prototype.forEach.call(root.querySelectorAll(".wid"), function (b) { WID[b.getAttribute("data-w")].init(b); b.classList.remove("ok", "ko"); }); }
+  initWid(panels);
+
+  function lireNombre(txt) {
+    var s = String(txt).replace(/[\s  ]/g, "").replace(",", ".").replace(/[a-zA-Zéèêàùôîâ²³°%€]+$/, "");
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+    return parseFloat(s);
+  }
+  function verifier(e, art) {
+    var tousOk = true, msgs = [], vides = 0;
+    e.champs.forEach(function (f, i) {
+      var box = art.querySelector('[data-f="' + i + '"]'), res = { ok: false, vide: false, m: "" };
+      if (f.k === "w") { var q = WID[f.w].check(box); res.ok = !!q.ok; res.vide = !!q.vide; res.m = q.m || ""; }
+      else if (f.k === "num") {
+        var raw = box.querySelector("input").value, v = lireNombre(raw);
+        if (!String(raw).trim()) { res.vide = true; res.m = "Écris ta réponse."; }
+        else if (v === null) { res.m = "Écris seulement un nombre (avec une virgule si besoin)."; }
+        else if (Math.abs(v - f.ans) <= 0.001) { res.ok = true; }
+        else {
+          res.m = "Pas encore. Reprends ton calcul, ou ouvre l’astuce 💡.";
+          (f.p || []).some(function (q) { if (Math.abs(v - q.v) <= (q.t || 0.001)) { res.m = q.m; return true; } return false; });
+        }
+      } else {
+        var chk = box.querySelector("input:checked");
+        if (!chk) { res.vide = true; res.m = "Choisis une réponse."; }
+        else { var o = f.o[+chk.value]; if (o.ok) res.ok = true; else res.m = o.m || "Ce n’est pas la bonne réponse."; }
+      }
+      box.classList.toggle("ok", res.ok);
+      box.classList.toggle("ko", !res.ok && !res.vide);
+      if (res.vide) vides++;
+      if (!res.ok) { tousOk = false; msgs.push({ nom: f.nom, m: res.m }); }
+    });
+    return { ok: tousOk, msgs: msgs, toutVide: vides === e.champs.length };
+  }
+
+  var MOTS = ["Validé !", "Bien d'équerre", "Chantier OK", "Bien rédigé !"];
+  function tamponner(art, i) {
+    var t = art.querySelector(".tampon");
+    if (!t) { t = document.createElement("span"); t.className = "tampon"; t.textContent = MOTS[i % MOTS.length]; art.appendChild(t); }
+    t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+  }
+
+  function maj() {
+    var nbOk = 0, nbSa = 0, hautes = -1;
+    CEINT.forEach(function (c, ci) {
+      var tot = parCeint[ci].length, ok = 0;
+      parCeint[ci].forEach(function (e) {
+        var s = etat[e.id], art = $("ex-" + e.id), reussi = !!(s && s.ok);
+        if (reussi) { ok++; nbOk++; if (s.sa) nbSa++; }
+        art.classList.toggle("reussi", reussi);
+        art.querySelector(".ex-etat").textContent = reussi ? (s.sa ? "✔ réussi sans aide" : "✔ réussi") : "";
+      });
+      var b = $("tab-" + ci), fait = ok === tot;
+      b.classList.toggle("fait", fait);
+      b.querySelector(".cb-c").textContent = fait ? "✔ " + ok + "/" + tot : ok + "/" + tot;
+      if (fait) hautes = ci;
+      var v = $("cp-" + ci).querySelector("[data-valide]");
+      if (fait) {
+        var suite = ci < CEINT.length - 1 ? '<button type="button" class="btn" data-suite="' + (ci + 1) + '">Ceinture ' + CEINT[ci + 1].nom.toLowerCase() + " ▶</button>" : "";
+        v.innerHTML = "<span>🎉 Ceinture " + CEINT[ci].nom.toLowerCase() + " validée ! Bravo !</span>" + suite;
+        v.hidden = false;
+      } else { v.hidden = true; v.innerHTML = ""; }
+    });
+    if (hautes < 0) {
+      resume.innerHTML = nbOk ? "<b>Pas encore de ceinture.</b> Tu as réussi " + nbOk + " exercice" + (nbOk > 1 ? "s" : "") + " : il en reste à finir dans une ceinture pour la valider." : "<b>Pas encore de ceinture.</b> Choisis ta ceinture de départ : la blanche, ou plus haut si tu te sens à l’aise.";
+    } else if (hautes === CEINT.length - 1) {
+      resume.innerHTML = "<b>Ta ceinture : noire 🥋</b> Tu as validé toutes les ceintures. Bravo !";
+    } else {
+      resume.innerHTML = "<b>Ta ceinture : " + CEINT[hautes].nom.toLowerCase() + " 🥋</b> Prochain défi : la ceinture " + CEINT[hautes + 1].nom.toLowerCase() + ". <span style=\"color:#56608a\">(" + nbOk + " exercices réussis sur " + EX.length + ", dont " + nbSa + " sans aide)</span>";
+    }
+  }
+  function choisir(i) {
+    CEINT.forEach(function (c, j) {
+      $("tab-" + j).setAttribute("aria-selected", j === i ? "true" : "false");
+      $("tab-" + j).tabIndex = j === i ? 0 : -1;
+      $("cp-" + j).hidden = j !== i;
+    });
+  }
+  function exDe(art) { return EX.filter(function (x) { return x.id === art.getAttribute("data-id"); })[0]; }
+
+  panels.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var art = ev.target.closest(".ex"); if (!art) return;
+    var e = exDe(art), r = verifier(e, art), s = eEx(e.id), zone = art.querySelector(".retour");
+    if (!r.toutVide) s.n++;
+    if (r.ok) {
+      var neuf = !s.ok;
+      if (!s.ok) { s.ok = true; s.sa = !s.a; }
+      zone.innerHTML = '<div class="bon">✔ Bravo ! ' + (s.sa ? "Réussi sans aide. " : "") + "Ouvre la solution pour comparer avec ta rédaction.</div>";
+      if (neuf) tamponner(art, EX.indexOf(e));
+    } else {
+      var h = '<div class="non">';
+      r.msgs.forEach(function (m) { h += "<p>" + (e.champs.length > 1 && m.nom ? "<b>" + m.nom + " :</b> " : "") + nb(m.m) + "</p>"; });
+      zone.innerHTML = h + "</div>";
+    }
+    if (s.n >= 1) { art.querySelector('[data-act="sol"]').disabled = false; art.querySelector("[data-note]").textContent = ""; }
+    ecrire(); maj();
+  });
+  panels.addEventListener("click", function (ev) {
+    var su = ev.target.closest("[data-suite]");
+    if (su) { choisir(+su.getAttribute("data-suite")); var t = $("ceint"); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    var btn = ev.target.closest("[data-act],.autre"); if (!btn) return;
+    var art = btn.closest(".ex"), e = exDe(art), s = eEx(e.id);
+    if (btn.classList.contains("autre")) { montrerAstuce(art, e, +btn.getAttribute("data-k")); return; }
+    var act = btn.getAttribute("data-act");
+    if (act === "astuce") {
+      var p = art.querySelector('[data-panel="astuce"]');
+      if (!p.innerHTML) montrerAstuce(art, e, 1); else p.classList.toggle("show");
+      if (p.classList.contains("show") && !s.ok) { s.a = true; ecrire(); }
+    } else if (act === "sol" && !btn.disabled) {
+      var q = art.querySelector('[data-panel="sol"]'), on = q.classList.toggle("show");
+      btn.textContent = on ? "🙈 Masquer la solution" : "✅ Solution";
+      if (on && !s.ok) { s.a = true; ecrire(); }
+    }
+  });
+  function montrerAstuce(art, e, k) {
+    var p = art.querySelector('[data-panel="astuce"]'), h = "";
+    for (var i = 0; i < k; i++) h += "<p>" + (e.astuces.length > 1 ? "<b>Astuce " + (i + 1) + "/" + e.astuces.length + ".</b> " : "") + nb(e.astuces[i]) + "</p>";
+    if (k < e.astuces.length) h += '<button type="button" class="autre" data-k="' + (k + 1) + '">Une autre astuce</button>';
+    p.innerHTML = h; p.classList.add("show");
+    var s = eEx(e.id); if (!s.ok) { s.a = true; ecrire(); }
+  }
+  var rst = $("ceint-reset"), rstT = null;
+  rst.addEventListener("click", function () {
+    if (rst.getAttribute("data-sur") !== "1") {
+      rst.setAttribute("data-sur", "1"); rst.textContent = "Sûr(e) ? Clique encore";
+      rstT = setTimeout(function () { rst.removeAttribute("data-sur"); rst.textContent = "Effacer ma progression"; }, 4000);
+      return;
+    }
+    clearTimeout(rstT); etat = {}; ecrire();
+    rst.removeAttribute("data-sur"); rst.textContent = "Effacer ma progression";
+    Array.prototype.forEach.call(document.querySelectorAll(".ex"), function (a) {
+      a.querySelector(".retour").innerHTML = "";
+      Array.prototype.forEach.call(a.querySelectorAll("input[type=text]"), function (x) { x.value = ""; });
+      Array.prototype.forEach.call(a.querySelectorAll("input[type=radio]"), function (x) { x.checked = false; });
+      Array.prototype.forEach.call(a.querySelectorAll(".ok,.ko"), function (x) { x.classList.remove("ok", "ko"); });
+      Array.prototype.forEach.call(a.querySelectorAll(".pnl"), function (x) { x.classList.remove("show"); });
+      var t = a.querySelector(".tampon"); if (t) t.parentNode.removeChild(t);
+      var b = a.querySelector('[data-act="sol"]'); b.disabled = true; b.textContent = "✅ Solution";
+      a.querySelector("[data-note]").textContent = "La solution s’ouvre après un essai.";
+      a.querySelector('[data-panel="astuce"]').innerHTML = "";
+    });
+    initWid(panels); maj(); choisir(0);
+  });
+
+  etat = lire();
+  var depart = 0;
+  while (depart < CEINT.length - 1 && parCeint[depart].every(function (e) { return etat[e.id] && etat[e.id].ok; })) depart++;
+  Object.keys(etat).forEach(function (id) {
+    var s = etat[id], art = $("ex-" + id);
+    if (art && s && s.n >= 1) { art.querySelector('[data-act="sol"]').disabled = false; art.querySelector("[data-note]").textContent = ""; }
+  });
+  maj(); choisir(depart);
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>

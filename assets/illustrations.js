@@ -556,7 +556,13 @@
       '<path class="s-i" d="M6 40H26C38 40 38 18 50 18H66" fill="none" stroke-width="4.5" stroke-linecap="round"/>' +
       '<path class="s-s" d="M26 40C38 40 38 62 50 62H66" fill="none" stroke-width="4.5" stroke-linecap="round"/>' +
       '<circle class="f-c s-i" cx="34" cy="26" r="6" stroke-width="2.6"/>' +
-      '<circle class="f-s s-i" cx="34" cy="54" r="6" stroke-width="2.6"/>')
+      '<circle class="f-s s-i" cx="34" cy="54" r="6" stroke-width="2.6"/>'),
+    "4e-ch6-s5": svg( // le chantier : une ferme de charpente avec l'angle droit au faîtage
+      '<path class="f-b s-i" d="M6 62H70L38 30Z" stroke-width="3.6" stroke-linejoin="round"/>' +
+      '<path class="s-s" d="M38 30V62" fill="none" stroke-width="3" stroke-dasharray="5 4"/>' +
+      '<path class="s-i" d="M33 35L38 40L43 35" fill="none" stroke-width="2.6"/>' +
+      '<circle class="f-c s-i" cx="62" cy="18" r="9" stroke-width="2.6"/>' +
+      '<path class="s-i" d="M58 18l3 3l5 -6" fill="none" stroke-width="2.6" stroke-linecap="round"/>')
   };
 
   // ----- 4e ch.5 : relatifs — moins par moins donne plus
