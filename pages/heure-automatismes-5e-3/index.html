@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Heure d'automatismes 3 · 5e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Work+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Même gabarit que les séances 1 et 2 : barre de stations en haut (le plan de la séance), une station visible à la fois, lisible au vidéoprojecteur. */
+:root{
+  --bg:#E9EEF5; --surface:#FFFFFF; --surface2:#F4F7FB; --ink:#132033; --muted:#55657C; --line:#CCD6E3;
+  --accent:#2B55D6; --accent-ink:#FFFFFF; --chalk:#E9A800; --chalk-soft:#FFF3CC;
+  --ok:#1C8A4A; --ok-soft:#DDF3E5; --bad:#C93A2F; --bad-soft:#FBE3E0;
+  --t1:#D9472F; --t2:#13878A; --t3:#2B55D6; --t4:#8E44C7; --t5:#B57300;
+  --display:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1625; --surface:#172238; --surface2:#1E2B45; --ink:#E7ECF5; --muted:#9AA9C0; --line:#2C3B58;
+  --accent:#7D9CFF; --accent-ink:#0E1625; --chalk:#F4C744; --chalk-soft:#3A3115;
+  --ok:#5BD08A; --ok-soft:#173726; --bad:#FF7F73; --bad-soft:#3D1D1A;
+  --t1:#FF7A5E; --t2:#4FC9C9; --t3:#7D9CFF; --t4:#C79BF2; --t5:#F2B84B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1625; --surface:#172238; --surface2:#1E2B45; --ink:#E7ECF5; --muted:#9AA9C0; --line:#2C3B58;
+  --accent:#7D9CFF; --accent-ink:#0E1625; --chalk:#F4C744; --chalk-soft:#3A3115;
+  --ok:#5BD08A; --ok-soft:#173726; --bad:#FF7F73; --bad-soft:#3D1D1A;
+  --t1:#FF7A5E; --t2:#4FC9C9; --t3:#7D9CFF; --t4:#C79BF2; --t5:#F2B84B; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+
+/* En-tête */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em}
+.top h1 small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);letter-spacing:0}
+.clock{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 14px}
+.clock .t{font-family:var(--display);font-weight:800;font-size:26px;min-width:4.2ch}
+.clock .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.clock .now{font-size:13px;line-height:1.25;max-width:17ch;color:var(--muted)}
+
+/* Stations */
+.rail{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.rail button{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;text-align:left}
+.rail button .n{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.rail button .k{font-weight:700;font-size:15px;white-space:nowrap}
+.rail button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rail button[aria-current="true"] .n{color:inherit;opacity:.8}
+
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px)}
+.head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.head h2{font-size:clamp(26px,3.6vw,40px);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--chalk-soft);color:var(--ink);border:1px solid var(--chalk);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.dur{font-weight:700;color:var(--muted)}
+.consigne{color:var(--muted);max-width:70ch;margin:4px 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.btn.bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* Minuteur */
+.timer{display:flex;align-items:center;gap:10px}
+.timer .t{font-family:var(--display);font-weight:800;font-size:28px;min-width:3.6ch;text-align:right}
+.timer.end .t{color:var(--bad)}
+.track{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+.track i{display:block;height:100%;width:100%;background:var(--chalk);transform-origin:left;transition:transform .25s linear}
+
+/* Grande question projetée */
+.stage{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px 8px}
+.stage .num{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.stage .q{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,76px);line-height:1.1}
+.stage .theme{display:inline-block;background:var(--chalk-soft);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.8em}
+.frac span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em .06em}
+.frac span:last-child{padding-top:.06em}
+
+.answer{font-family:var(--display);font-weight:800;color:var(--ok);font-size:clamp(28px,4vw,46px)}
+.correction{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:16px}
+.correction div{background:var(--surface2);border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:baseline}
+.correction b{color:var(--muted);min-width:2ch}
+.correction .r{margin-left:auto;font-weight:700;color:var(--ok);white-space:nowrap}
+.explain{max-width:60ch;font-size:20px}
+.banner{font-family:var(--display);font-weight:800;font-size:30px}
+
+/* Qui est l'intrus : quatre cartes */
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:860px}
+.choices div{background:var(--surface2);border:2px solid var(--line);border-radius:12px;padding:12px 6px;font-family:var(--display);font-weight:800;font-size:clamp(22px,3.4vw,38px)}
+.choices div em{display:block;font-style:normal;font-size:14px;color:var(--muted);font-family:var(--body)}
+.choices div.good{border-color:var(--ok);background:var(--ok-soft)}
+.choices div.bad{border-color:var(--bad);background:var(--bad-soft)}
+@media (max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Le marché : tableau de proportionnalité */
+.ptab{border-collapse:separate;border-spacing:6px;margin:8px auto;font-family:var(--display);font-weight:800;font-size:clamp(18px,2.8vw,30px)}
+.ptab th{font-family:var(--body);font-size:13px;font-weight:700;text-align:right;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-right:8px}
+.ptab td{background:var(--surface2);border:2px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center;min-width:3ch}
+.ptab td.op{background:none;border:none;color:var(--accent);font-size:.8em;padding:0 6px;white-space:nowrap}
+.ptab td.rv{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.method{display:inline-block;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:2px 14px;font-size:15px;font-weight:700}
+
+/* Pyramide */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
+.prow{display:flex;gap:6px}
+.brick{min-width:clamp(54px,9vw,96px);padding:10px 6px;border-radius:10px;border:2px solid var(--line);background:var(--surface2);font-family:var(--display);font-weight:800;font-size:clamp(22px,4vw,42px);text-align:center}
+.brick.sh{border-color:var(--chalk);background:var(--chalk-soft)}
+.brick.hid{border-style:dashed;color:var(--muted)}
+.brick.rv{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+
+/* Droite graduée */
+.nl{width:100%;max-width:900px;height:auto}
+.nl .ax{stroke:var(--ink);stroke-width:3}
+.nl .tk{stroke:var(--muted);stroke-width:2}
+.nl .tb{stroke:var(--ink);stroke-width:3}
+.nl text{fill:var(--ink);font-family:var(--display);font-weight:800}
+.nl .pt{fill:var(--accent)}
+.nl .lt{font-size:28px;fill:var(--accent)}
+.nl .nm{font-size:24px;fill:var(--muted)}
+.nl .rvl{font-size:24px;fill:var(--ok)}
+
+/* Ticket de sortie */
+.ticket{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.ticket div{background:var(--surface2);border-radius:12px;padding:16px;font-size:22px}
+.ticket b{display:block;font-family:var(--display);font-size:22px;margin-bottom:4px}
+.ticket .sol{display:block;margin-top:8px;color:var(--ok);font-weight:700}
+.eval{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;margin-top:14px}
+.retenir{background:var(--chalk-soft);border-left:6px solid var(--chalk);border-radius:12px;padding:14px 20px;margin-top:18px}
+.retenir h3{font-size:20px;margin-bottom:6px}
+.retenir ul{margin:0;padding-left:20px;font-size:19px}
+.retenir li+li{margin-top:4px}
+
+/* Déroulé prof */
+.plan{width:100%;border-collapse:collapse;font-size:16px}
+.plan th,.plan td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.plan th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.plan td:first-child{white-space:nowrap;font-weight:700}
+.scroll{overflow-x:auto}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.notes section{background:var(--surface2);border-radius:12px;padding:14px 16px}
+.notes h3{font-size:18px;margin-bottom:6px}
+.notes ul{margin:0;padding-left:18px}
+.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Séance 3 : programme de calcul ---- */
+.chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 0;margin:4px 0 2px}
+.rowlab{width:100%;text-align:center;font-weight:700;color:var(--muted);font-size:18px;margin-top:10px}
+.nd{min-width:clamp(56px,9vw,96px);padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface2);font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,44px);text-align:center}
+.nd.sh{border-color:var(--chalk);background:var(--chalk-soft)}
+.nd.hid{border-style:dashed;color:var(--muted)}
+.nd.rv{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.arr{display:flex;flex-direction:column;align-items:center;padding:0 8px;font-family:var(--display);font-weight:800;font-size:clamp(20px,3.2vw,34px);color:var(--accent);line-height:1.15}
+.arr small{font-size:clamp(14px,2vw,20px);color:var(--ok);min-height:1.3em}
+.progs{display:flex;flex-direction:column;align-items:center;width:100%}
+
+/* ---- Cherche l'erreur : une copie d'élève ---- */
+.copie{background:repeating-linear-gradient(#fff 0 39px,#CFE0F5 39px 40px);color:#132033;border:2px solid var(--line);border-radius:12px;padding:6px 18px 6px 12px;text-align:left;width:100%;max-width:660px;font-family:var(--display)}
+.copie .who{font-family:var(--body);font-size:15px;font-weight:700;color:#55657C;line-height:40px}
+.cl{display:flex;gap:14px;align-items:center;min-height:40px;font-weight:800;font-size:clamp(20px,3vw,30px);line-height:40px;border-radius:8px;padding-left:4px}
+.cl .cn{font-family:var(--body);font-size:15px;font-weight:700;color:#55657C;min-width:1.4em}
+.cl.wrong{background:#FBE3E0;outline:3px solid #C93A2F;color:#8F2118}
+.cl.wrong::after{content:"✗";margin-left:auto;padding-right:8px;font-size:.8em}
+
+/* ---- Chasse aux angles ---- */
+.fig{width:100%;max-width:640px;height:auto}
+.fig .side{stroke:var(--ink);stroke-width:4;stroke-linecap:round;fill:none}
+.fig .arc{stroke:var(--accent);stroke-width:3;fill:none}
+.fig .vl{fill:var(--muted);font-family:var(--body);font-weight:700;font-size:22px}
+.fig .gv{fill:var(--ink);font-family:var(--display);font-weight:800;font-size:25px}
+.fig .qm{fill:var(--accent);font-family:var(--display);font-weight:800;font-size:28px}
+.fig .rv{fill:var(--ok);font-family:var(--display);font-weight:800;font-size:25px}
+.fig .tick{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+
+/* ---- Les soldes ---- */
+.tag{display:inline-flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;background:var(--chalk-soft);border:3px dashed var(--chalk);border-radius:18px;padding:12px 28px}
+.tag .old{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,72px)}
+.tag .pct{background:var(--bad);color:#fff;border-radius:999px;padding:4px 20px;font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,58px)}
+.pbar{display:flex;width:100%;max-width:760px;height:62px;border-radius:12px;overflow:hidden;border:2px solid var(--ink);position:relative;font-family:var(--display);font-weight:800;font-size:24px}
+.pbar .d{background:var(--bad-soft);color:var(--bad);display:flex;align-items:center;justify-content:center}
+.pbar .k{background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.pbar::after{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(0,0,0,.22) 1px,transparent 1px);background-size:5% 100%;pointer-events:none}
+.pbar-leg{font-size:15px;color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:4px;font-size:22px;font-weight:700}
+
+/* ---- Course des rangées ---- */
+.board{margin-top:18px}
+.bhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px;font-weight:700}
+.bhead select,.sb input{font:inherit;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.sb input{width:5ch;text-align:center;font-weight:700}
+.sb input.over{border-color:var(--bad);background:var(--bad-soft)}
+.sb td{vertical-align:middle}
+.sb .who{font-family:var(--display);font-weight:800;font-size:20px;white-space:nowrap}
+.sb-bar{height:22px;min-width:160px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sb-bar i{display:block;height:100%;width:0;transition:width .5s}
+.sb .pc{font-family:var(--display);font-weight:800;font-size:22px;min-width:7ch;display:inline-block}
+.sbcell{display:flex;align-items:center;gap:10px}
+.qline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.lv{background:var(--surface2);border:3px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.lv em{font-style:normal;font-size:16px;color:var(--muted);font-weight:700;display:block}
+.lv .lq{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.7vw,32px);line-height:1.3;margin:10px 0}
+.lv .la{font-family:var(--display);font-weight:800;color:var(--ok);font-size:clamp(22px,3vw,34px);border-top:2px solid var(--ok);padding-top:8px;margin-top:8px}
+@media (max-width:700px){.lvls{grid-template-columns:1fr}}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:8px 14px;width:100%;flex:1;min-height:0}
+.dq{display:flex;align-items:center;gap:12px;background:var(--surface2);border:2px solid var(--line);border-left-width:9px;border-radius:8px;padding:4px 12px;min-height:0}
+.dq b{font-family:var(--title);font-size:clamp(22px,4vh,34px);min-width:1.4em;color:var(--muted)}
+.dq .dt{font-family:var(--display);font-weight:800;font-size:clamp(17px,3.1vh,28px);line-height:1.2;flex:1}
+.dq .da{font-family:var(--display);font-weight:800;color:var(--ok);font-size:clamp(18px,3.3vh,30px);background:var(--ok-soft);border-radius:6px;padding:2px 10px;white-space:nowrap}
+.paliers{font-weight:700;font-size:clamp(15px,2.4vh,20px);color:var(--muted);text-align:center;flex:none}
+.retenir.big ul{font-size:clamp(20px,3.4vh,28px)}
+.retenir.big li+li{margin-top:12px}
+.correction.cg{width:100%;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.correction.cg div{font-size:clamp(20px,3.4vh,30px);font-family:var(--display);font-weight:800}
+
+/* ---- Thème « cahier à carreaux » du site (crème, encre bleu nuit, surligneur jaune, rouge), toujours clair ---- */
+:root:root:root{
+  color-scheme:light;
+  --bg:#fffef8; --surface:#ffffff; --surface2:#f4f7fd; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --accent:#d62839; --accent-ink:#1b2a5e; --chalk:#ffc61a; --chalk-soft:#fff4b8;
+  --ok:#17703f; --ok-soft:#dff5e6; --bad:#b3261e; --bad-soft:#ffe5e2;
+  --t1:#d62839; --t2:#08766f; --t3:#1f56d6; --t4:#b8217a; --t5:#b57300;
+  --display:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:var(--title);text-transform:uppercase;letter-spacing:.02em}
+.top h1{font-size:clamp(28px,4vw,42px);line-height:.95}
+.head h2{font-size:clamp(30px,4.4vw,48px)}
+.retenir h3,.notes h3{font-size:22px}
+.panel,.clock,.rail button,.btn,.notes section,.retenir,.correction div,.tag,.lv,.pbar{border-radius:8px}
+.panel,.clock{border-width:2px}
+.rail button{border-width:2px}
+.rail button[aria-current="true"]{background:var(--chalk);border-color:var(--chalk);color:var(--ink)}
+.btn{border-width:2px;background:var(--surface)}
+.btn:hover{border-color:var(--chalk)}
+.btn.main{background:var(--chalk);border-color:var(--chalk);color:var(--ink)}
+.chip{background:var(--chalk-soft);border-color:var(--chalk)}
+.track i{background:var(--chalk)}
+.stage .q{text-transform:none}
+.nd.sh{border-color:var(--chalk)}
+.fig .arc{stroke:var(--accent)}
+.pbar .d{color:var(--bad)}
+.sb-bar i{opacity:.9}
+:focus-visible{outline-color:var(--chalk)!important}
+.top h1 small{margin-top:8px;text-transform:none;letter-spacing:0}
+
+/* ---- Mise en page : tout tient dans l'écran (chrono compris), sans dézoomer ---- */
+html,body{height:100%}
+body{overflow:hidden}
+.wrap{max-width:1360px;height:100dvh;padding:8px 16px 10px;display:flex;flex-direction:column;gap:6px}
+.top{flex:none;gap:4px 16px}
+.top h1{font-size:clamp(22px,3.6vh,30px)}
+.top h1 small{display:none}
+.clock{padding:2px 8px 2px 12px;gap:8px}
+.clock .t{font-size:22px;min-width:3.9ch}.clock .lbl{display:none}.clock .now{font-size:12px}
+.rail{margin-top:0;flex:none;padding-bottom:2px}
+.rail button{padding:3px 10px;border-radius:8px}.rail button .n{font-size:10px}.rail button .k{font-size:14px}
+#panels{flex:1;min-height:0;display:flex;flex-direction:column}
+.panel{margin-top:4px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;padding:10px 20px 8px}
+.head{margin-bottom:0}.head h2{font-size:clamp(26px,4.6vh,40px)}
+.chip{font-size:12px;padding:1px 10px}.dur{font-size:14px}
+.consigne{margin:2px 0 8px;font-size:15px;max-width:none}
+.bar{gap:6px}.bar .btn{padding:5px 12px;font-size:15px}
+.timer .t{font-size:clamp(24px,4.4vh,34px)}
+#df-timer .timer .t{font-size:clamp(34px,6.5vh,56px)}
+.track{margin:8px 0 2px;height:8px}
+.stage{flex:1;min-height:0;padding:4px 0;gap:6px}
+.pnav{margin-top:6px;padding-top:8px;flex:none}
+.pnav .btn{padding:4px 12px}
+.stage .q{font-size:clamp(30px,min(6vw,11vh),80px)}
+.stage .num{font-size:12px}.stage .theme{font-size:13px}
+.explain{font-size:clamp(16px,2.6vh,21px)}
+.answer{font-size:clamp(24px,5vh,40px)}
+.nd{padding:4px 6px;font-size:clamp(22px,4.8vh,40px);min-width:clamp(52px,7vw,90px);border-radius:8px}
+.arr{font-size:clamp(18px,3.4vh,28px);padding:0 6px}.arr small{font-size:clamp(13px,2.2vh,18px);min-height:1.1em}
+.rowlab{font-size:clamp(15px,2.6vh,19px);margin-top:4px}
+.copie{background:repeating-linear-gradient(#fff 0 35px,#CFE0F5 35px 36px);padding:4px 16px 4px 12px}
+.copie .who{line-height:34px;font-size:14px}
+.cl{min-height:36px;line-height:36px;font-size:clamp(20px,3.6vh,30px)}
+.fig{height:min(40vh,300px);width:auto;max-width:100%}
+.tag{padding:6px 24px;gap:14px}.tag .old{font-size:clamp(30px,min(5vw,7.5vh),60px)}.tag .pct{font-size:clamp(26px,min(4vw,6.5vh),50px);padding:2px 16px}
+.steps{font-size:clamp(16px,2.8vh,21px);gap:2px}
+.pbar{height:clamp(36px,6vh,50px);font-size:clamp(18px,2.8vh,24px)}
+.pbar-leg{font-size:13px}
+.correction{margin-top:8px}
+
+.chain{margin:0}
+.progs{gap:0}
+#pg-ex{min-height:1.4em;text-align:center}
+.nd{font-size:clamp(20px,4.2vh,36px);padding:2px 6px}
+.arr{font-size:clamp(17px,3vh,26px)}
+.rowlab{font-size:clamp(14px,2.3vh,18px);margin-top:2px}
+#pg-ex{font-size:clamp(14px,2.3vh,19px)}
+.dq .dt{font-size:clamp(16px,2.9vh,26px)}
+.dq{padding:2px 12px}
+.dgrid{gap:6px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Heure d'automatismes 3 · 5e<small>6 stations, valeurs tirées au hasard à chaque clic sur « Nouveau tirage »</small></h1>
+    <div class="clock" aria-label="Horloge de séance">
+      <div><div class="lbl">Séance</div><div class="t" id="gclock">50:00</div></div>
+      <button class="btn sm" id="gstart">Lancer</button>
+      <button class="btn sm" id="greset" aria-label="Remettre l'horloge à 50 minutes">↺</button>
+      <div class="now" id="gnow"></div>
+    </div>
+  </header>
+  <nav class="rail" id="rail" aria-label="Stations de la séance"></nav>
+  <main id="panels"></main>
+</div>
+
+<script>
+/* ---------- utilitaires ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const clean=x=>Math.round(x*1e6)/1e6;
+const fr=x=>clean(x).toLocaleString('fr-FR',{maximumFractionDigits:4});
+const eur=x=>fr(x)+' €';
+const F=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fred=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):F(n,d)};
+const $=s=>document.querySelector(s);
+let audio;
+function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;g.gain.setValueAtTime(.15,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.5)}catch(e){}}
+
+/* Minuteur réutilisable */
+function Timer(root,seconds,onEnd){
+  root.innerHTML=`<div class="timer"><span class="t">0:00</span><button class="btn sm" data-a="go">Démarrer</button><button class="btn sm" data-a="rs" aria-label="Remettre le minuteur à zéro">↺</button></div>`;
+  const t=root.querySelector('.t'),go=root.querySelector('[data-a=go]');
+  let left=seconds,id=null,total=seconds,bar=null;
+  const show=()=>{t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');root.querySelector('.timer').classList.toggle('end',left===0);if(bar)bar.style.transform=`scaleX(${left/total})`};
+  const stop=()=>{clearInterval(id);id=null;go.textContent='Démarrer'};
+  const start=()=>{if(id||left===0)return;go.textContent='Pause';id=setInterval(()=>{left--;show();if(left<=0){stop();beep();onEnd&&onEnd()}},1000)};
+  go.onclick=()=>id?stop():start();
+  root.querySelector('[data-a=rs]').onclick=()=>{stop();left=total;show()};
+  show();
+  return{start,stop,reset(s){stop();total=s??total;left=total;show()},bindBar(b){bar=b;show()},get running(){return!!id}};
+}
+
+/* ---------- le plan de la séance (source unique : durées, rail, déroulé, horloge) ---------- */
+const PLAN=[
+ {id:'chauffe',k:'Mise en route',min:5,
+  how:'Seul, 6 questions de 25 s (une par thème), correction collective',
+  what:'Priorités, carrés, ×/÷ par 10 et 100, conversions, fraction d’une quantité, calcul astucieux',
+  why:'Mise au travail immédiate et silencieuse. Les thèmes changent à chaque question pour réveiller plusieurs réflexes.'},
+ {id:'prog',k:'Programme de calcul',min:8,
+  how:'Seul, 2 programmes de 3 min (2 départs, puis un retour en arrière), correction après chacun',
+  what:'Enchaîner des opérations, puis remonter le chemin avec les opérations contraires',
+  why:'Premier contact avec l’idée d’opération inverse, qui servira au calcul littéral et aux équations.'},
+ {id:'erreur',k:'Cherche l’erreur',min:9,
+  how:'Seul, 3 copies d’élèves de 2 min, correction et discussion après chacune',
+  what:'Erreurs fréquentes : priorités, fractions, durées, ×10, pourcentage, carré, périmètre/aire',
+  why:'Au milieu de la séance : l’attention est bonne, et analyser une erreur apprend plus que refaire un calcul.'},
+ {id:'angles',k:'Chasse aux angles',min:8,
+  how:'Seul, 3 figures de 1 min 40, correction après chacune',
+  what:'Somme des angles d’un triangle, angles opposés par le sommet, triangle isocèle',
+  why:'Tâche visuelle et géométrique après trois stations de calcul : on change de registre.'},
+ {id:'soldes',k:'Les soldes',min:6,
+  how:'Seul, 3 étiquettes de 1 min, correction après chacune',
+  what:'Pourcentages simples sans calculatrice : 10 %, 25 %, 50 %',
+  why:'Réinvestit la proportionnalité de la séance 2 dans une situation de la vie courante, avec les trois pourcentages à connaître par cœur.'},
+ {id:'defi',k:'Le défi',min:12,
+  how:'Seul, 10 questions de plus en plus dures affichées d’un coup, 8 min au chrono, puis correction : chacun va aussi loin qu’il peut',
+  what:'Table, ×/÷ par 10 et 100, priorités, fraction d’une quantité, pourcentage, angle d’un isocèle, durée, parenthèses et carré, fractions à trois termes, et pour finir un vrai problème de réflexion',
+  why:'Final stimulant et individuel : le niveau monte tout seul, les rapides vont loin et les autres progressent à leur rythme. Chacun cherche à battre son propre record.'},
+ {id:'bilan',k:'À retenir',min:2,
+  how:'Lecture collective, chacun note son score du défi en haut du cahier',
+  what:'Les quatre idées de la séance',
+  why:'Bilan court et trace écrite ; le score du défi sert de record à battre à la prochaine séance.'}
+];
+let acc=0;PLAN.forEach(s=>{s.t0=acc;acc+=s.min;s.t1=acc});
+const TOTAL=acc*60; /* 3000 s */
+const STATIONS=[{id:'plan',k:'Déroulé',n:'Prof'},...PLAN.map((s,i)=>({id:s.id,k:s.k,n:`${i+1} · ${s.min} min`}))];
+
+const rail=$('#rail'),panels=$('#panels');
+STATIONS.forEach(s=>{
+  const b=document.createElement('button');b.innerHTML=`<span class="n">${s.n}</span><span class="k">${s.k}</span>`;b.onclick=()=>show(s.id);b.dataset.id=s.id;rail.appendChild(b);
+  const p=document.createElement('section');p.className='panel';p.id='p-'+s.id;p.hidden=true;panels.appendChild(p);
+});
+function show(id){
+  STATIONS.forEach(s=>{$('#p-'+s.id).hidden=s.id!==id;rail.querySelector(`[data-id=${s.id}]`).setAttribute('aria-current',s.id===id)});
+  try{localStorage.setItem('auto5e3-tab',id)}catch(e){}
+}
+const head=(titre,mode,dur)=>`<div class="head"><h2>${titre}</h2><div class="chips"><span class="chip">${mode}</span><span class="chip">✍️ Cahier</span><span class="chip">🚫 Sans calculatrice</span><span class="dur">${dur}</span></div></div>`;
+
+/* Horloge de séance (+ repère de la station prévue à cet instant) */
+(()=>{let left=TOTAL,id=null;const t=$('#gclock'),b=$('#gstart'),now=$('#gnow');
+  const sh=()=>{t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    const el=TOTAL-left,i=PLAN.findIndex(s=>el<s.t1*60);
+    now.textContent=left===0?'Séance terminée':`Prévu : ${i+1} · ${PLAN[i].k}`};
+  b.onclick=()=>{if(id){clearInterval(id);id=null;b.textContent='Reprendre'}else{b.textContent='Pause';id=setInterval(()=>{left=Math.max(0,left-1);sh();if(left===0){clearInterval(id);id=null;b.textContent='Lancer';beep()}},1000)}};
+  $('#greset').onclick=()=>{clearInterval(id);id=null;left=TOTAL;sh();b.textContent='Lancer'};sh();})();
+
+/* =====================================================================
+   GÉNÉRATEURS (fonctions pures, sans écran : ils sont testés à part)
+   ===================================================================== */
+
+/* ---- Mise en route : 6 questions, une par thème ---- */
+const CHAUFFE=[
+ {th:'Priorités opératoires',g:()=>{const a=R(3,12),b=R(2,9),c=R(2,9);
+   if(Math.random()<.5)return{q:`${a} + ${b} × ${c}`,a:fr(a+b*c)};
+   const A=b*c+R(3,20);return{q:`${A} − ${b} × ${c}`,a:fr(A-b*c)}}},
+ {th:'Carrés',g:()=>{const n=R(6,15);return{q:`${n}²`,a:fr(n*n)}}},
+ {th:'× ou ÷ par 10, 100, 1 000',g:()=>{const x=R(11,999)/pick([10,100]),k=pick([10,100,1000]);
+   return Math.random()<.5?{q:`${fr(x)} × ${fr(k)}`,a:fr(x*k)}:{q:`${fr(x)} ÷ ${fr(k)}`,a:fr(x/k)}}},
+ {th:'Conversions',g:()=>{const t=R(0,2),x=R(11,95)/10;
+   if(t===0)return{q:`${fr(x)} m = ? cm`,a:fr(x*100)+' cm'};
+   if(t===1)return{q:`${fr(x)} kg = ? g`,a:fr(x*1000)+' g'};
+   return{q:`${fr(x)} L = ? mL`,a:fr(x*1000)+' mL'}}},
+ {th:'Fraction d’une quantité',g:()=>{const d=pick([2,3,4,5,6,10]),n=R(1,d-1),m=d*R(2,9);return{q:`${F(n,d)} de ${m}`,a:fr(n*m/d)}}},
+ {th:'Calcul astucieux',g:()=>{const t=R(0,2);
+   if(t===0){const a=R(12,45);return{q:`${a} × 11`,a:fr(a*11)}}
+   if(t===1){const a=R(2,12)*4;return{q:`${a} × 25`,a:fr(a*25)}}
+   const a=R(7,49)*2;return{q:`${a} × 5`,a:fr(a*5)}}}
+];
+const genChauffe=()=>CHAUFFE.map(c=>({th:c.th,...c.g()}));
+
+/* ---- Programme de calcul ---- */
+const OPS={'+':(x,k)=>x+k,'−':(x,k)=>x-k,'×':(x,k)=>x*k,'÷':(x,k)=>x/k};
+const OPK={'+':[3,4,5,6,7,8,9,12],'−':[2,3,4,5,6,7,8,9],'×':[2,3,4,5,6],'÷':[2,3,4,5]};
+const INV={'+':'−','−':'+','×':'÷','÷':'×'};
+const runProg=(steps,s)=>{const v=[s];for(const [o,k] of steps)v.push(OPS[o](v[v.length-1],k));return v};
+function genProg(){
+  for(let t=0;t<3000;t++){
+    const kinds=shuffle(['+','−','×','÷']).slice(0,3);
+    if(!kinds.includes('×')&&!kinds.includes('÷'))continue;
+    const steps=kinds.map(o=>[o,pick(OPK[o])]);
+    const mu=steps.find(s=>s[0]==='×'),di=steps.find(s=>s[0]==='÷');
+    if(mu&&di&&mu[1]===di[1])continue;
+    const ok=[];for(let s=2;s<=15;s++){const v=runProg(steps,s);if(v.every(x=>Number.isInteger(x)&&x>=1&&x<=120)&&v[3]!==s)ok.push(s)}
+    if(ok.length<3)continue;
+    const [a,b,c]=shuffle(ok);
+    return{steps,a,b,c,va:runProg(steps,a),vb:runProg(steps,b),vc:runProg(steps,c)};
+  }
+  const steps=[['+',5],['×',3],['−',8]];
+  return{steps,a:4,b:9,c:7,va:runProg(steps,4),vb:runProg(steps,9),vc:runProg(steps,7)};
+}
+
+/* ---- Cherche l'erreur : chaque modèle renvoie les lignes de la copie, la ligne fausse (0, 1, 2…), l'explication et la bonne réponse ---- */
+const PRENOMS=['Léa','Hugo','Inès','Noah','Jade','Tom','Zoé','Adam','Lina','Yanis'];
+const ERR={
+ prio:()=>{const a=R(3,12),b=R(2,9),c=R(2,9);
+   if(Math.random()<.5)return{lines:[`${a} + ${b} × ${c}`,`= ${a+b} × ${c}`,`= ${(a+b)*c}`],bad:1,wv:(a+b)*c,rv:a+b*c,
+     why:`La multiplication passe avant l’addition : on calcule d’abord ${b} × ${c} = ${b*c}.`,fix:`${a} + ${b*c} = ${a+b*c}`};
+   const A=b*c+R(3,20);return{lines:[`${A} − ${b} × ${c}`,`= ${A-b} × ${c}`,`= ${(A-b)*c}`],bad:1,wv:(A-b)*c,rv:A-b*c,
+     why:`La multiplication passe avant la soustraction : on calcule d’abord ${b} × ${c} = ${b*c}.`,fix:`${A} − ${b*c} = ${A-b*c}`}},
+ frac:()=>{const [n1,d1,n2,d2]=pick([[1,2,1,3],[1,3,1,4],[1,2,1,4],[2,3,1,6],[1,4,1,6],[3,4,1,2],[1,3,1,6],[2,5,1,10]]);
+   const n=n1*d2+n2*d1,d=d1*d2;
+   return{lines:[`${F(n1,d1)} + ${F(n2,d2)}`,`= ${F(n1+n2,d1+d2)}`],bad:1,wv:(n1+n2)/(d1+d2),rv:n/d,
+     why:`On n’additionne pas les dénominateurs : il faut d’abord les mettre au même dénominateur. Test : une somme est plus grande que chacun de ses termes, ce n’est pas le cas ici.`,
+     fix:`${F(n1*d2,d)} + ${F(n2*d1,d)} = ${fred(n,d)}`}},
+ duree:()=>{const x=R(1,4),[dec,m]=pick([[.25,15],[.5,30],[.75,45],[.2,12],[.4,24]]);
+   return{lines:[`${fr(x+dec)} h`,`= ${x} h ${Math.round(dec*100)} min`],bad:1,wv:Math.round(dec*100),rv:m,
+     why:`Les décimales d’une heure ne sont pas des minutes : ${fr(dec)} h = ${fr(dec)} × 60 min = ${m} min.`,fix:`${x} h ${m} min`}},
+ dix:()=>{if(Math.random()<.5){const x=R(1,9)+R(1,9)/10,z=R(1,2),k=10**z,wrong=fr(x)+'0'.repeat(z);
+     return{lines:[`${fr(x)} × ${k}`,`= ${wrong}`],bad:1,wv:x,rv:x*k,
+       why:`Ajouter des zéros après la virgule ne change pas la valeur (${fr(x)} = ${wrong}). Multiplier par ${k}, c’est décaler la virgule de ${z} rang${z>1?'s':''} vers la droite.`,fix:fr(x*k)}}
+   const n=pick([12,23,34,45,56,67,78,89,35,47]);
+   return{lines:[`${n} ÷ 100`,`= ${fr(n/10)}`],bad:1,wv:n/10,rv:n/100,
+     why:`Diviser par 100, c’est décaler la virgule de 2 rangs vers la gauche : ${n} devient ${fr(n/100)}.`,fix:fr(n/100)}},
+ pct:()=>{const p=pick([20,25,50]),b=pick([40,60,80,120,160,200,240]),m={20:5,25:4,50:2}[p];
+   return{lines:[`${p} % de ${b}`,`= ${b} ÷ ${p}`,`= ${fr(b/p)}`],bad:1,wv:b/p,rv:b*p/100,
+     why:`${p} % = ${F(1,m)} : prendre ${p} % d’un nombre, c’est le diviser par ${m}, pas par ${p}.`,fix:`${b} ÷ ${m} = ${fr(b/m)}`}},
+ aire:()=>{let L,l;do{L=R(5,14);l=R(3,L-1)}while(L*l===2*(L+l));
+   return{lines:[`Rectangle de ${L} cm sur ${l} cm`,`Périmètre = ${L} × ${l}`,`= ${L*l} cm`],bad:1,wv:L*l,rv:2*(L+l),
+     why:`${L} × ${l} donne l’aire (en cm²). Le périmètre est la longueur du tour : 2 × (${L} + ${l}).`,fix:`2 × ${L+l} = ${2*(L+l)} cm`}},
+ carre:()=>{const n=R(4,13);
+   return{lines:[`${n}²`,`= ${n} × 2`,`= ${2*n}`],bad:1,wv:2*n,rv:n*n,
+     why:`${n}² veut dire ${n} × ${n}, pas ${n} × 2.`,fix:`${n} × ${n} = ${n*n}`}}
+};
+function genErreurs(){const nm=shuffle(PRENOMS);return shuffle(Object.keys(ERR)).slice(0,3).map((k,i)=>({k,nom:nm[i],...ERR[k]()}))}
+
+/* ---- Chasse aux angles ---- */
+function genAngles(){
+  let B,C;do{B=R(35,80);C=R(35,80)}while(Math.abs(B-C)<6||B+C<80||B+C>150);
+  const tri={type:'tri',A:180-B-C,B,C,unk:pick(['A','B','C'])};
+  const alpha=pick([30,35,40,50,55,65,70,75]);
+  const cross={type:'cross',alpha};
+  const base=R(35,75),iso={type:'iso',apex:180-2*base,base,unk:pick(['apex','base'])};
+  return[tri,cross,iso];
+}
+
+/* ---- Les soldes ---- */
+const PRIX=[40,60,80,120,140,160,200,240];
+function soldeStepsFor(p,P){const t=P/10,c=P/20;
+  switch(p){
+   case 10:return[`10 % de ${eur(P)} = ${eur(P)} ÷ 10 = ${eur(t)}`];
+   case 50:return[`50 % = la moitié : ${eur(P)} ÷ 2 = ${eur(P/2)}`];
+   case 20:return[`10 % de ${eur(P)} = ${eur(t)}`,`20 % = 2 × ${eur(t)} = ${eur(2*t)}`];
+   case 25:return[`25 % = le quart : ${eur(P)} ÷ 4 = ${eur(P/4)}`];
+   case 30:return[`10 % de ${eur(P)} = ${eur(t)}`,`30 % = 3 × ${eur(t)} = ${eur(3*t)}`];
+   case 15:return[`10 % de ${eur(P)} = ${eur(t)}`,`5 % = la moitié de 10 % = ${eur(c)}`,`15 % = ${eur(t)} + ${eur(c)} = ${eur(t+c)}`];
+   case 35:return[`10 % de ${eur(P)} = ${eur(t)}, donc 30 % = ${eur(3*t)}`,`5 % = la moitié de 10 % = ${eur(c)}`,`35 % = ${eur(3*t)} + ${eur(c)} = ${eur(3*t+c)}`];
+   default:return[`75 % = 3 × 25 % : ${eur(P)} ÷ 4 = ${eur(P/4)}, puis × 3 = ${eur(3*P/4)}`]}}
+function genSoldes(){return shuffle([10,25,50]).map(p=>{const P=pick(PRIX),red=P*p/100;
+  return{P,p,red,fin:P-red,steps:soldeStepsFor(p,P)}})}
+
+/* ---- Le défi : 10 questions de plus en plus dures ---- */
+const hm=t=>`${Math.floor(t/60)} h ${String(t%60).padStart(2,'0')}`;
+function genDefi(){
+  const L=(q,a)=>({q,a}),out=[];
+  /* 1 table */ {const a=pick([6,7,8,9]),b=pick([6,7,8,9,12]);out.push(Math.random()<.5?L(`${a} × ${b}`,fr(a*b)):L(`${a*b} ÷ ${a}`,fr(b)))}
+  /* 2 virgule */ {if(Math.random()<.5){const x=R(11,99)/10,k=pick([10,100]);out.push(L(`${fr(x)} × ${k}`,fr(x*k)))}else{const n=R(12,98);out.push(L(`${n} ÷ 100`,fr(n/100)))}}
+  /* 3 priorités */ {const a=R(3,12),b=R(2,9),c=R(2,9);out.push(Math.random()<.5?L(`${a} + ${b} × ${c}`,fr(a+b*c)):L(`${b*c+R(3,20)-0} − ${b} × ${c}`,null))
+    if(out[2].a===null){const A=parseInt(out[2].q,10);out[2].a=fr(A-b*c)}}
+  /* 4 fraction d'une quantité */ {const d=pick([3,4,5,6,8,10]),n=R(1,d-1),m=d*R(2,9);out.push(L(`${F(n,d)} de ${m}`,fr(n*m/d)))}
+  /* 5 pourcentage */ {const p=pick([10,25,50]),P=pick([40,60,80,120,160,200,240]);out.push(L(`Un article à ${eur(P)} est soldé à − ${p} %. Nouveau prix ?`,eur(P-P*p/100)))}
+  /* 6 angle (isocèle) */ {const ap=pick([30,40,50,70,80,100,110]);out.push(L(`Triangle isocèle en A, angle au sommet de ${ap}°. Un angle de la base ?`,`${(180-ap)/2}°`))}
+  /* 7 durée */ {if(Math.random()<.5){const h=R(1,4),[d,m]=pick([[.1,6],[.2,12],[.3,18],[.4,24],[.6,36],[.7,42],[.8,48],[.9,54]]);out.push(L(`${fr(h+d)} h = ? h ? min`,`${h} h ${m} min`))}
+    else{const h=R(17,21),m=pick([35,40,45,50,55]),d=pick([75,85,95,110,125]);out.push(L(`Un film commence à ${hm(h*60+m)} et dure ${Math.floor(d/60)} h ${d%60} min. Il finit à ?`,hm(h*60+m+d)))}}
+  /* 8 expression */ {if(Math.random()<.5){let a=R(2,12),b=R(2,5),c=R(6,11),d=R(c-5,c-2);out.push(L(`${a} + ${b} × (${c} − ${d})²`,fr(a+b*(c-d)**2)))}
+    else{let A,B,C,D;do{A=R(2,5);B=R(2,5);C=R(3,9);D=R(3,9)}while((A+B)**2-C*D<1);out.push(L(`(${A} + ${B})² − ${C} × ${D}`,fr((A+B)**2-C*D)))}}
+  /* 9 fractions à trois termes */ {for(let t=0;t<500;t++){const D=pick([6,12]),dv=D===6?[2,3,6]:[2,3,4,6,12],ds=[pick(dv),pick(dv),pick(dv)];
+      if(new Set(ds).size<2)continue;const ns=ds.map(d=>R(1,d-1));if(ds.some(d=>d<2))continue;
+      const sg=[1,1,-1],N=ns.reduce((x,n,i)=>x+sg[i]*n*(D/ds[i]),0);if(N<1||N>=2*D)continue;if(ns[2]*ds[0]===ns[0]*ds[2]||ns[2]*ds[1]===ns[1]*ds[2])continue;
+      out.push(L(`${F(ns[0],ds[0])} + ${F(ns[1],ds[1])} − ${F(ns[2],ds[2])}`,fred(N,D)));break}
+    if(out.length<9)out.push(L(`${F(1,2)} + ${F(2,3)} − ${F(1,4)}`,fred(11,12)))}
+  /* 10 le plus dur : trois variantes */ {const v=R(0,2);
+    if(v===0){const pats=[['×','−','÷','+'],['+','×','−','÷'],['×','+','÷','−']];
+      for(let t=0;t<3000;t++){const ops=pick(pats),ks=ops.map(o=>pick(OPK[o])),s0=R(2,15),vals=runProg(ops.map((o,i)=>[o,ks[i]]),s0);
+        if(!vals.every(x=>Number.isInteger(x)&&x>=1&&x<=150)||vals[4]===s0)continue;
+        out.push(L(`? → ${ops.map((o,i)=>`${o} ${ks[i]}`).join(' → ')} → ${vals[4]}`,fr(s0)));break}}
+    else if(v===1){const [txt,ans]=pick([['= 2 × angle de base','90°'],['= 3 × angle de base','108°'],['= angle de base + 30°','80°'],['= angle de base + 60°','100°']]);
+      out.push(L(`Isocèle en A : sommet ${txt}. Angle au sommet ?`,ans))}
+    else{const [p1,P]=pick([[50,pick([40,60,80,100,120,160])],[25,pick([40,80,120])]]);out.push(L(`Un prix baisse de ${p1} %, puis de 10 %. Il vaut ${eur(P*(100-p1)/100*.9)}. Prix de départ ?`,eur(P)))}
+    if(out.length<10)out.push(L('? → × 3 → − 7 → ÷ 2 → + 5 → 20',fr(8)))}
+  return out;
+}
+
+/* =====================================================================
+   DESSIN DES ANGLES (SVG)
+   ===================================================================== */
+const rad=d=>d*Math.PI/180;
+const unit=(x,y)=>{const n=Math.hypot(x,y)||1;return[x/n,y/n]};
+function arcMark(V,P,Q,r,label,cls,Lo){
+  const [ux,uy]=unit(P[0]-V[0],P[1]-V[1]),[vx,vy]=unit(Q[0]-V[0],Q[1]-V[1]);
+  const sw=(ux*vy-uy*vx)>0?1:0,[bx,by]=unit(ux+vx,uy+vy);
+  const ang=Math.acos(Math.max(-1,Math.min(1,ux*vx+uy*vy)))*180/Math.PI;
+  const L=Lo??r+(ang<45?40:ang<70?32:26);
+  let s=`<path class="arc" d="M ${V[0]+r*ux} ${V[1]+r*uy} A ${r} ${r} 0 0 ${sw} ${V[0]+r*vx} ${V[1]+r*vy}"/>`;
+  if(label!=null)s+=`<text class="${cls}" x="${V[0]+L*bx}" y="${V[1]+L*by}" text-anchor="middle" dominant-baseline="central">${label}</text>`;
+  return s}
+function triPts(A,B,C){ /* angles en degrés ; B en bas à gauche, C en bas à droite */
+  const c=Math.sin(rad(C))/Math.sin(rad(A)); /* AB quand BC = 1 */
+  const pts={B:[0,0],C:[1,0],A:[c*Math.cos(rad(B)),-c*Math.sin(rad(B))]};
+  const xs=Object.values(pts).map(p=>p[0]),ys=Object.values(pts).map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const W=560,H=300,sc=Math.min((W-170)/(x1-x0),(H-110)/(y1-y0)),ox=(W-sc*(x1-x0))/2-sc*x0,oy=(H-sc*(y1-y0))/2-sc*y0;
+  const o={};for(const k in pts)o[k]=[ox+sc*pts[k][0],oy+sc*pts[k][1]];return o}
+function figTri(f,rev){
+  const P=triPts(f.A,f.B,f.C),g={A:f.A,B:f.B,C:f.C},cx=(P.A[0]+P.B[0]+P.C[0])/3,cy=(P.A[1]+P.B[1]+P.C[1])/3;
+  let s=`<svg class="fig" viewBox="0 0 560 300" role="img" aria-label="Triangle ABC"><polygon class="side" points="${P.A} ${P.B} ${P.C}" stroke-linejoin="round"/>`;
+  const nb={A:['B','C'],B:['A','C'],C:['A','B']};
+  for(const v of['A','B','C']){
+    const lab=v===f.unk?(rev?`${g[v]}°`:'?'):`${g[v]}°`,cls=v===f.unk?(rev?'rv':'qm'):'gv';
+    s+=arcMark(P[v],P[nb[v][0]],P[nb[v][1]],36,lab,cls);
+    const [ux,uy]=unit(P[v][0]-cx,P[v][1]-cy);
+    s+=`<text class="vl" x="${P[v][0]+24*ux}" y="${P[v][1]+24*uy}" text-anchor="middle" dominant-baseline="central">${v}</text>`}
+  return s+'</svg>'}
+function figIso(f,rev){
+  const P=triPts(f.apex,f.base,f.base),cx=(P.A[0]+P.B[0]+P.C[0])/3,cy=(P.A[1]+P.B[1]+P.C[1])/3;
+  let s=`<svg class="fig" viewBox="0 0 560 300" role="img" aria-label="Triangle isocèle en A"><polygon class="side" points="${P.A} ${P.B} ${P.C}" stroke-linejoin="round"/>`;
+  for(const E of['B','C']){const M=[(P.A[0]+P[E][0])/2,(P.A[1]+P[E][1])/2],[dx,dy]=unit(P[E][0]-P.A[0],P[E][1]-P.A[1]);
+    s+=`<line class="tick" x1="${M[0]-9*dy}" y1="${M[1]+9*dx}" x2="${M[0]+9*dy}" y2="${M[1]-9*dx}"/>`}
+  const ua=f.unk==='apex',vals={A:f.apex,B:f.base,C:f.base},nb={A:['B','C'],B:['A','C'],C:['A','B']};
+  for(const v of['A','B','C']){
+    const isU=v==='A'?ua:!ua,lab=isU?(rev?`${vals[v]}°`:'?'):`${vals[v]}°`,cls=isU?(rev?'rv':'qm'):'gv';
+    s+=arcMark(P[v],P[nb[v][0]],P[nb[v][1]],36,lab,cls);
+    const [ux,uy]=unit(P[v][0]-cx,P[v][1]-cy);
+    s+=`<text class="vl" x="${P[v][0]+24*ux}" y="${P[v][1]+24*uy}" text-anchor="middle" dominant-baseline="central">${v}</text>`}
+  return s+'</svg>'}
+function figCross(f,rev){
+  const a=f.alpha,O=[280,150],dir=t=>[Math.cos(rad(t)),-Math.sin(rad(t))],len=t=>Math.min(215,125/Math.max(.35,Math.abs(Math.sin(rad(t)))));
+  const ang=[0,a,180,180+a],end=ang.map(t=>{const d=dir(t),L=len(t);return[O[0]+L*d[0],O[1]+L*d[1]]});
+  let s=`<svg class="fig" viewBox="0 0 560 300" role="img" aria-label="Deux droites sécantes"><line class="side" x1="${end[0][0]}" y1="${end[0][1]}" x2="${end[2][0]}" y2="${end[2][1]}"/><line class="side" x1="${end[1][0]}" y1="${end[1][1]}" x2="${end[3][0]}" y2="${end[3][1]}"/>`;
+  const unk=[`${a}°`,rev?`a = ${180-a}°`:'a',rev?`b = ${a}°`:'b',rev?`c = ${180-a}°`:'c'];
+  const e4=[end[0],end[1],end[2],end[3],end[0]];
+  for(let i=0;i<4;i++)s+=arcMark(O,e4[i],e4[i+1],i%2===0?32:50,unk[i],i===0?'gv':(rev?'rv':'qm'),i===0?(a<45?100:80):(rev?112:70));
+  return s+'</svg>'}
+function angleAnswer(f){
+  if(f.type==='tri'){const o=['A','B','C'].filter(v=>v!==f.unk).map(v=>f[v]);return`180 − ${o[0]} − ${o[1]} = ${f[f.unk]}°`}
+  if(f.type==='cross')return`b est opposé par le sommet à ${f.alpha}° : b = ${f.alpha}°. a et c font 180° avec ${f.alpha}° : 180 − ${f.alpha} = ${180-f.alpha}°.`;
+  return f.unk==='apex'?`Les angles de la base valent ${f.base}° chacun : 180 − 2 × ${f.base} = ${f.apex}°`:`180 − ${f.apex} = ${180-f.apex}°, puis ${180-f.apex} ÷ 2 = ${f.base}° pour chaque angle de la base.`}
+
+/* =====================================================================
+   STATIONS
+   ===================================================================== */
+
+/* ---------- 0. Déroulé prof ---------- */
+$('#p-plan').innerHTML=`
+<div class="head"><h2>Déroulé de la séance</h2><span class="dur">50 min · installation des élèves déjà comptée</span></div>
+<p class="consigne">Les 50 minutes commencent quand les élèves sont installés : cahier d'exercices ouvert, stylo, rien d'autre : pas de calculatrice, de la première à la dernière minute. Lance l'horloge de séance à la première question ; elle indique à tout moment la station prévue. Toutes les valeurs se renouvellent avec « Nouveau tirage ».</p>
+<div class="scroll"><table class="plan">
+<thead><tr><th>Temps</th><th>Station</th><th>Comment</th><th>Ce qui est travaillé</th><th>Pourquoi ici</th></tr></thead>
+<tbody>${PLAN.map((s,i)=>`<tr><td>${s.t0} – ${s.t1}</td><td>${i+1} · ${s.k}</td><td>${s.how}</td><td>${s.what}</td><td>${s.why}</td></tr>`).join('')}</tbody></table></div>
+<div class="notes">
+<section><h3>Avant de commencer</h3><ul><li>Les élèves notent seulement le numéro de la question et leur réponse, sans recopier les énoncés.</li><li>Pour « Cherche l'erreur » : le numéro de la ligne fausse et la bonne réponse.</li></ul></section>
+<section><h3>Rythme</h3><ul><li>Toutes les stations sont en travail strictement individuel, sans calculatrice, et les élèves ne se parlent pas avant la correction.</li><li>Dans chaque station, les élèves cherchent d'abord, puis la correction s'affiche : ne la montre pas avant la fin du minuteur.</li></ul></section>
+<section><h3>Le défi, côté prof</h3><ul><li>Les 10 questions sont affichées d'un coup : chacun avance à son rythme et peut sauter une question pour y revenir.</li><li>Tout le monde travaille seul et en même temps, en silence : rien à animer, il suffit de lancer le chrono.</li><li>Pas de classement entre élèves : chacun note son score en haut du cahier, pour battre son record la prochaine fois.</li></ul></section>
+<section><h3>Si le temps manque</h3><ul><li>Cherche l'erreur : 2 copies sur 3.</li><li>Les soldes : 2 étiquettes sur 3.</li><li>Le défi : chrono de 6 min au lieu de 8, ou corriger seulement les questions 6 à 10.</li></ul></section>
+<section><h3>Différenciation</h3><ul><li>Programme : la 1re ligne de chaque programme est accessible à tous, le retour en arrière est le défi.</li><li>Le défi : la différenciation est intégrée, chacun va aussi loin qu'il peut.</li><li>Angles : l'isocèle est la figure la plus difficile.</li></ul></section>
+<section><h3>Après la séance</h3><ul><li>Dans « Cherche l'erreur », les ✗ les plus fréquents indiquent les notions à reprendre en début de chapitre.</li></ul></section>
+</div>`;
+
+/* ---------- 1. Mise en route ---------- */
+(()=>{const p=$('#p-chauffe');
+p.innerHTML=head('Mise en route','👤 Seul','6 questions · 25 s chacune')+`
+<p class="consigne">Six questions, six thèmes différents. Dans ton cahier, note le numéro et ta réponse. Pas de calcul posé.</p>
+<div class="bar"><button class="btn main" data-a="start">Lancer</button><button class="btn" data-a="next">Question suivante</button><button class="btn" data-a="pause">Pause</button><button class="btn" data-a="corr">Correction</button><button class="btn" data-a="new">Nouveau tirage</button></div>
+<div class="track"><i></i></div>
+<div class="stage" id="ch-stage"></div>`;
+const DUR=25;let qs=[],i=-1,left=0,id=null;
+const bar=p.querySelector('.track i'),stage=p.querySelector('#ch-stage'),pb=p.querySelector('[data-a=pause]');
+const intro=()=>{stage.innerHTML=`<div class="num">Prêts ?</div><div class="q">6 questions</div><div class="theme">6 thèmes · 25 secondes chacune</div>`;bar.style.transform='scaleX(1)'};
+function stop(){clearInterval(id);id=null}
+function run(){stop();id=setInterval(()=>{left--;bar.style.transform=`scaleX(${Math.max(0,left)/DUR})`;if(left<=0)next()},1000)}
+function render(){const q=qs[i];left=DUR;bar.style.transform='scaleX(1)';
+  stage.innerHTML=`<div class="num">Question ${i+1} / ${qs.length}</div><div class="q">${q.q}</div><div class="theme">${q.th}</div>`;pb.textContent='Pause';run()}
+function next(){if(i>=qs.length-1){stop();beep();i=qs.length;bar.style.transform='scaleX(0)';stage.innerHTML=`<div class="num">Terminé</div><div class="q">Stylos posés !</div>`;return}i++;render()}
+function draw(){stop();qs=genChauffe();i=-1;pb.textContent='Pause';intro()}
+p.querySelector('[data-a=start]').onclick=()=>{i=-1;next()};
+p.querySelector('[data-a=next]').onclick=()=>{if(i>=0)next()};
+pb.onclick=()=>{if(id){stop();pb.textContent='Reprendre'}else if(i>=0&&i<qs.length){pb.textContent='Pause';run()}};
+p.querySelector('[data-a=corr]').onclick=()=>{stop();bar.style.transform='scaleX(0)';stage.innerHTML=`<div class="num">Correction</div><div class="correction cg">${qs.map((q,k)=>`<div><b>${k+1}</b><span>${q.q}</span><span class="r">${q.a}</span></div>`).join('')}</div>`};
+p.querySelector('[data-a=new]').onclick=draw;
+draw();})();
+
+/* ---------- 2. Programme de calcul ---------- */
+(()=>{const p=$('#p-prog');
+p.innerHTML=head('Programme de calcul','👤 Seul','2 programmes · 3 min chacun')+`
+<p class="consigne">Suis le programme de gauche à droite. Dans ton cahier : ①, ② et ③ avec tes résultats. Pour ③ on connaît l'arrivée : remonte le chemin !</p>
+<div class="bar"><span id="pg-timer"></span><button class="btn" data-a="prev">◀</button><button class="btn main" data-a="rev">Correction</button><button class="btn" data-a="next">▶</button><button class="btn" data-a="new">Nouveau tirage</button></div>
+<div class="track"><i></i></div>
+<div class="stage"><div class="progs" id="pg"></div><div class="explain" id="pg-ex"></div></div>`;
+const T=Timer(p.querySelector('#pg-timer'),180);T.bindBar(p.querySelector('.track i'));
+let set=[],i=0,rev=false;
+function chain(g,vals,given,reverse){
+  let h='<div class="chain">';
+  for(let k=0;k<4;k++){
+    const known=k===given;
+    h+=`<div class="nd ${known?'sh':rev?'rv':'hid'}">${known||rev?vals[k]:'?'}</div>`;
+    if(k<3){const [o,n]=g.steps[k];h+=`<div class="arr"><span>${o} ${n}</span><span>→</span><small>${reverse&&rev?`${INV[o]} ${n}`:''}</small></div>`}}
+  return h+'</div>'}
+function render(){const g=set[i];
+  $('#pg').innerHTML=
+    `<div class="rowlab">Programme ${'AB'[i]} · ① Départ ${g.a}</div>${chain(g,g.va,0,false)}`+
+    `<div class="rowlab">② Départ ${g.b}</div>${chain(g,g.vb,0,false)}`+
+    `<div class="rowlab">③ Arrivée ${g.vc[3]} : quel était le départ ?</div>${chain(g,g.vc,3,true)}`;
+  const inv=[2,1,0].map(k=>`${g.vc[k+1]} ${INV[g.steps[k][0]]} ${g.steps[k][1]} = ${g.vc[k]}`);
+  $('#pg-ex').innerHTML=rev?`Pour remonter : on fait les opérations <b>contraires</b>, dans l’<b>ordre inverse</b>.<br>${inv.join(' · ')}`:''}
+function draw(){set=[genProg(),genProg()];i=0;rev=false;T.reset();render()}
+p.querySelector('[data-a=rev]').onclick=()=>{rev=!rev;render()};
+p.querySelector('[data-a=next]').onclick=()=>{i=Math.min(1,i+1);rev=false;T.reset();render()};
+p.querySelector('[data-a=prev]').onclick=()=>{i=Math.max(0,i-1);rev=false;T.reset();render()};
+p.querySelector('[data-a=new]').onclick=draw;draw();})();
+
+/* ---------- 3. Cherche l'erreur ---------- */
+(()=>{const p=$('#p-erreur');
+p.innerHTML=head('Cherche l’erreur','👤 Seul','3 copies · 2 min chacune')+`
+<p class="consigne">Un élève s'est trompé. Dans ton cahier : le numéro de la ligne fausse, puis la bonne réponse. Avant de chercher, demande-toi : est-ce que ce résultat est plausible ?</p>
+<div class="bar"><span id="er-timer"></span><button class="btn" data-a="prev">◀</button><button class="btn main" data-a="rev">Correction</button><button class="btn" data-a="next">▶</button><button class="btn" data-a="new">Nouveau tirage</button></div>
+<div class="track"><i></i></div>
+<div class="stage" id="er-stage"></div>`;
+const T=Timer(p.querySelector('#er-timer'),120);T.bindBar(p.querySelector('.track i'));
+let set=[],i=0,rev=false;const st=p.querySelector('#er-stage');
+function render(){const e=set[i];
+  st.innerHTML=`<div class="num">Copie ${i+1} / 3</div><div class="copie"><div class="who">${e.nom} a écrit :</div>${e.lines.map((l,k)=>`<div class="cl${rev&&k===e.bad?' wrong':''}"><span class="cn">${k+1}</span><span>${l}</span></div>`).join('')}</div>`+
+  (rev?`<div class="explain">Ligne ${e.bad+1} fausse. ${e.why}</div><div class="answer">${e.fix}</div>`:'')}
+function draw(){set=genErreurs();i=0;rev=false;T.reset();render()}
+p.querySelector('[data-a=rev]').onclick=()=>{rev=!rev;render()};
+p.querySelector('[data-a=next]').onclick=()=>{i=Math.min(2,i+1);rev=false;T.reset();render()};
+p.querySelector('[data-a=prev]').onclick=()=>{i=Math.max(0,i-1);rev=false;T.reset();render()};
+p.querySelector('[data-a=new]').onclick=draw;draw();})();
+
+/* ---------- 4. Chasse aux angles ---------- */
+(()=>{const p=$('#p-angles');
+p.innerHTML=head('Chasse aux angles','👤 Seul','3 figures · 1 min 40 chacune')+`
+<p class="consigne">Ne mesure pas : calcule ! Dans ton cahier, écris la mesure de l'angle marqué « ? » (ou de a, b et c) et ton calcul en une ligne.</p>
+<div class="bar"><span id="an-timer"></span><button class="btn" data-a="prev">◀</button><button class="btn main" data-a="rev">Correction</button><button class="btn" data-a="next">▶</button><button class="btn" data-a="new">Nouveau tirage</button></div>
+<div class="track"><i></i></div>
+<div class="stage"><div class="num" id="an-num"></div><div id="an-fig" style="width:100%;display:flex;justify-content:center"></div><div class="explain" id="an-ex"></div></div>`;
+const T=Timer(p.querySelector('#an-timer'),100);T.bindBar(p.querySelector('.track i'));
+const NAMES={tri:'Triangle',cross:'Deux droites qui se coupent',iso:'Triangle isocèle en A (AB = AC)'};
+let set=[],i=0,rev=false;
+function render(){const f=set[i];$('#an-num').textContent=`Figure ${i+1} / 3 · ${NAMES[f.type]}`;
+  $('#an-fig').innerHTML=f.type==='tri'?figTri(f,rev):f.type==='iso'?figIso(f,rev):figCross(f,rev);
+  $('#an-ex').innerHTML=rev?angleAnswer(f):''}
+function draw(){set=genAngles();i=0;rev=false;T.reset();render()}
+p.querySelector('[data-a=rev]').onclick=()=>{rev=!rev;render()};
+p.querySelector('[data-a=next]').onclick=()=>{i=Math.min(2,i+1);rev=false;T.reset();render()};
+p.querySelector('[data-a=prev]').onclick=()=>{i=Math.max(0,i-1);rev=false;T.reset();render()};
+p.querySelector('[data-a=new]').onclick=draw;draw();})();
+
+/* ---------- 5. Les soldes ---------- */
+(()=>{const p=$('#p-soldes');
+p.innerHTML=head('Les soldes','👤 Seul','3 étiquettes · 1 min chacune')+`
+<p class="consigne">Pendant les soldes, la réduction s'applique au prix de départ. Dans ton cahier : le numéro, la réduction en euros, puis le nouveau prix. Astuce : 10 %, 25 %, 50 %… à quelle fraction du prix cela correspond-il ?</p>
+<div class="bar"><span id="so-timer"></span><button class="btn" data-a="prev">◀</button><button class="btn main" data-a="rev">Correction</button><button class="btn" data-a="next">▶</button><button class="btn" data-a="new">Nouveau tirage</button></div>
+<div class="track"><i></i></div>
+<div class="stage" id="so-stage"></div>`;
+const T=Timer(p.querySelector('#so-timer'),60);T.bindBar(p.querySelector('.track i'));
+let set=[],i=0,rev=false;const st=p.querySelector('#so-stage');
+function render(){const s=set[i];
+  st.innerHTML=`<div class="num">Étiquette ${i+1} / 3</div><div class="tag"><span class="old">${eur(s.P)}</span><span class="pct">− ${s.p} %</span></div><div class="theme">Quelle est la réduction ? Quel est le nouveau prix ?</div>`+
+  (rev?`<div class="steps">${s.steps.map(x=>`<div>${x}</div>`).join('')}</div>
+   <div class="pbar" role="img" aria-label="Barre de ${s.P} euros : ${s.p} pour cent de réduction"><div class="d" style="flex:${s.p}">− ${eur(s.red)}</div><div class="k" style="flex:${100-s.p}">${eur(s.fin)}</div></div>
+   <div class="pbar-leg">Chaque petite case = 5 % du prix = ${eur(s.P/20)}</div>
+   <div class="answer">${eur(s.P)} − ${eur(s.red)} = ${eur(s.fin)}</div>`:'')}
+function draw(){set=genSoldes();i=0;rev=false;T.reset();render()}
+p.querySelector('[data-a=rev]').onclick=()=>{rev=!rev;render()};
+p.querySelector('[data-a=next]').onclick=()=>{i=Math.min(2,i+1);rev=false;T.reset();render()};
+p.querySelector('[data-a=prev]').onclick=()=>{i=Math.max(0,i-1);rev=false;T.reset();render()};
+p.querySelector('[data-a=new]').onclick=draw;draw();})();
+
+/* ---------- 6. Le défi ---------- */
+(()=>{const p=$('#p-defi');
+p.innerHTML=head('Le défi','👤 Seul','10 questions · 8 min')+`
+<p class="consigne">Réponds dans l'ordre, de plus en plus dur : va le plus loin possible avant la fin du chrono. Tu peux sauter une question et y revenir. Cahier : numéro et réponse.</p>
+<div class="bar"><span id="df-timer"></span><button class="btn main" data-a="rev">Correction</button><button class="btn" data-a="new">Nouveau tirage</button></div>
+<div class="track"><i></i></div>
+<div class="stage" id="df-stage"></div>`;
+const T=Timer(p.querySelector('#df-timer'),480);T.bindBar(p.querySelector('.track i'));
+let qs=[],rev=false;const st=p.querySelector('#df-stage');
+function render(){
+  st.innerHTML=`<div class="dgrid">${qs.map((x,k)=>`<div class="dq" style="border-left-color:hsl(${170-k*17},62%,38%)"><b>${k+1}</b><span class="dt">${x.q}</span>${rev?`<span class="da">${x.a}</span>`:''}</div>`).join('')}</div>`+
+  (rev?`<div class="paliers">Combien en as-tu réussi ?  0 à 3 : 🥉 &nbsp; 4 à 6 : 🥈 &nbsp; 7 ou 8 : 🥇 &nbsp; 9 ou 10 : 🏆</div>`:'')}
+function draw(){qs=genDefi();rev=false;T.reset();render()}
+p.querySelector('[data-a=rev]').onclick=()=>{rev=!rev;render()};
+p.querySelector('[data-a=new]').onclick=draw;
+draw();})();
+
+/* ---------- 7. À retenir ---------- */
+$('#p-bilan').innerHTML=head('À retenir','👤 Seul','2 min')+`
+<div class="retenir big"><ul>
+<li>Programme de calcul : pour remonter, je fais les opérations <b>contraires</b> dans l'<b>ordre inverse</b>.</li>
+<li>Pour repérer une erreur : mon résultat est-il <b>plausible</b> ? (une somme est plus grande que chaque terme)</li>
+<li>Triangle : la somme des angles vaut <b>180°</b>. Deux droites sécantes : angles <b>opposés égaux</b>, angles voisins qui font <b>180°</b>.</li>
+<li>Pourcentages : <b>50 %</b> = ÷ 2, <b>25 %</b> = ÷ 4, <b>10 %</b> = ÷ 10.</li></ul></div>
+<p class="consigne" style="margin-top:14px">Note en haut de ton cahier ton score au défi : <b>… / 10</b>. La prochaine fois, essaie de le battre !</p>`;
+
+/* ---------- navigation : boutons « Précédente / Suivante » au bas de chaque station ---------- */
+STATIONS.forEach((s,idx)=>{const p=$('#p-'+s.id),nav=document.createElement('div');nav.className='pnav';
+  nav.innerHTML=`<button class="btn sm" ${idx?`data-go="${STATIONS[idx-1].id}"`:'disabled'}>◀ ${idx?STATIONS[idx-1].k:'Début'}</button><button class="btn main sm" ${idx<STATIONS.length-1?`data-go="${STATIONS[idx+1].id}"`:'disabled'}>${idx<STATIONS.length-1?STATIONS[idx+1].k:'Fin'} ▶</button>`;
+  nav.onclick=e=>{const b=e.target.closest('button[data-go]');if(b){show(b.dataset.go);window.scrollTo({top:0})}};
+  p.appendChild(nav)});
+
+let start='plan';try{start=localStorage.getItem('auto5e3-tab')||'plan'}catch(e){}
+show(STATIONS.some(s=>s.id===start)?start:'plan');
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const i=STATIONS.findIndex(s=>!$('#p-'+s.id).hidden);
+  if(e.key==='PageDown')show(STATIONS[Math.min(STATIONS.length-1,i+1)].id);if(e.key==='PageUp')show(STATIONS[Math.max(0,i-1)].id)});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+</body>
+</html>
