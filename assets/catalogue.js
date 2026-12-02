@@ -1487,13 +1487,32 @@ window.SITE = {
               ],
               exemple: "Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = 2,6² = 6,76. D'autre part, AB² + AC² = 2,25 + 4 = 6,25. On constate que BC² ≠ AB² + AC². Version courte : l'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle. Version contraposée : d'après la contraposée du théorème de Pythagore, ABC n'est pas rectangle.",
               savoir: "rédiger la preuve qu'un triangle n'est pas rectangle, et distinguer la réciproque de la contraposée d'une phrase."
+            },
+            {
+              titre: "Quel outil ?", duree: "50 min",
+              contenu: [
+                "Petit test A/B (12 min, calculatrice autorisée, quart de feuille imprimé) sur les séances 1 à 3 : écrire l'égalité de Pythagore et décider si un triangle est rectangle, sur 10.",
+                "Activité : le même mât, deux histoires. Avant de calculer, l'aiguilleur se demande : que sait-on ? que cherche-t-on ? Avec un mât vertical, le cahier se construit en voie 1 (l'angle droit est annoncé, le câble mesure 3,7 m). Avec un câble mesuré à 3,8 m, il se construit en voie 2 (l'angle droit est la question, le mât penche), avec les deux conclusions.",
+                "Échauffement, sans calculatrice : quatre problèmes à envoyer sur la bonne voie, dont un feu rouge où aucune voie ne marche. Pour aller plus loin : écrire deux énoncés pour un même triangle.",
+                "Exercice 2 : le jardin du collège, trois questions qui alternent voie 1, voie 2 et voie 1, avec un guide qui s'efface."
+              ],
+              ressources: ["4e-ch6-s4"],
+              retenir: [
+                "L'aiguilleur se demande : **que sait-on ? que cherche-t-on ?**",
+                "**Voie 1** : l'angle droit est annoncé, on cherche une longueur. On **calcule** avec le théorème de Pythagore.",
+                "**Voie 2** : on connaît les trois longueurs, l'angle droit est la question. On **vérifie** : égalité vraie, réciproque ; égalité fausse, contraposée.",
+                "Un angle qui « a l'air » droit n'est pas annoncé : **seul le calcul décide**."
+              ],
+              exemple: "Mât de 3,5 m, câble au sol à 1,2 m. Mât vertical : BC = 3,7 m (voie 1). Câble mesuré à 3,8 m : 3,8² ≠ 3,5² + 1,2², le mât n'est pas vertical (voie 2).",
+              savoir: "choisir entre calculer une longueur et prouver ou réfuter qu'un triangle est rectangle, puis rédiger."
             }
           ],
           ressources: [
             { id: "4e-ch6-s1", type: "exos", titre: "Séance 1 — Rectangle ou pas ?", resume: "La corde à 12 nœuds de Nefer tendue en 3 – 4 – 5, 4 – 4 – 4 et 2 – 5 – 5, le piège du plus grand côté, puis des exercices corrigés : trier des triangles, les erreurs d'Inès et de Malo, le côté qui manque.", ajout: "2026-12-01" },
             { id: "4e-ch6-s2", type: "exos", titre: "Séance 2 — Prouver qu'il est rectangle", resume: "Le si et le alors qui échangent leur place : la réciproque du théorème de Pythagore. La rédaction de l'inspecteur Équerre avec un guide qui s'efface, l'angle droit en face du plus grand côté, puis des enquêtes à la calculatrice : étagère, voile, côté caché, mètre du menuisier.", ajout: "2026-12-01" },
             { id: "4e-ch6-s3", type: "exos", titre: "Séance 3 — L'œil ment", resume: "Un triangle qui a l'air rectangle et ne l'est pas, le sceptique à la loupe, la contraposée du théorème de Pythagore et deux façons de conclure « pas rectangle ». Réciproque ou contraposée sur des phrases de la vie courante, puis le vieux mur du verger et la copie de Noa.", ajout: "2026-12-01" },
-            { id: "4e-ch6-lecon", type: "lecon", titre: "Leçon — Réciproque et contraposée de Pythagore", resume: "Les deux énoncés encadrés, les rédactions « il est rectangle » et « il n'est pas rectangle » pas à pas avec des triangles à changer, et le choix du bon outil.", ajout: "2026-12-02" }
+            { id: "4e-ch6-lecon", type: "lecon", titre: "Leçon — Réciproque et contraposée de Pythagore", resume: "Les deux énoncés encadrés, les rédactions « il est rectangle » et « il n'est pas rectangle » pas à pas avec des triangles à changer, et le choix du bon outil.", ajout: "2026-12-02" },
+            { id: "4e-ch6-s4", type: "exos", titre: "Séance 4 — Quel outil ?", resume: "Un petit test A/B, puis l'aiguilleur : calculer une longueur (voie 1) ou vérifier un angle droit (voie 2). Le même mât en deux histoires, quatre problèmes à aiguiller dont un feu rouge, puis le jardin du collège en trois questions. Avec corrections.", ajout: "2026-12-02" }
           ]
         }
       ]

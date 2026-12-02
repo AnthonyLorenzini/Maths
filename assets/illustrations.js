@@ -551,7 +551,12 @@
       '<path class="f-b s-i" d="M8 60V28L50 60Z" stroke-width="3.6" stroke-linejoin="round"/>' +
       '<circle class="f-c s-i" cx="46" cy="30" r="17" fill-opacity=".92" stroke-width="3.2"/>' +
       '<path class="s-i" d="M58 42L68 54" stroke-width="5" stroke-linecap="round"/>' +
-      '<text class="tx f-b" x="46" y="31" text-anchor="middle" dominant-baseline="central" font-size="24">≠</text>')
+      '<text class="tx f-b" x="46" y="31" text-anchor="middle" dominant-baseline="central" font-size="24">≠</text>'),
+    "4e-ch6-s4": svg( // l'aiguillage : une voie qui se sépare en deux
+      '<path class="s-i" d="M6 40H26C38 40 38 18 50 18H66" fill="none" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path class="s-s" d="M26 40C38 40 38 62 50 62H66" fill="none" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<circle class="f-c s-i" cx="34" cy="26" r="6" stroke-width="2.6"/>' +
+      '<circle class="f-s s-i" cx="34" cy="54" r="6" stroke-width="2.6"/>')
   };
 
   // ----- 4e ch.5 : relatifs — moins par moins donne plus

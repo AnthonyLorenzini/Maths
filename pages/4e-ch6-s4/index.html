@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 4 — Quel outil ?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+  /* couleurs du chapitre 6 : la terre cuite et le Nil */
+  --terre:#c2571a; --terre-bg:#fdeee4; --nil:#16798a; --nil-bg:#e2f4f6; --corde:#8a5a2b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gl{cursor:help}
+
+/* ===== Petit test ===== */
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+@media (max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
+.test ul{margin:4px 0 0;padding-left:20px}
+.test li{margin:2px 0;font-size:1.1rem}
+.chrono{font:700 clamp(3rem,10vw,5.2rem)/1 var(--f-num);text-align:center;border:3px solid var(--ink);border-radius:10px;padding:10px 22px;background:#fff;min-width:250px;font-variant-numeric:tabular-nums}
+.chrono.fin{background:var(--ko-bg);color:var(--ko);border-color:var(--ko)}
+
+/* ===== Activités de rédaction : le cahier qui se construit ===== */
+.act-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:900px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+.fig{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px}
+.fig svg{display:block;width:100%;height:auto}
+.ctrl{margin-top:8px;justify-content:center}
+.etape{font:700 .95rem var(--f-text);color:var(--muted);min-width:5.4em;text-align:center}
+.ta{color:#C23B27;font-weight:700}.tb{color:#A8780A;font-weight:700}.tc{color:#1E7A4C;font-weight:700}
+.neq{color:var(--ko);font-weight:700;background:var(--ko-bg);border-radius:4px;padding:0 4px}
+.mini{font-size:.85rem;color:var(--muted)}
+.cahier{position:relative;background-color:#FFFEF8;border:2px solid #D9CFB8;border-radius:10px;padding:6px 14px 6px 52px;min-height:238px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,#D6E4F2 33px,#D6E4F2 34px)}
+.cahier::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#E8A0A0}
+.bloc{position:relative;opacity:0;transition:opacity .45s ease}
+.bloc .l{min-height:34px;line-height:34px;font:600 1.1rem/34px var(--f-num)}
+.bloc .num{position:absolute;left:-44px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#FFD75E;font:800 .9rem var(--f-title);display:flex;align-items:center;justify-content:center}
+.bloc .note{font:italic 500 .8rem var(--f-text);color:#8A7A5A;margin-left:8px;white-space:nowrap}
+.bloc.on{opacity:1}
+.egal{font-size:1.02rem;line-height:1.5;padding:9px 13px;border-radius:10px;background:var(--ok-bg);border:2px solid #4CAF7D;margin:8px 0 0}
+.egal.neutre{background:#EEF3FA;border-color:#9DB8D8}
+.egal .piege{display:block;margin-top:6px;color:#9A3412}
+@media (prefers-reduced-motion:reduce){.bloc{transition:none}}
+
+/* ===== Exercices ===== */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{position:relative;background:#fff;border:2px solid var(--ink);border-left-width:8px;border-radius:8px;padding:10px 14px 12px;transition:transform .15s}
+.ex:hover{transform:translateY(-2px)}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--amber-text)}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.items{margin:6px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (max-width:820px){.items{grid-template-columns:minmax(0,1fr)}}
+.items li{display:flex;gap:9px;align-items:flex-start;font-size:1.05rem;line-height:1.4}
+.items li i{flex:none;font:700 .95rem var(--f-text);font-style:normal;background:var(--terre-bg);color:var(--terre);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:1rem;background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:3px 0}
+.sol .n{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.sol .voie{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--terre);color:#fff;border-radius:5px;padding:0 6px;margin-right:4px}
+.sol .voie.rouge{background:var(--ko)}
+.guide{display:inline-flex;align-items:center;gap:8px;font:600 .85rem var(--f-text);color:var(--muted);margin:0 0 4px}
+.guide b{font-size:1rem;letter-spacing:2px;color:var(--terre)}
+.gab{margin:6px 0;padding:6px 12px;border-left:4px solid var(--terre);background:#fffaf5;border-radius:0 6px 6px 0}
+.gab p{margin:3px 0;font-size:1.02rem}
+.gab .n{font-family:var(--f-num);font-weight:700;font-size:1.1em}
+.fig-ex{float:right;width:190px;margin:0 0 4px 10px}
+@media (max-width:520px){.fig-ex{float:none;display:block;margin:6px auto}}
+
+/* ===== Bilan ===== */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fffbe6;padding:12px 16px;box-shadow:0 5px 0 #ffc61a}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+
+/* ===== Habillage joueur du chapitre 6 ===== */
+header.banniere{background:var(--terre);color:#fff;border-radius:12px;padding:18px 330px 16px 20px;min-height:150px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#fff3ea}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:124px;top:12px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:180px;transform:rotate(-2deg)}
+@media (max-width:980px){.bulle{display:none}header.banniere{padding-right:150px}}
+.mascotte .bras{transform-origin:80px 76px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}60%{transform:rotate(8deg)}}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-terre{background:var(--terre);color:#fff}.p-nil{background:var(--nil);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{border-top-width:6px;animation:monte .5s ease-out both}
+.panel.c-or{border-top-color:#ffc61a}.panel.c-terre{border-top-color:var(--terre)}.panel.c-nil{border-top-color:var(--nil)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras,.etapes li.neuf{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 6 · Égalité de Pythagore</span><div class="bulle">Quelle voie&nbsp;?</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="aiguilleur">
+  <ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/>
+  <line x1="52" y1="114" x2="49" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <line x1="68" y1="114" x2="71" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M42 140h12M66 140h12" stroke="#5a3412" stroke-width="6" stroke-linecap="round"/>
+  <!-- bras gauche le long du corps -->
+  <line x1="42" y1="78" x2="33" y2="102" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="33" cy="104" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/>
+  <!-- bras droit levé avec la palette verte -->
+  <g class="bras"><line x1="80" y1="76" x2="94" y2="56" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+    <line x1="95" y1="54" x2="101" y2="36" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="103" cy="24" r="14" fill="#20a35a" stroke="#1b2a5e" stroke-width="3.5"/>
+    <circle cx="103" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3"/>
+    <circle cx="94" cy="56" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/></g>
+  <!-- gilet -->
+  <path d="M40 64h40l8 54H32z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M35 100h50M37 108h46" stroke="#fff" stroke-width="4"/>
+  <path d="M52 64q8 10 16 0" fill="#fff" stroke="#1b2a5e" stroke-width="2.5"/>
+  <!-- tête -->
+  <circle cx="60" cy="44" r="17" fill="#f1c59b" stroke="#1b2a5e" stroke-width="4"/>
+  <!-- casquette -->
+  <path d="M42 38Q42 20 60 20Q78 20 78 38Z" fill="#1b2a5e" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 38H90" stroke="#1b2a5e" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="60" cy="29" r="4" fill="#ffc61a"/>
+  <circle cx="54" cy="46" r="2.6" fill="#1b2a5e"/><circle cx="67" cy="46" r="2.6" fill="#1b2a5e"/>
+  <path d="M53 53q7 6 14 0" fill="none" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
+  <h1>Séance 4 · <span>Quel outil&nbsp;?</span></h1>
+  <p class="sub">Deux voies, un aiguillage. L'aiguilleur pose deux questions, puis il envoie le problème au bon endroit.</p>
+</header>
+
+<!-- ======================= Petit test ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test · Rectangle ou pas&nbsp;? <span class="pill">12 min</span></h2>
+  <div class="test">
+    <ul>
+      <li><b>Calculatrice autorisée.</b></li>
+      <li>Réponds sur ta fiche.</li>
+      <li>Tu as fini&nbsp;? Relis ta rédaction.</li>
+    </ul>
+    <div class="chrono" id="chrono" aria-live="polite">12:00</div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="chrono-go">Lancer le chrono ▶</button>
+    <button class="btn" id="chrono-raz">Remettre à 12:00</button>
+  </div>
+</section>
+
+<!-- ======================= Activité 2 : le même triangle, deux histoires ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-terre" aria-hidden="true"><b>1</b></span>Activité · Le même mât, deux histoires <span class="pill">10 min</span></h2>
+  <p style="margin:0">Un mât de <b>3,5&nbsp;m</b>. Un câble tendu jusqu'au sol, à <b>1,2&nbsp;m</b> de son pied. Deux histoires, deux voies. Avant de calculer, l'aiguilleur se demande&nbsp;: <b>que sait-on&nbsp;? que cherche-t-on&nbsp;?</b> <b>La rédaction se construit dans le cahier à droite.</b> Recopie-la au fur et à mesure.</p>
+  <div class="row" id="a2-choix" role="group" aria-label="Choisir une histoire" style="margin-top:8px"></div>
+  <div class="act-grid">
+    <div>
+      <div class="fig"><svg id="a2-svg" viewBox="0 0 560 360" role="img" aria-label="Le mât AB, le sol AC et le câble BC, avec leurs longueurs"></svg></div>
+    </div>
+    <div>
+      <div class="cahier" id="a2-cahier" aria-label="La rédaction qui se construit"></div>
+      <div class="egal neutre" id="a2-txt" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="row ctrl">
+    <button type="button" class="btn" id="a2-prec">◀ Précédente</button>
+    <span class="etape" id="a2-etape">Étape 0 / 6</span>
+    <button type="button" class="btn main" id="a2-suiv">Étape suivante ▶</button>
+    <button type="button" class="btn" id="a2-tout">Tout afficher</button>
+    <button type="button" class="btn" id="a2-rec">↺ Recommencer</button>
+  </div>
+</section>
+
+<!-- ======================= Exercice 1 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi d'être l'aiguilleur <span class="pill">4 min · sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: la lettre, la voie, et le mot de l'énoncé qui t'a décidé. Ne calcule rien&nbsp;!</p>
+  <div class="cols" style="margin-top:10px;grid-template-columns:minmax(0,1fr)">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Échauffement · Quelle voie&nbsp;?</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Écris <b>voie 1</b> ou <b>voie 2</b>. Attention&nbsp;: un problème est un piège. Aucune voie ne marche, c'est le <b>feu rouge</b>. Trouve-le.</p>
+        <ul class="items">
+          <li><i>a</i><span>Une échelle de <span class="num">5&nbsp;m</span> est appuyée contre un mur vertical. Son pied est à <span class="num">1,4&nbsp;m</span> du mur. À quelle hauteur touche-t-elle le mur&nbsp;?</span></li>
+          <li><i>b</i><span>Sur un plan, le triangle PQR a pour côtés <span class="num">PQ = 4,5&nbsp;cm</span>, <span class="num">QR = 6&nbsp;cm</span> et <span class="num">PR = 7,4&nbsp;cm</span>. L'angle en Q est-il droit&nbsp;?</span></li>
+          <li><i>c</i><span>Le triangle ABC a l'air rectangle en B sur le dessin. <span class="num">AB = 7&nbsp;cm</span> et <span class="num">BC = 2&nbsp;cm</span>. Calcule AC.</span></li>
+          <li><i>d</i><span>Un terrain rectangulaire mesure <span class="num">9&nbsp;m</span> sur <span class="num">40&nbsp;m</span>. L'arpenteur mesure une diagonale&nbsp;: <span class="num">41,5&nbsp;m</span>. Ses coins sont-ils vraiment droits&nbsp;?</span></li>
+        </ul>
+        <div class="tools"><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="sol" hidden>
+          <p><b>a)</b> <span class="voie">Voie 1</span> « <b>mur vertical</b> » : le mur et le sol font un angle droit. On cherche la hauteur.</p>
+          <p><b>b)</b> <span class="voie">Voie 2</span> « <b>est-il droit</b> ? » : l'angle droit est la question, pas une donnée.</p>
+          <p><b>c)</b> <span class="voie rouge">Feu rouge</span> « <b>a l'air</b> » ne prouve rien : l'œil ment. Sans angle droit annoncé, impossible de calculer AC.</p>
+          <p><b>d)</b> <span class="voie">Voie 2</span> On demande si ses coins sont « <b>vraiment</b> » droits : on vérifie avec les trois longueurs, sans se fier au mot « rectangulaire ».</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Exercice 2 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>Trois questions, trois aiguillages <span class="pill">15 min · calculatrice autorisée</span></h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: pour chaque question, d'abord la voie, puis la rédaction complète. Pour une longueur, écris l'unité. Pour un «&nbsp;non&nbsp;», écris les deux conclusions. Le guide s'efface (<b style="color:var(--terre);letter-spacing:2px">●●○○</b> début des phrases, <b style="color:var(--terre);letter-spacing:2px">○○○○</b> aucune aide).</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Le jardin du collège</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <svg class="fig-ex" viewBox="10 70 260 150" role="img" aria-label="Le plan du jardin MNPQ : N est à l'équerre, la corde [MP] est la diagonale, Q est un coin à tester.">
+          <path d="M40 94.4L40 200L219.2 200L234.4 147.8Z" fill="#e8f6ec" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M40 94.4L219.2 200" stroke="#c2571a" stroke-width="3" stroke-dasharray="7 6"/>
+          <path d="M40 184H56V200" fill="none" stroke="#c2571a" stroke-width="3"/>
+          <g font-family="Work Sans,sans-serif" font-weight="700" font-size="16" fill="#1b2a5e" text-anchor="middle"><text x="26" y="94">M</text><text x="26" y="214">N</text><text x="226" y="217">P</text><text x="250" y="144">Q</text></g>
+          <g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="15" fill="#1b2a5e" text-anchor="middle"><text x="22" y="152">3,3</text><text x="130" y="218">5,6</text><text x="144" y="104">6,3</text><text x="252" y="176">1,7</text></g>
+          <text x="104" y="148" font-family="Work Sans,sans-serif" font-weight="700" font-size="15" fill="#c2571a" text-anchor="middle" transform="rotate(30 104 148)">corde ?</text>
+        </svg>
+        <p>Le jardin du collège a la forme du quadrilatère MNPQ (longueurs en m). Le coin N est à l'<b>équerre</b>. Léa veut tendre une corde de M à P.</p>
+        <p class="guide"><b aria-hidden="true">●●○○</b> a) · <b aria-hidden="true">○○○○</b> b) et c)</p>
+        <p>a) Montre que la corde [MP] mesure <span class="num">6,5&nbsp;m</span>.</p>
+        <div class="gab"><p>On a … un triangle rectangle en …</p><p>D'après … on a : …</p></div>
+        <p>b) Léa pense que le coin Q est droit. A-t-elle raison&nbsp;?</p>
+        <p>c) On garde <span class="num">MQ = 6,3&nbsp;m</span>. Quelle longueur faudrait-il donner à [PQ] pour que le coin Q soit droit&nbsp;?</p>
+        <div class="tools" style="clear:both"><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="sol" hidden>
+          <p><b>a)</b> <span class="voie">Voie 1</span> L'angle droit est annoncé (N à l'équerre), on cherche une longueur.</p>
+          <p>On a <b>MNP</b> un triangle rectangle en <b>N</b>. D'après le théorème de Pythagore, on a&nbsp;: <span class="n">MN² + NP² = MP²</span>.</p>
+          <p><span class="n">3,3² + 5,6² = MP²</span>, donc <span class="n">10,89 + 31,36 = MP²</span>, donc <span class="n">42,25 = MP²</span>. Alors <span class="n">MP = √42,25 = 6,5&nbsp;m</span>.</p>
+          <p><b>b)</b> <span class="voie">Voie 2</span> L'angle droit en Q est la question.</p>
+          <p>Dans le triangle MPQ, le plus grand côté est [MP]. D'une part, <span class="n">MP² = 6,5² = 42,25</span>. D'autre part, <span class="n">MQ² + PQ² = 6,3² + 1,7² = 39,69 + 2,89 = 42,58</span>. On constate que <span class="n">MP² ≠ MQ² + PQ²</span>.</p>
+          <p><b>Version courte</b>&nbsp;: l'égalité de Pythagore n'est pas vérifiée, donc MPQ n'est pas rectangle.</p>
+          <p><b>Version contraposée</b>&nbsp;: d'après la contraposée du théorème de Pythagore, MPQ n'est pas rectangle.</p>
+          <p>Léa a tort&nbsp;: le coin Q n'est pas droit.</p>
+          <p><b>c)</b> <span class="voie">Voie 1</span> On veut un coin Q droit : on <b>annonce</b> l'angle droit, on cherche une longueur.</p>
+          <p>On a <b>MPQ</b> un triangle rectangle en <b>Q</b>. D'après le théorème de Pythagore, on a&nbsp;: <span class="n">MQ² + PQ² = MP²</span>. <span class="n">39,69 + PQ² = 42,25</span>, donc <span class="n">PQ² = 2,56</span>. Alors <span class="n">PQ = √2,56 = 1,6&nbsp;m</span>.</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · Deux énoncés, un triangle</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>Voici un triangle XYZ&nbsp;: <span class="num">XY = 1,1&nbsp;m</span> et <span class="num">YZ = 6&nbsp;m</span>.</p>
+        <p>a) Invente un énoncé qui l'envoie sur la <b>voie 1</b>. Résous-le.</p>
+        <p>b) Invente un énoncé qui l'envoie sur la <b>voie 2</b>. Résous-le.</p>
+        <div class="tools"><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="sol" hidden>
+          <p>Plusieurs réponses sont possibles. Exemples&nbsp;:</p>
+          <p><b>a)</b> <span class="voie">Voie 1</span> « XYZ est rectangle en Y. Calcule XZ. » On a <span class="n">XY² + YZ² = XZ²</span>, donc <span class="n">XZ² = 1,21 + 36 = 37,21</span> et <span class="n">XZ = 6,1&nbsp;m</span>.</p>
+          <p><b>b)</b> <span class="voie">Voie 2</span> « XZ mesure 6,2&nbsp;m. XYZ est-il rectangle ? » <span class="n">XZ² = 38,44</span> et <span class="n">XY² + YZ² = 37,21</span>. Ils sont différents : XYZ n'est pas rectangle.</p>
+          <p>Avec <span class="n">XZ = 6,1</span>, la voie 2 aurait répondu « oui ».</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Bilan ======================= -->
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Le bilan à apprendre<span class="carte">carte à retenir</span></h2>
+  <ul>
+    <li>L'aiguilleur se demande&nbsp;: <b>que sait-on&nbsp;? que cherche-t-on&nbsp;?</b></li>
+    <li><b>Voie 1</b>&nbsp;: l'angle droit est <b>annoncé</b>, on cherche une longueur. On <b>calcule</b> avec le <span class="gl" data-t="pythagore">théorème de Pythagore</span>.</li>
+    <li><b>Voie 2</b>&nbsp;: on connaît les <b>trois longueurs</b>, l'angle droit est la question. On <b>vérifie</b>&nbsp;: égalité vraie, <span class="gl" data-t="reciproque">réciproque</span>&nbsp;; égalité fausse, <span class="gl" data-t="contraposee">contraposée</span>.</li>
+    <li>« Il a l'air droit » n'est pas une donnée&nbsp;: <b>seul le calcul décide</b>.</li>
+  </ul>
+  <p class="ex-b"><b>Voie 1</b>&nbsp;: On a ABC un triangle rectangle en A. D'après le théorème de Pythagore, on a&nbsp;: AB² + AC² = BC².</p>
+  <p class="ex-b"><b>Voie 2</b>&nbsp;: Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = … D'autre part, AB² + AC² = … On constate que …</p>
+</section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function el(nom, attrs, parent){ var e = document.createElementNS(NS, nom); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- chrono 12 min ---------- */
+  (function(){
+    var DUREE = 720, reste = DUREE, tic = null, aff = $("chrono"), go = $("chrono-go");
+    function maj(){ var m = Math.floor(reste / 60), s = reste % 60; aff.textContent = m + ":" + (s < 10 ? "0" : "") + s; aff.classList.toggle("fin", reste === 0); }
+    function stop(){ clearInterval(tic); tic = null; go.textContent = reste === 0 ? "Terminé" : "Reprendre ▶"; go.disabled = reste === 0; }
+    go.onclick = function(){
+      if (tic) return stop();
+      go.textContent = "Pause ❚❚";
+      var fin = Date.now() + reste * 1000;
+      tic = setInterval(function(){ reste = Math.max(0, Math.round((fin - Date.now()) / 1000)); maj(); if (reste === 0) stop(); }, 250);
+    };
+    $("chrono-raz").onclick = function(){ clearInterval(tic); tic = null; reste = DUREE; maj(); go.textContent = "Lancer le chrono ▶"; go.disabled = false; };
+  })();
+
+  /* ---------- outils communs ---------- */
+  function etapier(p, max, rendre){
+    var etat = 0;
+    function maj(){ $(p + "-etape").textContent = "Étape " + etat + " / " + max; $(p + "-prec").disabled = etat === 0; $(p + "-suiv").disabled = etat === max; }
+    $(p + "-suiv").onclick = function(){ if (etat < max){ etat++; maj(); rendre(etat, true); } };
+    $(p + "-prec").onclick = function(){ if (etat > 0){ etat--; maj(); rendre(etat, false); } };
+    $(p + "-tout").onclick = function(){ etat = max; maj(); rendre(etat, false); };
+    $(p + "-rec").onclick = function(){ etat = 0; maj(); rendre(etat, false); };
+    return { raz: function(){ etat = 0; maj(); rendre(0, false); } };
+  }
+  function cahier(id, blocs){
+    var cah = $(id); cah.innerHTML = "";
+    blocs.forEach(function(b){
+      var d = document.createElement("div"); d.className = "bloc"; d.setAttribute("data-e", b.e);
+      var h = '<span class="num">' + b.e + '</span>';
+      b.l.forEach(function(ligne, i){ h += '<div class="l">' + ligne + (i === 0 ? '<span class="note">' + b.note + '</span>' : '') + '</div>'; });
+      d.innerHTML = h; cah.appendChild(d);
+    });
+  }
+  function montreBlocs(id, n){ Array.prototype.forEach.call($(id).children, function(b){ b.classList.toggle("on", +b.getAttribute("data-e") <= n); }); }
+  function choix(id, noms, quand){
+    var box = $(id);
+    noms.forEach(function(nom, k){
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = nom;
+      b.addEventListener("click", function(){ Array.prototype.forEach.call(box.children, function(x, j){ x.setAttribute("aria-pressed", j === k ? "true" : "false"); }); quand(k); });
+      box.appendChild(b);
+    });
+    box.children[0].setAttribute("aria-pressed", "true");
+  }
+  function txt(parent, x, y, s, size, fill, extra){
+    var a = { x: x, y: y, "text-anchor": "middle", "dominant-baseline": "central", "font-family": "Source Sans 3,sans-serif", "font-weight": 700, "font-size": size, fill: fill };
+    for (var q in extra) a[q] = extra[q];
+    var e = el("text", a, parent); e.textContent = s; return e;
+  }
+
+  /* ---------- activité 2 : le même mât, deux histoires ---------- */
+  (function(){
+    function fr(x){ return String(x).replace(".", ","); }
+    var H = [
+      { n: 1, dessin: { AB: 3.5, AC: 1.2, BC: 3.7 } },
+      { n: 2, dessin: { AB: 3.5, AC: 1.2, BC: 3.8 } }
+    ];
+    var k = 0, n = 0, scene = null;
+    function dessine(svg, h){
+      var AB = h.dessin.AB, AC = h.dessin.AC, BC = h.dessin.BC, droit = h.n === 1;
+      var cs = (AB * AB + AC * AC - BC * BC) / (2 * AB * AC), sn = Math.sqrt(1 - cs * cs);
+      var P = { A: [0, 0], C: [AC, 0], B: [AB * cs, AB * sn] };
+      var xs = [P.A[0], P.C[0], P.B[0]], ys = [P.A[1], P.C[1], P.B[1]];
+      var xmin = Math.min.apply(null, xs), ymin = Math.min.apply(null, ys);
+      var w = Math.max.apply(null, xs) - xmin, hh = Math.max.apply(null, ys) - ymin;
+      var sc = Math.min(330 / w, 160 / hh), x0 = 280 - w * sc / 2 - 40, y0 = 232;
+      function f(p){ return [x0 + (p[0] - xmin) * sc, y0 - (p[1] - ymin) * sc]; }
+      var A = f(P.A), B = f(P.B), C = f(P.C), cen = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+      function ext(p, r){ var dx = p[0] - cen[0], dy = p[1] - cen[1], L = Math.hypot(dx, dy) || 1; return [p[0] + dx / L * r, p[1] + dy / L * r]; }
+      var banniere = txt(svg, 280, 24, "", 22, "#1b2a5e", { "font-family": "Work Sans,sans-serif" });
+      /* le sol et le triangle */
+      el("path", { d: "M20 " + (A[1] + 2) + "H540", stroke: "#8a5a2b", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+      el("path", { d: "M" + A + "L" + C + "L" + B + "Z", fill: "#fff4b8", stroke: "#1b2a5e", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      var surBC = el("line", { x1: B[0], y1: B[1], x2: C[0], y2: C[1], stroke: "#1E7A4C", "stroke-width": 8, "stroke-linecap": "round", opacity: 0 }, svg);
+      var surAB = el("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: "#C23B27", "stroke-width": 8, "stroke-linecap": "round", opacity: 0 }, svg);
+      var surAC = el("line", { x1: A[0], y1: A[1], x2: C[0], y2: C[1], stroke: "#A8780A", "stroke-width": 8, "stroke-linecap": "round", opacity: 0 }, svg);
+      /* marque de l'angle droit, ou point d'interrogation */
+      var marque = el("path", { d: "M" + (A[0] + 16) + " " + A[1] + "V" + (A[1] - 16) + "H" + A[0], fill: "none", stroke: "#c2571a", "stroke-width": 3.5, opacity: 0 }, svg);
+      var doute = txt(svg, A[0] + 22, A[1] - 22, "?", 28, "#b3261e", { opacity: 0 });
+      [[A, "A", 22], [B, "B", 22], [C, "C", 22]].forEach(function(s){ var p = ext(s[0], s[2]); txt(svg, p[0], p[1], s[1], 22, "#1b2a5e", { "font-family": "Work Sans,sans-serif" }); });
+      function etiq(p, q, s, i, couleur){
+        var m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ux = q[0] - p[0], uy = q[1] - p[1], L = Math.hypot(ux, uy) || 1, nx = -uy / L, ny = ux / L;
+        if ((m[0] + nx - cen[0]) * nx + (m[1] + ny - cen[1]) * ny < 0){ nx = -nx; ny = -ny; }
+        return txt(svg, m[0] + nx * 36, m[1] + ny * (i === 3 ? 34 : 24), s, 21, couleur || "#1b2a5e");
+      }
+      etiq(A, B, fr(AB) + " m"); etiq(A, C, fr(AC) + " m", 3);
+      var lBC = etiq(B, C, droit ? "?" : fr(BC) + " m", 2, "#1E7A4C");
+      /* les deux calculs et le signe (histoire 2) */
+      var g1 = el("g", { opacity: 0 }, svg), g2 = el("g", { opacity: 0 }, svg), gs = el("g", { opacity: 0 }, svg);
+      var S = Math.round((AB * AB + AC * AC) * 1e6) / 1e6, QB = Math.round(BC * BC * 1e6) / 1e6;
+      if (!droit){
+        el("rect", { x: 20, y: 306, width: 236, height: 50, rx: 10, fill: "#E8F6EE", stroke: "#1E7A4C", "stroke-width": 3 }, g1);
+        txt(g1, 138, 331, "BC² = " + fr(QB), 24, "#1E7A4C");
+        el("rect", { x: 304, y: 306, width: 236, height: 50, rx: 10, fill: "#FFF6D6", stroke: "#A8780A", "stroke-width": 3 }, g2);
+        txt(g2, 422, 331, "AB² + AC² = " + fr(S), 22, "#8a5a00");
+      }
+      var sg = txt(gs, 280, 331, "?", 40, "#b3261e");
+      var surfoix = { v: 0 };
+      return {
+        set: function(n){
+          function v(e, o){ e.setAttribute("opacity", o ? 1 : 0); }
+          if (droit){
+            banniere.textContent = "Le mât est vertical : angle droit en A"; banniere.setAttribute("fill", "#c2571a");
+            v(marque, n >= 1); v(surAB, n >= 2); v(surAC, n >= 2); v(surBC, n >= 2);
+            lBC.textContent = n >= 5 ? "3,7 m" : "?";
+            lBC.setAttribute("fill", n >= 5 ? "#1E7A4C" : "#56608a");
+            v(g1, 0); v(g2, 0); v(gs, 0);
+          } else {
+            banniere.textContent = n >= 5 ? "ABC n'est pas rectangle : le mât penche" : "Le mât est-il vertical ?";
+            banniere.setAttribute("fill", n >= 5 ? "#b3261e" : "#1b2a5e");
+            v(doute, n < 5); v(surBC, n >= 1);
+            v(g1, n >= 2); v(g2, n >= 3); v(gs, n >= 3); sg.textContent = n >= 4 ? "≠" : "?";
+          }
+        }
+      };
+    }
+    function blocs(h){
+      if (h.n === 1) return [
+        { e: 1, note: "je pose le triangle", l: ['On a <b>ABC</b> un triangle rectangle en <b>A</b>.'] },
+        { e: 2, note: "le théorème", l: ['D\'après le théorème de Pythagore, on a :', '<span class="ta">AB²</span> + <span class="tb">AC²</span> = <span class="tc">BC²</span>'] },
+        { e: 3, note: "je remplace", l: ['<span class="ta">3,5²</span> + <span class="tb">1,2²</span> = <span class="tc">BC²</span>'] },
+        { e: 4, note: "je calcule", l: ['<span class="ta">12,25</span> + <span class="tb">1,44</span> = <span class="tc">BC²</span>', '<span class="tc">13,69</span> = <span class="tc">BC²</span>'] },
+        { e: 5, note: "je conclus", l: ['donc <b>BC</b> = √13,69 = <b>3,7</b> m.'] },
+        { e: 6, note: "je vérifie", l: ['3,7 est bien le plus grand côté.'] }
+      ];
+      return [
+        { e: 1, note: "le plus grand côté", l: ['Dans le triangle <b>ABC</b>, le plus grand côté est <span class="tc">[BC]</span>.'] },
+        { e: 2, note: "d'une part", l: ['D\'une part, <span class="tc">BC²</span> = 3,8² = <span class="tc">14,44</span>.'] },
+        { e: 3, note: "d'autre part", l: ['D\'autre part, <span class="ta">AB²</span> + <span class="tb">AC²</span> = 3,5² + 1,2² = 12,25 + 1,44 = 13,69.'] },
+        { e: 4, note: "je compare", l: ['On constate que <span class="tc">BC²</span> <span class="neq">≠</span> <span class="ta">AB²</span> + <span class="tb">AC²</span>.'] },
+        { e: 5, note: "version courte", l: ['L\'égalité de Pythagore n\'est pas vérifiée, donc ABC n\'est pas rectangle.'] },
+        { e: 6, note: "version contraposée", l: ['D\'après la <b>contraposée</b> du théorème de Pythagore, ABC n\'est pas rectangle.'] }
+      ];
+    }
+    function explications(n, h){
+      if (h.n === 1){
+        if (n === 0) return "<b>Histoire 1.</b> Le mât est vertical, le sol est horizontal : l'angle droit est <b>annoncé</b>. On veut la longueur du câble <b>BC</b>. <b>Quelle voie, et comment rédiger ?</b> Réponse en 6 étapes.";
+        if (n === 1) return "<b>Étape 1.</b> On dit <b>quel triangle</b> et <b>en quel point</b> il est rectangle. C'est ce qui donne le droit d'utiliser le théorème. Voie 1.";
+        if (n === 2) return "<b>Étape 2.</b> On écrit l'égalité avec les lettres. Les deux côtés de l'angle droit à gauche, l'hypoténuse seule à droite. L'égalité se lit dans les deux sens.";
+        if (n === 3) return "<b>Étape 3.</b> On remplace les côtés connus par leurs longueurs. L'inconnue <b>BC²</b> reste en lettres.";
+        if (n === 4) return "<b>Étape 4.</b> On calcule. Chaque longueur au carré <u>avant</u> d'additionner : 3,5² = 12,25 et 1,2² = 1,44." + '<span class="piege">⚠️ Et non (3,5 + 1,2)².</span>';
+        if (n === 5) return "<b>Étape 5.</b> BC² = 13,69 : BC est le nombre positif dont le carré est 13,69. Une longueur : on écrit l'unité. <b>Le câble mesure 3,7 m.</b>";
+        return "<b>Étape 6.</b> Je vérifie : l'hypoténuse est le plus grand côté, et 3,7 est plus grand que 3,5. <i>Et si on mesure 3,8 m au lieu de 3,7 ? Histoire 2.</i>";
+      }
+      if (n === 0) return "<b>Histoire 2.</b> Personne n'annonce l'angle droit. On a mesuré les <b>trois longueurs</b> : le câble fait 3,8 m. <b>Le mât est-il vraiment vertical ?</b> Voie 2. Réponse en 6 étapes.";
+      if (n === 1) return "<b>Étape 1.</b> On commence par le <b>plus grand côté</b>, [BC]. S'il y avait un angle droit, il serait en face. On le repère, on ne le devine pas.";
+      if (n === 2) return "<b>Étape 2.</b> <b>D'une part</b> : le carré du plus grand côté. 3,8² = 14,44.";
+      if (n === 3) return "<b>Étape 3.</b> <b>D'autre part</b> : la somme des carrés des deux autres côtés. On calcule à part, on ne met pas de signe = entre les deux." + '<span class="piege">⚠️ Chaque longueur au carré <u>avant</u> d\'additionner.</span>';
+      if (n === 4) return "<b>Étape 4.</b> On compare : 14,44 et 13,69 ne sont <b>pas égaux</b>. On écrit le signe <b>≠</b>. « Presque égal » ne suffit pas.";
+      if (n === 5) return "<b>Étape 5.</b> <b>Version courte</b>, attendue en 4e et en 3e : l'égalité n'est pas vérifiée, donc le triangle n'est pas rectangle.";
+      return "<b>Étape 6.</b> <b>Version contraposée</b> : la bonne habitude pour plus tard. <b>Le mât penche.</b> Avec un angle droit, le câble aurait mesuré 3,7 m : c'était l'histoire 1." + '<span class="piege" style="color:var(--ink)">💡 Même figure, deux voies. Ce qui change&nbsp;: l\'angle droit n\'est plus <b>annoncé</b>, c\'est la <b>question</b>.</span>';
+    }
+    var ctl = etapier("a2", 6, function(e){ n = e; rendre(); });
+    function rendre(){
+      var c = $("a2-txt"); c.className = "egal" + (n === 0 ? " neutre" : ""); c.innerHTML = explications(n, H[k]);
+      montreBlocs("a2-cahier", n); scene.set(n);
+    }
+    function choisir(i){
+      k = i;
+      var svg = $("a2-svg"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+      scene = dessine(svg, H[i]); cahier("a2-cahier", blocs(H[i])); ctl.raz();
+    }
+    choix("a2-choix", ["Histoire 1 · Le mât est vertical", "Histoire 2 · On mesure 3,8 m"], choisir);
+    choisir(0);
+  })();
+
+  /* ---------- solutions, tampon ---------- */
+  var mots = ["Validé !", "Bonne voie !", "Aiguillage OK", "Terminus !"];
+  document.querySelectorAll("[data-ouvre]").forEach(function(b, i){
+    b.addEventListener("click", function(){
+      var ex = b.closest(".ex"), bloc = ex.querySelector(".sol"), ouvert;
+      bloc.hidden = !bloc.hidden; ouvert = !bloc.hidden;
+      b.setAttribute("aria-pressed", String(ouvert));
+      var t = ex.querySelector(".tampon");
+      if (!t){ t = document.createElement("span"); t.className = "tampon"; t.textContent = mots[i % mots.length]; ex.appendChild(t); }
+      t.classList.remove("go");
+      if (ouvert){ void t.offsetWidth; t.classList.add("go"); }
+    });
+  });
+
+  /* ---------- habillage : étoiles → couleur, couleur des panneaux ---------- */
+  document.querySelectorAll(".ex").forEach(function(e){ var s = e.querySelector(".stars"); if (!s) return; e.classList.add("s" + (s.textContent.match(/★/g) || []).length); });
+  document.querySelectorAll(".panel .ph2 .picto").forEach(function(i){ var p = i.closest(".panel"); p.classList.add("c-" + i.className.split(" p-")[1]); });
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>
