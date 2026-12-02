@@ -1417,6 +1417,7 @@ window.SITE = {
             }
           ],
           ressources: [
+            { id: "4e-ch5-lecon", type: "lecon", titre: "Leçon — Multiplier et diviser des relatifs", resume: "Le marcheur, la règle des signes et pourquoi elle marche, multiplier, diviser, les priorités et remplacer une lettre : change les nombres pour t'entraîner.", ajout: "2026-12-02" },
             { id: "4e-ch5-s1", type: "exos", titre: "Séance 1 — Le marcheur : ajouter et soustraire", resume: "Additions et soustractions animées sur la droite graduée, un marcheur à piloter soi-même, puis les exercices avec astuces et solutions.", ajout: "2026-11-23" },
             { id: "4e-ch5-s2", type: "exos", titre: "Séance 2 — Un seul facteur négatif", resume: "Le marcheur qui répète le même pas, le congélateur qui perd 3 °C par heure, la table de 4 prolongée sous zéro, puis la méthode et les exercices avec astuces et solutions.", ajout: "2026-11-24" },
             { id: "4e-ch5-s3", type: "exos", titre: "Séance 3 — Deux facteurs négatifs", resume: "Remonter le temps avec la température de la nuit, la table de −3 prolongée sous zéro, puis la preuve par la distributivité et les exercices avec astuces et solutions.", ajout: "2026-11-24" },

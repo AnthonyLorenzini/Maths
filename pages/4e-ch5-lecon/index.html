@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leçon — Multiplier et diviser des relatifs (4e)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --froid:#1f56d6; --chaud:#e0402f; --froid-bg:#e8f0ff; --chaud-bg:#ffece8;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 90px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.1rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.3rem,4vw,1.75rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+h3{font:800 1.15rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 4px}
+p{margin:6px 0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:inherit}
+.gl{cursor:help}
+
+/* bandeau */
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 150px 16px 20px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden;min-height:150px}
+header.banniere h1 span{color:var(--fill)}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte .bras{transform-origin:74px 74px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+
+.imprimer{align-self:flex-start;display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 .95rem var(--f-text);text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.imprimer:hover{background:var(--fill-2)}
+
+/* cartes */
+.panel{background:var(--panel);border:2px solid var(--ink);border-top-width:6px;border-radius:8px;padding:14px 16px 16px}
+.panel.c-or{border-top-color:var(--amber)}.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:var(--amber);color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* énoncés encadrés */
+.cadre{position:relative;background:#fff8d6;border:3px solid #c79a00;border-radius:12px;padding:18px 16px 12px;margin:16px 0 10px}
+.cadre .tag{position:absolute;top:-15px;left:14px;background:var(--ink);color:var(--fill);font:800 1.05rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;padding:2px 14px;border-radius:12px}
+.cadre p{font-size:1.08rem;margin:4px 0}
+.cadre .big{font:700 1.5rem/1.3 var(--f-num);text-align:center;background:#fff;border:2px solid #c79a00;border-radius:10px;padding:4px 10px;margin:8px 0}
+.plus{color:#17703f}.moins{color:var(--chaud)}
+
+/* le marcheur : règles */
+.regles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:700px){.regles{grid-template-columns:minmax(0,1fr)}}
+.regle{border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.regle b.t{display:block;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.regle p{margin:2px 0;font-size:.98rem}
+.tag-op{display:inline-block;min-width:1.6em;text-align:center;font:700 1.15rem/1.25 var(--f-num);background:var(--fill-2);border:1.5px solid var(--amber);border-radius:5px}
+
+/* saisies */
+.saisie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0;font-size:1rem}
+.saisie label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.saisie input,.saisie select{font:700 1.3rem/1.2 var(--f-num);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:3px 6px;background:#fff;width:4.6em}
+.saisie select{width:auto}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.num{font-size:1.1rem}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* rédaction type */
+.lignes{background:#fffef8;border:2px solid var(--line);border-radius:8px;padding:2px 12px;margin:8px 0}
+.lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0 7px 36px;position:relative;border-bottom:1px solid var(--grid)}
+.lg:last-child{border-bottom:none}
+.lg .n{position:absolute;left:0;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--fill);font:700 .85rem var(--f-num);display:flex;align-items:center;justify-content:center;line-height:1}
+.lg .txt{font:600 1.4rem/1.3 var(--f-num)}
+.lg .note{font-size:.88rem;line-height:1.35;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.lg.fin .txt{font-weight:700}
+.lg.fin .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+@media (max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}.lg .note{border-left:none;padding-left:0}}
+.b1{background:var(--blue-bg);box-shadow:0 0 0 2px var(--blue);border-radius:4px;padding:0 3px}
+.b2{background:var(--magenta-bg);box-shadow:0 0 0 2px var(--magenta);border-radius:4px;padding:0 3px}
+.res{font-weight:600;margin:6px 0}
+.res:empty{display:none}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+.controle{margin:8px 0 0;font-size:.95rem;background:#fff;border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:6px 12px}
+.aide{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+
+/* scène du marcheur */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:8px;overflow-x:auto}
+.scene svg{display:block;width:100%;min-width:560px;height:auto}
+.marche-g{transition:transform .9s ease-in-out}
+.marche-f{transition:transform .45s ease-in-out}
+@media (prefers-reduced-motion:reduce){.marche-g,.marche-f{transition:none}.panel{animation:none}.mascotte .bras{animation:none}}
+
+/* table prolongée */
+table.tp{border-collapse:collapse;margin:8px 0;font:700 1.25rem/1.3 var(--f-num)}
+table.tp td{border:2px solid var(--ink);padding:3px 12px;text-align:center}
+table.tp td.pas{border:none;color:var(--chaud);font-size:1rem;padding:3px 8px}
+table.tp tr.neg td:not(.pas){background:var(--fill)}
+
+/* messieurs */
+.mrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:620px){.mrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mr{text-align:center;border:2px solid var(--line);border-radius:8px;padding:8px 4px;background:#fff}
+.mr svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto}
+.mr b{display:block;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin-top:2px}
+.mr .num{display:block;font-size:1.25rem;margin-top:2px}
+.phrase{font-size:1.05rem;margin:8px 0}
+.jeu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}
+.jeu svg{width:120px;height:auto;flex:none}
+
+/* priorités */
+.marches{list-style:none;margin:8px 0;padding:0;counter-reset:m}
+.marches li{counter-increment:m;position:relative;padding:5px 10px 5px 46px;margin:4px 0;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:1.05rem}
+.marches li::before{content:counter(m);position:absolute;left:8px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);font:800 1.1rem/24px var(--f-num);text-align:center}
+.marches li small{color:var(--muted);font-size:.85rem;margin-left:6px}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:620px){.deux{grid-template-columns:minmax(0,1fr)}}
+.carre{border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;font:600 1.25rem/1.5 var(--f-num)}
+.carre small{display:block;font:400 .85rem var(--f-text);color:var(--muted)}
+.frac{display:inline-block;vertical-align:middle;text-align:center;font:600 1.1em var(--f-num);margin:0 3px}
+.frac span{display:block;padding:0 4px}
+.frac span:first-child{border-bottom:2px solid var(--ink)}
+
+/* à retenir */
+.retenir{border:3px solid var(--ink);border-radius:8px;background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 var(--amber);padding:12px 16px 10px}
+.retenir h2{display:flex;align-items:center;gap:8px}
+.retenir ul{margin:6px 0 0;padding-left:20px}
+.retenir li{margin:6px 0}
+footer{font-size:.8rem;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 5 · Nombres relatifs</span><div class="bulle">Change les nombres. Je m'occupe du reste&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="marcheur"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><path d="M30 22H78" stroke="#ffe45e" stroke-width="5" stroke-linecap="round"/><path d="M88 22l-13-8v16z" fill="#ffe45e"/><line x1="52" y1="112" x2="47" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><line x1="68" y1="112" x2="73" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><line x1="44" y1="76" x2="32" y2="100" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:74px 74px"><line x1="74" y1="74" x2="94" y2="52" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/></g><rect x="40" y="66" width="40" height="52" rx="14" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><text x="60" y="100" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1b2a5e">±</text><circle cx="60" cy="46" r="20" fill="#fff" stroke="#1b2a5e" stroke-width="4"/><path d="M41 40Q60 18 79 40Z" fill="#1b2a5e"/><path d="M77 39h13" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="48" r="3.2" fill="#1b2a5e"/><circle cx="66" cy="48" r="3.2" fill="#1b2a5e"/><path d="M53 56q7 6 14 0" stroke="#1b2a5e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <h1>Leçon · <span>Multiplier et diviser</span></h1>
+  <p class="sub">Les règles à retenir. Change les valeurs pour t'entraîner.</p>
+</header>
+
+<a class="imprimer" href="../../fiches/4e/4e-ch5-lecon-relatifs.pdf" target="_blank" rel="noopener">🖨 Version imprimable (PDF, 1 page)</a>
+
+<!-- ============ 1. Le marcheur ============ -->
+<section class="panel c-or" id="s1">
+  <h2 class="ph2"><span class="picto p-or"><b>1</b></span>Le marcheur : ajouter et soustraire</h2>
+  <div class="regles">
+    <div class="regle"><b class="t">Le signe de l'opération</b>
+      <p><span class="tag-op">+</span> il regarde à <b>droite</b>.</p>
+      <p><span class="tag-op">−</span> il regarde à <b>gauche</b>.</p></div>
+    <div class="regle"><b class="t">Le signe du nombre</b>
+      <p><span class="gl" data-t="positif">Positif</span> : il <b>avance</b>.</p>
+      <p><span class="gl" data-t="negatif">Négatif</span> : il <b>recule</b>.</p></div>
+  </div>
+  <div class="saisie">
+    <label>Départ <select id="m-a"></select></label>
+    <label>Opération <select id="m-op"><option value="+">+</option><option value="-">−</option></select></label>
+    <label>Nombre <select id="m-b"></select></label>
+    <button class="btn main" id="m-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="scene"><svg id="m-svg" viewBox="0 0 860 215" role="img" aria-label="Droite graduée de −8 à 8 avec le marcheur"></svg></div>
+  <div class="lignes" id="m-c"></div>
+  <div class="controle" id="m-ctl"></div>
+</section>
+
+<!-- ============ 2. Pourquoi ============ -->
+<section class="panel c-bleu" id="s2">
+  <h2 class="ph2"><span class="picto p-bleu"><b>2</b></span>Pourquoi cette règle ?</h2>
+  <p>Trois idées. Choisis-en une.</p>
+  <div class="onglets" role="group" aria-label="Choisir une preuve">
+    <button class="btn" type="button" data-p="1" aria-pressed="true">① On répète</button>
+    <button class="btn" type="button" data-p="2" aria-pressed="false">② On prolonge la table</button>
+    <button class="btn" type="button" data-p="3" aria-pressed="false">③ On distribue</button>
+  </div>
+
+  <div id="p1">
+    <div class="saisie"><label>Répéter <select id="p1-n"></select> fois</label><label>le nombre −<select id="p1-k"></select></label></div>
+    <div class="lignes" id="p1-c"></div>
+  </div>
+  <div id="p2" hidden>
+    <div class="saisie"><label>Table de −<select id="p2-k"></select></label></div>
+    <table class="tp" id="p2-t"></table>
+    <p class="controle" id="p2-ctl"></p>
+  </div>
+  <div id="p3" hidden>
+    <div class="saisie"><label>a = <select id="p3-a"></select></label><label>b = <select id="p3-b"></select></label></div>
+    <div class="lignes" id="p3-c"></div>
+  </div>
+</section>
+
+<!-- ============ 3. Règle des signes ============ -->
+<section class="panel c-rouge" id="s3">
+  <h2 class="ph2"><span class="picto p-rouge"><b>3</b></span>La règle des signes</h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="regle-signes">Règle des signes</span></div>
+    <p><span class="plus"><b>Même signe</b></span> : le résultat est <b>positif</b>.</p>
+    <p><span class="moins"><b>Signes contraires</b></span> : le résultat est <b>négatif</b>.</p>
+    <div class="big">(+) × (+) = +&emsp;(−) × (−) = +&emsp;(+) × (−) = −&emsp;(−) × (+) = −</div>
+    <p>Elle marche pour la multiplication et pour la <span class="gl" data-t="division">division</span>.</p>
+  </div>
+  <h3>Pour s'en souvenir</h3>
+  <p class="phrase">« Monsieur <b>+ +</b> est content, monsieur <b>− −</b> aussi. Monsieur <b>+ −</b> et monsieur <b>− +</b> ne le sont pas. »</p>
+  <div class="mrs" id="mrs"></div>
+  <p>Fais ton monsieur : clique sur les signes de ses yeux.</p>
+  <div class="jeu">
+    <span id="jeu-face"></span>
+    <div>
+      <div class="saisie"><button class="btn num" id="jeu-1" type="button" aria-label="Changer le signe de l'œil gauche"></button><span class="num">×</span><button class="btn num" id="jeu-2" type="button" aria-label="Changer le signe de l'œil droit"></button></div>
+      <div class="res num" id="jeu-r" aria-live="polite" style="font-size:1.4rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Multiplier ============ -->
+<section class="panel c-vert" id="s4">
+  <h2 class="ph2"><span class="picto p-vert"><b>4</b></span>Multiplier deux relatifs</h2>
+  <div class="cadre">
+    <div class="tag">Méthode</div>
+    <p><b>1.</b> Je cherche le <b>signe</b>.</p>
+    <p><b>2.</b> Je multiplie les <span class="gl" data-t="distance-zero">distances à zéro</span>.</p>
+  </div>
+  <div class="saisie">
+    <label>Premier facteur <input type="number" id="x-a" value="-6" min="-99" max="99" step="1"></label>
+    <span class="num">×</span>
+    <label>Second facteur <input type="number" id="x-b" value="7" min="-99" max="99" step="1"></label>
+    <button class="btn" id="x-alea" type="button">Autres nombres</button>
+  </div>
+  <div class="lignes" id="x-c"></div>
+  <div class="res" id="x-r" aria-live="polite"></div>
+</section>
+
+<!-- ============ 5. Plusieurs facteurs ============ -->
+<section class="panel c-or" id="s5">
+  <h2 class="ph2"><span class="picto p-or"><b>5</b></span>Plusieurs facteurs</h2>
+  <div class="cadre">
+    <div class="tag">Je compte</div>
+    <p>Je compte les facteurs <b>négatifs</b>.</p>
+    <p><span class="gl" data-t="pair">Pair</span> : produit <b class="plus">positif</b>. <span class="gl" data-t="impair">Impair</span> : produit <b class="moins">négatif</b>.</p>
+  </div>
+  <div class="saisie">
+    <input type="number" id="f-1" value="-2" min="-9" max="9" aria-label="Facteur 1"><span class="num">×</span>
+    <input type="number" id="f-2" value="3" min="-9" max="9" aria-label="Facteur 2"><span class="num">×</span>
+    <input type="number" id="f-3" value="-1" min="-9" max="9" aria-label="Facteur 3"><span class="num">×</span>
+    <input type="number" id="f-4" value="-4" min="-9" max="9" aria-label="Facteur 4">
+    <button class="btn" id="f-alea" type="button">Autres nombres</button>
+  </div>
+  <div class="lignes" id="f-c"></div>
+  <div class="res" id="f-r" aria-live="polite"></div>
+</section>
+
+<!-- ============ 6. Diviser ============ -->
+<section class="panel c-bleu" id="s6">
+  <h2 class="ph2"><span class="picto p-bleu"><b>6</b></span>Diviser deux relatifs</h2>
+  <div class="cadre">
+    <div class="tag">Diviser</div>
+    <p>Même méthode : le <b>signe</b>, puis les <b>distances à zéro</b>.</p>
+    <p>On ne divise <b>jamais par 0</b>.</p>
+  </div>
+  <div class="saisie">
+    <label>Dividende <input type="number" id="d-a" value="-42" min="-999" max="999" step="1"></label>
+    <span class="num">÷</span>
+    <label>Diviseur <input type="number" id="d-b" value="7" min="-99" max="99" step="1"></label>
+    <button class="btn" id="d-alea" type="button">Autres nombres</button>
+  </div>
+  <div class="lignes" id="d-c"></div>
+  <div class="res" id="d-r" aria-live="polite"></div>
+  <div class="controle" id="d-fr"></div>
+</section>
+
+<!-- ============ 7. Priorités ============ -->
+<section class="panel c-rouge" id="s7">
+  <h2 class="ph2"><span class="picto p-rouge"><b>7</b></span>Les priorités</h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="priorites">Priorités</span></div>
+    <ol class="marches">
+      <li>Les <span class="gl" data-t="parentheses">parenthèses</span></li>
+      <li>Les <span class="gl" data-t="carre">carrés</span><small><span class="num">(−3)²</span></small></li>
+      <li>Les <b>×</b> et les <b>÷</b><small>de gauche à droite</small></li>
+      <li>Les <b>+</b> et les <b>−</b><small>de gauche à droite</small></li>
+    </ol>
+  </div>
+  <div class="saisie">
+    <span class="num">A =</span>
+    <input type="number" id="q-a" value="5" min="-9" max="9" aria-label="a"><span class="num">−</span>
+    <input type="number" id="q-b" value="2" min="-9" max="9" aria-label="b"><span class="num">× (</span>
+    <input type="number" id="q-c" value="-7" min="-9" max="9" aria-label="c"><span class="num">+</span>
+    <input type="number" id="q-d" value="4" min="-9" max="9" aria-label="d"><span class="num">)</span>
+  </div>
+  <div class="lignes" id="q-l"></div>
+  <div class="res" id="q-r" aria-live="polite"></div>
+  <h3>Attention au carré</h3>
+  <div class="saisie"><label>Nombre <select id="q-n"></select></label></div>
+  <div class="deux" id="q-carres"></div>
+  <p class="aide">La barre de fraction est une parenthèse invisible :
+    <span class="frac"><span>4 − 10</span><span>1 + 2</span></span> = (4 − 10) ÷ (1 + 2) = <span class="num">−6 ÷ 3 = −2</span></p>
+</section>
+
+<!-- ============ 8. Remplacer une lettre ============ -->
+<section class="panel c-vert" id="s8">
+  <h2 class="ph2"><span class="picto p-vert"><b>8</b></span>Remplacer une lettre</h2>
+  <div class="cadre">
+    <div class="tag">Remplacer</div>
+    <p>Je remets le <b>× caché</b> : 3<var>x</var> = 3 × <var>x</var>.</p>
+    <p>Une valeur <b>négative</b> s'écrit <b>entre parenthèses</b>.</p>
+  </div>
+  <div class="onglets" id="l-choix" role="group" aria-label="Choisir une expression"></div>
+  <div class="saisie"><label><var>x</var> = <input type="number" id="l-x" value="-3" min="-9" max="9" step="1"></label></div>
+  <div class="lignes" id="l-c"></div>
+  <div class="res" id="l-r" aria-live="polite"></div>
+</section>
+
+<!-- ============ À retenir ============ -->
+<section class="retenir">
+  <h2>À retenir</h2>
+  <ul>
+    <li>Même signe : résultat <b>positif</b>. Signes contraires : résultat <b>négatif</b>.</li>
+    <li>Plusieurs facteurs : je compte les négatifs. <b>Pair</b> : +. <b>Impair</b> : −.</li>
+    <li>On ne divise <b>jamais par 0</b>.</li>
+    <li>Priorités : ( ) puis les carrés, puis × ÷, puis + −.</li>
+    <li>Soustraire, c'est <b>ajouter l'opposé</b>.</li>
+    <li>Je remplace la lettre : le <b>× caché</b> et une valeur négative <b>entre parenthèses</b>.</li>
+  </ul>
+</section>
+
+<footer>Cahier de leçons — Chapitre 5 — Nombres relatifs : multiplication et division. Change les nombres pour t'entraîner.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", INK = "#1b2a5e", ROUGE = "#d62839";
+  var LENT = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { var s = String(Math.abs(n)).replace(".", ","); return n < 0 ? "−" + s : s; }
+  function par(n) { return n < 0 ? "(" + fmt(n) + ")" : fmt(n); }
+  function el(tag, att, parent, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in att) e.setAttribute(k, att[k]);
+    if (txt !== undefined) e.textContent = txt;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function remplir(sel, de, a, avecPlus) {
+    for (var n = de; n <= a; n++) sel.add(new Option(avecPlus && n > 0 ? "+" + n : fmt(n), n));
+  }
+  function entier(id, min, max) {
+    var v = $(id).value.trim();
+    if (!/^-?\d+$/.test(v)) return NaN;
+    var n = parseInt(v, 10);
+    return (n < min || n > max) ? NaN : n;
+  }
+  function alea(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function rediger(boxId, lignes) {
+    $(boxId).innerHTML = lignes.map(function (l, i) {
+      return '<div class="lg' + (i === lignes.length - 1 ? " fin" : "") + '"><span class="n">' + (i + 1) + '</span><div class="txt">' + l[0] + '</div><div class="note">' + l[1] + "</div></div>";
+    }).join("");
+  }
+  function erreur(boxId, resId, msg) { $(boxId).innerHTML = ""; $(resId).className = "res ko"; $(resId).textContent = msg; }
+  function ok(resId) { $(resId).className = "res"; $(resId).textContent = ""; }
+  function signeTxt(a, b, mot) {
+    return (a < 0) === (b < 0) ? "Mêmes signes : le " + mot + " est <b>positif</b>." : "Signes contraires : le " + mot + " est <b>négatif</b>.";
+  }
+
+  /* ================= 1. Le marcheur ================= */
+  var U = 48, X0 = 430, Y = 92, MIN = -8, MAX = 8;
+  function xOf(n) { return X0 + n * U; }
+  var svg1 = $("m-svg");
+  el("line", { x1: xOf(MIN) - 24, y1: Y, x2: xOf(MAX) + 26, y2: Y, stroke: INK, "stroke-width": 3 }, svg1);
+  el("path", { d: "M" + (xOf(MAX) + 32) + " " + Y + "l-12 -7v14z", fill: INK }, svg1);
+  for (var n = MIN; n <= MAX; n++) {
+    el("line", { x1: xOf(n), y1: Y - (n === 0 ? 12 : 8), x2: xOf(n), y2: Y + (n === 0 ? 12 : 8), stroke: INK, "stroke-width": n === 0 ? 3 : 2 }, svg1);
+    el("text", { x: xOf(n), y: Y + 36, "text-anchor": "middle", "font-family": "Source Sans 3, sans-serif", "font-size": n === 0 ? 24 : 21, "font-weight": n === 0 ? 700 : 600, fill: INK }, svg1, fmt(n));
+  }
+  var dyn = el("g", {}, svg1);
+  var marcheur = el("g", { "class": "marche-g" }, svg1);
+  var face = el("g", { "class": "marche-f" }, marcheur);
+  face.style.transformBox = "view-box"; face.style.transformOrigin = "0 0";
+  (function () {
+    el("path", { d: "M-16 -96H14", stroke: ROUGE, "stroke-width": 4, "stroke-linecap": "round" }, face);
+    el("path", { d: "M22 -96l-11 -7v14z", fill: ROUGE }, face);
+    el("line", { x1: -4, y1: -20, x2: -6, y2: -1, stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, face);
+    el("line", { x1: 4, y1: -20, x2: 6, y2: -1, stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, face);
+    el("rect", { x: -12, y: -50, width: 24, height: 32, rx: 9, fill: "#ffc61a", stroke: INK, "stroke-width": 3 }, face);
+    el("circle", { cx: 0, cy: -64, r: 13, fill: "#fff", stroke: INK, "stroke-width": 3 }, face);
+    el("path", { d: "M-12 -70Q0 -84 12 -70Z", fill: INK }, face);
+    el("path", { d: "M10 -71h9", stroke: INK, "stroke-width": 4, "stroke-linecap": "round" }, face);
+    el("circle", { cx: 6, cy: -63, r: 2.6, fill: INK }, face);
+  })();
+  function place(n) { marcheur.style.transform = "translate(" + xOf(n) + "px," + (Y - 4) + "px)"; }
+  function regarde(sens) { face.style.transform = "scale(" + sens + ",1)"; }
+  var sa = $("m-a"), so = $("m-op"), sb = $("m-b"), minuteur = [];
+  remplir(sa, -4, 4); remplir(sb, -4, 4); sa.value = "-2"; sb.value = "-3"; so.value = "-";
+  function joue() {
+    minuteur.forEach(clearTimeout); minuteur = [];
+    var a = +sa.value, op = so.value, b = +sb.value, sens = op === "+" ? 1 : -1, dep = sens * b, r = a + dep;
+    dyn.innerHTML = "";
+    var mr = el("circle", { cx: xOf(r), cy: Y, r: 12, fill: "#ffc61a", stroke: INK, "stroke-width": 3, opacity: 0 }, dyn);
+    el("circle", { cx: xOf(a), cy: Y, r: 7, fill: "#1f56d6" }, dyn);
+    if (dep !== 0) {
+      var coul = dep > 0 ? "#1f56d6" : "#b8217a", ty = Y + 68, s = dep > 0 ? 1 : -1;
+      el("line", { x1: xOf(a), y1: ty, x2: xOf(r) - 8 * s, y2: ty, stroke: coul, "stroke-width": 5, "stroke-linecap": "round" }, dyn);
+      el("path", { d: "M" + xOf(r) + " " + ty + "l" + (-12 * s) + " -8v16z", fill: coul }, dyn);
+      el("text", { x: (xOf(a) + xOf(r)) / 2, y: ty + 32, "text-anchor": "middle", "font-family": "Work Sans, sans-serif", "font-size": 17, "font-weight": 600, fill: coul }, dyn,
+        "déplacement de " + Math.abs(dep) + " vers la " + (dep > 0 ? "droite" : "gauche"));
+    }
+    marcheur.style.transition = "none"; face.style.transition = "none";
+    place(a); regarde(1);
+    void marcheur.getBoundingClientRect();
+    marcheur.style.transition = ""; face.style.transition = "";
+    if (!LENT) { regarde(sens); place(r); mr.setAttribute("opacity", 1); }
+    else {
+      minuteur.push(setTimeout(function () { regarde(sens); }, 250));
+      minuteur.push(setTimeout(function () { place(r); }, 900));
+      minuteur.push(setTimeout(function () { mr.setAttribute("opacity", 1); }, 1800));
+    }
+    rediger("m-c", [
+      ["Départ : <b>" + fmt(a) + "</b>", "Je me place sur le premier nombre."],
+      ["Signe « " + (op === "+" ? "+" : "−") + " » : je regarde à " + (op === "+" ? "droite" : "gauche") + ".", "Le signe de l'opération = le regard."],
+      ["Nombre " + fmt(b) + " : " + (b > 0 ? "j'avance de " + b : b < 0 ? "je recule de " + (-b) : "je reste sur place") + ".", "Le signe du nombre = avancer ou reculer."],
+      [fmt(a) + " " + (op === "+" ? "+" : "−") + " " + par(b) + " = <span class=\"r\">" + fmt(r) + "</span>", "J'arrive sur " + fmt(r) + "."]
+    ]);
+    $("m-ctl").innerHTML = op === "-"
+      ? "Soustraire, c'est ajouter l'opposé : <span class=\"num\">" + fmt(a) + " + " + par(-b) + " = " + fmt(r) + "</span>."
+      : "Ajouter un nombre positif : à droite. Ajouter un nombre négatif : à gauche.";
+  }
+  [sa, so, sb].forEach(function (s) { s.addEventListener("change", joue); });
+  $("m-go").addEventListener("click", joue);
+  joue();
+
+  /* ================= 2. Pourquoi ================= */
+  var ongl = document.querySelectorAll("#s2 .onglets .btn");
+  Array.prototype.forEach.call(ongl, function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(ongl, function (x) {
+        var on = x === b; x.setAttribute("aria-pressed", String(on)); $("p" + x.dataset.p).hidden = !on;
+      });
+    });
+  });
+  var p1n = $("p1-n"), p1k = $("p1-k"), p2k = $("p2-k"), p3a = $("p3-a"), p3b = $("p3-b");
+  remplir(p1n, 2, 6); remplir(p1k, 1, 9); remplir(p2k, 1, 9); remplir(p3a, 2, 9); remplir(p3b, 2, 9);
+  p1n.value = "3"; p1k.value = "4"; p2k.value = "3"; p3a.value = "3"; p3b.value = "4";
+  function maj21() {
+    var n = +p1n.value, k = +p1k.value, somme = [];
+    for (var i = 0; i < n; i++) somme.push("(−" + k + ")");
+    rediger("p1-c", [
+      [n + " × (−" + k + ")", "Multiplier par " + n + ", c'est répéter " + n + " fois."],
+      [somme.join(" + "), "J'écris l'addition."],
+      ["Le marcheur recule " + n + " fois de " + k + ".", "Chaque pas va vers la gauche."],
+      [n + " × (−" + k + ") = <span class=\"r\">−" + (n * k) + "</span>", "Un seul facteur négatif : produit <b>négatif</b>."]
+    ]);
+  }
+  function maj22() {
+    var k = +p2k.value, html = "";
+    for (var x = 3; x >= -3; x--) {
+      html += '<tr class="' + (x < 0 ? "neg" : "") + '"><td>(−' + k + ") × " + par(x) + "</td><td>" + fmt(-k * x) + "</td>" + (x === 3 ? '<td class="pas"></td>' : '<td class="pas">+' + k + "</td>") + "</tr>";
+    }
+    $("p2-t").innerHTML = html;
+    $("p2-ctl").innerHTML = "À chaque ligne, le résultat augmente de " + k + ". En continuant : (−" + k + ") × (−1) = <b>" + k + "</b>. Le produit est <b>positif</b>.";
+  }
+  function maj23() {
+    var a = +p3a.value, b = +p3b.value;
+    rediger("p3-c", [
+      ["A = (−" + a + ") × [" + b + " + (−" + b + ")]", "Je calcule A de deux façons."],
+      ["A = (−" + a + ") × 0 = 0", "Façon 1 : le crochet vaut 0."],
+      ["A = (−" + a + ") × " + b + " + (−" + a + ") × (−" + b + ")", "Façon 2 : je distribue."],
+      ["A = −" + (a * b) + " + (−" + a + ") × (−" + b + ")", "Je sais déjà : (−" + a + ") × " + b + " = −" + (a * b) + "."],
+      ["−" + (a * b) + " + (−" + a + ") × (−" + b + ") = 0", "Les deux façons donnent le même A."],
+      ["(−" + a + ") × (−" + b + ") = <span class=\"r\">" + (a * b) + "</span>", "Pour obtenir 0, j'ajoute " + (a * b) + " à −" + (a * b) + "."]
+    ]);
+  }
+  p1n.addEventListener("change", maj21); p1k.addEventListener("change", maj21);
+  p2k.addEventListener("change", maj22);
+  p3a.addEventListener("change", maj23); p3b.addEventListener("change", maj23);
+  maj21(); maj22(); maj23();
+
+  /* ================= 3. Les messieurs ================= */
+  function oeil(x, sg, g) {
+    el("path", { d: "M" + (x - 11) + " 58H" + (x + 11), stroke: INK, "stroke-width": 7, "stroke-linecap": "round" }, g);
+    if (sg === "+") el("path", { d: "M" + x + " 47V69", stroke: INK, "stroke-width": 7, "stroke-linecap": "round" }, g);
+  }
+  function monsieur(s1, s2) {
+    var content = s1 === s2;
+    var s = el("svg", { viewBox: "0 0 140 140", role: "img", "aria-label": "Monsieur " + s1 + " " + s2 + (content ? " content" : " pas content") });
+    el("circle", { cx: 70, cy: 70, r: 60, fill: content ? "#ffe45e" : "#bcd0ff", stroke: INK, "stroke-width": 4 }, s);
+    oeil(48, s1, s); oeil(92, s2, s);
+    el("path", { d: content ? "M42 92Q70 120 98 92" : "M44 110Q70 86 96 110", fill: "none", stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, s);
+    return s;
+  }
+  var MRS = [["+", "+"], ["−", "−"], ["+", "−"], ["−", "+"]], hote = $("mrs");
+  MRS.forEach(function (m) {
+    var d = document.createElement("div"); d.className = "mr";
+    d.appendChild(monsieur(m[0], m[1]));
+    var b = document.createElement("b"); b.textContent = "Monsieur " + m[0] + " " + m[1]; d.appendChild(b);
+    var r = document.createElement("span"); r.className = "num"; r.textContent = m[0] + " × " + m[1] + " = " + (m[0] === m[1] ? "+" : "−"); d.appendChild(r);
+    hote.appendChild(d);
+  });
+  var j1 = "−", j2 = "+";
+  function majJeu() {
+    $("jeu-1").textContent = j1; $("jeu-2").textContent = j2;
+    $("jeu-face").innerHTML = ""; $("jeu-face").appendChild(monsieur(j1, j2));
+    var c = j1 === j2;
+    $("jeu-r").innerHTML = j1 + " × " + j2 + " = <b>" + (c ? "+" : "−") + "</b> " + (c ? "(content)" : "(pas content)");
+  }
+  $("jeu-1").addEventListener("click", function () { j1 = j1 === "+" ? "−" : "+"; majJeu(); });
+  $("jeu-2").addEventListener("click", function () { j2 = j2 === "+" ? "−" : "+"; majJeu(); });
+  majJeu();
+
+  /* ================= 4. Multiplier ================= */
+  function majX() {
+    var a = entier("x-a", -99, 99), b = entier("x-b", -99, 99);
+    if (isNaN(a) || isNaN(b)) return erreur("x-c", "x-r", "Choisis deux nombres entiers entre −99 et 99.");
+    ok("x-r");
+    var calc = par(a) + " × " + par(b);
+    if (a === 0 || b === 0) {
+      return rediger("x-c", [
+        [calc, "Le calcul."],
+        ["Un facteur est égal à 0.", "Le produit de 0 par un nombre est nul."],
+        [calc + " = <span class=\"r\">0</span>", "Le résultat est 0."]
+      ]);
+    }
+    var da = Math.abs(a), db = Math.abs(b), pos = (a < 0) === (b < 0), p = a * b;
+    rediger("x-c", [
+      [calc, "Le calcul."],
+      [signeTxt(a, b, "produit"), "Étape 1 : le signe."],
+      [da + " × " + db + " = " + (da * db), "Étape 2 : je multiplie les distances à zéro."],
+      [calc + " = <span class=\"r\">" + fmt(p) + "</span>", "Je mets le signe " + (pos ? "+" : "−") + " devant."]
+    ]);
+  }
+  ["x-a", "x-b"].forEach(function (id) { $(id).addEventListener("input", majX); });
+  $("x-alea").addEventListener("click", function () {
+    var a = alea(2, 12) * (alea(0, 1) ? 1 : -1), b = alea(2, 12) * (alea(0, 1) ? 1 : -1);
+    $("x-a").value = a; $("x-b").value = b; majX();
+  });
+  majX();
+
+  /* ================= 5. Plusieurs facteurs ================= */
+  var FID = ["f-1", "f-2", "f-3", "f-4"];
+  function majF() {
+    var v = FID.map(function (id) { return entier(id, -9, 9); });
+    if (v.some(isNaN)) return erreur("f-c", "f-r", "Choisis quatre nombres entiers entre −9 et 9.");
+    ok("f-r");
+    var calc = v.map(par).join(" × ");
+    if (v.indexOf(0) !== -1) {
+      return rediger("f-c", [
+        [calc, "Le calcul."],
+        ["Un facteur est égal à 0.", "Le produit est nul."],
+        [calc + " = <span class=\"r\">0</span>", "Le résultat est 0."]
+      ]);
+    }
+    var nb = v.filter(function (x) { return x < 0; }).length, pair = nb % 2 === 0, d = v.map(Math.abs), p = d.reduce(function (s, x) { return s * x; }, 1);
+    rediger("f-c", [
+      [calc, "Le calcul."],
+      [nb + " facteur" + (nb > 1 ? "s" : "") + " négatif" + (nb > 1 ? "s" : ""), "Étape 1 : je compte les négatifs."],
+      [nb + " est " + (pair ? "pair" : "impair") + " : produit <b>" + (pair ? "positif" : "négatif") + "</b>.", "Pair : +. Impair : −."],
+      [d.join(" × ") + " = " + p, "Étape 2 : je multiplie les distances à zéro."],
+      [calc + " = <span class=\"r\">" + fmt(pair ? p : -p) + "</span>", "Je mets le signe."]
+    ]);
+  }
+  FID.forEach(function (id) { $(id).addEventListener("input", majF); });
+  $("f-alea").addEventListener("click", function () {
+    FID.forEach(function (id) { $(id).value = alea(1, 5) * (alea(0, 1) ? 1 : -1); }); majF();
+  });
+  majF();
+
+  /* ================= 6. Diviser ================= */
+  function majD() {
+    var a = entier("d-a", -999, 999), b = entier("d-b", -99, 99);
+    $("d-fr").innerHTML = ""; $("d-fr").hidden = true;
+    if (isNaN(a) || isNaN(b)) return erreur("d-c", "d-r", "Choisis des nombres entiers (diviseur entre −99 et 99).");
+    if (b === 0) return erreur("d-c", "d-r", "Diviser par 0 est impossible.");
+    ok("d-r");
+    var calc = par(a) + " ÷ " + par(b);
+    if (a === 0) {
+      return rediger("d-c", [
+        [calc, "Le calcul."],
+        ["0 divisé par un nombre", "Le quotient est nul."],
+        [calc + " = <span class=\"r\">0</span>", "Le résultat est 0."]
+      ]);
+    }
+    var da = Math.abs(a), db = Math.abs(b), pos = (a < 0) === (b < 0), q = da / db, exact = da % db === 0, dec = Math.round(q * 100) / 100;
+    var egal = exact ? " = " + q : (Math.abs(dec * db - da) < 1e-9 ? " = " + fmt(dec) : " ≈ " + fmt(dec));
+    var qs = exact ? q : dec, res = (pos ? 1 : -1) * qs;
+    var lignes = [
+      [calc, "Le calcul."],
+      [signeTxt(a, b, "quotient"), "Étape 1 : le signe."],
+      [da + " ÷ " + db + egal, "Étape 2 : je divise les distances à zéro." + (!exact && egal.indexOf("≈") !== -1 ? " J'arrondis au centième." : "")],
+      [calc + (egal.indexOf("≈") !== -1 ? " ≈ " : " = ") + "<span class=\"r\">" + fmt(res) + "</span>", "Je mets le signe " + (pos ? "+" : "−") + " devant."]
+    ];
+    rediger("d-c", lignes);
+    if (exact) $("d-r").innerHTML = "Je vérifie : <span class=\"num\">" + par(res) + " × " + par(b) + " = " + fmt(a) + "</span> ✓";
+    var h = function (t, bas) { return '<span class="frac"><span>' + t + "</span><span>" + bas + "</span></span>"; };
+    if (a < 0 && b < 0) $("d-fr").innerHTML = "Deux signes − se simplifient : " + h(fmt(a), fmt(b)) + " = " + h(da, db) + ".";
+    else if (!pos) $("d-fr").innerHTML = "Le signe − peut se placer en haut, en bas ou devant : " +
+      h(fmt(-da), db) + " = " + h(da, fmt(-db)) + " = −" + h(da, db) + ".";
+    $("d-fr").hidden = !$("d-fr").innerHTML;
+  }
+  ["d-a", "d-b"].forEach(function (id) { $(id).addEventListener("input", majD); });
+  $("d-alea").addEventListener("click", function () {
+    var b = alea(2, 9) * (alea(0, 1) ? 1 : -1), q = alea(2, 12) * (alea(0, 1) ? 1 : -1);
+    $("d-a").value = b * q; $("d-b").value = b; majD();
+  });
+  majD();
+
+  /* ================= 7. Priorités ================= */
+  function majQ() {
+    var v = ["q-a", "q-b", "q-c", "q-d"].map(function (id) { return entier(id, -9, 9); });
+    if (v.some(isNaN)) return erreur("q-l", "q-r", "Choisis quatre nombres entiers entre −9 et 9.");
+    ok("q-r");
+    var a = v[0], b = v[1], c = v[2], d = v[3], s = c + d, P = b * s, r = a - P;
+    var L = [
+      ["A = " + fmt(a) + " − " + par(b) + " × <span class=\"b1\">(" + fmt(c) + " + " + par(d) + ")</span>", "Je repère le bloc entre parenthèses."],
+      ["A = " + fmt(a) + " − " + par(b) + " × <span class=\"b1\">" + par(s) + "</span>", "Parenthèses d'abord : " + fmt(c) + " + " + par(d) + " = " + fmt(s) + "."],
+      ["A = " + fmt(a) + " − <span class=\"b2\">" + par(P) + "</span>", "Le × passe avant le − : " + par(b) + " × " + par(s) + " = " + fmt(P) + "."]
+    ];
+    if (P < 0) L.push(["A = " + fmt(a) + " + " + fmt(-P), "Soustraire, c'est ajouter l'opposé."]);
+    L.push(["A = <span class=\"r\">" + fmt(r) + "</span>", "Dernière opération : je calcule."]);
+    $("q-l").innerHTML = ""; rediger("q-l", L);
+  }
+  ["q-a", "q-b", "q-c", "q-d"].forEach(function (id) { $(id).addEventListener("input", majQ); });
+  majQ();
+  remplir($("q-n"), 2, 9); $("q-n").value = "3";
+  function majN() {
+    var n = +$("q-n").value;
+    $("q-carres").innerHTML =
+      '<div class="carre">(−' + n + ")² = (−" + n + ") × (−" + n + ") = <b>" + (n * n) + "</b><small>Les parenthèses : tout le nombre est mis au carré.</small></div>" +
+      '<div class="carre">−' + n + "² = −(" + n + " × " + n + ") = <b>−" + (n * n) + "</b><small>Pas de parenthèses : seul le " + n + " est au carré.</small></div>";
+  }
+  $("q-n").addEventListener("change", majN); majN();
+
+  /* ================= 8. Remplacer une lettre ================= */
+  var X = "<var>x</var>";
+  var EXPR = [
+    { nom: "3" + X + " + 5", f: function (x) {
+        var p = 3 * x;
+        return [["A = 3" + X + " + 5", "L'expression."],
+                ["A = 3 × " + par(x) + " + 5", "Je remplace " + X + ". Je remets le × caché."],
+                ["A = " + fmt(p) + " + 5", "Le × passe en premier."],
+                ["A = <span class=\"r\">" + fmt(p + 5) + "</span>", "Je calcule."]]; } },
+    { nom: "5 − 2" + X, f: function (x) {
+        var p = 2 * x, L = [["B = 5 − 2" + X, "L'expression."],
+                ["B = 5 − 2 × " + par(x), "Je remplace " + X + ". Je remets le × caché."],
+                ["B = 5 − " + par(p), "Le × passe avant le −."]];
+        if (p < 0) L.push(["B = 5 + " + fmt(-p), "Soustraire, c'est ajouter l'opposé."]);
+        L.push(["B = <span class=\"r\">" + fmt(5 - p) + "</span>", "Je calcule."]); return L; } },
+    { nom: X + "² − " + X, f: function (x) {
+        var L = [["C = " + X + "² − " + X, "L'expression."],
+                ["C = " + par(x) + "² − " + par(x), "Je remplace " + X + ". Si " + X + " est négatif : parenthèses."],
+                ["C = " + fmt(x * x) + " − " + par(x), "Le carré passe en premier."]];
+        if (x < 0) L.push(["C = " + fmt(x * x) + " + " + fmt(-x), "Soustraire, c'est ajouter l'opposé."]);
+        L.push(["C = <span class=\"r\">" + fmt(x * x - x) + "</span>", "Je calcule."]); return L; } },
+    { nom: "2" + X + "²", f: function (x) {
+        return [["D = 2" + X + "²", "L'expression."],
+                ["D = 2 × " + par(x) + "²", "Je remplace " + X + ". Je remets le × caché."],
+                ["D = 2 × " + fmt(x * x), "Le carré passe avant le ×."],
+                ["D = <span class=\"r\">" + fmt(2 * x * x) + "</span>", "Je multiplie."]]; } }
+  ];
+  var cur = 1, cb = [];
+  EXPR.forEach(function (e, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn num"; b.innerHTML = e.nom;
+    b.setAttribute("aria-pressed", String(i === cur));
+    b.addEventListener("click", function () { cur = i; cb.forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === i)); }); majL(); });
+    $("l-choix").appendChild(b); cb.push(b);
+  });
+  function majL() {
+    var x = entier("l-x", -9, 9);
+    if (isNaN(x)) return erreur("l-c", "l-r", "Choisis un nombre entier entre −9 et 9.");
+    ok("l-r"); rediger("l-c", EXPR[cur].f(x));
+  }
+  $("l-x").addEventListener("input", majL);
+  majL();
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>
