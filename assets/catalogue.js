@@ -874,7 +874,7 @@ window.SITE = {
       ],
       chapitres: [
         {
-          id: "5e-auto", num: null, titre: "Automatismes",
+          id: "5e-auto", liste: true, num: null, titre: "Automatismes",
           resume: "Pour se remettre en jambes et garder les réflexes de calcul.",
           ressources: [
             { id: "sprint-automatismes-5e", type: "jeu", titre: "Sprint des automatismes", resume: "Cinq épreuves chronométrées sur les automatismes de 6e.", ajout: "2026-09-16" },

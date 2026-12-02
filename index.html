@@ -195,6 +195,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .bandeau .eti{color:var(--c)}
 .bandeau .deco{position:absolute;right:-14px;bottom:-14px;width:130px;height:130px;opacity:.35;max-width:none}
 
+.sec-auto{display:flex;flex-direction:column;gap:12px}
+.sec-auto h2{margin:0}
+.sec-auto .doux{margin:-6px 0 0}
+.seance-auto{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--carte);border:2px solid var(--trait);text-decoration:none;color:var(--encre);transition:border-color .15s,transform .15s}
+.seance-auto:hover{border-color:var(--c);transform:translateY(-2px)}
+.seance-auto .num{width:44px;height:44px;border-radius:12px;font-size:1.3rem}
+.seance-auto .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.seance-auto .t{font-family:var(--f-titre);font-weight:800;font-size:1.05rem;line-height:1.15}
+.seance-auto .s{font-size:.85rem;color:var(--encre-2)}
+.seance-auto .fl{color:var(--c);flex:none;display:grid}
+.seance-auto .fl svg{width:20px;height:20px}
+.seance-auto .num{display:grid;place-items:center;flex:none}
+.seance-auto .num svg{width:24px;height:24px}
+.seance-auto .gain{font-size:.75rem;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.seance-auto.chrono{background:var(--soleil-clair);border-color:var(--soleil)}
 .chapitres{display:flex;flex-direction:column;gap:12px}
 .chap{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:var(--carte);border:2px solid var(--trait);transition:border-color .15s,transform .15s}
 .chap:hover:not([aria-disabled="true"]){border-color:var(--c);transform:translateY(-2px)}
@@ -894,10 +909,11 @@ function commencer(e,cible){
 
 /* ---------- L'onglet Ascension d'une classe, et le test d'un chapitre ---------- */
 function onglets(n,actif){
- const asc=AS.testables(n).length>0,lc=!!n.leconCommune,so=!!(n.soutien&&n.soutien.length),pj=!!(n.projets&&n.projets.length),on=k=>actif===k?' class="on" aria-current="page"':'';
- const nb=2+(asc?1:0)+(lc?1:0)+(so?1:0)+(pj?1:0);
+ const asc=AS.testables(n).length>0,lc=!!n.leconCommune,so=!!(n.soutien&&n.soutien.length),pj=!!(n.projets&&n.projets.length),au=n.chapitres.some(c=>c.liste),on=k=>actif===k?' class="on" aria-current="page"':'';
+ const nb=2+(au?1:0)+(asc?1:0)+(lc?1:0)+(so?1:0)+(pj?1:0);
  return `<nav class="onglets${nb===5?' cinq':nb===4?' quatre':nb===3?' trois':''} a-monte" aria-label="Sections de la classe">
   <a href="#${n.id}"${on('chap')}>${ICO.exos} Chapitres</a>
+  ${au?`<a href="#${n.id}/automatismes"${on('auto')}>${ICO.jeu} Automatismes</a>`:''}
   ${pj?`<a href="#${n.id}/projet"${on('projet')}>${ICO.projet} Projet</a>`:''}
   ${lc?`<a href="#${n.id}/lecon"${on('lecon')}>${ICO.lecon} Leçon</a>`:''}
   ${asc?`<a href="#${n.id}/ascension"${on('asc')}>${ICO.monte} Ascension</a>`:''}
@@ -1206,13 +1222,26 @@ function vueEnigme(e){
 function verrousApres(n,id){return (n.verrous||[]).filter(v=>v.apres===id).map(v=>`<div class="chap verrou a-monte"><span class="haut"><span class="num">${v.num??'★'}</span><span><span class="eti" style="color:var(--c)">${v.num?'Chapitre '+v.num:'Entraînement'}</span><br><span class="t">🔒 Pas encore vu en classe</span></span></span>
  <form onsubmit="return ouvrirVerrou(event)"><input type="password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="off"><button type="submit">Entrer</button></form><span class="err" aria-live="polite"></span></div>`).join('')}
 function ouvrirVerrou(e){e.preventDefault();const f=e.target;if(SITE_ouvrir(f.querySelector('input').value)){location.reload()}else{f.parentNode.querySelector('.err').textContent='Mot de passe incorrect.';f.querySelector('input').select()}return false}
+function sectionListe(c){
+ let k=0;
+ return `<section class="sec-auto a-monte" ${d(0,.2)}><h2>${esc(c.titre)}</h2>${c.resume?`<p class="doux">${esc(c.resume)}</p>`:''}
+  ${c.ressources.map(r=>{const ev=/^eval/.test(r.id);if(!ev)k++;
+   return `<a class="seance-auto${ev?' chrono':''}" href="${url(r)}"><span class="num">${ev?ICO.eval:k}</span><span class="tx">${estNeuf(r)?'<span class="gain">Nouveau</span>':''}<span class="t">${esc(r.titre)}</span>${r.resume?`<span class="s">${esc(r.resume)}</span>`:''}</span><span class="fl">${ICO.fleche}</span></a>`}).join('')}
+ </section>`}
+function vueAutomatismes(n){
+ ouvrir(`<div class="vue c-${n.couleur}">
+  <button class="retour a-haut" data-parent="#${n.id}">${ICO.gauche} ${esc(n.nom)}</button>
+  ${onglets(n,'auto')}
+  ${n.chapitres.filter(c=>c.liste).map(sectionListe).join('')}
+ </div>`,null,{pied:piedAscension(n.id)});
+}
 function niveau(n){
  ouvrir(`<div class="vue c-${n.couleur}">
   <button class="retour a-haut" data-parent="#">${ICO.gauche} Accueil</button>
   <section class="bandeau a-pop" ${d(0,.05)}><span class="gros">${esc(n.nom)}</span><span>${esc(n.accroche)}</span><canvas id="fractale" aria-hidden="true"></canvas><button class="rejouer" onclick="rejouerFn&&rejouerFn()">↻ Rejouer</button></section>
   ${onglets(n,'chap')}
   <div class="chapitres">
-   ${n.bientot&&!n.chapitres.length?`<div class="enigme a-monte"><p class="q">Les chapitres de ${esc(n.nom)} arrivent bientôt.</p><p class="doux">Les pages seront mises en ligne au fil du temps.</p></div>`:''}${verrousApres(n,null)}${n.chapitres.map((c,i)=>{const ns=(c.seances||[]).length,nj=nbJeux(c),le=c.ressources.some(r=>r.type==='lecon');
+   ${n.bientot&&!n.chapitres.length||!n.chapitres.some(c=>!c.liste)?`<div class="enigme a-monte"><p class="q">Les chapitres de ${esc(n.nom)} arrivent bientôt.</p><p class="doux">Les pages seront mises en ligne au fil du temps.</p></div>`:''}${verrousApres(n,null)}${n.chapitres.map((c,i)=>{if(c.liste)return '';const ns=(c.seances||[]).length,nj=nbJeux(c),le=c.ressources.some(r=>r.type==='lecon');
     const dedans=`<span class="haut">${window.ILLU&&ILLU[c.id]?`<span class="vig">${ILLU[c.id]}</span>`:`<span class="num">${c.num??'★'}</span>`}<span><span class="eti" style="color:var(--c)">${c.num?'Chapitre '+c.num:'Entraînement'}</span><br><span class="t">${esc(c.titre)}</span></span></span>
      ${c.bientot?'<span class="s">Bientôt en ligne</span>':`<span class="puces">${le?`<span class="puce">${ICO.lecon} Leçon</span>`:''}${ns?`<span class="puce">${ICO.exos} ${ns} séance${ns>1?'s':''}</span>`:''}${nj?`<span class="puce jeu">${ICO.jeu} ${nj} mini-jeu${nj>1?'x':''}</span>`:''}</span>`}`;
     return (c.bientot?`<div class="chap a-monte" ${d(i,.2,.07)} aria-disabled="true">${dedans}</div>`:`<a class="chap a-monte" ${d(i,.2,.07)} href="#${c.id}">${dedans}</a>`)+verrousApres(n,c.id)}).join('')}
@@ -1269,6 +1298,7 @@ function router(){
   else{vueAscension(t.n);document.title='Ascension · '+t.n.nom+' — '+S.titre}
  }
  else if(t&&!t.c&&b==='lecon'&&t.n.leconCommune){vueLecon(t.n);document.title='Leçon · '+t.n.nom+' — '+S.titre}
+ else if(t&&!t.c&&b==='automatismes'&&t.n.chapitres.some(c=>c.liste)){vueAutomatismes(t.n);document.title='Automatismes · '+t.n.nom+' — '+S.titre}
  else if(t&&!t.c&&b==='evaluations'){vueEvaluations(t.n);document.title='Évaluations · '+t.n.nom+' — '+S.titre}
  else if(t&&!t.c&&b==='projet'&&(t.n.projets||[]).length){vueProjet(t.n);document.title='Projet · '+t.n.nom+' — '+S.titre}
  else if(t&&!t.c&&b==='soutien'&&(t.n.soutien||[]).length){vueSoutien(t.n);document.title='Soutien · '+t.n.nom+' — '+S.titre}
