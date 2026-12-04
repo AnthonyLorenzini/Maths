@@ -343,7 +343,7 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 
   <section class="ex" id="ex1">
     <div class="ex-h"><h2>Exercice 1 <small>passer par 1</small></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Les deux <span class="gl" data-t="grandeur">grandeurs</span> sont <span class="gl" data-t="proportionnalite">proportionnelles</span>. Avec la calculatrice :<br>① complète la colonne « 1 » ; ② sers-t'en pour compléter la dernière colonne.</p>
+    <p class="consigne">Les deux <span class="gl" data-t="grandeur">grandeurs</span> sont <span class="gl" data-t="proportionnalite">proportionnelles</span>. Avec la calculatrice :<br>① complète la colonne « 1 » ; ② sers-t'en pour compléter toutes les autres colonnes (les deux dernières n'ont pas de flèche : à toi de trouver le calcul).</p>
     <div id="t1" class="pane"></div>
   </section>
 
@@ -377,6 +377,7 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
       <li>Une imprimante imprime 12 pages en 3 minutes. Combien de pages imprime-t-elle en 20 minutes ?<span class="sol s">La durée (en min) et le nombre de pages. Chemin malin, le coefficient : 12 ÷ 3 = 4, elle imprime 4 pages par minute. 20 × 4 = 80. Elle imprime 80 pages.<span class="autre">Autre chemin : 20 = 3 × 6 + 2… beaucoup plus long !</span></span></li>
       <li>7 places de concert coûtent 98 €. Combien coûtent 11 places ?<span class="sol s">Le nombre de places et le prix (en €). Chemin malin, le retour à l'unité : 1 place coûte 98 ÷ 7 = 14 € (c'est le coefficient), donc 11 places coûtent 14 × 11 = 154 €.</span></li>
       <li>Un robinet remplit 8 seaux en 6 minutes. Combien de seaux remplit-il en 9 minutes ?<span class="sol s">La durée (en min) et le nombre de seaux. Chemin malin, les flèches : 3 = 6 ÷ 2 donc 8 ÷ 2 = 4 seaux en 3 min ; 9 = 6 + 3 donc 8 + 4 = 12. Il remplit 12 seaux.<span class="autre">Autre chemin : en 1 min, 8 ÷ 6 = 1,333… seau. Ça ne tombe pas juste : ici, le retour à l'unité n'est pas le bon choix.</span></span></li>
+      <li><b>Défi.</b> 6 cahiers coûtent 7,50 €. Tom a 22 €. Combien de cahiers peut-il acheter au maximum ? Combien d'argent lui restera-t-il ?<span class="sol s">Le nombre de cahiers et le prix (en €). Retour à l'unité : 1 cahier coûte 7,50 ÷ 6 = 1,25 €. Avec 22 €, on cherche combien de fois 1,25 € : 22 ÷ 1,25 = 17,6. On ne peut pas acheter 17,6 cahiers : Tom peut en acheter 17 au maximum. Ils coûtent 1,25 × 17 = 21,25 €, il lui restera 22 − 21,25 = 0,75 €.<span class="autre">Vérification : 18 cahiers coûteraient 1,25 × 18 = 22,50 €, c'est trop.</span></span></li>
     </ol>
   </section>
 
@@ -590,15 +591,15 @@ function tables(id,L){
 }
 const q=v=>({v,q:1});
 tables('#t1',[
-  {n:'A',L1:'Nombre|de cahiers',L2:'Prix|(en €)',eu:1,h:[4,1,7],b:[6,q(1.5),q(10.5)],
+  {n:'A',L1:'Nombre|de cahiers',L2:'Prix|(en €)',eu:1,h:[4,1,7,10,3],b:[6,q(1.5),q(10.5),q(15),q(4.5)],
    fl:[{f:0,t:1,lab:'÷ 4',q:1},{f:1,t:2,lab:'× 7',q:1}],
-   why:'1 = 4 ÷ 4, donc 6 ÷ 4 = 1,50 € ; 7 = 1 × 7, donc 1,50 × 7 = 10,50 €. Le coefficient est 1,50.'},
-  {n:'B',L1:'Durée|(en h)',L2:'Distance|(en km)',h:[3,1,7],b:[135,q(45),q(315)],
+   why:'1 = 4 ÷ 4, donc 6 ÷ 4 = 1,50 €. Puis 1,50 × 7 = 10,50 € ; 1,50 × 10 = 15 € ; 1,50 × 3 = 4,50 €. Le coefficient est 1,50.'},
+  {n:'B',L1:'Durée|(en h)',L2:'Distance|(en km)',h:[3,1,7,2,5],b:[135,q(45),q(315),q(90),q(225)],
    fl:[{f:0,t:1,lab:'÷ 3',q:1},{f:1,t:2,lab:'× 7',q:1}],
-   why:'135 ÷ 3 = 45 km en 1 h ; 45 × 7 = 315 km en 7 h. Le coefficient est 45.'},
-  {n:'C',L1:'Nombre|de places',L2:'Prix|(en €)',eu:1,h:[6,1,11],b:[45,q(7.5),q(82.5)],
+   why:'135 ÷ 3 = 45 km en 1 h. Puis 45 × 7 = 315 km ; 45 × 2 = 90 km ; 45 × 5 = 225 km. Le coefficient est 45.'},
+  {n:'C',L1:'Nombre|de places',L2:'Prix|(en €)',eu:1,h:[6,1,11,4,9],b:[45,q(7.5),q(82.5),q(30),q(67.5)],
    fl:[{f:0,t:1,lab:'÷ 6',q:1},{f:1,t:2,lab:'× 11',q:1}],
-   why:'45 ÷ 6 = 7,50 € la place ; 7,50 × 11 = 82,50 € pour 11 places. Le coefficient est 7,50.'}
+   why:'45 ÷ 6 = 7,50 € la place. Puis 7,50 × 11 = 82,50 € ; 7,50 × 4 = 30 € ; 7,50 × 9 = 67,50 €. Le coefficient est 7,50.'}
 ]);
 tables('#t5',[
   {n:'',L1:'Prix|(en €)',L2:'Masse de cerises|(en kg)',h:[10,1,25],b:[4,q(.4),q(10)],

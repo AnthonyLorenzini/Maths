@@ -711,9 +711,9 @@ window.SITE = {
               titre: "Le retour à l'unité", duree: "50 min",
               contenu: [
                 "13 kg de pommes de terre (12 min, projeté, pas à pas) : un sac de 5 kg coûte 7 €. D'abord les deux grandeurs, puis les flèches de la séance 3 (10 kg, 15 kg) ne mènent pas à 13. On passe par 1 kg : 7 ÷ 5 = 1,40 €, puis 1,40 × 13 = 18,20 €. Puis on remarque que 1,40, le prix pour 1 kg, c'est le nombre magique (bas ÷ haut) : toutes les colonnes ont la même machine « × 1,40 ». Le mot des mathématiciens et le lien à retenir : la valeur pour 1 est le coefficient, faire le retour à l'unité, c'est calculer le coefficient.",
-                "Exercice 1 (8 min, cahier, calculatrice) : trois tableaux avec une colonne « 1 » (cahiers, distance en voiture, places) ; trouver les flèches ÷ puis ×, compléter.",
+                "Exercice 1 (8 min, cahier, calculatrice) : trois tableaux avec une colonne « 1 » (cahiers, distance en voiture, places) ; trouver les flèches ÷ puis ×, puis se servir de la valeur pour 1 pour deux colonnes de plus, sans flèche donnée.",
                 "Trois chemins, une réponse (6 min, projeté, pas à pas) : 8 croissants coûtent 6 €, combien pour 12 ? Les flèches (÷ 2 puis +), le coefficient (6 ÷ 8 = 0,75) et le retour à l'unité donnent tous 9 € ; le prix d'un croissant, c'est le nombre magique. On choisit le chemin le plus simple.",
-                "Exercice 2 (12 min, cahier, calculatrice) : choisis ton chemin, cinq problèmes (crêpes, baguettes, imprimante, places de concert, robinet), où chaque chemin a sa place.",
+                "Exercice 2 (12 min, cahier, calculatrice) : choisis ton chemin, cinq problèmes (crêpes, baguettes, imprimante, places de concert, robinet), où chaque chemin a sa place, puis un problème défi (le plus de cahiers possible avec 22 € et l'argent qui reste).",
                 "Mini-jeu seul « Le meilleur prix » (10 min, cahier, calculatrice) : huit manches au supermarché, deux lots du même produit ; chacun calcule le prix pour 1 et écrit A, B ou « même prix », puis on vérifie (1 point par bonne réponse). Pièges : le gros lot pas toujours moins cher, deux lots au même prix, 500 g contre 1 kg. Pour les rapides : qui a raison ? (Sam, Nora et Léo) et un défi où l'unité est 1 €."
               ],
               ressources: ["6e-ch7-s4"],
