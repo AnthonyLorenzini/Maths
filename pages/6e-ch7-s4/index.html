@@ -279,6 +279,16 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 </style>
 <style>
 /* ---- séance 4 : retour à l'unité, choix du chemin, le meilleur prix ---- */
+/* le lien unité = coefficient */
+.kt td{font-size:1.55rem;padding:10px 24px}.kt th{font-size:1.1rem}
+.kt .kk{font-size:1.2rem}
+.kt td.c1{background:var(--fill)}
+.kt td.mg{background:var(--fill);box-shadow:inset 0 0 0 4px var(--ko)}
+.lien{margin:0;padding:12px 16px;border:3px solid var(--ko);border-radius:10px;background:var(--paper);max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.lien .titre{font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--ko)}
+.lien p{margin:0}
+.lien .egal3{font:700 clamp(1rem,3.6vw,1.35rem) var(--f-num);text-align:center;padding:6px;background:var(--fill-2);border-radius:8px}
+.fig .magie{margin:6px 0 2px;font:700 1.05rem var(--f-text);color:var(--ko)}
 .autre{display:block;color:var(--muted);font-weight:500;margin-top:2px}
 /* mini-jeu */
 .jeu-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
@@ -323,6 +333,12 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
       <p>Passer par la colonne « <b>1</b> » (le prix d'<b>un</b> kilo, d'<b>un</b> objet…), c'est le <b><span class="gl" data-t="retour-unite">retour à l'unité</span></b>.</p>
       <p>① Je <b>divise</b> pour trouver la valeur pour 1. ② Je <b>multiplie</b> pour trouver la valeur qu'on me demande.</p>
     </div>
+    <div class="lien">
+      <p class="titre">Le lien à retenir</p>
+      <p>La valeur pour <b>1</b> est toujours égale au <b><span class="gl" data-t="coefficient">coefficient de proportionnalité</span></b> (le nombre magique).</p>
+      <p class="egal3">prix de 1 kg = 7 ÷ 5 = 1,40 = nombre magique</p>
+      <p>Faire le retour à l'unité, c'est donc <b>calculer le coefficient</b>, en l'écrivant dans une colonne « 1 ».</p>
+    </div>
   </section>
 
   <section class="ex" id="ex1">
@@ -347,7 +363,7 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
       <p>Pour compléter un tableau de <span class="gl" data-t="proportionnalite">proportionnalité</span>, il y a <b>plusieurs chemins</b>, et ils donnent tous <b>la même réponse</b>. Je choisis le plus simple :</p>
       <p>• le nombre se trouve avec un <b>× ou un ÷ facile</b>, ou en <b>additionnant</b> deux colonnes → les <b>flèches</b> ;</p>
       <p>• le <b>nombre magique</b> tombe juste → le <b><span class="gl" data-t="coefficient">coefficient</span></b> ;</p>
-      <p>• rien de simple (13, 7, 11…) → le <b>retour à l'unité</b> : je divise pour trouver la valeur pour 1, puis je multiplie.</p>
+      <p>• rien de simple (13, 7, 11…) → le <b>retour à l'unité</b> (c'est le même calcul que le coefficient, écrit avec une colonne « 1 ») : je divise pour trouver la valeur pour 1, puis je multiplie.</p>
     </div>
   </section>
 
@@ -357,9 +373,9 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
     <p class="consigne">Avec la calculatrice, pour chaque problème :<br>① écris les deux grandeurs ; ② choisis ton chemin (flèches, coefficient ou retour à l'unité) ; ③ calcule et écris une phrase réponse.</p>
     <ol class="qs" type="a">
       <li>Pour 10 crêpes, il faut 200 g de farine. Combien de farine faut-il pour 30 crêpes ?<span class="sol s">Le nombre de crêpes et la masse de farine (en g). Chemin malin, les flèches : 30 = 10 × 3, donc 200 × 3 = 600. Il faut 600 g de farine.</span></li>
-      <li>3 baguettes coûtent 3,60 €. Combien coûtent 5 baguettes ?<span class="sol s">Le nombre de baguettes et le prix (en €). Chemin malin, le retour à l'unité : 1 baguette coûte 3,60 ÷ 3 = 1,20 €, donc 5 baguettes coûtent 1,20 × 5 = 6 €.</span></li>
+      <li>3 baguettes coûtent 3,60 €. Combien coûtent 5 baguettes ?<span class="sol s">Le nombre de baguettes et le prix (en €). Chemin malin, le retour à l'unité : 1 baguette coûte 3,60 ÷ 3 = 1,20 € (c'est le coefficient), donc 5 baguettes coûtent 1,20 × 5 = 6 €.</span></li>
       <li>Une imprimante imprime 12 pages en 3 minutes. Combien de pages imprime-t-elle en 20 minutes ?<span class="sol s">La durée (en min) et le nombre de pages. Chemin malin, le coefficient : 12 ÷ 3 = 4, elle imprime 4 pages par minute. 20 × 4 = 80. Elle imprime 80 pages.<span class="autre">Autre chemin : 20 = 3 × 6 + 2… beaucoup plus long !</span></span></li>
-      <li>7 places de concert coûtent 98 €. Combien coûtent 11 places ?<span class="sol s">Le nombre de places et le prix (en €). Chemin malin, le retour à l'unité : 1 place coûte 98 ÷ 7 = 14 €, donc 11 places coûtent 14 × 11 = 154 €.</span></li>
+      <li>7 places de concert coûtent 98 €. Combien coûtent 11 places ?<span class="sol s">Le nombre de places et le prix (en €). Chemin malin, le retour à l'unité : 1 place coûte 98 ÷ 7 = 14 € (c'est le coefficient), donc 11 places coûtent 14 × 11 = 154 €.</span></li>
       <li>Un robinet remplit 8 seaux en 6 minutes. Combien de seaux remplit-il en 9 minutes ?<span class="sol s">La durée (en min) et le nombre de seaux. Chemin malin, les flèches : 3 = 6 ÷ 2 donc 8 ÷ 2 = 4 seaux en 3 min ; 9 = 6 + 3 donc 8 + 4 = 12. Il remplit 12 seaux.<span class="autre">Autre chemin : en 1 min, 8 ÷ 6 = 1,333… seau. Ça ne tombe pas juste : ici, le retour à l'unité n'est pas le bon choix.</span></span></li>
     </ol>
   </section>
@@ -527,6 +543,15 @@ function figSac(hl){
   return `<svg viewBox="0 0 600 230" role="img" aria-label="un sac de 5 kg de pommes de terre à 7 €">${s}</svg>`;
 }
 
+/* ---------- le tableau avec le nombre magique de haut en bas ---------- */
+function tabK(n){
+  const C=[[5,'7'],[1,'1,40'],[13,'18,20']];
+  const td=(v,i,b)=>`<td class="${i===1?(b&&n>1?'mg':'c1'):''}">${v}</td>`;
+  return `<table class="tb pt kt"><tr><th>Masse (en kg)</th>${C.map((c,i)=>td(c[0],i)).join('')}</tr>`+
+    `<tr class="k"><th></th>${C.map((c,i)=>`<td>${n>1||i===1?'<span class="kk same">× 1,40</span>':''}</td>`).join('')}</tr>`+
+    `<tr><th>Prix (en €)</th>${C.map((c,i)=>td(c[1],i,1)).join('')}</tr></table>`+
+    (n>1?'<p class="magie">La case entourée : le prix pour 1 kg = le nombre magique.</p>':'');
+}
 /* ---------- activité 1 : 13 kg ---------- */
 const P={L1:'Masse|(en kg)',L2:'Prix|(en €)',ref:0,eu:1};
 const tp=o=>()=>fleche({...P,...o});
@@ -538,7 +563,10 @@ stepper($('#act1'),[
   {fig:tp({h:[5,1,13],b:[7,'?','?'],fl:[{f:0,t:1,lab:'÷ 5'}]}),q:'Idée : cherchons d\'abord le prix d\'<b>un seul kilo</b>. Pour passer de 5 kg à 1 kg, je divise par 5. Combien coûte 1 kg ?',btn:'Voir la réponse'},
   {fig:tp({h:[5,1,13],b:[7,{v:1.4,n:1},'?'],fl:[{f:0,t:1,lab:'÷ 5'}]}),q:'7 ÷ 5 = <b>1,40 €</b>. Un kilo coûte 1,40 €. Et maintenant, 13 kg ?',btn:'Voir la réponse'},
   {fig:tp({h:[5,1,13],b:[7,1.4,{v:18.2,n:1}],fl:[{f:0,t:1,lab:'÷ 5'},{f:1,t:2,lab:'× 13'}],ref:1}),q:'13 kg, c\'est 13 fois 1 kg : 1,40 × 13 = <b>18,20 €</b>. Le cuisinier paiera 18,20 €.',
-   v:'Je suis passé par 1 kg : d\'abord je divise, puis je multiplie.'}
+   v:'Je suis passé par 1 kg : d\'abord je divise, puis je multiplie.',btn:'Regarde bien 1,40…'},
+  {fig:()=>tabK(1),q:'Regarde la colonne « 1 » de <b>haut en bas</b> : 1 kg → 1,40 €. Pour passer de 1 à 1,40, on fait <b>× 1,40</b>.',btn:'Et les autres colonnes ?'},
+  {fig:()=>tabK(3),q:'5 × 1,40 = 7 et 13 × 1,40 = 18,20 : <b>toutes</b> les colonnes ont la même machine « × 1,40 ». C\'est le nombre magique de la séance 2 : bas ÷ haut = 7 ÷ 5 = <b>1,40</b>.',
+   v:'Le prix pour 1 kg, c\'est le nombre magique ! Faire le retour à l\'unité, c\'est calculer le coefficient de proportionnalité.'}
 ],()=>{$('#mot').hidden=false;});
 
 /* ---------- activité 2 : trois chemins ---------- */
@@ -548,8 +576,8 @@ stepper($('#act2'),[
   {fig:tc({h:[8,12],b:[6,'?']}),q:'À la boulangerie, <b>8 croissants</b> coûtent <b>6 €</b>. Combien coûtent <b>12 croissants</b> ? Trois élèves trouvent trois chemins différents.',btn:'Chemin 1'},
   {fig:tc({h:[8,4,12],b:[6,{v:3,n:1},{v:9,n:1}],fl:[{f:0,t:1,lab:'÷ 2'}],ad:[{a:0,b:1,t:2,lab:'+'}]}),q:'<b>Chemin 1, les flèches.</b> 4 = 8 ÷ 2, donc 6 ÷ 2 = 3 €. Puis 12 = 8 + 4, donc 6 + 3 = <b>9 €</b>.',btn:'Chemin 2'},
   {fig:()=>machine({a:'12',b:'9 €',lab:'× 0,75',ls:26,na:'Nombre de croissants',nb:'Prix'}),q:'<b>Chemin 2, le coefficient.</b> Le nombre magique : 6 ÷ 8 = 0,75. Puis 12 × 0,75 = <b>9 €</b>.',btn:'Chemin 3'},
-  {fig:tc({h:[8,1,12],b:[6,{v:.75,n:1},{v:9,n:1}],fl:[{f:0,t:1,lab:'÷ 8'},{f:1,t:2,lab:'× 12'}]}),q:'<b>Chemin 3, le retour à l\'unité.</b> 1 croissant coûte 6 ÷ 8 = 0,75 €. Puis 0,75 × 12 = <b>9 €</b>.',btn:'Alors, qui a raison ?'},
-  {fig:tc({h:[8,1,12],b:[6,.75,9],ref:1}),q:'Les trois ! Et regarde bien : le prix d\'<b>un</b> croissant, 0,75 €, c\'est exactement le <b>nombre magique</b>.',
+  {fig:tc({h:[8,1,12],b:[6,{v:.75,n:1},{v:9,n:1}],fl:[{f:0,t:1,lab:'÷ 8'},{f:1,t:2,lab:'× 12'}]}),q:'<b>Chemin 3, le retour à l\'unité.</b> 1 croissant coûte 6 ÷ 8 = 0,75 €. Puis 0,75 × 12 = <b>9 €</b>. Tiens, 0,75… comme au chemin 2 !',btn:'Alors, qui a raison ?'},
+  {fig:tc({h:[8,1,12],b:[6,.75,9],ref:1}),q:'Les trois ! Ce n\'est pas un hasard : comme pour les pommes de terre, le prix d\'<b>un</b> croissant, 0,75 €, c\'est le <b>nombre magique</b>. Les chemins 2 et 3 font le même calcul.',
    v:'Trois chemins, la même réponse : 9 €. Tous sont justes, je choisis le plus simple.'}
 ],()=>{$('#retenir').hidden=false;});
 
@@ -564,18 +592,18 @@ const q=v=>({v,q:1});
 tables('#t1',[
   {n:'A',L1:'Nombre|de cahiers',L2:'Prix|(en €)',eu:1,h:[4,1,7],b:[6,q(1.5),q(10.5)],
    fl:[{f:0,t:1,lab:'÷ 4',q:1},{f:1,t:2,lab:'× 7',q:1}],
-   why:'1 = 4 ÷ 4, donc 6 ÷ 4 = 1,50 € ; 7 = 1 × 7, donc 1,50 × 7 = 10,50 €.'},
+   why:'1 = 4 ÷ 4, donc 6 ÷ 4 = 1,50 € ; 7 = 1 × 7, donc 1,50 × 7 = 10,50 €. Le coefficient est 1,50.'},
   {n:'B',L1:'Durée|(en h)',L2:'Distance|(en km)',h:[3,1,7],b:[135,q(45),q(315)],
    fl:[{f:0,t:1,lab:'÷ 3',q:1},{f:1,t:2,lab:'× 7',q:1}],
-   why:'135 ÷ 3 = 45 km en 1 h ; 45 × 7 = 315 km en 7 h.'},
+   why:'135 ÷ 3 = 45 km en 1 h ; 45 × 7 = 315 km en 7 h. Le coefficient est 45.'},
   {n:'C',L1:'Nombre|de places',L2:'Prix|(en €)',eu:1,h:[6,1,11],b:[45,q(7.5),q(82.5)],
    fl:[{f:0,t:1,lab:'÷ 6',q:1},{f:1,t:2,lab:'× 11',q:1}],
-   why:'45 ÷ 6 = 7,50 € la place ; 7,50 × 11 = 82,50 € pour 11 places.'}
+   why:'45 ÷ 6 = 7,50 € la place ; 7,50 × 11 = 82,50 € pour 11 places. Le coefficient est 7,50.'}
 ]);
 tables('#t5',[
   {n:'',L1:'Prix|(en €)',L2:'Masse de cerises|(en kg)',h:[10,1,25],b:[4,q(.4),q(10)],
    fl:[{f:0,t:1,lab:'÷ 10',sol:1},{f:1,t:2,lab:'× 25',sol:1}],
-   why:'① 4 ÷ 10 = 0,4 kg avec 1 €. ② 0,4 × 25 = 10 kg avec 25 €. ③ Autre chemin : 5 € = 10 € ÷ 2, donc 4 ÷ 2 = 2 kg ; 25 € = 10 € × 2 + 5 €, donc 4 × 2 + 2 = 10 kg.'}
+   why:'① 4 ÷ 10 = 0,4 kg avec 1 € : le coefficient est 0,4. ② 0,4 × 25 = 10 kg avec 25 €. ③ Autre chemin : 5 € = 10 € ÷ 2, donc 4 ÷ 2 = 2 kg ; 25 € = 10 € × 2 + 5 €, donc 4 × 2 + 2 = 10 kg.'}
 ]);
 
 /* ---------- mini-jeu : le meilleur prix ---------- */
