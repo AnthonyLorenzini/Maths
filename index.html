@@ -983,9 +983,15 @@ const PHOTOS=[
  ()=>`<svg viewBox="0 0 120 90"><g fill="none" stroke="#e9dcc3" stroke-width="2.2" stroke-linejoin="round"><path d="M45 80V54h26v26ZM45 54l8-7h26l-8 7M79 47v26l-8 7"/><path d="M45 54l13-14 13 14"/><path d="M58 40l-8-9 11-11 8 9"/></g><path d="M52 54a7 7 0 0 1 2-6" fill="none" stroke="#ffd60a" stroke-width="2"/><text x="92" y="30" fill="#ffd60a" font-size="10" font-family="Special Elite,monospace">cos</text></svg>`,
  ()=>`<svg viewBox="0 0 120 90"><path d="M60 0 30 90h60Z" fill="#ffd60a" opacity=".14"/><rect x="40" y="70" width="40" height="12" fill="#e9dcc3"/><g fill="#e9dcc3"><rect x="52" y="54" width="16" height="16"/><rect x="42" y="40" width="12" height="12" transform="rotate(-45 48 46)"/><rect x="66" y="40" width="12" height="12" transform="rotate(45 72 46)"/><rect x="38" y="28" width="8" height="8"/><rect x="74" y="28" width="8" height="8"/></g></svg>`
 ];
+/* photos propres à un projet (clé  photos  du projet dans le catalogue) */
+const PHOTOS_PROJET={
+ can:[
+  ()=>`<svg viewBox="0 0 120 90"><g fill="none" stroke="#e9dcc3" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="50" r="28"/><path d="M60 22v-8M53 12h14M83 27l5-5"/></g><path d="M60 50V31" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/><path d="M60 50 75 59" stroke="#e9dcc3" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="50" r="3" fill="#ffd60a"/><g fill="#e9dcc3" font-family="Special Elite,monospace" font-size="9"><text x="56" y="44">30</text></g><text x="94" y="80" fill="#ffd60a" font-size="13" font-family="Special Elite,monospace">9'</text></svg>`
+ ]
+};
 function vueProjet(n){
  const ROT=[-3,2.2,-1.6,2.6,-2.2,1.6];
- const piece=(s,i)=>{const ok=s.id&&!s.bientot,ph=(PHOTOS[i]||PHOTOS[0])();
+ const piece=(s,i,P)=>{const ok=s.id&&!s.bientot,L=(P&&PHOTOS_PROJET[P.photos])||PHOTOS,ph=(L[i]||L[0])();
   const dedans=`<span class="img">${ph}${ok?'':'<span class="ruban">SCELLÉ · NE PAS OUVRIR · SCELLÉ · NE PAS OUVRIR</span>'}</span>
    <span class="no">PIÈCE N° ${i+1}${s.duree?' · '+esc(s.duree):''}</span><span class="leg">${esc(s.titre)}</span>${s.notion?`<span class="notion">${esc(s.notion)}</span>`:''}${ok?`<span class="enq-tampon">${estNeuf(s)?'NOUVEAU':'OUVERT'}</span>`:''}`;
   return `<li class="enq-piece"><span class="enq-pin"></span>${ok?`<a class="enq-photo" href="${url(s)}" style="transform:rotate(${ROT[i%6]}deg)" aria-label="Séance ${i+1} : ${esc(s.titre)}">${dedans}</a>${s.fiche?`<a class="enq-fiche" href="${esc(s.fiche)}" target="_blank" rel="noopener">${ICO.imprimer} ${esc(s.ficheTxt||'Feuille à imprimer')}</a>`:''}`
@@ -994,9 +1000,9 @@ function vueProjet(n){
   <button class="retour a-haut" data-parent="#${n.id}">${ICO.gauche} ${esc(n.nom)}</button>
   ${onglets(n,'projet')}
   ${n.projets.map(P=>`<section class="enq a-monte" ${d(0,.12)} aria-label="Tableau du projet">
-    <h2 class="enq-titre">${esc(P.etiquette||'Projet')}<b>Affaire : ${esc(P.titre)}</b></h2>
+    <h2 class="enq-titre">${esc(P.etiquette||'Projet')}<b>${esc(P.prefixe??'Affaire : ')}${esc(P.titre)}</b></h2>
     <div style="position:relative"><svg class="enq-fil" aria-hidden="true"></svg>
-    <ol class="enq-grille">${(P.seances||[]).map(piece).join('')}</ol></div>
+    <ol class="enq-grille">${(P.seances||[]).map((x,i)=>piece(x,i,P)).join('')}</ol></div>
     ${(P.blocs||[]).length?`<div class="enq-notes">${P.blocs.map(b=>`<div class="enq-note"><span class="enq-pin"></span><h3>${esc(b.titre)}</h3><ul>${b.items.map(t=>`<li>${gras(t)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
    </section>`).join('')}
  </div>`,filRouge,{pied:piedAscension(n.id)});

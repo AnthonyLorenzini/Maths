@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>La course aux nombres — Séance 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<style>
+/* ---- Projet 6e « Course aux nombres », séance 1 : devenir concepteurs ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.obj{margin:0;max-width:75ch;color:var(--muted);font-size:.95rem}
+.obj b{color:var(--ink)}
+.consigne{margin:0;max-width:75ch;font-size:1.05rem}
+.duree{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--fill-2);color:var(--amber-ink);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.rapide{font:600 .8rem var(--f-text);background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-right:.4em}
+.mission{margin:0;padding:14px 18px;background:var(--panel);border:2px solid var(--ink);border-left:8px solid var(--amber);border-radius:8px;max-width:80ch;font-size:1.05rem}
+.mission b{color:var(--amber-ink)}
+
+/* chronomètre */
+.chrono{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;align-self:flex-start}
+.chrono .t{font:700 clamp(2.2rem,8vw,3.2rem)/1 var(--f-num);min-width:4.6ch;text-align:center;color:var(--ink)}
+.chrono.run .t{color:var(--blue)}
+.chrono.fin .t{color:var(--ko);animation:clign 1s 3}
+.chrono .etat{font-weight:700;margin:0;min-width:10ch}
+.chrono.fin .etat{color:var(--ko)}
+@keyframes clign{50%{opacity:.2}}
+.phases{display:flex;flex-wrap:wrap;gap:8px}
+.phases .btn[aria-pressed="true"]{background:var(--fill-2);border-color:var(--amber)}
+
+/* étape 1 : la mini-course */
+/* 30 questions sur un seul écran, lues colonne par colonne comme une feuille de course */
+.course{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:6px 10px;position:relative}
+@media (max-width:820px){.course{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+.qc{margin:0;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:4px 10px 4px 42px;position:relative;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qc .n{position:absolute;left:6px;top:50%;translate:0 -50%;width:27px;height:27px;border:2px solid var(--ink);border-radius:50%;background:var(--fill-2);display:flex;align-items:center;justify-content:center;font:700 .82rem var(--f-num)}
+.qc .e{font-size:1rem;font-weight:500;line-height:1.3}
+.qc svg{display:inline-block;width:78px;height:auto;vertical-align:middle}
+.qc .r{display:none;flex:none;font:700 1rem var(--f-num);color:var(--ok);white-space:nowrap}
+.ex.show .qc .r{display:block}
+.zone-c{grid-column:auto}
+#etape1:fullscreen{background:var(--bg);padding:16px 24px;overflow:auto}
+#etape1:fullscreen .ex-h,#etape1:fullscreen .obj,#etape1:fullscreen .consigne{display:none}
+#etape1:fullscreen .qc .e{font-size:1.15rem}
+.ex.show .qc{border-color:var(--ok)}
+.voile{position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(45deg,var(--fill-2) 0 14px,var(--panel) 14px 28px);border:2px dashed var(--amber-ink);display:flex;align-items:center;justify-content:center;text-align:center;font:800 clamp(1.3rem,4vw,1.9rem) var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-ink);padding:16px}
+#etape1.go .voile,#etape1.show .voile{display:none}
+.score{margin:0;max-width:75ch;display:none}
+.ex.show .score{display:block}
+
+/* étape 2 : le jury */
+.jury{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.jc{margin:0;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.jc .aut{font:700 .85rem var(--f-text);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.jc .qq{font-size:1.12rem;font-weight:600;margin:0}
+.jc .rp{margin:0;font-size:.95rem;color:var(--muted)}
+.jc .rp b{font-family:var(--f-num);color:var(--ink)}
+.jc .btn{align-self:flex-start}
+.jc .vd{display:none;flex-direction:column;gap:6px;border-top:2px dashed var(--line);padding-top:8px}
+.jc.vu .vd{display:flex}
+.jc.vu .btn{display:none}
+.tampon{align-self:flex-start;font:800 1.25rem var(--f-title);letter-spacing:.08em;text-transform:uppercase;border:3px solid currentColor;border-radius:6px;padding:2px 10px;rotate:-4deg;animation:tamp .35s both}
+@keyframes tamp{from{scale:1.8;opacity:0}}
+.jc.oui{border-color:var(--ok)}.jc.oui .tampon{color:var(--ok)}
+.jc.non{border-color:var(--ko)}.jc.non .tampon{color:var(--ko)}
+.vd p{margin:0}
+.vd .rg{font-weight:700}
+.vd .rep{background:var(--ok-bg);color:var(--ok);border-radius:6px;padding:4px 8px;font-weight:600}
+.regles{margin:0;padding:12px 18px 12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:80ch;display:flex;flex-direction:column;gap:8px}
+.regles h3{margin:0;font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.04em}
+.regles ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.regles li{display:flex;gap:10px;align-items:baseline;font-size:1.05rem}
+.regles li .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 .9rem var(--f-num);translate:0 4px}
+
+/* étape 3 : le plan de course */
+.piste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.piste{grid-template-columns:minmax(0,1fr)}}
+.zone{border:2px solid var(--zc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.zone .zh{background:var(--zb);color:var(--zc);padding:6px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.zone .zh b{font:800 1.25rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
+.zone .zh span{font-weight:600;font-size:.9rem}
+.z1{--zc:var(--teal);--zb:var(--teal-bg)}.z2{--zc:var(--amber-ink);--zb:var(--fill-2)}.z3{--zc:var(--magenta);--zb:var(--magenta-bg)}
+.zone .cs{display:flex;flex-direction:column;gap:6px;padding:8px}
+.case{display:flex;align-items:center;gap:10px;text-align:left;font:500 1rem var(--f-text);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;min-height:38px;width:100%}
+.case:hover{border-color:var(--zc)}
+.case[aria-pressed="true"]{border-color:var(--zc);background:var(--zb)}
+.case .cn{flex:none;font:700 1.15rem var(--f-num);width:2ch;text-align:right;color:var(--zc)}
+.case .th{flex:1;min-width:0}
+.mb{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 1.05rem var(--f-title);color:#fff;background:var(--mc)}
+.mA{--mc:var(--blue)}.mB{--mc:var(--magenta)}.mC{--mc:var(--teal)}.mD{--mc:#c2410c}.mE{--mc:#6b3fa0}
+.membres{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;font-size:.95rem}
+.membres span{display:inline-flex;align-items:center;gap:6px}
+.idee{margin:0;padding:12px 16px;background:var(--panel);border:2px solid var(--ink);border-radius:8px;max-width:80ch;display:flex;flex-direction:column;gap:6px;min-height:3em}
+.idee .tt{font:800 1.2rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.idee p{margin:0}
+.idee .exq{font-size:1.1rem}
+.idee .exq b{font-family:var(--f-num);color:var(--ok)}
+.idee .tip{color:var(--amber-ink);font-weight:600}
+.etapes{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.etapes li{display:flex;gap:10px;align-items:baseline;font-size:1.05rem}
+.etapes .k{flex:none;font:800 1.2rem var(--f-title);color:var(--amber-ink);min-width:1.4em}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bilan{margin:0;padding:14px 18px;background:var(--panel);border:2px solid var(--ink);border-radius:8px;max-width:80ch;display:flex;flex-direction:column;gap:8px}
+.bilan p{margin:0}
+.bilan ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>La course <span>aux nombres</span></h1>
+    <p class="sub">Projet des 6e, séance 1 — Devenir concepteurs</p></div>
+  </header>
+
+  <p class="mission"><b>Votre mission :</b> toutes les classes de 6e du collège fabriquent des courses aux nombres pour les autres classes. Aujourd'hui, vous en faites une, vous découvrez les secrets d'une bonne question… puis votre équipe fabrique sa propre course.</p>
+
+  <!-- ================= ÉTAPE 1 : LA MINI-COURSE ================= -->
+  <section class="ex" id="etape1">
+    <div class="ex-h"><h2>1. La course <small>à toi de courir</small><span class="duree">14 min</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> découvrir une vraie course aux nombres en la faisant : 30 questions, 9 minutes, tout de tête.</p>
+    <p class="consigne">① Dans ton cahier, fais trois colonnes : 1 à 10, 11 à 20, 21 à 30.<br>② Au top départ, écris seulement tes réponses, sans poser de calcul.<br>③ Tu bloques ? Passe à la suivante. Personne ne finit tout : va le plus loin possible.</p>
+    <div class="chrono" id="ch1"><span class="t">9:00</span><button class="btn main" data-go>Top départ !</button><button class="btn" data-reset>Remettre à zéro</button><button class="btn" id="plein">Plein écran</button><p class="etat" aria-live="polite"></p></div>
+    <div class="course" id="course"><div class="voile">Les questions apparaissent au top départ</div></div>
+    <p class="score s"><b>Compte tes points :</b> 1 point par bonne réponse, sur 30. Quelles questions t'ont paru faciles ? Lesquelles t'ont fait perdre du temps ?</p>
+  </section>
+
+  <!-- ================= ÉTAPE 2 : LE JURY DES QUESTIONS ================= -->
+  <section class="ex" id="etape2">
+    <div class="ex-h"><h2>2. Le jury des questions <small>bonne ou pas ?</small><span class="duree">10 min</span></h2></div>
+    <p class="obj"><b>Objectif :</b> trouver ce qui fait une bonne question de course aux nombres.</p>
+    <p class="consigne">Des élèves d'une autre classe ont proposé ces questions, avec leur réponse.<br>① Lis la question. ② Pouce en l'air si elle peut aller dans une course, pouce en bas sinon. ③ Dis pourquoi, puis clique sur « Verdict ».</p>
+    <div class="jury" id="jury"></div>
+    <div class="row"><button class="btn" id="voirRegles">Les 5 règles d'or</button></div>
+    <div class="regles" id="regles" hidden>
+      <h3>Les 5 règles d'or du concepteur</h3>
+      <ol>
+        <li><span class="k">1</span><span><b>De tête :</b> on répond en moins de 20 secondes, sans poser de calcul.</span></li>
+        <li><span class="k">2</span><span><b>Une seule</b> réponse juste.</span></li>
+        <li><span class="k">3</span><span>Une consigne <b>courte et claire</b>, avec les mots de maths.</span></li>
+        <li><span class="k">4</span><span>Une notion <b>vue en 6e</b>.</span></li>
+        <li><span class="k">5</span><span>Une réponse <b>vérifiée</b> par un autre membre de l'équipe.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= ÉTAPE 3 : FABRIQUEZ VOTRE COURSE ================= -->
+  <section class="ex" id="etape3">
+    <div class="ex-h"><h2>3. Fabriquez votre course <small>par équipes de 5</small><span class="duree">24 min</span></h2></div>
+    <p class="obj"><b>Objectif :</b> écrire en équipe une course de 30 questions, de la plus facile à la plus difficile, avec son corrigé.</p>
+    <p class="consigne">Dans l'équipe, chacun prend une lettre : A, B, C, D ou E. Le plan de course donne à chacun <b>6 questions</b> : 2 faciles, 2 moyennes, 2 difficiles. Clique sur une case pour avoir une idée.</p>
+    <p class="membres" id="membres"></p>
+    <div class="piste" id="piste"></div>
+    <p class="hint">Le thème est une idée : tu peux en choisir un autre, mais garde le même niveau (facile, moyen ou difficile) et vérifie qu'il n'est pas déjà dans votre course.</p>
+    <div class="idee" id="idee" aria-live="polite"><p class="hint">Clique sur une case du plan de course.</p></div>
+    <ol class="etapes">
+      <li><span class="k">①</span><span><b>J'invente.</b> Au brouillon, j'écris mes 6 questions et leur réponse. Je n'écris pas l'exemple : j'invente la mienne !</span></li>
+      <li><span class="k">②</span><span><b>Crash-test.</b> Je donne mes questions, sans les réponses, à mon voisin d'équipe. Il répond de tête, puis il vérifie les 5 règles d'or.</span></li>
+      <li><span class="k">③</span><span><b>Je répare.</b> Pas la même réponse ? Une règle pas respectée ? On corrige la question ensemble.</span></li>
+      <li><span class="k">④</span><span><b>On recopie.</b> Chacun recopie ses 6 questions et leurs réponses sur la fiche de l'équipe.</span></li>
+    </ol>
+    <div class="dl"><a class="btn main" href="../../fiches/6e/6e-projet-can-s1-fiche-equipe.pdf" target="_blank" rel="noopener">Fiche de l'équipe (PDF)</a><p class="hint">Une seule fiche par équipe, imprimée recto verso.</p></div>
+    <div class="chrono" id="ch3"><span class="t">11:00</span><button class="btn main" data-go>Départ</button><button class="btn" data-reset>Remettre à zéro</button><p class="etat" aria-live="polite"></p></div>
+    <div class="phases" id="phases">
+      <button class="btn" data-min="11" aria-pressed="true">① J'invente · 11 min</button>
+      <button class="btn" data-min="6" aria-pressed="false">② Crash-test et ③ je répare · 6 min</button>
+      <button class="btn" data-min="7" aria-pressed="false">④ On recopie · 7 min</button>
+    </div>
+    <p class="hint"><span class="rapide">Pour les rapides</span>Inventez une question « de secours », au cas où une question serait refusée.</p>
+    <p class="hint">Équipe de 4 ? Les questions de E sont partagées. Équipe de 6 ? Le 6e est le vérificateur en chef : il fait tous les crash-tests.</p>
+  </section>
+
+  <!-- ================= BILAN ================= -->
+  <section class="ex" id="bilan">
+    <div class="ex-h"><h2>Bilan <small>ce qu'il faut retenir</small><span class="duree">2 min</span></h2></div>
+    <div class="bilan">
+      <p>Une course aux nombres, ce sont <b>30 questions</b> courtes, faites <b>de tête</b>, en <b>9 minutes</b>.</p>
+      <p>Une bonne course va <b>du plus facile au plus difficile</b> et mélange les thèmes : calcul, nombres décimaux, fractions, géométrie, problèmes.</p>
+      <p>Chaque question respecte les <b>5 règles d'or</b> : de tête, une seule réponse, une consigne claire, une notion de 6e, une réponse vérifiée.</p>
+    </div>
+    <p class="hint">La suite du projet : tester votre course sur une autre équipe, la chronométrer, puis la proposer aux autres classes.</p>
+  </section>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+/* ---------- chronomètre ---------- */
+function chrono(box,{min,onGo,onFin}){
+  const t=box.querySelector('.t'),go=box.querySelector('[data-go]'),rs=box.querySelector('[data-reset]'),et=box.querySelector('.etat');
+  let total=min*60,reste=total,id=null,fin=null,lbl=go.textContent;
+  const aff=()=>{const m=Math.floor(reste/60),s=reste%60;t.textContent=m+':'+String(s).padStart(2,'0');};
+  const stop=()=>{clearInterval(id);id=null;box.classList.remove('run');};
+  function tick(){reste=Math.max(0,Math.round((fin-Date.now())/1000));aff();
+    if(!reste){stop();box.classList.add('fin');et.textContent='Temps écoulé ! Stylos levés.';go.disabled=true;onFin&&onFin();}}
+  go.addEventListener('click',()=>{
+    if(id){stop();go.textContent='Reprendre';et.textContent='En pause';return;}
+    fin=Date.now()+reste*1000;id=setInterval(tick,250);box.classList.add('run');go.textContent='Pause';et.textContent='';onGo&&onGo();});
+  const reset=m=>{stop();if(m)total=m*60;reste=total;aff();box.classList.remove('fin');go.disabled=false;go.textContent=lbl;et.textContent='';};
+  rs.addEventListener('click',()=>reset());
+  aff();return {reset};
+}
+
+/* ---------- étape 1 : la mini-course (12 questions, de la plus facile à la plus difficile) ---------- */
+const cercle=`<svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="40" cy="35" r="30" fill="#e6eeff" stroke="var(--ink)" stroke-width="2.5"/><line x1="40" y1="35" x2="70" y2="35" stroke="var(--amber-text)" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="35" r="3" fill="var(--ink)"/><text x="56" y="29" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="var(--amber-ink)">7 cm</text></svg>`;
+const Q=[
+  ['<span class="num">5 × 8</span>','40'],
+  ['<span class="num">63 + 19</span>','82'],
+  ['<span class="num">50 − 23</span>','27'],
+  ['<span class="num">9 × 6</span>','54'],
+  ['Le <span class="gl" data-t="double">double</span> de <span class="num">45</span>','90'],
+  ['Le chiffre des <span class="gl" data-t="dixieme">dixièmes</span> de <span class="num">8,43</span>','4'],
+  ['Le plus petit : <span class="num">0,9</span> ou <span class="num">0,12</span> ?','0,12'],
+  ['<span class="num">0,7 × 10</span>','7'],
+  [`Écris ${FR(3,10)} en nombre décimal`,'0,3'],
+  ['Le <span class="gl" data-t="diametre">diamètre</span> de ce cercle'+cercle,'14 cm'],
+  ['<span class="num">2,5 + 2,5</span>','5'],
+  ['<span class="num">10 − 0,5</span>','9,5'],
+  ['<span class="num">12 × 5</span>','60'],
+  ['<span class="num">450 ÷ 100</span>','4,5'],
+  ['Le <span class="gl" data-t="quart">quart</span> de <span class="num">20</span>','5'],
+  ['Le nombre entier le plus proche de <span class="num">6,8</span>','7'],
+  ['Le reste de la division de <span class="num">17</span> par <span class="num">5</span>','2'],
+  ['Le <span class="gl" data-t="tiers">tiers</span> de <span class="num">18</span>','6'],
+  ['Combien de minutes dans 2 h ?','120'],
+  ['2 cahiers coûtent 3 €. Combien coûtent 6 cahiers ?','9 €'],
+  ['<span class="num">48 + 25 + 52</span>','125'],
+  ['<span class="num">8 × … = 72</span>','9'],
+  ['30 élèves, des tables de 4 places. Combien de tables faut-il ?','8'],
+  [`Écris ${FR(1,2)} en nombre décimal`,'0,5'],
+  ['Un film commence à 14 h 40 et dure 1 h 30. À quelle heure finit-il ?','16 h 10'],
+  ['3,25 € = … centimes','325'],
+  ['3 croissants coûtent 2,40 €. Combien coûte 1 croissant ?','0,80 €'],
+  ['Sur un plan à l\'<span class="gl" data-t="echelle">échelle</span> 1/100, un mur mesure 7 cm. Sa longueur en vrai ?','7 m'],
+  ['J\'ai 20 €. J\'achète 2 livres à 6,50 €. Combien me reste-t-il ?','7 €'],
+  ['Je pense à un nombre. Je le multiplie par 3, puis j\'ajoute 5 : j\'obtiens 26. Quel est ce nombre ?','7']
+];
+$('#course').insertAdjacentHTML('afterbegin',Q.map(([e,r],i)=>`<p class="qc"><span class="n">${i+1}</span><span class="e">${e}</span><span class="r">${r}</span></p>`).join(''));
+chrono($('#ch1'),{min:9,onGo:()=>$('#etape1').classList.add('go')});
+$('#plein').addEventListener('click',()=>{const e=$('#etape1');if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen();});
+document.addEventListener('fullscreenchange',()=>{$('#plein').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran';});
+
+/* ---------- étape 2 : le jury ---------- */
+const J=[
+  {a:'Lina',q:'Quel est le chiffre des centièmes de <span class="num">6,384</span> ?',r:'8',ok:1,
+   v:'Courte, claire, une seule réponse, et on la trouve de tête en quelques secondes.'},
+  {a:'Nina',q:'Calcule <span class="num">4 738 × 59</span>.',r:'279 542',ok:0,g:1,
+   v:'Impossible de tête en 20 secondes : il faut poser la multiplication.',fix:'Calcule <span class="num">40 × 5</span>. Réponse : 200.'},
+  {a:'Hugo',q:'Donne un nombre décimal compris entre <span class="num">2</span> et <span class="num">3</span>.',r:'2,5',ok:0,g:2,
+   v:'2,1 ou 2,75 sont justes aussi : il y a des tas de bonnes réponses, et le correcteur ne peut pas toutes les prévoir.',fix:'Quel nombre est exactement au milieu de 2 et 3 ? Réponse : 2,5.'},
+  {a:'Sacha',q:'Quelle est la moitié de <span class="num">50</span> ?',r:'20',ok:0,g:5,
+   v:'La question est bonne, mais la réponse prévue est fausse ! La moitié de 50, c\'est 25. Un élève qui écrit 25 perdrait son point.',fix:'Même question, réponse 25… et vérifiée par un camarade.'},
+  {a:'Tom',q:'Combien ça fait le truc de 5 dans 45 ?',r:'9',ok:0,g:3,
+   v:'On ne comprend pas ce qui est demandé. « Le truc », c\'est quoi ? Il faut les mots de maths.',fix:'Quel est le <span class="gl" data-t="quotient">quotient</span> de 45 par 5 ? Réponse : 9.'},
+  {a:'Emma',q:'3 croissants coûtent 2,40 €. Combien coûtent 6 croissants ?',r:'4,80 €',ok:1,
+   v:'Un petit problème, mais faisable de tête : 6 croissants, c\'est deux fois plus, donc 2,40 € + 2,40 €.'},
+  {a:'Maël',q:'Calcule <span class="num">2<sup>4</sup></span>.',r:'16',ok:0,g:4,
+   v:'Cette écriture (une <span class="gl" data-t="puissance">puissance</span>) s\'apprend en 4e : un élève de 6e ne peut pas répondre.',fix:'Calcule <span class="num">2 × 2 × 2 × 2</span>. Réponse : 16.'}
+];
+$('#jury').innerHTML=J.map((c,i)=>`<article class="jc ${c.ok?'oui':'non'}" data-i="${i}">
+  <span class="aut">Proposée par ${c.a}</span>
+  <p class="qq">${c.q}</p>
+  <p class="rp">Réponse prévue : <b>${c.r}</b></p>
+  <button class="btn" data-vd>Verdict</button>
+  <div class="vd"><span class="tampon">${c.ok?'Validée':'Refusée'}</span>
+    ${c.g?`<p class="rg">Règle ${c.g} pas respectée.</p>`:''}<p>${c.v}</p>${c.fix?`<p class="rep">Réparée : ${c.fix}</p>`:''}</div>
+</article>`).join('');
+$('#jury').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b)b.closest('.jc').classList.add('vu');});
+$('#voirRegles').addEventListener('click',e=>{const r=$('#regles'),h=!r.hidden;r.hidden=h;e.target.textContent=h?'Les 5 règles d\'or':'Cacher les règles';e.target.classList.toggle('main',!h);});
+
+/* ---------- étape 3 : le plan de course ---------- */
+const P=[
+  ['Additionner','<span class="num">47 + 28</span>','75','Des nombres à deux chiffres, avec au plus une retenue.'],
+  ['Soustraire','<span class="num">100 − 64</span>','36','Le premier nombre doit être le plus grand.'],
+  ['Les tables','<span class="num">8 × 7</span>','56','Les tables de 6, 7, 8 et 9 sont les plus intéressantes.'],
+  ['Double et moitié','La moitié de <span class="num">34</span>','17','Pour une moitié, choisis un nombre pair.'],
+  ['Le rang d\'un chiffre','Le chiffre des centièmes de <span class="num">3,482</span>','8','Écris bien « le chiffre des… » : « le nombre de centièmes » ne donne pas la même réponse.'],
+  ['Comparer','Le plus grand : <span class="num">2,7</span> ou <span class="num">2,15</span> ?','2,7','Le bon piège : le nombre qui a le plus de chiffres n\'est pas le plus grand.'],
+  ['× 10, × 100','<span class="num">4,5 × 100</span>','450','Mélange décimaux et entiers : 0,08 × 100, 36 × 10…'],
+  ['Les fractions',`Écris ${FR(7,10)} en nombre décimal`,'0,7','Des dixièmes seulement : c\'est la partie facile.'],
+  ['Le cercle','Un cercle a un diamètre de 10 cm. Quel est son rayon ?','5 cm','Pas de π : il faut une calculatrice. Pense à l\'unité.'],
+  ['Les prix','3 baguettes à 1,10 €. Combien je paie ?','3,30 €','Des prix simples, avec peu de chiffres après la virgule.'],
+  ['Additionner des décimaux','<span class="num">1,5 + 2,7</span>','4,2','Un seul chiffre après la virgule, sinon c\'est trop long de tête.'],
+  ['Soustraire des décimaux','<span class="num">5 − 1,4</span>','3,6','Le résultat ne doit pas être négatif.'],
+  ['Multiplier','<span class="num">25 × 4</span>','100','Des calculs qui tombent juste : 25 × 4, 50 × 2, 12 × 5.'],
+  ['÷ 10, ÷ 100','<span class="num">36 ÷ 10</span>','3,6','Le résultat peut être un nombre décimal.'],
+  ['Fractions décimales',`Écris ${FR(45,100)} en nombre décimal`,'0,45','Des centièmes, ou des dixièmes plus grands que 1 : 12/10.'],
+  ['Encadrer','Encadre <span class="num">7,8</span> entre deux nombres entiers qui se suivent.','7 et 8','« Qui se suivent » : sinon, il y a plein de réponses.'],
+  ['La division','Le reste de la division de <span class="num">26</span> par <span class="num">4</span>','2','Dis bien si tu veux le quotient ou le reste.'],
+  ['Fraction d\'une quantité','Le quart de <span class="num">40</span>','10','Choisis un nombre qui se partage juste.'],
+  ['Les durées','Un trajet part à 9 h 50 et dure 25 min. Il arrive à quelle heure ?','10 h 15','Attention : une heure, c\'est 60 minutes, pas 100.'],
+  ['La proportionnalité','4 billes coûtent 1 €. Combien coûtent 12 billes ?','3 €','Choisis des nombres qui tombent juste : × 2, × 3, × 10.'],
+  ['Calcul astucieux','<span class="num">25 + 37 + 75</span>','137','Deux nombres qui font 100 ensemble : on les regroupe.'],
+  ['Le nombre manquant','<span class="num">… × 6 = 42</span>','7','Une table de multiplication, prise à l\'envers.'],
+  ['Division et problème','26 élèves, des voitures de 4 places. Combien de voitures faut-il ?','7','Le piège : avec un reste, il faut une voiture de plus.'],
+  ['Fraction et décimal',`Écris ${FR(3,4)} en nombre décimal`,'0,75','Des fractions connues : 1/2, 1/4, 3/4.'],
+  ['Le cercle (problème)','Un cercle de rayon 4 cm touche les 4 côtés d\'un carré. Quel est le côté du carré ?','8 cm','Fais un dessin pour vérifier ta réponse.'],
+  ['Convertir des durées','90 minutes, c\'est combien d\'heures et de minutes ?','1 h 30','Autres idées : 2 h 15 en minutes, un quart d\'heure…'],
+  ['Retour à l\'unité','5 kg de pommes coûtent 15 €. Combien coûtent 3 kg ?','9 €','Le prix de 1 kg doit tomber juste.'],
+  ['L\'échelle','Sur un plan à l\'échelle 1/100, une table mesure 2 cm. Sa longueur en vrai ?','2 m','Dis dans quelle unité tu attends la réponse, ou accepte 200 cm.'],
+  ['Problème à deux étapes','J\'achète 3 stylos à 2 € avec un billet de 10 €. Combien me rend-on ?','4 €','Deux étapes au maximum : c\'est un sprint, pas un marathon !'],
+  ['Le défi final','Je pense à un nombre. Je le multiplie par 4, puis j\'ajoute 3 : j\'obtiens 23. Quel est ce nombre ?','5','Difficile, mais faisable de tête : teste-la sur toute l\'équipe.']
+];
+const Z=[['z1','Départ','facile'],['z2','Milieu de course','moyen'],['z3','Sprint final','difficile']];
+const M='ABCDE';
+$('#membres').innerHTML=[...M].map((m,k)=>`<span><i class="mb m${m}">${m}</i> questions ${[0,1,2,3,4,5].map(j=>k+1+5*j).join(', ')}</span>`).join('');
+$('#piste').innerHTML=Z.map(([c,n,niv],z)=>`<div class="zone ${c}"><div class="zh"><b>${n}</b><span>${niv}</span></div><div class="cs">${
+  [...Array(10).keys()].map(k=>{const i=z*10+k,m=M[i%5];return `<button class="case" data-c="${i}" aria-pressed="false"><span class="cn">${i+1}</span><span class="th">${P[i][0]}</span><i class="mb m${m}">${m}</i></button>`;}).join('')}</div></div>`).join('');
+$('#piste').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b)return;
+  document.querySelectorAll('.case').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  const i=+b.dataset.c,[th,ex,r,tip]=P[i],m=M[i%5],z=Z[Math.floor(i/10)];
+  const box=$('#idee');box.className='idee '+z[0];
+  box.innerHTML=`<span class="tt"><i class="mb m${m}">${m}</i>Question ${i+1} · ${th} <span class="duree">${z[2]}</span></span>
+    <p class="exq">Exemple : ${ex} → <b>${r}</b></p><p class="tip">Conseil : ${tip}</p>`;
+  if(innerWidth<820)box.scrollIntoView({block:'nearest',behavior:'smooth'});});
+const c3=chrono($('#ch3'),{min:11});
+$('#phases').addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(!b)return;
+  document.querySelectorAll('#phases .btn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));c3.reset(+b.dataset.min);});
+
+/* ---------- bouton « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : projet course aux nombres */:root:root:root{--bg:#fffaf2;--grid:#f2e0c8;--line:#e6caa6}</style>

@@ -83,6 +83,23 @@ window.SITE = {
     {
       id: "6e", nom: "6e", couleur: "vert",
       accroche: "Fractions, nombres décimaux, géométrie",
+      projets: [
+        { titre: "La course aux nombres", etiquette: "Projet des 6e", prefixe: "", photos: "can",
+          resume: "Toutes les classes de 6e du collège fabriquent des courses aux nombres pour les autres classes : 30 questions, 9 minutes, tout de tête.",
+          seances: [
+            { id: "6e-projet-can-s1", titre: "Devenir concepteurs", duree: "50 min", ajout: "2026-12-06",
+              resume: "Faire une vraie course, trouver ce qui fait une bonne question, puis fabriquer la course de l'équipe.",
+              notion: "Calcul mental · les 5 règles d'or", fiche: "fiches/6e/6e-projet-can-s1-fiche-equipe.pdf" }
+          ],
+          blocs: [
+            { titre: "Les 5 règles d'or", items: [
+              "**De tête** : on répond en moins de 20 secondes",
+              "**Une seule** réponse juste",
+              "Une consigne **courte et claire**",
+              "Une notion **vue en 6e**",
+              "Une réponse **vérifiée** par un autre" ] }
+          ] }
+      ],
       leconCommune: {
         titre: "Le cahier de leçons de 6e",
         texte: "La leçon est commune à toutes les classes de 6e. Pour mettre ton cahier à jour, ouvre le lien ou scanne le QR code. Il est inutile de se connecter !",
