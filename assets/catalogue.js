@@ -916,7 +916,9 @@ window.SITE = {
             { id: "4e-projet-arbre-s1", titre: "Fais pousser l'arbre", duree: "50 min", ajout: "2026-11-25",
               resume: "Construire l'arbre sur quadrillage et découvrir ce qui ne change jamais d'un niveau à l'autre.",
               notion: "Pythagore · les aires", fiche: "fiches/4e/4e-projet-arbre-s1-feuille.pdf" },
-            { titre: "Calculer les longueurs", notion: "Pythagore · racine carrée", bientot: true },
+            { id: "4e-projet-arbre-s2", titre: "Calculer les longueurs", duree: "50 min", ajout: "2026-12-06",
+              resume: "Calculer avec Pythagore le côté des cubes de chaque étage, jusqu'au niveau 5, pour préparer la fabrication.",
+              notion: "Pythagore · racine carrée", fiche: "fiches/4e/4e-projet-arbre-s2-fiche.pdf" },
             { titre: "Les patrons et la fabrication", notion: "Patrons · prismes droits", bientot: true },
             { titre: "Compter les pièces", notion: "Les puissances", bientot: true },
             { titre: "Le montage de la maquette", notion: "Cosinus · précision", bientot: true },
@@ -928,9 +930,9 @@ window.SITE = {
               "**Puissances** : 2, 4, 8, 16… pièces par niveau",
               "**Patrons** : le cube et le prisme droit" ] },
             { titre: "La maquette", items: [
-              "4 niveaux : **31 cubes** et **15 prismes**",
+              "5 niveaux, tronc de 16 cm : **63 cubes** et **31 prismes**",
               "Chaque élève fabrique ses pièces en bristol",
-              "Le toit (isocèle ou 3-4-5) se choisit en votant" ] }
+              "Trois classes, trois arbres : plat, tourné à chaque étage, tourné un étage sur deux" ] }
           ] }
       ],
       evaluations: [

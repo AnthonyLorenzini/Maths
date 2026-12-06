@@ -182,14 +182,13 @@ details li{margin:5px 0}
     <div>
       <div class="fig"><canvas id="c3d"></canvas></div>
       <div class="bar seg">
-        <button id="bIso" class="on">Toit isocèle</button>
-        <button id="b345">Toit 3-4-5</button>
-        <label class="small" for="lv">Niveaux : <b id="lvOut">4</b></label>
-        <input type="range" id="lv" min="0" max="7" value="4">
+        <button id="bFlat" class="on">Arbre 1 · plat</button>
+        <button id="bPiv">Arbre 2 · on tourne chaque étage</button>
+        <button id="bAlt">Arbre 3 · on tourne un étage sur deux</button>
       </div>
       <div class="bar seg">
-        <button id="bFlat" class="on">Sans pivot</button>
-        <button id="bPiv">Et si on tournait chaque étage ?</button>
+        <label class="small" for="lv">Niveaux : <b id="lvOut">5</b></label>
+        <input type="range" id="lv" min="0" max="7" value="5">
       </div>
       <p class="small">Fais glisser la maquette pour la tourner.</p>
     </div>
@@ -199,10 +198,12 @@ details li{margin:5px 0}
         <li>Les carrés deviennent des <b>cubes</b>.</li>
         <li>Les toits deviennent des <b>prismes</b>.</li>
       </ul>
-      <p class="q" style="margin-top:16px">On vote à main levée : quel arbre construit-on ?</p>
-      <p><b>Isocèle :</b> symétrique, toutes les branches sont pareilles.<br><b>3-4-5 :</b> le toit a des côtés 3, 4 et 5. L'arbre penche, comme un vrai arbre.</p>
+      <p class="q" style="margin-top:16px">Trois classes de 4e, trois arbres.</p>
+      <p>Les trois arbres vont jusqu'au <b>niveau 5</b>, avec un tronc de <b>16 cm</b>.<br>Seule différence : on tourne, ou non, certains étages d'un quart de tour.</p>
       <div class="bar"><button data-r="r4a">Pour aller plus loin</button></div>
-      <div class="reveal tip" id="r4a">Si on tourne chaque étage d'un quart de tour, l'arbre prend du volume. Est-ce que les longueurs et les aires changent ?</div>
+      <div class="reveal tip" id="r4a">Quand on tourne un étage, est-ce que les longueurs et les aires des cubes changent ?</div>
+      <div class="bar"><button data-r="r4b">Solution</button></div>
+      <div class="reveal" id="r4b">Non : tourner un cube ne change pas sa taille. Les trois arbres ont <b>exactement les mêmes pièces</b>. Seul le montage change.</div>
     </div>
   </div>
 </section>
@@ -214,8 +215,8 @@ details li{margin:5px 0}
     <li>Imprimer la feuille en A4 paysage, à 100 % (carreaux de 5 mm). La page 2 est le corrigé.</li>
     <li>Dès qu'un élève a fini le niveau 1, il peut commencer le tableau de l'étape 3 pour les niveaux 0 et 1.</li>
     <li>Ramasser les arbres coloriés : ils peuvent former une première frise au mur, en attendant la maquette.</li>
-    <li>Sans pivot, les branches du milieu se touchent dès le niveau 4 : la maquette s'arrête là (31 cubes, 15 prismes).</li>
-    <li>Noter le résultat du vote : il fixe les dimensions calculées à la séance 2.</li>
+    <li>Un arbre par classe : plat, tourné à chaque étage, tourné un étage sur deux (étages 1 et 3). Les trois vont jusqu'au niveau 5 avec un tronc de 16 cm : mêmes pièces (63 cubes, 31 prismes), mêmes calculs à la séance 2.</li>
+    <li>Arbre plat au niveau 5 : au centre, les deux branches du milieu se chevauchent (un cube de l'étage 4, son toit et deux cubes de l'étage 5 de chaque côté). Les profs s'occupent de cet assemblage.</li>
   </ul>
 </details>
 </div>
@@ -342,7 +343,7 @@ setup(cP,drawPyth);
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.r);r.classList.toggle('show');if(r.id==='r3b')drawPyth()});
 
 /* ---------- Étape 4 : maquette 3D ---------- */
-const c3=document.getElementById('c3d');let theta=Math.PI/4,maxL=4,pivot=false,yaw=0.6,pitch=0.32,drag=null,auto=true;
+const c3=document.getElementById('c3d');let theta=Math.PI/4,maxL=5,pivot='plat',yaw=0.6,pitch=0.32,drag=null,auto=true;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sc=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 let faces=[],center=[0,0,0],rad=1;
@@ -361,7 +362,8 @@ function build(){
     face([L,A,R].map(off(-1)),pc,'#f4efe0',-1);face([L,A,R].map(off(1)),pc,'#f4efe0',-1);
     face([off(-1)(L),off(-1)(A),off(1)(A),off(1)(L)],pc,'#f4efe0',-1);face([off(-1)(A),off(-1)(R),off(1)(R),off(1)(A)],pc,'#f4efe0',-1);
     const nl=add(sc(a,-si),sc(u,c)),nr=add(sc(a,c),sc(u,si));
-    const al=pivot?b:add(sc(a,c),sc(u,si)),ar=pivot?b:sub(sc(a,si),sc(u,c));
+    const turn=pivot==='tout'||(pivot==='alt'&&(l+1)%2===1);
+    const al=turn?b:add(sc(a,c),sc(u,si)),ar=turn?b:sub(sc(a,si),sc(u,c));
     rec(sc(add(L,A),.5),nl,al,s*c,l+1);rec(sc(add(A,R),.5),nr,ar,s*si,l+1);
   })([0,0,0],[0,1,0],[1,0,0],1,0);
   const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];all.forEach(p=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}});
@@ -391,12 +393,8 @@ c3.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=
 c3.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*0.01;pitch=Math.max(-0.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*0.006));draw3()});
 c3.addEventListener('pointerup',()=>drag=null);c3.style.touchAction='none';c3.style.cursor='grab';
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){(function spin(){if(auto){yaw+=0.004;draw3()}requestAnimationFrame(spin)})()}
-const bI=document.getElementById('bIso'),b5=document.getElementById('b345');
-bI.onclick=()=>{theta=Math.PI/4;bI.classList.add('on');b5.classList.remove('on');build();draw3()};
-b5.onclick=()=>{theta=Math.acos(0.6);b5.classList.add('on');bI.classList.remove('on');build();draw3()};
-const bF=document.getElementById('bFlat'),bP=document.getElementById('bPiv');
-bF.onclick=()=>{pivot=false;bF.classList.add('on');bP.classList.remove('on');build();draw3()};
-bP.onclick=()=>{pivot=true;bP.classList.add('on');bF.classList.remove('on');build();draw3()};
+const tb={plat:document.getElementById('bFlat'),tout:document.getElementById('bPiv'),alt:document.getElementById('bAlt')};
+Object.entries(tb).forEach(([k,btn])=>btn.onclick=()=>{pivot=k;Object.values(tb).forEach(x=>x.classList.toggle('on',x===btn));build();draw3()});
 document.getElementById('lv').oninput=e=>{maxL=+e.target.value;document.getElementById('lvOut').textContent=maxL;build();draw3()};
 }
 </script>

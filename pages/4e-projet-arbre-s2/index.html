@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet · Séance 2 — Calculer les longueurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&family=Special+Elite&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : séance projetée, claire, une idée par étape, ton direct pour des 4e
+   IDEA : mesurer l'arbre : chaque cube a un côté, et Pythagore le donne
+   PICTURE : l'arbre de la S1, avec les étages en couleur, qui se remplit de mesures
+   COLOUR and TYPE : même palette « cahier à carreaux » et même tableau d'enquête que la S1
+   LAYOUT : un bandeau (choix du toit), 3 étapes empilées, le bilan, les notes des profs */
+:root{color-scheme:light;--bg:#fffef8;--grid:#dbe5f6;--ink:#1b2a5e;--soft:#56608a;--hl:#ffe45e;--red:#d62839;--card:#fff;--line:#c3d1ec;--ft:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--fx:"Work Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--fx);overflow-x:clip;
+background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 60px}
+header{display:grid;gap:6px;margin-bottom:22px}
+.tag{font-family:var(--ft);font-weight:800;font-size:21px;color:var(--red)}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.95 var(--ft);text-transform:uppercase;margin:0;text-wrap:balance}
+.goal{font-size:18px;margin:4px 0 0}
+.goal b{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.mat{color:var(--soft);font-size:15px}
+.step{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,28px);margin:22px 0;box-shadow:5px 5px 0 var(--ink)}
+.step h2{font:800 clamp(1.5rem,3.4vw,2.1rem)/1.05 var(--ft);text-transform:uppercase;margin:0 0 4px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.num{font-family:var(--ft);font-weight:800;color:#fff;background:var(--ink);border-radius:50%;width:42px;height:42px;display:inline-grid;place-items:center;font-size:26px;flex:none}
+.time{font-size:15px;color:var(--soft);font-weight:400}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:10px;aspect-ratio:1.5/1}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+.fig.tall{aspect-ratio:1.25/1}
+.q{font-size:20px;font-weight:600;margin:0 0 10px}
+ol.do{padding-left:1.3em;margin:6px 0 12px}ol.do li{margin:7px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:600 16px var(--fx);min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#fff6c2}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.main{background:var(--ink);color:#fff}button.main:hover{background:#26375e}
+button.on{background:var(--hl)}
+.reveal{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;border:2px dashed var(--ink);background:#fffbe0}
+.reveal.show{display:block}
+.reveal.tip{background:#eef5fc;border-color:#3d7ab8}
+.cap{font-family:var(--fx);font-weight:600;font-size:18px;line-height:1.35;margin:10px 0 0;min-height:2.6em}
+.warn{font-size:15px;color:var(--red);margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-size:18px;background:#fff}
+th,td{border:1.5px solid var(--ink);padding:9px 8px;text-align:center}
+th{background:#eef3f9;font-size:15px;font-weight:600}
+td.k{font-weight:700}
+td.ans{cursor:pointer;font-family:var(--ft);font-weight:800;font-size:24px;color:var(--red);min-width:4.5em}
+td.ans:hover{background:#fffbe0}
+td.ans.done{color:var(--ink)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-1px;margin-right:6px;border:1px solid var(--ink)}
+.small{font-size:15px;color:var(--soft)}
+.bilan{border:3px solid var(--red);border-radius:14px;background:#fff;padding:18px 22px;margin-top:18px}
+.bilan h3{margin:0 0 6px;font:800 1.5rem var(--ft);text-transform:uppercase}.bilan ul{margin:6px 0;padding-left:1.2em}
+.bilan p{margin:6px 0 0}
+.mark{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=range]{width:180px;accent-color:var(--ink)}
+details{margin-top:28px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details li{margin:5px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.redac{margin:12px 0 0;padding:6px 14px;border:2px solid var(--ink);border-radius:10px;background-color:#fff;background-image:repeating-linear-gradient(transparent 0 31px,#cfd9ee 31px 32px);font:600 19px/32px var(--fx);min-height:96px}
+.redac div{animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.tw{overflow-x:auto}
+td.ans small{display:block;font:600 13px var(--fx);color:var(--soft);margin-bottom:2px}
+td.ans .v{font-size:20px}#tab th:first-child{width:56px}#tab td{padding:8px 2px}#tab td.ans,#tab td.fix{min-width:0}#tab th{padding:6px 4px}td.fix .v{font-size:20px}td.ans .u,td.ans .mm{font:600 14px var(--fx);color:var(--ink)}
+td.fix{font-family:var(--ft);font-weight:800;font-size:22px;color:var(--ink);background:#f3f6fb}
+td.fix small{display:block;font:600 13px var(--fx);color:var(--soft)}
+td.fix .u,td.fix .mm{font:600 14px var(--fx)}
+td.void{background:#f3f3f3;border-style:dashed;border-color:#c3d1ec}
+.ok{color:#1f7a4d;font-weight:700}
+
+</style>
+<link rel="stylesheet" href="../../assets/projet-enquete.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.tabs button.on{background:var(--ink);color:#fff}
+.pal{display:none}.pal.on{display:block}
+.star{color:#c98a00;letter-spacing:1px}
+.cmp{font:600 19px/1.5 var(--fx)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Affaire : l'arbre de Pythagore · Pièce n° 2 sur 6</span>
+  <h1>Calculer les longueurs</h1>
+  <p class="goal">Objectif : calculer <b>le côté des cubes de chaque étage</b> avec Pythagore, pour les fabriquer à la séance 3.</p>
+  <span class="mat">Matériel : <a href="../../fiches/4e/4e-projet-arbre-s2-fiche.pdf" target="_blank" rel="noopener">la fiche de mesures</a> (une par élève) et les cartes défi, un crayon, la calculatrice.</span>
+</header>
+
+<!-- ÉTAPE 1 -->
+<section class="step" id="premier">
+  <h2><span class="num">1</span>Le premier toit <span class="time">10 min</span></h2>
+  <div class="cols">
+    <div>
+      <div class="fig"><canvas id="cFirst"></canvas></div>
+      <p class="cap" id="capFirst"></p>
+      <div class="bar">
+        <button id="bPrev">← Retour</button>
+        <button class="main" id="bNext">Étape suivante →</button>
+      </div>
+    </div>
+    <div>
+      <p class="q">Le tronc mesure 16 cm. Quel est le côté des deux cubes de l'étage 1 ?</p>
+      <p>Le toit est un triangle rectangle <b>isocèle</b> : ses deux côtés de l'angle droit sont égaux. On les appelle <b>a</b>.</p>
+      <div class="bar"><button data-r="r1a">Astuce</button></div>
+      <div class="reveal tip" id="r1a">Écris l'égalité de Pythagore avec <b>a</b>, <b>a</b> et l'hypoténuse.</div>
+      <div class="redac" id="redac" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPE 2 -->
+<section class="step" id="tableau">
+  <h2><span class="num">2</span>Tout l'arbre <span class="time">25 min</span></h2>
+  <div class="cols">
+    <div>
+      <div class="tw"><table id="tab"><thead><tr><th>Étage</th><th>Aire d'un cube (cm²)</th><th>Côté (cm)</th><th>Côté au mm</th></tr></thead><tbody></tbody></table></div>
+      <div class="bar"><button id="bAll">Tout corriger</button></div>
+      <p class="small">Le prof clique sur un « ? » pour corriger.</p>
+    </div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button class="on" data-p="p1">Tout le monde</button>
+        <button data-p="p2">Défi <span class="star">★</span></button>
+        <button data-p="p3">Défi <span class="star">★★</span></button>
+      </div>
+
+      <div class="pal on" id="p1">
+        <p class="q">Complète le tableau jusqu'à l'étage 5.</p>
+        <ol class="do">
+          <li>Le toit est posé sur le cube de l'étage d'en dessous : son <b>hypoténuse</b> est le côté de ce cube.</li>
+          <li>Écris l'égalité de Pythagore : <b>a² + a² = </b> aire du cube d'en dessous.</li>
+          <li>Calcule <b>a²</b> : c'est l'aire d'un cube de l'étage.</li>
+          <li>Calcule <b>a</b> avec la touche √, puis arrondis au mm.</li>
+        </ol>
+        <p><span class="mark">Objectif : étage 3.</span> Tableau fini ? Montre-le : un prof te donne la carte défi ★.</p>
+        <div class="bar"><button data-r="r2a">Astuce</button><button data-r="r2b">Rédaction de l'étage 2</button></div>
+        <div class="reveal tip" id="r2a">Ne calcule pas avec 11,31 : c'est une valeur arrondie.<br>Le cube de l'étage 1 a une aire de <b>128 cm²</b>. Donc a² + a² = 128.</div>
+        <div class="reveal" id="r2b">Le toit est un triangle rectangle isocèle de côtés a, a, et son hypoténuse est le côté du cube de l'étage 1.<br>D'après le théorème de Pythagore : a² + a² = 128<br>donc 2a² = 128, donc a² = 64<br>donc <b>a = 8 cm</b>.</div>
+      </div>
+
+      <div class="pal" id="p2">
+        <p class="q">Défi <span class="star">★</span> · Le raccourci</p>
+        <ol class="do">
+          <li>Regarde la colonne des aires. Que fait-on pour passer d'un étage au suivant ?</li>
+          <li>Regarde les étages 0, 2 et 4. Que fait-on aux côtés tous les <b>deux</b> étages ?</li>
+          <li>Sans calcul : quel est le côté d'un cube de l'étage 6 ? Et de l'étage 8 ?</li>
+        </ol>
+        <div class="bar"><button data-r="r3a">Solution</button></div>
+        <div class="reveal" id="r3a">1. On <b>divise l'aire par 2</b> : 256, 128, 64, 32, 16, 8.<br>2. Tous les deux étages, on <b>divise le côté par 2</b> : 16, 8, 4.<br>3. Étage 6 : 4 ÷ 2 = <b>2 cm</b>. Étage 8 : 2 ÷ 2 = <b>1 cm</b>.</div>
+      </div>
+
+      <div class="pal" id="p3">
+        <p class="q">Défi <span class="star">★★</span> · Le nombre mystère</p>
+        <ol class="do">
+          <li>Calcule côté de l'étage 1 ÷ côté de l'étage 0, puis étage 2 ÷ étage 1, puis étage 3 ÷ étage 2. Que remarques-tu ?</li>
+          <li>On passe d'un étage au suivant en multipliant par un même nombre <b>k</b>. En deux étages, on multiplie par <b>k × k</b>… qui vaut combien ?</li>
+          <li>Trouve <b>k</b> avec la calculatrice. Compare <b>16 × k</b> et <b>16 ÷ √2</b>.</li>
+          <li>Sans tableau : quel serait le côté d'un cube de l'étage 10 ?</li>
+        </ol>
+        <div class="bar"><button data-r="r4a">Astuce</button><button data-r="r4b">Solution</button></div>
+        <div class="reveal tip" id="r4a">Deux étages, c'est « diviser par 2 », donc multiplier par 0,5. Cherche le nombre positif k tel que <b>k × k = 0,5</b>.</div>
+        <div class="reveal" id="r4b">1. Toujours environ <b>0,707</b>.<br>2. k × k = <b>0,5</b> (on divise par 2 en deux étages).<br>3. k = √0,5 ≈ 0,707. 16 × k ≈ 11,31 et 16 ÷ √2 ≈ 11,31 : multiplier par k revient à <b>diviser par √2</b>.<br>4. Dix étages = cinq fois « diviser par 2 » : 16 ÷ 2⁵ = 16 ÷ 32 = <b>0,5 cm</b>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPE 3 -->
+<section class="step" id="controle">
+  <h2><span class="num">3</span>Mise en commun <span class="time">15 min</span></h2>
+  <div class="cols">
+    <div>
+      <div class="fig tall"><canvas id="cTree"></canvas></div>
+      <p class="cap" id="capTree"></p>
+      <div class="bar">
+        <button class="main" id="bLev">Montrer l'étage suivant</button>
+        <button id="bLevReset">Recommencer</button>
+      </div>
+    </div>
+    <div>
+      <p class="q">1. Le raccourci, pour tout le monde</p>
+      <p>On compare les aires puis les côtés, étage par étage.</p>
+      <div class="bar"><button data-r="r5a">Ce qu'on a trouvé</button></div>
+      <div class="reveal" id="r5a"><span class="cmp">Aire : <b>÷ 2</b> à chaque étage.<br>Côté : <b>÷ 2</b> tous les deux étages (16, 8, 4).<br>Côté : <b>× 0,707</b> environ à chaque étage, c'est-à-dire <b>÷ √2</b>.</span></div>
+      <p class="q" style="margin-top:16px">2. Au millimètre près, est-ce grave ?</p>
+      <p>On fabrique deux côtés de 113 mm. Quelle serait l'hypoténuse du toit ?</p>
+      <div class="bar"><button data-r="r5b">Solution</button></div>
+      <div class="reveal" id="r5b">113² + 113² = 25 538, donc l'hypoténuse ≈ 159,8 mm au lieu de 160 mm. L'écart est d'environ <b>0,2 mm</b> : on ne le voit pas.</div>
+      <p class="q" style="margin-top:16px">3. La fiche de fabrication</p>
+      <p>Recopie tes mesures en mm dans le tableau B de la fiche : c'est elle qui servira à la séance 3.</p>
+    </div>
+  </div>
+</section>
+
+<div class="bilan">
+  <h3>Je retiens</h3>
+  <p>Un toit isocèle posé sur un cube de côté <b>c</b> porte deux cubes de côté <b>a</b> :</p>
+  <ul>
+    <li>Pythagore donne <b>a² + a² = c²</b>, donc <b>a² = c² ÷ 2</b> ;</li>
+    <li>l'aire des cubes est <b>divisée par 2</b> à chaque étage : 256, 128, 64, 32, 16, 8 cm² ;</li>
+    <li>les côtés mesurent <b>16 ; 11,31 ; 8 ; 5,66 ; 4 ; 2,83 cm</b>.</li>
+  </ul>
+  <p>Pour fabriquer, on arrondit <b>au millimètre</b> : 160, 113, 80, 57, 40 et 28 mm.</p>
+</div>
+
+<details class="notes">
+  <summary>Notes pour les deux professeurs</summary>
+  <ul>
+    <li>Les trois arbres (plat, tourné à chaque étage, tourné un étage sur deux) ont <b>les mêmes pièces</b> : cette séance est identique dans les trois classes.</li>
+    <li><b>Prof 1</b> projette l'étape 1 pas à pas (10 min), puis l'onglet « Tout le monde ». <b>Prof 2</b> distribue la fiche de mesures et circule pendant l'étape 2.</li>
+    <li><b>Différenciation</b> : un élève qui a fini le tableau jusqu'à l'étage 5 le montre à un prof, qui vérifie et lui donne la carte défi ★ (page 2 de la fiche, à découper). Défi ★ réussi : carte ★★. On projette l'onglet d'un défi seulement pour corriger avec le petit groupe concerné.</li>
+    <li>Objectif minimal : étage 3 pour tous. L'étage 5 (2,83 cm) concerne surtout les finitions de la séance 3.</li>
+    <li>Mise en commun (étape 3) : le « ÷ 2 » des aires et des côtés tous les deux étages est pour tous ; le « ÷ √2 » est montré, mais seuls les élèves des défis doivent le maîtriser.</li>
+    <li>Épaisseur des toits = côté du cube sur lequel ils sont posés (comme la maquette 3D de la séance 1). Ramasser les fiches ou photographier le tableau B : la séance 3 en a besoin.</li>
+  </ul>
+</details>
+</div>
+
+<script>
+{
+const COL=['#1f3a5f','#3d7ab8','#2a9d8f','#e9b949','#ef8a4c','#c0507a'];
+const INK='#14213d',RED='#d6453d',T=16,MAX=5;
+const f=(x,d)=>{let s=x.toFixed(d);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')};
+const side=l=>T/Math.pow(Math.SQRT2,l);
+function treeGen(maxL){
+  const cs=Math.SQRT1_2,sn=cs,sq=[],roofs=[];
+  (function rec(P,u,a,s,l){
+    const pts=[[P[0]-a[0]*s/2,P[1]-a[1]*s/2],[P[0]+a[0]*s/2,P[1]+a[1]*s/2],[P[0]+a[0]*s/2+u[0]*s,P[1]+a[1]*s/2+u[1]*s],[P[0]-a[0]*s/2+u[0]*s,P[1]-a[1]*s/2+u[1]*s]];
+    sq.push({l,s,pts});if(l===maxL)return;
+    const L=pts[3],R=pts[2],A=[L[0]+a[0]*s*cs*cs+u[0]*s*cs*sn,L[1]+a[1]*s*cs*cs+u[1]*s*cs*sn];
+    roofs.push({l,s,pts:[L,A,R]});
+    const nl=[-sn*a[0]+cs*u[0],-sn*a[1]+cs*u[1]],nr=[cs*a[0]+sn*u[0],cs*a[1]+sn*u[1]];
+    const al=[cs*a[0]+sn*u[0],cs*a[1]+sn*u[1]],ar=[sn*a[0]-cs*u[0],sn*a[1]-cs*u[1]];
+    rec([(L[0]+A[0])/2,(L[1]+A[1])/2],nl,al,s*cs,l+1);rec([(A[0]+R[0])/2,(A[1]+R[1])/2],nr,ar,s*sn,l+1);
+  })([0,0],[0,1],[1,0],1,0);
+  return {sq,roofs};
+}
+function setup(cv,draw){new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}).observe(cv)}
+function bbox(T0){const xs=[],ys=[];[...T0.sq,...T0.roofs].forEach(o=>o.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
+function view(cv,b,m){const x0=b[0]-m,x1=b[1]+m,y0=b[2]-m,y1=b[3]+m,W=cv.width,H=cv.height,s=Math.min(W/(x1-x0),H/(y1-y0)),ox=(W-s*(x1-x0))/2,oy=(H-s*(y1-y0))/2;return {s,X:x=>ox+(x-x0)*s,Y:y=>H-oy-(y-y0)*s}}
+function poly(g,v,pts,fill,stroke,lw,alpha){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(v.X(p[0]),v.Y(p[1])):g.moveTo(v.X(p[0]),v.Y(p[1])));g.closePath();if(fill){g.globalAlpha=alpha??1;g.fillStyle=fill;g.fill();g.globalAlpha=1}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1.5;g.stroke()}}
+function tag(g,v,x,y,t,c,d){g.font=`700 ${17*d}px Work Sans, sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(t).width+14*d,h=27*d;g.fillStyle='#fff';g.strokeStyle=c;g.lineWidth=2*d;g.beginPath();g.roundRect(v.X(x)-w/2,v.Y(y)-h/2,w,h,6*d);g.fill();g.stroke();g.fillStyle=c;g.fillText(t,v.X(x),v.Y(y))}
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],ctr=p=>p.reduce((s,q)=>[s[0]+q[0]/4,s[1]+q[1]/4],[0,0]);
+
+/* ---------- étape 1 ---------- */
+const ST=[
+ {txt:"Le toit posé sur le tronc est un triangle rectangle isocèle. Son hypoténuse est le côté du tronc : 16 cm.",red:[],a:'a'},
+ {txt:"On écrit l'égalité de Pythagore dans le triangle du toit.",red:['a² + a² = 16²'],a:'a'},
+ {txt:"On calcule 16², puis on partage en deux.",red:['a² + a² = 16²','2a² = 256','a² = 128'],a:'a'},
+ {txt:"a² = 128 : c'est l'aire d'un cube de l'étage 1. On utilise la touche √.",red:['a² + a² = 16²','2a² = 256','a² = 128','a = √128 ≈ 11,31 cm'],a:'11,31'},
+ {txt:"Au millimètre près : 113 mm. C'est le côté des deux cubes de l'étage 1.",red:['a² + a² = 16²','2a² = 256','a² = 128','a = √128 ≈ 11,31 cm','a ≈ 113 mm'],a:'113 mm',kids:true}
+];
+const cF=document.getElementById('cFirst'),T1=treeGen(1);let st=0;
+function drawFirst(){
+  const g=cF.getContext('2d'),d=devicePixelRatio||1,v=view(cF,bbox(T1),.12),S=ST[st];
+  g.clearRect(0,0,cF.width,cF.height);
+  poly(g,v,T1.roofs[0].pts,'#fff6c2',INK,2*d);
+  T1.sq.forEach(q=>{if(q.l===1&&!S.kids)return;poly(g,v,q.pts,COL[q.l],INK,2*d,.88)});
+  const R=T1.roofs[0].pts,ok=S.a!=='a';
+  let m=mid(R[0],R[2]);tag(g,v,m[0],m[1]-.1,'16 cm','#1b2a5e',d);
+  m=mid(R[0],R[1]);tag(g,v,m[0]-.1,m[1]+.05,S.a,ok?'#1f7a4d':RED,d);
+  m=mid(R[1],R[2]);tag(g,v,m[0]+.1,m[1]+.05,S.a,ok?'#1f7a4d':RED,d);
+  const c0=ctr(T1.sq[0].pts);g.fillStyle='#fff';g.font=`700 ${18*d}px Work Sans, sans-serif`;g.textAlign='center';g.textBaseline='middle';
+  g.fillText('tronc',v.X(c0[0]),v.Y(c0[1])-8*d);g.fillText('16 cm',v.X(c0[0]),v.Y(c0[1])+14*d);
+  document.getElementById('capFirst').textContent=S.txt;
+  document.getElementById('redac').innerHTML=S.red.map(r=>`<div>${r}</div>`).join('');
+  document.getElementById('bPrev').disabled=st===0;document.getElementById('bNext').disabled=st===ST.length-1;
+}
+setup(cF,drawFirst);
+document.getElementById('bNext').onclick=()=>{if(st<ST.length-1){st++;drawFirst()}};
+document.getElementById('bPrev').onclick=()=>{if(st>0){st--;drawFirst()}};
+
+/* ---------- étape 2 : tableau ---------- */
+{let h='';for(let l=0;l<=MAX;l++){const s=side(l),cells=[f(s*s,0),f(s,2),Math.round(s*10)+' mm'],dot=`<span class="dot" style="background:${COL[l]}"></span>`;
+  h+=`<tr><td class="k">${dot}${l===0?'0 · tronc':l}</td>`+cells.map(c=>l<2?`<td class="fix">${c}</td>`:`<td class="ans" data-a="${c}" tabindex="0">?</td>`).join('')+'</tr>'}
+ document.querySelector('#tab tbody').innerHTML=h;}
+const showAns=td=>{td.textContent=td.dataset.a;td.classList.add('done')};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-r]');if(b){document.getElementById(b.dataset.r).classList.toggle('show');return}
+  const p=e.target.closest('[data-p]');if(p){document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===p));document.querySelectorAll('.pal').forEach(x=>x.classList.toggle('on',x.id===p.dataset.p));return}
+  const td=e.target.closest('td.ans');if(td)showAns(td);
+});
+document.addEventListener('keydown',e=>{const td=e.target.closest&&e.target.closest('td.ans');if(td&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showAns(td)}});
+document.getElementById('bAll').onclick=()=>document.querySelectorAll('td.ans').forEach(showAns);
+
+/* ---------- étape 3 : l'arbre des mesures ---------- */
+const cT=document.getElementById('cTree'),T5=treeGen(MAX);let lev=0;
+function drawTree(){
+  const g=cT.getContext('2d'),d=devicePixelRatio||1,v=view(cT,bbox(T5),.06);
+  g.clearRect(0,0,cT.width,cT.height);
+  T5.roofs.forEach(r=>poly(g,v,r.pts,'#fff6c2',INK,1.1*d));
+  T5.sq.forEach(q=>poly(g,v,q.pts,COL[q.l],INK,1.1*d,q.l<=lev?.92:.25));
+  g.textAlign='center';g.textBaseline='middle';
+  T5.sq.forEach(q=>{if(q.l!==lev)return;const px=q.s*v.s;if(px<30*d)return;const c=ctr(q.pts);
+    g.fillStyle=q.l===3?INK:'#fff';g.font=`700 ${Math.min(20*d,px*.34)}px Work Sans, sans-serif`;g.fillText(f(q.s*T,2),v.X(c[0]),v.Y(c[1]))});
+  const s=side(lev);
+  document.getElementById('capTree').textContent=`Étage ${lev} : ${2**lev} cube${lev?'s':''} de ${f(s,2)} cm (≈ ${Math.round(s*10)} mm) · aire ${f(s*s,0)} cm²`;
+  document.getElementById('bLev').disabled=lev>=MAX;
+}
+setup(cT,drawTree);
+document.getElementById('bLev').onclick=()=>{if(lev<MAX){lev++;drawTree()}};
+document.getElementById('bLevReset').onclick=()=>{lev=0;drawTree()};
+}
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+</body>
+</html>
