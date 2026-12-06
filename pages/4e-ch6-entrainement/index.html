@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilan Pythagore (4e)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/entrainement.css">
+<style>:root{--accent:#c2571a}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 6 · Égalité de Pythagore</span><div class="bulle">Un calcul vaut mieux qu'un coup d'œil&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true">
+  <ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/>
+  <line x1="52" y1="114" x2="49" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <line x1="68" y1="114" x2="71" y2="142" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M41 140h13M66 140h13" stroke="#5a3412" stroke-width="6" stroke-linecap="round"/>
+  <path d="M42 78L32 96L44 106" fill="none" stroke="#e2f4f6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="106" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/>
+  <g class="bras">
+    <line x1="80" y1="76" x2="92" y2="62" stroke="#e2f4f6" stroke-width="9" stroke-linecap="round"/>
+    <path d="M94 62V18h9v34h15v10z" fill="#e0a458" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M94 26h4M94 34h4M94 42h4M110 52v4M104 52v4" stroke="#1b2a5e" stroke-width="1.6"/>
+    <circle cx="92" cy="62" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="2.5"/>
+  </g>
+  <path d="M40 64h40l8 54H32z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M46 64l-2 14M74 64l2 14" stroke="#e2f4f6" stroke-width="6" stroke-linecap="round"/>
+  <rect x="52" y="80" width="16" height="12" rx="2" fill="#1b2a5e" opacity=".25"/>
+  <path d="M33 106h54" stroke="#8a5a2b" stroke-width="7"/>
+  <path d="M44 50Q34 56 36 68" fill="none" stroke="#5a3412" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="60" cy="44" r="17" fill="#f1c59b" stroke="#1b2a5e" stroke-width="4"/>
+  <circle cx="54" cy="47" r="2.4" fill="#1b2a5e"/><circle cx="67" cy="47" r="2.4" fill="#1b2a5e"/>
+  <path d="M53 53q7 6 14 0" fill="none" stroke="#1b2a5e" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="43" y1="50" x2="39" y2="38" stroke="#ffc61a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 38Q43 21 60 21Q77 21 78 38Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M38 38H82" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 21V33" stroke="#1b2a5e" stroke-width="2.5"/>
+</svg>
+  <h1>Bilan <span>Pythagore</span></h1>
+  <p class="sub">50 exercices corrigés pour t'entraîner à la maison&nbsp;: du ★ pour démarrer au ★★★ type brevet. Calculs, rédactions, problèmes de la vie courante et exercices interactifs.</p>
+</header>
+
+<div class="regles">
+  <b class="tag">Comment ça marche&nbsp;?</b>
+  <ol>
+    <li>Choisis un <b>niveau</b>, un <b>type</b> ou un <b>thème</b>. Sans filtre, tu vois tout.</li>
+    <li>Cherche sur ton <b>cahier</b>, puis tape tes résultats et clique sur <b>Vérifier</b>.</li>
+    <li>Tu bloques&nbsp;? Ouvre l'<b>astuce</b> 💡. La <b>solution</b> ✅ s'ouvre après un essai.</li>
+    <li><b>🎲 Nouvelles valeurs</b>&nbsp;: le même exercice avec d'autres nombres. Refais-le jusqu'à ce que ce soit facile&nbsp;!</li>
+  </ol>
+</div>
+
+<details class="rappel">
+  <summary>📌 Le rappel de la leçon</summary>
+  <div class="in">
+    <div class="outils">
+      <div class="o"><b>Calculer un côté</b><span>L'angle droit est connu&nbsp;: <strong>théorème de Pythagore</strong>.</span></div>
+      <div class="o"><b>Prouver l'angle droit</b><span>Plus grand côté, deux calculs à part, <strong>égaux</strong>&nbsp;: <strong>réciproque</strong>.</span></div>
+      <div class="o"><b>Refuser l'angle droit</b><span>Deux calculs <strong class="neq">≠</strong>&nbsp;: l'égalité n'est pas vérifiée, pas rectangle.</span></div>
+      <div class="o fin"><b>Conclure</b><span>L'angle droit est <strong>en face du plus grand côté</strong>. Une phrase qui répond à la question.</span></div>
+    </div>
+    <a class="lien" href="../4e-ch6-lecon/">Revoir la leçon complète ▶</a>
+  </div>
+</details>
+
+<div id="entr"><noscript><p><b>Cette page a besoin de JavaScript&nbsp;: active-le dans ton navigateur.</b></p></noscript></div>
+
+</div>
+
+<script src="../../assets/entrainement.js"></script>
+<script>
+(function () {
+  "use strict";
+  var U = ENTR.U, fr = U.fr, sq = U.sq, L = U.pastille;
+  function PH(t) { return "<span class='phrase'>" + t + "</span>"; }
+  function N(t) { return "<span class='n'>" + t + "</span>"; }
+  function svg(vb, alt, inner) { return '<svg viewBox="' + vb + '" role="img" aria-label="' + alt + '">' + inner + "</svg>"; }
+  function P(x, y, t) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="800" font-size="14" fill="#1b2a5e">' + t + "</text>"; }
+  function Tx(x, y, t, c, s) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="600" font-style="italic" font-size="' + (s || 11) + '" fill="' + (c || "#56608a") + '">' + t + "</text>"; }
+  function Ld(x1, y1, x2, y2, c, w, d) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (c || "#1b2a5e") + '" stroke-width="' + (w || 2.5) + '"' + (d ? ' stroke-dasharray="' + d + '"' : "") + ' stroke-linecap="round"/>'; }
+  /* point d'intersection de deux cercles (centre p1 rayon r1, centre p2 rayon r2) ; cote = 1 ou -1 */
+  function inter(p1, r1, p2, r2, cote) {
+    var dx = p2[0] - p1[0], dy = p2[1] - p1[1], d = Math.sqrt(dx * dx + dy * dy), a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+    var mx = p1[0] + a * dx / d, my = p1[1] + a * dy / d;
+    return [mx - cote * h * dy / d, my + cote * h * dx / d];
+  }
+
+  /* ===================== analyse d'un triangle ===================== */
+  /* s = ["A","B","C"], l = [AB, BC, AC] */
+  function seg(s, i) { return i === 0 ? s[0] + s[1] : i === 1 ? s[1] + s[2] : s[0] + s[2]; }
+  function oppose(s, i) { return i === 0 ? s[2] : i === 1 ? s[0] : s[1]; }
+  function analyse(s, l) {
+    var h = 0; if (l[1] > l[h]) h = 1; if (l[2] > l[h]) h = 2;
+    var o = [0, 1, 2].filter(function (i) { return i !== h; });
+    var c2 = sq(l[h]), a2 = sq(l[o[0]]), b2 = sq(l[o[1]]), som = U.r(a2 + b2);
+    var A = {
+      s: s, l: l, h: h, o: o, c2: c2, a2: a2, b2: b2, som: som, rect: Math.abs(c2 - som) < 1e-9, sommet: oppose(s, h),
+      g: seg(s, h), x: seg(s, o[0]), y: seg(s, o[1]), tri: s.join("")
+    };
+    A.l1 = "D'une part, " + A.g + "² = " + fr(l[h]) + "² = " + fr(c2) + ".";
+    A.l2 = "D'autre part, " + A.x + "² + " + A.y + "² = " + fr(l[o[0]]) + "² + " + fr(l[o[1]]) + "² = " + fr(a2) + " + " + fr(b2) + " = " + fr(som) + ".";
+    A.redac = "Dans le triangle " + A.tri + ", le plus grand côté est [" + A.g + "].<br>" + N(A.l1) + "<br>" + N(A.l2) + "<br>" +
+      (A.rect ? "On constate que " + A.g + "² = " + A.x + "² + " + A.y + "².<br>D'après la réciproque du théorème de Pythagore, " + A.tri + " est rectangle en " + A.sommet + "."
+              : "On constate que " + A.g + "² ≠ " + A.x + "² + " + A.y + "².<br>L'égalité de Pythagore n'est pas vérifiée, donc " + A.tri + " n'est pas rectangle.");
+    return A;
+  }
+  /* erreurs typiques sur le carré du plus grand côté et sur la somme des deux autres carrés */
+  function errC2(A) {
+    var c = A.l[A.h], p = [
+      { v: U.r(2 * c), m: "Tu as multiplié par 2. Le carré, c'est le nombre multiplié par lui-même : " + fr(c) + " × " + fr(c) + "." },
+      { v: c, m: "Tu as oublié de mettre au carré." },
+      { v: A.a2, m: "Ce n'est pas le plus grand côté. Compare bien les trois longueurs." },
+      { v: A.b2, m: "Ce n'est pas le plus grand côté. Compare bien les trois longueurs." }];
+    return p.filter(function (q) { return Math.abs(q.v - A.c2) > 1e-9; });
+  }
+  function errSom(A) {
+    var a = A.l[A.o[0]], b = A.l[A.o[1]], c = A.l[A.h], p = [
+      { v: U.r(a + b), m: "Tu as additionné les longueurs. Il faut additionner leurs carrés." },
+      { v: sq(a + b), m: "(" + fr(a) + " + " + fr(b) + ")² n'est pas " + fr(a) + "² + " + fr(b) + "² : mets chaque longueur au carré, puis additionne." },
+      { v: U.r(2 * a + 2 * b), m: "Tu as multiplié par 2 au lieu de mettre au carré." },
+      { v: U.r(A.c2 + A.a2), m: "Le plus grand côté ne va pas dans la somme : il reste seul de son côté." },
+      { v: U.r(A.c2 + A.b2), m: "Le plus grand côté ne va pas dans la somme : il reste seul de son côté." }];
+    return p.filter(function (q) { return Math.abs(q.v - A.som) > 1e-9; });
+  }
+  var TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [20, 21, 29], [9, 12, 15], [6, 8, 10], [12, 16, 20], [15, 20, 25], [10, 24, 26], [7, 24, 25], [12, 35, 37]];
+  function estRect(t) { var u = t.slice().sort(function (a, b) { return a - b; }); return Math.abs(sq(u[2]) - sq(u[0]) - sq(u[1])) < 1e-9; }
+  /* un triangle « presque rectangle » : on décale une longueur d'un pas */
+  function presque(t, pas) {
+    var u;
+    do { u = t.slice(); var i = U.rnd(0, 2); u[i] = U.r(u[i] + (Math.random() < 0.5 ? -pas : pas)); } while (estRect(u) || u.some(function (x) { return x <= 0; }) || u[0] + u[1] <= u[2] || u[0] + u[2] <= u[1] || u[1] + u[2] <= u[0]);
+    return u;
+  }
+  /* place les trois longueurs sur les côtés [AB], [BC], [AC] au hasard */
+  function placer(t) { return U.melange(t); }
+  function textCotes(A, unite, ordre) {
+    var idx = ordre || U.melange([0, 1, 2]);
+    return idx.map(function (i) { return seg(A.s, i) + " = " + fr(A.l[i]) + "&nbsp;" + (unite || "cm"); }).join(" ; ");
+  }
+  /* dessin d'un triangle volontairement déformé (pour ne pas deviner l'angle droit à l'œil) */
+  function dessinFaux(A, unite) {
+    var l = A.l.slice(), k = A.h; l[k] = l[k] * (Math.random() < 0.5 ? 0.9 : 1.07);
+    var o = l.slice().sort(function (a, b) { return a - b; }); if (o[2] >= o[0] + o[1]) l[k] = A.l[k];
+    return U.tri({ s: A.s, l: l, t: A.l.map(function (x) { return fr(x) + " " + (unite || "cm"); }), droit: -1, rot: U.rnd(0, 359), alt: "Triangle " + A.tri + " (pas en vraie grandeur)" });
+  }
+
+  /* ===================== scènes de la vie courante ===================== */
+  var SC = {
+    cadre: function () { return svg("0 0 240 160", "Un cadre photo ABCD accroché au mur : AB = 24 cm, AD = 18 cm, diagonale BD = 30 cm.",
+      '<rect width="240" height="160" fill="#f3e9dc"/><path d="M0 14H240" stroke="#c9b79c" stroke-width="3"/><path d="M120 14L70 32M120 14L170 32" stroke="#8a5a2b" stroke-width="1.5"/><circle cx="120" cy="14" r="3" fill="#5a3412"/>' +
+      '<rect x="56" y="34" width="128" height="96" fill="#bfe3f5" stroke="#8a5a2b" stroke-width="9"/><path d="M61 125L95 82L118 108L140 88L179 125Z" fill="#5fae4e"/><circle cx="160" cy="56" r="9" fill="#ffc61a"/>' +
+      Ld(184, 130, 56, 34, "#c0392b", 2, "6 5") + P(46, 144, "A") + P(196, 144, "B") + P(46, 30, "D") +
+      L(120, 147, "24 cm") + L(33, 82, "18 cm") + L(128, 72, "30 cm")); },
+    boite: function () { return svg("0 0 240 160", "Le fond d'une boîte à chaussures ABCD vu de dessus : AB = 28 cm, AD = 21 cm, diagonale BD = 36 cm.",
+      '<rect width="240" height="160" fill="#e9eef5"/><rect x="44" y="20" width="160" height="120" rx="3" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/><rect x="52" y="28" width="144" height="104" fill="#f1d3a8"/>' +
+      '<ellipse cx="94" cy="58" rx="30" ry="13" fill="#e63946" stroke="#1b2a5e" stroke-width="1.5"/><ellipse cx="150" cy="104" rx="30" ry="13" fill="#e63946" stroke="#1b2a5e" stroke-width="1.5"/><path d="M76 58h22M132 104h22" stroke="#fff" stroke-width="2"/>' +
+      Ld(204, 140, 44, 20, "#1f56d6", 2.2, "6 5") + P(34, 152, "A") + P(214, 152, "B") + P(34, 18, "D") +
+      L(124, 151, "28 cm") + L(26, 82, "21 cm") + L(134, 72, "36 cm")); },
+    camion: function () { return svg("0 0 240 160", "Un camion de déménagement : le plateau R est à 0,7 m au-dessus du sol (point H), la rampe va de R au point S du sol, avec HS = 2,4 m.",
+      '<rect width="240" height="160" fill="#e6f2fb"/><rect y="132" width="240" height="28" fill="#c9c9c9"/>' +
+      '<rect x="132" y="38" width="98" height="68" fill="#fff" stroke="#1b2a5e" stroke-width="2.5"/><rect x="132" y="98" width="98" height="8" fill="#1b2a5e"/><text x="181" y="76" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="800" font-size="13" fill="#1f56d6">DÉMÉNAGE</text>' +
+      '<circle cx="152" cy="126" r="10" fill="#1b2a5e"/><circle cx="208" cy="126" r="10" fill="#1b2a5e"/><circle cx="152" cy="126" r="4" fill="#c9c9c9"/><circle cx="208" cy="126" r="4" fill="#c9c9c9"/>' +
+      '<path d="M132 104L50 132" stroke="#8a95a8" stroke-width="6" stroke-linecap="round"/>' + Ld(132, 106, 132, 132, "#c0392b", 1.8, "4 3") + Ld(132, 132, 50, 132, "#c0392b", 1.8, "4 3") +
+      '<path d="M132 124H124V132" fill="none" stroke="#c0392b" stroke-width="1.6"/>' + P(126, 98, "R") + P(140, 150, "H") + P(46, 150, "S") +
+      L(150, 119, "0,7 m") + L(91, 147, "2,4 m") + L(84, 107, "?")); },
+    tente: function () { return svg("0 0 240 160", "Une tente : le mât [MP] mesure 1,5 m, la sardine S est à 2 m du pied P, le hauban [MS] mesure 2,5 m.",
+      '<rect width="240" height="160" fill="#dff1fb"/><rect y="128" width="240" height="32" fill="#8cc56a"/><circle cx="208" cy="30" r="12" fill="#ffc61a"/>' +
+      '<path d="M24 128L100 52L100 128Z" fill="#2a9d8f" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 128L80 98L84 128Z" fill="#1b6f66"/>' +
+      Ld(100, 50, 100, 128, "#5a3412", 4) + Ld(100, 52, 198, 128, "#8a5a2b", 2, "5 3") + '<path d="M198 128l4 10" stroke="#1b2a5e" stroke-width="3"/>' +
+      P(100, 44, "M") + P(108, 146, "P") + P(208, 124, "S") + L(124, 92, "1,5 m") + L(150, 145, "2 m") + L(160, 80, "2,5 m")); },
+    portail: function () { return svg("0 0 240 164", "Un portail en bois ABCD : largeur AB = 2,4 m, hauteur AD = 1 m, écharpe en diagonale BD = 260 cm.",
+      '<rect width="240" height="164" fill="#eaf4e4"/><rect y="138" width="240" height="26" fill="#b9a27f"/>' +
+      '<rect x="22" y="56" width="8" height="84" fill="#8a95a8"/><rect x="210" y="56" width="8" height="84" fill="#8a95a8"/>' +
+      [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<rect x="' + (32 + i * 22) + '" y="64" width="20" height="72" fill="#d9a066" stroke="#8a5a2b" stroke-width="1.2"/>'; }).join("") +
+      '<rect x="32" y="64" width="176" height="9" fill="#b07a42"/><rect x="32" y="127" width="176" height="9" fill="#b07a42"/><path d="M204 130L36 70" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/>' +
+      P(30, 154, "A") + P(212, 154, "B") + P(30, 54, "D") + L(120, 150, "2,4 m") + L(14, 100, "1 m") + L(128, 92, "260 cm")); },
+    carreleur: function () { return svg("0 0 240 160", "Vu de dessus, le coin O d'une pièce : repère A à 60 cm sur un mur, repère B à 80 cm sur l'autre, mesure AB = 98 cm.",
+      '<rect width="240" height="160" fill="#f7f2ea"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<path d="M' + (44 + i * 34) + ' 20V132M44 ' + (20 + i * 22) + 'H232" stroke="#e3d8c6" stroke-width="1"/>'; }).join("") +
+      '<path d="M40 14V136H234" fill="none" stroke="#56608a" stroke-width="9" stroke-linejoin="miter"/>' +
+      '<circle cx="44" cy="60" r="4" fill="#c0392b"/><circle cx="140" cy="132" r="4" fill="#c0392b"/>' + Ld(44, 60, 140, 132, "#ffc61a", 4) + Ld(44, 60, 140, 132, "#1b2a5e", 1, "3 3") +
+      '<rect x="180" y="96" width="36" height="28" fill="#fff" stroke="#1b2a5e" stroke-width="1.5"/><rect x="186" y="90" width="36" height="28" fill="#fff" stroke="#1b2a5e" stroke-width="1.5"/>' +
+      P(30, 150, "O") + P(28, 64, "A") + P(142, 152, "B") + L(23, 98, "60 cm") + L(92, 147, "80 cm") + L(104, 84, "98 cm")); },
+    toboggan: function () { return svg("0 0 240 160", "Deux toboggans. Toboggan 1 : échelle verticale de 1,2 m, la glissière arrive au sol à 3,5 m du pied de l'échelle. Toboggan 2 : hauteur 1,8 m, 2,5 m au sol, glissière de 3 m.",
+      '<rect width="240" height="160" fill="#e1f1fb"/><rect y="128" width="240" height="32" fill="#8cc56a"/>' +
+      Ld(22, 128, 22, 92, "#e63946", 3) + Ld(30, 128, 30, 92, "#e63946", 3) + [100, 108, 116, 124].map(function (y) { return Ld(22, y, 30, y, "#e63946", 2); }).join("") +
+      '<path d="M30 92Q60 96 120 128" fill="none" stroke="#ffc61a" stroke-width="6" stroke-linecap="round"/>' +
+      Ld(142, 128, 142, 74, "#1f56d6", 3) + Ld(150, 128, 150, 74, "#1f56d6", 3) + [82, 92, 102, 112, 122].map(function (y) { return Ld(142, y, 150, y, "#1f56d6", 2); }).join("") +
+      '<path d="M150 74L222 128" fill="none" stroke="#2a9d8f" stroke-width="6" stroke-linecap="round"/>' +
+      Tx(58, 20, "Toboggan 1", "#1b2a5e", 12) + Tx(184, 20, "Toboggan 2", "#1b2a5e", 12) +
+      L(26, 80, "1,2 m") + L(76, 144, "3,5 m") + L(84, 98, "?") + L(124, 88, "1,8 m") + L(186, 144, "2,5 m") + L(204, 90, "3 m")); },
+    pingpong: function () { return svg("0 0 240 162", "Une table de ping-pong ABCD vue de dessus : AB = 2,74 m, AD = 1,525 m, diagonale BD mesurée 3,12 m.",
+      '<rect width="240" height="162" fill="#f0ece4"/><rect x="30" y="30" width="180" height="100" fill="#1f56d6" stroke="#fff" stroke-width="3"/><path d="M30 80H210" stroke="#fff" stroke-width="1.5"/><path d="M120 24V136" stroke="#1b2a5e" stroke-width="4"/>' +
+      Ld(210, 130, 30, 30, "#ffc61a", 2.4, "7 5") + '<circle cx="176" cy="54" r="4" fill="#fff" stroke="#e08a2e" stroke-width="1.5"/>' +
+      P(22, 146, "A") + P(218, 146, "B") + P(22, 26, "D") + L(120, 148, "2,74 m") + L(30, 80, "1,525 m") + L(150, 76, "3,12 m")); },
+    solaire: function () { return svg("0 0 240 160", "Un panneau solaire sur un toit plat : panneau AC de 1,7 m, montant AB de 0,8 m, pied BC de 1,5 m au sol.",
+      '<rect width="240" height="160" fill="#dff1fb"/><circle cx="212" cy="26" r="13" fill="#ffc61a"/><rect y="130" width="240" height="30" fill="#b9b2a6"/>' +
+      Ld(68, 130, 68, 52, "#8a95a8", 4) + '<path d="M68 52L218 130" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M68 52L218 130" stroke="#1f56d6" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 2"/>' +
+      P(60, 46, "A") + P(60, 148, "B") + P(224, 148, "C") + L(46, 92, "0,8 m") + L(143, 145, "1,5 m") + L(156, 78, "1,7 m")); },
+    foot: function () { return svg("0 0 240 164", "Un terrain de foot rectangulaire à tracer : 60 m sur 45 m. Quelle diagonale ?",
+      '<rect width="240" height="164" fill="#6fbf5a"/><rect x="42" y="20" width="156" height="117" fill="#5fae4e" stroke="#fff" stroke-width="2.5"/><path d="M120 20V137" stroke="#fff" stroke-width="2"/><circle cx="120" cy="78" r="16" fill="none" stroke="#fff" stroke-width="2"/>' +
+      '<rect x="42" y="56" width="18" height="44" fill="none" stroke="#fff" stroke-width="2"/><rect x="180" y="56" width="18" height="44" fill="none" stroke="#fff" stroke-width="2"/>' +
+      Ld(198, 137, 42, 20, "#ffc61a", 2.4, "7 5") + P(34, 152, "A") + P(206, 152, "B") + P(34, 18, "D") + L(120, 152, "60 m") + L(24, 78, "45 m") + L(146, 70, "?")); },
+    drone: function () { return svg("0 0 240 160", "Le premier vol du drone : de P vers l'est jusqu'à Q (120 m), puis vers le nord jusqu'à R (50 m), puis retour en ligne droite vers P.",
+      '<rect width="240" height="160" fill="#f4f8ee"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<path d="M' + (i * 30) + ' 0V160M0 ' + (i * 20) + 'H240" stroke="#dfe8d2" stroke-width="1"/>'; }).join("") +
+      '<path d="M214 18v22M208 26l6 -8l6 8" fill="none" stroke="#1b2a5e" stroke-width="2"/>' + Tx(214, 52, "N", "#1b2a5e", 12) +
+      Ld(30, 130, 174, 130, "#1b2a5e", 3) + Ld(174, 130, 174, 70, "#1b2a5e", 3) + Ld(174, 70, 30, 130, "#c0392b", 2.2, "6 5") +
+      '<path d="M174 120h-10v10" fill="none" stroke="#c0392b" stroke-width="1.8"/>' +
+      '<g transform="translate(174 62)"><rect x="-8" y="-4" width="16" height="8" rx="2" fill="#1b2a5e"/><path d="M-16 -8h10M6 -8h10" stroke="#1b2a5e" stroke-width="2.5"/></g>' +
+      P(24, 148, "P") + P(184, 148, "Q") + P(190, 64, "R") + L(102, 146, "120 m") + L(198, 100, "50 m") + L(94, 92, "?")); },
+    terrain: function () {
+      var A = [40, 132], B = [148, 132], D = [40, 51], C = inter(B, 72, D, 120, 1);
+      return svg("0 0 240 160", "Plan du terrain ABCD avec la diagonale [BD] : AB = 36 m, AD = 27 m, BD = 45 m, BC = 24 m, CD = 40 m.",
+        '<rect width="240" height="160" fill="#f6f0e2"/><polygon points="' + [A, B, C, D].map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" fill="#cfe8b9" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' +
+        Ld(B[0], B[1], D[0], D[1], "#1b2a5e", 1.8, "6 4") + '<rect x="122" y="66" width="18" height="14" fill="#e63946" stroke="#1b2a5e" stroke-width="1.3"/><path d="M119 66L131 57L143 66" fill="#8a5a2b" stroke="#1b2a5e" stroke-width="1.3"/>' +
+        '<circle cx="62" cy="112" r="7" fill="#5fae4e" stroke="#3d7d33" stroke-width="1.2"/><circle cx="74" cy="118" r="5" fill="#5fae4e" stroke="#3d7d33" stroke-width="1.2"/>' +
+        P(30, 146, "A") + P(156, 148, "B") + P(170, 56, "C") + P(32, 46, "D") +
+        L(94, 146, "36 m") + L(22, 92, "27 m") + L(92, 96, "45 m") + L(176, 98, "24 m") + L(100, 42, "40 m"));
+    },
+    tyro: function () { return svg("0 0 240 160", "Une tyrolienne : départ sur une plateforme à 12 m de haut, arrivée sur une plateforme à 3 m de haut, à 40 m de distance au sol.",
+      '<rect width="240" height="160" fill="#e1f1fb"/><rect y="136" width="240" height="24" fill="#8cc56a"/>' +
+      '<rect x="22" y="30" width="10" height="106" fill="#8a5a2b"/><circle cx="27" cy="26" r="18" fill="#3d7d33"/><rect x="16" y="40" width="34" height="5" fill="#5a3412"/>' +
+      '<rect x="206" y="104" width="10" height="32" fill="#8a5a2b"/><circle cx="211" cy="96" r="14" fill="#3d7d33"/><rect x="194" y="112" width="34" height="5" fill="#5a3412"/>' +
+      Ld(44, 42, 200, 112, "#1b2a5e", 2) + '<g transform="translate(110 72)"><circle cx="0" cy="0" r="5" fill="#f1c59b" stroke="#1b2a5e" stroke-width="1.5"/><path d="M0 5v12M-6 10h12M0 17l-5 8M0 17l5 8M0 -5v-6" stroke="#e63946" stroke-width="3" stroke-linecap="round"/></g>' +
+      Ld(8, 42, 8, 136, "#c0392b", 1.5, "3 3") + Ld(232, 114, 232, 136, "#c0392b", 1.5, "3 3") + Ld(44, 148, 200, 148, "#c0392b", 1.5, "3 3") +
+      L(18, 90, "12 m") + L(222, 125, "3 m") + L(122, 148, "40 m") + L(128, 84, "câble ?")); },
+    ecran: function () { return svg("0 0 240 160", "Un écran de télévision : 121,8 cm de large et 68,5 cm de haut. Sa diagonale ?",
+      '<rect width="240" height="160" fill="#efe9f6"/><rect x="36" y="30" width="160" height="90" rx="3" fill="#1b2a5e"/><rect x="41" y="35" width="150" height="80" fill="#7fc3ea"/><path d="M41 115L90 74L120 98L150 70L191 115Z" fill="#2a9d8f"/>' +
+      '<path d="M104 120h24l8 16h-40z" fill="#56608a"/>' + Ld(191, 35, 41, 115, "#ffc61a", 2.2, "6 4") +
+      L(116, 18, "121,8 cm") + L(214, 75, "68,5 cm") + L(122, 70, "?")); },
+    rando: function () { return svg("0 0 240 160", "Croquis de la carte : le refuge R, le lac L et le sommet S. Sur la carte : RL = 4,8 cm, LS = 6,4 cm, RS = 8 cm.",
+      '<rect width="240" height="160" fill="#eef6e0"/><ellipse cx="160" cy="58" rx="70" ry="44" fill="none" stroke="#c9b28a" stroke-width="1.2"/><ellipse cx="164" cy="52" rx="44" ry="26" fill="none" stroke="#c9b28a" stroke-width="1.2"/><ellipse cx="168" cy="44" rx="20" ry="12" fill="none" stroke="#c9b28a" stroke-width="1.2"/>' +
+      '<ellipse cx="114" cy="132" rx="20" ry="9" fill="#7fc3ea"/>' + '<path d="M30 114h16v12h-16zM27 115l11 -9l11 9" fill="#e63946" stroke="#1b2a5e" stroke-width="1.3"/>' + '<path d="M160 22l12 -14l12 14z" fill="#8a95a8" stroke="#1b2a5e" stroke-width="1.3"/>' +
+      Ld(40, 124, 114, 128, "#8a5a2b", 3, "6 4") + Ld(114, 128, 170, 26, "#8a5a2b", 3, "6 4") + Ld(40, 124, 170, 26, "#c0392b", 2, "2 4") +
+      P(32, 144, "R") + P(122, 150, "L") + P(186, 30, "S") + L(72, 140, "4,8 cm") + L(164, 88, "6,4 cm") + L(92, 70, "8 cm")); }
+  };
+
+  /* ===================== figures géométriques ===================== */
+  var FIG = {
+    parallelo: function () { return svg("0 0 240 150", "Un parallélogramme ABCD avec la diagonale [AC] : AB = 4,5 cm, BC = 6 cm, AC = 7,5 cm.",
+      '<polygon points="34,124 140,124 206,32 100,32" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' + Ld(34, 124, 206, 32, "#1b2a5e", 1.8, "6 4") +
+      P(24, 138, "A") + P(148, 140, "B") + P(214, 30, "C") + P(92, 26, "D") + L(87, 138, "4,5 cm") + L(194, 82, "6 cm") + L(112, 72, "7,5 cm")); },
+    efg: function () { return svg("0 0 240 150", "Un triangle EFG, le point H sur [FG] et le segment [EH] : EF = 15 cm, EH = 12 cm, FH = 9 cm, HG = 16 cm.",
+      '<polygon points="16,124 226,124 92,26" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' + Ld(92, 26, 104, 124, "#1b2a5e", 2) +
+      P(92, 18, "E") + P(10, 140, "F") + P(232, 140, "G") + P(106, 142, "H") + L(42, 72, "15 cm") + L(112, 80, "12 cm") + L(60, 139, "9 cm") + L(166, 139, "16 cm")); },
+    carres: function () {
+      /* triangle volontairement pas rectangle à l'œil, avec un carré sur chaque côté */
+      var A = [96, 98], B = [148, 98], C = [118, 58], h = "";
+      function carre(p, q, aire, c) {
+        var dx = q[0] - p[0], dy = q[1] - p[1], n = [dy, -dx];
+        var r = [q[0] + n[0], q[1] + n[1]], s = [p[0] + n[0], p[1] + n[1]];
+        h += '<polygon points="' + [p, q, r, s].map(function (z) { return z[0].toFixed(1) + "," + z[1].toFixed(1); }).join(" ") + '" fill="' + c + '" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/>';
+        h += L((p[0] + q[0] + r[0] + s[0]) / 4, (p[1] + q[1] + r[1] + s[1]) / 4, aire);
+      }
+      carre(B, A, "122 cm²", "#ffe45e"); carre(A, C, "50 cm²", "#bfe3f5"); carre(C, B, "72 cm²", "#cfe8b9");
+      return svg("0 0 240 170", "Un triangle et un carré construit sur chacun de ses côtés. Aires des carrés : 50 cm², 72 cm² et 122 cm² (le plus grand est sur le plus grand côté).",
+        h + '<polygon points="96,98 148,98 118,58" fill="#fff" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' + P(88, 96, "A") + P(156, 96, "B") + P(118, 52, "C"));
+    }
+  };
+  function quadFig(n, ab, bc, cd, ad, unite) {
+    var k = 96 / Math.max(ab, bc), B = [0, 0], A = [0, -ab * k], C = [bc * k, 0];
+    function cote(p) { return (C[0] - A[0]) * (p[1] - A[1]) - (C[1] - A[1]) * (p[0] - A[0]); }
+    var D = inter(A, ad * k, C, cd * k, 1);
+    if (cote(D) * cote(B) > 0) D = inter(A, ad * k, C, cd * k, -1);
+    D = [D[0] + U.rnd(-12, 12), D[1] + U.rnd(-12, 12)];
+    var pts = [A, B, C, D], xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var mx = Math.min.apply(null, xs), Mx = Math.max.apply(null, xs), my = Math.min.apply(null, ys), My = Math.max.apply(null, ys);
+    var s = Math.min(160 / (Mx - mx), 108 / (My - my)), f = function (p) { return [44 + (p[0] - mx) * s, 24 + (p[1] - my) * s]; };
+    var a = f(A), b = f(B), c = f(C), d = f(D);
+    function lab(p, q, t, dx, dy) { return L((p[0] + q[0]) / 2 + (dx || 0), (p[1] + q[1]) / 2 + (dy || 0), t); }
+    return svg("0 0 240 156", "Un quadrilatère " + n.join("") + " avec la diagonale [" + n[0] + n[2] + "], angle droit codé en " + n[1] + ".",
+      '<polygon points="' + [a, b, c, d].map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' +
+      Ld(a[0], a[1], c[0], c[1], "#1b2a5e", 1.8, "6 4") + '<path d="M' + b[0] + " " + (b[1] - 10) + "h10v10" + '" fill="none" stroke="#c0392b" stroke-width="2"/>' +
+      P(a[0] - 10, a[1] + 4, n[0]) + P(b[0] - 10, b[1] + 12, n[1]) + P(c[0] + 6, c[1] + 14, n[2]) + P(d[0] + 10, d[1] - 4, n[3]) +
+      lab(a, b, fr(ab) + " " + unite, -16, 0) + lab(b, c, fr(bc) + " " + unite, 0, 12) + lab(c, d, fr(cd) + " " + unite, 14, 0) + lab(a, d, fr(ad) + " " + unite, 0, -12));
+  }
+
+  /* ===================== widgets interactifs ===================== */
+  function serieHtml(n, k) { var h = '<div class="w-serie">'; for (var i = 0; i < n; i++) h += '<span class="w-pt' + (i < k ? " on" : "") + '"></span>'; return h + "<span>" + k + "/" + n + " d'affilée</span></div>"; }
+  var WID = {
+    /* 1. Clique sur le sommet de l'angle droit (ou « aucun ») — série à réussir d'affilée */
+    sommet: { alea: true,
+      init: function (box, opt) {
+        var s = box.__s = { serie: 0, but: opt.n || 5, done: false, msg: "" };
+        function tirer() {
+          var t = U.pick(TRIPLES), k = t[2] > 25 ? 1 : U.pick([1, 1, 2]); t = t.map(function (x) { return x * k; });
+          if (Math.random() < 0.35) t = presque(t, 1);
+          s.A = analyse(U.noms(), placer(t));
+          s.fig = dessinFaux(s.A);
+        }
+        function draw() {
+          var A = s.A, h = serieHtml(s.but, s.serie);
+          if (s.done) h += '<div class="w-gagne">🎉 Bravo ! ' + s.but + " bonnes réponses d'affilée.</div>";
+          h += '<p class="w-q">Où est l\'angle droit&nbsp;? <small>(figure pas en vraie grandeur)</small></p><div class="w-svg">' + s.fig + '</div><div class="w-btns">';
+          A.s.forEach(function (x) { h += '<button type="button" class="w-big" data-r="' + x + '">' + x + "</button>"; });
+          h += '<button type="button" class="w-big" data-r="-">Aucun</button></div><div class="w-msg">' + s.msg + "</div>";
+          box.innerHTML = h;
+        }
+        tirer(); draw();
+        box.onclick = function (ev) {
+          var b = ev.target.closest("[data-r]"); if (!b) return;
+          var A = s.A, r = b.getAttribute("data-r"), bon = A.rect ? A.sommet : "-";
+          var expl = A.g + "² = " + fr(A.c2) + " et " + A.x + "² + " + A.y + "² = " + fr(A.som) + (A.rect ? " : égaux, angle droit en " + A.sommet + "." : " : pas égaux, aucun angle droit.");
+          if (r === bon) { s.serie++; s.msg = '<span class="w-ok">✔ ' + expl + "</span>"; if (s.serie >= s.but) s.done = true; }
+          else { s.serie = 0; s.msg = '<span class="w-ko">✘ ' + expl + "</span> On recommence la série."; }
+          tirer(); draw();
+        };
+      },
+      check: function (box) { var s = box.__s; return s.done ? { ok: true } : { m: "Il te faut " + s.but + " bonnes réponses d'affilée. Ta série : " + s.serie + "/" + s.but + "." }; }
+    },
+    /* 2. La balance de Pythagore : on règle un côté jusqu'à l'équilibre */
+    balance: { alea: true,
+      init: function (box, opt) {
+        var s = box.__s = {};
+        function tirer() {
+          if (opt.mode === "cote") {
+            var t = U.pick([[4.5, 6, 7.5], [2.5, 6, 6.5], [6, 4.5, 7.5], [4, 7.5, 8.5], [7.5, 10, 12.5]]);
+            s.a = t[0]; s.c = t[2]; s.cible = t[1]; s.pas = 0.5;
+            do { s.v = U.r(U.rnd(Math.ceil((s.c - s.a) / 0.5) + 1, Math.round(s.c / 0.5)) * 0.5); } while (Math.abs(s.v - s.cible) < 1);
+          } else {
+            var u = U.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]]);
+            s.a = u[0]; s.b = u[1]; s.cible = u[2]; s.pas = 1;
+            do { s.v = U.rnd(u[1] + 1, u[0] + u[1] - 1); } while (Math.abs(s.v - s.cible) < 2);
+          }
+        }
+        function draw() {
+          var cote = opt.mode === "cote", g, d, tg, td;
+          if (cote) { g = sq(s.c); d = U.r(sq(s.a) + sq(s.v)); tg = "AC² = " + fr(g); td = "AB² + BC² = " + fr(d); }
+          else { g = sq(s.v); d = U.r(sq(s.a) + sq(s.b)); tg = "AC² = " + fr(g); td = "AB² + BC² = " + fr(d); }
+          var eq = Math.abs(g - d) < 1e-9, ang = eq ? 0 : Math.max(-16, Math.min(16, (d - g) / Math.max(g, d) * 60));
+          var ra = ang * Math.PI / 180, x1 = 160 - 92 * Math.cos(ra), y1 = 50 - 92 * Math.sin(ra), x2 = 160 + 92 * Math.cos(ra), y2 = 50 + 92 * Math.sin(ra);
+          function pan(x, y, t, c) { return Ld(x, y, x - 30, y + 40, "#56608a", 1.4) + Ld(x, y, x + 30, y + 40, "#56608a", 1.4) + '<path d="M' + (x - 58) + " " + (y + 40) + "h116l-10 14h-96z" + '" fill="' + c + '" stroke="#1b2a5e" stroke-width="2"/>' + '<text x="' + x + '" y="' + (y + 52) + '" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="13" fill="#1b2a5e">' + t + "</text>"; }
+          var sv = '<svg viewBox="0 0 320 160" role="img" aria-label="Balance : à gauche ' + tg + ", à droite " + td + (eq ? ", en équilibre" : "") + '">' +
+            '<path d="M140 156h40l-12 -14h-16z" fill="#56608a"/>' + Ld(160, 144, 160, 50, "#56608a", 5) +
+            Ld(x1, y1, x2, y2, "#1b2a5e", 5) + '<circle cx="160" cy="50" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2"/>' +
+            pan(x1, y1, tg, "#ffe45e") + pan(x2, y2, td, "#bfe3f5") + (eq ? '<text x="160" y="22" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="800" font-size="15" fill="#17703f">ÉQUILIBRE !</text>' : "") + "</svg>";
+          var la = cote ? [s.a, s.v, s.c] : [s.a, s.b, s.v];
+          var tri = la[0] + la[1] > la[2] && la[0] + la[2] > la[1] && la[1] + la[2] > la[0] ?
+            U.tri({ s: ["A", "B", "C"], l: [la[0], la[1], la[2]], t: [fr(la[0]), fr(la[1]), fr(la[2])], droit: -1, rot: 0, w: 200, h: 130, alt: "Le triangle ABC à l'échelle" }) : '<p class="w-q" style="padding:20px;text-align:center">Ce triangle ne peut pas exister&nbsp;!</p>';
+          box.innerHTML = '<p class="w-q">' + (cote ? "AC = " + fr(s.c) + " cm et AB = " + fr(s.a) + " cm sont fixés. Règle BC pour que ABC soit rectangle en B." : "AB = " + s.a + " cm et BC = " + s.b + " cm sont fixés. Règle AC pour que ABC soit rectangle en B.") + "</p>" +
+            '<div class="w-svg">' + sv + '</div><div class="w-svg" style="max-width:260px;margin:0 auto 8px">' + tri + "</div>" +
+            '<div style="text-align:center"><span class="w-st"><span>' + (cote ? "BC" : "AC") + '</span><button type="button" data-d="-1" aria-label="moins">−</button><b>' + fr(s.v) + '</b><button type="button" data-d="1" aria-label="plus">+</button><span>cm</span></span></div>';
+        }
+        tirer(); draw();
+        box.onclick = function (ev) { var b = ev.target.closest("[data-d]"); if (!b) return; s.v = U.r(Math.max(s.pas, Math.min(40, s.v + s.pas * +b.getAttribute("data-d")))); draw(); };
+      },
+      check: function (box) { var s = box.__s; return Math.abs(s.v - s.cible) < 1e-9 ? { ok: true } : { m: "La balance n'est pas en équilibre : les deux nombres ne sont pas égaux." }; }
+    },
+    /* 3. Le trieur : six triangles à classer */
+    trieur: { alea: true,
+      init: function (box, opt) {
+        var s = box.__s = { c: [] };
+        function tirer() {
+          var nR = U.rnd(2, 4), L6 = [];
+          for (var i = 0; i < 6; i++) {
+            var t = U.pick(TRIPLES).slice(), k = 1, rect = i < nR;
+            if (opt.niv === 2) { k = U.pick([0.1, 0.2, 0.5, 1.5]); if (t[2] * k > 30) k = 0.1; }
+            t = t.map(function (x) { return U.r(x * k); });
+            if (!rect) t = presque(t, opt.niv === 2 ? 0.1 : 1);
+            var tm = U.melange(t), jm = opt.niv === 2 && Math.random() < 0.4 ? U.rnd(0, 2) : -1;
+            var txt = tm.map(function (x, j) { return j === jm ? fr(U.r(x * 10)) + "&nbsp;mm" : fr(x) + "&nbsp;cm"; });
+            L6.push({ t: txt, rect: estRect(t) });
+          }
+          s.L = U.melange(L6); s.c = [null, null, null, null, null, null]; s.verif = false;
+        }
+        function draw() {
+          var h = '<p class="w-q">Classe chaque triangle. <small>Calcule sur ton brouillon !</small></p><div class="w-cartes">';
+          s.L.forEach(function (x, i) {
+            var cl = s.verif && s.c[i] !== null ? (s.c[i] === x.rect ? " ok" : " ko") : "";
+            h += '<div class="w-carte' + cl + '"><div class="cotes"><small>Triangle ' + (i + 1) + "</small>" + x.t.join(" ; ") + '</div><div class="w-duo"><button type="button" data-i="' + i + '" data-v="1" aria-pressed="' + (s.c[i] === true) + '">Rectangle</button><button type="button" data-i="' + i + '" data-v="0" aria-pressed="' + (s.c[i] === false) + '">Pas rectangle</button></div></div>';
+          });
+          box.innerHTML = h + "</div>";
+        }
+        tirer(); draw(); box.__draw = draw;
+        box.onclick = function (ev) { var b = ev.target.closest("[data-i]"); if (!b) return; s.c[+b.getAttribute("data-i")] = b.getAttribute("data-v") === "1"; s.verif = false; draw(); };
+      },
+      check: function (box) {
+        var s = box.__s, vide = s.c.filter(function (x) { return x === null; }).length;
+        if (vide) return { vide: vide === 6, m: "Classe les 6 triangles (il en reste " + vide + ")." };
+        s.verif = true; box.__draw();
+        var faux = s.L.filter(function (x, i) { return s.c[i] !== x.rect; }).length;
+        return faux ? { m: faux + " triangle" + (faux > 1 ? "s sont mal classés" : " est mal classé") + " (en rouge). Teste le plus grand côté" + (s.L.some(function (x) { return /mm/.test(x.t.join()); }) ? ", dans la même unité" : "") + "." } : { ok: true };
+      }
+    },
+    /* 4. La rédaction à trous */
+    trous: { alea: true,
+      init: function (box, opt) {
+        var s = box.__s = {};
+        function tirer() {
+          var t = U.pick(TRIPLES.slice(0, 7)).slice();
+          if (opt.niv === 2) { var k = U.pick([0.1, 0.3, 0.5, 1.5]); t = t.map(function (x) { return U.r(x * k); }); if (Math.random() < 0.5) t = presque(t, 0.1); }
+          s.A = analyse(U.noms(), placer(t));
+        }
+        function sel(id, opts, bon) { s.bon[id] = String(bon); return '<select data-s="' + id + '" aria-label="trou ' + (id + 1) + '"><option value="">…</option>' + U.melange(opts.map(function (o, i) { return [i, o]; })).map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>"; }
+        function draw() {
+          var A = s.A, a = A.l[A.o[0]], b = A.l[A.o[1]], c = A.l[A.h]; s.bon = {};
+          function trois(bon, pieges) { var r = [bon]; pieges.forEach(function (v) { v = U.r(v); if (r.length < 3 && v > 0 && r.indexOf(v) < 0) r.push(v); }); return r.map(function (v) { return fr(v); }); }
+          var oc = trois(A.c2, [2 * c, c, A.c2 + (A.c2 >= 10 ? 10 : 0.1), A.c2 * 10]);
+          var os = trois(A.som, [sq(a + b), a + b, 2 * a + 2 * b, A.som + 1]);
+          var concl = [A.s[0], A.s[1], A.s[2]].map(function (x) { return "rectangle en " + x; }).concat(["pas rectangle"]);
+          var bonConcl = A.rect ? concl.indexOf("rectangle en " + A.sommet) : 3;
+          box.innerHTML = '<p class="w-q">Complète la rédaction. <small>Calcule sur ton brouillon.</small></p><div class="w-texte">' +
+            "Triangle " + A.tri + " : " + textCotes(A, "cm", [0, 1, 2]) + ".<br>Le plus grand côté est [" + A.g + "].<br>" +
+            "D'une part, " + A.g + "² = " + fr(c) + "² = " + sel(0, oc, 0) + ".<br>" +
+            "D'autre part, " + A.x + "² + " + A.y + "² = " + fr(a) + "² + " + fr(b) + "² = " + sel(1, os, 0) + ".<br>" +
+            "On constate que " + A.g + "² " + sel(2, ["=", "≠"], A.rect ? 0 : 1) + " " + A.x + "² + " + A.y + "².<br>" +
+            sel(3, ["D'après la réciproque du théorème de Pythagore,", "D'après le théorème de Pythagore,", "L'égalité de Pythagore n'est pas vérifiée, donc"], A.rect ? 0 : 2) + " le triangle " + A.tri + " est " + sel(4, concl, bonConcl) + ".</div>";
+          Array.prototype.forEach.call(box.querySelectorAll("select"), function (x) { x.value = ""; });
+        }
+        tirer(); draw();
+        box.onchange = function (ev) { if (ev.target.tagName === "SELECT") ev.target.classList.remove("ok", "ko"); };
+      },
+      check: function (box) {
+        var s = box.__s, faux = 0, vides = 0, sels = box.querySelectorAll("select");
+        Array.prototype.forEach.call(sels, function (x) {
+          var id = x.getAttribute("data-s");
+          if (!x.value) { vides++; x.classList.remove("ok", "ko"); return; }
+          var ok = x.value === s.bon[id]; x.classList.toggle("ok", ok); x.classList.toggle("ko", !ok); if (!ok) faux++;
+        });
+        if (vides) return { vide: vides === sels.length, m: "Remplis tous les trous (il en reste " + vides + ")." };
+        return faux ? { m: faux + " trou" + (faux > 1 ? "s" : "") + " à revoir (en rouge)." } : { ok: true };
+      }
+    },
+    /* 5. Le géoplan : placer C sur un quadrillage */
+    geoplan: { alea: true,
+      init: function (box, opt) {
+        var s = box.__s = {}, W = 9, H = 7, Z = 30, besoin = opt.besoin || 2;
+        function sols(A, B) {
+          var r = [];
+          for (var x = 0; x < W; x++) for (var y = 0; y < H; y++) {
+            var C = [x, y]; if ((x === A[0] && y === A[1]) || (x === B[0] && y === B[1])) continue;
+            var ok = opt.mode === "C" ? (A[0] - x) * (B[0] - x) + (A[1] - y) * (B[1] - y) === 0 : (B[0] - A[0]) * (x - A[0]) + (B[1] - A[1]) * (y - A[1]) === 0;
+            var col = (B[0] - A[0]) * (y - A[1]) - (B[1] - A[1]) * (x - A[0]) !== 0;
+            if (ok && col) r.push(x + "," + y);
+          }
+          return r;
+        }
+        function tirer() {
+          var A, B, S;
+          do {
+            A = [U.rnd(1, W - 2), U.rnd(1, H - 2)];
+            B = [A[0] + U.rnd(-4, 4), A[1] + U.rnd(-3, 3)];
+            if (B[0] < 0 || B[0] >= W || B[1] < 0 || B[1] >= H) continue;
+            var dx = Math.abs(B[0] - A[0]), dy = Math.abs(B[1] - A[1]);
+            if (dx === 0 || dy === 0 || dx + dy < 3) continue;
+            S = sols(A, B);
+          } while (!S || S.length < besoin + 1 || S.length > 12);
+          s.A = A; s.B = B; s.sols = S; s.trouve = []; s.C = null; s.msg = "";
+        }
+        function px(p) { return [16 + p[0] * Z, 16 + (H - 1 - p[1]) * Z]; }
+        function d2(p, q) { var dx = q[0] - p[0], dy = q[1] - p[1]; return { t: Math.abs(dx) + "² + " + Math.abs(dy) + "² = " + (dx * dx + dy * dy), v: dx * dx + dy * dy }; }
+        function draw() {
+          var h = "", a = px(s.A), b = px(s.B);
+          for (var x = 0; x < W; x++) h += Ld(16 + x * Z, 16, 16 + x * Z, 16 + (H - 1) * Z, "#dbe5f6", 1);
+          for (var y = 0; y < H; y++) h += Ld(16, 16 + y * Z, 16 + (W - 1) * Z, 16 + y * Z, "#dbe5f6", 1);
+          s.trouve.forEach(function (k) { var p = px(k.split(",").map(Number)); h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#20a35a"/>'; });
+          if (s.C) { var c = px(s.C); h += '<polygon points="' + a.join(",") + " " + b.join(",") + " " + c.join(",") + '" fill="rgba(255,228,94,.55)" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' + '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="7" fill="#9b5de5" stroke="#1b2a5e" stroke-width="2"/>' + P(c[0] + 12, c[1] - 9, "C"); }
+          else h += Ld(a[0], a[1], b[0], b[1], "#1b2a5e", 2.5);
+          h += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="6" fill="#c2571a" stroke="#1b2a5e" stroke-width="2"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="6" fill="#c2571a" stroke="#1b2a5e" stroke-width="2"/>' + P(a[0] - 11, a[1] - 9, "A") + P(b[0] + 11, b[1] - 9, "B");
+          for (x = 0; x < W; x++) for (y = 0; y < H; y++) { var q = px([x, y]); h += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="13" fill="transparent" data-p="' + x + "," + y + '" style="cursor:pointer"/>'; }
+          box.innerHTML = '<p class="w-q">Touche un nœud du quadrillage pour placer C, puis teste-le. <small>Trouvé : ' + s.trouve.length + "/" + besoin + "</small></p>" +
+            '<div class="w-svg"><svg viewBox="0 0 ' + (32 + (W - 1) * Z) + " " + (32 + (H - 1) * Z) + '" role="img" aria-label="Quadrillage avec les points A et B">' + h + "</svg></div>" +
+            '<div class="w-btns"><button type="button" class="w-big" data-t="1"' + (s.C ? "" : " disabled") + '>Tester ce point C</button></div><div class="w-msg">' + s.msg + "</div>";
+        }
+        tirer(); draw();
+        box.onclick = function (ev) {
+          var p = ev.target.closest("[data-p]");
+          if (p) { s.C = p.getAttribute("data-p").split(",").map(Number); s.msg = ""; draw(); return; }
+          if (!ev.target.closest("[data-t]") || !s.C) return;
+          var k = s.C.join(","), ab = d2(s.A, s.B), ac = d2(s.A, s.C), bc = d2(s.B, s.C);
+          var calc = "AB² = " + ab.t + " ; AC² = " + ac.t + " ; BC² = " + bc.t + ".";
+          if (k === s.A.join(",") || k === s.B.join(",")) { s.msg = '<span class="w-ko">C doit être différent de A et de B.</span>'; draw(); return; }
+          var bon = s.sols.indexOf(k) >= 0;
+          if (bon && s.trouve.indexOf(k) >= 0) s.msg = '<span class="w-ok">Celui-là, tu l\'as déjà trouvé. Cherche un autre point !</span>';
+          else if (bon) { s.trouve.push(k); s.msg = '<span class="w-ok">✔ ' + calc + " " + (opt.mode === "C" ? "AB² = AC² + BC² : rectangle en C." : "BC² = AB² + AC² : rectangle en A.") + "</span>"; }
+          else s.msg = '<span class="w-ko">✘ ' + calc + " " + (opt.mode === "C" ? "AB² ≠ AC² + BC² : pas rectangle en C." : "BC² ≠ AB² + AC² : pas rectangle en A.") + "</span>";
+          draw();
+        };
+      },
+      check: function (box, opt) { var s = box.__s, n = opt.besoin || 2; return s.trouve.length >= n ? { ok: true } : { vide: !s.trouve.length && !s.C, m: "Trouve " + n + " positions de C qui marchent (" + s.trouve.length + "/" + n + " pour l'instant)." }; }
+    },
+    /* 6. Le point mobile : C glisse sur une parallèle à (AB) */
+    mobile: {
+      init: function (box) {
+        var s = box.__s = { x: 1.5, pos: [] };
+        box.innerHTML = '<div class="w-svg" data-z="svg"></div>' +
+          '<input type="range" min="0" max="10" step="0.1" value="' + s.x + '" aria-label="Position de C (en cm depuis la verticale de A)"><div class="w-lr"><span>vers A</span><span>vers B</span></div>' +
+          '<p class="w-q" style="text-align:center;margin-top:6px" data-z="lg" aria-live="polite"></p>' +
+          '<div class="w-btns"><button type="button" class="w-big" data-n="1">📍 Je note cette position</button><button type="button" class="w-big" data-n="0" style="flex:0 1 auto">Effacer</button></div>' +
+          '<div class="w-pos" data-z="pos"></div>';
+        function draw() {
+          var k = 20, ax = 14, ay = 130, cx = ax + s.x * k, cy = ay - 4.8 * k;
+          var AC = Math.sqrt(s.x * s.x + 4.8 * 4.8), BC = Math.sqrt((10 - s.x) * (10 - s.x) + 4.8 * 4.8);
+          function lg(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? "= " + fr(Math.round(v)) : "≈ " + fr(U.r(v, 2), 2); }
+          box.querySelector('[data-z="svg"]').innerHTML = '<svg viewBox="0 0 228 150" role="img" aria-label="Le segment AB de 10 cm et le point C, à ' + fr(s.x) + ' cm de la verticale de A">' +
+            Ld(4, cy, 224, cy, "#9b5de5", 1.5, "5 4") + '<polygon points="' + ax + "," + ay + " " + (ax + 200) + "," + ay + " " + cx + "," + cy + '" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#9b5de5" stroke="#1b2a5e" stroke-width="2"/>' + P(ax - 4, ay + 16, "A") + P(ax + 204, ay + 16, "B") + P(cx, cy - 10, "C") +
+            L(ax + 100, ay + 10, "10 cm") + "</svg>";
+          box.querySelector('[data-z="lg"]').innerHTML = "x = " + fr(s.x) + " cm &nbsp;·&nbsp; AC " + lg(AC) + " cm &nbsp;·&nbsp; BC " + lg(BC) + " cm";
+          box.querySelector('[data-z="pos"]').innerHTML = s.pos.map(function (p) { return "<span>📍 x = " + fr(p) + "</span>"; }).join("");
+        }
+        draw();
+        box.oninput = function (ev) { if (ev.target.type === "range") { s.x = U.r(+ev.target.value, 1); draw(); } };
+        box.onclick = function (ev) { var b = ev.target.closest("[data-n]"); if (!b) return; if (b.getAttribute("data-n") === "1") { if (s.pos.indexOf(s.x) < 0) s.pos.push(s.x); } else s.pos = []; draw(); };
+      },
+      check: function (box) {
+        var s = box.__s, bons = [3.6, 6.4], faux = s.pos.filter(function (p) { return bons.indexOf(p) < 0; }), n = bons.filter(function (b) { return s.pos.indexOf(b) >= 0; }).length;
+        if (!s.pos.length) return { vide: true, m: "Note au moins une position avec le bouton 📍." };
+        if (faux.length) { var p = faux[0], v = U.r(p * p + 4.8 * 4.8 + (10 - p) * (10 - p) + 4.8 * 4.8, 2); return { m: "À x = " + fr(p) + " : AC² + BC² = " + fr(v) + ", et AB² = 100. Pas égaux : pas rectangle en C. Efface cette position." }; }
+        return n === 2 ? { ok: true } : { m: "Bien vu ! Mais il y a une deuxième position. Cherche de l'autre côté." };
+      }
+    }
+  };
+
+  /* ===================== LES 50 EXERCICES ===================== */
+  function CH(q, o, ligne) { return { k: "ch", q: q, ligne: !!ligne, o: o.map(function (x) { return x[1] === true ? { t: x[0], ok: true } : { t: x[0], m: x[1] }; }) }; }
+  function NUM(pre, ans, post, p, tol) { return { k: "num", pre: pre, ans: ans, post: post || "", tol: tol, p: (p || []).map(function (x) { return Array.isArray(x) ? { v: x[0], m: x[1], t: x[2] } : x; }) }; }
+  function W(w, opt) { return { k: "w", w: w, opt: opt || {} }; }
+  var NVG = "La figure n'est pas en vraie grandeur.";
+  var EX = [
+    /* ======================= ★ ======================= */
+    { id: "E01", niv: 1, type: "calcul", theme: "cote", titre: "Carrés express", but: "Je calcule un carré sans me tromper",
+      gen: function () {
+        var n = U.rnd(11, 19), d = U.rnd(2, 9), m = U.rnd(1, 4), dd = U.r(d * d / 100), mm = sq(m + 0.5);
+        return {
+          enonce: "<p>Calcule ces trois carrés (calculatrice interdite pour le 2<sup>e</sup>&nbsp;!).</p>",
+          champs: [
+            NUM(n + "² =", n * n, "", [[2 * n, "Tu as multiplié par 2. " + n + "² = " + n + " × " + n + "."], [n * n + 1, "Presque ! Refais la multiplication."]]),
+            NUM("0," + d + "² =", dd, "", [[U.r(d * d / 10), "0," + d + " a un chiffre après la virgule. 0," + d + " × 0," + d + " en a deux."], [U.r(2 * d / 10), "Tu as multiplié par 2 : 0," + d + "² = 0," + d + " × 0," + d + "."], [d * d, "Et la virgule ? 0," + d + " est plus petit que 1, son carré aussi."]]),
+            NUM(m + ",5² =", mm, "", [[U.r(m * m + 0.25), "On ne met pas au carré chaque morceau : " + m + ",5² = " + m + ",5 × " + m + ",5."], [2 * m + 1, "Tu as multiplié par 2 : " + m + ",5² = " + m + ",5 × " + m + ",5."]])
+          ],
+          astuces: ["Le carré d'un nombre, c'est ce nombre multiplié par lui-même : 7² = 7 × 7 = 49, et pas 14.",
+            "Pour un décimal, calcule sans la virgule (6 × 6 = 36), puis place-la. 0,6 a un chiffre après la virgule, donc 0,6² en a deux : 0,36."],
+          sol: N(n + "² = " + n + " × " + n + " = " + n * n) + "<br>" + N("0," + d + "² = 0," + d + " × 0," + d + " = " + fr(dd)) + " (" + d + " × " + d + " = " + d * d + ", deux chiffres après la virgule)<br>" + N(m + ",5² = " + m + ",5 × " + m + ",5 = " + fr(mm))
+        };
+      } },
+    { id: "E02", niv: 1, type: "calcul", theme: "cote", titre: "Le plus long", but: "Je repère le plus grand côté, même avec des décimaux",
+      gen: function () {
+        var s = U.noms(), b = U.rnd(5, 9), v = U.melange([U.r(b + 0.2), U.r(b + 0.15), U.r(U.rnd(3, b - 2) + 0.5)]);
+        var A = analyse(s, v), i15 = v.indexOf(U.r(b + 0.15));
+        var opts = [0, 1, 2].map(function (i) { return ["[" + seg(s, i) + "]", i === A.h ? true : i === i15 ? fr(b) + ",2 = " + fr(b) + ",20, et 20 centièmes, c'est plus que 15 centièmes." : "Compare d'abord les parties entières."]; });
+        var som = s.map(function (x) { return [x, x === A.sommet ? true : "L'angle droit est en face du plus grand côté : c'est le seul sommet qui n'est pas sur [" + A.g + "]."]; });
+        return {
+          enonce: "<p>Triangle " + A.tri + " : " + textCotes(A) + ".</p>",
+          champs: [CH("Le plus grand côté est :", opts, true), CH("S'il y a un angle droit, il est en :", som, true)],
+          astuces: ["Écris les trois nombres avec le même nombre de chiffres après la virgule : " + fr(b) + ",2 = " + fr(b) + ",20.", "L'angle droit est toujours en face du plus grand côté."],
+          sol: "Avec deux chiffres après la virgule : " + A.l.map(function (x) { return x.toFixed(2).replace(".", ","); }).join(" ; ") + ".<br>Le plus grand côté est <b>[" + A.g + "]</b> (" + fr(A.l[A.h]) + " cm).<br>S'il y a un angle droit, il est en face, en <b>" + A.sommet + "</b>."
+        };
+      } },
+    { id: "E03", niv: 1, type: "calcul", theme: "cote", titre: "Somme de carrés ou carré d'une somme ?", but: "Je ne confonds pas 5² + 12² et (5 + 12)²",
+      enonce: "<p>Un triangle a pour côtés 5&nbsp;cm, 12&nbsp;cm et 13&nbsp;cm. On a calculé 13² = 169.</p>",
+      champs: [
+        NUM("(5 + 12)² =", 289, "", [[169, "Ça, c'est 5² + 12². Ici, on additionne d'abord : 5 + 12 = 17, puis on calcule 17²."], [34, "17 × 2 = 34. Mais 17² = 17 × 17."]]),
+        NUM("5² + 12² =", 169, "", [[289, "Ça, c'est (5 + 12)². Ici, chaque nombre est mis au carré d'abord."], [34, "5² = 5 × 5 = 25, pas 5 × 2."], [17, "5² + 12², ce n'est pas 5 + 12 : mets d'abord chaque nombre au carré."]]),
+        CH("Lequel compare-t-on à 13² pour savoir si le triangle est rectangle ?", [["(5 + 12)²", "L'égalité de Pythagore compare 13² à la somme des carrés : 5² + 12²."], ["5² + 12²", true]])
+      ],
+      astuces: ["Les parenthèses d'abord : (5 + 12)² = 17².", "Dans 5² + 12², les carrés passent avant l'addition."],
+      sol: N("(5 + 12)² = 17² = 289") + "<br>" + N("5² + 12² = 25 + 144 = 169") + "<br>On compare le carré du plus grand côté (13² = 169) avec la <b>somme des carrés</b> des deux autres : 169 = 5² + 12². Le triangle est rectangle.<br>Attention : (5 + 12)² ≠ 5² + 12²." },
+    { id: "E04", niv: 1, type: "calcul", theme: "oui", titre: "Rectangle… mais en quel sommet ?", but: "Je fais les deux calculs et je trouve l'angle droit",
+      gen: function () {
+        var t = U.pick(TRIPLES.slice(0, 8)), k = t[2] <= 15 ? U.pick([1, 2]) : 1; t = t.map(function (x) { return x * k; });
+        var A = analyse(U.noms(), placer(t));
+        return {
+          enonce: "<p>Triangle " + A.tri + " : " + textCotes(A) + ".</p><p>Fais les deux calculs, puis trouve le sommet de l'angle droit.</p>",
+          fig: dessinFaux(A), nvg: NVG,
+          champs: [NUM("(plus grand côté)² =", A.c2, "", errC2(A)), NUM("Somme des carrés des deux autres =", A.som, "", errSom(A)),
+            CH("L'angle droit est en :", A.s.map(function (x) { return [x, x === A.sommet ? true : "L'angle droit est en face du plus grand côté [" + A.g + "] : c'est le sommet qui n'est pas sur ce côté."]; }).concat([["aucun sommet", "Tes deux calculs sont égaux : il y a bien un angle droit."]]), true)],
+          astuces: ["Repère le plus grand côté et calcule son carré.", "Additionne les carrés des deux autres côtés. Égaux ? L'angle droit est en face du plus grand côté."],
+          sol: A.redac
+        };
+      } },
+    { id: "E05", niv: 1, type: "calcul", theme: "non", titre: "L'œil se trompe", but: "Je fais confiance au calcul, pas au dessin",
+      gen: function () {
+        var t = U.pick(TRIPLES.slice(0, 7)), k = t[2] <= 13 ? U.pick([1, 2]) : 1; t = presque(t.map(function (x) { return x * k; }), 1);
+        var A = analyse(U.noms(), placer(t));
+        return {
+          enonce: "<p>Triangle " + A.tri + " : " + textCotes(A) + ".</p><p>Sur la figure en vraie grandeur, on dirait qu'il est rectangle. Et le calcul&nbsp;?</p>",
+          fig: U.tri({ s: A.s, l: A.l, t: A.l.map(function (x) { return fr(x) + " cm"; }), droit: -1, rot: U.rnd(0, 359), alt: "Triangle " + A.tri + " qui a l'air rectangle" }),
+          champs: [NUM("(plus grand côté)² =", A.c2, "", errC2(A)), NUM("Somme des carrés des deux autres =", A.som, "", errSom(A)),
+            CH("Conclusion :", [["Il est rectangle : sur la figure, ça se voit.", "Une figure ne prouve rien. Compare tes deux nombres."], ["L'égalité de Pythagore n'est pas vérifiée, donc " + A.tri + " n'est pas rectangle.", true], ["On ne peut pas savoir sans rapporteur.", "Le calcul suffit : deux nombres différents, pas d'angle droit."]])],
+          astuces: ["Plus grand côté au carré d'un côté, somme des deux autres carrés de l'autre.", "Une petite différence suffit : si ce n'est pas égal, ce n'est pas rectangle."],
+          sol: A.redac + "<br>L'écart est petit : l'œil ne le voit pas, le calcul si."
+        };
+      } },
+    { id: "E06", niv: 1, type: "inter", theme: "oui", titre: "Le détecteur de sommet", but: "Je trouve l'angle droit en calculant",
+      enonce: "<p>Pour chaque triangle, touche le sommet de l'angle droit, ou «&nbsp;Aucun&nbsp;». Il faut 5 bonnes réponses d'affilée.</p>",
+      champs: [W("sommet", { n: 5 })],
+      astuces: ["Le plus grand côté au carré, d'un côté. La somme des carrés des deux autres, de l'autre.", "Égaux : l'angle droit est en face du plus grand côté. Différents : « Aucun ». Le dessin est déformé exprès !"],
+      sol: "Pour chaque triangle&nbsp;: je repère le plus grand côté, je calcule son carré, puis la somme des carrés des deux autres.<br>Égaux → l'angle droit est en face du plus grand côté. Différents → aucun angle droit.<br>Exemple&nbsp;: 13&nbsp;; 5&nbsp;; 12 → " + N("13² = 169 et 5² + 12² = 25 + 144 = 169") + "&nbsp;: angle droit en face du côté de 13&nbsp;cm." },
+    { id: "E07", niv: 1, type: "redaction", theme: "oui", titre: "La rédaction de Jade", but: "Je choisis chaque morceau de la rédaction",
+      enonce: "<p>Triangle MNP&nbsp;: MN = 8&nbsp;cm&nbsp;; NP = 15&nbsp;cm&nbsp;; MP = 17&nbsp;cm. Jade veut prouver qu'il est rectangle. Choisis les bons morceaux de sa rédaction.</p>",
+      cahier: "Sur ton cahier : la rédaction complète, avec les calculs.",
+      champs: [
+        CH("1) Le plus grand côté est :", [["[MN]", "8 cm, c'est le plus petit !"], ["[NP]", "15 cm < 17 cm."], ["[MP]", true]], true),
+        CH("2) Après les deux calculs, on constate que :", [["MN + NP = MP", "On compare des carrés, pas des longueurs. D'ailleurs 8 + 15 = 23, pas 17."], ["MN² + NP² = MP²", true], ["MN² + MP² = NP²", "Seul le carré du plus grand côté reste à part : c'est MP²."]]),
+        CH("3) La conclusion :", [["D'après la réciproque du théorème de Pythagore, MNP est rectangle en N.", true], ["D'après la réciproque du théorème de Pythagore, MNP est rectangle en M.", "L'angle droit est en face de [MP] : c'est le sommet qui n'est pas sur [MP]."], ["D'après le théorème de Pythagore, MNP est rectangle en N.", "Le théorème de Pythagore part d'un triangle déjà rectangle. Pour prouver l'angle droit, c'est la réciproque."]])
+      ],
+      astuces: ["Calcule à part : MP² = 17², puis MN² + NP² = 8² + 15².", "L'angle droit est en face du plus grand côté : cherche le sommet qui n'est pas une extrémité de [MP]."],
+      sol: analyse(["M", "N", "P"], [8, 15, 17]).redac },
+    { id: "E08", niv: 1, type: "redaction", theme: "non", titre: "Conclure par un « non »", but: "J'écris la bonne conclusion quand ce n'est pas égal",
+      enonce: "<p>Triangle DEF&nbsp;: DE = DF = 5&nbsp;cm et EF = 7&nbsp;cm. Hugo a calculé&nbsp;:</p><div class='copie-el'>EF² = 7² = 49<br>DE² + DF² = 25 + 25 = 50</div>",
+      champs: [
+        CH("1) Que constate Hugo ?", [["EF² = DE² + DF²", "49 et 50, ce n'est pas pareil !"], ["EF² ≠ DE² + DF²", true]], true),
+        CH("2) Quelle conclusion écrire ?", [["D'après la réciproque du théorème de Pythagore, DEF n'est pas rectangle.", "La réciproque sert à prouver un angle droit. Pour un « non », on dit que l'égalité n'est pas vérifiée."], ["L'égalité de Pythagore n'est pas vérifiée, donc DEF n'est pas rectangle.", true], ["DEF est presque rectangle en D.", "« Presque » n'existe pas : 49 ≠ 50, donc pas d'angle droit."]]),
+        CH("3) Au rapporteur, Hugo lit environ 89° en D. Qui a raison ?", [["Le rapporteur : 89°, c'est presque droit.", "Un angle de 89° n'est pas droit. Et une mesure n'est jamais parfaite."], ["Le calcul : 49 ≠ 50, l'angle n'est pas droit.", true]])
+      ],
+      astuces: ["Pour un « non », pas de réciproque : on écrit que l'égalité n'est pas vérifiée.", "Un calcul exact gagne toujours contre une mesure."],
+      sol: analyse(["D", "E", "F"], [5, 7, 5]).redac + "<br>On peut aussi écrire&nbsp;: d'après la contraposée du théorème de Pythagore, DEF n'est pas rectangle.<br>L'angle en D mesure environ 89° : presque droit, mais pas droit." },
+    { id: "E09", niv: 1, type: "calcul", theme: "outil", titre: "Calculer ou vérifier ?", but: "Je choisis le bon outil",
+      enonce: "<p>Pour chaque situation, choisis ce qu'il faut faire.</p>",
+      champs: [
+        CH("a) Une échelle est posée contre un mur vertical. On cherche à quelle hauteur elle arrive.", [["Calculer une longueur : Pythagore", true], ["Vérifier un angle droit : réciproque", "Le mur est vertical et le sol horizontal : l'angle droit est déjà connu. On cherche une longueur."]], true),
+        CH("b) Un maçon a mesuré les trois côtés d'un coin de dalle. Il veut savoir si le coin est droit.", [["Calculer une longueur : Pythagore", "Les trois longueurs sont connues : on ne cherche pas de longueur, on teste l'angle droit."], ["Vérifier un angle droit : réciproque", true]], true),
+        CH("c) Un écran rectangulaire mesure 80 cm sur 45 cm. On cherche sa diagonale.", [["Calculer une longueur : Pythagore", true], ["Vérifier un angle droit : réciproque", "Un écran rectangulaire a des angles droits : on calcule une longueur."]], true),
+        CH("d) Sur un plan, on lit les trois côtés d'un terrain triangulaire. A-t-il un angle droit ?", [["Calculer une longueur : Pythagore", "Les trois côtés sont donnés : on vérifie un angle droit."], ["Vérifier un angle droit : réciproque", true]], true)
+      ],
+      astuces: ["Angle droit connu et une longueur cherchée : Pythagore.", "Trois longueurs connues et un angle droit en question : réciproque."],
+      sol: "a) <b>Pythagore</b> : l'angle droit entre le mur et le sol est connu, on cherche une longueur.<br>b) <b>Réciproque</b> : trois longueurs connues, on vérifie l'angle droit.<br>c) <b>Pythagore</b> : un rectangle a des angles droits, on cherche la diagonale.<br>d) <b>Réciproque</b> : on teste l'égalité avec les trois côtés." },
+    { id: "E10", niv: 1, type: "vie", theme: "oui", titre: "Le cadre photo", but: "Je vérifie qu'un coin est droit",
+      enonce: "<p>Lou a fabriqué un cadre photo. Elle mesure&nbsp;: AB = 24&nbsp;cm, AD = 18&nbsp;cm et la diagonale BD = 30&nbsp;cm.</p><p>Le coin A est-il bien droit&nbsp;?</p>",
+      fig: SC.cadre(),
+      champs: [NUM("BD² =", 900, "", [[60, "30 × 2 = 60. Mais 30² = 30 × 30."], [576, "AB n'est pas le plus grand côté : c'est la diagonale [BD]."]]),
+        NUM("AB² + AD² =", 900, "", [[42, "Tu as additionné les longueurs : il faut additionner leurs carrés."], [1764, "(24 + 18)² n'est pas 24² + 18²."]]),
+        CH("Conclusion :", [["Le coin A est droit.", true], ["Le coin A n'est pas droit.", "Compare tes deux résultats : ils sont égaux."]], true)],
+      astuces: ["On teste le triangle ABD. Son plus grand côté est la diagonale [BD].", "Calcule BD² à part, puis AB² + AD²."],
+      sol: analyse(["A", "B", "D"], [24, 30, 18]).redac + PH("Le coin A est droit : le cadre est bien d'équerre.") },
+    { id: "E11", niv: 1, type: "vie", theme: "non", titre: "La boîte à chaussures", but: "Je montre qu'un coin n'est pas droit",
+      enonce: "<p>Le fond d'une boîte à chaussures mesure 28&nbsp;cm sur 21&nbsp;cm. Sami mesure la diagonale&nbsp;: 36&nbsp;cm.</p><p>Le coin A est-il droit, ou la boîte est-elle déformée&nbsp;?</p>",
+      fig: SC.boite(),
+      champs: [NUM("BD² =", 1296, "", [[72, "36 × 2 = 72. Mais 36² = 36 × 36."]]),
+        NUM("AB² + AD² =", 1225, "", [[49, "Tu as additionné les longueurs : il faut additionner leurs carrés."], [2401, "(28 + 21)² n'est pas 28² + 21²."]]),
+        CH("Conclusion :", [["Le coin A est droit.", "1 296 et 1 225 ne sont pas égaux."], ["Le coin A n'est pas droit : la boîte est déformée.", true]], true)],
+      astuces: ["On teste le triangle ABD : son plus grand côté est la diagonale [BD].", "Deux résultats différents : pas d'angle droit."],
+      sol: analyse(["A", "B", "D"], [28, 36, 21]).redac + PH("Le coin A n'est pas droit : la boîte est déformée.") + "Pour un coin droit, la diagonale mesurerait 35&nbsp;cm, car 35² = 1&nbsp;225." },
+    { id: "E12", niv: 1, type: "inter", theme: "cote", titre: "La balance de Pythagore", but: "Je vois quand l'égalité est vraie",
+      enonce: "<p>Règle AC avec + et −. La balance compare AC² (à gauche) et AB² + BC² (à droite). Trouve l'équilibre&nbsp;!</p>",
+      champs: [W("balance", { mode: "hyp" }),
+        CH("À l'équilibre, pourquoi ABC est-il rectangle ?", [["Parce que AC² = AB² + BC² : c'est la réciproque du théorème de Pythagore.", true], ["Parce que AC = AB + BC.", "Regarde la balance : elle compare des carrés. Et si AC = AB + BC, le triangle serait tout aplati !"], ["Parce qu'il en a l'air sur le dessin.", "Le dessin ne prouve rien : c'est l'égalité des carrés qui prouve."]])],
+      astuces: ["Si le plateau de gauche descend, AC² est trop grand : diminue AC.", "Il faut AC² = AB² + BC². Calcule AB² + BC², puis cherche le nombre dont le carré donne ce résultat."],
+      sol: "Il faut AC² = AB² + BC². Exemple avec AB = 6 et BC = 8&nbsp;: AC² = 36 + 64 = 100, donc AC = 10&nbsp;cm.<br>D'après la réciproque du théorème de Pythagore, ABC est alors rectangle en B.<br>Remarque&nbsp;: quand AC est trop long, l'angle en B s'ouvre (plus de 90°)&nbsp;; trop court, il se referme." },
+    { id: "E13", niv: 1, type: "redaction", theme: "oui", titre: "Ma première rédaction complète", but: "Je rédige seul une preuve d'angle droit", papier: true,
+      enonce: "<p>Triangle RST&nbsp;: RS = 20&nbsp;cm&nbsp;; ST = 21&nbsp;cm&nbsp;; RT = 29&nbsp;cm.</p><p>Sur ton cahier, prouve que RST est rectangle. Précise en quel sommet.</p>",
+      astuces: ["Commence par : « Dans le triangle RST, le plus grand côté est … ».", "Deux calculs séparés (d'une part, d'autre part), puis « On constate que… », puis la réciproque."],
+      sol: analyse(["R", "S", "T"], [20, 21, 29]).redac,
+      coche: ["nommé le plus grand côté : [RT].", "calculé RT² = 841 à part.", "calculé RS² + ST² = 400 + 441 = 841 à part.", "écrit « On constate que RT² = RS² + ST² ».", "cité la réciproque du théorème de Pythagore.", "conclu : RST est rectangle en S."] },
+    { id: "E14", niv: 1, type: "inter", theme: "non", titre: "Le grand tri", but: "Je classe des triangles : rectangle ou pas",
+      enonce: "<p>Six triangles à ranger. Pour chacun, choisis «&nbsp;Rectangle&nbsp;» ou «&nbsp;Pas rectangle&nbsp;», puis vérifie.</p>",
+      champs: [W("trieur", { niv: 1 })],
+      astuces: ["Pour chaque triangle, le plus grand côté au carré, d'un côté, et la somme des deux autres carrés, de l'autre.", "Attention aux longueurs dans le désordre : le plus grand côté n'est pas toujours écrit en dernier."],
+      sol: "Méthode pour chaque triangle&nbsp;: je repère le plus grand côté, je compare son carré à la somme des carrés des deux autres. Égaux → rectangle. Différents → pas rectangle.<br>Exemple&nbsp;: 12&nbsp;; 13&nbsp;; 5 → " + N("13² = 169 et 5² + 12² = 169") + " → rectangle. 8&nbsp;; 6&nbsp;; 11 → " + N("11² = 121 et 6² + 8² = 100") + " → pas rectangle." },
+    { id: "E15", niv: 1, type: "vie", theme: "outil", titre: "La rampe du camion", but: "Je reconnais quand on calcule une longueur",
+      enonce: "<p>Le plateau du camion est horizontal, à 0,7&nbsp;m du sol. La rampe [RS] arrive au sol à 2,4&nbsp;m du camion.</p><p>Quelle longueur doit avoir la rampe&nbsp;?</p>",
+      fig: SC.camion(),
+      champs: [CH("Quel outil ?", [["Le théorème de Pythagore", true], ["La réciproque du théorème de Pythagore", "On sait déjà que l'angle en H est droit (vertical et horizontal). On cherche une longueur."]], true),
+        NUM("RS =", 2.5, "m", [[3.1, "Tu as additionné les longueurs. Il faut additionner leurs carrés, puis prendre la racine carrée."], [6.25, "6,25, c'est RS². Il reste la racine carrée."], [1.7, "On n'enlève pas les longueurs : le triangle est rectangle en H, [RS] est l'hypoténuse."]])],
+      astuces: ["Le triangle RHS est rectangle en H : [RS] est l'hypoténuse.", "RS² = RH² + HS², puis RS = √(RS²)."],
+      sol: "Le triangle RHS est rectangle en H. D'après le théorème de Pythagore&nbsp;:<br>" + N("RS² = RH² + HS² = 0,7² + 2,4² = 0,49 + 5,76 = 6,25") + "<br>" + N("RS = √6,25 = 2,5 m") + PH("La rampe doit mesurer 2,5 m.") },
+    { id: "E16", niv: 1, type: "inter", theme: "oui", titre: "La rédaction à trous", but: "Je complète une rédaction modèle",
+      enonce: "<p>Choisis le bon mot ou le bon nombre dans chaque trou. Le triangle change à chaque 🎲.</p>",
+      champs: [W("trous", { niv: 1 })],
+      astuces: ["Calcule les deux carrés sur ton brouillon avant de choisir.", "Pour prouver l'angle droit, c'est la réciproque. Il est en face du plus grand côté."],
+      sol: "Le modèle&nbsp;: «&nbsp;Dans le triangle ABC, le plus grand côté est [BC]. D'une part, BC² = … D'autre part, AB² + AC² = … On constate que BC² = AB² + AC². D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.&nbsp;»" },
+    { id: "E17", niv: 1, type: "vie", theme: "oui", titre: "Le mât de la tente", but: "Je prouve qu'un mât est vertical",
+      enonce: "<p>Le mât [MP] de la tente mesure 1,5&nbsp;m. Le hauban [MS] mesure 2,5&nbsp;m et la sardine S est plantée à 2&nbsp;m du pied P.</p><p>Le mât est-il perpendiculaire au sol&nbsp;?</p>",
+      fig: SC.tente(),
+      champs: [NUM("MS² =", 6.25, "", [[5, "2,5 × 2 = 5. Mais 2,5² = 2,5 × 2,5."], [4.25, "On ne met pas au carré chaque morceau : 2,5² = 2,5 × 2,5."]]),
+        NUM("MP² + PS² =", 6.25, "", [[3.5, "Tu as additionné les longueurs : il faut additionner leurs carrés."], [12.25, "(1,5 + 2)² n'est pas 1,5² + 2²."]]),
+        CH("Conclusion :", [["Le mât est perpendiculaire au sol.", true], ["Le mât penche.", "Tes deux résultats sont égaux."]], true)],
+      astuces: ["Le plus grand côté du triangle MPS est le hauban [MS].", "MP² + PS² = 1,5² + 2² = 2,25 + 4."],
+      sol: analyse(["M", "P", "S"], [1.5, 2, 2.5]).redac + PH("Le mât est perpendiculaire au sol : il est bien vertical.") },
+
+    /* ======================= ★★ ======================= */
+    { id: "E18", niv: 2, type: "calcul", theme: "cote", titre: "Mêmes unités !", but: "Je convertis avant de calculer",
+      gen: function () {
+        var t = U.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]]), k = U.pick([0.5, 1, 1.5, 2]); t = t.map(function (x) { return U.r(x * k); });
+        if (Math.random() < 0.35) t = presque(t, 0.5);
+        var A = analyse(U.noms(), placer(t)), j = U.rnd(0, 2), ordre = U.melange([0, 1, 2]);
+        var txt = ordre.map(function (i) { return seg(A.s, i) + " = " + (i === j ? fr(U.r(A.l[i] * 10)) + "&nbsp;mm" : fr(A.l[i]) + "&nbsp;cm"); }).join(" ; ");
+        var e2 = errC2(A); if (j === A.h) e2.push({ v: sq(U.r(A.l[A.h] * 10)), m: "Tu as gardé les millimètres. Convertis d'abord en cm (÷ 10)." });
+        return {
+          enonce: "<p>Triangle " + A.tri + " : " + txt + ".</p><p>Est-il rectangle&nbsp;? Travaille en centimètres.</p>",
+          champs: [NUM("Le plus grand côté mesure", A.l[A.h], "cm", [[U.r(A.l[A.h] * 10), "C'est en mm. En cm, on divise par 10."]].concat(j !== A.h ? [[U.r(A.l[j] * 10), "Attention, " + fr(U.r(A.l[j] * 10)) + " mm = " + fr(A.l[j]) + " cm : ce n'est pas le plus grand."]] : [])),
+            NUM("(plus grand côté)² =", A.c2, "", e2), NUM("Somme des carrés des deux autres =", A.som, "", errSom(A)),
+            CH("Conclusion :", [["Rectangle", A.rect ? true : "Tes deux résultats ne sont pas égaux."], ["Pas rectangle", A.rect ? "Tes deux résultats sont égaux." : true]], true)],
+          astuces: ["1 cm = 10 mm : pour passer des mm aux cm, on divise par 10.", "Une fois tout en cm, repère le plus grand côté : il peut être écrit en mm au départ !"],
+          sol: "En cm&nbsp;: " + textCotes(A, "cm", [0, 1, 2]) + ".<br>" + A.redac
+        };
+      } },
+    { id: "E19", niv: 2, type: "calcul", theme: "oui", titre: "Des décimaux partout", but: "Je teste un triangle à côtés décimaux",
+      gen: function () {
+        var t = U.pick(TRIPLES.slice(0, 7)), k = t[2] <= 13 ? U.pick([0.1, 0.3, 0.5, 1.5]) : U.pick([0.1, 0.2]); t = t.map(function (x) { return U.r(x * k); });
+        if (Math.random() < 0.3) t = presque(t, 0.1);
+        var A = analyse(U.noms(), placer(t));
+        return {
+          enonce: "<p>Triangle " + A.tri + " : " + textCotes(A) + ".</p><p>Est-il rectangle&nbsp;? Si oui, en quel sommet&nbsp;?</p>",
+          fig: dessinFaux(A), nvg: NVG,
+          champs: [NUM("(plus grand côté)² =", A.c2, "", errC2(A)), NUM("Somme des carrés des deux autres =", A.som, "", errSom(A)),
+            CH("Conclusion :", A.s.map(function (x) { return ["rectangle en " + x, A.rect && x === A.sommet ? true : A.rect ? "L'angle droit est en face du plus grand côté [" + A.g + "]." : "Tes deux résultats ne sont pas égaux."]; }).concat([["pas rectangle", A.rect ? "Tes deux résultats sont égaux." : true]]), true)],
+          astuces: ["La calculatrice est permise. Le plus grand côté se trouve en comparant les décimaux.", "Égaux → réciproque. Différents → l'égalité n'est pas vérifiée."],
+          sol: A.redac
+        };
+      } },
+    { id: "E20", niv: 2, type: "calcul", theme: "non", titre: "Le côté arrondi", but: "Je ne me contente pas d'un « presque »",
+      gen: function () {
+        var a, b, c;
+        do { a = U.rnd(12, 48) / 10; b = U.rnd(12, 48) / 10; c = U.r(Math.sqrt(a * a + b * b), 1); } while (Math.abs(sq(c) - sq(a) - sq(b)) < 1e-9 || Math.abs(a - b) < 0.5);
+        var A = analyse(U.noms(), placer([a, b, c]));
+        return {
+          enonce: "<p>Triangle " + A.tri + " : " + textCotes(A) + ".</p><p>Est-il rectangle&nbsp;?</p>",
+          fig: U.tri({ s: A.s, l: A.l, t: A.l.map(function (x) { return fr(x) + " cm"; }), droit: -1, rot: U.rnd(0, 359), alt: "Triangle " + A.tri }),
+          champs: [NUM("(plus grand côté)² =", A.c2, "", errC2(A)), NUM("Somme des carrés des deux autres =", A.som, "", errSom(A)),
+            CH("Conclusion :", [["Oui, il est rectangle : c'est presque égal.", "« Presque » ne suffit pas : l'égalité doit être exacte."], ["Non : l'égalité de Pythagore n'est pas vérifiée.", true], ["On ne peut pas savoir.", "On connaît les trois côtés : on peut conclure."]])],
+          astuces: ["Calcule exactement, sans arrondir : la calculatrice donne tous les chiffres.", "Si les deux nombres ne sont pas exactement égaux, il n'y a pas d'angle droit."],
+          sol: A.redac + "<br>L'écart est minuscule (" + fr(U.r(Math.abs(A.c2 - A.som))) + "), mais il existe&nbsp;: pas d'angle droit."
+        };
+      } },
+    { id: "E21", niv: 2, type: "redaction", theme: "cote", titre: "La copie de Léo", but: "Je trouve l'erreur et je corrige",
+      enonce: "<p>Triangle IJK&nbsp;: IJ = 2,5&nbsp;cm&nbsp;; JK = 6,5&nbsp;cm&nbsp;; IK = 6&nbsp;cm. Voici la copie de Léo&nbsp;:</p><div class='copie-el'>IK² = 6² = 36<br>IJ² + JK² = 6,25 + 42,25 = 48,5<br>36 ≠ 48,5 donc IJK n'est pas rectangle.</div>",
+      champs: [
+        CH("1) L'erreur de Léo :", [["Il a mal calculé 2,5².", "2,5² = 6,25 : c'est juste."], ["Il n'a pas pris le plus grand côté.", true], ["Il aurait dû écrire « réciproque ».", "Le vrai problème est avant : regarde quel côté il met à part."]]),
+        NUM("2) Le bon calcul : JK² =", 42.25, "", [[36, "[IK] n'est pas le plus grand côté."], [13, "6,5 × 2 = 13. Mais 6,5² = 6,5 × 6,5."]]),
+        NUM("IJ² + IK² =", 42.25, "", [[8.5, "Additionne les carrés, pas les longueurs."], [48.5, "C'est le calcul de Léo, avec le mauvais côté."]]),
+        CH("3) La bonne conclusion :", [["rectangle en I", true], ["rectangle en J", "J est une extrémité de [JK]. L'angle droit est en face."], ["rectangle en K", "K est une extrémité de [JK]. L'angle droit est en face."], ["pas rectangle", "Avec le bon côté, les deux calculs sont égaux."]], true)
+      ],
+      astuces: ["Range les trois longueurs : 2,5 < 6 < 6,5.", "Le carré à part, c'est celui du plus grand côté. L'angle droit est en face de lui."],
+      sol: "Léo a mis à part [IK], qui n'est pas le plus grand côté.<br>" + analyse(["I", "J", "K"], [2.5, 6.5, 6]).redac },
+    { id: "E22", niv: 2, type: "redaction", theme: "non", titre: "Le triangle KLM", but: "Je rédige un « non » et je trouve le bon côté",
+      enonce: "<p>Triangle KLM&nbsp;: KL = 9,6&nbsp;cm&nbsp;; LM = 16,1&nbsp;cm&nbsp;; KM = 12,8&nbsp;cm.</p>",
+      cahier: true,
+      champs: [NUM("LM² =", 259.21, "", [[32.2, "16,1 × 2 = 32,2. Mais 16,1² = 16,1 × 16,1."]]),
+        NUM("KL² + KM² =", 256, "", [[22.4, "Additionne les carrés, pas les longueurs."], [501.76, "(9,6 + 12,8)² n'est pas 9,6² + 12,8²."]]),
+        CH("Conclusion :", [["D'après la réciproque du théorème de Pythagore, KLM est rectangle en K.", "259,21 ≠ 256 : pas d'égalité, donc pas de réciproque."], ["L'égalité de Pythagore n'est pas vérifiée, donc KLM n'est pas rectangle.", true], ["KLM est rectangle en K car 259,21 ≈ 256.", "« À peu près égal » ne suffit pas."]]),
+        NUM("Quelle longueur de [LM] l'aurait rendu rectangle ?", 16, "cm", [[256, "256, c'est LM². Prends la racine carrée."], [16.1, "C'est la longueur actuelle."]])],
+      astuces: ["Le plus grand côté est [LM].", "Pour la dernière question : il faudrait LM² = 256."],
+      sol: analyse(["K", "L", "M"], [9.6, 16.1, 12.8]).redac + "<br>Pour qu'il soit rectangle en K, il faudrait " + N("LM² = 256, donc LM = √256 = 16 cm") + "." },
+    { id: "E23", niv: 2, type: "calcul", theme: "outil", titre: "L'aiguilleur", but: "Je choisis l'outil, et parfois il n'y a rien à faire",
+      enonce: "<p>Pour chaque triangle, que faut-il faire&nbsp;? Fais les calculs nécessaires au brouillon.</p>",
+      champs: (function () {
+        var O = ["Calculer une longueur (Pythagore)", "Il est rectangle (réciproque)", "Pas rectangle (égalité fausse)", "Rien à calculer"];
+        function q(txt, bon, m) { return CH(txt, O.map(function (o, i) { return [o, i === bon ? true : m[i]]; })); }
+        return [
+          q("a) ABC a un angle droit codé en A. AB = 5 cm, AC = 12 cm. On cherche BC.", 0, [0, "On cherche une longueur, et l'angle droit est connu.", "On cherche une longueur, et l'angle droit est connu.", "On cherche BC : il faut la calculer."]),
+          q("b) DEF, sans codage : DE = 6 cm, EF = 10 cm, DF = 8 cm. Est-il rectangle ?", 1, ["Les trois longueurs sont connues : on teste l'angle droit.", 0, "Refais le calcul : 10² = 100 et 6² + 8² = 36 + 64.", "On ne sait pas encore s'il est rectangle : il faut tester."]),
+          q("c) GHI, sans codage : GH = 4 cm, HI = 6 cm, GI = 7 cm. Est-il rectangle ?", 2, ["Les trois longueurs sont connues : on teste l'angle droit.", "Refais le calcul : 7² = 49 et 4² + 6² = 16 + 36.", 0, "On ne sait pas encore s'il est rectangle : il faut tester."]),
+          q("d) JKL est rectangle en K. JK = 3 cm, JL = 5 cm. Est-il rectangle ?", 3, ["On ne cherche aucune longueur ici.", "Pas besoin de preuve : l'énoncé le dit déjà.", "L'énoncé dit qu'il est rectangle en K !", 0])
+        ];
+      })(),
+      astuces: ["Une longueur cherchée et un angle droit connu : Pythagore. Trois longueurs et un angle droit en question : on teste.", "Relis bien d) : que dit déjà l'énoncé ?"],
+      sol: "a) <b>Pythagore</b>&nbsp;: " + N("BC² = 25 + 144 = 169, BC = 13 cm") + ".<br>b) <b>Réciproque</b>&nbsp;: " + N("10² = 100 = 6² + 8²") + ", DEF est rectangle en D.<br>c) <b>Pas rectangle</b>&nbsp;: " + N("7² = 49 ≠ 4² + 6² = 52") + ".<br>d) <b>Rien à calculer</b>&nbsp;: l'énoncé dit que JKL est rectangle en K." },
+    { id: "E24", niv: 2, type: "vie", theme: "oui", titre: "Le portail", but: "Je convertis, puis je vérifie un angle droit",
+      enonce: "<p>Le portail ABCD mesure 2,4&nbsp;m de large et 1&nbsp;m de haut. L'écharpe en diagonale [BD] mesure 260&nbsp;cm.</p><p>Le coin A du portail est-il droit&nbsp;?</p>",
+      fig: SC.portail(),
+      champs: [NUM("BD =", 2.6, "m", [[260, "260 cm, c'est en cm. En m, on divise par 100."], [26, "260 cm = 2,6 m (on divise par 100)."]]),
+        NUM("BD² =", 6.76, "", [[5.2, "2,6 × 2 = 5,2. Mais 2,6² = 2,6 × 2,6."], [67600, "Travaille en mètres : BD = 2,6 m."]]),
+        NUM("AB² + AD² =", 6.76, "", [[3.4, "Additionne les carrés, pas les longueurs."], [11.56, "(2,4 + 1)² n'est pas 2,4² + 1²."]]),
+        CH("Conclusion :", [["Le coin A est droit.", true], ["Le coin A n'est pas droit.", "Tes deux résultats sont égaux."]], true)],
+      astuces: ["Toutes les longueurs dans la même unité : 260 cm = 2,6 m.", "On teste le triangle ABD : son plus grand côté est [BD]."],
+      sol: "260&nbsp;cm = 2,6&nbsp;m.<br>" + analyse(["A", "B", "D"], [2.4, 2.6, 1]).redac + PH("Le coin A est droit : le portail est d'équerre.") },
+    { id: "E25", niv: 2, type: "vie", theme: "non", titre: "Le carreleur", but: "Je refuse un angle droit et j'explique",
+      enonce: "<p>Avant de poser du carrelage, Inès vérifie le coin O de la pièce. Elle fait un repère A à 60&nbsp;cm sur un mur, un repère B à 80&nbsp;cm sur l'autre, et mesure AB = 98&nbsp;cm.</p>",
+      fig: SC.carreleur(),
+      champs: [NUM("AB² =", 9604, "", [[196, "98 × 2 = 196. Mais 98² = 98 × 98."]]),
+        NUM("OA² + OB² =", 10000, "", [[140, "Additionne les carrés, pas les longueurs."], [19600, "(60 + 80)² n'est pas 60² + 80²."]]),
+        CH("Les murs sont-ils perpendiculaires ?", [["Oui", "9 604 ≠ 10 000."], ["Non", true]], true),
+        CH("L'angle entre les deux murs est…", [["plus petit que 90°", true], ["plus grand que 90°", "Si l'angle s'ouvrait, A et B s'éloigneraient : on mesurerait plus de 100 cm."]], true)],
+      astuces: ["Avec un angle droit, AB mesurerait exactement 100 cm (car 60² + 80² = 100²).", "Ici, A et B sont plus proches que 100 cm : les murs se referment ou s'ouvrent ?"],
+      sol: analyse(["O", "A", "B"], [60, 98, 80]).redac + PH("Les murs ne sont pas perpendiculaires.") + "Avec un angle droit, on mesurerait 100&nbsp;cm. On trouve 98&nbsp;cm&nbsp;: A et B sont plus proches, les murs se referment, l'angle est <b>plus petit que 90°</b>." },
+    { id: "E26", niv: 2, type: "vie", theme: "outil", titre: "Les deux toboggans", but: "Je choisis l'outil pour chaque toboggan",
+      enonce: "<p>Toboggan 1&nbsp;: l'échelle est verticale, haute de 1,2&nbsp;m. La glissière arrive au sol à 3,5&nbsp;m du pied de l'échelle.</p><p>Toboggan 2&nbsp;: hauteur 1,8&nbsp;m, 2,5&nbsp;m au sol, glissière de 3&nbsp;m.</p>",
+      fig: SC.toboggan(),
+      champs: [CH("Toboggan 1 : quel outil pour la glissière ?", [["Le théorème de Pythagore", true], ["La réciproque", "L'échelle est verticale : l'angle droit est connu. On cherche une longueur."]], true),
+        NUM("Toboggan 1 : la glissière mesure", 3.7, "m", [[4.7, "Additionne les carrés, pas les longueurs."], [13.69, "13,69, c'est la longueur au carré. Prends la racine carrée."], [2.3, "La glissière est l'hypoténuse : c'est le plus grand côté."]]),
+        CH("Toboggan 2 : l'échelle est-elle verticale ?", [["Oui", "3² = 9 et 1,8² + 2,5² = 3,24 + 6,25 = 9,49."], ["Non", true]], true)],
+      astuces: ["Toboggan 1 : glissière² = 1,2² + 3,5².", "Toboggan 2 : trois longueurs connues, on teste l'égalité avec 3²."],
+      sol: "<b>Toboggan 1</b>&nbsp;: le triangle est rectangle au pied de l'échelle. D'après le théorème de Pythagore,<br>" + N("glissière² = 1,2² + 3,5² = 1,44 + 12,25 = 13,69, donc glissière = √13,69 = 3,7 m") + ".<br><b>Toboggan 2</b>&nbsp;: " + N("3² = 9 et 1,8² + 2,5² = 3,24 + 6,25 = 9,49") + ". 9 ≠ 9,49&nbsp;: l'égalité de Pythagore n'est pas vérifiée." + PH("La glissière 1 mesure 3,7 m ; l'échelle du toboggan 2 n'est pas verticale.") },
+    { id: "E27", niv: 2, type: "inter", theme: "oui", titre: "Le géoplan", but: "Je fabrique un angle droit sur un quadrillage",
+      enonce: "<p>Place un point C sur le quadrillage pour que le triangle ABC soit <b>rectangle en A</b>. Trouve deux positions différentes.</p><p>Sur un quadrillage, AB² = (cases en largeur)² + (cases en hauteur)².</p>",
+      champs: [W("geoplan", { mode: "A", besoin: 2 })],
+      astuces: ["Pour un angle droit en A, [AC] doit « tourner d'un quart de tour » par rapport à [AB].", "Si on va de A à B en avançant de 3 à droite et 1 en haut, essaie d'aller de A à C en 1 à gauche et 3 en haut."],
+      sol: "Si on va de A à B par «&nbsp;a cases à droite, b cases en haut&nbsp;», on va de A à C par «&nbsp;b cases à gauche, a en haut&nbsp;» (ou l'inverse), ou un multiple.<br>Exemple&nbsp;: A(0&nbsp;;&nbsp;0), B(3&nbsp;;&nbsp;1), C(−1&nbsp;;&nbsp;3)&nbsp;: " + N("AB² = 9 + 1 = 10, AC² = 1 + 9 = 10, BC² = 16 + 4 = 20 = AB² + AC²") + "&nbsp;: rectangle en A." },
+    { id: "E28", niv: 2, type: "inter", theme: "non", titre: "Le grand tri des décimaux", but: "Je classe des triangles, unités mélangées",
+      enonce: "<p>Six triangles, des décimaux et parfois des millimètres. Range chacun dans la bonne boîte.</p>",
+      champs: [W("trieur", { niv: 2 })],
+      astuces: ["Convertis d'abord : 15 mm = 1,5 cm.", "Égal → rectangle. Différent, même de très peu → pas rectangle."],
+      sol: "Pour chaque triangle&nbsp;: tout en cm, puis le plus grand côté au carré, comparé à la somme des carrés des deux autres.<br>Exemple&nbsp;: 0,6&nbsp;cm&nbsp;; 10&nbsp;mm&nbsp;; 0,8&nbsp;cm → 1&nbsp;cm&nbsp;; " + N("1² = 1 et 0,6² + 0,8² = 0,36 + 0,64 = 1") + " → rectangle." },
+    { id: "E29", niv: 2, type: "inter", theme: "cote", titre: "La balance, côté caché", but: "Je cherche un côté de l'angle droit",
+      enonce: "<p>Cette fois, l'hypoténuse [AC] est fixée. Règle BC pour que la balance soit en équilibre.</p>",
+      cahier: "Prévois la réponse au brouillon avant de jouer : BC² = AC² − AB².",
+      champs: [W("balance", { mode: "cote" })],
+      astuces: ["À l'équilibre : AC² = AB² + BC².", "Donc BC² = AC² − AB². Calcule-le, puis cherche BC."],
+      sol: "On veut AC² = AB² + BC², donc " + N("BC² = AC² − AB²") + ".<br>Exemple avec AC = 6,5 et AB = 2,5&nbsp;: " + N("BC² = 42,25 − 6,25 = 36, donc BC = 6 cm") + ".<br>Le côté qu'on cherche n'est pas le plus grand&nbsp;: on <b>soustrait</b>." },
+    { id: "E30", niv: 2, type: "redaction", theme: "oui", titre: "Construis, puis prouve", but: "Je construis au compas et je prouve l'angle droit", papier: true,
+      enonce: "<p>Sur ton cahier&nbsp;:</p><p>1) Construis le triangle ABC tel que AB = 6,5&nbsp;cm, AC = 6&nbsp;cm et BC = 2,5&nbsp;cm.</p><p>2) Il a l'air rectangle. Prouve-le, et précise le sommet.</p>",
+      astuces: ["Trace [AB], puis un arc de centre A de rayon 6 cm et un arc de centre B de rayon 2,5 cm.", "Le plus grand côté est [AB]."],
+      sol: "1) On trace [AB] = 6,5&nbsp;cm, puis deux arcs de cercle&nbsp;: centre A, rayon 6&nbsp;cm&nbsp;; centre B, rayon 2,5&nbsp;cm. C est à leur intersection.<br>2) " + analyse(["A", "B", "C"], [6.5, 2.5, 6]).redac + "<br>L'équerre permet de <i>vérifier</i>, mais seul le calcul <i>prouve</i>.",
+      coche: ["construit [AB], puis C avec deux arcs de compas (traits de construction visibles).", "nommé le plus grand côté : [AB].", "calculé AB² = 42,25 à part.", "calculé AC² + BC² = 36 + 6,25 = 42,25 à part.", "écrit l'égalité, cité la réciproque du théorème de Pythagore.", "conclu : ABC est rectangle en C."] },
+    { id: "E31", niv: 2, type: "vie", theme: "non", titre: "La table de ping-pong", but: "Je teste un angle droit avec la calculatrice",
+      enonce: "<p>Une table de ping-pong mesure 2,74&nbsp;m sur 1,525&nbsp;m. Noé mesure sa diagonale&nbsp;: 3,12&nbsp;m.</p><p>Le coin A est-il droit&nbsp;?</p>",
+      fig: SC.pingpong(),
+      champs: [NUM("BD² =", 9.7344, "", [[6.24, "3,12 × 2 = 6,24. Mais 3,12² = 3,12 × 3,12."]], 0.0005),
+        NUM("AB² + AD² =", 9.833225, "", [[4.265, "Additionne les carrés, pas les longueurs."], [18.19, "(2,74 + 1,525)² n'est pas 2,74² + 1,525².", 0.01]], 0.005),
+        CH("Conclusion :", [["Le coin A est droit.", "9,7344 et 9,833225 ne sont pas égaux."], ["Le coin A n'est pas droit.", true]], true)],
+      astuces: ["Plus grand côté : la diagonale [BD].", "Avec la calculatrice : 2,74² + 1,525². Garde tous les chiffres."],
+      sol: analyse(["A", "B", "D"], [2.74, 3.12, 1.525]).redac + PH("Le coin A n'est pas droit : la table est mal montée.") + "Pour un coin droit, la diagonale mesurerait environ 3,14&nbsp;m." },
+    { id: "E32", niv: 2, type: "vie", theme: "oui", titre: "Le panneau solaire", but: "Je prouve qu'un montant est perpendiculaire au sol",
+      enonce: "<p>Sur le toit plat, le panneau [AC] mesure 1,7&nbsp;m. Il est tenu par un montant [AB] de 0,8&nbsp;m, et BC = 1,5&nbsp;m au sol.</p><p>Le montant est-il perpendiculaire au sol&nbsp;?</p>",
+      fig: SC.solaire(),
+      champs: [NUM("AC² =", 2.89, "", [[3.4, "1,7 × 2 = 3,4. Mais 1,7² = 1,7 × 1,7."]]),
+        NUM("AB² + BC² =", 2.89, "", [[2.3, "Additionne les carrés, pas les longueurs."], [5.29, "(0,8 + 1,5)² n'est pas 0,8² + 1,5²."]]),
+        CH("Conclusion :", [["Oui, ABC est rectangle en B.", true], ["Oui, ABC est rectangle en A.", "L'angle droit est en face de [AC]."], ["Non.", "Tes deux résultats sont égaux."]])],
+      astuces: ["Le plus grand côté est le panneau [AC].", "0,8² = 0,64 et 1,5² = 2,25."],
+      sol: analyse(["A", "B", "C"], [0.8, 1.5, 1.7]).redac + PH("Le montant est perpendiculaire au sol.") },
+    { id: "E33", niv: 2, type: "calcul", theme: "etapes", titre: "Le parallélogramme mystère", but: "Je prouve un angle droit pour trouver la nature d'une figure",
+      enonce: "<p>ABCD est un parallélogramme. AB = 4,5&nbsp;cm, BC = 6&nbsp;cm et la diagonale AC = 7,5&nbsp;cm.</p>",
+      fig: FIG.parallelo(), nvg: NVG,
+      champs: [CH("1) Le triangle ABC est-il rectangle ?", [["Oui, en B", true], ["Oui, en A", "L'angle droit est en face de [AC] : c'est B."], ["Non", "7,5² = 56,25 et 4,5² + 6² = 20,25 + 36."]], true),
+        CH("2) Quelle est la nature exacte de ABCD ?", [["un rectangle", true], ["un losange", "Ses côtés ne sont pas tous égaux : AB = 4,5 cm et BC = 6 cm."], ["un carré", "Un carré a quatre côtés égaux : ce n'est pas le cas."], ["un parallélogramme quelconque", "Il a un angle droit : c'est plus qu'un parallélogramme quelconque."]], true)],
+      astuces: ["Teste le triangle ABC : son plus grand côté est [AC].", "Un parallélogramme qui a un angle droit est un…"],
+      sol: analyse(["A", "B", "C"], [4.5, 6, 7.5]).redac + "<br>ABCD est un parallélogramme qui a un angle droit en B&nbsp;: c'est un <b>rectangle</b>." },
+    { id: "E34", niv: 2, type: "vie", theme: "etapes", titre: "Le terrain de foot", but: "Je calcule la mesure attendue, puis je compare",
+      enonce: "<p>L'entraîneur trace un terrain rectangulaire de 60&nbsp;m sur 45&nbsp;m.</p><p>1) Quelle doit être la longueur de la diagonale si les coins sont droits&nbsp;?</p><p>2) Il mesure sa diagonale&nbsp;: 74,2&nbsp;m. Ses coins sont-ils droits&nbsp;?</p>",
+      fig: SC.foot(),
+      champs: [NUM("1) Diagonale attendue :", 75, "m", [[105, "Additionne les carrés, pas les longueurs."], [5625, "5 625, c'est la diagonale au carré. Prends la racine carrée."], [15, "Le triangle est rectangle en A : la diagonale est l'hypoténuse."]]),
+        CH("2) Les coins sont-ils droits ?", [["Oui, 74,2 m c'est presque 75 m.", "« Presque » ne suffit pas : 74,2² ≠ 45² + 60²."], ["Non : l'égalité de Pythagore n'est pas vérifiée.", true]])],
+      astuces: ["1) Si l'angle en A est droit : BD² = AB² + AD² (théorème de Pythagore).", "2) Compare 74,2² avec 60² + 45² = 5 625."],
+      sol: "1) Si le triangle ABD est rectangle en A, d'après le théorème de Pythagore&nbsp;:<br>" + N("BD² = 60² + 45² = 3 600 + 2 025 = 5 625, donc BD = √5 625 = 75 m") + ".<br>2) " + N("74,2² = 5 505,64 et 60² + 45² = 5 625") + "&nbsp;: pas égaux. L'égalité de Pythagore n'est pas vérifiée." + PH("Les coins ne sont pas droits : il doit reprendre son tracé.") },
+    { id: "E35", niv: 2, type: "inter", theme: "non", titre: "La rédaction à trous, version décimaux", but: "Je complète une rédaction en « oui » ou en « non »",
+      enonce: "<p>Cette fois, le triangle est rectangle… ou pas. Les nombres sont décimaux. Change de triangle avec 🎲.</p>",
+      champs: [W("trous", { niv: 2 })],
+      astuces: ["Calculatrice permise. Calcule les deux nombres avant de choisir = ou ≠.", "Pour un « non », la conclusion commence par « L'égalité de Pythagore n'est pas vérifiée »."],
+      sol: "Si les deux nombres sont égaux&nbsp;: «&nbsp;On constate que BC² = AB² + AC². D'après la réciproque du théorème de Pythagore, ABC est rectangle en A.&nbsp;»<br>S'ils sont différents&nbsp;: «&nbsp;On constate que BC² ≠ AB² + AC². L'égalité de Pythagore n'est pas vérifiée, donc ABC n'est pas rectangle.&nbsp;»" },
+
+    /* ======================= ★★★ ======================= */
+    { id: "E36", niv: 3, type: "calcul", theme: "etapes", titre: "Le quadrilatère", but: "Je calcule une longueur, puis je m'en sers pour tester",
+      gen: function () {
+        var Q = U.pick([[3, 4, 5, 12, 13], [6, 8, 10, 24, 26], [9, 12, 15, 8, 17], [9, 12, 15, 20, 25], [12, 16, 20, 21, 29], [12, 16, 20, 15, 25], [8, 6, 10, 24, 26], [5, 12, 13, 84, 85]].slice(0, 7));
+        var k = U.pick([1, 1, 0.5]), q = Q.map(function (x) { return U.r(x * k); }), oui = Math.random() < 0.6;
+        var ad = oui ? q[4] : U.r(q[4] + (Math.random() < 0.5 ? -k : k));
+        var n = U.pick([["A", "B", "C", "D"], ["E", "F", "G", "H"], ["K", "L", "M", "N"], ["R", "S", "T", "U"]]);
+        var A2 = analyse([n[0], n[2], n[3]], [q[2], q[3], ad]);
+        var diag = n[0] + n[2];
+        return {
+          enonce: "<p>Dans le quadrilatère " + n.join("") + ", l'angle en " + n[1] + " est droit. " + n[0] + n[1] + " = " + fr(q[0]) + "&nbsp;cm, " + n[1] + n[2] + " = " + fr(q[1]) + "&nbsp;cm, " + n[2] + n[3] + " = " + fr(q[3]) + "&nbsp;cm et " + n[0] + n[3] + " = " + fr(ad) + "&nbsp;cm.</p><p>1) Calcule " + diag + ". 2) Le triangle " + n[0] + n[2] + n[3] + " est-il rectangle en " + n[2] + "&nbsp;?</p>",
+          fig: quadFig(n, q[0], q[1], q[3], ad, "cm"), nvg: NVG,
+          champs: [NUM("1) " + diag + " =", q[2], "cm", [[U.r(q[0] + q[1]), "Additionne les carrés, pas les longueurs, puis prends la racine."], [sq(q[2]), "C'est " + diag + "². Prends la racine carrée."]]),
+            CH("2) " + n[0] + n[2] + n[3] + " est-il rectangle en " + n[2] + " ?", [["Oui", oui ? true : "Compare " + n[0] + n[3] + "² et " + diag + "² + " + n[2] + n[3] + "² : ils ne sont pas égaux."], ["Non", oui ? "Compare " + n[0] + n[3] + "² et " + diag + "² + " + n[2] + n[3] + "² : ils sont égaux." : true]], true)],
+          astuces: ["1) Le triangle " + n[0] + n[1] + n[2] + " est rectangle en " + n[1] + " : théorème de Pythagore.", "2) Dans " + n[0] + n[2] + n[3] + ", le plus grand côté est [" + n[0] + n[3] + "]. Utilise " + diag + " trouvé en 1)."],
+          sol: "1) Le triangle " + n[0] + n[1] + n[2] + " est rectangle en " + n[1] + ". D'après le théorème de Pythagore&nbsp;:<br>" + N(diag + "² = " + fr(q[0]) + "² + " + fr(q[1]) + "² = " + fr(sq(q[0])) + " + " + fr(sq(q[1])) + " = " + fr(sq(q[2])) + ", donc " + diag + " = " + fr(q[2]) + " cm") + ".<br>2) " + A2.redac
+        };
+      } },
+    { id: "E37", niv: 3, type: "calcul", theme: "cote", titre: "Des racines carrées", but: "Je teste un triangle dont les côtés sont des racines",
+      enonce: "<p>Triangle UVW&nbsp;: UV = √5&nbsp;cm&nbsp;; VW = 4&nbsp;cm&nbsp;; UW = √11&nbsp;cm.</p>",
+      cahier: true,
+      champs: [CH("1) Le plus grand côté est :", [["[UV]", "√5 ≈ 2,2 : c'est le plus petit."], ["[VW]", true], ["[UW]", "√11 ≈ 3,3 : c'est moins que 4."]], true),
+        NUM("2) UV² + UW² =", 16, "", [[136, "(√5)² = 5, pas 25 : le carré « défait » la racine."], [5.55, "Ne prends pas les valeurs arrondies : (√5)² = 5 exactement."]], 0.001),
+        CH("3) Conclusion :", [["rectangle en U", true], ["rectangle en V", "V est sur le plus grand côté [VW]."], ["rectangle en W", "W est sur le plus grand côté [VW]."], ["pas rectangle", "4² = 16 et 5 + 11 = 16 : c'est égal !"]], true)],
+      astuces: ["√11 ≈ 3,3 et √5 ≈ 2,2 : compare avec 4.", "(√5)² = 5 et (√11)² = 11 : la racine carrée et le carré s'annulent."],
+      sol: "√5 ≈ 2,2 et √11 ≈ 3,3&nbsp;: le plus grand côté est [VW].<br>" + N("D'une part, VW² = 4² = 16.") + "<br>" + N("D'autre part, UV² + UW² = (√5)² + (√11)² = 5 + 11 = 16.") + "<br>On constate que VW² = UV² + UW².<br>D'après la réciproque du théorème de Pythagore, UVW est rectangle en U." },
+    { id: "E38", niv: 3, type: "calcul", theme: "etapes", titre: "Deux réponses possibles", but: "Je pense aux deux cas",
+      gen: function () {
+        var a, b; do { a = U.rnd(3, 11); b = U.rnd(a + 2, 15); } while (Math.sqrt(b * b - a * a) % 1 === 0 && Math.sqrt(a * a + b * b) % 1 === 0);
+        var g = U.r(Math.sqrt(a * a + b * b), 1), p = U.r(Math.sqrt(b * b - a * a), 1);
+        return {
+          enonce: "<p>Un triangle rectangle a deux côtés de " + a + "&nbsp;cm et " + b + "&nbsp;cm.</p><p>Combien peut mesurer le troisième côté&nbsp;? Il y a <b>deux</b> réponses. Arrondis au dixième.</p>",
+          champs: [NUM("La plus grande réponse :", g, "cm", [[a + b, "Ce n'est pas une somme de longueurs : c'est une somme de carrés."], [a * a + b * b, "C'est le carré. Prends la racine carrée."], [p, "Ça, c'est la plus petite réponse."]], 0.051),
+            NUM("La plus petite réponse :", p, "cm", [[b - a, "Ce n'est pas une différence de longueurs : c'est une différence de carrés."], [b * b - a * a, "C'est le carré. Prends la racine carrée."], [g, "Ça, c'est la plus grande réponse."]], 0.051)],
+          astuces: ["Cas 1 : le troisième côté est l'hypoténuse. Cas 2 : l'hypoténuse est le côté de " + b + " cm.", "Cas 2 : " + b + "² = " + a + "² + x², donc x² = " + b + "² − " + a + "²."],
+          sol: "<b>Cas 1</b> : le troisième côté est l'hypoténuse. " + N("x² = " + a + "² + " + b + "² = " + (a * a) + " + " + (b * b) + " = " + (a * a + b * b) + ", x = √" + (a * a + b * b) + " ≈ " + fr(g) + " cm") + ".<br><b>Cas 2</b> : l'hypoténuse est le côté de " + b + "&nbsp;cm. " + N("x² = " + b + "² − " + a + "² = " + (b * b) + " − " + (a * a) + " = " + (b * b - a * a) + ", x = √" + (b * b - a * a) + " ≈ " + fr(p) + " cm") + "."
+        };
+      } },
+    { id: "E39", niv: 3, type: "inter", theme: "oui", titre: "Le géoplan, angle droit en C", but: "Je cherche un sommet d'angle droit qui n'est ni A ni B",
+      enonce: "<p>Place C pour que le triangle ABC soit <b>rectangle en C</b>. Trouve deux positions différentes.</p><p>Cette fois, c'est [AB] le plus grand côté&nbsp;!</p>",
+      champs: [W("geoplan", { mode: "C", besoin: 2 })],
+      astuces: ["Il faut AB² = AC² + BC². Calcule d'abord AB² en comptant les cases.", "Les bonnes positions sont toutes sur un même cercle de diamètre [AB] : cherche autour du milieu de [AB]."],
+      sol: "On cherche C tel que " + N("AB² = AC² + BC²") + ". Chaque longueur au carré se calcule avec les cases&nbsp;: (cases en largeur)² + (cases en hauteur)².<br>Exemple&nbsp;: A(0&nbsp;;&nbsp;0), B(4&nbsp;;&nbsp;2), C(1&nbsp;;&nbsp;3)&nbsp;: " + N("AB² = 16 + 4 = 20, AC² = 1 + 9 = 10, BC² = 9 + 1 = 10") + "&nbsp;: 20 = 10 + 10, rectangle en C.<br>Toutes les solutions sont sur le cercle de diamètre [AB] (tu le verras en 3<sup>e</sup>&nbsp;!)." },
+    { id: "E40", niv: 3, type: "vie", theme: "etapes", titre: "Le drone", but: "J'utilise le théorème puis la réciproque",
+      enonce: "<p>Vol 1&nbsp;: le drone part de P, vole 120&nbsp;m vers l'est jusqu'à Q, puis 50&nbsp;m vers le nord jusqu'à R, et revient en ligne droite en P.</p><p>Vol 2&nbsp;: il vole 90&nbsp;m jusqu'à S, tourne, vole 120&nbsp;m jusqu'à T, et revient en ligne droite&nbsp;: TP = 148&nbsp;m.</p>",
+      fig: SC.drone(),
+      champs: [NUM("1) Longueur du retour RP :", 130, "m", [[170, "Additionne les carrés, pas les longueurs."], [16900, "C'est RP². Prends la racine carrée."], [70, "RP est l'hypoténuse : c'est le plus grand côté."]]),
+        CH("2) Au vol 2, le virage en S était-il à angle droit ?", [["Oui", "148² = 21 904 et 90² + 120² = 22 500 : pas égaux."], ["Non", true], ["On ne peut pas savoir", "On connaît les trois côtés du triangle PST : on peut tester."]], true)],
+      astuces: ["1) Est et nord sont perpendiculaires : le triangle PQR est rectangle en Q.", "2) Dans PST, le plus grand côté est [TP]. Compare 148² et 90² + 120²."],
+      sol: "1) Le triangle PQR est rectangle en Q (est et nord sont perpendiculaires). D'après le théorème de Pythagore&nbsp;:<br>" + N("RP² = 120² + 50² = 14 400 + 2 500 = 16 900, RP = √16 900 = 130 m") + ".<br>2) " + analyse(["P", "S", "T"], [90, 120, 148]).redac + PH("Le retour du vol 1 mesure 130 m ; au vol 2, le virage en S n'était pas droit.") },
+    { id: "E41", niv: 3, type: "vie", theme: "non", titre: "Le terrain de Mme Duval", but: "Je teste deux angles et je calcule une aire",
+      enonce: "<p>Voici le plan du terrain de Mme Duval. AB = 36&nbsp;m, AD = 27&nbsp;m, BD = 45&nbsp;m, BC = 24&nbsp;m, CD = 40&nbsp;m.</p>",
+      fig: SC.terrain(),
+      cahier: true,
+      champs: [CH("1) L'angle en A est-il droit ?", [["Oui", true], ["Non", "45² = 2 025 et 36² + 27² = 1 296 + 729."]], true),
+        CH("2) L'angle en C est-il droit ?", [["Oui", "45² = 2 025 et 24² + 40² = 576 + 1 600 = 2 176."], ["Non", true]], true),
+        NUM("3) Aire du triangle ABD :", 486, "m²", [[972, "N'oublie pas de diviser par 2."], [607.5, "Base et hauteur : les deux côtés de l'angle droit, [AB] et [AD]."], [1215, "Base et hauteur : les deux côtés de l'angle droit, [AB] et [AD]. Et on divise par 2."]])],
+      astuces: ["Pour les deux angles, le plus grand côté est la diagonale [BD].", "3) Dans un triangle rectangle, les deux côtés de l'angle droit sont une base et sa hauteur."],
+      sol: "1) " + analyse(["A", "B", "D"], [36, 45, 27]).redac + "<br>2) " + analyse(["B", "C", "D"], [24, 40, 45]).redac + "<br>3) ABD est rectangle en A&nbsp;: " + N("aire = 36 × 27 ÷ 2 = 486 m²") + "." },
+    { id: "E42", niv: 3, type: "vie", theme: "outil", titre: "La tyrolienne", but: "Je fabrique moi-même le triangle rectangle",
+      enonce: "<p>La tyrolienne part d'une plateforme à 12&nbsp;m de haut et arrive sur une plateforme à 3&nbsp;m de haut. Les deux arbres sont verticaux, à 40&nbsp;m l'un de l'autre.</p><p>Quelle est la longueur du câble tendu&nbsp;?</p>",
+      fig: SC.tyro(), nvg: "Le schéma n'est pas à l'échelle.",
+      champs: [NUM("1) Différence de hauteur :", 9, "m", [[15, "Le câble descend de 12 m à 3 m : on soustrait."]]),
+        NUM("2) Longueur du câble :", 41, "m", [[41.76, "Le côté vertical du triangle n'est pas 12 m : le câble arrive à 3 m, pas au sol.", 0.05], [42.72, "Le côté vertical, c'est 12 − 3 = 9 m.", 0.05], [49, "Additionne les carrés, pas les longueurs."], [1681, "C'est le carré. Prends la racine carrée."]], 0.001)],
+      astuces: ["Trace une horizontale depuis l'arrivée : elle forme un triangle rectangle avec le câble.", "Ce triangle a un côté vertical de 12 − 3 = 9 m et un côté horizontal de 40 m."],
+      sol: "On trace l'horizontale qui part de l'arrivée&nbsp;: avec l'arbre de départ (vertical), elle forme un angle droit.<br>Côté vertical&nbsp;: " + N("12 − 3 = 9 m") + ". Côté horizontal&nbsp;: 40&nbsp;m.<br>D'après le théorème de Pythagore&nbsp;: " + N("câble² = 9² + 40² = 81 + 1 600 = 1 681, câble = √1 681 = 41 m") + "." + PH("Le câble tendu mesure 41 m.") },
+    { id: "E43", niv: 3, type: "redaction", theme: "etapes", titre: "Le problème du brevet", but: "J'enchaîne réciproque, théorème, réciproque",
+      enonce: "<p>Sur la figure, H est sur [FG]. EF = 15&nbsp;cm, EH = 12&nbsp;cm, FH = 9&nbsp;cm, HG = 16&nbsp;cm.</p><p>1) Montre que EFH est rectangle. 2) Calcule EG. 3) Le triangle EFG est-il rectangle&nbsp;?</p>",
+      fig: FIG.efg(), nvg: NVG, cahier: true,
+      champs: [CH("1) EFH est rectangle en :", [["E", "L'angle droit est en face de [EF], le plus grand côté de EFH."], ["F", "L'angle droit est en face de [EF], le plus grand côté de EFH."], ["H", true], ["pas rectangle", "15² = 225 et 9² + 12² = 81 + 144 = 225."]], true),
+        NUM("2) EG =", 20, "cm", [[400, "C'est EG². Prends la racine carrée."], [28, "Additionne les carrés, pas les longueurs."], [25, "25, c'est FG = 9 + 16."]]),
+        CH("3) EFG est-il rectangle ?", [["Oui, en E", true], ["Oui, en H", "H n'est pas un sommet du triangle EFG."], ["Non", "FG = 9 + 16 = 25. Compare 25² et 15² + 20²."]], true)],
+      astuces: ["2) Comme [EH] ⊥ [FG], le triangle EHG est rectangle en H : théorème de Pythagore.", "3) FG = FH + HG. Le plus grand côté de EFG est [FG]."],
+      sol: "1) " + analyse(["E", "F", "H"], [15, 9, 12]).redac + "<br>2) Les angles en H sont droits&nbsp;: EHG est rectangle en H. D'après le théorème de Pythagore&nbsp;: " + N("EG² = 12² + 16² = 144 + 256 = 400, EG = 20 cm") + ".<br>3) H est sur [FG], donc FG = 9 + 16 = 25&nbsp;cm.<br>" + analyse(["E", "F", "G"], [15, 25, 20]).redac },
+    { id: "E44", niv: 3, type: "calcul", theme: "cote", titre: "Agrandir ou ajouter ?", but: "Je comprends pourquoi un agrandissement garde l'angle droit",
+      enonce: "<p>Le triangle de côtés 3&nbsp;cm, 4&nbsp;cm et 5&nbsp;cm est rectangle.</p>",
+      champs: [CH("a) On multiplie chaque côté par 7 : 21 cm, 28 cm, 35 cm. Rectangle ?", [["Oui", true], ["Non", "35² = 1 225 et 21² + 28² = 441 + 784 = 1 225."]], true),
+        CH("b) On ajoute 7 cm à chaque côté : 10 cm, 11 cm, 12 cm. Rectangle ?", [["Oui", "12² = 144 et 10² + 11² = 100 + 121 = 221."], ["Non", true]], true),
+        CH("c) Pourquoi « × 7 » garde l'angle droit ?", [["35² = 49 × 5² et 21² + 28² = 49 × (3² + 4²) : l'égalité est juste multipliée par 49.", true], ["Parce que 21 + 28 est plus grand que 35.", "C'est vrai pour tous les triangles : ça ne dit rien de l'angle droit."], ["Parce que 7 est un nombre premier.", "Essaie avec × 10 : 30, 40, 50. Ça marche aussi !"]])],
+      astuces: ["Teste a) et b) comme d'habitude.", "c) (7 × 5)² = 7² × 5² = 49 × 25."],
+      sol: "a) " + N("35² = 1 225 et 21² + 28² = 441 + 784 = 1 225") + "&nbsp;: rectangle.<br>b) " + N("12² = 144 et 10² + 11² = 221") + "&nbsp;: pas rectangle.<br>c) Multiplier les côtés par 7 multiplie tous les carrés par 49&nbsp;: si 5² = 3² + 4², alors 49 × 5² = 49 × 3² + 49 × 4². Ajouter 7&nbsp;cm ne fait pas ça." },
+    { id: "E45", niv: 3, type: "inter", theme: "oui", titre: "Le point qui glisse", but: "Je cherche les positions qui donnent un angle droit",
+      enonce: "<p>AB = 10&nbsp;cm. Le point C glisse sur une droite parallèle à (AB), à 4,8&nbsp;cm d'elle.</p><p>Trouve les <b>deux</b> positions de C pour lesquelles ABC est rectangle en C. Note-les avec 📍.</p>",
+      cahier: "Pour chaque position notée, vérifie au brouillon : AC² + BC² = AB² ?",
+      champs: [W("mobile")],
+      astuces: ["Rectangle en C : il faut AC² + BC² = AB² = 100.", "Quand c'est juste, AC et BC tombent sur des nombres entiers (une famille connue : 3 – 4 – 5…)."],
+      sol: "Il faut " + N("AC² + BC² = AB² = 100") + ".<br>À x = 3,6&nbsp;: AC = 6&nbsp;cm et BC = 8&nbsp;cm, " + N("36 + 64 = 100") + ". ✔<br>À x = 6,4&nbsp;: AC = 8&nbsp;cm et BC = 6&nbsp;cm, " + N("64 + 36 = 100") + ". ✔<br>D'après la réciproque du théorème de Pythagore, ABC est rectangle en C pour ces deux positions (6 – 8 – 10, c'est 3 – 4 – 5 × 2)." },
+    { id: "E46", niv: 3, type: "vie", theme: "outil", titre: "L'écran 55 pouces", but: "Je vérifie une publicité avec Pythagore",
+      enonce: "<p>Une télé «&nbsp;55 pouces&nbsp;» a un écran de 121,8&nbsp;cm sur 68,5&nbsp;cm. La taille annoncée est la diagonale. 1&nbsp;pouce = 2,54&nbsp;cm.</p><p>L'annonce est-elle exacte&nbsp;? (Arrondis au dixième.)</p>",
+      fig: SC.ecran(),
+      champs: [NUM("1) Diagonale :", 139.7, "cm", [[190.3, "Additionne les carrés, pas les longueurs."], [19527.49, "C'est le carré de la diagonale. Prends la racine carrée.", 1], [53.3, "La diagonale est l'hypoténuse : c'est le plus grand côté."]], 0.06),
+        NUM("2) En pouces :", 55, "pouces", [[354.9, "Pour passer des cm aux pouces, on divise par 2,54.", 0.1], [137.2, "Pars de la diagonale en cm, puis divise par 2,54.", 0.5]], 0.06),
+        CH("3) L'annonce est-elle exacte ?", [["Oui", true], ["Non", "Ta diagonale fait bien environ 55 pouces."]], true)],
+      astuces: ["L'écran est un rectangle : ses angles sont droits. On calcule une longueur.", "diagonale² = 121,8² + 68,5², puis la racine carrée. Ensuite ÷ 2,54."],
+      sol: "L'écran est un rectangle&nbsp;: angle droit connu. D'après le théorème de Pythagore&nbsp;:<br>" + N("d² = 121,8² + 68,5² = 14 835,24 + 4 692,25 = 19 527,49, d = √19 527,49 ≈ 139,7 cm") + ".<br>" + N("139,7 ÷ 2,54 ≈ 55,0 pouces") + "." + PH("L'annonce est exacte : c'est bien un écran de 55 pouces.") },
+    { id: "E47", niv: 3, type: "calcul", theme: "non", titre: "Un seul côté à changer", but: "Je transforme un triangle pour le rendre rectangle",
+      enonce: "<p>Un triangle a pour côtés 6&nbsp;cm, 8&nbsp;cm et 11&nbsp;cm.</p><p>On veut remplacer <b>un seul</b> côté par une longueur entière pour obtenir un triangle rectangle.</p>",
+      cahier: "Sur ton cahier : essaie les trois côtés un par un.",
+      champs: [CH("1) Tel quel, est-il rectangle ?", [["Oui", "11² = 121 et 6² + 8² = 36 + 64 = 100."], ["Non", true]], true),
+        CH("2) Quel côté faut-il remplacer ?", [["6 cm", "Il faudrait x² = 121 − 64 = 57 : ce n'est pas le carré d'un entier."], ["8 cm", "Il faudrait x² = 121 − 36 = 85 : ce n'est pas le carré d'un entier."], ["11 cm", true]], true),
+        NUM("3) Nouvelle longueur :", 10, "cm", [[100, "C'est le carré. Prends la racine carrée."], [14, "Ce n'est pas une somme de longueurs."]])],
+      astuces: ["Si on garde 6 et 8 : il faut x² = 6² + 8².", "Si on garde 11 comme plus grand côté : x² = 11² − 8² ou 11² − 6². Est-ce un carré parfait ?"],
+      sol: "1) " + analyse(["A", "B", "C"], [6, 8, 11]).redac.replace("Dans le triangle ABC", "Dans ce triangle") + "<br>2) Remplacer 6&nbsp;: x² = 121 − 64 = 57 (pas un carré parfait). Remplacer 8&nbsp;: x² = 121 − 36 = 85 (non plus). Remplacer 11&nbsp;: " + N("x² = 36 + 64 = 100, x = 10") + ".<br>3) Le triangle 6&nbsp;; 8&nbsp;; 10&nbsp;cm est rectangle." },
+    { id: "E48", niv: 3, type: "redaction", theme: "outil", titre: "Vrai ou faux ?", but: "Je sais ce que chaque énoncé permet de dire",
+      enonce: "<p>Pour chaque affirmation, réponds vrai ou faux.</p>",
+      champs: [
+        CH("a) Si BC² = AB² + AC², alors ABC est rectangle en A.", [["Vrai", true], ["Faux", "C'est exactement la réciproque du théorème de Pythagore."]], true),
+        CH("b) Si BC² ≠ AB² + AC², alors ABC n'est pas rectangle.", [["Vrai", "Piège ! Si [BC] n'est pas le plus grand côté, ABC peut être rectangle ailleurs. Exemple : AB = 5, AC = 4, BC = 3."], ["Faux", true]], true),
+        CH("c) Un triangle de côtés 30 cm, 40 cm et 50 cm est rectangle.", [["Vrai", true], ["Faux", "50² = 2 500 et 30² + 40² = 900 + 1 600 = 2 500."]], true),
+        CH("d) Le rapporteur indique 90° : c'est une preuve que l'angle est droit.", [["Vrai", "Une mesure n'est jamais parfaite : 89,6° peut se lire « 90° ». Seul le calcul prouve."], ["Faux", true]], true),
+        CH("e) Dans un triangle rectangle, l'hypoténuse est le plus grand côté.", [["Vrai", true], ["Faux", "L'hypoténuse est en face de l'angle droit, le plus grand angle : c'est le plus grand côté."]], true)
+      ],
+      astuces: ["b) Que se passe-t-il si [BC] n'est pas le plus grand côté ?", "d) Une mesure, ce n'est pas une preuve."],
+      sol: "a) <b>Vrai</b> (réciproque).<br>b) <b>Faux</b>&nbsp;: avec AB = 5, AC = 4, BC = 3, on a " + N("BC² = 9 ≠ AB² + AC² = 41") + ", et pourtant " + N("AB² = 25 = 16 + 9") + "&nbsp;: rectangle en C. Il faut tester le plus grand côté.<br>c) <b>Vrai</b>&nbsp;: 2&nbsp;500 = 900 + 1&nbsp;600.<br>d) <b>Faux</b>&nbsp;: une mesure n'est pas une preuve.<br>e) <b>Vrai</b>." },
+    { id: "E49", niv: 3, type: "vie", theme: "etapes", titre: "La randonnée", but: "J'utilise une échelle, puis la réciproque",
+      enonce: "<p>Sur une carte au 1/25&nbsp;000, le sentier va du refuge R au lac L (4,8&nbsp;cm), puis du lac au sommet S (6,4&nbsp;cm). Un raccourci va directement de R à S (8&nbsp;cm).</p>",
+      fig: SC.rando(), nvg: "Croquis : il n'est pas à l'échelle.",
+      champs: [NUM("1) Distance réelle RL :", 1.2, "km", [[120000, "120 000 cm : convertis en km (1 km = 100 000 cm)."], [12, "4,8 × 25 000 = 120 000 cm = 1,2 km."], [1200, "1 200 m : en km, c'est 1,2."]]),
+        CH("2) Le sentier tourne-t-il à angle droit au lac ?", [["Oui", true], ["Non", "8² = 64 et 4,8² + 6,4² = 23,04 + 40,96 = 64."]], true),
+        NUM("3) Distance gagnée par le raccourci :", 0.8, "km", [[2.8, "C'est la longueur du sentier par le lac. Retire le raccourci."], [2, "C'est la longueur du raccourci. Combien de moins que par le lac ?"]])],
+      astuces: ["1 cm sur la carte = 25 000 cm en vrai = 0,25 km.", "2) On peut tester sur la carte directement : l'agrandissement garde l'angle droit."],
+      sol: "1) " + N("RL = 4,8 × 25 000 = 120 000 cm = 1,2 km") + "&nbsp;; de même LS = 1,6&nbsp;km et RS = 2&nbsp;km.<br>2) " + analyse(["R", "L", "S"], [1.2, 1.6, 2]).redac + "<br>3) Par le lac&nbsp;: 1,2 + 1,6 = 2,8&nbsp;km. Raccourci&nbsp;: 2&nbsp;km. " + N("2,8 − 2 = 0,8 km") + "." + PH("Le raccourci fait gagner 0,8 km.") },
+    { id: "E50", niv: 3, type: "redaction", theme: "oui", titre: "Les trois carrés", but: "Je relie l'égalité de Pythagore à des aires",
+      enonce: "<p>Sur chaque côté d'un triangle ABC, on a construit un carré. Leurs aires&nbsp;: 50&nbsp;cm², 72&nbsp;cm² et 122&nbsp;cm².</p>",
+      fig: FIG.carres(), nvg: NVG, cahier: true,
+      champs: [CH("1) Le triangle est-il rectangle ?", [["Oui : 122 = 50 + 72.", true], ["Non : on ne connaît pas les côtés.", "L'aire d'un carré de côté a, c'est a² : les aires sont déjà les carrés des côtés !"], ["Non : 122 n'est pas un carré parfait.", "Les côtés n'ont pas besoin d'être entiers."]]),
+        NUM("2) Aire du triangle (au cm² près) :", 30, "cm²", [[60, "N'oublie pas de diviser par 2."], [3600, "√50 × √72 = √3 600 = 60. Puis ÷ 2."], [122, "C'est l'aire d'un carré, pas du triangle."]], 0.5)],
+      astuces: ["Le carré construit sur [AB] a pour aire AB².", "2) Les côtés de l'angle droit mesurent √50 cm et √72 cm."],
+      sol: "1) Les aires des carrés sont les carrés des côtés&nbsp;: " + N("AB² = 122, AC² = 50, BC² = 72") + ". Le plus grand est AB².<br>On constate que " + N("AB² = 122 = 50 + 72 = AC² + BC²") + ". D'après la réciproque du théorème de Pythagore, ABC est rectangle en C.<br>2) " + N("AC = √50 ≈ 7,07 cm et BC = √72 ≈ 8,49 cm") + ".<br>" + N("Aire = √50 × √72 ÷ 2 = √3 600 ÷ 2 = 60 ÷ 2 = 30 cm²") + "." }
+  ];
+
+  ENTR.lancer({
+    cle: "4e-ch6-entrainement-v1",
+    couleur: "#c2571a",
+    mots: ["Validé !", "Bien d'équerre", "Exact !", "Bien joué !", "Chantier OK"],
+    themes: [
+      { id: "cote", nom: "Plus grand côté et carrés" },
+      { id: "oui", nom: "Prouver : rectangle" },
+      { id: "non", nom: "Prouver : pas rectangle" },
+      { id: "outil", nom: "Quel outil ?" },
+      { id: "etapes", nom: "En plusieurs étapes" }
+    ],
+    wid: WID,
+    ex: EX,
+    badges: [
+      { id: "premier", ic: "🌱", nom: "Premier pas", desc: "Réussis ton premier exercice.", test: function (S) { return S.nb() >= 1; } },
+      { id: "dix", ic: "🔟", nom: "Dix d'un coup", desc: "Réussis 10 exercices.", test: function (S) { return S.nb() >= 10; } },
+      { id: "n1", ic: "⭐", nom: "Les bases", desc: "Réussis tous les exercices ★.", test: function (S) { return S.fini(function (e) { return e.niv === 1; }); } },
+      { id: "n2", ic: "🌟", nom: "Solide", desc: "Réussis tous les exercices ★★.", test: function (S) { return S.fini(function (e) { return e.niv === 2; }); } },
+      { id: "n3", ic: "🏆", nom: "Expert", desc: "Réussis tous les exercices ★★★.", test: function (S) { return S.fini(function (e) { return e.niv === 3; }); } },
+      { id: "oui", ic: "📐", nom: "Prouveur", desc: "Réussis tout le thème « Prouver : rectangle ».", test: function (S) { return S.fini(function (e) { return e.theme === "oui"; }); } },
+      { id: "non", ic: "🔍", nom: "Sceptique", desc: "Réussis tout le thème « Prouver : pas rectangle ».", test: function (S) { return S.fini(function (e) { return e.theme === "non"; }); } },
+      { id: "vie", ic: "🏠", nom: "Bricoleur", desc: "Réussis tous les problèmes de la vie courante.", test: function (S) { return S.fini(function (e) { return e.type === "vie"; }); } },
+      { id: "jeu", ic: "🎮", nom: "Joueur", desc: "Réussis tous les exercices interactifs.", test: function (S) { return S.fini(function (e) { return e.type === "inter"; }); } },
+      { id: "de", ic: "🎲", nom: "Infatigable", desc: "Réussis 10 fois un exercice 🎲 avec de nouvelles valeurs (chaque réussite compte).", test: function (S) { return S.alea >= 10; } },
+      { id: "sa", ic: "💪", nom: "Sans filet", desc: "Réussis 15 exercices sans ouvrir l'astuce ni la solution.", test: function (S) { return S.sa >= 15; } },
+      { id: "tout", ic: "🥇", nom: "Chapitre maîtrisé", desc: "Réussis les 50 exercices.", test: function (S) { return S.fini(); } }
+    ]
+  });
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+</body>
+</html>

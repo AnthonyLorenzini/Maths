@@ -562,7 +562,12 @@
       '<path class="s-s" d="M38 30V62" fill="none" stroke-width="3" stroke-dasharray="5 4"/>' +
       '<path class="s-i" d="M33 35L38 40L43 35" fill="none" stroke-width="2.6"/>' +
       '<circle class="f-c s-i" cx="62" cy="18" r="9" stroke-width="2.6"/>' +
-      '<path class="s-i" d="M58 18l3 3l5 -6" fill="none" stroke-width="2.6" stroke-linecap="round"/>')
+      '<path class="s-i" d="M58 18l3 3l5 -6" fill="none" stroke-width="2.6" stroke-linecap="round"/>'),
+    "4e-ch6-entrainement": svg( // l'entraînement : une fiche avec un triangle à tester et trois étoiles de niveau
+      '<rect class="f-b s-i" x="10" y="5" width="52" height="62" rx="6" stroke-width="3"/>' +
+      '<path class="f-c s-i" d="M20 42V16L48 42Z" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<text class="tx f-i" x="40" y="24" text-anchor="middle" dominant-baseline="central" font-size="12">?</text>' +
+      [20, 36, 52].map(function (x) { return '<path class="f-s s-i" d="M' + x + ' 49l2.6 5.2 5.8 .8-4.2 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.2-4 5.8-.8z" stroke-width="1.4" stroke-linejoin="round"/>'; }).join(''))
   };
 
   // ----- 4e ch.5 : relatifs — moins par moins donne plus
