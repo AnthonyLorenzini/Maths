@@ -92,7 +92,8 @@ input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
 .ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
 .ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
 .ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
-.obj{margin:0;max-width:75ch;color:var(--muted);font-size:.95rem}
+.obj{margin:0;max-width:75ch;color:var(--ink);font-size:1.05rem}
+body:has(#ch1.run) .ml-barre{visibility:hidden}
 .obj b{color:var(--ink)}
 .consigne{margin:0;max-width:75ch;font-size:1.05rem}
 .duree{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--fill-2);color:var(--amber-ink);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
@@ -144,8 +145,8 @@ input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
 .jc.vu .btn{display:none}
 .tampon{align-self:flex-start;font:800 1.25rem var(--f-title);letter-spacing:.08em;text-transform:uppercase;border:3px solid currentColor;border-radius:6px;padding:2px 10px;rotate:-4deg;animation:tamp .35s both}
 @keyframes tamp{from{scale:1.8;opacity:0}}
-.jc.oui{border-color:var(--ok)}.jc.oui .tampon{color:var(--ok)}
-.jc.non{border-color:var(--ko)}.jc.non .tampon{color:var(--ko)}
+.jc.vu.oui{border-color:var(--ok)}.jc.oui .tampon{color:var(--ok)}
+.jc.vu.non{border-color:var(--ko)}.jc.non .tampon{color:var(--ko)}
 .vd p{margin:0}
 .vd .rg{font-weight:700}
 .vd .rep{background:var(--ok-bg);color:var(--ok);border-radius:6px;padding:4px 8px;font-weight:600}
@@ -200,9 +201,9 @@ input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
     <div class="ex-h"><h2>1. La course <small>à toi de courir</small><span class="duree">14 min</span></h2><button class="btn" data-sol>Correction</button></div>
     <p class="obj"><b>Objectif :</b> découvrir une vraie course aux nombres en la faisant : 30 questions, 9 minutes, tout de tête.</p>
     <p class="consigne">① Dans ton cahier, fais trois colonnes : 1 à 10, 11 à 20, 21 à 30.<br>② Au top départ, écris seulement tes réponses, sans poser de calcul.<br>③ Tu bloques ? Passe à la suivante. Personne ne finit tout : va le plus loin possible.</p>
-    <div class="chrono" id="ch1"><span class="t">9:00</span><button class="btn main" data-go>Top départ !</button><button class="btn" data-reset>Remettre à zéro</button><button class="btn" id="plein">Plein écran</button><p class="etat" aria-live="polite"></p></div>
+    <div class="chrono" id="ch1"><span class="t">9:00</span><button class="btn" id="plein">Plein écran</button><button class="btn main" data-go>Top départ !</button><button class="btn" data-reset>Remettre à zéro</button><p class="etat" aria-live="polite"></p></div>
     <div class="course" id="course"><div class="voile">Les questions apparaissent au top départ</div></div>
-    <p class="score s"><b>Compte tes points :</b> 1 point par bonne réponse, sur 30. Quelles questions t'ont paru faciles ? Lesquelles t'ont fait perdre du temps ?</p>
+    <p class="score s"><b>Compte tes points :</b> 1 point par bonne réponse, sur 30. Quelles questions t'ont paru faciles ? Lesquelles t'ont fait perdre du temps ?<br><b>Autre façon de faire :</b> Q25 : 14 h 40 + 20 min = 15 h, puis 15 h + 1 h 10 = 16 h 10. Q30 : on défait à l'envers : 26 − 5 = 21, puis 21 ÷ 3 = 7.</p>
   </section>
 
   <!-- ================= ÉTAPE 2 : LE JURY DES QUESTIONS ================= -->
@@ -282,7 +283,7 @@ function chrono(box,{min,onGo,onFin}){
   aff();return {reset};
 }
 
-/* ---------- étape 1 : la mini-course (12 questions, de la plus facile à la plus difficile) ---------- */
+/* ---------- étape 1 : la mini-course (30 questions, de la plus facile à la plus difficile) ---------- */
 const cercle=`<svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="40" cy="35" r="30" fill="#e6eeff" stroke="var(--ink)" stroke-width="2.5"/><line x1="40" y1="35" x2="70" y2="35" stroke="var(--amber-text)" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="35" r="3" fill="var(--ink)"/><text x="56" y="29" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="var(--amber-ink)">7 cm</text></svg>`;
 const Q=[
   ['<span class="num">5 × 8</span>','40'],

@@ -78,6 +78,7 @@ td.void{background:#f3f3f3;border-style:dashed;border-color:#c3d1ec}
 
 </style>
 <link rel="stylesheet" href="../../assets/projet-enquete.css">
+<style>#tab td.fix{color:#6b7385;font-style:italic}#tab tbody tr:nth-child(3) td.k{font-weight:800;color:#b3121b}</style>
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .tabs button.on{background:var(--ink);color:#fff}
@@ -122,7 +123,7 @@ td.void{background:#f3f3f3;border-style:dashed;border-color:#c3d1ec}
   <h2><span class="num">2</span>Tout l'arbre <span class="time">25 min</span></h2>
   <div class="cols">
     <div>
-      <div class="tw"><table id="tab"><thead><tr><th>Étage</th><th>Aire d'un cube (cm²)</th><th>Côté (cm)</th><th>Côté au mm</th></tr></thead><tbody></tbody></table></div>
+      <div class="tw"><table id="tab"><thead><tr><th>Étage</th><th>Aire d'une face (cm²)</th><th>Côté (cm)</th><th>Côté au mm</th></tr></thead><tbody></tbody></table></div>
       <div class="bar"><button id="bAll">Tout corriger</button></div>
       <p class="small">Le prof clique sur un « ? » pour corriger.</p>
     </div>
@@ -137,14 +138,14 @@ td.void{background:#f3f3f3;border-style:dashed;border-color:#c3d1ec}
         <p class="q">Complète le tableau jusqu'à l'étage 5.</p>
         <ol class="do">
           <li>Le toit est posé sur le cube de l'étage d'en dessous : son <b>hypoténuse</b> est le côté de ce cube.</li>
-          <li>Écris l'égalité de Pythagore : <b>a² + a² = </b> aire du cube d'en dessous.</li>
-          <li>Calcule <b>a²</b> : c'est l'aire d'un cube de l'étage.</li>
+          <li>Écris l'égalité de Pythagore : <b>a² + a² = </b> aire d'une face du cube d'en dessous.</li>
+          <li>Calcule <b>a²</b> : c'est l'aire d'une face d'un cube de l'étage.</li>
           <li>Calcule <b>a</b> avec la touche √, puis arrondis au mm.</li>
         </ol>
         <p><span class="mark">Objectif : étage 3.</span> Tableau fini ? Montre-le : un prof te donne la carte défi ★.</p>
         <div class="bar"><button data-r="r2a">Astuce</button><button data-r="r2b">Rédaction de l'étage 2</button></div>
-        <div class="reveal tip" id="r2a">Ne calcule pas avec 11,31 : c'est une valeur arrondie.<br>Le cube de l'étage 1 a une aire de <b>128 cm²</b>. Donc a² + a² = 128.</div>
-        <div class="reveal" id="r2b">Le toit est un triangle rectangle isocèle de côtés a, a, et son hypoténuse est le côté du cube de l'étage 1.<br>D'après le théorème de Pythagore : a² + a² = 128<br>donc 2a² = 128, donc a² = 64<br>donc <b>a = 8 cm</b>.</div>
+        <div class="reveal tip" id="r2a">Ne calcule pas avec 11,31 : c'est une valeur arrondie.<br>Une face du cube de l'étage 1 a une aire de <b>128 cm²</b>. Donc a² + a² = 128.</div>
+        <div class="reveal" id="r2b">Le toit est un triangle rectangle isocèle de côtés a, a, et son hypoténuse est le côté du cube de l'étage 1.<br>D'après le théorème de Pythagore : a² + a² = 128<br>donc 2a² = 128, donc a² = 64<br>donc <b>a = 8 cm</b>.<br><br><b>Autre méthode, sans Pythagore (séance 1) :</b> le côté est divisé par 2 tous les deux étages. Étage 0 : 16 cm, donc étage 2 : 16 ÷ 2 = 8 cm.</div>
       </div>
 
       <div class="pal" id="p2">
@@ -206,7 +207,7 @@ td.void{background:#f3f3f3;border-style:dashed;border-color:#c3d1ec}
   <p>Un toit isocèle posé sur un cube de côté <b>c</b> porte deux cubes de côté <b>a</b> :</p>
   <ul>
     <li>Pythagore donne <b>a² + a² = c²</b>, donc <b>a² = c² ÷ 2</b> ;</li>
-    <li>l'aire des cubes est <b>divisée par 2</b> à chaque étage : 256, 128, 64, 32, 16, 8 cm² ;</li>
+    <li>l'aire d'une face est <b>divisée par 2</b> à chaque étage : 256, 128, 64, 32, 16, 8 cm² ;</li>
     <li>les côtés mesurent <b>16 ; 11,31 ; 8 ; 5,66 ; 4 ; 2,83 cm</b>.</li>
   </ul>
   <p>Pour fabriquer, on arrondit <b>au millimètre</b> : 160, 113, 80, 57, 40 et 28 mm.</p>
@@ -256,7 +257,7 @@ const ST=[
  {txt:"Le toit posé sur le tronc est un triangle rectangle isocèle. Son hypoténuse est le côté du tronc : 16 cm.",red:[],a:'a'},
  {txt:"On écrit l'égalité de Pythagore dans le triangle du toit.",red:['a² + a² = 16²'],a:'a'},
  {txt:"On calcule 16², puis on partage en deux.",red:['a² + a² = 16²','2a² = 256','a² = 128'],a:'a'},
- {txt:"a² = 128 : c'est l'aire d'un cube de l'étage 1. On utilise la touche √.",red:['a² + a² = 16²','2a² = 256','a² = 128','a = √128 ≈ 11,31 cm'],a:'11,31'},
+ {txt:"a² = 128 : c'est l'aire d'une face d'un cube de l'étage 1. On utilise la touche √.",red:['a² + a² = 16²','2a² = 256','a² = 128','a = √128 ≈ 11,31 cm'],a:'11,31'},
  {txt:"Au millimètre près : 113 mm. C'est le côté des deux cubes de l'étage 1.",red:['a² + a² = 16²','2a² = 256','a² = 128','a = √128 ≈ 11,31 cm','a ≈ 113 mm'],a:'113 mm',kids:true}
 ];
 const cF=document.getElementById('cFirst'),T1=treeGen(1);let st=0;
@@ -303,7 +304,7 @@ function drawTree(){
   T5.sq.forEach(q=>{if(q.l!==lev)return;const px=q.s*v.s;if(px<30*d)return;const c=ctr(q.pts);
     g.fillStyle=q.l===3?INK:'#fff';g.font=`700 ${Math.min(20*d,px*.34)}px Work Sans, sans-serif`;g.fillText(f(q.s*T,2),v.X(c[0]),v.Y(c[1]))});
   const s=side(lev);
-  document.getElementById('capTree').textContent=`Étage ${lev} : ${2**lev} cube${lev?'s':''} de ${f(s,2)} cm (≈ ${Math.round(s*10)} mm) · aire ${f(s*s,0)} cm²`;
+  document.getElementById('capTree').textContent=`Étage ${lev} : ${2**lev} cube${lev?'s':''} de ${f(s,2)} cm (≈ ${Math.round(s*10)} mm) · aire d'une face ${f(s*s,0)} cm²`;
   document.getElementById('bLev').disabled=lev>=MAX;
 }
 setup(cT,drawTree);
