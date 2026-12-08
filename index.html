@@ -296,6 +296,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .carte-jeu .gain{font-size:.8rem;font-weight:700;color:var(--orange)}
 @media (max-width:380px){.jeux{grid-template-columns:1fr}.niv svg{width:52px;height:52px}.niv .gros{font-size:1.7rem}}
 
+.lien-app{color:inherit;text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:3px}
 /* montgolfière (pied de page) */
 .vol{border-radius:24px;overflow:hidden;background:var(--carte);border:1px solid var(--trait)}
 .vol svg{display:block;width:100%;height:auto}
@@ -1184,6 +1185,7 @@ function accueil(){
    <a class="btn mini clair" href="#enigmes" style="align-self:flex-start">Toutes les énigmes ${ICO.fleche}</a>
   </section>
   ${blocSauvegarde()}
+  <p class="note"><a class="lien-app" href="pages/installer-app/">📱 Mettre le site sur ton écran d’accueil</a></p>
  </div>`,()=>{
   if(msgSauv){const m=document.getElementById('etat-code');if(m)m.textContent=msgSauv;msgSauv=''}
   lancer('mandel',9500,trMandel);
