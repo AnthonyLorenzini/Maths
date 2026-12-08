@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer le site comme une app · Les maths de M. Lorenzini</title>
+<meta name="theme-color" content="#F6F8FD">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../assets/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fond:#F6F8FD;--carte:#fff;--encre:#1B2333;--encre-2:#596379;--trait:#E0E5F0;
+ --vert:#0F9562;--vert-clair:#DDF6EA;--bleu:#1F7AE0;--bleu-clair:#DCEBFF;--violet:#6E4FE0;--violet-clair:#ECE6FF;--soleil:#FFC93C;--soleil-clair:#FFF4D1;
+ --f-titre:'Bricolage Grotesque','Arial Rounded MT Bold','Segoe UI',sans-serif;--f-texte:'Atkinson Hyperlegible',-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.5;padding:16px 16px 40px}
+.page{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--f-titre);font-weight:800;margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:1.9rem} h2{font-size:1.3rem;display:flex;align-items:center;gap:10px}
+p{margin:0}
+.retour{align-self:flex-start;font-family:var(--f-titre);font-weight:800;color:var(--encre);text-decoration:none;background:var(--carte);border:2px solid var(--trait);border-radius:12px;padding:8px 14px}
+.tete{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.tete img{width:72px;height:72px;border-radius:17px;box-shadow:0 4px 14px rgba(27,35,51,.18);flex:none}
+.doux{color:var(--encre-2)}
+.carte{background:var(--carte);border:2px solid var(--trait);border-top:6px solid var(--c);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.ios{--c:var(--bleu);--cc:var(--bleu-clair)} .android{--c:var(--vert);--cc:var(--vert-clair)}
+.badge{font-size:.8rem;font-family:var(--f-titre);background:var(--cc);color:var(--c);padding:3px 10px;border-radius:99px}
+ol{margin:0;padding:0;list-style:none;counter-reset:e;display:flex;flex-direction:column;gap:12px}
+li{counter-increment:e;display:flex;gap:12px;align-items:flex-start}
+li::before{content:counter(e);flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--f-titre);font-weight:800;display:grid;place-items:center}
+.ico{display:inline-grid;place-items:center;vertical-align:-6px;width:28px;height:28px;border-radius:8px;background:var(--cc);color:var(--c);margin:0 2px}
+.ico svg{width:18px;height:18px}
+.astuce{background:var(--soleil-clair);border-radius:16px;padding:14px 16px;display:flex;gap:12px}
+.astuce .b{font-size:1.5rem;line-height:1}
+</style>
+</head>
+<body>
+<main class="page">
+ <a class="retour" href="../../">← Accueil</a>
+
+ <div class="tete">
+  <img src="../../assets/apple-touch-icon.png" alt="">
+  <div>
+   <h1>Le site sur ton écran d’accueil</h1>
+   <p class="doux">Une icône, comme une vraie app. C’est gratuit et ça ne prend pas de place.</p>
+  </div>
+ </div>
+
+ <section class="carte ios">
+  <h2>iPhone ou iPad <span class="badge">Safari</span></h2>
+  <ol>
+   <li><span>Ouvre le site dans <strong>Safari</strong>.</span></li>
+   <li><span>Touche le bouton <strong>Partager</strong>
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6v10h12V11h-2"/></svg></span>.</span></li>
+   <li><span>Descends et choisis <strong>Sur l’écran d’accueil</strong>
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>.</span></li>
+   <li><span>Touche <strong>Ajouter</strong>. C’est fini !</span></li>
+  </ol>
+ </section>
+
+ <section class="carte android">
+  <h2>Android <span class="badge">Chrome</span></h2>
+  <ol>
+   <li><span>Ouvre le site dans <strong>Chrome</strong>.</span></li>
+   <li><span>Touche le menu
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> en haut à droite.</span></li>
+   <li><span>Choisis <strong>Installer l’application</strong> (ou <strong>Ajouter à l’écran d’accueil</strong>).</span></li>
+   <li><span>Confirme. C’est fini !</span></li>
+  </ol>
+ </section>
+
+ <div class="astuce">
+  <span class="b" aria-hidden="true">🎈</span>
+  <p><strong>Sur iPhone et iPad, ta montgolfière</strong> ne passe pas toute seule du navigateur à l’app. Avant d’installer, copie ton <strong>code de sauvegarde</strong> (en bas de l’accueil), puis saisis-le dans l’app.</p>
+ </div>
+</main>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(function(){});</script>
+</body>
+</html>

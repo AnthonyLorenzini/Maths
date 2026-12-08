@@ -12,6 +12,28 @@
     }
   } catch (e) {}
 
+  /* Site installable comme une app (écran d'accueil) : icône, nom et mode
+     plein écran ajoutés à chaque page de ressource, sans rien toucher aux pages. */
+  try {
+    var src = document.currentScript && document.currentScript.src;
+    if (src) {
+      var racine = src.replace(/assets\/barre\.js(\?.*)?$/, "");
+      var ajoute = function (tag, attrs) {
+        var el = document.createElement(tag);
+        for (var k in attrs) el.setAttribute(k, attrs[k]);
+        document.head.appendChild(el);
+      };
+      if (!document.querySelector('link[rel="manifest"]')) {
+        ajoute("link", { rel: "manifest", href: racine + "manifest.webmanifest" });
+        ajoute("link", { rel: "apple-touch-icon", href: racine + "assets/apple-touch-icon.png" });
+        ajoute("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+        ajoute("meta", { name: "mobile-web-app-capable", content: "yes" });
+        ajoute("meta", { name: "apple-mobile-web-app-title", content: "Maths" });
+      }
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register(racine + "sw.js").catch(function () {});
+    }
+  } catch (e) {}
+
   var S = window.SITE;
   if (!S) return;
   var parts = location.pathname.split("/").filter(Boolean);
