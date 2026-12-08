@@ -380,7 +380,7 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
 <!-- ======================= Activité 2 ======================= -->
 <section class="panel">
   <h2 class="ph2"><span class="picto p-nil" aria-hidden="true"><b>2</b></span>Activité 2 · Pourquoi a-t-on le droit&nbsp;?</h2>
-  <p style="margin:0">Une phrase vraie, sa <span class="gl" data-t="reciproque">réciproque</span>, sa <span class="gl" data-t="contraposee">contraposée</span>. Le sceptique cherche un contre-exemple&nbsp;: laquelle résiste&nbsp;? Choisis une phrase, puis avance étape par étape.</p>
+  <p style="margin:0">Les phrases de la séance 2 reviennent. Une phrase vraie, sa <span class="gl" data-t="reciproque">réciproque</span>, sa <span class="gl" data-t="contraposee">contraposée</span>. Le sceptique cherche un contre-exemple&nbsp;: laquelle résiste&nbsp;? Choisis une phrase, puis avance étape par étape.</p>
   <div class="row" id="a2-choix" role="group" aria-label="Choisir une phrase" style="margin-top:8px"></div>
   <div class="act-grid">
     <div>
@@ -404,15 +404,30 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
   </div>
 </section>
 
-<!-- ======================= Exercices 3 et plus loin ======================= -->
+<!-- ======================= Exercices 3, 4 et plus loin ======================= -->
 <section>
   <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>Le sceptique contre-attaque <span class="pill">calculatrice autorisée</span></h2>
-  <p class="consigne-cahier">Rédaction complète, sans recopier l'énoncé. Pour un «&nbsp;non&nbsp;», écris les deux conclusions.</p>
+  <p class="consigne-cahier">Pour un triangle&nbsp;: rédaction complète, sans recopier l'énoncé. Pour un «&nbsp;non&nbsp;», écris les deux conclusions.</p>
   <div class="cols" style="margin-top:10px">
     <div class="col">
 
       <article class="ex">
-        <div class="ex-tete"><h3>Exercice 3 · Le vieux mur du verger</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <div class="ex-tete"><h3>Exercice 3 · Le sceptique mène l'enquête</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Phrase vraie&nbsp;: «&nbsp;Si on a marché dans le potager, alors on a de la boue sous les chaussures.&nbsp;»</p>
+        <p>a) Les chaussures de Paul sont propres. Que peut conclure le sceptique&nbsp;? Écris la phrase qu'il utilise.</p>
+        <p>b) Lina a de la boue sous les chaussures. Le sceptique peut-il dire qu'elle a marché dans le potager&nbsp;?</p>
+        <p>c) Reprends tes deux phrases de la séance 2 (exercice 2). Écris leur contraposée. Sont-elles vraies&nbsp;?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>a) On échange <b>et</b> on met un «&nbsp;non&nbsp;» partout. b) Ce serait utiliser la réciproque. Est-elle sûre&nbsp;?</div>
+        <div class="sol" hidden>
+          <p><b>a)</b> Contraposée&nbsp;: si on n'a pas de boue sous les chaussures, alors on n'a pas marché dans le potager. <b>Paul n'a pas marché dans le potager.</b></p>
+          <p><b>b)</b> Non. Ce serait la réciproque, et elle est fausse&nbsp;: Lina a pu marcher sur un chemin boueux.</p>
+          <p><b>c)</b> Elles sont <b>toujours vraies</b>, car tes phrases de départ sont vraies. Exemple&nbsp;: si je n'habite pas en Meurthe-et-Moselle, alors je n'habite pas à Nancy.</p>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 4 · Le vieux mur du verger</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
         <p class="guide"><b aria-hidden="true">○○○○</b> Aucune aide</p>
         <svg class="fig-ex" viewBox="0 0 140 120" role="img" aria-label="Une échelle [PS] posée contre un mur : P au sol, M au pied du mur, S sur le mur."><rect x="112" y="12" width="18" height="92" fill="#e9e2d4"/><path d="M6 104H134" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M30 104L112 30" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><g font-family="Work Sans,sans-serif" font-weight="700" font-size="13" fill="#1b2a5e"><text x="24" y="118">P</text><text x="108" y="118">M</text><text x="96" y="30">S</text></g></svg>
         <p>Dans le verger, une échelle [PS] de <span class="num">3,7&nbsp;m</span> est posée contre un vieux mur. Son pied P est à <span class="num">120&nbsp;cm</span> du pied M du mur. Son sommet S touche le mur à <span class="num">3,4&nbsp;m</span> de M, mesurés le long du mur.</p>
@@ -651,17 +666,17 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
   /* ---------- activité 2 : réciproque ou contraposée ? ---------- */
   (function(){
     var JEUX = {
-      W: { A: "le Wi-Fi est coupé", B: "la vidéo ne charge pas", nA: "le Wi-Fi n'est pas coupé", nB: "la vidéo charge",
-           contre: "le serveur de la vidéo est en panne : le Wi-Fi marche, mais la vidéo ne charge pas.",
-           piege: "« Si le Wi-Fi n'est pas coupé, alors la vidéo charge » est fausse aussi (serveur en panne).",
-           fin: "si la vidéo charge, le Wi-Fi marche forcément." },
-      C: { A: "c'est un carré", B: "il a 4 angles droits", nA: "ce n'est pas un carré", nB: "il n'a pas 4 angles droits",
-           contre: "un rectangle a 4 angles droits sans être un carré.",
-           piege: "« Si ce n'est pas un carré, alors il n'a pas 4 angles droits » est fausse aussi (un rectangle).",
-           fin: "sans 4 angles droits, impossible d'être un carré." },
+      M: { A: "je suis à Metz", B: "je suis en Moselle", nA: "je ne suis pas à Metz", nB: "je ne suis pas en Moselle",
+           contre: "à Thionville, je suis en Moselle sans être à Metz.",
+           piege: "« Si je ne suis pas à Metz, alors je ne suis pas en Moselle » est fausse aussi (Thionville).",
+           fin: "hors de la Moselle, impossible d'être à Metz." },
+      Z: { A: "le nombre se termine par 0", B: "le nombre est divisible par 5", nA: "le nombre ne se termine pas par 0", nB: "le nombre n'est pas divisible par 5",
+           contre: "15 est divisible par 5, mais il se termine par 5.",
+           piege: "« Si un nombre ne se termine pas par 0, alors il n'est pas divisible par 5 » est fausse aussi (15).",
+           fin: "un nombre qui n'est pas dans la table de 5 ne peut pas se terminer par 0." },
       P: { A: "ABC est rectangle en A", B: "BC² = AB² + AC²", nA: "ABC n'est pas rectangle en A", nB: "BC² ≠ AB² + AC²", pyth: true }
     };
-    var ORDRE = ["W", "C", "P"], j = "W", n = 0;
+    var ORDRE = ["M", "Z", "P"], j = "M", n = 0;
     function Si(x, maj){ var s = x.indexOf("il ") === 0 ? "s'" + x : "si " + x; return maj ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
     var m = fabrique("slot-si2", "slot-alors2", "verdict2", JEUX);
     function etatMachine(J, n){
@@ -695,7 +710,7 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
       montreBlocs("a2-cahier", n); m.montre(etatMachine(J, n), anime);
     }
     function choisir(i){ j = ORDRE[i]; cahier("a2-cahier", blocs(JEUX[j])); ctl.raz(); }
-    choix("a2-choix", ["Le Wi-Fi et la vidéo", "Le carré", "Pythagore"], choisir);
+    choix("a2-choix", ["Metz et la Moselle", "Le nombre qui finit par 0", "Pythagore"], choisir);
     $("a2-choix").children[0].setAttribute("aria-pressed", "true");
     choisir(0);
   })();
