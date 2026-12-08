@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini-jeux — L'arcade des relatifs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --froid:#1f56d6; --chaud:#e0402f; --froid-bg:#e8f0ff; --chaud-bg:#ffece8; --vert:#20a35a;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font:800 clamp(2rem,6.5vw,3.2rem)/.92 var(--f-title);text-transform:uppercase;margin:0}
+h3{font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;margin:0}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.centre{justify-content:center}
+
+/* ---------- bandeau ---------- */
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 160px 16px 20px;min-height:150px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff;margin:6px 0 0;max-width:560px}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.mascotte{position:absolute;right:16px;bottom:-4px;width:128px}
+.mascotte .aile{transform-origin:84px 78px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-28deg)}60%{transform:rotate(8deg)}}
+.bulle{position:absolute;right:136px;bottom:18px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:180px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+
+/* ---------- onglets ---------- */
+.onglets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:760px){.onglets{grid-template-columns:repeat(2,minmax(0,1fr))}.onglets button:last-child{grid-column:span 2}}
+.onglets button{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.onglets button[aria-selected="true"]{background:var(--fill-2);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.onglets b{display:block;font:800 1.1rem/1 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.onglets small{display:block;color:var(--muted);font-size:.76rem;line-height:1.2;margin-top:2px}
+.picto{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);font:700 1.2rem/1 var(--f-num)}
+.picto svg{width:24px;height:24px}
+.p-bleu{background:var(--froid);color:#fff}.p-or{background:var(--amber)}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:var(--vert);color:#fff}.p-encre{background:var(--ink);color:#fff}
+
+/* ---------- panneaux ---------- */
+.pane{background:#fff;border:2px solid var(--ink);border-top-width:6px;border-radius:8px;padding:14px 16px;animation:monte .4s ease-out both}
+.pane[data-pane="banquise"]{border-top-color:var(--froid)}.pane[data-pane="signe"]{border-top-color:var(--amber)}.pane[data-pane="train"]{border-top-color:var(--chaud)}.pane[data-pane="fusion"]{border-top-color:var(--vert)}.pane[data-pane="duel"]{border-top-color:var(--ink)}
+@keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.but{margin:0 0 10px;font-size:1.02rem}
+.but em{font-style:normal;font-weight:700;background:var(--fill-2);padding:0 4px;border-radius:3px}
+.niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}
+.niv{text-align:left;padding:8px 12px}
+.niv b{display:block;font:800 1.12rem var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.niv small{display:block;color:var(--muted);font-weight:500;line-height:1.3}
+.niv[aria-pressed="true"] small{color:#dfe6ff}
+.niv .rec{font:700 .9rem/1.3 var(--f-num)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 1.15rem var(--f-num);font-variant-numeric:tabular-nums}
+.hud span{background:rgba(255,255,255,.9);border-radius:6px;padding:0 8px}
+.jauge{height:9px;background:var(--grid);border-radius:5px;overflow:hidden;margin:6px 0 8px}
+.jauge i{display:block;height:100%;background:var(--amber);width:100%}
+.retour{min-height:1.7em;font-weight:600;margin:6px 0 0;text-align:center}
+.retour.ok{color:var(--ok)}.retour.ko{color:var(--ko)}
+.coeurs{color:var(--chaud);letter-spacing:2px}
+.fin{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;padding:6px 0}
+.big{font:800 3rem/1 var(--f-title)}
+.erreurs{text-align:left;margin:0;padding-left:1.1em;font:1.08rem/1.8 var(--f-num)}
+.aide{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+@keyframes secoue{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.secoue{animation:secoue .35s}
+
+/* ---------- 1. banquise ---------- */
+.glace{position:relative;border:2px solid var(--ink);border-radius:10px;overflow:hidden;padding:10px 10px 6px;background:linear-gradient(180deg,#bfe3ff 0,#e9f6ff 96px,#f7fcff 96px,#e3f1fb 100%)}
+.glace .decor{position:absolute;left:0;top:0;width:100%;height:100px;pointer-events:none}
+.glace .hud,.glace .jauge{position:relative;z-index:1}
+.panneau{position:relative;margin:0 auto 10px;width:max-content;max-width:100%;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:6px 18px;text-align:center;box-shadow:0 4px 0 var(--ink)}
+.panneau small{display:block;font:600 .85rem var(--f-text);color:var(--muted)}
+.panneau .cible{font:700 clamp(1.6rem,6vw,2.4rem)/1.1 var(--f-num)}
+.panneau .px{font:700 1.05rem var(--f-num);color:var(--froid)}
+.panneau.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.trous{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
+.trou{position:relative;height:150px}
+.eau{position:absolute;left:10%;right:10%;bottom:10px;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#0d2f7a 0 55%,#3d7fe0 56% 70%,#cfe9ff 71%)}
+.clip{position:absolute;left:0;right:0;bottom:24px;height:130px;overflow:hidden}
+.ping{position:absolute;left:50%;bottom:0;width:130px;margin-left:-65px;border:0;background:none;padding:0;cursor:pointer;transform:translateY(105%);transition:transform .2s ease-out;display:flex;flex-direction:column;align-items:center;font:inherit;color:var(--ink)}
+.ping.up{transform:translateY(0)}
+.ping svg{display:block;width:62px;height:60px}
+.pan{min-width:76px;min-height:42px;display:grid;place-items:center;background:#fff;border:3px solid var(--ink);border-radius:8px;font:700 1.18rem/1.15 var(--f-num);padding:3px 8px;margin-top:-6px;white-space:nowrap;position:relative;box-shadow:0 3px 0 var(--ink)}
+.ping:hover .pan{background:var(--fill-2)}
+.ping.ok .pan{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.ping.ko .pan{background:var(--ko-bg);border-color:var(--ko);box-shadow:0 3px 0 var(--ko)}
+.ping.ko svg{animation:secoue .35s}
+@media (max-width:560px){.trou{height:132px}.clip{height:114px}.ping{width:108px;margin-left:-54px}.ping svg{width:48px;height:46px}.pan{font-size:.98rem;min-width:62px;min-height:38px;padding:2px 5px}}
+
+/* ---------- 2. signe perdu ---------- */
+.ecran-q{text-align:center;font:700 clamp(2rem,8.5vw,3.8rem)/1.2 var(--f-num);margin:14px 0 6px;white-space:nowrap}
+.case{display:inline-grid;place-items:center;width:1.25em;height:1.15em;border:3px dashed var(--ink);border-radius:8px;vertical-align:-.12em;margin:0 .1em;background:var(--fill-2);line-height:1}
+.case.ok{border-style:solid;border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.case.ko{border-style:solid;border-color:var(--ko);background:var(--ko-bg);color:var(--ko)}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:10px auto 0}
+.ops button{font:700 2.4rem/1 var(--f-num);min-height:78px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.ops button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.ops button:nth-child(1){background:#fff1ee}.ops button:nth-child(2){background:#eef3ff}.ops button:nth-child(3){background:#fff8db}.ops button:nth-child(4){background:#e9f8ef}
+.serie{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--chaud)}
+
+/* ---------- 3. train ---------- */
+.voie{position:relative;height:150px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#ffe9c7 0,#fff6e6 90px,#d9c9a8 90px,#d9c9a8 100%)}
+.voie .rails{position:absolute;left:0;right:0;bottom:22px;height:10px;background:repeating-linear-gradient(90deg,#7a5c3c 0 8px,transparent 8px 22px);border-top:3px solid #555;border-bottom:3px solid #555}
+.colline{position:absolute;bottom:34px;width:200px;height:90px;border-radius:50% 50% 0 0;background:#b9d98b}
+.convoi{position:absolute;left:0;bottom:30px;display:flex;align-items:flex-end;gap:6px;will-change:transform}
+.wagon{position:relative;width:86px;height:62px;background:var(--chaud);border:3px solid var(--ink);border-radius:8px 8px 4px 4px;display:grid;place-items:center}
+.wagon span{background:#fff;border:2px solid var(--ink);border-radius:6px;font:700 1.55rem/1 var(--f-num);padding:4px 6px;min-width:56px;text-align:center}
+.wagon::before,.wagon::after{content:"";position:absolute;bottom:-12px;width:18px;height:18px;border-radius:50%;background:#333;border:3px solid var(--ink)}
+.wagon::before{left:10px}.wagon::after{right:10px}
+.loco{width:112px;height:86px;flex:none}
+.tunnel{position:absolute;left:0;bottom:22px;width:92px;height:118px;z-index:2}
+.depot{position:absolute;right:0;bottom:22px;width:40px;height:118px;z-index:2;background:linear-gradient(90deg,transparent,#fff6e6 70%)}
+.question-train{text-align:center;margin-top:10px}
+.question-train p{margin:0 0 8px;font-weight:600}
+.signes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:480px;margin:0 auto}
+.signes button{font:700 1.15rem var(--f-text);min-height:64px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.signes button b{font:700 2rem/1 var(--f-num)}
+.signes button:disabled{opacity:.45;cursor:default;box-shadow:0 2px 0 var(--ink)}
+.signes button.bon{opacity:1;background:var(--ok-bg);border-color:var(--ok)}.signes button.mauvais{opacity:1;background:var(--ko-bg);border-color:var(--ko)}
+.bilan-train{margin:10px auto 0;max-width:640px;background:var(--froid-bg);border:2px solid #a9c2f5;border-radius:8px;padding:8px 12px;text-align:center}
+.bilan-train .liste{font:700 1.35rem/1.6 var(--f-num);word-spacing:.1em}
+.bilan-train .neg{background:#ffd5cf;border-radius:4px;padding:0 3px;box-shadow:inset 0 -3px 0 var(--chaud)}
+.bilan-train .nul{background:#ffe45e;border-radius:4px;padding:0 3px}
+
+/* ---------- 4. fusionne ---------- */
+.cahier{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px 14px 48px;position:relative;background-image:repeating-linear-gradient(transparent 0 47px,#c3d1ec 47px 48px);min-height:200px}
+.cahier::before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:2px solid #f5a3a3}
+.ligne{font:700 clamp(1.45rem,5.6vw,2.3rem)/48px var(--f-num);white-space:nowrap;overflow-x:auto;color:#8a93b5}
+.ligne.active{color:var(--ink)}
+.ligne .op{font:inherit;color:inherit;background:#fff;border:2px dashed #8fa6d9;border-radius:8px;padding:0 .18em;margin:0 .12em;cursor:pointer;line-height:1.15}
+.ligne .op:hover{background:var(--fill-2);border-color:var(--ink)}
+.ligne .op.indice{border:3px solid var(--vert);background:#e9f8ef}
+.ligne .op.ko{border:3px solid var(--ko);background:var(--ko-bg);animation:secoue .35s}
+.ligne sup .op{font-size:.85em;padding:0 .1em;margin:0}
+.ligne .sel{background:#fff1a8;border-radius:6px;box-shadow:0 0 0 3px #ffc61a}
+.ligne .fondu{animation:fondu .45s ease-out}
+@keyframes fondu{from{background:#bff0cf;transform:scale(1.25)}to{background:transparent;transform:none}}
+.ligne .nb{display:inline-block;border-radius:6px}
+.choix-val{text-align:center;margin-top:12px}
+.choix-val p{margin:0 0 8px;font-weight:600}
+.choix-val p b{font-family:var(--f-num);font-size:1.25em}
+.vals{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.vals button{font:700 1.7rem/1 var(--f-num);min-width:96px;min-height:60px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.vals button.ok{background:var(--ok-bg);border-color:var(--ok)}.vals button.ko{background:var(--ko-bg);border-color:var(--ko)}
+.ordre{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 0;font-size:.88rem}
+.ordre span{border:2px solid var(--line);border-radius:999px;padding:2px 10px;background:#fff}
+
+/* ---------- 5. bras de fer ---------- */
+.score-duel{display:flex;justify-content:center;gap:12px;font:800 1.25rem var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.score-duel .b{color:var(--froid)}.score-duel .r{color:var(--chaud)}
+.arene{display:grid;grid-template-columns:1fr 250px 1fr;gap:10px;align-items:stretch;position:relative}
+.camp{border:3px solid var(--c);border-radius:12px;padding:10px;background:var(--cb);display:flex;flex-direction:column;gap:8px;text-align:center;transition:opacity .2s}
+.camp.bleu{--c:var(--froid);--cb:var(--froid-bg);order:1}.camp.rouge{--c:var(--chaud);--cb:var(--chaud-bg);order:3}
+.camp .cnom{font:800 1.25rem var(--f-title);text-transform:uppercase;color:var(--c);letter-spacing:.04em}
+.camp .cq{font:700 clamp(1.3rem,3.2vw,1.9rem)/1.25 var(--f-num);background:#fff;border-radius:8px;padding:8px 6px;min-height:2.6em;display:grid;place-items:center}
+.camp .cq small{display:block;font:600 .9rem var(--f-text);color:var(--muted)}
+.camp .crep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.camp .crep button{font:700 1.6rem/1 var(--f-num);min-height:64px;border:3px solid var(--c);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;position:relative}
+.camp .crep button kbd{position:absolute;top:2px;left:5px;font:600 .7rem var(--f-text);color:var(--muted)}
+.camp .crep button.ok{background:var(--ok-bg);border-color:var(--ok)}.camp .crep button.ko{background:var(--ko-bg);border-color:var(--ko)}
+.camp.bloque{opacity:.45}
+.camp .cmsg{min-height:1.4em;font-weight:700;color:var(--c)}
+.piste-wrap{order:2;display:flex;align-items:center;justify-content:center}
+.piste{position:relative;width:240px;height:90px}
+.piste .corde{position:absolute;left:0;right:0;top:44px;height:8px;border-radius:4px;background:repeating-linear-gradient(60deg,#c48a4a 0 6px,#a06a32 6px 12px)}
+.piste .zone{position:absolute;top:30px;width:16px;height:36px;border-radius:4px}
+.piste .zb{left:0;background:var(--froid)}.piste .zr{right:0;background:var(--chaud)}
+.piste .mil{position:absolute;left:119px;top:26px;width:2px;height:44px;background:var(--ink);opacity:.4}
+.piste .noeud{position:absolute;top:18px;width:30px;margin-left:-15px;transition:left .35s cubic-bezier(.3,1.5,.5,1)}
+@media (max-width:720px){
+  .arene{grid-template-columns:1fr}
+  .camp.rouge{order:1;transform:rotate(180deg)}.piste-wrap{order:2;height:150px}.camp.bleu{order:3}
+  .piste{transform:rotate(-90deg) scale(.6)}
+  .camp .crep button kbd{display:none}
+}
+.victoire{position:absolute;inset:-4px;background:rgba(255,254,248,.93);display:grid;place-items:center;z-index:4;border-radius:12px}
+.victoire>div{background:#fff;border:3px solid var(--c);border-radius:12px;padding:16px 22px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.victoire h3{color:var(--c)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 5 · Nombres relatifs</span>
+<div class="bulle">Cinq jeux, tout le chapitre. Le plus dur&nbsp;? S'arrêter&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.2)"/><ellipse cx="46" cy="140" rx="12" ry="5" fill="#ffb02e" stroke="#1b2a5e" stroke-width="3"/><ellipse cx="74" cy="140" rx="12" ry="5" fill="#ffb02e" stroke="#1b2a5e" stroke-width="3"/><path d="M28 72q-10 26 4 46" stroke="#1b2a5e" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="96" rx="34" ry="44" fill="#1b2a5e"/><ellipse cx="60" cy="104" rx="23" ry="33" fill="#fff"/><g class="aile"><path d="M86 78q20 -10 22 -34" stroke="#1b2a5e" stroke-width="10" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="44" r="27" fill="#1b2a5e"/><ellipse cx="60" cy="50" rx="19" ry="16" fill="#fff"/><circle cx="52" cy="46" r="3.6" fill="#1b2a5e"/><circle cx="68" cy="46" r="3.6" fill="#1b2a5e"/><path d="M54 54l6 7 6-7z" fill="#ffb02e" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/><path d="M34 66q26 12 52 0v9q-26 12 -52 0z" fill="#e0402f" stroke="#1b2a5e" stroke-width="3"/><path d="M76 72l8 20h-10z" fill="#e0402f" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M40 22q20 -18 40 0" stroke="#ffc61a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="60" cy="10" r="7" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><text x="60" y="114" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1b2a5e">±</text></svg>
+  <h1>L'arcade des <span>relatifs</span></h1>
+  <p class="sub">Cinq jeux pour tout le chapitre&nbsp;: les signes, les produits, les quotients, les priorités et la lettre. Choisis ton jeu.</p>
+</header>
+
+<nav class="onglets" role="tablist">
+  <button role="tab" data-tab="banquise" aria-selected="true"><span class="picto" style="background:#cfe9ff"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="7.5" ry="9" fill="#1b2a5e"/><ellipse cx="12" cy="16" rx="4.5" ry="6" fill="#fff"/><circle cx="10" cy="9" r="1.3" fill="#fff"/><circle cx="14" cy="9" r="1.3" fill="#fff"/><path d="M10.6 11h2.8L12 13z" fill="#ffb02e"/></svg></span><span><b>La banquise</b><small>Tape le bon pingouin · S3 à S7</small></span></button>
+  <button role="tab" data-tab="signe" aria-selected="false"><span class="picto p-or">?</span><span><b>Signe perdu</b><small>+ − × ÷ · S1 à S6</small></span></button>
+  <button role="tab" data-tab="train" aria-selected="false"><span class="picto p-rouge"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="9" rx="2" fill="#fff"/><rect x="16" y="10" width="5" height="6" rx="1" fill="#fff"/><circle cx="7" cy="18" r="2" fill="#fff"/><circle cx="14" cy="18" r="2" fill="#fff"/></svg></span><span><b>Le train</b><small>Signe d'un produit · S4</small></span></button>
+  <button role="tab" data-tab="fusion" aria-selected="false"><span class="picto p-vert">( )</span><span><b>Fusionne&nbsp;!</b><small>Priorités · S6</small></span></button>
+  <button role="tab" data-tab="duel" aria-selected="false"><span class="picto p-encre"><svg viewBox="0 0 24 24"><path d="M2 12h20" stroke="#ffc61a" stroke-width="3"/><circle cx="12" cy="12" r="3.5" fill="#e0402f"/></svg></span><span><b>Bras de fer</b><small>À deux, un seul écran</small></span></button>
+</nav>
+
+<!-- =============== 1. LA BANQUISE =============== -->
+<section class="pane" data-pane="banquise">
+  <div id="b-menu">
+    <p class="but"><b>Seul · 60 secondes.</b> Des pingouins sortent de la glace avec un calcul. Tape <em>seulement</em> ceux qui valent le nombre du panneau. Une erreur coûte 3&nbsp;secondes.</p>
+    <div class="niveaux" id="b-niv"></div>
+    <button class="btn main" id="b-go">C'est parti&nbsp;!</button>
+  </div>
+  <div id="b-jeu" hidden>
+    <div class="glace">
+      <svg class="decor" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96L60 40l40 30 50-52 70 78z" fill="#fff" opacity=".9"/><path d="M380 96l70-62 40 26 50-40 60 76z" fill="#fff" opacity=".85"/><circle cx="530" cy="22" r="13" fill="#ffe45e"/></svg>
+      <div class="hud"><span id="b-score">0 pingouin</span><span id="b-temps">60 s</span></div>
+      <div class="jauge"><i id="b-jauge"></i></div>
+      <div class="panneau" id="b-panneau"></div>
+      <div class="trous" id="b-trous"></div>
+    </div>
+    <p class="retour" id="b-retour" aria-live="polite"></p>
+  </div>
+  <div class="fin" id="b-fin" hidden></div>
+</section>
+
+<!-- =============== 2. LE SIGNE PERDU =============== -->
+<section class="pane" data-pane="signe" hidden>
+  <div id="s-menu">
+    <p class="but"><b>Seul · 60 secondes.</b> Un signe d'opération a disparu. Retrouve-le&nbsp;: <em>+</em>, <em>−</em>, <em>×</em> ou <em>÷</em>&nbsp;? Il n'y a qu'une seule bonne réponse.</p>
+    <div class="niveaux" id="s-niv"></div>
+    <button class="btn main" id="s-go">C'est parti&nbsp;!</button>
+  </div>
+  <div id="s-jeu" hidden>
+    <div class="hud"><span id="s-score">0 point</span><span class="serie" id="s-serie"></span><span id="s-temps">60 s</span></div>
+    <div class="jauge"><i id="s-jauge"></i></div>
+    <div class="ecran-q" id="s-q"></div>
+    <div class="ops" id="s-ops"><button data-op="+">+</button><button data-op="−">−</button><button data-op="×">×</button><button data-op="÷">÷</button></div>
+    <p class="retour" id="s-retour" aria-live="polite"></p>
+    <p class="aide centre" style="text-align:center">Au clavier&nbsp;: + &nbsp;− &nbsp;* &nbsp;/</p>
+  </div>
+  <div class="fin" id="s-fin" hidden></div>
+</section>
+
+<!-- =============== 3. LE TRAIN DES SIGNES =============== -->
+<section class="pane" data-pane="train" hidden>
+  <div id="t-menu">
+    <p class="but"><b>Seul · 3 vies.</b> Un train passe. Chaque wagon porte un facteur. Le train entre dans le tunnel&nbsp;: <em>le produit de tous les wagons est-il positif, négatif ou nul&nbsp;?</em> Les trains s'allongent et accélèrent.</p>
+    <p class="aide" style="margin-bottom:10px">Astuce&nbsp;: ne calcule rien. Compte seulement les wagons négatifs… ou fais basculer le signe dans ta tête à chaque wagon négatif.</p>
+    <button class="btn main" id="t-go">Premier train&nbsp;!</button> <span class="aide" id="t-rec"></span>
+  </div>
+  <div id="t-jeu" hidden>
+    <div class="hud"><span id="t-score">Train 1</span><span class="coeurs" id="t-vies"></span></div>
+    <div class="voie" id="t-voie">
+      <div class="colline" style="left:22%"></div><div class="colline" style="left:62%;width:260px;height:70px"></div>
+      <div class="rails"></div>
+      <div class="convoi" id="t-convoi"></div>
+      <svg class="tunnel" viewBox="0 0 92 118" aria-hidden="true"><path d="M0 0h92v118H0z" fill="#8e9aa8"/><path d="M0 118V52a40 40 0 0 1 80 0v66z" fill="#2a2f3a"/><path d="M0 18h92M0 36h92M30 0v18M66 18v18M14 36v16M82 36v26" stroke="#6f7a88" stroke-width="3"/></svg>
+      <div class="depot"></div>
+    </div>
+    <div class="question-train">
+      <p id="t-consigne">Regarde bien les wagons…</p>
+      <div class="signes" id="t-signes"><button data-s="+" disabled><b>+</b>positif</button><button data-s="−" disabled><b>−</b>négatif</button><button data-s="0" disabled><b>0</b>nul</button></div>
+    </div>
+    <div class="bilan-train" id="t-bilan" hidden></div>
+    <div class="row centre" style="margin-top:10px"><button class="btn main" id="t-suiv" hidden>Train suivant ▶</button></div>
+  </div>
+  <div class="fin" id="t-fin" hidden></div>
+</section>
+
+<!-- =============== 4. FUSIONNE ! =============== -->
+<section class="pane" data-pane="fusion" hidden>
+  <div id="f-menu">
+    <p class="but"><b>Seul ou au tableau · 3 vies.</b> Touche l'opération qu'on calcule <em>en premier</em>, puis choisis son résultat&nbsp;: les deux nombres fusionnent. Continue jusqu'au résultat final. Le calcul s'écrit ligne par ligne, comme dans ton cahier.</p>
+    <div class="niveaux" id="f-niv"></div>
+    <button class="btn main" id="f-go">C'est parti&nbsp;!</button>
+  </div>
+  <div id="f-jeu" hidden>
+    <div class="hud"><span id="f-score">0 calcul</span><button class="btn" id="f-indice" style="min-height:34px;padding:2px 10px">Indice</button><span class="coeurs" id="f-vies"></span></div>
+    <div class="cahier" id="f-cahier" style="margin-top:8px"></div>
+    <div class="choix-val" id="f-choix" hidden><p id="f-quest"></p><div class="vals" id="f-vals"></div></div>
+    <p class="retour" id="f-retour" aria-live="polite"></p>
+    <div class="ordre"><span>1 · parenthèses</span><span>2 · carrés</span><span>3 · × et ÷</span><span>4 · + et −</span><span>même priorité&nbsp;: de gauche à droite</span></div>
+  </div>
+  <div class="fin" id="f-fin" hidden></div>
+</section>
+
+<!-- =============== 5. BRAS DE FER =============== -->
+<section class="pane" data-pane="duel" hidden>
+  <div id="d-menu">
+    <p class="but"><b>À deux · un seul écran.</b> Même calcul pour les deux joueurs. Le premier qui touche la bonne réponse tire la corde vers lui. Une erreur&nbsp;? Tu passes ton tour. Le premier qui amène le nœud dans son camp gagne la manche.</p>
+    <div class="niveaux" id="d-niv"></div>
+    <button class="btn main" id="d-go">Que le meilleur gagne&nbsp;!</button>
+    <p class="aide">Sur téléphone ou tablette posée à plat, les joueurs se font face. Sur ordinateur&nbsp;: Bleu joue avec les touches 1, 2, 3 et Rouge avec 8, 9, 0.</p>
+  </div>
+  <div id="d-jeu" hidden>
+    <div class="score-duel"><span class="b">Bleu <span id="d-sb">0</span></span><span>manches</span><span class="r"><span id="d-sr">0</span> Rouge</span></div>
+    <div class="arene" id="d-arene">
+      <div class="camp bleu" id="d-bleu"><div class="cnom">Bleu</div><div class="cq"></div><div class="crep"></div><div class="cmsg"></div></div>
+      <div class="piste-wrap"><div class="piste"><div class="corde"></div><div class="zone zb"></div><div class="zone zr"></div><div class="mil"></div>
+        <svg class="noeud" id="d-noeud" viewBox="0 0 30 50" aria-hidden="true"><line x1="15" y1="4" x2="15" y2="46" stroke="#1b2a5e" stroke-width="3"/><path d="M15 4h13l-4 6 4 6H15z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2"/><circle cx="15" cy="30" r="7" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/></svg></div></div>
+      <div class="camp rouge" id="d-rouge"><div class="cnom">Rouge</div><div class="cq"></div><div class="crep"></div><div class="cmsg"></div></div>
+    </div>
+    <div class="row centre" style="margin-top:10px"><button class="btn" id="d-stop">Changer de thème</button></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+/* =========================================================
+   OUTILS COMMUNS
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const hasard = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const nz = (a, b) => { let n; do n = hasard(a, b); while (n === 0); return n; };
+const nz2 = (m) => { let n; do n = hasard(-m, m); while (Math.abs(n) < 2); return n; };   // pas de 0, pas de ±1
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => { const s = String(Math.round(n * 100) / 100).replace("-", "").replace(".", ","); return n < 0 ? "−" + s : s; };
+const par = n => n < 0 ? "(" + fmt(n) + ")" : fmt(n);
+const pl = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
+const lireRec = k => { try { return parseInt(localStorage.getItem("arcade4eRel-" + k) || "0", 10) || 0; } catch (e) { return 0; } };
+const ecrireRec = (k, v) => { try { localStorage.setItem("arcade4eRel-" + k, String(v)); } catch (e) {} };
+const COEUR = "♥";
+const coeurs = n => COEUR.repeat(Math.max(0, n)) + "<span style=\"opacity:.25\">" + COEUR.repeat(Math.max(0, 3 - n)) + "</span>";
+
+/* Trois propositions : la bonne + des pièges plausibles, sans doublon. */
+function propositions(v, pieges){
+  const s = [v];
+  pieges.concat([v + 1, v - 1, v + 2, v - 2, v + 10]).forEach(p => { if (s.length < 3 && Number.isFinite(p) && s.indexOf(p) === -1) s.push(p); });
+  return melange(s);
+}
+
+/* Choix d'un niveau (boutons) */
+function menuNiveaux(contId, niveaux, cleJeu, etat){
+  const c = $(contId); c.innerHTML = "";
+  niveaux.forEach(n => {
+    const b = document.createElement("button"); b.className = "btn niv"; b.setAttribute("aria-pressed", String(etat.niv === n.id));
+    const r = cleJeu ? lireRec(cleJeu + "-" + n.id) : 0;
+    b.innerHTML = "<b>" + n.nom + "</b><small>" + n.quand + "</small>" + (cleJeu ? "<small class=\"rec\">" + (r ? "Record : " + r : "&nbsp;") + "</small>" : "");
+    b.onclick = () => { etat.niv = n.id; c.querySelectorAll(".niv").forEach(x => x.setAttribute("aria-pressed", String(x === b))); };
+    c.appendChild(b);
+  });
+}
+
+/* Écran de fin commun */
+function ecranFin(el, o){
+  const rec = lireRec(o.cle);
+  let msg;
+  if (o.score > rec) { ecrireRec(o.cle, o.score); msg = rec ? "Nouveau record&nbsp;! L'ancien était " + rec + "." : "C'est ton premier record ici."; }
+  else msg = "Ton record ici&nbsp;: " + rec + ".";
+  const errs = [...new Set(o.erreurs)].slice(0, 6);
+  el.innerHTML = "<h3>" + o.titre + "</h3><div class=\"big\">" + pl(o.score, o.unite) + "</div><p style=\"margin:0\">" + msg + "</p>" +
+    (errs.length ? "<div><p style=\"margin:4px 0\"><b>À revoir&nbsp;:</b></p><ul class=\"erreurs\">" + errs.map(e => "<li>" + e + "</li>").join("") + "</ul></div>" : "<p style=\"margin:0\">Aucune erreur, bravo&nbsp;!</p>") +
+    "<div class=\"row centre\"><button class=\"btn main\">Rejouer</button><button class=\"btn\">Changer de niveau</button></div>";
+  const b = el.querySelectorAll("button"); b[0].onclick = o.rejouer; b[1].onclick = o.menu;
+}
+
+/* Onglets */
+const STOP = [];
+const onglets = [...document.querySelectorAll(".onglets button")];
+onglets.forEach(b => b.onclick = () => {
+  STOP.forEach(f => f());
+  onglets.forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll(".pane").forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab);
+});
+
+/* =========================================================
+   EXPRESSIONS AVEC UNE LETTRE : q·x² + a·x + k
+   ========================================================= */
+function terme(c, v){ const a = Math.abs(c); return (a === 1 && v ? "" : a) + v; }
+function ecrireX(q, a, k){
+  let t = [];
+  if (q) t.push([q, "x²"]); if (a) t.push([a, "x"]); if (k) t.push([k, ""]);
+  if (k > 0 && t.length > 1 && t[0][0] < 0) t.unshift(t.pop());           // « 5 − 2x » plutôt que « −2x + 5 »
+  return t.map((u, i) => (i === 0 ? (u[0] < 0 ? "−" : "") : (u[0] < 0 ? " − " : " + ")) + terme(u[0], u[1])).join("");
+}
+const valX = (q, a, k, x) => q * x * x + a * x + k;
+/* une expression qui vaut T quand on la calcule en x0 */
+function exprPour(T, x0){
+  for (let i = 0; i < 80; i++){
+    const q = pick([0, 0, 0, 1, 1, -1, 2]), a = pick([0, 1, -1, 2, -2, 3, -3, 4, -4, 5]);
+    if (!q && !a) continue;
+    if (!q && Math.abs(a) === 1 && Math.random() < .5) continue;
+    const k = T - q * x0 * x0 - a * x0;
+    if (Math.abs(k) > 20 || (q && a && k)) continue;      // deux termes au plus : lisible sur un panneau
+    return { q, a, k, t: ecrireX(q, a, k) };
+  }
+  return { q: 0, a: 1, k: T - x0, t: ecrireX(0, 1, T - x0) };
+}
+
+/* =========================================================
+   1. LA BANQUISE (tape le bon pingouin)
+   ========================================================= */
+const PINGOUIN = '<svg viewBox="0 0 64 62" aria-hidden="true"><ellipse cx="32" cy="40" rx="22" ry="26" fill="#1b2a5e"/><ellipse cx="32" cy="45" rx="14" ry="19" fill="#fff"/><ellipse cx="10" cy="42" rx="5" ry="12" fill="#1b2a5e" transform="rotate(18 10 42)"/><ellipse cx="54" cy="42" rx="5" ry="12" fill="#1b2a5e" transform="rotate(-18 54 42)"/><circle cx="32" cy="18" r="15" fill="#1b2a5e"/><ellipse cx="32" cy="22" rx="10" ry="9" fill="#fff"/><circle cx="27.5" cy="20" r="2.4" fill="#1b2a5e"/><circle cx="36.5" cy="20" r="2.4" fill="#1b2a5e"/><path d="M29 25l3 4 3-4z" fill="#ffb02e"/><path d="M17 31q15 7 30 0v5q-15 7 -30 0z" fill="#e0402f"/></svg>';
+const B = { niv: "mul", score: 0, fin: 0, erreurs: [], cible: 0, x: 0, coups: 0, trous: [], tm: null, spawn: null, actif: false };
+const B_NIV = [
+  { id: "mul", nom: "Produits", quand: "Après la séance 3" },
+  { id: "div", nom: "Produits et quotients", quand: "Après la séance 5" },
+  { id: "x", nom: "Avec la lettre x", quand: "Après la séance 7" }
+];
+const CIBLES = [6, 8, 10, 12, 14, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 40, 42, 45, 48, 54, 56, 63, 72];
+function paires(n){ const r = []; for (let a = 2; a <= 12; a++) if (n % a === 0 && n / a >= 2 && n / a <= 12) r.push([a, n / a]); return r; }
+function signer(f, T){
+  let s; do s = f.map(() => Math.random() < .55 ? -1 : 1); while (s.reduce((p, x) => p * x, 1) !== Math.sign(T) || s.every(x => x > 0));
+  const v = f.map((x, i) => x * s[i]);
+  return { t: v.map((x, i) => i ? par(x) : fmt(x)).join(" × "), v: v.reduce((p, x) => p * x, 1) };
+}
+function produitVaut(T){
+  const A = Math.abs(T);
+  if (Math.random() < .2){
+    const c = pick([2, 3].filter(c => A % c === 0 && paires(A / c).length));
+    if (c){ const p = pick(paires(A / c)); return signer(melange([p[0], p[1], c]), T); }
+  }
+  const p = pick(paires(A)); return signer(Math.random() < .5 ? p : [p[1], p[0]], T);
+}
+function quotientVaut(T){
+  for (let i = 0; i < 30; i++){
+    let d = nz2(9), c = T * d;
+    if (Math.abs(c) > 120) continue;
+    if (c > 0 && d > 0){ c = -c; d = -d; }
+    return { t: fmt(c) + " ÷ " + par(d), v: T };
+  }
+  return produitVaut(T);
+}
+function justeB(){
+  if (B.niv === "x"){ const e = exprPour(B.cible, B.x); return { t: e.t, v: B.cible }; }
+  if (B.niv === "div" && Math.random() < .5) return quotientVaut(B.cible);
+  return produitVaut(B.cible);
+}
+function piegeB(){
+  const T = B.cible;
+  if (B.niv === "x"){
+    // piège 1 : vaut −T ; piège 2 : vaudrait T si on oubliait le signe de x
+    for (let i = 0; i < 20; i++){
+      const e = Math.random() < .5 ? exprPour(-T, B.x) : exprPour(T, -B.x);
+      const v = valX(e.q, e.a, e.k, B.x); if (v !== T) return { t: e.t, v };
+    }
+    const e = exprPour(T + pick([-2, -1, 1, 2]), B.x); return { t: e.t, v: valX(e.q, e.a, e.k, B.x) };
+  }
+  const r = Math.random();
+  if (r < .55) return (B.niv === "div" && Math.random() < .5) ? quotientVaut(-T) : produitVaut(-T);   // erreur de signe
+  const p = pick(paires(Math.abs(T)));                                                                  // un facteur voisin
+  let b2 = p[1] + pick([-1, 1]); if (b2 < 2) b2 = p[1] + 1;
+  return signer([p[0], b2], Math.sign(T) * p[0] * b2);
+}
+function nouvelleCible(){
+  if (B.niv === "x"){
+    B.x = pick([-5, -4, -3, -3, -2, -2]);
+    const cands = [B.x * B.x, -B.x, 2 * B.x, B.x * B.x - B.x, 3 * B.x + 1, 1 - B.x, -B.x * B.x, 5 - 2 * B.x].filter(v => v !== 0 && Math.abs(v) <= 30 && v !== B.cible);
+    B.cible = pick(cands);
+    $("b-panneau").innerHTML = "<span class=\"px\">x = " + fmt(B.x) + "</span><small>Tape les expressions qui valent</small><span class=\"cible\">" + fmt(B.cible) + "</span>";
+  } else {
+    let T; do T = pick(B.niv === "div" ? CIBLES.slice(0, 16) : CIBLES) * pick([1, -1]); while (T === B.cible);
+    B.cible = T;
+    $("b-panneau").innerHTML = "<small>Tape les calculs qui valent</small><span class=\"cible\">" + fmt(B.cible) + "</span>";
+  }
+  const p = $("b-panneau"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");
+}
+(function construireTrous(){
+  for (let i = 0; i < 9; i++){
+    const d = document.createElement("div"); d.className = "trou";
+    d.innerHTML = '<div class="eau"></div><div class="clip"><button class="ping" tabindex="-1">' + PINGOUIN + '<span class="pan"></span></button></div>';
+    $("b-trous").appendChild(d);
+    const btn = d.querySelector(".ping"), t = { el: btn, pan: btn.querySelector(".pan"), up: false, libre: 0, data: null, tm: null };
+    btn.addEventListener("pointerdown", e => { e.preventDefault(); taper(t); });
+    btn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); taper(t); } });
+    B.trous.push(t);
+  }
+})();
+function cacherP(t){ clearTimeout(t.tm); t.el.classList.remove("up"); t.up = false; t.el.tabIndex = -1; t.libre = Date.now() + 280; }
+function sortir(){
+  if (!B.actif) return;
+  const now = Date.now(), libres = B.trous.filter(t => !t.up && now > t.libre);
+  if (libres.length){
+    const t = pick(libres);
+    const justes = B.trous.filter(u => u.up && u.data.ok).length;
+    const veutJuste = justes === 0 ? Math.random() < .7 : Math.random() < .38;
+    let e, n = 0;
+    do { e = veutJuste ? justeB() : piegeB(); n++; } while (n < 25 && B.trous.some(u => u.up && u.data.t === e.t));
+    t.data = { t: e.t, v: e.v, ok: e.v === B.cible };
+    t.pan.textContent = e.t; t.el.className = "ping up"; t.up = true; t.el.tabIndex = 0;
+    t.tm = setTimeout(() => cacherP(t), Math.max(1350, 2500 - B.score * 45));
+  }
+  B.spawn = setTimeout(sortir, Math.max(430, 880 - B.score * 16));
+}
+function taper(t){
+  if (!B.actif || !t.up || t.el.classList.contains("ok") || t.el.classList.contains("ko")) return;
+  const r = $("b-retour");
+  if (t.data.ok){
+    B.score++; B.coups++; t.el.classList.add("ok");
+    $("b-score").textContent = pl(B.score, "pingouin");
+    r.className = "retour ok"; r.textContent = "Bien vu ! " + t.data.t + " = " + fmt(t.data.v);
+    setTimeout(() => cacherP(t), 240);
+    if (B.coups % 4 === 0) setTimeout(() => { if (!B.actif) return; B.trous.forEach(cacherP); nouvelleCible(); }, 300);
+  } else {
+    B.fin -= 3000; t.el.classList.add("ko");
+    const err = (B.niv === "x" ? "Pour x = " + fmt(B.x) + " : " : "") + t.data.t + " = " + fmt(t.data.v) + ", pas " + fmt(B.cible);
+    B.erreurs.push(err); r.className = "retour ko"; r.textContent = "−3 s · " + err;
+    setTimeout(() => cacherP(t), 650);
+  }
+}
+function lancerB(){
+  B.score = 0; B.coups = 0; B.erreurs = []; B.cible = 0; B.actif = true;
+  $("b-menu").hidden = true; $("b-fin").hidden = true; $("b-jeu").hidden = false;
+  $("b-score").textContent = "0 pingouin"; $("b-retour").textContent = "";
+  B.trous.forEach(t => { cacherP(t); t.libre = 0; });
+  nouvelleCible(); B.fin = Date.now() + 60000;
+  clearInterval(B.tm);
+  B.tm = setInterval(() => {
+    const reste = Math.max(0, B.fin - Date.now());
+    $("b-temps").textContent = Math.ceil(reste / 1000) + " s"; $("b-jauge").style.width = (reste / 600) + "%";
+    if (reste <= 0) finB();
+  }, 100);
+  setTimeout(sortir, 500);
+}
+function stopB(){ B.actif = false; clearInterval(B.tm); clearTimeout(B.spawn); B.trous.forEach(cacherP); }
+function finB(){
+  stopB(); $("b-jeu").hidden = true; $("b-fin").hidden = false;
+  ecranFin($("b-fin"), { titre: "Temps écoulé !", score: B.score, unite: "pingouin", cle: "banquise-" + B.niv, erreurs: B.erreurs, rejouer: lancerB, menu: menuB });
+}
+function menuB(){ stopB(); $("b-fin").hidden = true; $("b-jeu").hidden = true; $("b-menu").hidden = false; menuNiveaux("b-niv", B_NIV, "banquise", B); }
+$("b-go").onclick = lancerB; STOP.push(menuB); menuNiveaux("b-niv", B_NIV, "banquise", B);
+
+/* =========================================================
+   2. LE SIGNE PERDU
+   ========================================================= */
+const OPS = ["+", "−", "×", "÷"];
+function calculer(n, o){                 // avec les priorités ; null si division impossible ou non entière
+  n = n.slice(); o = o.slice();
+  for (let i = 0; i < o.length;){
+    if (o[i] === "×" || o[i] === "÷"){
+      let r;
+      if (o[i] === "×") r = n[i] * n[i + 1];
+      else { if (n[i + 1] === 0 || n[i] % n[i + 1] !== 0) return null; r = n[i] / n[i + 1]; }
+      n.splice(i, 2, r); o.splice(i, 1);
+    } else i++;
+  }
+  let r = n[0]; for (let i = 0; i < o.length; i++) r = o[i] === "+" ? r + n[i + 1] : r - n[i + 1];
+  return r;
+}
+const S = { niv: "deux", score: 0, serie: 0, fin: 0, erreurs: [], q: null, tm: null, bloque: false, actif: false };
+const S_NIV = [
+  { id: "addsub", nom: "+ ou −", quand: "Séance 1" },
+  { id: "deux", nom: "Les quatre signes", quand: "Après la séance 5" },
+  { id: "trois", nom: "Trois nombres", quand: "Après la séance 6 (priorités)" }
+];
+function genSigne(){
+  for (let essai = 0; essai < 400; essai++){
+    let n, o, p, bon;
+    if (S.niv === "trois"){
+      n = [nz2(9), nz2(9), nz2(9)]; p = hasard(0, 1); bon = pick(OPS);
+      const connu = pick(["×", "×", "+", "−", "÷"]);
+      o = p === 0 ? [bon, connu] : [connu, bon];
+      if (o.indexOf("÷") !== -1){ const i = o.indexOf("÷"); if (i === 0) n[0] = n[1] * hasard(-6, 6) || n[1] * 2; else n[1] = n[2] * nz2(5); }
+    } else {
+      bon = S.niv === "addsub" ? pick(["+", "−"]) : pick(OPS);
+      n = [nz(-15, 15), nz2(12)]; o = [bon]; p = 0;
+      if (bon === "÷") n[0] = n[1] * nz2(9);
+    }
+    if (n.every(x => x > 0)) continue;
+    const r = calculer(n, o); if (r === null || Math.abs(r) > 150) continue;
+    const possibles = (S.niv === "addsub" ? ["+", "−"] : OPS).filter(x => { const oo = o.slice(); oo[p] = x; return calculer(n, oo) === r; });
+    if (possibles.length !== 1) continue;
+    const q = { n, o, p, bon, r };
+    const t = texteSigne(q, "?"); if (S.q && t === texteSigne(S.q, "?")) continue;
+    return q;
+  }
+}
+function texteSigne(q, casehtml){
+  let s = fmt(q.n[0]);
+  q.o.forEach((op, i) => { s += " " + (i === q.p ? casehtml : op) + " " + par(q.n[i + 1]); });
+  return s + " = " + fmt(q.r);
+}
+function nouvelleS(){ S.q = genSigne(); $("s-q").innerHTML = texteSigne(S.q, "<span class=\"case\" id=\"s-case\">?</span>"); }
+function repondreS(op){
+  if (!S.actif || S.bloque) return;
+  if (S.niv === "addsub" && (op === "×" || op === "÷")) return;
+  const c = $("s-case"), r = $("s-retour"), bon = op === S.q.bon;
+  c.textContent = S.q.bon; c.className = "case ok";
+  if (!bon){ const pb = document.querySelector('#s-ops button[data-op="' + op + '"]'); pb.classList.remove("secoue"); void pb.offsetWidth; pb.classList.add("secoue"); }
+  if (bon){ S.score++; S.serie++; r.className = "retour ok"; r.textContent = S.serie >= 3 ? "Juste ! " + S.serie + " d'affilée" : "Juste !"; }
+  else {
+    S.serie = 0; const t = texteSigne(S.q, S.q.bon); S.erreurs.push(t + " (et non " + op + ")");
+    r.className = "retour ko"; r.textContent = "Non : " + t;
+  }
+  $("s-score").textContent = pl(S.score, "point"); $("s-serie").textContent = S.serie >= 3 ? "Série ×" + S.serie : "";
+  S.bloque = true; setTimeout(() => { S.bloque = false; if (S.actif) nouvelleS(); }, bon ? 420 : 1700);
+}
+document.querySelectorAll("#s-ops button").forEach(b => b.onclick = () => repondreS(b.dataset.op));
+function lancerS(){
+  S.score = 0; S.serie = 0; S.erreurs = []; S.actif = true; S.bloque = false; S.q = null;
+  $("s-menu").hidden = true; $("s-fin").hidden = true; $("s-jeu").hidden = false;
+  document.querySelectorAll("#s-ops button").forEach(b => b.hidden = S.niv === "addsub" && (b.dataset.op === "×" || b.dataset.op === "÷"));
+  $("s-ops").style.gridTemplateColumns = S.niv === "addsub" ? "repeat(2,minmax(0,1fr))" : "";
+  $("s-score").textContent = "0 point"; $("s-serie").textContent = ""; $("s-retour").textContent = "";
+  nouvelleS(); S.fin = Date.now() + 60000; clearInterval(S.tm);
+  S.tm = setInterval(() => {
+    const reste = Math.max(0, S.fin - Date.now());
+    $("s-temps").textContent = Math.ceil(reste / 1000) + " s"; $("s-jauge").style.width = (reste / 600) + "%";
+    if (reste <= 0) finS();
+  }, 100);
+}
+function stopS(){ S.actif = false; clearInterval(S.tm); }
+function finS(){ stopS(); $("s-jeu").hidden = true; $("s-fin").hidden = false; ecranFin($("s-fin"), { titre: "Temps écoulé !", score: S.score, unite: "point", cle: "signe-" + S.niv, erreurs: S.erreurs, rejouer: lancerS, menu: menuS }); }
+function menuS(){ stopS(); $("s-fin").hidden = true; $("s-jeu").hidden = true; $("s-menu").hidden = false; menuNiveaux("s-niv", S_NIV, "signe", S); }
+$("s-go").onclick = lancerS; STOP.push(menuS); menuNiveaux("s-niv", S_NIV, "signe", S);
+
+/* =========================================================
+   3. LE TRAIN DES SIGNES
+   ========================================================= */
+const LOCO = '<svg class="loco" viewBox="0 0 112 86" aria-hidden="true"><rect x="8" y="26" width="64" height="42" rx="6" fill="#1b2a5e"/><rect x="56" y="8" width="44" height="60" rx="6" fill="#1f56d6" stroke="#1b2a5e" stroke-width="3"/><rect x="64" y="16" width="28" height="20" rx="3" fill="#cfe9ff" stroke="#1b2a5e" stroke-width="3"/><rect x="18" y="10" width="14" height="18" fill="#1b2a5e"/><path d="M0 66l10-12h8v14z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="72" r="11" fill="#333" stroke="#1b2a5e" stroke-width="3"/><circle cx="54" cy="72" r="11" fill="#333" stroke="#1b2a5e" stroke-width="3"/><circle cx="86" cy="72" r="11" fill="#333" stroke="#1b2a5e" stroke-width="3"/><circle cx="14" cy="40" r="5" fill="#ffe45e"/></svg>';
+const T = { score: 0, vies: 3, vals: [], anim: null, attend: false, erreurs: [] };
+function signeAttendu(v){ if (v.indexOf(0) !== -1) return "0"; return v.filter(x => x < 0).length % 2 ? "−" : "+"; }
+function lancerTrain(){
+  const nb = Math.min(10, 3 + Math.floor(T.score / 2));
+  let v; do { v = []; for (let i = 0; i < nb; i++) v.push(Math.random() < .5 ? -hasard(1, 9) : hasard(1, 9)); } while (v.every(x => x > 0));
+  if (nb >= 5 && Math.random() < .12) v[hasard(1, nb - 1)] = 0;
+  T.vals = v; T.attend = false;
+  $("t-score").textContent = "Train " + (T.score + 1) + " · " + nb + " wagons";
+  $("t-vies").innerHTML = coeurs(T.vies);
+  $("t-bilan").hidden = true; $("t-suiv").hidden = true;
+  $("t-consigne").textContent = "Regarde bien les wagons…";
+  document.querySelectorAll("#t-signes button").forEach(b => { b.disabled = true; b.className = ""; });
+  const c = $("t-convoi");
+  c.innerHTML = LOCO + v.map(x => '<div class="wagon"><span>' + fmt(x) + '</span></div>').join("");
+  const W = $("t-voie").clientWidth, L = c.scrollWidth;
+  const parWagon = Math.max(260, 650 - T.score * 35);          // ms pour qu'un wagon avance de sa longueur
+  const duree = (W + L) / 92 * parWagon;
+  if (T.anim) T.anim.cancel();
+  T.anim = c.animate([{ transform: "translateX(" + W + "px)" }, { transform: "translateX(" + (-L) + "px)" }], { duration: duree, easing: "linear", fill: "forwards" });
+  T.anim.onfinish = () => {
+    T.attend = true; $("t-consigne").textContent = "Le produit de tous les wagons est…";
+    document.querySelectorAll("#t-signes button").forEach(b => b.disabled = false);
+  };
+}
+function repondreT(s){
+  if (!T.attend) return; T.attend = false;
+  const bon = signeAttendu(T.vals), ok = s === bon;
+  document.querySelectorAll("#t-signes button").forEach(b => { b.disabled = true; if (b.dataset.s === bon) b.className = "bon"; else if (b.dataset.s === s) b.className = "mauvais"; });
+  const nNeg = T.vals.filter(x => x < 0).length;
+  let expl;
+  if (bon === "0") expl = "Un wagon vaut 0 : le produit est <b>nul</b>.";
+  else expl = pl(nNeg, "facteur") + " négatif" + (nNeg > 1 ? "s" : "") + " : nombre " + (nNeg % 2 ? "<b>impair</b>, le produit est <b>négatif</b>." : "<b>pair</b>, le produit est <b>positif</b>.");
+  $("t-bilan").innerHTML = "<div class=\"liste\">" + T.vals.map((x, i) => "<span class=\"" + (x < 0 ? "neg" : x === 0 ? "nul" : "") + "\">" + (i ? par(x) : fmt(x)) + "</span>").join(" × ") + "</div><p style=\"margin:4px 0 0\">" + (ok ? "✔ Bravo&nbsp;! " : "✘ ") + expl + "</p>";
+  $("t-bilan").hidden = false;
+  if (ok) T.score++; else { T.vies--; T.erreurs.push(T.vals.map((x, i) => i ? par(x) : fmt(x)).join(" × ") + " : " + (bon === "0" ? "nul" : bon === "+" ? "positif" : "négatif")); }
+  $("t-vies").innerHTML = coeurs(T.vies);
+  $("t-suiv").hidden = false; $("t-suiv").textContent = T.vies > 0 ? "Train suivant ▶" : "Voir mon score";
+  $("t-suiv").focus();
+}
+document.querySelectorAll("#t-signes button").forEach(b => b.onclick = () => repondreT(b.dataset.s));
+$("t-suiv").onclick = () => { if (T.vies > 0) lancerTrain(); else finT(); };
+function lancerT(){ T.score = 0; T.vies = 3; T.erreurs = []; $("t-menu").hidden = true; $("t-fin").hidden = true; $("t-jeu").hidden = false; lancerTrain(); }
+function finT(){ $("t-jeu").hidden = true; $("t-fin").hidden = false; ecranFin($("t-fin"), { titre: "Terminus !", score: T.score, unite: "train", cle: "train", erreurs: T.erreurs, rejouer: lancerT, menu: menuT }); }
+function menuT(){ if (T.anim) T.anim.cancel(); T.attend = false; $("t-fin").hidden = true; $("t-jeu").hidden = true; $("t-menu").hidden = false; const r = lireRec("train"); $("t-rec").textContent = r ? "Ton record : " + pl(r, "train") : ""; }
+$("t-go").onclick = lancerT; STOP.push(menuT); menuT();
+
+/* =========================================================
+   4. FUSIONNE ! (priorités, arbre de calcul)
+   ========================================================= */
+let ID = 0;
+const N = v => ({ t: "n", v, id: ++ID });
+const O = (o, l, r, p) => ({ t: "op", o, l, r, p: !!p, id: ++ID });
+const SQ = c => ({ t: "sq", c, id: ++ID });
+const NEG = c => ({ t: "neg", c, id: ++ID });
+function val(n){
+  if (n.t === "n") return n.v;
+  if (n.t === "sq") { const c = val(n.c); return c * c; }
+  if (n.t === "neg") return -val(n.c);
+  const a = val(n.l), b = val(n.r);
+  return n.o === "+" ? a + b : n.o === "−" ? a - b : n.o === "×" ? a * b : a / b;
+}
+function sain(n){          // divisions entières, valeurs raisonnables
+  if (n.t === "n") return true;
+  if (n.t === "sq" || n.t === "neg") return sain(n.c) && Math.abs(val(n)) <= 100;
+  if (!sain(n.l) || !sain(n.r)) return false;
+  if (n.o === "÷" && (val(n.r) === 0 || val(n.l) % val(n.r) !== 0)) return false;
+  return Math.abs(val(n)) <= 120;
+}
+const r9 = () => nz(-9, 9), r6 = () => nz2(6);
+const MODELES = {
+  sans: [
+    () => O("+", N(r9()), O("×", N(r6()), N(r6()))),
+    () => O("−", N(r9()), O("×", N(r6()), N(r6()))),
+    () => O("+", O("×", N(r6()), N(r6())), O("×", N(r6()), N(r6()))),
+    () => { const c = r6(); return O("−", N(r9()), O("÷", N(c * r6()), N(c))); },
+    () => O("−", O("×", N(r6()), N(r6())), N(r9())),
+    () => O("+", O("−", N(r9()), N(r9())), O("×", N(r6()), N(r6()))),
+    () => { const b = r6(); return O("×", O("÷", N(b * r6()), N(b)), N(r6())); }
+  ],
+  avec: [
+    () => O("×", O("+", N(r9()), N(r9()), true), N(r6())),
+    () => O("×", N(r6()), O("−", N(r9()), N(r9()), true)),
+    () => O("−", N(r9()), O("×", O("+", N(r6()), N(r6()), true), N(r6()))),
+    () => O("+", SQ(N(-hasard(2, 7))), N(r9())),
+    () => O("+", NEG(SQ(N(hasard(2, 7)))), N(r9())),
+    () => O("−", N(r9()), SQ(N(nz2(5)))),
+    () => SQ(O("−", N(r6()), N(r6()), true)),
+    () => { const c = r6(), q = r6(), b = r9(); return O("÷", O("+", N(c * q - b), N(b), true), N(c)); },
+    () => O("×", N(r6()), SQ(N(-hasard(2, 4))))
+  ]
+};
+function feuilles(n){ return n.t === "n" ? [n.v] : n.t === "op" ? feuilles(n.l).concat(feuilles(n.r)) : feuilles(n.c); }
+function genExpr(niv){
+  for (let i = 0; i < 300; i++){
+    const liste = niv === "sans" ? MODELES.sans : niv === "avec" ? MODELES.avec : MODELES.sans.concat(MODELES.avec);
+    const e = pick(liste)();
+    if (!sain(e)) continue;
+    if (feuilles(e).filter(x => x < 0).length < 1) continue;
+    if (val(e) === 0 && Math.random() < .7) continue;
+    return e;
+  }
+  return O("+", N(-7), O("×", N(3), N(-4)));
+}
+/* écriture : html (avec boutons) ou texte */
+function ecrire(n, premier, html){
+  const nb = v => { const s = (premier || v >= 0) ? fmt(v) : par(v); return html ? '<span class="nb" data-id="' + n.id + '">' + s + "</span>" : s; };
+  if (n.t === "n") return nb(n.v);
+  if (n.t === "neg") return "−" + ecrire(n.c, false, html);
+  if (n.t === "sq"){
+    let base;
+    if (n.c.t === "n") base = n.c.v < 0 ? "(" + fmt(n.c.v) + ")" : fmt(n.c.v);
+    else base = ecrire(n.c, false, html);
+    const exp = html ? '<sup><button class="op" data-id="' + n.id + '" aria-label="carré">²</button></sup>' : "²";
+    return html ? '<span class="nd" data-nd="' + n.id + '">' + base + exp + "</span>" : base + exp;
+  }
+  const dedans = ecrire(n.l, n.p ? true : premier, html) + (html ? ' <button class="op" data-id="' + n.id + '">' + n.o + "</button> " : " " + n.o + " ") + ecrire(n.r, false, html);
+  const s = n.p ? "(" + dedans + ")" : dedans;
+  return html ? '<span class="nd" data-nd="' + n.id + '">' + s + "</span>" : s;
+}
+const texte = n => ecrire(n, true, false);
+function calculables(n, dansPar, acc){
+  acc = acc || [];
+  if (n.t === "n") return acc;
+  if (n.t === "neg") return calculables(n.c, dansPar, acc);
+  if (n.t === "sq"){ if (n.c.t === "n") acc.push({ n, rang: dansPar ? 0 : 1 }); else calculables(n.c, true, acc); return acc; }
+  if (n.l.t === "n" && n.r.t === "n") acc.push({ n, rang: (dansPar || n.p) ? 0 : (n.o === "×" || n.o === "÷") ? 2 : 3 });
+  calculables(n.l, dansPar || n.p, acc); calculables(n.r, dansPar || n.p, acc);
+  return acc;
+}
+function attendus(racine){ const c = calculables(racine, false); const m = Math.min(...c.map(x => x.rang)); return c.filter(x => x.rang === m).map(x => x.n); }
+function remplacer(n, id, nouv){
+  if (n.id === id) return nouv;
+  if (n.t === "op"){ n.l = remplacer(n.l, id, nouv); n.r = remplacer(n.r, id, nouv); }
+  else if (n.t === "sq" || n.t === "neg") n.c = remplacer(n.c, id, nouv);
+  if (n.t === "neg" && n.c.t === "n") return Object.assign(N(-n.c.v), { id: n.c.id });
+  return n;
+}
+function trouver(n, id){ if (n.id === id) return n; if (n.t === "op") return trouver(n.l, id) || trouver(n.r, id); if (n.t === "sq" || n.t === "neg") return trouver(n.c, id); return null; }
+function piegesEtape(n, v){
+  const p = [];
+  if (v !== 0) p.push(-v);
+  if (n.t === "sq"){ const c = n.c.v; p.push(2 * c, -(c * c)); }
+  else {
+    const a = n.l.v, b = n.r.v;
+    if (n.o === "+") p.push(a - b, -(a + b));
+    if (n.o === "−") p.push(a + b, b - a);
+    if (n.o === "×") p.push(a + b);
+    if (n.o === "÷") p.push(-v, v + (v > 0 ? 1 : -1));
+  }
+  return p;
+}
+const F = { niv: "sans", racine: null, lignes: [], vies: 3, score: 0, erreurs: [], etape: null, bloque: false, nouvId: null };
+const F_NIV = [
+  { id: "sans", nom: "Sans parenthèses", quand: "Séance 6, activité 1" },
+  { id: "avec", nom: "Parenthèses et carrés", quand: "Séance 6, activité 2" },
+  { id: "tout", nom: "Tout mélangé", quand: "Fin du chapitre" }
+];
+function dessinerF(){
+  const anciennes = F.lignes.map((l, i) => '<div class="ligne">' + (i ? "= " : "") + l + "</div>").join("");
+  const active = '<div class="ligne active">' + (F.lignes.length ? "= " : "") + ecrire(F.racine, true, true) + "</div>";
+  $("f-cahier").innerHTML = anciennes + active;
+  if (F.nouvId) { const e = $("f-cahier").querySelector('.ligne.active .nb[data-id="' + F.nouvId + '"]'); if (e) e.classList.add("fondu"); F.nouvId = null; }
+  $("f-cahier").querySelectorAll(".ligne.active .op").forEach(b => b.onclick = () => choisirOp(+b.dataset.id, b));
+  const act = $("f-cahier").querySelector(".ligne.active"); act.scrollLeft = 0;
+}
+function choisirOp(id, btn){
+  if (F.bloque || F.etape) return;
+  const n = trouver(F.racine, id), r = $("f-retour");
+  const att = attendus(F.racine);
+  if (att.indexOf(n) !== -1){
+    F.etape = n;
+    const nd = $("f-cahier").querySelector('.ligne.active [data-nd="' + id + '"]'); if (nd) nd.classList.add("sel");
+    const v = val(n);
+    $("f-quest").innerHTML = "Combien vaut <b>" + ecrire(n, true, false).replace(/^\((.*)\)$/, "$1") + "</b>&nbsp;?";
+    $("f-vals").innerHTML = "";
+    propositions(v, piegesEtape(n, v)).forEach(p => {
+      const b = document.createElement("button"); b.textContent = fmt(p); b.onclick = () => choisirVal(p, b, v); $("f-vals").appendChild(b);
+    });
+    $("f-choix").hidden = false; r.textContent = "";
+    $("f-vals").querySelector("button").focus({ preventScroll: true });
+    return;
+  }
+  btn.classList.remove("ko"); void btn.offsetWidth; btn.classList.add("ko");
+  const calc = calculables(F.racine, false).some(x => x.n === n);
+  if (calc){ r.className = "retour ko"; r.textContent = "Ce calcul est possible, mais pas en premier : regarde l'ordre en bas. Essaie encore !"; return; }
+  F.vies--; $("f-vies").innerHTML = coeurs(F.vies);
+  F.erreurs.push(texte(F.racine) + " : on ne commence pas par ce " + n.o + (n.t === "sq" ? "carré" : ""));
+  r.className = "retour ko"; r.textContent = n.t === "sq" ? "Pas encore : la base du carré n'est pas encore un nombre." : "Pas encore : un de ses deux côtés n'est pas encore calculé. (−1 vie)";
+  if (F.vies <= 0) setTimeout(finF, 900);
+}
+function choisirVal(p, b, v){
+  if (F.bloque) return; F.bloque = true;
+  const r = $("f-retour"), n = F.etape;
+  $("f-vals").querySelectorAll("button").forEach(x => { x.disabled = true; if (+x.textContent.replace("−", "-").replace(",", ".") === v) x.classList.add("ok"); });
+  if (p === v){ r.className = "retour ok"; r.textContent = "Juste !"; }
+  else {
+    b.classList.add("ko"); F.vies--; $("f-vies").innerHTML = coeurs(F.vies);
+    const t = ecrire(n, true, false).replace(/^\((.*)\)$/, "$1") + " = " + fmt(v);
+    F.erreurs.push(t + " (et non " + fmt(p) + ")"); r.className = "retour ko"; r.textContent = "Non : " + t + ". (−1 vie)";
+  }
+  setTimeout(() => {
+    F.lignes.push(texte(F.racine));
+    const feuille = N(v); F.nouvId = feuille.id;
+    F.racine = remplacer(F.racine, n.id, feuille);
+    F.etape = null; F.bloque = false; $("f-choix").hidden = true;
+    if (F.vies <= 0) return finF();
+    if (F.racine.t === "n"){
+      dessinerF(); F.score++; $("f-score").textContent = pl(F.score, "calcul");
+      r.className = "retour ok"; r.textContent = "Calcul terminé ! Résultat : " + fmt(F.racine.v);
+      F.bloque = true; setTimeout(() => { F.bloque = false; nouveauF(); }, 1700);
+    } else dessinerF();
+  }, p === v ? 450 : 1500);
+}
+function nouveauF(){ F.racine = genExpr(F.niv); F.lignes = []; F.etape = null; $("f-choix").hidden = true; $("f-retour").textContent = ""; dessinerF(); }
+$("f-indice").onclick = () => { if (F.etape) return; const a = attendus(F.racine)[0]; const b = a && $("f-cahier").querySelector('.ligne.active .op[data-id="' + a.id + '"]'); if (b) b.classList.add("indice"); };
+function lancerF(){ F.vies = 3; F.score = 0; F.erreurs = []; F.bloque = false; $("f-menu").hidden = true; $("f-fin").hidden = true; $("f-jeu").hidden = false; $("f-vies").innerHTML = coeurs(3); $("f-score").textContent = "0 calcul"; nouveauF(); }
+function finF(){ $("f-jeu").hidden = true; $("f-fin").hidden = false; ecranFin($("f-fin"), { titre: "Plus de vies !", score: F.score, unite: "calcul", cle: "fusion-" + F.niv, erreurs: F.erreurs, rejouer: lancerF, menu: menuF }); }
+function menuF(){ F.bloque = false; $("f-fin").hidden = true; $("f-jeu").hidden = true; $("f-menu").hidden = false; menuNiveaux("f-niv", F_NIV, "fusion", F); }
+$("f-go").onclick = lancerF; STOP.push(menuF); menuF();
+
+/* =========================================================
+   5. BRAS DE FER (à deux)
+   ========================================================= */
+function evalGaucheDroite(n){    // l'erreur classique : tout de gauche à droite, sans priorités
+  const f = [], o = [];
+  (function aplat(m){ if (m.t === "op" && !m.p){ aplat(m.l); o.push(m.o); aplat(m.r); } else f.push(val(m)); })(n);
+  let r = f[0]; for (let i = 0; i < o.length; i++){ const b = f[i + 1]; r = o[i] === "+" ? r + b : o[i] === "−" ? r - b : o[i] === "×" ? r * b : r / b; }
+  return Number.isInteger(r) ? r : null;
+}
+const QD = {
+  addsub(){
+    let a, b; do { a = nz(-15, 15); b = nz2(15); } while (a > 0 && b > 0);
+    const plus = Math.random() < .5, v = plus ? a + b : a - b;
+    return { t: fmt(a) + (plus ? " + " : " − ") + par(b), v, p: [-v, plus ? a - b : a + b] };
+  },
+  muldiv(){
+    let a, b; do { a = nz2(10); b = nz2(10); } while (a > 0 && b > 0);
+    if (Math.random() < .5) return { t: fmt(a) + " × " + par(b), v: a * b, p: [-a * b, a + b] };
+    return { t: fmt(a * b) + " ÷ " + par(b), v: a, p: [-a, a * b * b === 0 ? 1 : -b] };
+  },
+  prio(){
+    const e = genExpr(Math.random() < .6 ? "sans" : "avec"), v = val(e), g = evalGaucheDroite(e);
+    return { t: texte(e), v, p: [g, -v] };
+  },
+  lettre(){
+    const x = pick([-5, -4, -3, -2, -2, -1]);
+    const f = pick([[0, 3, nz(-6, 6)], [0, -2, hasard(1, 9)], [1, 0, 0], [0, -1, 0], [1, -1, 0], [2, 0, 0], [-1, 0, 0], [1, 0, nz(-9, 9)], [0, 4, 0]]);
+    const v = valX(f[0], f[1], f[2], x);
+    return { t: "<small>Pour x = " + fmt(x) + "</small>" + ecrireX(f[0], f[1], f[2]), v, p: [valX(f[0], f[1], f[2], -x), -v] };
+  },
+  tout(){ return QD[pick(["addsub", "muldiv", "muldiv", "prio", "lettre"])](); }
+};
+const D = { niv: "muldiv", pos: 0, q: null, ferme: { bleu: false, rouge: false }, fini: true, manches: { bleu: 0, rouge: 0 }, tm: null };
+const D_NIV = [
+  { id: "addsub", nom: "+ et −", quand: "Séance 1" },
+  { id: "muldiv", nom: "× et ÷", quand: "Séances 2 à 5" },
+  { id: "prio", nom: "Priorités", quand: "Séance 6" },
+  { id: "lettre", nom: "Avec la lettre x", quand: "Séance 7" },
+  { id: "tout", nom: "Tout le chapitre", quand: "Révisions" }
+];
+const CAMPS = ["bleu", "rouge"];
+function placerNoeud(){ $("d-noeud").style.left = (50 + D.pos * 11.5) + "%"; }
+function questionD(){
+  let q, n = 0; do { q = QD[D.niv](); n++; } while (n < 10 && D.q && q.t === D.q.t);
+  D.q = q; D.ferme = { bleu: false, rouge: false }; D.fini = false;
+  const props = propositions(q.v, q.p);
+  CAMPS.forEach((c, ic) => {
+    const el = $("d-" + c); el.classList.remove("bloque");
+    el.querySelector(".cq").innerHTML = q.t; el.querySelector(".cmsg").textContent = "";
+    const rep = el.querySelector(".crep"); rep.innerHTML = "";
+    const touches = c === "bleu" ? ["1", "2", "3"] : ["8", "9", "0"];
+    melange(props).forEach((p, i) => {
+      const b = document.createElement("button"); b.innerHTML = "<kbd>" + touches[i] + "</kbd>" + fmt(p); b.dataset.v = p; b.dataset.k = touches[i];
+      b.onclick = () => repondreD(c, p, b); rep.appendChild(b);
+    });
+  });
+}
+function repondreD(c, p, b){
+  if (D.fini || D.ferme[c]) return;
+  const autre = c === "bleu" ? "rouge" : "bleu";
+  if (p === D.q.v){
+    D.fini = true; b.classList.add("ok");
+    D.pos += c === "bleu" ? -1 : 1; placerNoeud();
+    $("d-" + c).querySelector(".cmsg").textContent = "Point pour toi !";
+    $("d-" + autre).querySelector(".cmsg").textContent = "Trop tard… c'était " + fmt(D.q.v);
+    $("d-" + autre).querySelectorAll(".crep button").forEach(x => { if (+x.dataset.v === D.q.v) x.classList.add("ok"); });
+    D.tm = setTimeout(() => { if (Math.abs(D.pos) >= 4) victoire(c); else questionD(); }, 1500);
+  } else {
+    b.classList.add("ko"); D.ferme[c] = true; $("d-" + c).classList.add("bloque");
+    $("d-" + c).querySelector(".cmsg").textContent = "Raté ! Tu passes ton tour.";
+    if (D.ferme[autre]){
+      D.fini = true;
+      CAMPS.forEach(x => { $("d-" + x).querySelector(".cmsg").textContent = "Personne ! C'était " + fmt(D.q.v); $("d-" + x).querySelectorAll(".crep button").forEach(y => { if (+y.dataset.v === D.q.v) y.classList.add("ok"); }); });
+      D.tm = setTimeout(questionD, 1900);
+    }
+  }
+}
+function victoire(c){
+  D.manches[c]++; $("d-sb").textContent = D.manches.bleu; $("d-sr").textContent = D.manches.rouge;
+  const v = document.createElement("div"); v.className = "victoire"; v.style.setProperty("--c", c === "bleu" ? "var(--froid)" : "var(--chaud)");
+  v.innerHTML = "<div><h3>" + (c === "bleu" ? "Bleu" : "Rouge") + " gagne la manche&nbsp;!</h3><div class=\"row centre\"><button class=\"btn main\">Revanche</button><button class=\"btn\">Changer de thème</button></div></div>";
+  $("d-arene").appendChild(v);
+  const bs = v.querySelectorAll("button");
+  bs[0].onclick = () => { v.remove(); manche(); }; bs[1].onclick = menuD;
+}
+function manche(){ D.pos = 0; placerNoeud(); D.q = null; questionD(); }
+document.addEventListener("keydown", e => {
+  if ($("d-jeu").hidden || D.fini) return;
+  CAMPS.forEach(c => { const b = $("d-" + c).querySelector('.crep button[data-k="' + e.key + '"]'); if (b) { e.preventDefault(); b.click(); } });
+});
+document.addEventListener("keydown", e => {
+  if (!$("s-jeu").hidden){ const m = { "+": "+", "-": "−", "*": "×", "x": "×", "/": "÷", ":": "÷" }[e.key]; if (m){ e.preventDefault(); repondreS(m); } }
+  if (!$("t-jeu").hidden && T.attend){ const m = { "+": "+", "-": "−", "0": "0" }[e.key]; if (m){ e.preventDefault(); repondreT(m); } }
+});
+function lancerD(){ D.manches = { bleu: 0, rouge: 0 }; $("d-sb").textContent = "0"; $("d-sr").textContent = "0"; $("d-menu").hidden = true; $("d-jeu").hidden = false; manche(); }
+function menuD(){ clearTimeout(D.tm); D.fini = true; const v = $("d-arene").querySelector(".victoire"); if (v) v.remove(); $("d-jeu").hidden = true; $("d-menu").hidden = false; menuNiveaux("d-niv", D_NIV, null, D); }
+$("d-go").onclick = lancerD; $("d-stop").onclick = menuD; STOP.push(menuD); menuD();
+
+/* accès direct à un jeu : ...?jeu=train */
+const demande = new URLSearchParams(location.search).get("jeu");
+if (demande){ const b = onglets.find(x => x.dataset.tab === demande); if (b) b.click(); }
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+</body>
+</html>

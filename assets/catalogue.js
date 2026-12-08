@@ -1352,7 +1352,7 @@ window.SITE = {
                 "Activité 3 : la preuve. (−3) × [4 + (−4)] vaut 0 ; en distribuant, on obtient −12 + (−3) × (−4) = 0, donc (−3) × (−4) = 12. Activité 4 : la règle des signes avec les quatre messieurs (+ + et − − sont contents, + − et − + ne le sont pas).",
                 "Exercices projetés, faits sur le cahier sans calculatrice : calculer, une table à compléter, des décimaux, remonter le temps, les nombres manquants, et un « pour aller plus loin » avec une preuve à refaire."
               ],
-              ressources: ["4e-ch5-s3"],
+              ressources: ["4e-ch5-s3", "4e-ch5-arcade"],
               retenir: [
                 "Le produit de **deux** nombres **négatifs** est **positif** : (−3) × (−4) = 12.",
                 "**Règle des signes** : deux facteurs de même signe donnent un produit positif ; deux facteurs de signes contraires, un produit négatif.",
@@ -1371,7 +1371,7 @@ window.SITE = {
                 "Activité 3 : calculer de tête, d'abord le signe, puis la distance à zéro en regroupant les couples amis : (−25) × 7 × (−4) = 700.",
                 "Exercices projetés, faits sur le cahier sans calculatrice : seulement le signe, calculer, les couples amis, les erreurs de Mattéo, remonter le temps avec trois facteurs, le jeu des cartes, et un « pour aller plus loin » avec 2 027 facteurs."
               ],
-              ressources: ["4e-ch5-s4"],
+              ressources: ["4e-ch5-s4", "4e-ch5-arcade"],
               retenir: [
                 "Pour trouver le **signe** d'un produit, on compte les facteurs **négatifs**.",
                 "Nombre **pair** de facteurs négatifs : produit **positif**. Nombre **impair** : produit **négatif**.",
@@ -1390,7 +1390,7 @@ window.SITE = {
                 "Activité 2 : l'écriture fractionnaire. Le signe − peut être en haut, en bas ou devant la barre ; deux signes − vont par deux et donnent un quotient positif.",
                 "Exercices 3 à 7, faits sur le cahier sans calculatrice : la barre de fraction, les familles à trous, le grand froid en Laponie, les erreurs d'Inès, une chaîne aller et retour, et un « pour aller plus loin »."
               ],
-              ressources: ["4e-ch5-s5"],
+              ressources: ["4e-ch5-s5", "4e-ch5-arcade"],
               retenir: [
                 "Diviser, c'est **défaire** une multiplication : −12 ÷ 4 = −3 car (−3) × 4 = −12.",
                 "Un quotient suit la **règle des signes** : mêmes signes, quotient **positif** ; signes contraires, quotient **négatif**.",
@@ -1409,7 +1409,7 @@ window.SITE = {
                 "Activité 2 : les parenthèses commandent. (5 − 2) × (−3) = −9, la barre de fraction comme parenthèse invisible, puis (−3)² = 9 mais −3² = −9, et l'ordre complet.",
                 "Exercices 3 à 7, faits sur le cahier sans calculatrice : avec ou sans parenthèses, le carré et son signe, la barre de fraction, les erreurs de Noah, le quiz de la classe, et un « pour aller plus loin » avec le jeu des cartes."
               ],
-              ressources: ["4e-ch5-s6"],
+              ressources: ["4e-ch5-s6", "4e-ch5-arcade"],
               retenir: [
                 "On calcule dans cet ordre : **parenthèses**, **carrés**, **× et ÷**, puis **+ et −**.",
                 "Entre des opérations de même priorité, on calcule **de gauche à droite**.",
@@ -1430,7 +1430,7 @@ window.SITE = {
                 "Activité 3 : tester une égalité. On calcule chaque côté séparément, la balance s'équilibre ou penche : vraie pour une valeur, fausse pour une autre (vers les équations). Activité 4 : traduire un programme de calcul avec des négatifs, et les parenthèses qui gardent l'ordre.",
                 "Exercices 5 et 6 (égalités, deux programmes), puis des problèmes concrets : une nuit d'hiver, la plongée, le dé des relatifs, et un « pour aller plus loin » avec deux programmes qui donnent toujours le même résultat."
               ],
-              ressources: ["4e-ch5-s7"],
+              ressources: ["4e-ch5-s7", "4e-ch5-arcade"],
               retenir: [
                 "On remplace la lettre en remettant le **× caché**, et une valeur **négative** entre **avec ses parenthèses** : pour x = −3, 2x = 2 × (−3) = −6.",
                 "Pour x négatif, **x²** est **positif** et **−x** (l'opposé de x) est **positif** : pour x = −3, x² = 9 et −x = 3.",
@@ -1450,7 +1450,8 @@ window.SITE = {
             { id: "4e-ch5-s5", type: "exos", titre: "Séance 5 — Petit test et quotients", resume: "Un petit test A/B à imprimer pour former les groupes de l'AP, puis la division qui défait la multiplication et le zéro, la barre de fraction, avec les exercices et leurs solutions entre les deux activités.", ajout: "2026-11-24" },
             { id: "4e-ch5-s6", type: "exos", titre: "Séance 6 — Priorités opératoires", resume: "Les blocs × et ÷ qu'on encadre et qui passent en premier, le piège du signe −, les parenthèses et la barre de fraction, le carré de −3, avec les exercices et leurs solutions entre les deux activités.", ajout: "2026-11-24" },
             { id: "4e-ch5-s7", type: "exos", titre: "Séance 7 — Remplacer la lettre", resume: "Le × caché et les parenthèses quand la valeur est négative, x² et −x pour x négatif, la balance pour tester une égalité, les programmes de calcul, puis des problèmes de températures, de plongée et de scores.", ajout: "2026-11-24" },
-            { id: "4e-ch5-minijeux", type: "jeu", titre: "Mini-jeu — Sprint des relatifs", resume: "Calcul mental tiré au hasard : ajouter, soustraire, puis multiplier et diviser au fil du chapitre. Seul en 60 s ou au tableau.", ajout: "2026-11-23" }
+            { id: "4e-ch5-minijeux", type: "jeu", titre: "Mini-jeu — Sprint des relatifs", resume: "Calcul mental tiré au hasard : ajouter, soustraire, puis multiplier et diviser au fil du chapitre. Seul en 60 s ou au tableau.", ajout: "2026-11-23" },
+            { id: "4e-ch5-arcade", type: "jeu", titre: "Mini-jeux — L'arcade des relatifs", resume: "Cinq jeux pour tout le chapitre : la banquise (tape le bon pingouin), le signe perdu, le train des signes, Fusionne ! pour les priorités et un bras de fer à deux.", ajout: "2026-12-08" }
           ]
         }
         ,{
