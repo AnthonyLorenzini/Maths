@@ -41,6 +41,7 @@
     { nom: "bleue", c: "#1f6fd6", f: "#fff", d: "Je résous un problème concret." },
     { nom: "noire", c: "#1b1b1f", f: "#fff", d: "Je relève un défi de raisonnement." }
   ];
+  var TEINTE = ["#f1f3f9", "#fff4c7", "#e1f4e8", "#e0ecfc", "#e9e8f2"];
 
   /* ---------------- utilitaires (aussi utilisés par les fichiers de chapitre) ---------------- */
   var U = {
@@ -60,7 +61,8 @@
       return s.replace("-", "−").replace(".", ",");
     },
     lire: function (txt) {
-      var s = String(txt).replace(/[\s  ]/g, "").replace("−", "-").replace(",", ".").replace(/[a-zA-Zéèêàùôîâ²³°%€]+$/, "");
+      var s = String(txt).replace(/[\s  ]/g, "").replace(/[−–]/g, "-").replace(",", ".").replace(/[a-zA-Zéèêàùôîâ²³°%€]+$/, "");
+      s = s.replace(/^\((.*)\)$/, "$1").replace(/^\+/, "");   // « (−5) » et « +5 » acceptés (relatifs)
       if (!/^-?\d+(\.\d+)?$/.test(s) && !/^-?\.\d+$/.test(s)) return null;
       return parseFloat(s);
     },
@@ -221,6 +223,7 @@
   /* ---------------- la page ---------------- */
   var CFG, VISIBLES = [], BIENTOT = [], LISTE = [], ROOT, F_ETAT = { ch: "", b: -1, n: 4, hasard: null };
   var CARTES = {};   // cartes affichées : clé → état de la carte
+  var DERNIER = {};  // dernier nombre de réussis affiché par chapitre:ceinture (pour animer la case qui se remplit)
 
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -257,88 +260,81 @@
 
   function pret() {
     VISIBLES = VISIBLES.filter(function (c) { return CH[c.id] && CH[c.id].exos.length; });
-    if (F_ETAT.ch && !Ch(F_ETAT.ch)) F_ETAT.ch = "";
-    if (!F_ETAT.ch && VISIBLES.length === 1) F_ETAT.ch = VISIBLES[0].id;
+    if (!VISIBLES.length) { ROOT.innerHTML = '<p class="vide">Pas encore d\'exercice ici.</p>'; return; }
+    /* toujours UN chapitre et UNE ceinture choisis : la page reste courte et claire */
+    if (!F_ETAT.ch || !Ch(F_ETAT.ch)) F_ETAT.ch = VISIBLES[VISIBLES.length - 1].id;
+    if (F_ETAT.b < 0) F_ETAT.b = premiereCeinture(F_ETAT.ch);
     ROOT.innerHTML =
-      '<section class="tableau" id="tableau" aria-labelledby="tab-t"></section>' +
-      '<section class="filtres" id="filtres" aria-label="Choisir les exercices"></section>' +
+      '<section class="panneau" id="choix" aria-label="Choisir les exercices"></section>' +
       '<div class="liste" id="liste" aria-live="polite"></div>' +
-      '<section class="sauv" id="sauv" aria-labelledby="sauv-t"></section>';
-    rendreTableau(); rendreFiltres(); rendreListe(); rendreSauvegarde();
+      '<details class="sauv" id="sauv"></details>';
+    rendreTableau(); rendreListe(); rendreSauvegarde();
   }
-
-  /* --- Mes ceintures : une ligne par chapitre --- */
-  function rendreTableau() {
-    var t = document.getElementById("tableau");
-    var h = '<h2 id="tab-t">Mes ceintures</h2><p class="doux">Une ceinture = ' + POUR + " exercices réussis ici, de sa couleur, sans ouvrir la correction avant. Touche une ceinture pour t'entraîner.</p>";
-    h += '<div class="t-lignes">';
-    VISIBLES.forEach(function (c) {
-      h += '<div class="t-ligne"><span class="t-ch"><b>' + nomCourt(c) + "</b> " + esc(titreCourt(c)) + '</span><span class="t-cein">';
-      CEIN.forEach(function (b, k) {
-        var tot = CH[c.id].exos.filter(function (e) { return e.c === k && !e.cahier; }).length;
-        if (!tot) { h += '<span class="t-b vide"></span>'; return; }
-        var g = aCeinture(c.id, k), n = Math.min(POUR, nbReussis(c.id, k));
-        h += '<button type="button" class="t-b' + (g ? " oui" : "") + '" data-ch="' + c.id + '" data-b="' + k + '" aria-label="Ceinture ' + b.nom + " : " + (g ? "gagnée" : n + " sur " + POUR) + '">' + ceinture(k) +
-          '<span class="t-n">' + (g ? "✓" : n + "/" + POUR) + "</span></button>";
-      });
-      h += "</span></div>";
-    });
-    h += "</div>";
-    if (BIENTOT.length) h += '<p class="bientot">Bientôt ici : ' + BIENTOT.map(function (c) { return nomCourt(c) + " " + esc(titreCourt(c)); }).join(" · ") + ".</p>";
-    t.innerHTML = h;
-    Array.prototype.forEach.call(t.querySelectorAll(".t-b[data-ch]"), function (b) {
-      b.addEventListener("click", function () {
-        F_ETAT.ch = b.getAttribute("data-ch"); F_ETAT.b = +b.getAttribute("data-b"); F_ETAT.n = 4; F_ETAT.hasard = null;
-        sauverFiltres(); rendreFiltres(); rendreListe();
-        document.getElementById("filtres").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
+  /* la première ceinture pas encore gagnée du chapitre */
+  function premiereCeinture(ch) {
+    for (var k = 0; k < CEIN.length; k++) if (!aCeinture(ch, k) && CH[ch].exos.some(function (e) { return e.c === k; })) return k;
+    return 0;
   }
 
   function sauverFiltres() { try { sessionStorage.setItem("exos-filtres-" + CFG.niveau, JSON.stringify({ ch: F_ETAT.ch, b: F_ETAT.b })); } catch (e) {} }
-
-  /* --- filtres à toucher --- */
-  function rendreFiltres() {
-    var f = document.getElementById("filtres"), h = "";
-    if (VISIBLES.length > 1) {
-      h += '<div class="f-rang"><span class="f-eti">Chapitre</span><div class="puces">' +
-        '<button type="button" class="puce' + (!F_ETAT.ch ? " on" : "") + '" data-ch="">Tous</button>' +
-        VISIBLES.map(function (c) { return '<button type="button" class="puce' + (F_ETAT.ch === c.id ? " on" : "") + '" data-ch="' + c.id + '"><b>' + nomCourt(c) + "</b> " + esc(titreCourt(c)) + "</button>"; }).join("") +
-        "</div></div>";
-    } else if (VISIBLES.length === 1) {
-      h += '<div class="f-rang"><span class="f-eti">Chapitre</span><div class="puces"><span class="puce on fixe"><b>' + nomCourt(VISIBLES[0]) + "</b> " + esc(titreCourt(VISIBLES[0])) + "</span></div></div>";
-    }
-    h += '<div class="f-rang"><span class="f-eti">Ceinture</span><div class="puces">' +
-      '<button type="button" class="puce' + (F_ETAT.b < 0 ? " on" : "") + '" data-b="-1">Toutes</button>' +
-      CEIN.map(function (b, k) { return '<button type="button" class="puce p-cein' + (F_ETAT.b === k ? " on" : "") + '" data-b="' + k + '" title="' + b.d + '">' + ceinture(k, "ceint mini") + b.nom + "</button>"; }).join("") +
-      "</div></div>";
-    if (F_ETAT.b >= 0) h += '<p class="f-but">' + ceinture(F_ETAT.b, "ceint mini") + "<span><b>Ceinture " + CEIN[F_ETAT.b].nom + "</b> : " + CEIN[F_ETAT.b].d + "</span></p>";
-    h += '<button type="button" class="hasard" id="b-hasard">🎲 Exercice au hasard</button>';
-    f.innerHTML = h;
-    Array.prototype.forEach.call(f.querySelectorAll("[data-ch]"), function (b) {
-      b.addEventListener("click", function () { F_ETAT.ch = b.getAttribute("data-ch"); F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); });
-    });
-    Array.prototype.forEach.call(f.querySelectorAll("[data-b]"), function (b) {
-      b.addEventListener("click", function () { F_ETAT.b = +b.getAttribute("data-b"); F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); });
-    });
-    document.getElementById("b-hasard").addEventListener("click", tirerHasard);
+  function choisir(ch, b) {
+    if (ch !== F_ETAT.ch) { F_ETAT.ch = ch; b = b == null ? premiereCeinture(ch) : b; }
+    if (b != null) F_ETAT.b = b;
+    F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreTableau(); rendreListe();
   }
 
-  function filtrer() {
-    var l = [];
-    VISIBLES.forEach(function (c) {
-      if (F_ETAT.ch && F_ETAT.ch !== c.id) return;
-      CH[c.id].exos.forEach(function (e, i) { if (F_ETAT.b < 0 || e.c === F_ETAT.b) l.push({ ch: c.id, e: e, i: i, num: c.num }); });
+  /* --- le panneau de choix : chapitre, puis ceintures (qui montrent aussi la progression) --- */
+  function rendreTableau() {
+    var t = document.getElementById("choix"); if (!t) return;
+    var ch = F_ETAT.ch, h = "";
+    if (VISIBLES.length > 1) {
+      h += '<div class="c-chap" role="group" aria-label="Chapitre">' + VISIBLES.map(function (c) {
+        return '<button type="button" class="puce' + (ch === c.id ? " on" : "") + '" data-ch="' + c.id + '" aria-pressed="' + (ch === c.id) + '"><b>' + nomCourt(c) + "</b> " + esc(titreCourt(c)) + "</button>";
+      }).join("") + "</div>";
+    } else {
+      h += '<p class="c-titre"><b>' + nomCourt(VISIBLES[0]) + "</b> " + esc(titreCourt(VISIBLES[0])) + "</p>";
+    }
+    h += '<div class="c-cein" role="group" aria-label="Ceinture">';
+    CEIN.forEach(function (b, k) {
+      var tot = CH[ch].exos.filter(function (e) { return e.c === k; }).length;
+      if (!tot) return;
+      var g = aCeinture(ch, k), n = Math.min(POUR, nbReussis(ch, k)), on = F_ETAT.b === k;
+      h += '<button type="button" class="tuile' + (on ? " on" : "") + (g ? " gagnee" : "") + '" data-b="' + k + '" aria-pressed="' + on + '" aria-label="Ceinture ' + b.nom + " : " + (g ? "gagnée" : n + " sur " + POUR) + '">' +
+        ceinture(k) + '<span class="t-nom">' + (k === 4 ? "⚡ Défi" : b.nom) + '</span><span class="t-n">' + (g ? "✓" : n + "/" + POUR) + "</span></button>";
     });
-    l.sort(function (x, y) { return (x.e.c - y.e.c) || (x.num - y.num) || (x.i - y.i); });
+    h += "</div>";
+    var k0 = F_ETAT.b, g0 = aCeinture(ch, k0), n0 = g0 ? POUR : Math.min(POUR, nbReussis(ch, k0)), cle0 = ch + ":" + k0;
+    var neuf = DERNIER[cle0] != null && n0 > DERNIER[cle0] ? n0 - 1 : -1;
+    DERNIER[cle0] = n0;
+    var jauge = '<div class="jauge" aria-hidden="true">';
+    for (var i = 0; i < POUR; i++) jauge += '<span class="' + (i < n0 ? "plein" : "") + (i === neuf ? " neuf" : "") + '"></span>';
+    jauge += "</div>";
+    var txt = g0 ? "<b>Ceinture " + CEIN[k0].nom + " gagnée ✓</b> Tu peux continuer à t'entraîner."
+      : "<b>Encore " + (POUR - n0) + " réussi" + (POUR - n0 > 1 ? "s" : "") + "</b> pour la ceinture " + CEIN[k0].nom + " <span>(sans ouvrir la correction)</span>";
+    h += '<div class="c-pied"><div class="c-prog">' + jauge + "<p>" + txt + "</p></div>" +
+      '<button type="button" class="hasard" id="b-hasard" title="Un exercice du chapitre, au hasard">🎲 Au hasard</button></div>';
+    t.innerHTML = h;
+    t.style.setProperty("--bc", k0 === 0 ? "#aab3cc" : CEIN[k0].c); t.style.setProperty("--teinte", TEINTE[k0]);
+    t.classList.toggle("p-noire", k0 === 4);
+    Array.prototype.forEach.call(t.querySelectorAll("[data-ch]"), function (bt) { bt.addEventListener("click", function () { choisir(bt.getAttribute("data-ch")); }); });
+    Array.prototype.forEach.call(t.querySelectorAll("[data-b]"), function (bt) { bt.addEventListener("click", function () { choisir(F_ETAT.ch, +bt.getAttribute("data-b")); }); });
+    document.getElementById("b-hasard").addEventListener("click", tirerHasard);
+  }
+  function rendreFiltres() { rendreTableau(); }
+
+  function filtrer() {
+    var l = [], c = Ch(F_ETAT.ch);
+    if (c) CH[c.id].exos.forEach(function (e, i) { if (e.c === F_ETAT.b) l.push({ ch: c.id, e: e, i: i, num: c.num }); });
     return l;
   }
 
+  /* au hasard : dans tout le chapitre choisi, en priorité un exercice pas encore réussi */
   function tirerHasard() {
-    var l = filtrer();
-    if (!l.length) return;
-    var pas = l.filter(function (x) { return !estReussi(x.ch, x.e.id) && (!F_ETAT.hasard || F_ETAT.hasard !== x.ch + ":" + x.e.id); });
-    var pool = pas.length ? pas : l.filter(function (x) { return !F_ETAT.hasard || F_ETAT.hasard !== x.ch + ":" + x.e.id; });
+    var c = Ch(F_ETAT.ch); if (!c) return;
+    var l = CH[c.id].exos.map(function (e, i) { return { ch: c.id, e: e, i: i, num: c.num }; });
+    var autre = function (x) { return !F_ETAT.hasard || F_ETAT.hasard !== x.ch + ":" + x.e.id; };
+    var pas = l.filter(function (x) { return !estReussi(x.ch, x.e.id) && autre(x); });
+    var pool = pas.length ? pas : l.filter(autre);
     if (!pool.length) pool = l;
     var x = U.pick(pool);
     F_ETAT.hasard = x.ch + ":" + x.e.id;
@@ -351,9 +347,10 @@
     LISTE = l; CARTES = {};
     L.innerHTML = "";
     if (F_ETAT.hasard) {
-      var x = l.filter(function (y) { return y.ch + ":" + y.e.id === F_ETAT.hasard; })[0];
+      var c = Ch(F_ETAT.ch), x = null;
+      if (c) CH[c.id].exos.forEach(function (e, i) { if (c.id + ":" + e.id === F_ETAT.hasard) x = { ch: c.id, e: e, i: i, num: c.num, hasard: true }; });
       if (x) {
-        L.appendChild(el('<div class="bandeau-hasard"><span>🎲 Tiré au hasard</span><button type="button" id="h-autre">🎲 Un autre</button><button type="button" id="h-liste">Toute la liste</button></div>'));
+        L.appendChild(el('<div class="bandeau-hasard"><button type="button" id="h-autre">🎲 Un autre</button><button type="button" id="h-liste">← Retour à la liste</button></div>'));
         L.appendChild(carte(x));
         document.getElementById("h-autre").addEventListener("click", tirerHasard);
         document.getElementById("h-liste").addEventListener("click", function () { F_ETAT.hasard = null; rendreListe(); });
@@ -364,15 +361,14 @@
     }
     if (!l.length) { L.appendChild(el('<p class="vide">Pas encore d\'exercice ici.</p>')); return; }
     var nb = Math.min(F_ETAT.n, l.length);
-    L.appendChild(el('<p class="compte">' + nb + " exercice" + (nb > 1 ? "s" : "") + " sur " + l.length + "</p>"));
     l.slice(0, nb).forEach(function (x) { L.appendChild(carte(x)); });
     if (nb < l.length) {
-      var plus = el('<button type="button" class="plus">Voir ' + Math.min(4, l.length - nb) + " exercice" + (l.length - nb > 1 ? "s" : "") + " de plus</button>");
+      var plus = el('<button type="button" class="plus"></button>');
+      var maj = function () { var r = l.length - F_ETAT.n; plus.textContent = "Voir la suite (" + r + ")"; };
+      maj();
       plus.addEventListener("click", function () {
-        var avant = F_ETAT.n; F_ETAT.n += 4; plus.remove();
-        l.slice(avant, Math.min(F_ETAT.n, l.length)).forEach(function (y) { L.appendChild(carte(y)); });
-        L.querySelector(".compte").textContent = Math.min(F_ETAT.n, l.length) + " exercice" + (l.length > 1 ? "s" : "") + " sur " + l.length;
-        if (F_ETAT.n < l.length) L.appendChild(plus), plus.textContent = "Voir " + Math.min(4, l.length - F_ETAT.n) + " exercice" + (l.length - F_ETAT.n > 1 ? "s" : "") + " de plus";
+        var avant = F_ETAT.n; F_ETAT.n = l.length; plus.remove();
+        l.slice(avant).forEach(function (y) { L.appendChild(carte(y)); });
         lierGlossaire(L);
       });
       L.appendChild(plus);
@@ -391,7 +387,7 @@
     var e = x.e, ch = x.ch, c = Ch(ch), b = CEIN[e.c], st = { x: x, d: instance(e), vu: false };
     var cle = ch + ":" + e.id;
     CARTES[cle] = st;
-    var node = el('<article class="exo" style="--bc:' + b.c + '" data-cle="' + cle + '"></article>');
+    var node = el('<article class="exo' + (e.c === 4 ? " exo-noire" : "") + '" style="--bc:' + b.c + ";--teinte:" + TEINTE[e.c] + '" data-cle="' + cle + '"></article>');
     st.node = node;
     remplir(st);
     return node;
@@ -399,15 +395,16 @@
 
   function etiquette(st) {
     var e = st.x.e, ch = st.x.ch;
-    if (e.cahier) return '<span class="badge cahier">✏️ Dans ton cahier</span>';
+    if (e.cahier) return '<span class="badge cahier" title="Rédige dans ton cahier, puis compare avec la correction">✏️ Cahier</span>';
     if (estReussi(ch, e.id)) return '<span class="badge ok">✓ Réussi</span>';
-    return '<span class="badge auto">Vérifié ici</span>';
+    return "";
   }
 
   function remplir(st) {
     var e = st.x.e, ch = st.x.ch, c = Ch(ch), b = CEIN[e.c], d = st.d, node = st.node;
     st.vu = !e.gen && estVu(ch, e.id);
-    var h = '<header class="exo-h">' + ceinture(e.c) + '<span class="exo-meta"><span class="exo-c">Ceinture ' + b.nom + " · " + nomCourt(c) + '</span><h3>' + U.nb(e.titre) + "</h3></span>" + etiquette(st) + "</header>";
+    var h = '<header class="exo-h">' + (st.x.hasard ? ceinture(e.c, "ceint mini") : "") + '<h3>' + U.nb(e.titre) + "</h3>" + etiquette(st) +
+      (e.gen ? '<button type="button" class="b-new" title="Le même exercice avec d\'autres nombres" aria-label="Autres nombres">🎲</button>' : "") + "</header>";
     h += '<div class="exo-corps' + (d.fig ? " a-fig" : "") + '"><div class="exo-texte">' + U.nb(d.enonce || "") + "</div>" + (d.fig ? '<figure class="exo-fig">' + d.fig + "</figure>" : "") + "</div>";
     if (!e.cahier && d.champs) {
       h += '<div class="champs">';
@@ -421,14 +418,11 @@
         }
       });
       h += "</div>";
-    } else if (e.cahier) {
-      h += '<p class="consigne-cahier">Fais-le sur ton cahier : un schéma si besoin, puis la rédaction complète. Ensuite, compare avec la correction.</p>';
     }
     h += '<div class="actions">' +
       (!e.cahier && d.champs ? '<button type="button" class="b-verif">Vérifier</button>' : "") +
-      (d.indice ? '<button type="button" class="b-ind">💡 Un indice ?</button>' : "") +
+      (d.indice ? '<button type="button" class="b-ind">💡 Indice</button>' : "") +
       '<button type="button" class="b-cor">Correction</button>' +
-      (e.gen ? '<button type="button" class="b-new" title="Le même exercice avec d\'autres nombres">🎲 Nouvelles valeurs</button>' : "") +
       "</div>";
     h += '<div class="msg" role="status" aria-live="polite"></div>';
     if (d.indice) h += '<div class="indice" hidden><b>Indice</b> ' + U.nb(d.indice) + "</div>";
@@ -451,17 +445,17 @@
     });
     var bv = node.querySelector(".b-verif"); if (bv) bv.addEventListener("click", function () { verifier(st); });
     var bi = node.querySelector(".b-ind");
-    if (bi) bi.addEventListener("click", function () { var p = node.querySelector(".indice"); p.hidden = !p.hidden; bi.textContent = p.hidden ? "💡 Un indice ?" : "💡 Cacher l'indice"; });
+    if (bi) bi.addEventListener("click", function () { var p = node.querySelector(".indice"); p.hidden = !p.hidden; bi.textContent = p.hidden ? "💡 Indice" : "💡 Cacher"; });
     var bc = node.querySelector(".b-cor");
     bc.addEventListener("click", function () {
       var p = node.querySelector(".correction");
       if (p.hidden && !e.cahier && !estReussiInst(st) && !st.vu) {
         st.vu = true;
         if (!e.gen) marquer(ch, e.id, "vu");
-        msg(st, e.gen ? "Correction ouverte : cette fois, l'exercice ne compte pas pour la ceinture. Touche 🎲 pour le refaire avec d'autres nombres."
-          : "Correction ouverte : cet exercice ne compte plus pour la ceinture. Il en reste d'autres de la même couleur !", "info");
+        msg(st, e.gen ? "Cette fois, il ne compte pas pour la ceinture. 🎲 pour le refaire avec d'autres nombres."
+          : "Il ne compte plus pour la ceinture.", "info");
       }
-      p.hidden = !p.hidden; bc.textContent = p.hidden ? "Correction" : "Cacher la correction";
+      p.hidden = !p.hidden; bc.textContent = p.hidden ? "Correction" : "Cacher";
       if (!p.hidden) lierGlossaire(p);
     });
     var bn = node.querySelector(".b-new");
@@ -505,18 +499,18 @@
       if (!bon) tout = false;
     });
     if (vide && !tout) { msg(st, "Réponds à toutes les questions avant de vérifier.", "info"); return; }
-    if (!tout) { msg(st, "Pas encore : lis le message sous ta réponse, corrige, puis vérifie à nouveau.", "ko"); return; }
+    if (!tout) { msg(st, "Pas encore : lis le message sous ta réponse.", "ko"); return; }
     st.fait = true;
-    if (st.vu) { msg(st, "Juste ! Mais la correction était ouverte : " + (e.gen ? "touche 🎲 et refais-le seul pour qu'il compte." : "essaie un autre exercice de cette couleur."), "info"); return; }
+    if (st.vu) { msg(st, "Juste ! Mais la correction était ouverte : " + (e.gen ? "🎲 pour qu'il compte." : "il ne compte pas."), "info"); return; }
     var deja = estReussi(ch, e.id);
     marquer(ch, e.id, "ok");
     var n = Math.min(POUR, nbReussis(ch, e.c)), b = CEIN[e.c];
     st.node.classList.add("reussi");
     var badge = st.node.querySelector(".badge"); if (badge) { badge.className = "badge ok"; badge.textContent = "✓ Réussi"; }
     st.node.querySelector(".exo-h").insertAdjacentHTML("beforeend", '<span class="tampon" aria-hidden="true">Réussi !</span>');
-    if (aCeinture(ch, e.c)) msg(st, "Bravo, c'est juste ! " + (deja ? "" : "Ceinture " + b.nom + " déjà gagnée : tu t'entraînes encore, c'est parfait."), "ok");
+    if (aCeinture(ch, e.c)) msg(st, U.pick(["Bien joué !", "Juste !", "Parfait !"]), "ok");
     else if (n >= POUR) { msg(st, "Bravo, c'est juste !", "ok"); gagner(ch, e.c); }
-    else msg(st, "Bravo, c'est juste ! Ceinture " + b.nom + " : <b>" + n + "/" + POUR + "</b>" + (deja ? " (cet exercice était déjà compté)" : "") + ".", "ok");
+    else msg(st, "Et de " + n + " ! " + (POUR - n === 1 ? "<b>Plus qu'un</b> pour la ceinture " + b.nom + " !" : "Plus que <b>" + (POUR - n) + "</b> pour la ceinture " + b.nom + "."), "ok");
     rendreTableau();
   }
 
@@ -529,13 +523,13 @@
       '<div class="gagne-dessin">' + ceinture(k, "ceint geante") + "</div>" +
       '<h2 id="gagne-t">Ceinture ' + b.nom + " gagnée !</h2>" +
       "<p>" + nomCourt(c) + " · " + esc(titreCourt(c)) + "</p>" +
-      '<p class="doux">Elle est gardée sur cet appareil et dans ton code de sauvegarde (en bas de la page).</p>' +
+      '<p class="doux">Elle est gardée sur cet appareil et dans ton code de sauvegarde, en bas de la page.</p>' +
       '<div class="actions">' + (suiv >= 0 ? '<button type="button" class="b-verif" data-s="1">Passer à la ceinture ' + CEIN[suiv].nom + "</button>" : "") +
       '<button type="button" class="b-cor" data-s="0">Continuer</button></div></div></div>');
     document.body.appendChild(v);
     function fermer(aller) {
       v.remove();
-      if (aller) { F_ETAT.ch = ch; F_ETAT.b = suiv; F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); document.getElementById("filtres").scrollIntoView({ behavior: "smooth" }); }
+      if (aller) { F_ETAT.ch = ch; F_ETAT.b = suiv; F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); document.getElementById("choix").scrollIntoView({ behavior: "smooth" }); }
     }
     Array.prototype.forEach.call(v.querySelectorAll("button"), function (bt) { bt.addEventListener("click", function () { fermer(bt.getAttribute("data-s") === "1"); }); });
     v.addEventListener("click", function (ev) { if (ev.target === v) fermer(false); });
@@ -546,14 +540,16 @@
   /* --- code de sauvegarde (le même que la montgolfière) --- */
   function rendreSauvegarde() {
     var s = document.getElementById("sauv");
-    if (!A || !A.coder) { s.innerHTML = '<h2 id="sauv-t">Ma sauvegarde</h2><p class="doux">Ta progression reste sur cet appareil.</p>'; return; }
+    var ouvert = s.open;
+    if (!A || !A.coder) { s.innerHTML = '<summary>💾 Ma sauvegarde</summary><p class="doux">Ta progression reste sur cet appareil.</p>'; return; }
     var code = A.aDuProgres() ? A.coder() : "";
-    s.innerHTML = '<h2 id="sauv-t">Mon code de sauvegarde</h2>' +
-      '<p class="doux">C\'est le même code que ta montgolfière : il garde ton altitude et tes ceintures. Tes ceintures restent sur cet appareil ; le code sert à les retrouver sur un autre.</p>' +
+    s.innerHTML = '<summary>💾 Mon code de sauvegarde</summary>' +
+      '<p class="doux">Le même code que ta montgolfière. Il sert à retrouver tes ceintures sur un autre appareil.</p>' +
       (code ? '<div class="code" id="code-sauv">' + esc(code) + '</div><div class="rang"><button type="button" class="b-cor" id="b-copier">Copier mon code</button></div><p class="etat" id="etat-copie" role="status"></p>'
         : '<p class="doux">Ton code apparaîtra ici dès ta première ceinture.</p>') +
       '<form id="f-code"><label for="saisie-code">J\'ai changé d\'appareil : je saisis mon code</label><div class="rang"><input id="saisie-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONT-XXXX-XXXX…"><button class="b-cor" type="submit">Retrouver</button></div></form>' +
       '<p class="etat" id="etat-code" role="status"></p>';
+    s.open = ouvert;
     var bc = document.getElementById("b-copier");
     if (bc) bc.addEventListener("click", function () {
       var elc = document.getElementById("code-sauv"), m = document.getElementById("etat-copie");
