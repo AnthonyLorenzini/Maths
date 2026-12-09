@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini-jeux — La fabrique de bonbons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --rose:#ff8fb8; --rose-c:#ffe3ee; --menthe:#5fd3b5; --menthe-c:#dcf8ef; --choco:#6b3f26; --choco-c:#a8714c;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.2rem)/.92 var(--f-title);text-transform:uppercase;margin:0}
+h1 span{color:var(--amber-text)}
+h2{font:800 1.45rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.center{justify-content:center}
+.aide{color:var(--muted);font-size:.92rem;margin:0}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{font:600 .92rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.05em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:480px){.tabs button{padding:8px 7px;font-size:.98rem}}
+.pane{display:flex;flex-direction:column;gap:12px}
+.but{margin:0;font-weight:600}
+.but b{color:var(--amber-ink)}
+.num{font-family:var(--f-num);font-weight:700}
+
+/* coup de pouce */
+details.rappel{background:#fff;border:2px dashed var(--line);border-radius:8px;padding:8px 14px}
+details.rappel summary{cursor:pointer;font-weight:700}
+.rappel ul{margin:8px 0 4px;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- l'usine (décor commun) ---------- */
+.usine{position:relative;border:2px solid var(--ink);border-radius:8px;overflow:hidden;padding:12px 10px 12px;
+  background:linear-gradient(180deg,#ffe3ee 0,#fff0f6 118px,#f6d7b0 118px,#f6d7b0 124px,#fff7ea 124px,#fff7ea 100%)}
+.usine.menthe{background:linear-gradient(180deg,#dcf8ef 0,#effdf8 118px,#f6d7b0 118px,#f6d7b0 124px,#fffaf0 124px,#fffaf0 100%)}
+.decor{position:absolute;left:0;top:0;width:100%;height:124px;pointer-events:none}
+.hud{position:relative;display:flex;justify-content:space-between;gap:6px;font:700 1.05rem var(--f-num);padding:0 4px}
+.hud span{background:rgba(255,255,255,.9);border-radius:6px;padding:0 8px}
+.hud span:empty{visibility:hidden}
+.jauge{position:relative;height:9px;background:rgba(255,255,255,.8);border-radius:5px;overflow:hidden;margin:6px 4px 8px}
+.jauge i{display:block;height:100%;background:var(--amber);width:100%;transition:width .2s linear}
+.retour{min-height:1.6em;font-weight:600;margin:0;line-height:1.7}
+.retour.ok{color:var(--ok)}.retour.ko{color:var(--ko)}
+.boite{background:rgba(255,255,255,.94);border-radius:8px;padding:8px 12px;position:relative}
+.voile{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,254,248,.88);z-index:5;padding:16px}
+.voile>div{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:16px 18px;max-width:560px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;max-height:100%;overflow:auto}
+.big{font:800 2.6rem/1 var(--f-title)}
+.erreurs{text-align:left;margin:0;padding-left:1.1em;line-height:1.6;font-size:.95rem;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- tableaux de proportionnalité ---------- */
+.tp{position:relative;display:grid;margin:0 auto;width:max-content;max-width:100%;font:700 clamp(1rem,3.6vw,1.35rem) var(--f-num);row-gap:0}
+.tp .c{background:#fff;border:2px solid var(--ink);margin:0 -1px -1px 0;min-width:3.4em;min-height:2.1em;display:grid;place-items:center;padding:2px 8px;text-align:center}
+.tp .g{font:600 clamp(.8rem,2.8vw,.95rem)/1.15 var(--f-text);background:var(--rose-c);min-width:0;max-width:9.5em;justify-items:start;text-align:left}
+.tp .src{background:var(--fill-2)}
+.tp .hole{background:#fff;color:var(--amber-text)}
+.tp .hole.ok{background:var(--ok-bg);color:var(--ok)}
+.tp .ar{min-height:34px;position:relative}
+.fl{position:absolute;left:0;right:0;height:16px;border:2.5px solid var(--amber-text);font-size:0}
+.fl.h{bottom:2px;border-bottom:0;border-radius:14px 14px 0 0}
+.fl.b{top:2px;border-top:0;border-radius:0 0 14px 14px}
+.fl::after{content:"";position:absolute;border:6px solid transparent}
+.fl.h.vd::after{right:-7.5px;bottom:-10px;border-top:8px solid var(--amber-text)}
+.fl.h.vg::after{left:-7.5px;bottom:-10px;border-top:8px solid var(--amber-text)}
+.fl.b.vd::after{right:-7.5px;top:-10px;border-bottom:8px solid var(--amber-text)}
+.fl.b.vg::after{left:-7.5px;top:-10px;border-bottom:8px solid var(--amber-text)}
+.fl span{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--amber-text);color:var(--amber-ink);border-radius:999px;padding:0 7px;font:700 .85rem/1.35 var(--f-num);white-space:nowrap}
+.fl.h span{top:-12px}.fl.b span{bottom:-12px}
+
+/* ---------- 1. le tapis roulant ---------- */
+.scene{position:relative;height:250px;margin-top:4px}
+.tapis{position:absolute;left:-10px;right:-10px;top:172px;height:30px;background:repeating-linear-gradient(90deg,#4b5878 0 18px,#5d6b8f 18px 36px);border-top:4px solid #2c3553;border-bottom:4px solid #2c3553}
+.tapis.roule{animation:roule .5s linear infinite}
+@keyframes roule{to{background-position:36px 0}}
+.roues{position:absolute;left:0;right:0;top:208px;display:flex;justify-content:space-around}
+.roues i{width:22px;height:22px;border-radius:50%;background:#8b95b5;border:3px solid #2c3553}
+.carte-t{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:10px;padding:10px 10px 8px;box-shadow:0 5px 0 rgba(27,42,94,.25);transition:transform .38s ease-in,opacity .38s ease-in;max-width:calc(100% - 8px)}
+.carte-t .tp{font-size:clamp(.95rem,3.4vw,1.25rem)}
+.carte-t .tp .c{min-width:2.8em;min-height:1.9em}
+.carte-t.entre{animation:entre .45s ease-out}
+@keyframes entre{from{transform:translateX(-160%);opacity:0}35%{opacity:1}}
+.machine{position:absolute;left:-12px;bottom:74px;width:104px;height:150px;z-index:2;pointer-events:none}
+.machine2{position:absolute;right:-12px;bottom:74px;width:70px;height:96px;z-index:0;pointer-events:none}
+@media (max-width:560px){.machine,.machine2{display:none}.caisse{flex-direction:column;gap:4px;font-size:1.05rem}.caisse svg{width:28px;height:28px}}
+@media (max-width:480px){.hud{font-size:.9rem}}
+.carte-t.va-g{transform:translate(-160%,90px) rotate(-14deg);opacity:0}
+.carte-t.va-d{transform:translate(60%,90px) rotate(14deg);opacity:0}
+.carte-t.secoue{animation:secoue .4s}
+@keyframes secoue{20%{margin-left:-10px}40%{margin-left:10px}60%{margin-left:-7px}80%{margin-left:7px}}
+.caisses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:relative;margin-top:6px}
+.caisse{font:800 clamp(1.05rem,3.8vw,1.45rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.03em;border:3px solid;border-radius:10px;min-height:74px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;box-shadow:0 5px 0 currentColor;background-image:repeating-linear-gradient(0deg,transparent 0 16px,rgba(0,0,0,.06) 16px 18px)}
+.caisse svg{width:34px;height:34px;flex:none}
+.caisse.oui{color:var(--ok);background-color:var(--ok-bg)}
+.caisse.non{color:var(--ko);background-color:var(--ko-bg)}
+.caisse:active{transform:translateY(3px);box-shadow:0 2px 0 currentColor}
+.caisse:disabled{opacity:.5;cursor:default}
+.plus{position:absolute;left:50%;top:40px;transform:translateX(-50%);font:800 1.8rem var(--f-title);animation:monte .8s forwards;pointer-events:none;z-index:3}
+.plus.ok{color:var(--ok)}.plus.ko{color:var(--ko)}
+@keyframes monte{to{transform:translate(-50%,-34px);opacity:0}}
+
+/* ---------- 2. les recettes ---------- */
+.ticket{position:relative;margin:8px auto 4px;background:#fff;border:3px solid var(--choco);border-radius:10px;padding:10px 12px 12px;max-width:620px;box-shadow:0 5px 0 var(--choco-c)}
+.ticket h3{margin:0 0 2px;font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;color:var(--choco)}
+.ticket p{margin:0 0 8px;font-weight:500}
+.duo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+.joueur{font:700 1rem var(--f-text);border:2px solid var(--line);border-radius:999px;padding:4px 14px;background:#fff}
+.joueur b{font-family:var(--f-num)}
+.joueur.j1{--c:var(--blue);--cb:var(--blue-bg)}.joueur.j2{--c:var(--magenta);--cb:var(--magenta-bg)}
+.joueur.tour{border-color:var(--c);background:var(--cb);color:var(--c);box-shadow:0 0 0 3px var(--c)}
+.bocaux{display:flex;justify-content:center;gap:18px;position:relative}
+.bocal{display:flex;flex-direction:column;align-items:center;font:700 .85rem var(--f-text)}
+.bocal svg{width:78px;height:92px}
+.saisie{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.ecran{min-width:5.5em;min-height:1.9em;font:700 1.8rem var(--f-num);border:3px solid var(--choco-c);border-radius:8px;padding:2px 12px;background:#fff;display:inline-grid;place-items:center}
+.ecran.ok{border-color:var(--ok);background:var(--ok-bg)}.ecran.ko{border-color:var(--ko);background:var(--ko-bg)}
+.unite{font:600 1.05rem var(--f-text)}
+.pave{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:340px;margin:0 auto;position:relative;width:100%}
+.pave button{font:700 1.4rem var(--f-num);min-height:50px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+.pave button:active{background:var(--fill-2)}
+.pave .val{grid-column:span 2;background:var(--amber);border-color:var(--amber);font:700 1.1rem var(--f-text)}
+.pave:has(button:disabled){opacity:.5}
+.corr{margin:0;line-height:1.7}
+.corr .num{background:var(--fill-2);border-radius:4px;padding:0 4px;white-space:nowrap}
+
+/* ---------- 3. la carte de l'île ---------- */
+.carte-ile{position:relative;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.carte-ile svg{display:block;width:100%;height:auto}
+.carte-ile .lieu text{font:700 15px var(--f-text);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.carte-ile .rg text{font:700 15px var(--f-num);fill:var(--ink)}
+.echelle{position:absolute;right:8px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font:700 .95rem var(--f-num)}
+.question{font-weight:600;margin:0;font-size:1.05rem;line-height:1.55}
+.question b{color:var(--amber-ink)}
+.etoiles{display:flex;gap:4px;justify-content:center}
+.etoiles svg{width:30px;height:30px}
+
+/* ---------- 4. au tableau ---------- */
+.enonce{font:600 clamp(1.15rem,3.4vw,1.75rem)/1.45 var(--f-text);margin:0;text-align:center}
+.enonce .num{white-space:nowrap}
+.reponse{background:#fff;border:3px solid var(--ok);border-radius:10px;padding:10px 14px;max-width:720px;margin:0 auto;position:relative}
+.reponse .r{font:700 clamp(1.3rem,4vw,2rem) var(--f-num);color:var(--ok);text-align:center;margin:0 0 4px}
+.reponse ul{margin:0;padding-left:1.2em;font:500 clamp(1rem,2.5vw,1.2rem)/1.6 var(--f-text)}
+.tag{display:inline-block;font:700 .8rem var(--f-text);text-transform:uppercase;letter-spacing:.05em;color:var(--choco);background:#fff;border:2px solid var(--choco-c);border-radius:999px;padding:1px 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>La fabrique de <span>bonbons</span></h1>
+  <p class="sub">Monsieur Caramel a besoin d'aide pour faire tourner sa fabrique&nbsp;: trier les étiquettes, suivre les recettes et se repérer sur la carte de son île.</p>
+</header>
+
+<details class="rappel">
+  <summary>Coup de pouce&nbsp;: ce qu'il faut savoir</summary>
+  <ul>
+    <li><b>Proportionnel</b>&nbsp;: on passe de la 1re ligne à la 2e en multipliant <b>toujours par le même nombre</b>. Je vérifie avec <span class="num">bas ÷ haut</span> dans <b>chaque</b> colonne.</li>
+    <li><b>Le nombre magique</b> (coefficient)&nbsp;: <span class="num">bas ÷ haut</span>. Vers le bas, je multiplie&nbsp;; vers le haut, je divise.</li>
+    <li><b>Les flèches</b>&nbsp;: si je multiplie (ou divise, ou additionne) en haut, je fais pareil en bas.</li>
+    <li><b>Le retour à l'unité</b>&nbsp;: je cherche d'abord la valeur pour <span class="num">1</span>, puis je multiplie.</li>
+    <li><b>L'échelle 1/200&nbsp;000</b>&nbsp;: <span class="num">1 cm</span> sur la carte représente <span class="num">200 000 cm</span> en vrai.</li>
+  </ul>
+</details>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="tapis">Le tapis roulant</button><button data-tab="recettes">Les recettes</button><button data-tab="carte">La carte de l'île</button><button data-tab="tableau">Au tableau</button>
+</nav>
+
+<!-- ================= 1. LE TAPIS ROULANT ================= -->
+<section class="pane" data-pane="tapis">
+  <p class="but">Seul · 90 secondes. Des étiquettes arrivent sur le tapis. <b>Range chaque tableau dans la bonne caisse</b>&nbsp;: proportionnel ou pas&nbsp;? Une erreur te coûte 5 secondes.</p>
+  <div class="row"><span class="lvl">Les nombres</span><div class="seg" id="t-niv"><button data-v="f">Faciles</button><button data-v="e">Avec des virgules</button></div></div>
+  <div class="usine">
+    <svg class="decor" viewBox="0 0 900 124" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <g fill="#ffc7dc"><rect x="40" y="30" width="60" height="94"/><rect x="760" y="44" width="54" height="80"/></g>
+      <g fill="#fff" opacity=".9"><circle cx="70" cy="18" r="12"/><circle cx="86" cy="8" r="9"/><circle cx="787" cy="32" r="11"/><circle cx="802" cy="22" r="8"/></g>
+      <g stroke="#ff8fb8" stroke-width="6" fill="none" opacity=".55"><path d="M0 100 Q 225 70 450 100 T 900 100"/></g>
+      <g><circle cx="200" cy="58" r="14" fill="#ff8fb8"/><path d="M186 58l-12-8v16zM214 58l12-8v16z" fill="#ff8fb8"/><circle cx="330" cy="40" r="11" fill="#5fd3b5"/><path d="M319 40l-10-7v14zM341 40l10-7v14z" fill="#5fd3b5"/><circle cx="600" cy="52" r="13" fill="#ffc61a"/><path d="M587 52l-11-8v16zM613 52l11-8v16z" fill="#ffc61a"/><circle cx="690" cy="30" r="9" fill="#ff8fb8"/><path d="M681 30l-8-6v12zM699 30l8-6v12z" fill="#ff8fb8"/></g>
+    </svg>
+    <div class="hud"><span id="t-score">0 étiquette</span><span id="t-rec"></span><span id="t-temps">90 s</span></div>
+    <div class="jauge"><i id="t-jauge"></i></div>
+    <div class="scene">
+      <svg class="machine2" viewBox="0 0 70 96" aria-hidden="true"><rect x="8" y="28" width="58" height="68" rx="6" fill="#ffd27a" stroke="#1b2a5e" stroke-width="3"/><path d="M8 50h58M8 72h58M37 28v68" stroke="#c99434" stroke-width="2.5"/><path d="M14 28l8-14h30l8 14" fill="#ff8fb8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div class="tapis" id="t-tapis"></div>
+      <svg class="machine" viewBox="0 0 104 150" aria-hidden="true"><rect x="6" y="30" width="92" height="120" rx="10" fill="#ff8fb8" stroke="#1b2a5e" stroke-width="3"/><rect x="40" y="6" width="24" height="26" fill="#5fd3b5" stroke="#1b2a5e" stroke-width="3"/><circle cx="34" cy="62" r="17" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M34 62l9-8" stroke="#d62839" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="62" r="3" fill="#1b2a5e"/><circle cx="74" cy="52" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.5"/><circle cx="74" cy="72" r="6" fill="#5fd3b5" stroke="#1b2a5e" stroke-width="2.5"/><rect x="62" y="100" width="42" height="40" rx="4" fill="#2c3553"/><text x="30" y="122" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="800" font-size="15" fill="#fff">M.C.</text></svg>
+      <div class="roues"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="carte-t" id="t-carte" hidden></div>
+      <div id="t-plus"></div>
+    </div>
+    <div class="caisses">
+      <button class="caisse oui" id="t-oui" disabled><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Proportionnel</button>
+      <button class="caisse non" id="t-non" disabled><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M11 11l12 12M23 11L11 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Pas proportionnel</button>
+    </div>
+    <div class="voile" id="t-voile"><div>
+      <h2 id="tv-titre">Prêt à trier&nbsp;?</h2>
+      <div id="tv-corps"><p class="aide" style="margin:0">Pour chaque tableau, calcule <span class="num">bas ÷ haut</span> dans les colonnes. Toujours le même nombre&nbsp;? Caisse verte. Sinon, caisse rouge.</p></div>
+      <button class="btn main" id="t-go">Lancer le tapis · 90 s</button>
+    </div></div>
+  </div>
+  <div class="boite" style="border:2px solid var(--line)"><p class="retour" id="t-retour" aria-live="polite"></p></div>
+  <p class="aide">Au clavier&nbsp;: flèche ← proportionnel, flèche → pas proportionnel.</p>
+</section>
+
+<!-- ================= 2. LES RECETTES ================= -->
+<section class="pane" data-pane="recettes" hidden>
+  <p class="but">Seul ou à deux · 8 recettes. Une case de la recette est effacée&nbsp;: <b>retrouve le nombre caché</b>. Bonne réponse du premier coup&nbsp;: 2 bonbons&nbsp;; avec l'indice&nbsp;: 1 bonbon.</p>
+  <div class="row">
+    <div class="seg" id="r-mode"><button data-v="1">Seul</button><button data-v="2">À deux</button></div>
+    <button class="btn" id="r-new">Nouvelle partie</button>
+  </div>
+  <div class="usine menthe">
+    <svg class="decor" viewBox="0 0 900 124" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <g fill="#b7ecdc"><rect x="0" y="80" width="900" height="38"/></g>
+      <g fill="#fff" stroke="#5fd3b5" stroke-width="3"><rect x="60" y="54" width="34" height="46" rx="6"/><rect x="110" y="40" width="40" height="60" rx="6"/><rect x="760" y="48" width="38" height="52" rx="6"/><rect x="812" y="60" width="30" height="40" rx="6"/></g>
+      <g><circle cx="77" cy="80" r="6" fill="#ff8fb8"/><circle cx="130" cy="74" r="7" fill="#ffc61a"/><circle cx="130" cy="88" r="6" fill="#ff8fb8"/><circle cx="779" cy="82" r="7" fill="#ffc61a"/><circle cx="827" cy="86" r="6" fill="#5fd3b5"/></g>
+      <g stroke="#6b3f26" stroke-width="4" fill="none" opacity=".35"><path d="M300 30 q20 -18 40 0 t40 0 t40 0"/><path d="M520 26 q20 -18 40 0 t40 0"/></g>
+    </svg>
+    <div class="hud"><span id="r-num">Recette 1 / 8</span><span id="r-pts"></span></div>
+    <div class="duo" id="r-duo" style="margin-top:6px"></div>
+    <div class="ticket" id="r-ticket"></div>
+    <div class="boite" style="max-width:620px;margin:6px auto 0"><p class="retour" id="r-retour" aria-live="polite"></p><div id="r-corr"></div></div>
+    <div class="saisie" style="margin-top:10px"><span class="ecran" id="r-ecran" aria-live="polite">&nbsp;</span><span class="unite" id="r-unite"></span></div>
+    <div class="row center" style="margin:8px 0;position:relative"><button class="btn main" id="r-suiv" hidden>Recette suivante ▶</button></div>
+    <div class="pave" id="r-pave"></div>
+    <div class="bocaux" id="r-bocaux" style="margin-top:12px"></div>
+    <div class="voile" id="r-voile" hidden><div>
+      <h2 id="rv-titre">Toutes les recettes sont prêtes&nbsp;!</h2>
+      <div class="big" id="rv-big"></div>
+      <p class="aide" id="rv-txt" style="margin:0"></p>
+      <button class="btn main" id="r-rejouer">Rejouer</button>
+    </div></div>
+  </div>
+  <p class="aide">Au clavier aussi&nbsp;: chiffres, virgule, Entrée.</p>
+</section>
+
+<!-- ================= 3. LA CARTE DE L'ÎLE ================= -->
+<section class="pane" data-pane="carte" hidden>
+  <p class="but">Seul · 6 missions. Monsieur Caramel construit des chemins sur son île. <b>Lis la longueur sur la règle, puis utilise l'échelle</b> pour trouver la vraie distance (ou l'inverse).</p>
+  <div class="row">
+    <span class="lvl">Échelle de la carte</span>
+    <div class="seg" id="c-niv"><button data-v="200000">1/200 000</button><button data-v="50000">1/50 000</button></div>
+    <button class="btn" id="c-new">Nouvelle partie</button>
+  </div>
+  <div class="usine" style="padding:10px">
+    <div class="hud"><span id="c-num">Mission 1 / 6</span><span id="c-ech"></span><span id="c-score"></span></div>
+    <div class="carte-ile" style="margin-top:8px"><div id="c-svg"></div></div>
+    <div class="boite" style="margin-top:10px;border:2px solid var(--line)">
+      <p class="question" id="c-q"></p>
+    </div>
+    <div class="saisie" style="margin-top:10px"><span class="ecran" id="c-ecran" aria-live="polite">&nbsp;</span><span class="unite" id="c-unite"></span></div>
+    <div class="boite" style="margin-top:8px"><p class="retour" id="c-retour" aria-live="polite"></p><div id="c-corr"></div></div>
+    <div class="row center" style="margin:8px 0;position:relative"><button class="btn main" id="c-suiv" hidden>Mission suivante ▶</button></div>
+    <div class="pave" id="c-pave"></div>
+    <div class="voile" id="c-voile" hidden><div>
+      <h2>Toutes les missions sont faites&nbsp;!</h2>
+      <div class="etoiles" id="cv-etoiles"></div>
+      <p class="aide" id="cv-txt" style="margin:0"></p>
+      <button class="btn main" id="c-rejouer">Rejouer</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= 4. AU TABLEAU ================= -->
+<section class="pane" data-pane="tableau" hidden>
+  <p class="but">Toute la classe. Le professeur affiche un problème&nbsp;; chacun écrit dans son cahier <b>sa réponse et son calcul</b>. Ceux qui ont fini cherchent une 2e méthode pour vérifier.</p>
+  <div class="usine" style="padding:14px 14px 18px">
+    <div class="hud"><span id="a-num">Problème 1 / 12</span><span id="a-tag"></span></div>
+    <div class="boite" style="margin-top:12px;padding:16px"><p class="enonce" id="a-enonce"></p></div>
+    <div class="reponse" id="a-rep" style="margin-top:12px" hidden></div>
+  </div>
+  <div class="row center">
+    <button class="btn" id="a-prec">◀ Précédent</button>
+    <button class="btn main" id="a-voir">Afficher la réponse</button>
+    <button class="btn" id="a-suiv">Suivant ▶</button>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function store(k,v){try{if(v===undefined){var x=localStorage.getItem("ml6eProp-"+k);return x==null?null:JSON.parse(x);}localStorage.setItem("ml6eProp-"+k,JSON.stringify(v));}catch(e){return null;}}
+function r6(x){return Math.round(x*1e6)/1e6;}
+/* écriture française d'un nombre (au plus 2 décimales, sinon « ≈ ») */
+function fr(x){var a=Math.round(x*100)/100;var s=String(a).replace(".",",");var p=s.split(",");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return p.join(",");}
+function approx(x){return Math.abs(Math.round(x*100)/100-x)>1e-9?"≈ "+fr(x):"= "+fr(x);}
+function euro(x,u){return (u==="€"&&Math.abs(x-Math.round(x))>1e-9)?fr(x).replace(/,(\d)$/,function(m,d){return ","+d+"0";}):fr(x);}
+
+/* ---------- tableau de proportionnalité (HTML) ----------
+   g : [ligne du haut, ligne du bas] ; cols : [[haut, bas], …] (null = case effacée)
+   o : {src:[indices surlignés], hole:true, rep:valeur à afficher dans la case, ok:true, fl:[{de,a,txt}]} */
+function tableau(g,cols,o){
+  o=o||{};var n=cols.length,h='';
+  var style='grid-template-columns:auto repeat('+n+',minmax(2.6em,auto))';
+  var fl=o.fl||[];
+  if(fl.length){h+='<div></div>';h+=fleches(fl,n,"h");}
+  [0,1].forEach(function(l){
+    h+='<div class="c g">'+g[l]+'</div>';
+    cols.forEach(function(c,i){
+      var v=c[l],cl="c";
+      if((o.src||[]).indexOf(i)!==-1)cl+=" src";
+      if(v===null){cl+=" hole"+(o.ok?" ok":"");h+='<div class="'+cl+'">'+(o.rep!=null?o.rep:"?")+'</div>';}
+      else h+='<div class="'+cl+'">'+fr(v)+'</div>';
+    });
+  });
+  if(fl.length){h+='<div></div>';h+=fleches(fl,n,"b");}
+  return '<div class="tp" style="'+style+'">'+h+'</div>';
+}
+/* une ligne de flèches : occupe toute la largeur des colonnes, chaque flèche va du centre d'une colonne au centre d'une autre */
+function fleches(fl,n,pos){
+  var f=fl[0],a=Math.min(f.de,f.a),b=Math.max(f.de,f.a),span=b-a+1,m=(50/span)+"%";
+  var dir=f.a>f.de?"vd":"vg";
+  var cell='<div class="ar" style="grid-column:'+(a+2)+' / '+(b+3)+'"><div class="fl '+pos+' '+dir+'" style="left:'+m+';right:'+m+'"><span>'+(pos==="h"?f.txt:(f.txtb||f.txt))+'</span></div></div>';
+  var avant=a>0?'<div style="grid-column:2 / '+(a+2)+'"></div>':'';
+  var apres=b<n-1?'<div style="grid-column:'+(b+3)+' / '+(n+2)+'"></div>':'';
+  return avant+cell+apres;
+}
+
+/* ---------- pavé numérique commun ---------- */
+var PAVE=["7","8","9","⌫","4","5","6",",","1","2","3","0","Valider"];
+function pave(id){$(id).innerHTML=PAVE.map(function(k){return '<button type="button" data-k="'+k+'"'+(k==="Valider"?' class="val"':k==="⌫"?' aria-label="effacer"':k===","?' aria-label="virgule"':"")+'>'+k+'</button>';}).join("");}
+function saisir(buf,k){if(k==="⌫")return buf.slice(0,-1);if(k===","){if(buf.indexOf(",")!==-1)return buf;return (buf||"0")+",";}if(buf.length>=9)return buf;if(buf==="0")return k;return buf+k;}
+function lire(buf){if(!buf||buf===",")return null;var v=parseFloat(buf.replace(",","."));return isNaN(v)?null:v;}
+function egal(a,b){return Math.abs(a-b)<1e-6;}
+
+/* =========================================================
+   1. LE TAPIS ROULANT
+   ========================================================= */
+var GRAND=[["Sucettes","Prix (€)"],["Boîtes","Bonbons"],["Sachets","Masse (g)"],["Fraises (kg)","Confiture (kg)"],["Minutes","Caramels"],["Paquets","Prix (€)"],["Sucre (kg)","Bonbons"],["Machines","Sachets"]];
+var T={on:false,score:0,t:90,timer:null,card:null,errs:[],niv:store("t-niv")||"f",lock:false};
+function hauts(nb,pool){return shuffle(pool).slice(0,nb).sort(function(a,b){return a-b;});}
+function carteTapis(){
+  var e=T.niv==="e",nb=e?4:3,k,top,bot,prop=Math.random()<.5,why,g=pick(GRAND),kind="";
+  if(e){k=pick([1.5,2.5,0.5,3.5,4.5]);top=hauts(nb,[2,4,6,8,10,12,14,16]);}
+  else{k=rnd(2,9);top=hauts(nb,[1,2,3,4,5,6,7,8,9,10]);}
+  bot=top.map(function(x){return r6(x*k);});
+  if(!prop){
+    kind=pick(e?["der","mil","add","frais","frais"]:["der","der","mil","add"]);
+    if(kind==="der"||kind==="mil"){
+      var i=kind==="der"?nb-1:rnd(1,nb-2),d=e?pick([0.5,1,-1,-0.5]):pick([1,2,-1,-2]);
+      if(bot[i]+d<=0)d=Math.abs(d);bot[i]=r6(bot[i]+d);
+    }else if(kind==="add"){var c=e?pick([1.5,2.5,3,4]):rnd(2,9);bot=top.map(function(x){return r6(x+c);});}
+    else{var f=pick([1,2,3]);bot=top.map(function(x){return r6(x*k+f);});}
+  }
+  var ratios=top.map(function(x,i){return bot[i]/x;});
+  var lignes=top.map(function(x,i){return fr(bot[i])+" ÷ "+fr(x)+" "+approx(ratios[i]);}).join(" ; ");
+  if(prop)why="Toujours le même nombre&nbsp;: "+lignes+". On multiplie toujours par "+fr(k)+".";
+  else if(kind==="add")why="On <b>ajoute</b> toujours le même nombre, on ne multiplie pas&nbsp;: "+lignes+".";
+  else why="Pas toujours le même nombre&nbsp;: "+lignes+".";
+  return {g:g,cols:top.map(function(x,i){return [x,bot[i]];}),prop:prop,why:why};
+}
+function setTNiv(v){T.niv=v;store("t-niv",v);Array.prototype.forEach.call($("t-niv").children,function(b){b.setAttribute("aria-pressed",b.dataset.v===v);});resetT();}
+$("t-niv").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b)setTNiv(b.dataset.v);});
+function recT(){var r=store("rec-"+T.niv)||0;$("t-rec").textContent=r?"record : "+r:"";}
+function scoreT(){$("t-score").textContent=T.score+" étiquette"+(T.score>1?"s":"");}
+function resetT(){clearInterval(T.timer);T.on=false;T.score=0;T.t=90;T.errs=[];scoreT();recT();$("t-temps").textContent="90 s";$("t-jauge").style.width="100%";
+  $("t-carte").hidden=true;$("t-oui").disabled=$("t-non").disabled=true;$("t-tapis").classList.remove("roule");$("t-retour").textContent="";$("t-retour").className="retour";
+  $("tv-titre").innerHTML="Prêt à trier&nbsp;?";$("tv-corps").innerHTML='<p class="aide" style="margin:0">Pour chaque tableau, calcule <span class="num">bas ÷ haut</span> dans les colonnes. Toujours le même nombre&nbsp;? Caisse verte. Sinon, caisse rouge.</p>';$("t-go").textContent="Lancer le tapis · 90 s";$("t-voile").hidden=false;}
+function nouvelleCarte(){
+  T.card=carteTapis();var c=$("t-carte");c.className="carte-t";c.innerHTML=tableau(T.card.g,T.card.cols);c.hidden=false;
+  void c.offsetWidth;c.classList.add("entre");$("t-tapis").classList.add("roule");
+  setTimeout(function(){$("t-tapis").classList.remove("roule");},450);
+  T.lock=false;$("t-oui").disabled=$("t-non").disabled=false;
+}
+function goT(){T.on=true;T.score=0;T.t=90;T.errs=[];scoreT();$("t-voile").hidden=true;$("t-retour").textContent="";nouvelleCarte();
+  var t0=Date.now(),bonus=0;T.timer=setInterval(function(){
+    T.t=Math.max(0,90-(Date.now()-t0)/1000-T.pen);$("t-temps").textContent=Math.ceil(T.t)+" s";$("t-jauge").style.width=(T.t/90*100)+"%";
+    if(T.t<=0)finT();},100);T.pen=0;}
+function plusT(txt,cl){var p=document.createElement("div");p.className="plus "+cl;p.textContent=txt;$("t-plus").appendChild(p);setTimeout(function(){p.remove();},800);}
+function repondreT(p){
+  if(!T.on||T.lock)return;T.lock=true;$("t-oui").disabled=$("t-non").disabled=true;
+  var c=$("t-carte"),bon=(p===T.card.prop);
+  if(bon){T.score++;scoreT();plusT("+1","ok");$("t-retour").className="retour ok";$("t-retour").innerHTML="Bien rangé&nbsp;! "+T.card.why;
+    c.classList.add(p?"va-g":"va-d");setTimeout(function(){if(T.on)nouvelleCarte();},420);}
+  else{T.pen+=5;plusT("−5 s","ko");T.errs.push(T.card);$("t-retour").className="retour ko";$("t-retour").innerHTML=(T.card.prop?"C'était proportionnel. ":"Ce n'était pas proportionnel. ")+T.card.why;
+    c.classList.remove("entre");c.classList.add("secoue");setTimeout(function(){c.classList.remove("secoue");c.classList.add(T.card.prop?"va-g":"va-d");},700);setTimeout(function(){if(T.on)nouvelleCarte();},1150);}
+}
+function finT(){clearInterval(T.timer);T.on=false;$("t-oui").disabled=$("t-non").disabled=true;$("t-tapis").classList.remove("roule");
+  var r=store("rec-"+T.niv)||0,nouveau=T.score>r;if(nouveau)store("rec-"+T.niv,T.score);recT();
+  $("tv-titre").textContent=nouveau&&T.score>0?"Nouveau record !":"Fin du tapis !";
+  var h='<div class="big">'+T.score+' étiquette'+(T.score>1?"s":"")+'</div>';
+  if(T.errs.length){h+='<p style="margin:4px 0 0;font-weight:700">Tes erreurs, pour comprendre&nbsp;:</p><ul class="erreurs">'+T.errs.slice(0,4).map(function(c){return '<li>'+c.g[0]+' → '+c.g[1]+'&nbsp;: '+(c.prop?"<b>proportionnel</b>. ":"<b>pas proportionnel</b>. ")+c.why+'</li>';}).join("")+'</ul>';}
+  else h+='<p class="aide" style="margin:0">Aucune erreur&nbsp;: bravo&nbsp;!</p>';
+  $("tv-corps").innerHTML=h;$("t-go").textContent="Rejouer · 90 s";$("t-voile").hidden=false;}
+$("t-go").addEventListener("click",goT);
+$("t-oui").addEventListener("click",function(){repondreT(true);});
+$("t-non").addEventListener("click",function(){repondreT(false);});
+
+/* =========================================================
+   2. LES RECETTES
+   types : coef (nombre magique, ? en bas), haut (? en haut : on divise), fx (flèche ×), fd (flèche ÷),
+           add (somme de deux colonnes), un (retour à l'unité), dec (nombre magique à virgule)
+   ========================================================= */
+var REC={
+  coef:[
+    {t:"Les sucettes à la fraise",p:"Le sucre dépend du nombre de sucettes.",g:["Nombre de sucettes","Sucre (g)"],c:[[2,10],[3,15],[7,null]],u:"g",r:35},
+    {t:"Les boîtes de bonbons",p:"Toutes les boîtes contiennent autant de bonbons.",g:["Nombre de boîtes","Nombre de bonbons"],c:[[3,18],[5,30],[8,null]],u:"bonbons",r:48},
+    {t:"Les guimauves",p:"Tous les paquets ont le même nombre de guimauves.",g:["Nombre de paquets","Nombre de guimauves"],c:[[4,28],[6,42],[9,null]],u:"guimauves",r:63},
+    {t:"Les berlingots",p:"Chaque sachet coûte le même prix.",g:["Nombre de sachets","Prix (€)"],c:[[2,8],[5,20],[7,null]],u:"€",r:28}],
+  haut:[
+    {t:"Les chocolats de Noël",p:"Toutes les boîtes contiennent autant de chocolats. Combien de boîtes pour 56 chocolats&nbsp;?",g:["Nombre de boîtes","Nombre de chocolats"],c:[[2,14],[5,35],[null,56]],u:"boîtes",r:8},
+    {t:"Les caramels",p:"La machine fabrique toujours autant de caramels par minute. Combien de minutes pour 72 caramels&nbsp;?",g:["Durée (min)","Nombre de caramels"],c:[[3,24],[5,40],[null,72]],u:"min",r:9},
+    {t:"Les nougats",p:"Les nougats sont vendus au même prix. Combien de nougats pour 81 €&nbsp;?",g:["Nombre de nougats","Prix (€)"],c:[[4,36],[6,54],[null,81]],u:"nougats",r:9}],
+  fx:[
+    {t:"Le sirop des sucettes",p:"Pour 3 sucettes, il faut 100 mL de sirop. Et pour 9 sucettes&nbsp;?",g:["Nombre de sucettes","Sirop (mL)"],c:[[3,100],[9,null]],u:"mL",r:300},
+    {t:"Les cookies géants",p:"Pour 6 cookies, il faut 250 g de chocolat. Et pour 18 cookies&nbsp;?",g:["Nombre de cookies","Chocolat (g)"],c:[[6,250],[18,null]],u:"g",r:750},
+    {t:"La pâte de fruits",p:"Avec 7 kg de fruits, on fait 200 carrés de pâte de fruits. Et avec 21 kg&nbsp;?",g:["Fruits (kg)","Nombre de carrés"],c:[[7,200],[21,null]],u:"carrés",r:600}],
+  fd:[
+    {t:"Les sucres d'orge",p:"Pour 9 sucres d'orge, il faut 300 g de sucre. Et pour 3&nbsp;?",g:["Nombre de sucres d'orge","Sucre (g)"],c:[[9,300],[3,null]],u:"g",r:100},
+    {t:"Le chocolat fondu",p:"Pour 14 tartelettes, il faut 500 g de chocolat. Et pour 7&nbsp;?",g:["Nombre de tartelettes","Chocolat (g)"],c:[[14,500],[7,null]],u:"g",r:250},
+    {t:"Le caramel",p:"Pour 6 pommes d'amour, il faut 250 g de caramel. Et pour 3&nbsp;?",g:["Nombre de pommes","Caramel (g)"],c:[[6,250],[3,null]],u:"g",r:125}],
+  add:[
+    {t:"Les cookies (suite)",p:"Monsieur Caramel connaît déjà deux colonnes. Combien de sucre pour 9 cookies&nbsp;?",g:["Nombre de cookies","Sucre (g)"],c:[[6,250],[3,125],[9,null]],u:"g",r:375},
+    {t:"Les guimauves roses",p:"Combien de colorant pour 9 plaques de guimauves&nbsp;?",g:["Nombre de plaques","Colorant (mL)"],c:[[6,100],[3,50],[9,null]],u:"mL",r:150},
+    {t:"Le sirop de menthe",p:"Combien de sirop pour 12 bouteilles&nbsp;?",g:["Nombre de bouteilles","Sirop (mL)"],c:[[3,200],[9,600],[12,null]],u:"mL",r:800}],
+  un:[
+    {t:"Les caramels au kilo",p:"5 kg de caramels coûtent 7 €. Combien coûtent 13 kg&nbsp;?",g:["Masse (kg)","Prix (€)"],c:[[5,7],[13,null]],u:"€",r:18.2},
+    {t:"Les sachets surprise",p:"4 sachets coûtent 6 €. Combien coûtent 7 sachets&nbsp;?",g:["Nombre de sachets","Prix (€)"],c:[[4,6],[7,null]],u:"€",r:10.5},
+    {t:"Les bonbons acidulés",p:"5 kg de bonbons coûtent 4 €. Combien coûtent 11 kg&nbsp;?",g:["Masse (kg)","Prix (€)"],c:[[5,4],[11,null]],u:"€",r:8.8},
+    {t:"Les sucettes géantes",p:"8 sucettes coûtent 6 €. Combien coûtent 13 sucettes&nbsp;?",g:["Nombre de sucettes","Prix (€)"],c:[[8,6],[13,null]],u:"€",r:9.75}],
+  dec:[
+    {t:"Les dragées",p:"Chaque sachet coûte le même prix. Combien coûtent 7 sachets&nbsp;?",g:["Nombre de sachets","Prix (€)"],c:[[2,5],[4,10],[7,null]],u:"€",r:17.5},
+    {t:"Les rubans de réglisse",p:"Chaque ruban mesure la même longueur. Combien de rubans pour 21 m&nbsp;?",g:["Nombre de rubans","Longueur (m)"],c:[[4,6],[10,15],[null,21]],u:"rubans",r:14},
+    {t:"Les pralines",p:"Les pralines sont vendues au même prix le kilo. Combien coûtent 5 kg&nbsp;?",g:["Masse (kg)","Prix (€)"],c:[[2,9],[4,18],[5,null]],u:"€",r:22.5}]
+};
+var INDICE={
+  coef:"Cherche le nombre magique dans une colonne pleine&nbsp;: <b>bas ÷ haut</b>. Puis multiplie.",
+  haut:"Le ? est <b>en haut</b>&nbsp;: on fait le chemin à l'envers, on <b>divise</b> par le nombre magique.",
+  fx:"Le nombre magique ne tombe pas juste. Compare les nombres <b>du haut</b>&nbsp;: par combien multiplie-t-on&nbsp;?",
+  fd:"Le nombre magique ne tombe pas juste. Compare les nombres <b>du haut</b>&nbsp;: par combien divise-t-on&nbsp;?",
+  add:"Regarde le nombre du haut&nbsp;: est-ce la <b>somme</b> de deux autres colonnes&nbsp;?",
+  un:"Aucune flèche simple ne marche. Cherche d'abord le prix pour <b>1</b>&nbsp;: divise.",
+  dec:"Le nombre magique est un <b>nombre à virgule</b>&nbsp;: bas ÷ haut dans une colonne pleine."
+};
+var ORDRE1=["coef","haut","fx","fd","add","un","dec","un"],ORDRE2=["coef","coef","fx","fx","add","add","un","un"];
+/* correction : le chemin, et les flèches à dessiner */
+function corrRecette(q){
+  var c=q.c,hole=-1,enHaut=false;c.forEach(function(x,i){if(x[0]===null){hole=i;enHaut=true;}if(x[1]===null)hole=i;});
+  var a=c[0][0],b=c[0][1],u=q.u==="€"?" €":" "+q.u,R=euro(q.r,q.u)+u,o={src:[0],fl:null},txt;
+  if(q.type==="add"){
+    var i1=0,i2=1;o.src=[0,1];
+    txt='<span class="num">'+fr(c[i1][0])+' + '+fr(c[i2][0])+' = '+fr(c[hole][0])+'</span>, donc j\'additionne les mêmes colonnes en bas&nbsp;: <span class="num">'+fr(c[i1][1])+' + '+fr(c[i2][1])+' = '+fr(q.r)+'</span>. Réponse&nbsp;: <b>'+R+'</b>.';
+  }else if(q.type==="fx"||q.type==="fd"){
+    var x=c[hole][0],m=q.type==="fx"?x/a:a/x,s=q.type==="fx"?"× ":"÷ ";
+    o.fl=[{de:0,a:hole,txt:s+fr(m)}];
+    txt='Le nombre magique ne tombe pas juste (<span class="num">'+fr(b)+' ÷ '+fr(a)+' = '+fr(Math.floor(b/a*100)/100)+'…</span>). Mais <span class="num">'+fr(x)+' = '+fr(a)+' '+s+fr(m)+'</span>, donc en bas aussi&nbsp;: <span class="num">'+fr(b)+' '+s+fr(m)+' = '+fr(q.r)+'</span>. Réponse&nbsp;: <b>'+R+'</b>.';
+  }else if(q.type==="un"){
+    var p1=b/a,x2=c[hole][0],e=q.u==="€"?" €":"";
+    txt='Pour <b>1</b>&nbsp;: <span class="num">'+fr(b)+e+' ÷ '+fr(a)+' = '+euro(p1,q.u)+e+'</span>. Pour '+fr(x2)+'&nbsp;: <span class="num">'+euro(p1,q.u)+e+' × '+fr(x2)+' = '+euro(q.r,q.u)+e+'</span>. Réponse&nbsp;: <b>'+R+'</b>.<br><span class="aide">La valeur pour 1, c\'est aussi le nombre magique.</span>';
+  }else{
+    var k=b/a;
+    if(enHaut)txt='Le nombre magique&nbsp;: <span class="num">'+fr(b)+' ÷ '+fr(a)+' = '+fr(k)+'</span>. Le ? est en haut, je divise&nbsp;: <span class="num">'+fr(c[hole][1])+' ÷ '+fr(k)+' = '+fr(q.r)+'</span>. Réponse&nbsp;: <b>'+R+'</b>.';
+    else txt='Le nombre magique&nbsp;: <span class="num">'+fr(b)+' ÷ '+fr(a)+' = '+fr(k)+'</span>. Je multiplie&nbsp;: <span class="num">'+fr(c[hole][0])+' × '+fr(k)+' = '+fr(q.r)+'</span>. Réponse&nbsp;: <b>'+R+'</b>.';
+  }
+  return {txt:txt,o:o};
+}
+var R={mode:store("r-mode")||"1",list:[],i:0,pts:[0,0],essais:0,buf:"",fini:false,attente:false};
+function setRMode(v){R.mode=v;store("r-mode",v);Array.prototype.forEach.call($("r-mode").children,function(b){b.setAttribute("aria-pressed",b.dataset.v===v);});resetR();}
+$("r-mode").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b)setRMode(b.dataset.v);});
+function resetR(){
+  var ordre=R.mode==="2"?ORDRE2:ORDRE1,deja={};
+  R.list=ordre.map(function(t){var pool=REC[t].filter(function(q){return !deja[q.t];});var q=pick(pool.length?pool:REC[t]);deja[q.t]=1;var o=JSON.parse(JSON.stringify(q));o.type=t;return o;});
+  R.i=0;R.pts=[0,0];$("r-voile").hidden=true;poserR();}
+function joueur(){return R.mode==="2"?R.i%2:0;}
+function bocal(n,nom,cl){
+  var h='<svg viewBox="0 0 78 92" aria-hidden="true"><rect x="22" y="2" width="34" height="10" rx="3" fill="#ff8fb8" stroke="#1b2a5e" stroke-width="2.5"/><path d="M18 14h42v6q10 4 10 16v44q0 9-9 9H17q-9 0-9-9V36q0-12 10-16z" fill="#ffffff" fill-opacity=".85" stroke="#1b2a5e" stroke-width="2.5"/>';
+  var cols=["#ff8fb8","#5fd3b5","#ffc61a","#9b7bff"];
+  for(var i=0;i<Math.min(n,16);i++){var r=Math.floor(i/4),c=i%4;h+='<circle cx="'+(19+c*13.5+(r%2)*4)+'" cy="'+(78-r*12)+'" r="6" fill="'+cols[(i*3+r)%4]+'" stroke="#1b2a5e" stroke-width="1.2"/>';}
+  return '<div class="bocal '+(cl||"")+'">'+h+'</svg><span>'+nom+'</span></div>';
+}
+function majR(){
+  var max=R.mode==="2"?8:16;
+  $("r-num").textContent="Recette "+Math.min(R.i+1,R.list.length)+" / "+R.list.length;
+  if(R.mode==="2"){
+    $("r-duo").innerHTML='<span class="joueur j1'+(joueur()===0&&!R.fini?" tour":"")+'">Joueur 1 · <b>'+R.pts[0]+'</b></span><span class="joueur j2'+(joueur()===1&&!R.fini?" tour":"")+'">Joueur 2 · <b>'+R.pts[1]+'</b></span>';
+    $("r-pts").textContent="";$("r-bocaux").innerHTML=bocal(R.pts[0],"Joueur 1")+bocal(R.pts[1],"Joueur 2");
+  }else{$("r-duo").innerHTML="";$("r-pts").textContent=R.pts[0]+" bonbon"+(R.pts[0]>1?"s":"")+" / "+max;$("r-bocaux").innerHTML=bocal(R.pts[0],"Mon bocal");}
+}
+function poserR(){
+  try{document.activeElement.blur();}catch(e){}
+  R.fini=false;R.attente=false;R.essais=0;R.buf="";var q=R.list[R.i];
+  $("r-ticket").innerHTML='<h3>'+q.t+'</h3><p>'+q.p+'</p>'+tableau(q.g,q.c,{src:[]});
+  $("r-ecran").innerHTML="&nbsp;";$("r-ecran").className="ecran";$("r-unite").textContent=q.u;
+  $("r-retour").className="retour";$("r-retour").innerHTML=(R.mode==="2"?"<b>Joueur "+(joueur()+1)+"</b>, à toi&nbsp;! ":"")+"Écris le nombre caché.";
+  $("r-corr").innerHTML="";$("r-suiv").hidden=true;setPave("r-pave",true);majR();
+}
+function setPave(id,on){Array.prototype.forEach.call($(id).children,function(b){b.disabled=!on;});}
+function montrerR(bon){
+  var q=R.list[R.i],k=corrRecette(q);R.attente=true;setPave("r-pave",false);
+  var o=k.o;o.rep=euro(q.r,q.u);o.ok=bon;
+  $("r-ticket").innerHTML='<h3>'+q.t+'</h3><p>'+q.p+'</p>'+tableau(q.g,q.c,o);
+  $("r-corr").innerHTML='<p class="corr">'+k.txt+'</p>';
+  $("r-suiv").textContent=R.i<R.list.length-1?"Recette suivante ▶":"Voir le résultat ▶";$("r-suiv").hidden=false;$("r-suiv").focus();majR();
+}
+function validerR(){
+  if(R.attente)return;var v=lire(R.buf);if(v===null)return;var q=R.list[R.i];
+  if(egal(v,q.r)){var g=R.essais===0?2:1;R.pts[joueur()]+=g;$("r-ecran").className="ecran ok";$("r-retour").className="retour ok";$("r-retour").innerHTML=(R.essais===0?"Parfait, du premier coup&nbsp;! +2 bonbons.":"Bien rattrapé&nbsp;! +1 bonbon.");montrerR(true);}
+  else{R.essais++;$("r-ecran").className="ecran ko";
+    if(R.essais===1){$("r-retour").className="retour ko";$("r-retour").innerHTML="Pas tout à fait. Indice&nbsp;: "+INDICE[q.type];R.buf="";setTimeout(function(){if(!R.attente){$("r-ecran").innerHTML="&nbsp;";$("r-ecran").className="ecran";}},700);}
+    else{$("r-retour").className="retour ko";$("r-retour").innerHTML="Ce n'est pas ça. Regarde le chemin&nbsp;:";montrerR(false);}
+  }
+}
+function toucheR(k){if(R.attente||R.fini)return;if(k==="Valider")return validerR();R.buf=saisir(R.buf,k);$("r-ecran").className="ecran";$("r-ecran").innerHTML=R.buf||"&nbsp;";}
+pave("r-pave");
+$("r-pave").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)toucheR(b.dataset.k);});
+$("r-suiv").addEventListener("click",function(){
+  if(R.i<R.list.length-1){R.i++;poserR();return;}
+  R.fini=true;majR();
+  if(R.mode==="2"){var a=R.pts[0],b=R.pts[1];$("rv-titre").textContent=a===b?"Égalité parfaite !":"Victoire du joueur "+(a>b?1:2)+" !";$("rv-big").textContent=a+" – "+b;$("rv-txt").textContent="Chacun a fait 4 recettes. Revanche ?";}
+  else{var s=R.pts[0],rec=store("r-rec")||0;if(s>rec)store("r-rec",s);$("rv-titre").textContent=s===16?"Bocal plein !":"Toutes les recettes sont prêtes !";$("rv-big").textContent=s+" / 16";$("rv-txt").textContent=(s>rec&&rec?"Nouveau record ! ":"")+"Record : "+Math.max(s,rec)+" bonbons.";}
+  $("r-voile").hidden=false;});
+$("r-new").addEventListener("click",resetR);
+$("r-rejouer").addEventListener("click",resetR);
+
+/* =========================================================
+   3. LA CARTE DE L'ÎLE — 1 cm de carte = 40 unités du dessin
+   Les lieux sont placés pour que les distances tombent sur des demi-centimètres.
+   ========================================================= */
+var U=40;
+var L={
+  F:{n:"la Fabrique",x:6,y:4.5,lx:0,ly:44},
+  S:{n:"le Lac de sirop",x:2,y:4.5,lx:0,ly:44},
+  V:{n:"le Volcan de chocolat",x:6,y:1,lx:0,ly:-30},
+  P:{n:"le Phare",x:2,y:1.5,lx:-4,ly:-22},
+  T:{n:"le Port",x:10.5,y:4.5,lx:0,ly:34},
+  O:{n:"la Forêt de sucettes",x:5,y:8.5,lx:0,ly:-28},
+  G:{n:"la Grotte",x:10.5,y:8.5,lx:-56,ly:-16}
+};
+var PAIRES=[["F","S"],["F","V"],["F","P"],["S","P"],["F","T"],["S","O"],["T","G"],["O","G"]];
+var OUVRAGES=["un pont de guimauve","un téléphérique","un toboggan géant","une route de réglisse","un tunnel de caramel","une tyrolienne"];
+function dist(a,b){var A=L[a],B=L[b];return r6(Math.sqrt(Math.pow(A.x-B.x,2)+Math.pow(A.y-B.y,2)));}
+function nomL(k){return L[k].n;}
+function deL(k){var n=L[k].n;return n.indexOf("le ")===0?"du "+n.slice(3):"de "+n;}
+function aL(k){var n=L[k].n;return n.indexOf("le ")===0?"au "+n.slice(3):"à "+n;}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+var C={niv:store("c-niv")||"200000",qs:[],i:0,score:0,essais:0,buf:"",attente:false};
+function parCm(){return C.niv==="200000"?{v:2,u:"km",txt:"200 000 cm = 2 km"}:{v:500,u:"m",txt:"50 000 cm = 500 m"};}
+function dessinIle(regles,seg,cache){
+  var s='<svg viewBox="-12 -16 506 396" role="img" aria-label="Carte de l\'île de Monsieur Caramel">';
+  s+='<rect x="-20" y="-20" width="520" height="400" fill="#a9def5"/>';
+  s+='<g stroke="#fff" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"><path d="M-10 20q8-6 16 0t16 0"/><path d="M440 -6q8-6 16 0t16 0"/><path d="M-12 300q8-6 16 0t16 0"/><path d="M470 220q8-6 16 0t16 0"/><path d="M60 372q8-6 16 0t16 0"/></g>';
+  s+='<path d="M30 60C40 10 150 0 240 15C330-5 450 10 470 70C500 140 470 200 485 260C495 340 440 378 330 368C250 360 180 392 100 368C20 345-5 280 10 200C20 140 15 100 30 60Z" fill="#fff1c9" stroke="#e8c87f" stroke-width="10" stroke-linejoin="round"/>';
+  s+='<path d="M30 60C40 10 150 0 240 15C330-5 450 10 470 70C500 140 470 200 485 260C495 340 440 378 330 368C250 360 180 392 100 368C20 345-5 280 10 200C20 140 15 100 30 60Z" fill="#c9eeb0" transform="translate(240 185) scale(.9) translate(-240 -185)"/>';
+  /* lac de sirop */
+  s+='<ellipse cx="80" cy="218" rx="46" ry="26" fill="#ff8fb8" stroke="#e0628f" stroke-width="3"/><path d="M60 214q8-5 16 0t16 0" stroke="#fff" stroke-width="2.5" fill="none"/>';
+  /* volcan de chocolat */
+  s+='<path d="M206 52L232 14h16l26 38z" fill="#a8714c" stroke="#6b3f26" stroke-width="3" stroke-linejoin="round"/><path d="M232 14q8 14 4 24q10-4 12-24z" fill="#6b3f26"/>';
+  /* phare */
+  s+='<g transform="translate(-30 0)"><path d="M72 74l4-38h8l4 38z" fill="#fff" stroke="#1b2a5e" stroke-width="2.5"/><path d="M75 50h10M74 62h12" stroke="#d62839" stroke-width="6"/><circle cx="80" cy="32" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2"/></g>';
+  /* port */
+  s+='<g transform="translate(0 -44)"><path d="M470 200h22" stroke="#9c6b3c" stroke-width="6"/><path d="M432 196h30l-6 10h-18z" fill="#ff8fb8" stroke="#1b2a5e" stroke-width="2"/><path d="M446 196v-20l12 14z" fill="#fff" stroke="#1b2a5e" stroke-width="2"/></g>';
+  /* forêt de sucettes */
+  [[178,326,"#ff8fb8"],[200,348,"#5fd3b5"],[224,324,"#ffc61a"],[160,350,"#5fd3b5"]].forEach(function(t){s+='<path d="M'+t[0]+' '+(t[1]+6)+'v18" stroke="#fff" stroke-width="3"/><circle cx="'+t[0]+'" cy="'+t[1]+'" r="9" fill="'+t[2]+'" stroke="#1b2a5e" stroke-width="2"/>';});
+  /* grotte */
+  s+='<path d="M428 336q18-28 36 0z" fill="#8b95b5" stroke="#1b2a5e" stroke-width="2.5"/><path d="M440 336q6-11 12 0z" fill="#2c3553"/>';
+  /* fabrique */
+  s+='<g transform="translate(0 -24)"><rect x="222" y="168" width="40" height="28" fill="#ffe3ee" stroke="#1b2a5e" stroke-width="2.5"/><path d="M222 168l10-10 10 10 10-10 10 10" fill="#ffe3ee" stroke="#1b2a5e" stroke-width="2.5"/><rect x="248" y="140" width="8" height="22" fill="#d62839" stroke="#1b2a5e" stroke-width="2"/><circle cx="256" cy="132" r="6" fill="#fff" opacity=".9"/><circle cx="264" cy="122" r="5" fill="#fff" opacity=".8"/></g>';
+  /* rose des vents */
+  s+='<g transform="translate(-2 340)"><path d="M0-14l5 14h-10z" fill="#1b2a5e"/><text x="0" y="-18" text-anchor="middle" font-family="Work Sans" font-weight="700" font-size="13" fill="#1b2a5e">N</text></g>';
+  (regles||[]).forEach(function(p){s+=regle(p[0],p[1]);});
+  (seg||[]).forEach(function(p){var A=L[p[0]],B=L[p[1]];s+='<line x1="'+A.x*U+'" y1="'+A.y*U+'" x2="'+B.x*U+'" y2="'+B.y*U+'" stroke="#d62839" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>';});
+  Object.keys(L).forEach(function(k){var p=L[k],act=(seg||[]).some(function(q){return q.indexOf(k)!==-1;});
+    s+='<g class="lieu"><circle cx="'+p.x*U+'" cy="'+p.y*U+'" r="'+(act?7:5)+'" fill="'+(act?"#d62839":"#1b2a5e")+'" stroke="#fff" stroke-width="2.5"/>';
+    if(act)s+='<text x="'+(p.x*U+p.lx)+'" y="'+(p.y*U+p.ly)+'" text-anchor="middle">'+cap(nomL(k).replace(/^(le |la |l')/,""))+'</text>';
+    s+='</g>';});
+  return s+'</svg>';
+}
+/* une règle posée le long du segment, graduée en cm de la carte (0 au départ) */
+function regle(a,b){
+  var A=L[a],B=L[b];if(B.x<A.x||(B.x===A.x&&B.y>A.y)){var t=A;A=B;B=t;}
+  var dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)*180/Math.PI,Lg=d*U;
+  var s='<g class="rg" transform="translate('+A.x*U+' '+A.y*U+') rotate('+ang+')">';
+  s+='<rect x="-12" y="3" width="'+(Lg+24)+'" height="34" rx="4" fill="#fffbe0" fill-opacity=".96" stroke="#1b2a5e" stroke-width="2"/>';
+  for(var k=0;k<=Math.floor(d*2+1e-6)+1;k++){var x=k*U/2;if(x>Lg+9)break;var ent=k%2===0;
+    s+='<line x1="'+x+'" y1="3" x2="'+x+'" y2="'+(ent?15:10)+'" stroke="#1b2a5e" stroke-width="'+(ent?2:1.5)+'"/>';
+    if(ent)s+='<text x="'+x+'" y="27" text-anchor="middle" dominant-baseline="middle" transform="rotate('+(-ang)+' '+x+' 27)">'+(k/2)+'</text>';}
+  return s+'</g>';
+}
+function setCNiv(v){C.niv=v;store("c-niv",v);Array.prototype.forEach.call($("c-niv").children,function(b){b.setAttribute("aria-pressed",b.dataset.v===v);});resetC();}
+$("c-niv").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b)setCNiv(b.dataset.v);});
+function resetC(){
+  var p=shuffle(PAIRES),ouv=shuffle(OUVRAGES);
+  var chemins=[["P","S","F"],["F","T","G"],["S","O","G"]];
+  C.qs=[{ty:"dir",p:p[0]},{ty:"dir",p:p[1]},{ty:"inv",p:p[2],o:ouv[0]},{ty:"dir",p:p[3]},{ty:"chem",c:pick(chemins)},{ty:"inv",p:p[4],o:ouv[1]}];
+  C.i=0;C.score=0;$("c-voile").hidden=true;$("c-ech").textContent="Échelle 1/"+fr(+C.niv);poserC();}
+function poserC(){
+  try{document.activeElement.blur();}catch(e){}
+  C.essais=0;C.buf="";C.attente=false;var q=C.qs[C.i],pc=parCm();
+  $("c-num").textContent="Mission "+(C.i+1)+"/6";$("c-score").textContent=C.score+" ★";
+  var html,unite;
+  if(q.ty==="dir"){q.rep=r6(dist(q.p[0],q.p[1])*pc.v);unite=pc.u;
+    html=$("c-svg").innerHTML=dessinIle([q.p],[q.p]);
+    $("c-q").innerHTML="Quelle est la <b>vraie distance</b> à vol d'oiseau entre "+nomL(q.p[0])+" et "+nomL(q.p[1])+"&nbsp;? Réponds en "+pc.u+".";}
+  else if(q.ty==="inv"){q.rep=dist(q.p[0],q.p[1]);unite="cm";var vrai=r6(q.rep*pc.v);q.vrai=vrai;
+    $("c-svg").innerHTML=dessinIle([],[q.p]);
+    $("c-q").innerHTML="Monsieur Caramel veut construire "+q.o+" de <b>"+fr(vrai)+" "+pc.u+"</b> entre "+nomL(q.p[0])+" et "+nomL(q.p[1])+". Combien de <b>cm</b> mesurera-t-il sur la carte&nbsp;? <span class=\"aide\">(Pas de règle&nbsp;: calcule&nbsp;!)</span>";}
+  else{var c=q.c,d1=dist(c[0],c[1]),d2=dist(c[1],c[2]);q.d=[d1,d2];q.rep=r6((d1+d2)*pc.v);unite=pc.u;
+    $("c-svg").innerHTML=dessinIle([[c[0],c[1]],[c[1],c[2]]],[[c[0],c[1]],[c[1],c[2]]]);
+    $("c-q").innerHTML="Le petit train part "+deL(c[0])+", passe par "+nomL(c[1])+" et s'arrête "+aL(c[2])+". Quelle <b>vraie distance</b> parcourt-il&nbsp;? Réponds en "+pc.u+".";}
+  q.u=unite;$("c-unite").textContent=unite;$("c-ecran").innerHTML="&nbsp;";$("c-ecran").className="ecran";
+  $("c-retour").className="retour";$("c-retour").textContent="";$("c-corr").innerHTML="";$("c-suiv").hidden=true;setPave("c-pave",true);
+}
+function corrC(q){
+  var pc=parCm(),e="À l'échelle 1/"+fr(+C.niv)+", 1 cm sur la carte représente <span class=\"num\">"+pc.txt+"</span> en vrai. ";
+  if(q.ty==="dir"){var d=dist(q.p[0],q.p[1]);return e+"Sur la règle&nbsp;: <span class=\"num\">"+fr(d)+" cm</span>. Donc <span class=\"num\">"+fr(d)+" × "+fr(pc.v)+" = "+fr(q.rep)+" "+pc.u+"</span>.";}
+  if(q.ty==="inv")return e+"Du vrai vers la carte, je divise&nbsp;: <span class=\"num\">"+fr(q.vrai)+" ÷ "+fr(pc.v)+" = "+fr(q.rep)+" cm</span>. La règle le confirme&nbsp;!";
+  return e+"Sur les règles&nbsp;: <span class=\"num\">"+fr(q.d[0])+" + "+fr(q.d[1])+" = "+fr(q.d[0]+q.d[1])+" cm</span>, donc <span class=\"num\">"+fr(q.d[0]+q.d[1])+" × "+fr(pc.v)+" = "+fr(q.rep)+" "+pc.u+"</span>.";
+}
+function indiceC(q){
+  var pc=parCm();
+  if(q.ty==="inv")return "Indice&nbsp;: 1 cm sur la carte représente "+fr(pc.v)+" "+pc.u+" en vrai. Combien de fois "+fr(pc.v)+" "+pc.u+" dans "+fr(q.vrai)+" "+pc.u+"&nbsp;?";
+  return "Indice&nbsp;: lis bien la règle (une petite graduation = 0,5 cm). Puis 1 cm sur la carte représente "+fr(pc.v)+" "+pc.u+" en vrai.";
+}
+function montrerC(bon){
+  var q=C.qs[C.i];C.attente=true;setPave("c-pave",false);
+  if(q.ty==="inv")$("c-svg").innerHTML=dessinIle([q.p],[q.p]);
+  $("c-corr").innerHTML='<p class="corr">'+corrC(q)+'</p>';$("c-score").textContent=C.score+" ★";
+  $("c-suiv").textContent=C.i<5?"Mission suivante ▶":"Voir le résultat ▶";$("c-suiv").hidden=false;$("c-suiv").focus();
+}
+function validerC(){
+  if(C.attente)return;var v=lire(C.buf);if(v===null)return;var q=C.qs[C.i];
+  if(egal(v,q.rep)){if(C.essais===0)C.score++;$("c-ecran").className="ecran ok";$("c-retour").className="retour ok";$("c-retour").innerHTML=C.essais===0?"Bravo, une étoile&nbsp;!":"Juste, cette fois&nbsp;!";montrerC(true);}
+  else{C.essais++;$("c-ecran").className="ecran ko";$("c-retour").className="retour ko";
+    if(C.essais===1){$("c-retour").innerHTML="Pas tout à fait. "+indiceC(q);C.buf="";setTimeout(function(){if(!C.attente){$("c-ecran").innerHTML="&nbsp;";$("c-ecran").className="ecran";}},700);}
+    else{$("c-retour").innerHTML="Ce n'est pas ça. Voici le calcul&nbsp;:";montrerC(false);}}
+}
+function toucheC(k){if(C.attente)return;if(k==="Valider")return validerC();C.buf=saisir(C.buf,k);$("c-ecran").className="ecran";$("c-ecran").innerHTML=C.buf||"&nbsp;";}
+function etoile(on){return '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.9 8.3 9 1-6.7 6.2 1.8 8.9L15 22l-8 4.4 1.8-8.9L2.1 11.3l9-1z" fill="'+(on?"#ffc61a":"#fff")+'" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/></svg>';}
+pave("c-pave");
+$("c-pave").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)toucheC(b.dataset.k);});
+$("c-suiv").addEventListener("click",function(){
+  if(C.i<5){C.i++;poserC();return;}
+  var h="";for(var i=0;i<6;i++)h+=etoile(i<C.score);$("cv-etoiles").innerHTML=h;
+  $("cv-txt").textContent=C.score===6?"Six étoiles : tu maîtrises l'échelle !":C.score+" étoile"+(C.score>1?"s":"")+" sur 6 (une étoile par réponse juste du premier coup). Essaie aussi l'autre échelle !";
+  $("c-voile").hidden=false;});
+$("c-new").addEventListener("click",resetC);
+$("c-rejouer").addEventListener("click",resetC);
+
+/* =========================================================
+   4. AU TABLEAU
+   ========================================================= */
+var N=function(s){return '<span class="num">'+s+'</span>';};
+var PB=[
+  {tag:"Proportionnel ?",e:"Monsieur Caramel vend ses sucettes "+N("0,50 €")+" pièce. Le prix est-il proportionnel au nombre de sucettes&nbsp;?",r:"Oui",m:["Chaque sucette coûte le même prix&nbsp;: on multiplie toujours le nombre de sucettes par "+N("0,5")+"."]},
+  {tag:"Proportionnel ?",e:"Une boîte de bonbons coûte "+N("3 €")+". Le lot de "+N("10")+" boîtes est en promotion à "+N("24 €")+". Le prix est-il proportionnel au nombre de boîtes&nbsp;?",r:"Non",m:["Bas ÷ haut&nbsp;: "+N("3 ÷ 1 = 3")+" mais "+N("24 ÷ 10 = 2,4")+". Ce n'est pas toujours le même nombre.","Autre façon&nbsp;: 10 boîtes à 3 € coûteraient "+N("30 €")+", pas 24 €."]},
+  {tag:"Nombre magique",e:N("3")+" sachets de bonbons pèsent "+N("450 g")+". Combien pèsent "+N("7")+" sachets&nbsp;?",r:"1 050 g",m:["Le nombre magique&nbsp;: "+N("450 ÷ 3 = 150")+" (un sachet pèse 150 g), puis "+N("7 × 150 = 1 050 g")+".","Vérification avec les flèches&nbsp;: 7 = 3 + 3 + 1, donc "+N("450 + 450 + 150 = 1 050 g")+"."]},
+  {tag:"Les flèches",e:"Pour "+N("8")+" sucettes, il faut "+N("200 g")+" de sucre. Combien pour "+N("12")+" sucettes&nbsp;?",r:"300 g",m:["Flèches&nbsp;: 4 = 8 ÷ 2, donc 200 ÷ 2 = "+N("100 g")+" ; 12 = 8 + 4, donc "+N("200 + 100 = 300 g")+".","Retour à l'unité&nbsp;: "+N("200 ÷ 8 = 25 g")+" pour 1 sucette, puis "+N("25 × 12 = 300 g")+"."]},
+  {tag:"Retour à l'unité",e:N("6")+" tablettes de chocolat coûtent "+N("9 €")+". Combien coûtent "+N("4")+" tablettes&nbsp;?",r:"6 €",m:["Pour 1&nbsp;: "+N("9 ÷ 6 = 1,50 €")+", puis "+N("1,50 × 4 = 6 €")+".","Flèches&nbsp;: 2 = 6 ÷ 3, donc "+N("9 ÷ 3 = 3 €")+" pour 2 tablettes, et 4 = 2 × 2, donc "+N("3 × 2 = 6 €")+"."]},
+  {tag:"Dans l'autre sens",e:"Un sachet de dragées coûte "+N("2,50 €")+". Combien de sachets peut-on acheter avec "+N("15 €")+"&nbsp;?",r:"6 sachets",m:["On remonte avec la machine à l'envers&nbsp;: "+N("15 ÷ 2,5 = 6")+".","Vérification&nbsp;: "+N("6 × 2,50 = 15 €")+"."]},
+  {tag:"Piège",e:"À "+N("10")+" ans, Léo mesure "+N("1,40 m")+". Combien mesurera-t-il à "+N("30")+" ans&nbsp;?",r:"On ne peut pas savoir !",m:["La taille n'est <b>pas proportionnelle</b> à l'âge&nbsp;: sinon Léo mesurerait "+N("1,40 × 3 = 4,20 m")+"&nbsp;!","Les deux grandeurs augmentent, mais ça ne suffit pas pour être proportionnel."]},
+  {tag:"Échelle",e:"Sur le plan de la fabrique, à l'échelle "+N("1/200")+", la salle des machines mesure "+N("7 cm")+". Quelle est sa vraie longueur&nbsp;?",r:"14 m",m:["1 cm sur le plan représente "+N("200 cm")+" en vrai&nbsp;: "+N("7 × 200 = 1 400 cm = 14 m")+"."]},
+  {tag:"Échelle",e:"Le tapis roulant de la fabrique mesure "+N("30 m")+". Combien mesure-t-il sur le plan à l'échelle "+N("1/200")+"&nbsp;?",r:"15 cm",m:["Je convertis en cm&nbsp;: "+N("30 m = 3 000 cm")+". Du vrai vers le plan, je divise&nbsp;: "+N("3 000 ÷ 200 = 15 cm")+"."]},
+  {tag:"Le meilleur prix",e:"Lot A&nbsp;: "+N("3")+" sucettes pour "+N("2,40 €")+". Lot B&nbsp;: "+N("5")+" sucettes pour "+N("3,80 €")+". Quel lot est le moins cher à la sucette&nbsp;?",r:"Le lot B",m:["Prix pour 1&nbsp;: lot A "+N("2,40 ÷ 3 = 0,80 €")+", lot B "+N("3,80 ÷ 5 = 0,76 €")+".","Le lot B est un peu moins cher&nbsp;: 0,76 € &lt; 0,80 €."]},
+  {tag:"Plusieurs chemins",e:"Pour "+N("4")+" personnes, la recette de la fontaine à chocolat demande "+N("300 g")+" de chocolat. Combien pour "+N("10")+" personnes&nbsp;?",r:"750 g",m:["Flèches&nbsp;: 2 = 4 ÷ 2, donc "+N("150 g")+" ; 10 = 4 + 4 + 2, donc "+N("300 + 300 + 150 = 750 g")+".","Retour à l'unité&nbsp;: "+N("300 ÷ 4 = 75 g")+" par personne, puis "+N("75 × 10 = 750 g")+"."]},
+  {tag:"Défi",e:"Une machine emballe "+N("45")+" bonbons en "+N("3")+" minutes. Combien en emballe-t-elle en "+N("1 heure")+"&nbsp;?",r:"900 bonbons",m:["Attention à l'unité&nbsp;: "+N("1 h = 60 min")+".","En 1 minute&nbsp;: "+N("45 ÷ 3 = 15")+" bonbons, puis "+N("15 × 60 = 900")+" bonbons.","Ou avec une flèche&nbsp;: 60 = 3 × 20, donc "+N("45 × 20 = 900")+"."]}
+];
+var A={i:0};
+function poserA(){var p=PB[A.i];$("a-num").textContent="Problème "+(A.i+1)+" / "+PB.length;$("a-tag").innerHTML='<span class="tag">'+p.tag+'</span>';
+  $("a-enonce").innerHTML=p.e;$("a-rep").hidden=true;$("a-rep").innerHTML='<p class="r">'+p.r+'</p><ul>'+p.m.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>';
+  $("a-voir").disabled=false;$("a-prec").disabled=A.i===0;$("a-suiv").disabled=A.i===PB.length-1;}
+$("a-voir").addEventListener("click",function(){$("a-rep").hidden=false;$("a-voir").disabled=true;});
+$("a-suiv").addEventListener("click",function(){if(A.i<PB.length-1){A.i++;poserA();}});
+$("a-prec").addEventListener("click",function(){if(A.i>0){A.i--;poserA();}});
+
+/* ---------- onglets, clavier ---------- */
+var onglet="tapis";
+function go(t){onglet=t;Array.prototype.forEach.call($("tabs").querySelectorAll("button"),function(b){b.setAttribute("role","tab");b.setAttribute("aria-selected",b.dataset.tab===t);});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"),function(p){p.hidden=p.dataset.pane!==t;});
+  if(t!=="tapis"&&T.on)resetT();store("onglet",t);}
+$("tabs").setAttribute("role","tablist");
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab);});
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
+  if(k==="Enter"&&e.target&&e.target.tagName==="BUTTON")return;
+  if(onglet==="tapis"){if(k==="ArrowLeft"){e.preventDefault();repondreT(true);}else if(k==="ArrowRight"){e.preventDefault();repondreT(false);}return;}
+  var f=onglet==="recettes"?(R.fini||!$("r-voile").hidden?null:toucheR):onglet==="carte"?($("c-voile").hidden?toucheC:null):null;
+  if(!f)return;
+  if(k==="Enter"&&((onglet==="recettes"&&R.attente)||(onglet==="carte"&&C.attente))){e.preventDefault();$(onglet==="recettes"?"r-suiv":"c-suiv").click();return;}
+  if(/^\d$/.test(k))f(k);else if(k===","||k===".")f(",");else if(k==="Backspace"){e.preventDefault();f("⌫");}else if(k==="Enter"){e.preventDefault();f("Valider");}
+});
+
+setTNiv(T.niv);setRMode(R.mode);setCNiv(C.niv);poserA();
+go(store("onglet")||"tapis");
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch7 */:root:root:root{--bg:#f4fbfc;--grid:#cbe7ec;--line:#b0d8df}</style>
+</body>
+</html>
