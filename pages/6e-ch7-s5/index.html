@@ -283,6 +283,7 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 .dl .hint{max-width:46ch}
 .fig.maison svg{max-width:600px}
 .fig.france svg{max-width:600px}
+.fig.mini svg{max-width:640px}
 .pane>.tb{width:min(100%,560px)}
 .pane>.tb .sol{white-space:nowrap}
 </style>
@@ -391,18 +392,22 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
     <p class="consigne">Sur le plan du stade, à l'échelle <b>1/500</b>, le terrain de foot mesure 21 cm. Tom, Inès et Noé cherchent sa longueur en vrai.</p>
     <p class="recit"><b>Tom :</b> « 21 × 500 = 10 500. Le terrain mesure 10 500 m ! »<br><b>Inès :</b> « 21 × 500 = 10 500 cm, donc 105 m. »<br><b>Noé :</b> « 1/500, ça veut dire 500 de plus : 21 + 500 = 521 cm. »</p>
     <ol class="qs" type="a">
-      <li>Qui a raison ?<span class="sol s">Inès : le terrain mesure 10 500 cm, soit 105 m.</span></li>
-      <li>Explique l'erreur de Tom.<span class="sol s">Tom a oublié l'unité : sur le plan, on mesure en cm, donc 10 500 est en cm. 10 500 m, c'est plus de 10 km : il faudrait deux heures pour traverser le terrain à pied !</span></li>
-      <li>Explique l'erreur de Noé.<span class="sol s">Noé additionne. Mais les longueurs sont proportionnelles : on multiplie par 500, on n'ajoute pas 500.</span></li>
+      <li>Pour chaque élève, écris « juste » ou « faux ».<span class="sol s">Tom : faux. Inès : juste, le terrain mesure 10 500 cm, soit 105 m. Noé : faux.</span></li>
+      <li>Pour chaque réponse fausse, explique l'erreur.<span class="sol s">Tom a oublié l'unité : sur le plan, on mesure en cm, donc 10 500 est en cm. 10 500 m, c'est plus de 10 km : il faudrait deux heures pour traverser le terrain à pied !<br>Noé additionne. Mais les longueurs sont proportionnelles : on multiplie par 500, on n'ajoute pas 500.</span></li>
     </ol>
   </section>
 
   <section class="ex" id="ex5">
     <div class="ex-h"><h2>Défi <small>la voiture miniature</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Les voitures miniatures sont souvent à l'échelle 1/43 : 1 cm sur la miniature représente 43 cm en vrai.<br>① La miniature mesure 10 cm de long. Combien mesure la vraie voiture ? ② La vraie roue mesure 64,5 cm de haut. Et la roue de la miniature ?</p>
+    <p class="consigne">Voici une vraie voiture et sa miniature de collection. Avec ta calculatrice, réponds dans ton cahier, dans l'ordre : les questions sont de plus en plus dures !</p>
+    <div class="fig mini" data-mini></div>
     <ol class="qs" type="a">
-      <li>Vraie voiture<span class="sol s">10 × 43 = 430 cm. La vraie voiture mesure 4,30 m.</span></li>
-      <li>Roue de la miniature<span class="sol s">Du vrai vers la miniature, je divise : 64,5 ÷ 43 = 1,5. La roue de la miniature mesure 1,5 cm.</span></li>
+      <li>À quelle échelle est la miniature ?<span class="sol s">4,30 m = 430 cm. 430 ÷ 10 = 43 : 1 cm sur la miniature représente 43 cm en vrai. La miniature est à l'échelle 1/43.</span></li>
+      <li>La roue de la miniature mesure 1,5 cm de haut. Combien mesure la vraie roue ?<span class="sol s">De la miniature vers le vrai, je multiplie : 1,5 × 43 = 64,5 cm.</span></li>
+      <li>La miniature mesure 3,4 cm de haut. L'entrée du parking du collège a une barrière à 1,90 m. La vraie voiture peut-elle passer dessous ?<span class="sol s">3,4 × 43 = 146,2 cm, soit 1,462 m. 1,90 m = 190 cm, et 146,2 &lt; 190 : oui, elle passe, avec plus de 40 cm de marge.</span></li>
+      <li>Le vrai rétroviseur mesure 25,8 cm de large. Combien mesure-t-il sur la miniature ? Donne la réponse en mm.<span class="sol s">Du vrai vers la miniature, je divise : 25,8 ÷ 43 = 0,6 cm, soit 6 mm.</span></li>
+      <li>Dans la même collection, à la même échelle, un camion miniature mesure 27 cm. Le vrai camion est-il plus long qu'un bus de 12 m ?<span class="sol s">27 × 43 = 1 161 cm, soit 11,61 m. 11,61 m &lt; 12 m : non, le camion est un peu plus court que le bus.</span></li>
+      <li>Léa a une autre miniature de la même voiture, à l'échelle 1/20. Combien mesure-t-elle ? Laquelle des deux miniatures est la plus grande ?<span class="sol s">430 ÷ 20 = 21,5 cm. La miniature de Léa est la plus grande : le nombre du bas est plus petit (20 au lieu de 43), donc le modèle est moins réduit.</span></li>
     </ol>
   </section>
 </div>
@@ -692,6 +697,65 @@ tables('#t1',[
   s+=T(30,614,'0',{w:700,s:13,f:MF})+T(30+U,614,'100',{w:700,s:13,f:MF})+T(30+2*U,614,'200 km',{w:700,s:13,f:MF,a:'start'});
   s+=T(30,652,'1 cm sur la carte = 100 km',{a:'start',w:600,s:13,c:'var(--muted)'});
   $('[data-france]').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 640 680" role="img" aria-label="Carte de France à l'échelle 1/10 000 000 avec Paris, Metz, Nancy, Strasbourg, Marseille, Brest, Bordeaux et Lyon ; trois distances mesurées en rouge">${s}</svg>`);
+})();
+
+/* ---------- défi : la voiture miniature (s = px par cm réel ; x = avant de la voiture, y = sol) ---------- */
+(function(){
+  function car(x0,y0,s,id){
+    const X=v=>(x0+v*s).toFixed(1),Y=v=>(y0-v*s).toFixed(1),pt=(a,b)=>X(a)+' '+Y(b);
+    let g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset=".55" stop-color="#d62839"/><stop offset="1" stop-color="#8e1424"/></linearGradient></defs>`;
+    /* ombre au sol */
+    g+=`<ellipse cx="${X(215)}" cy="${Y(0)}" rx="${225*s}" ry="${Math.max(2,6*s)}" fill="rgba(0,0,0,.18)"/>`;
+    /* carrosserie */
+    g+=`<path d="M${pt(2,24)}L${pt(0,52)}Q${pt(2,72)} ${pt(22,78)}L${pt(110,90)}Q${pt(140,94)} ${pt(160,104)}L${pt(220,140)}Q${pt(235,146)} ${pt(255,146)}L${pt(330,145)}Q${pt(350,144)} ${pt(362,134)}L${pt(405,104)}Q${pt(424,96)} ${pt(428,80)}L${pt(430,40)}Q${pt(430,26)} ${pt(418,24)}Z" fill="url(#${id})" stroke="#5a0d17" stroke-width="${Math.max(1,2*s)}"/>`;
+    /* passages de roue */
+    [80,345].forEach(c=>g+=`<path d="M${pt(c-42,24)}A${42*s} ${42*s} 0 0 1 ${pt(c+42,24)}Z" fill="#2a2a2a"/>`);
+    /* vitres */
+    g+=`<path d="M${pt(170,104)}L${pt(222,136)}Q${pt(232,140)} ${pt(248,140)}L${pt(262,140)}L${pt(262,104)}Z" fill="#bfe0f2" stroke="#5a0d17" stroke-width="${Math.max(.8,1.5*s)}"/>`;
+    g+=`<path d="M${pt(272,104)}L${pt(272,140)}L${pt(326,139)}Q${pt(342,138)} ${pt(352,130)}L${pt(385,104)}Z" fill="#bfe0f2" stroke="#5a0d17" stroke-width="${Math.max(.8,1.5*s)}"/>`;
+    g+=`<path d="M${pt(185,110)}L${pt(205,128)}L${pt(214,128)}L${pt(194,110)}Z" fill="#fff" opacity=".7"/>`;
+    /* portières, poignées, rétroviseur, phares */
+    g+=`<path d="M${pt(165,100)}L${pt(165,30)}M${pt(267,104)}L${pt(267,30)}M${pt(375,104)}L${pt(368,32)}" stroke="#5a0d17" stroke-width="${Math.max(.8,1.4*s)}" fill="none"/>`;
+    [[230,92],[335,92]].forEach(([a,b])=>g+=`<rect x="${X(a)}" y="${Y(b)}" width="${18*s}" height="${4*s}" rx="${2*s}" fill="#5a0d17"/>`);
+    g+=`<rect x="${X(166)}" y="${Y(112)}" width="${14*s}" height="${9*s}" rx="${3*s}" fill="#8e1424" stroke="#5a0d17" stroke-width="${Math.max(.6,s)}"/>`;
+    g+=`<path d="M${pt(3,66)}Q${pt(14,72)} ${pt(30,74)}L${pt(28,62)}Q${pt(12,60)} ${pt(3,58)}Z" fill="#fff6c8" stroke="#5a0d17" stroke-width="${Math.max(.6,s)}"/>`;
+    g+=`<rect x="${X(420)}" y="${Y(88)}" width="${9*s}" height="${18*s}" rx="${2*s}" fill="#ffb3a8" stroke="#5a0d17" stroke-width="${Math.max(.6,s)}"/>`;
+    g+=`<path d="M${pt(0,34)}L${pt(60,34)}M${pt(104,34)}L${pt(320,34)}M${pt(370,34)}L${pt(430,34)}" stroke="#5a0d17" stroke-width="${Math.max(.6,1.2*s)}" opacity=".6"/>`;
+    /* roues : pneu, jante, moyeu */
+    [80,345].forEach(c=>{g+=`<circle cx="${X(c)}" cy="${Y(32.25)}" r="${32.25*s}" fill="#1c1c1c"/><circle cx="${X(c)}" cy="${Y(32.25)}" r="${20*s}" fill="#c9ced6" stroke="#7a828f" stroke-width="${Math.max(.6,1.5*s)}"/>`;
+      for(let k=0;k<5;k++){const a=k*72*Math.PI/180;g+=`<line x1="${X(c)}" y1="${Y(32.25)}" x2="${(x0+(c+18*Math.cos(a))*s).toFixed(1)}" y2="${(y0-(32.25+18*Math.sin(a))*s).toFixed(1)}" stroke="#7a828f" stroke-width="${Math.max(1,4*s)}"/>`;}
+      g+=`<circle cx="${X(c)}" cy="${Y(32.25)}" r="${5*s}" fill="#555"/>`;});
+    return g;
+  }
+  const W=640;let s='';
+  /* --- en vrai : la voiture sur la route --- */
+  s+=`<rect x="4" y="4" width="${W-8}" height="240" rx="10" fill="#e6f2fb" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<rect x="4" y="198" width="${W-8}" height="46" fill="#8f949c"/><path d="M4 224H${W-4}" stroke="#fff" stroke-width="4" stroke-dasharray="26 18"/>`;
+  s+=T(20,32,'EN VRAI',{a:'start',w:800,s:22,f:TF});
+  s+=car(110,200,.9,'gv');
+  s+=cote(110,44,110+430*.9,44,'4,30 m');
+  /* --- la miniature dans sa boîte, sur la règle --- */
+  const by=262;
+  s+=`<rect x="4" y="${by}" width="${W-8}" height="244" rx="10" fill="#f6efe2" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T(20,by+28,'LA MINIATURE',{a:'start',w:800,s:22,f:TF});
+  const mx=170,my=by+140; /* 10 cm de miniature = 220 px → 430 cm réels = 220 px */
+  const k=220/430;
+  /* socle et boîte en plastique transparent */
+  s+=`<rect x="${mx-30}" y="${my}" width="280" height="22" rx="3" fill="#222"/><rect x="${mx+80}" y="${my+5}" width="60" height="12" rx="2" fill="#d9b44a"/>`;
+  s+=`<g class="q">`+T(mx+110,my+15,'1/ ?',{w:800,s:10,c:'#222',f:MF})+`</g><g class="sol">`+T(mx+110,my+15,'1/43',{w:800,s:10,c:'#222',f:MF})+`</g>`;
+  s+=`<rect x="${mx-30}" y="${my-104}" width="280" height="104" fill="rgba(200,230,250,.25)" stroke="#9cc3dd" stroke-width="2"/><path d="M${mx-22} ${my-96}L${mx-4} ${my-96}M${mx-22} ${my-96}L${mx-22} ${my-80}" stroke="#fff" stroke-width="3"/>`;
+  s+=car(mx,my,k,'gm');
+  /* cotes : hauteur et roue */
+  s+=cote(mx+236,my,mx+236,my-146*k,'3,4 cm');
+  /* règle sous la boîte */
+  const ry=my+22;
+  s+=`<rect x="${mx-14}" y="${ry}" width="${220+40}" height="34" rx="4" fill="#fff8d6" stroke="var(--ink)" stroke-width="2"/>`;
+  for(let m=0;m<=100;m++){const x=mx+m*2.2,h=m%10?(m%5?6:10):15;s+=`<line x1="${x}" y1="${ry}" x2="${x}" y2="${ry+h}" stroke="var(--ink)" stroke-width="${m%10?.8:1.5}"/>`;if(m%10===0)s+=T(x,ry+28,m/10,{w:700,s:11,f:MF});}
+  s+=cote(mx,ry+50,mx+220,ry+50,'10 cm',{c:'var(--amber-ink)'});
+  /* étiquette de la boîte */
+  s+=`<rect x="${mx+300}" y="${by+60}" width="140" height="74" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="2" transform="rotate(4 ${mx+370} ${by+97})"/>`;
+  s+=`<g transform="rotate(4 ${mx+370} ${by+97})">`+T(mx+370,by+86,'Collection',{w:700,s:13,c:'var(--muted)'})+T(mx+370,by+108,'Citadine rouge',{w:800,s:15})+T(mx+370,by+126,'roue : 1,5 cm',{w:600,s:13,c:'var(--ko)',f:MF})+`</g>`;
+  $('[data-mini]').innerHTML=`<svg viewBox="0 0 ${W} ${by+250}" role="img" aria-label="En haut, la vraie voiture rouge sur la route, 4,30 m de long. En bas, sa miniature dans une boîte de collection, posée au-dessus d'une règle : elle mesure 10 cm de long et 3,4 cm de haut">${s}</svg>`;
 })();
 
 /* ---------- boutons « Correction » ---------- */
