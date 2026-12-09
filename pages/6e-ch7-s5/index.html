@@ -281,8 +281,10 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 /* ---- séance 5 : plans et échelles ---- */
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .dl .hint{max-width:46ch}
-.fig.salle svg{max-width:620px}
 .fig.maison svg{max-width:600px}
+.fig.france svg{max-width:600px}
+.pane>.tb{width:min(100%,560px)}
+.pane>.tb .sol{white-space:nowrap}
 </style>
 <div class="wrap">
   <header class="top">
@@ -310,8 +312,8 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
   </section>
 
   <section class="ex" id="ex1">
-    <div class="ex-h"><h2>Exercice 1 <small>à l'échelle 1/100</small></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Les deux plans sont à l'<span class="gl" data-t="echelle">échelle</span> 1/100. Dans ton cahier :<br>① recopie et complète les tableaux ; ② dans le tableau A, écris chaque longueur en vrai en m.</p>
+    <div class="ex-h"><h2>Exercice 1 <small>deux plans, deux échelles</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne"><b>Tableau A :</b> le plan d'un appartement, à l'<span class="gl" data-t="echelle">échelle</span> 1/100.<br><b>Tableau B :</b> le plan d'une cuisine, à l'échelle <b>1/50</b> : 1 cm sur le plan représente 50 cm en vrai.<br>Dans ton cahier : ① recopie et complète les tableaux ; ② dans le tableau A, écris chaque longueur en vrai en m.</p>
     <div id="t1" class="pane"></div>
   </section>
 
@@ -329,7 +331,8 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
     <div class="ex-h"><h2>À retenir</h2></div>
     <div class="regle">
       <p>Sur un plan à l'<span class="gl" data-t="echelle">échelle</span> <b>1/200</b>, <b>1 cm</b> représente <b>200 cm</b> en vrai. Les longueurs sur le plan et en vrai sont <b><span class="gl" data-t="proportionnalite">proportionnelles</span></b> : le nombre magique est 200.</p>
-      <p>• Du plan vers le vrai, je <b>multiplie</b> par 200 ; du vrai vers le plan, je <b>divise</b> par 200.</p>
+      <p>• Le nombre magique, c'est le <b>nombre du bas</b> : à 1/50, c'est 50 ; à 1/500, c'est 500.</p>
+      <p>• Du plan vers le vrai, je <b>multiplie</b> ; du vrai vers le plan, je <b>divise</b>.</p>
       <p>• Je calcule en <b>cm</b>, comme sur le plan, puis je convertis : 1 800 cm = 18 m.</p>
       <p>• Plus le nombre du bas est grand, plus le dessin est <b>petit</b>.</p>
     </div>
@@ -353,21 +356,44 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
   </section>
 
   <section class="ex" id="ex3">
-    <div class="ex-h"><h2>Exercice 3 <small>dessine la salle de classe</small></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Dans ton cahier, dessine la salle vue de dessus, à l'échelle « <b>1 carreau = 50 cm</b> ».<br>① recopie et complète le tableau ; ② trace le contour de la salle : 8 m sur 6,5 m ; ③ ajoute le tableau (3 m), le bureau (2 m sur 1 m), la porte (1 m) et les tables (1,5 m sur 0,5 m).</p>
-    <div id="t3" class="pane"></div>
-    <div class="fig salle" data-salle></div>
+    <div class="ex-h"><h2>Exercice 3 <small>la carte de France</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Une carte, c'est le plan de tout un pays. Celle-ci est à l'échelle <b>1/10 000 000</b>. Avec ta calculatrice, dans ton cahier :<br>① complète la phrase ; ② recopie et complète les deux tableaux ; ③ réponds aux questions de Lou.</p>
+    <p class="recit phr"><b>①</b> 1 cm sur la carte représente 10 000 000 cm, soit <span class="hole has"><span class="qm">?</span><span class="ans">100 000</span></span> m, soit <span class="hole has"><span class="qm">?</span><span class="ans">100</span></span> km.</p>
+    <p class="hint">Aide : des cm aux m, je divise par 100 ; des m aux km, je divise par 1 000.</p>
+    <p class="recit sol">Sur cette carte, <b>1 cm représente 100 km</b>. Avec les km, le nombre magique devient <b>100</b> : de la carte vers le vrai, × 100 ; du vrai vers la carte, ÷ 100.</p>
+    <div class="fig france" data-france></div>
+    <p class="hint">Les distances sont « à vol d'oiseau » : en ligne droite, comme un oiseau qui vole.</p>
+    <div class="pane" style="gap:12px">
+      <table class="tb">
+        <tr><th>A</th><th>Sur la carte</th><th>En vrai</th></tr>
+        <tr><td class="l">Paris → Metz</td><td>2,8 cm</td><td><span class="q">?</span><span class="sol">2,8 × 100 = 280 km</span></td></tr>
+        <tr><td class="l">Metz → Strasbourg</td><td>1,3 cm</td><td><span class="q">?</span><span class="sol">1,3 × 100 = 130 km</span></td></tr>
+        <tr><td class="l">Paris → Marseille</td><td>6,6 cm</td><td><span class="q">?</span><span class="sol">6,6 × 100 = 660 km</span></td></tr>
+        <tr><td class="l">Metz → Nancy</td><td>0,5 cm</td><td><span class="q">?</span><span class="sol">0,5 × 100 = 50 km</span></td></tr>
+      </table>
+      <table class="tb">
+        <tr><th>B</th><th>En vrai</th><th>Sur la carte</th></tr>
+        <tr><td class="l">Paris → Bordeaux</td><td>500 km</td><td><span class="q">?</span><span class="sol">500 ÷ 100 = 5 cm</span></td></tr>
+        <tr><td class="l">Metz → Lyon</td><td>390 km</td><td><span class="q">?</span><span class="sol">390 ÷ 100 = 3,9 cm</span></td></tr>
+        <tr><td class="l">Brest → Strasbourg</td><td>900 km</td><td><span class="q">?</span><span class="sol">900 ÷ 100 = 9 cm</span></td></tr>
+      </table>
+    </div>
+    <p class="sub-q">③ Lou habite à Metz et part en vacances à Marseille. Sur la carte, Metz → Marseille mesure 6,5 cm.</p>
+    <ol class="qs" type="a">
+      <li>Quelle est la distance à vol d'oiseau ?<span class="sol s">6,5 × 100 = 650 km.</span></li>
+      <li>En voiture, le GPS annonce presque 800 km. Pourquoi plus ?<span class="sol s">La route ne va pas tout droit : elle contourne les montagnes, passe par les villes… Elle est plus longue que la ligne droite.</span></li>
+    </ol>
   </section>
 
   <!-- ================= POUR LES RAPIDES ================= -->
   <section class="ex" id="ex4">
     <div class="ex-h"><h2>Exercice 4 <small>qui a raison ?</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Sur un plan à l'échelle 1/200, une piscine mesure 3 cm. Tom, Inès et Noé cherchent sa longueur en vrai.</p>
-    <p class="recit"><b>Tom :</b> « 3 × 200 = 600. La piscine mesure 600 m ! »<br><b>Inès :</b> « 3 × 200 = 600 cm, donc 6 m. »<br><b>Noé :</b> « 1/200, ça veut dire 200 de plus : 3 + 200 = 203 cm. »</p>
+    <p class="consigne">Sur le plan du stade, à l'échelle <b>1/500</b>, le terrain de foot mesure 21 cm. Tom, Inès et Noé cherchent sa longueur en vrai.</p>
+    <p class="recit"><b>Tom :</b> « 21 × 500 = 10 500. Le terrain mesure 10 500 m ! »<br><b>Inès :</b> « 21 × 500 = 10 500 cm, donc 105 m. »<br><b>Noé :</b> « 1/500, ça veut dire 500 de plus : 21 + 500 = 521 cm. »</p>
     <ol class="qs" type="a">
-      <li>Qui a raison ?<span class="sol s">Inès : la piscine mesure 600 cm, soit 6 m.</span></li>
-      <li>Explique l'erreur de Tom.<span class="sol s">Tom a oublié l'unité : sur le plan, on mesure en cm, donc 600 est en cm. 600 m, ce serait une piscine plus longue que cinq terrains de foot !</span></li>
-      <li>Explique l'erreur de Noé.<span class="sol s">Noé additionne. Mais les longueurs sont proportionnelles : on multiplie par 200, on n'ajoute pas 200.</span></li>
+      <li>Qui a raison ?<span class="sol s">Inès : le terrain mesure 10 500 cm, soit 105 m.</span></li>
+      <li>Explique l'erreur de Tom.<span class="sol s">Tom a oublié l'unité : sur le plan, on mesure en cm, donc 10 500 est en cm. 10 500 m, c'est plus de 10 km : il faudrait deux heures pour traverser le terrain à pied !</span></li>
+      <li>Explique l'erreur de Noé.<span class="sol s">Noé additionne. Mais les longueurs sont proportionnelles : on multiplie par 500, on n'ajoute pas 500.</span></li>
     </ol>
   </section>
 
@@ -607,16 +633,11 @@ function tables(id,L){
 }
 const q=v=>({v,q:1});
 tables('#t1',[
-  {n:'A',...P,h:[1,4,6.5,0.8],b:[100,q(400),q(650),q(80)],co:{lab:'× 100',q:1},
+  {n:'A — appartement à 1/100',...P,h:[1,4,6.5,0.8],b:[100,q(400),q(650),q(80)],co:{lab:'× 100',q:1},
    why:'Du plan vers le vrai, je multiplie par 100 : 4 × 100 = 400 cm = 4 m ; 6,5 × 100 = 650 cm = 6,5 m ; 0,8 × 100 = 80 cm = 0,8 m.'},
-  {n:'B',...P,h:[1,q(3),q(1.5),q(12)],b:[100,300,150,1200],co:{lab:'÷ 100',up:1,q:1},
-   why:'Du vrai vers le plan, je divise par 100 : 300 ÷ 100 = 3 cm ; 150 ÷ 100 = 1,5 cm ; 1 200 ÷ 100 = 12 cm.'}
+  {n:'B — cuisine à 1/50',...P,h:[1,q(3),q(1.5),q(12)],b:[50,150,75,600],co:{lab:'÷ 50',up:1,q:1},
+   why:'À l\'échelle 1/50, le nombre magique est 50. Du vrai vers le plan, je divise par 50 : 150 ÷ 50 = 3 cm ; 75 ÷ 50 = 1,5 cm ; 600 ÷ 50 = 12 cm.'}
 ]);
-tables('#t3',[
-  {n:'',L1:'En vrai|(en m)',L2:'Sur le cahier|(en carreaux)',h:[0.5,1,1.5,2,3,6.5,8],b:[1,q(2),q(3),q(4),q(6),q(13),q(16)],co:{lab:'× 2',q:1},
-   why:'1 m, c\'est 2 fois 50 cm : 2 carreaux. Le nombre magique est 2. La salle : 16 carreaux sur 13. Le tableau : 6 carreaux. Le bureau : 4 sur 2. La porte : 2. Une table : 3 sur 1.'}
-]);
-
 /* ---------- exercice 2 : la maison de Lou (même dessin que la demi-fiche, 4 px par mm) ---------- */
 (function(){
   const k=4,hx=64,hy=56,X=v=>hx+v*k,Y=v=>hy+v*k;
@@ -636,34 +657,41 @@ tables('#t3',[
   $('[data-maison]').innerHTML=`<svg viewBox="0 0 600 ${Y(108)+16}" role="img" aria-label="Plan de la maison de Lou à l'échelle 1/200, avec cinq longueurs à mesurer, a à e">${s}</svg>`;
 })();
 
-/* ---------- exercice 3 : la salle sur le quadrillage ---------- */
+/* ---------- exercice 3 : la carte de France (projection sinusoïdale, 100 km = 1 cm de carte = U px) ---------- */
 (function(){
-  const C=22,ox=12,oy=12,cols=22,rows=18,rx=3,ry=3;
-  const X=c=>ox+c*C,Y=r=>oy+r*C,R=(x,y)=>[X(rx+x),Y(ry+y)];
-  let s=`<rect x="${ox}" y="${oy}" width="${cols*C}" height="${rows*C}" fill="var(--paper)"/>`;
-  for(let i=0;i<=cols;i++)s+=`<line x1="${X(i)}" y1="${oy}" x2="${X(i)}" y2="${Y(rows)}" stroke="var(--grid)" stroke-width="1"/>`;
-  for(let j=0;j<=rows;j++)s+=`<line x1="${ox}" y1="${Y(j)}" x2="${X(cols)}" y2="${Y(j)}" stroke="var(--grid)" stroke-width="1"/>`;
-  /* légende */
-  const lx=X(cols)+16;
-  s+=`<rect x="${lx}" y="${oy+8}" width="${C}" height="${C}" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/>`+T(lx,oy+60,'1 carreau',{a:'start',w:700,s:15})+T(lx,oy+80,'= 50 cm',{a:'start',w:800,s:16,f:MF});
-  /* au départ : une table pour l'exemple */
-  const [ex,ey]=R(1,5);
-  s+=`<g class="q"><rect x="${ex}" y="${ey}" width="${3*C}" height="${C}" fill="var(--blue-bg)" stroke="var(--ink)" stroke-width="2.5"/>`+
-     T(ex+1.5*C,ey-10,'une table : 1,5 m = 3 carreaux',{w:700,s:14,c:'var(--blue)'})+
-     T(X(rx+8),Y(ry+9),'À toi de dessiner la salle !',{w:700,s:16,c:'var(--muted)'})+'</g>';
-  /* la correction */
-  let g='';
-  const [x0,y0]=R(0,0);
-  for(const c of [1,6,11])for(const r of [5,7,9,11]){const [x,y]=R(c,r);g+=`<rect x="${x}" y="${y}" width="${3*C}" height="${C}" fill="var(--blue-bg)" stroke="var(--ink)" stroke-width="2"/>`;}
-  {const [x,y]=R(6,1);g+=`<rect x="${x}" y="${y}" width="${4*C}" height="${2*C}" fill="#e6c79a" stroke="var(--ink)" stroke-width="2"/>`+T(x+2*C,y+C+5,'bureau',{w:700,s:14});}
-  g+=`<rect x="${x0}" y="${y0}" width="${16*C}" height="${13*C}" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
-  {const [x,y]=R(5,0);g+=`<line x1="${x}" y1="${y+3}" x2="${x+6*C}" y2="${y+3}" stroke="var(--ok)" stroke-width="8"/>`+T(x+3*C,y-8,'tableau : 6 carreaux',{w:700,s:14,c:'var(--ok)'});}
-  {const [x,y]=R(14,13);g+=`<line x1="${x}" y1="${y}" x2="${x+2*C}" y2="${y}" stroke="var(--paper)" stroke-width="7"/><path d="M${x} ${y}V${y-2*C}A${2*C} ${2*C} 0 0 1 ${x+2*C} ${y}" fill="none" stroke="var(--muted)" stroke-width="2"/>`+T(x+C,y+20,'porte',{w:700,s:14,c:'var(--muted)'});}
-  for(const [a,b] of [[3,6],[8,11]]){const [x,y1]=R(0,a),[,y2]=R(0,b);g+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--paper)" stroke-width="6"/><path d="M${x-3} ${y1}V${y2}M${x+3} ${y1}V${y2}" stroke="var(--ink)" stroke-width="1.5"/>`;}
-  g+=T(x0+8*C,Y(ry+13)+42,'8 m = 16 carreaux',{w:800,s:15,c:'var(--ko)',f:MF});
-  g+=T(x0-14,y0+6.5*C,'6,5 m = 13 carreaux',{w:800,s:15,c:'var(--ko)',f:MF,r:-90});
-  s+=`<g class="sol">${g}</g>`;
-  $('[data-salle]').innerHTML=`<svg viewBox="0 0 ${lx+110} ${Y(rows)+14}" role="img" aria-label="La salle de classe dessinée sur un quadrillage, 1 carreau pour 50 cm">${s}</svg>`;
+  const U=52,R=6371,D=Math.PI/180,L0=2.5,LA=51.3,ox=10,oy=20;
+  const P=([lo,la])=>[ox+U*R*D/100*((lo-L0)*Math.cos(la*D)+5.3),oy+U*R*D/100*(LA-la)];
+  const path=pts=>'M'+pts.map(p=>P(p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+  const FR=[[2.55,51.09],[3.0,50.77],[3.3,50.5],[4.2,50.3],[4.83,50.15],[5.0,49.8],[5.8,49.55],[6.36,49.47],[6.73,49.16],[7.05,49.12],[7.6,49.08],[8.2,48.97],[7.8,48.5],[7.6,48.0],[7.55,47.58],[7.0,47.45],[6.45,46.95],[6.1,46.6],[6.1,46.25],[6.8,46.4],[6.95,46.05],[6.86,45.83],[7.1,45.5],[6.65,45.1],[7.0,44.8],[6.9,44.4],[7.6,44.15],[7.5,43.78],[7.27,43.7],[6.6,43.2],[5.9,43.1],[5.4,43.2],[4.8,43.35],[4.2,43.5],[3.5,43.27],[3.05,42.9],[3.17,42.43],[2.5,42.4],[1.7,42.5],[0.7,42.8],[-0.3,42.8],[-1.0,43.05],[-1.78,43.37],[-1.5,43.5],[-1.25,44.6],[-1.15,45.5],[-1.2,46.2],[-2.0,46.8],[-2.2,47.2],[-3.0,47.5],[-3.4,47.7],[-4.35,47.8],[-4.6,48.0],[-4.78,48.4],[-4.4,48.65],[-3.5,48.8],[-2.8,48.55],[-2.0,48.65],[-1.55,48.65],[-1.6,49.2],[-1.95,49.7],[-1.25,49.7],[-1.1,49.4],[-0.2,49.3],[0.2,49.45],[1.1,49.92],[1.6,50.2],[1.58,50.75],[1.9,50.97]];
+  const CO=[[9.35,43.0],[9.55,42.6],[9.4,41.4],[9.2,41.37],[8.6,41.7],[8.6,42.3],[8.8,42.6],[9.3,42.7]];
+  const V={Paris:[2.35,48.86],Metz:[6.18,49.12],Nancy:[6.18,48.69],Strasbourg:[7.75,48.58],Marseille:[5.37,43.3],Brest:[-4.49,48.39],Bordeaux:[-0.58,44.84],Lyon:[4.84,45.76]};
+  /* position du nom : [dx, dy, ancre] */
+  const NOM={Paris:[-10,-8,'end'],Metz:[-6,-10,'end'],Nancy:[0,21,'middle'],Strasbourg:[9,21,'start'],Marseille:[0,22,'middle'],Brest:[10,-9,'start'],Bordeaux:[-10,5,'end'],Lyon:[10,16,'start']};
+  /* une distance : trait + étiquette décalée sur le côté (o = décalage de l'étiquette) */
+  function dist(a,b,lab,col,o,sol){
+    const [x1,y1]=P(V[a]),[x2,y2]=P(V[b]),l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l,e=7;
+    let g=cote(x1+ux*e,y1+uy*e,x2-ux*e,y2-uy*e,'',{c:col});
+    const mx=(x1+x2)/2+o[0],my=(y1+y2)/2+o[1],w=14+9.5*lab.length;
+    g+=`<rect x="${mx-w/2}" y="${my-13}" width="${w}" height="26" rx="13" fill="${sol?'var(--ok-bg)':'var(--paper)'}" stroke="${col}" stroke-width="2"/>`+T(mx,my+5.5,lab,{w:800,s:15,c:col,f:MF});
+    return sol?`<g class="sol">${g}</g>`:g;
+  }
+  let s=`<rect x="4" y="4" width="632" height="672" rx="10" fill="#eaf4fb" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<path d="${path(FR)}" fill="#fdf6df" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="${path(CO)}" fill="#fdf6df" stroke="var(--ink)" stroke-width="2"/>`;
+  /* les distances à mesurer (rouge), puis celles de la correction (vert) */
+  s+=dist('Paris','Metz','2,8 cm','var(--ko)',[-30,-20]);
+  s+=dist('Metz','Strasbourg','1,3 cm','var(--ko)',[30,-34]);
+  s+=dist('Paris','Marseille','6,6 cm','var(--ko)',[-40,0]);
+  s+=dist('Paris','Bordeaux','5 cm','var(--ok)',[-30,-10],1);
+  s+=dist('Metz','Lyon','3,9 cm','var(--ok)',[34,0],1);
+  s+=dist('Brest','Strasbourg','9 cm','var(--ok)',[-150,20],1);
+  Object.entries(V).forEach(([n,c])=>{const [x,y]=P(c),[dx,dy,a]=NOM[n];
+    s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--ink)" stroke="#fff" stroke-width="1.5"/>`+T(x+dx,y+dy,n,{a,w:700,s:16});});
+  /* cartouche et barre d'échelle : 1 cm de carte = 100 km */
+  s+=cartouche(24,560,'Échelle 1/10 000 000',212);
+  s+=`<rect x="30" y="622" width="${U}" height="9" fill="var(--ink)"/><rect x="${30+U}" y="622" width="${U}" height="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=T(30,614,'0',{w:700,s:13,f:MF})+T(30+U,614,'100',{w:700,s:13,f:MF})+T(30+2*U,614,'200 km',{w:700,s:13,f:MF,a:'start'});
+  s+=T(30,652,'1 cm sur la carte = 100 km',{a:'start',w:600,s:13,c:'var(--muted)'});
+  $('[data-france]').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 640 680" role="img" aria-label="Carte de France à l'échelle 1/10 000 000 avec Paris, Metz, Nancy, Strasbourg, Marseille, Brest, Bordeaux et Lyon ; trois distances mesurées en rouge">${s}</svg>`);
 })();
 
 /* ---------- boutons « Correction » ---------- */
