@@ -62,6 +62,11 @@
             ],
             blocs: [ { titre: "…", items: ["…", "…"] } ] }      ← encadrés sous le tableau (facultatif)
         ]
+   Page « Exercices » d'une classe (tous les chapitres, ceintures blanche → noire) :
+   dans le niveau, ajoute  exercices: "4e-exercices"  → une carte en tête de la liste des chapitres.
+   Les exercices d'un chapitre sont dans  assets/exercices/<id du chapitre>.js  (mode d'emploi dans assets/exercices.js)
+   et le chapitre est listé dans la page (pages/4e-exercices/index.html, liste CHAPITRES).
+   Un chapitre réservé (prive: true) n'apparaît pas dans la page tant que le mot de passe n'a pas été saisi.
    Évaluations (onglet « Évaluations » d'une classe) :
    1. Dépose les PDF dans  evaluations/<niveau>/  (ex. evaluations/4e/4e-ch1-A.pdf, 4e-ch1-A-corrige.pdf).
    2. Dans le niveau (à côté de « chapitres »), ajoute une liste  evaluations  :
@@ -911,6 +916,7 @@ window.SITE = {
     {
       id: "4e", nom: "4e", couleur: "violet",
       accroche: "Pourcentages, grandeurs, nombres premiers, géométrie",
+      exercices: "4e-exercices",   // page « Exercices » de la classe (ceintures) : pages/4e-exercices/ ; exercices dans assets/exercices/4e-chN.js
       projets: [
         { titre: "L'arbre de Pythagore en 3D", etiquette: "Projet de l'année · AP",
           resume: "Toute l'année, on construit pour la classe une maquette de l'arbre de Pythagore : des cubes et des prismes, calculés avec Pythagore, les puissances et les patrons.",

@@ -71,6 +71,13 @@
       });
     });
   }
+  /* page « Exercices » d'une classe (carte en tête des chapitres) : retour à la classe */
+  if (!found) {
+    S.niveaux.forEach(function (n) {
+      if (n.exercices && parts.indexOf(n.exercices) !== -1)
+        found = { n: n, c: { id: n.id, num: 0, titre: "Exercices", ressources: [] }, r: { id: n.exercices, titre: "Exercices · " + n.nom }, i: 0 };
+    });
+  }
   if (!found) return;
 
   var couleurs = { vert: "#0F9562", orange: "#E8700F", violet: "#6E4FE0", bleu: "#1F7AE0" };

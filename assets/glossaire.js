@@ -280,6 +280,8 @@
       long: ["La somme des trois angles d'un triangle fait 180°."] },
     { id: "isocele", nom: "triangle isocèle", chap: "Tous niveaux · Géométrie", court: "Triangle qui a deux côtés de même longueur.",
       long: ["Dans le triangle isocèle ABC de sommet principal A, on a AB = AC.", "Le segment qui part de A et tombe à angle droit sur [BC] coupe la base [BC] en son milieu."] },
+    { id: "losange", nom: "losange", chap: "Tous niveaux · Géométrie", court: "Quadrilatère qui a ses quatre côtés de même longueur. Ses diagonales se coupent en leur milieu, à angle droit.",
+      long: ["Un losange est un parallélogramme particulier.", "Ses deux diagonales sont perpendiculaires et ont le même milieu : elles le coupent en quatre triangles rectangles."] },
     { id: "trapeze", nom: "trapèze", chap: "Tous niveaux · Géométrie", court: "Quadrilatère qui a deux côtés parallèles, appelés les bases.",
       long: ["Un trapèze rectangle a deux angles droits : le côté perpendiculaire aux deux bases est aussi sa hauteur."] },
     { id: "pave-droit", nom: "pavé droit", chap: "Tous niveaux · Géométrie", court: "Solide à 6 faces rectangles : une boîte. Il a 3 dimensions : longueur, largeur, hauteur.",
@@ -380,7 +382,9 @@
   } catch (e) {}
 
   var gls = document.querySelectorAll(".gl[data-t]");
-  if (!gls.length) return;
+  /* page qui ajoute ses mots plus tard (ex. page « Exercices ») : <body data-gl-dynamique> puis GLOSSAIRE.lier(bloc) */
+  var dyn = document.body && document.body.hasAttribute("data-gl-dynamique");
+  if (!gls.length && !dyn) return;
 
   var css =
     ".gl{cursor:pointer;border-radius:3px}" +
@@ -477,17 +481,23 @@
     carte.style.top = haut + "px";
   }
 
-  Array.prototype.forEach.call(gls, function (el) {
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("role", "button");
-    el.addEventListener("click", function () {
-      if (actif === el && !carte.hidden) fermer(); else ouvrir(el);
+  function lier(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(".gl[data-t]"), function (el) {
+      if (el.getAttribute("data-gl-lie")) return;
+      el.setAttribute("data-gl-lie", "1");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.addEventListener("click", function () {
+        if (actif === el && !carte.hidden) fermer(); else ouvrir(el);
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrir(el); }
+      });
     });
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrir(el); }
-    });
-  });
-
+  }
+  lier(document);
+  window.GLOSSAIRE.lier = lier;
+  window.GLOSSAIRE.fermer = fermer;
 
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(".gl, .gl-carte")) return;

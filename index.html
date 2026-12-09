@@ -116,9 +116,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .lien.eni-lien{align-items:flex-start}
 .lien.eni-lien .res small{display:block}
 .lien.eni-lien .etoiles{color:var(--orange);letter-spacing:.12em}
+/* carte « Exercices » d'une classe (page à part, ceintures) */
+.chap.exos-niv{flex-direction:row;align-items:center;gap:14px;background:linear-gradient(90deg,var(--cc),var(--carte) 70%);border-color:color-mix(in srgb,var(--c) 45%,var(--trait))}
+.chap.exos-niv .vig{background:#fff}
+.chap.exos-niv .t{font-family:var(--f-titre);font-weight:800;font-size:1.2rem}
+.chap.exos-niv .s{display:block;font-size:.9rem;color:var(--encre-2);margin-top:2px}
+.ceint-mini{display:flex;gap:4px;margin-top:8px}
+.ceint-mini i{width:26px;height:9px;border-radius:3px;border:1.5px solid var(--encre);opacity:.28}
+.ceint-mini i.oui{opacity:1}
+.chap.exos-niv .fl{margin-left:auto;color:var(--c);font-size:1.6rem;font-weight:800}
 /* code de sauvegarde de la montgolfière */
 .sauv{--c:var(--violet);display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--carte);border:2px solid var(--trait)}
-.sauv .code{font-family:var(--f-texte);font-weight:700;font-size:1.5rem;letter-spacing:.14em;padding:12px 14px;border-radius:12px;background:var(--fond);border:2px dashed var(--encre-2);text-align:center;user-select:all}
+.sauv .code{font-family:var(--f-texte);font-weight:700;font-size:clamp(1.05rem,5.2vw,1.5rem);letter-spacing:.12em;overflow-wrap:anywhere;padding:12px 14px;border-radius:12px;background:var(--fond);border:2px dashed var(--encre-2);text-align:center;user-select:all}
 .sauv .rang{display:flex;gap:8px;flex-wrap:wrap}
 .sauv input{flex:1 1 160px;min-width:0;font:inherit;font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:11px 12px;border:2px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--encre)}
 .sauv hr{border:0;border-top:2px solid var(--trait);margin:0;width:100%}
@@ -858,12 +867,12 @@ function blocSauvegarde(){
   ${code?`<div class="code" id="code-sauv">${esc(code)}</div>
    <div class="rang"><button class="btn mini" type="button" onclick="copierCode()">Copier mon code</button></div>
    <p class="etat" id="etat-copie" role="status"></p>
-   <p class="note" style="text-align:left">Ce code ne contient que ton altitude, jamais ton nom ni ton pseudo. Il change quand tu montes : recopie-le de temps en temps.</p>`
+   <p class="note" style="text-align:left">Ce code ne contient que ton altitude et tes ceintures d’exercices, jamais ton nom ni ton pseudo. Il change quand tu montes : recopie-le de temps en temps.</p>`
   :`<p class="doux">Ton code apparaîtra ici dès que ta montgolfière aura décollé.</p>`}
   <hr>
   <form onsubmit="return retrouverCode(event)">
    <label for="saisie-code" style="font-weight:700">J’ai changé de téléphone : je saisis mon code</label>
-   <div class="rang" style="margin-top:8px"><input id="saisie-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONT-XXXX-XXXX"><button class="btn clair mini" type="submit">Retrouver</button></div>
+   <div class="rang" style="margin-top:8px"><input id="saisie-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONT-XXXX-XXXX…"><button class="btn clair mini" type="submit">Retrouver</button></div>
   </form>
   <p class="etat" id="etat-code" role="status"></p>
  </section>`;
@@ -876,11 +885,12 @@ function copierCode(){
 function retrouverCode(e){
  e.preventDefault();
  const m=document.getElementById('etat-code'),r=AS.restaurer(document.getElementById('saisie-code').value);
- if(!r.ok){m.textContent=r.raison==='controle'?'Ce code ne marche pas : vérifie chaque signe, il y a peut-être une faute de frappe.':'Ce code n’a pas la bonne forme. Il ressemble à MONT-7K2P-9QXA.';return false}
- if(!r.niveaux.length){m.textContent='Ce code est celui d’une montgolfière encore au sol : rien à retrouver.';return false}
+ if(!r.ok){m.textContent=r.raison==='controle'?'Ce code ne marche pas : vérifie chaque signe, il y a peut-être une faute de frappe.':'Ce code n’a pas la bonne forme. Il ressemble à MONT-7K2P-9QXA (parfois avec des signes en plus, pour tes ceintures).';return false}
+ const ce=r.ceintures?' Ceintures d’exercices : '+r.ceintures+(r.nouvellesCeintures?' (dont '+r.nouvellesCeintures+' retrouvée'+(r.nouvellesCeintures>1?'s':'')+')':'')+'.':'';
+ if(!r.niveaux.length&&!r.ceintures){m.textContent='Ce code est celui d’une montgolfière encore au sol : rien à retrouver.';return false}
  const liste=r.niveaux.map(n=>niveauDe(n.id).nom+' : '+fr(n.alt)+' m').join(' · ');
- msgSauv=(r.niveaux.some(n=>n.monte)?'Montgolfière retrouvée ! ':'Rien ne change : ta montgolfière ne redescend jamais. ')+liste+'.';
- if(!AS.actif()){const h=r.niveaux.reduce((a,b)=>b.alt>a.alt?b:a);AS.memoriserActif(h.id)}
+ msgSauv=(r.niveaux.length?(r.niveaux.some(n=>n.monte)?'Montgolfière retrouvée ! ':'Rien ne change : ta montgolfière ne redescend jamais. ')+liste+'.':'')+ce;
+ if(!AS.actif()&&r.niveaux.length){const h=r.niveaux.reduce((a,b)=>b.alt>a.alt?b:a);AS.memoriserActif(h.id)}
  const y=scrollY;router();scrollTo(0,y);
  return false;
 }
@@ -1251,12 +1261,25 @@ function vueAutomatismes(n){
   ${n.chapitres.filter(c=>c.liste).map(sectionListe).join('')}
  </div>`,null,{pied:piedAscension(n.id)});
 }
+/* ---------- Carte « Exercices » : la page de tous les exercices d'une classe, par ceintures ---------- */
+const CEINT=[['Blanche','#fff'],['Jaune','#ffd23f'],['Verte','#2fa35b'],['Bleue','#1f6fd6'],['Noire','#1b1b1f']];
+function carteExercices(n){
+ if(!n.exercices)return '';
+ let m=0,nb=0;try{const c=AS.ceintures(),ids=n.chapitres.map(x=>x.id);for(const k in c)if(ids.includes(k)){m|=c[k];for(let b=0;b<5;b++)if(c[k]&(1<<b))nb++}}catch(e){}
+ const vig=`<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 30h56v12H8z" fill="#1b1b1f"/><path d="M33 27h6v18h-6z" fill="#3a3a40"/><path d="M34 42l-9 22 7 1 6-17zM38 42l9 22-7 1-6-17z" fill="#1b1b1f"/><path d="M8 33h56M8 39h56" stroke="#ffd23f" stroke-width="1.4"/></svg>`;
+ return `<a class="chap exos-niv a-monte" ${d(0,.15)} href="pages/${esc(n.exercices)}/index.html"><span class="vig">${vig}</span>
+  <span><span class="eti" style="color:var(--c)">Exercices</span><br><span class="t">Gagne tes ceintures</span>
+  <span class="s">${nb?nb+' ceinture'+(nb>1?'s':'')+' gagnée'+(nb>1?'s':'')+' · ':''}De la blanche à la noire, tous les chapitres.</span>
+  <span class="ceint-mini" aria-hidden="true">${CEINT.map((c,b)=>`<i class="${m&(1<<b)?'oui':''}" style="background:${c[1]}"></i>`).join('')}</span></span>
+  <span class="fl" aria-hidden="true">›</span></a>`;
+}
 function niveau(n){
  ouvrir(`<div class="vue c-${n.couleur}">
   <button class="retour a-haut" data-parent="#">${ICO.gauche} Accueil</button>
   <section class="bandeau a-pop" ${d(0,.05)}><span class="gros">${esc(n.nom)}</span><span>${esc(n.accroche)}</span><canvas id="fractale" aria-hidden="true"></canvas><button class="rejouer" onclick="rejouerFn&&rejouerFn()">↻ Rejouer</button></section>
   ${onglets(n,'chap')}
   <div class="chapitres">
+   ${carteExercices(n)}
    ${n.bientot&&!n.chapitres.length||!n.chapitres.some(c=>!c.liste)?`<div class="enigme a-monte"><p class="q">Les chapitres de ${esc(n.nom)} arrivent bientôt.</p><p class="doux">Les pages seront mises en ligne au fil du temps.</p></div>`:''}${verrousApres(n,null)}${n.chapitres.map((c,i)=>{if(c.liste)return '';const ns=(c.seances||[]).length,nj=nbJeux(c),le=c.ressources.some(r=>r.type==='lecon');
     const dedans=`<span class="haut">${window.ILLU&&ILLU[c.id]?`<span class="vig">${ILLU[c.id]}</span>`:`<span class="num">${c.num??'★'}</span>`}<span><span class="eti" style="color:var(--c)">${c.num?'Chapitre '+c.num:'Entraînement'}</span><br><span class="t">${esc(c.titre)}</span></span></span>
      ${c.bientot?'<span class="s">Bientôt en ligne</span>':`<span class="puces">${le?`<span class="puce">${ICO.lecon} Leçon</span>`:''}${ns?`<span class="puce">${ICO.exos} ${ns} séance${ns>1?'s':''}</span>`:''}${nj?`<span class="puce jeu">${ICO.jeu} ${nj} mini-jeu${nj>1?'x':''}</span>`:''}</span>`}`;

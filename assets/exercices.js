@@ -1,0 +1,573 @@
+/* =========================================================
+   MOTEUR DES PAGES « EXERCICES » (une page par classe, tous les chapitres)
+   Styles : assets/exercices.css — Exemple : pages/4e-exercices/index.html
+
+   Les 5 ceintures (k = 0 à 4) :
+     0 blanche : appliquer directement la définition
+     1 jaune   : une technique de calcul
+     2 verte   : plusieurs étapes
+     3 bleue   : un problème dans un contexte concret
+     4 noire   : un défi de raisonnement
+   Une ceinture est gagnée, pour un chapitre, quand l'élève a réussi POUR (= 5) exercices
+   vérifiés automatiquement de cette couleur, sans avoir ouvert la correction avant.
+   Les ceintures gagnées partent dans le code de sauvegarde de la montgolfière (assets/ascension.js).
+
+   Un fichier par chapitre :  assets/exercices/<id du chapitre>.js  qui appelle
+     EXO.chapitre("4e-ch4", { exos: [ … ] });
+
+   Un exercice :
+     { id: "J1", c: 1 (ceinture), titre: "…",
+       — vérifié ici —
+       gen: function (U, F) { return { enonce, fig, champs, indice, correction }; }   (valeurs au hasard : bouton 🎲)
+       ou bien  enonce, fig, champs, indice, correction  directement (exercice fixe)
+       — fait dans le cahier —
+       cahier: true, enonce, fig, indice, correction (une rédaction modèle) }
+     « indice » est facultatif : ne le mettre que s'il aide vraiment.
+
+   Les champs (vérifiés ici) :
+     { k: "num", pre: "BC =", post: "cm", ans: 15, tol: 0.001, arr: 1, exact: 14.866,
+       p: [{ v: 225, m: "message ciblé pour cette erreur" }] }
+         arr = nombre de chiffres après la virgule attendus (valeur approchée) ; exact = la valeur exacte
+     { k: "choix", q: "question", o: [{ t: "réponse", ok: true }, { t: "…", m: "pourquoi c'est faux" }] }
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var POUR = 5;
+  var CEIN = [
+    { nom: "blanche", c: "#ffffff", f: "#1b2a5e", d: "J'applique la définition." },
+    { nom: "jaune", c: "#ffd23f", f: "#1b2a5e", d: "J'utilise une technique de calcul." },
+    { nom: "verte", c: "#2fa35b", f: "#fff", d: "J'enchaîne plusieurs étapes." },
+    { nom: "bleue", c: "#1f6fd6", f: "#fff", d: "Je résous un problème concret." },
+    { nom: "noire", c: "#1b1b1f", f: "#fff", d: "Je relève un défi de raisonnement." }
+  ];
+
+  /* ---------------- utilitaires (aussi utilisés par les fichiers de chapitre) ---------------- */
+  var U = {
+    rnd: function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); },
+    pick: function (t) { return t[Math.floor(Math.random() * t.length)]; },
+    melange: function (t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; },
+    r: function (x, d) { var p = Math.pow(10, d === undefined ? 6 : d); return Math.round(x * p) / p; },
+    fr: function (x, d) {
+      var s = (+(+x).toFixed(d === undefined ? 6 : d)).toString(), neg = s.charAt(0) === "-";
+      if (neg) s = s.slice(1);
+      var p = s.split("."), e = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      return '<span class="n">' + (neg ? "−" : "") + e + (p[1] ? "," + p[1] : "") + "</span>";
+    },
+    /* le même, sans balise (pour les figures SVG) */
+    t: function (x, d) {
+      var s = (+(+x).toFixed(d === undefined ? 6 : d)).toString();
+      return s.replace("-", "−").replace(".", ",");
+    },
+    lire: function (txt) {
+      var s = String(txt).replace(/[\s  ]/g, "").replace("−", "-").replace(",", ".").replace(/[a-zA-Zéèêàùôîâ²³°%€]+$/, "");
+      if (!/^-?\d+(\.\d+)?$/.test(s) && !/^-?\.\d+$/.test(s)) return null;
+      return parseFloat(s);
+    },
+    nb: function (s) { return String(s).replace(/ ([?!:;»])/g, " $1").replace(/« /g, "« "); },
+    G: function (id, txt) { return '<span class="gl" data-t="' + id + '">' + txt + "</span>"; },
+    /* trois lettres pour nommer un triangle */
+    noms: function () {
+      return U.pick(["ABC", "DEF", "EFG", "GHI", "IJK", "KLM", "MNP", "PQR", "RST", "UVW", "LMN", "BCD", "JKL", "STU", "HIJ"]).split("");
+    },
+    /* une rédaction modèle, ligne par ligne, sur un cahier réglé */
+    redac: function (lignes) {
+      return '<ol class="redac">' + lignes.map(function (l) { return "<li>" + U.nb(l) + "</li>"; }).join("") + "</ol>";
+    }
+  };
+
+  /* ---------------- figures (SVG en texte) ---------------- */
+  var INK = "#1b2a5e";
+  function f1(x) { return (Math.round(x * 10) / 10).toString(); }
+  function add(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function mul(a, k) { return [a[0] * k, a[1] * k]; }
+  function len(a) { return Math.sqrt(a[0] * a[0] + a[1] * a[1]); }
+  function norm(a) { var l = len(a) || 1; return [a[0] / l, a[1] / l]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1]; }
+  function pts(a) { return a.map(function (p) { return f1(p[0]) + "," + f1(p[1]); }).join(" "); }
+  var F = {
+    INK: INK,
+    svg: function (W, H, alt, inner) {
+      return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + String(alt).replace(/"/g, "&quot;") + '" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
+    },
+    T: function (x, y, txt, o) {
+      o = o || {};
+      var cls = o.c || "fx";
+      if (txt === "?") cls += " fx-q";
+      return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + (o.a || "middle") + '" dominant-baseline="central" font-size="' + (o.s || 15) + '" class="' + cls + '"' + (o.f ? ' style="fill:' + o.f + '"' : "") + ">" + txt + "</text>";
+    },
+    L: function (a, b, st, w, extra) {
+      return '<line x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '" stroke="' + (st || INK) + '" stroke-width="' + (w || 2.5) + '" ' + (extra || "") + "/>";
+    },
+    P: function (points, fill, st, w, extra) {
+      return '<polygon points="' + pts(points) + '" fill="' + (fill || "#fff") + '" stroke="' + (st || INK) + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round" ' + (extra || "") + "/>";
+    },
+    /* codage de l'angle droit en V (A et B : les deux autres points) */
+    D: function (V, A, B, m) {
+      m = m || 12;
+      var u = norm(sub(A, V)), v = norm(sub(B, V));
+      var p1 = add(V, mul(u, m)), p3 = add(V, mul(v, m)), p2 = add(p1, mul(v, m));
+      return '<polygon points="' + pts([V, p1, p2, p3]) + '" fill="#ffd23f" stroke="' + INK + '" stroke-width="1.4"/>';
+    },
+    /* étiquette d'un côté, posée à l'extérieur du triangle (cen = centre du triangle) */
+    cote: function (cen, A, B, txt, s) {
+      if (!txt) return "";
+      var mid = mul(add(A, B), 0.5), d = norm(sub(mid, cen));
+      var anc = d[0] > 0.35 ? "start" : (d[0] < -0.35 ? "end" : "middle");
+      var pos = add(mid, [d[0] * 9, d[1] * (anc === "middle" ? 15 : 10)]);
+      return F.T(pos[0], pos[1], txt, { a: anc, s: s || 15, c: txt === "?" ? "fx" : "fx fx-l" });
+    },
+    /* place des points (coordonnées libres) dans un cadre W × H */
+    cadrer: function (all, W, H, pad, max) {
+      var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var bw = (x1 - x0) || 1, bh = (y1 - y0) || 1;
+      var sc = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh);
+      if (max) sc = Math.min(sc, max);
+      var ox = (W - bw * sc) / 2 - x0 * sc, oy = (H - bh * sc) / 2 - y0 * sc;
+      return function (p) { return [p[0] * sc + ox, p[1] * sc + oy]; };
+    },
+    /* Triangle rectangle en R ; RP = a, RQ = b (proportions du dessin). th = direction de [RP] en degrés,
+       s = 1 ou −1 (sens), n = [R, P, Q] (noms), lab = { RP, RQ, PQ } (étiquettes), carres = [aire RP, aire RQ, aire PQ] */
+    tri: function (o) {
+      var W = o.W || 280, H = o.H || 210, n = o.n, t = (o.th || 0) * Math.PI / 180, s = o.s || 1;
+      var R = [0, 0], P = [o.a * Math.cos(t), o.a * Math.sin(t)], Q = [-o.b * s * Math.sin(t), o.b * s * Math.cos(t)];
+      var all = [R, P, Q], sq = null;
+      function carre(U1, V1, Wp) {
+        var e = sub(V1, U1), Ls = len(e), nn = norm([-e[1], e[0]]);
+        if (dot(nn, sub(mul(add(U1, V1), 0.5), Wp)) < 0) nn = mul(nn, -1);
+        var off = mul(nn, Ls);
+        return [U1, V1, add(V1, off), add(U1, off)];
+      }
+      if (o.carres) { sq = [carre(R, P, Q), carre(R, Q, P), carre(P, Q, R)]; sq.forEach(function (c) { all = all.concat(c); }); }
+      var f = F.cadrer(all, W, H, o.carres ? 10 : 36, o.max || 26);
+      var r = f(R), p = f(P), q = f(Q), cen = [(r[0] + p[0] + q[0]) / 3, (r[1] + p[1] + q[1]) / 3], out = "";
+      if (sq) {
+        var cols = [["#fdeeea", "#e4553f"], ["#fff6d6", "#e0ae1b"], ["#e8f6ee", "#3fa766"]];
+        sq.forEach(function (c, i) {
+          var z = c.map(f), ctr = [(z[0][0] + z[2][0]) / 2, (z[0][1] + z[2][1]) / 2];
+          out += F.P(z, cols[i][0], cols[i][1], 2.2) + F.T(ctr[0], ctr[1], o.carres[i], { s: 15, c: o.carres[i] === "?" ? "fx" : "fx fx-l" });
+        });
+      }
+      out += F.P([r, p, q], o.fond || "#fff") + F.D(r, p, q);
+      if (n) [[r, n[0]], [p, n[1]], [q, n[2]]].forEach(function (x) {
+        var pos = add(x[0], mul(norm(sub(x[0], cen)), 15));
+        out += F.T(pos[0], pos[1], x[1], { s: 18, c: "fx fx-pt" });
+      });
+      var lab = o.lab || {};
+      if (!sq) out += F.cote(cen, r, p, lab.RP) + F.cote(cen, r, q, lab.RQ) + F.cote(cen, p, q, lab.PQ);
+      return F.svg(W, H, o.alt || "Triangle rectangle", out);
+    },
+    /* rectangle ABCD (noms n) avec la diagonale [AC] ; lab = { L, l, d } */
+    rect: function (o) {
+      var W = o.W || 300, H = o.H || 200, n = o.n || ["A", "B", "C", "D"], k = Math.min((W - 110) / o.L, (H - 70) / o.l);
+      var w = o.L * k, h = o.l * k, x0 = (W - w) / 2 - 10, y0 = (H - h) / 2;
+      var A = [x0, y0], B = [x0 + w, y0], C = [x0 + w, y0 + h], D = [x0, y0 + h], out = "";
+      out += F.P([A, B, C, D], o.fond || "#f3f7fe") + F.L(A, C, "#c2571a", 3, 'stroke-dasharray="7 5"') + F.D(B, A, C);
+      out += F.T(A[0] - 13, A[1] - 11, n[0], { s: 18, c: "fx fx-pt" }) + F.T(B[0] + 13, B[1] - 11, n[1], { s: 18, c: "fx fx-pt" }) + F.T(C[0] + 13, C[1] + 12, n[2], { s: 18, c: "fx fx-pt" }) + F.T(D[0] - 13, D[1] + 12, n[3], { s: 18, c: "fx fx-pt" });
+      var lab = o.lab || {};
+      if (lab.L) out += F.T((A[0] + B[0]) / 2, A[1] - 13, lab.L, { c: lab.L === "?" ? "fx" : "fx fx-l" });
+      if (lab.l) out += F.T(B[0] + 10, (B[1] + C[1]) / 2, lab.l, { a: "start", c: lab.l === "?" ? "fx" : "fx fx-l" });
+      if (lab.d) {
+        var m = mul(add(A, C), 0.5), nn = norm([-(C[1] - A[1]), C[0] - A[0]]);
+        out += '<rect x="' + f1(m[0] + nn[0] * 4 - 30) + '" y="' + f1(m[1] + nn[1] * 4 - 11) + '" width="60" height="22" rx="6" fill="#fff" opacity=".92"/>' + F.T(m[0] + nn[0] * 4, m[1] + nn[1] * 4, lab.d, { f: "#c2571a" });
+      }
+      return F.svg(W, H, o.alt || "Rectangle et sa diagonale", out);
+    }
+  };
+
+  /* ---------------- la ceinture dessinée ---------------- */
+  function ceinture(k, cls) {
+    var c = CEIN[k];
+    return '<svg class="' + (cls || "ceint") + '" viewBox="0 0 64 40" aria-hidden="true">' +
+      '<path d="M3 12h58v11H3z" fill="' + c.c + '" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M29 18l-9 19 7 2 6-15zM35 18l9 19-7 2-6-15z" fill="' + c.c + '" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<rect x="26" y="9" width="12" height="17" rx="3" fill="' + c.c + '" stroke="' + INK + '" stroke-width="2.2"/>' +
+      (k === 4 ? '<path d="M3 17.5h23M38 17.5h23" stroke="#ffd23f" stroke-width="1.3"/>' : "") +
+      "</svg>";
+  }
+
+  /* ---------------- état sur l'appareil (via assets/ascension.js) ---------------- */
+  var A = window.ASC;
+  function lireEtat() {
+    if (A && A.lireCeintures) return A.lireCeintures();
+    var o = null; try { o = JSON.parse(localStorage.getItem("maths-ceintures") || "null"); } catch (e) {}
+    if (!o || o.v !== 1) o = { v: 1, cein: {}, ok: {} };
+    o.cein = o.cein || {}; o.ok = o.ok || {}; return o;
+  }
+  function ecrireEtat(o) {
+    if (A && A.ecrireCeintures) A.ecrireCeintures(o);
+    else try { localStorage.setItem("maths-ceintures", JSON.stringify(o)); } catch (e) {}
+  }
+  function aCeinture(ch, k) { return !!((lireEtat().cein[ch] | 0) & (1 << k)); }
+  function nbReussis(ch, k) {
+    var ok = lireEtat().ok[ch] || {}, n = 0;
+    (CH[ch] ? CH[ch].exos : []).forEach(function (e) { if (e.c === k && !e.cahier && ok[e.id]) n++; });
+    return n;
+  }
+  function estReussi(ch, id) { var ok = lireEtat().ok[ch] || {}; return !!ok[id]; }
+  function estVu(ch, id) { var v = (lireEtat().vu || {})[ch] || {}; return !!v[id]; }
+  function marquer(ch, id, quoi) {
+    var o = lireEtat();
+    o[quoi] = o[quoi] || {}; o[quoi][ch] = o[quoi][ch] || {}; o[quoi][ch][id] = 1;
+    ecrireEtat(o);
+  }
+
+  /* ---------------- chapitres ---------------- */
+  var CH = {};
+  function chapitre(id, def) { CH[id] = def; }
+
+  /* ---------------- la page ---------------- */
+  var CFG, VISIBLES = [], BIENTOT = [], LISTE = [], ROOT, F_ETAT = { ch: "", b: -1, n: 4, hasard: null };
+  var CARTES = {};   // cartes affichées : clé → état de la carte
+
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function Ch(id) { for (var i = 0; i < VISIBLES.length; i++) if (VISIBLES[i].id === id) return VISIBLES[i]; return null; }
+  function nomCourt(c) { return "Ch. " + c.num; }
+  function titreCourt(c) { return c.court || c.titre; }
+
+  function lancer(cfg) {
+    CFG = cfg;
+    ROOT = document.getElementById(cfg.el || "exos");
+    var S = window.SITE, niv = null;
+    if (S) S.niveaux.forEach(function (n) { if (n.id === cfg.niveau) niv = n; });
+    var ouverts = niv ? niv.chapitres.map(function (c) { return c.id; }) : null;
+    var aCharger = [];
+    (cfg.chapitres || []).forEach(function (c) {
+      var cat = niv ? niv.chapitres.filter(function (x) { return x.id === c.id; })[0] : null;
+      if (ouverts && ouverts.indexOf(c.id) === -1) return;           // chapitre réservé (mot de passe) : absent de la page
+      var info = { id: c.id, num: cat ? cat.num : c.num, titre: cat ? cat.titre.replace(/ \(réservé\)$/, "") : c.titre, court: c.court, pret: !!c.pret };
+      if (info.pret) { VISIBLES.push(info); aCharger.push(c.id); } else BIENTOT.push(info);
+    });
+    try { var f = JSON.parse(sessionStorage.getItem("exos-filtres-" + cfg.niveau) || "null"); if (f) { F_ETAT.ch = f.ch || ""; F_ETAT.b = typeof f.b === "number" ? f.b : -1; } } catch (e) {}
+    var i = 0;
+    (function suivant() {
+      if (i >= aCharger.length) { pret(); return; }
+      var id = aCharger[i++];
+      if (CH[id]) { suivant(); return; }               // déjà chargé (fichier inclus dans la page)
+      var s = document.createElement("script");
+      s.src = (cfg.racine || "../../") + "assets/exercices/" + id + ".js?v=" + (cfg.version || "1");
+      s.onload = suivant;
+      s.onerror = function () { VISIBLES = VISIBLES.filter(function (c) { return c.id !== id; }); suivant(); };
+      document.body.appendChild(s);
+    })();
+  }
+
+  function pret() {
+    VISIBLES = VISIBLES.filter(function (c) { return CH[c.id] && CH[c.id].exos.length; });
+    if (F_ETAT.ch && !Ch(F_ETAT.ch)) F_ETAT.ch = "";
+    if (!F_ETAT.ch && VISIBLES.length === 1) F_ETAT.ch = VISIBLES[0].id;
+    ROOT.innerHTML =
+      '<section class="tableau" id="tableau" aria-labelledby="tab-t"></section>' +
+      '<section class="filtres" id="filtres" aria-label="Choisir les exercices"></section>' +
+      '<div class="liste" id="liste" aria-live="polite"></div>' +
+      '<section class="sauv" id="sauv" aria-labelledby="sauv-t"></section>';
+    rendreTableau(); rendreFiltres(); rendreListe(); rendreSauvegarde();
+  }
+
+  /* --- Mes ceintures : une ligne par chapitre --- */
+  function rendreTableau() {
+    var t = document.getElementById("tableau");
+    var h = '<h2 id="tab-t">Mes ceintures</h2><p class="doux">Une ceinture = ' + POUR + " exercices réussis ici, de sa couleur, sans ouvrir la correction avant. Touche une ceinture pour t'entraîner.</p>";
+    h += '<div class="t-lignes">';
+    VISIBLES.forEach(function (c) {
+      h += '<div class="t-ligne"><span class="t-ch"><b>' + nomCourt(c) + "</b> " + esc(titreCourt(c)) + '</span><span class="t-cein">';
+      CEIN.forEach(function (b, k) {
+        var tot = CH[c.id].exos.filter(function (e) { return e.c === k && !e.cahier; }).length;
+        if (!tot) { h += '<span class="t-b vide"></span>'; return; }
+        var g = aCeinture(c.id, k), n = Math.min(POUR, nbReussis(c.id, k));
+        h += '<button type="button" class="t-b' + (g ? " oui" : "") + '" data-ch="' + c.id + '" data-b="' + k + '" aria-label="Ceinture ' + b.nom + " : " + (g ? "gagnée" : n + " sur " + POUR) + '">' + ceinture(k) +
+          '<span class="t-n">' + (g ? "✓" : n + "/" + POUR) + "</span></button>";
+      });
+      h += "</span></div>";
+    });
+    h += "</div>";
+    if (BIENTOT.length) h += '<p class="bientot">Bientôt ici : ' + BIENTOT.map(function (c) { return nomCourt(c) + " " + esc(titreCourt(c)); }).join(" · ") + ".</p>";
+    t.innerHTML = h;
+    Array.prototype.forEach.call(t.querySelectorAll(".t-b[data-ch]"), function (b) {
+      b.addEventListener("click", function () {
+        F_ETAT.ch = b.getAttribute("data-ch"); F_ETAT.b = +b.getAttribute("data-b"); F_ETAT.n = 4; F_ETAT.hasard = null;
+        sauverFiltres(); rendreFiltres(); rendreListe();
+        document.getElementById("filtres").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function sauverFiltres() { try { sessionStorage.setItem("exos-filtres-" + CFG.niveau, JSON.stringify({ ch: F_ETAT.ch, b: F_ETAT.b })); } catch (e) {} }
+
+  /* --- filtres à toucher --- */
+  function rendreFiltres() {
+    var f = document.getElementById("filtres"), h = "";
+    if (VISIBLES.length > 1) {
+      h += '<div class="f-rang"><span class="f-eti">Chapitre</span><div class="puces">' +
+        '<button type="button" class="puce' + (!F_ETAT.ch ? " on" : "") + '" data-ch="">Tous</button>' +
+        VISIBLES.map(function (c) { return '<button type="button" class="puce' + (F_ETAT.ch === c.id ? " on" : "") + '" data-ch="' + c.id + '"><b>' + nomCourt(c) + "</b> " + esc(titreCourt(c)) + "</button>"; }).join("") +
+        "</div></div>";
+    } else if (VISIBLES.length === 1) {
+      h += '<div class="f-rang"><span class="f-eti">Chapitre</span><div class="puces"><span class="puce on fixe"><b>' + nomCourt(VISIBLES[0]) + "</b> " + esc(titreCourt(VISIBLES[0])) + "</span></div></div>";
+    }
+    h += '<div class="f-rang"><span class="f-eti">Ceinture</span><div class="puces">' +
+      '<button type="button" class="puce' + (F_ETAT.b < 0 ? " on" : "") + '" data-b="-1">Toutes</button>' +
+      CEIN.map(function (b, k) { return '<button type="button" class="puce p-cein' + (F_ETAT.b === k ? " on" : "") + '" data-b="' + k + '" title="' + b.d + '">' + ceinture(k, "ceint mini") + b.nom + "</button>"; }).join("") +
+      "</div></div>";
+    if (F_ETAT.b >= 0) h += '<p class="f-but">' + ceinture(F_ETAT.b, "ceint mini") + "<span><b>Ceinture " + CEIN[F_ETAT.b].nom + "</b> : " + CEIN[F_ETAT.b].d + "</span></p>";
+    h += '<button type="button" class="hasard" id="b-hasard">🎲 Exercice au hasard</button>';
+    f.innerHTML = h;
+    Array.prototype.forEach.call(f.querySelectorAll("[data-ch]"), function (b) {
+      b.addEventListener("click", function () { F_ETAT.ch = b.getAttribute("data-ch"); F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); });
+    });
+    Array.prototype.forEach.call(f.querySelectorAll("[data-b]"), function (b) {
+      b.addEventListener("click", function () { F_ETAT.b = +b.getAttribute("data-b"); F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); });
+    });
+    document.getElementById("b-hasard").addEventListener("click", tirerHasard);
+  }
+
+  function filtrer() {
+    var l = [];
+    VISIBLES.forEach(function (c) {
+      if (F_ETAT.ch && F_ETAT.ch !== c.id) return;
+      CH[c.id].exos.forEach(function (e, i) { if (F_ETAT.b < 0 || e.c === F_ETAT.b) l.push({ ch: c.id, e: e, i: i, num: c.num }); });
+    });
+    l.sort(function (x, y) { return (x.e.c - y.e.c) || (x.num - y.num) || (x.i - y.i); });
+    return l;
+  }
+
+  function tirerHasard() {
+    var l = filtrer();
+    if (!l.length) return;
+    var pas = l.filter(function (x) { return !estReussi(x.ch, x.e.id) && (!F_ETAT.hasard || F_ETAT.hasard !== x.ch + ":" + x.e.id); });
+    var pool = pas.length ? pas : l.filter(function (x) { return !F_ETAT.hasard || F_ETAT.hasard !== x.ch + ":" + x.e.id; });
+    if (!pool.length) pool = l;
+    var x = U.pick(pool);
+    F_ETAT.hasard = x.ch + ":" + x.e.id;
+    rendreListe();
+    document.getElementById("liste").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function rendreListe() {
+    var L = document.getElementById("liste"), l = filtrer();
+    LISTE = l; CARTES = {};
+    L.innerHTML = "";
+    if (F_ETAT.hasard) {
+      var x = l.filter(function (y) { return y.ch + ":" + y.e.id === F_ETAT.hasard; })[0];
+      if (x) {
+        L.appendChild(el('<div class="bandeau-hasard"><span>🎲 Tiré au hasard</span><button type="button" id="h-autre">🎲 Un autre</button><button type="button" id="h-liste">Toute la liste</button></div>'));
+        L.appendChild(carte(x));
+        document.getElementById("h-autre").addEventListener("click", tirerHasard);
+        document.getElementById("h-liste").addEventListener("click", function () { F_ETAT.hasard = null; rendreListe(); });
+        lierGlossaire(L);
+        return;
+      }
+      F_ETAT.hasard = null;
+    }
+    if (!l.length) { L.appendChild(el('<p class="vide">Pas encore d\'exercice ici.</p>')); return; }
+    var nb = Math.min(F_ETAT.n, l.length);
+    L.appendChild(el('<p class="compte">' + nb + " exercice" + (nb > 1 ? "s" : "") + " sur " + l.length + "</p>"));
+    l.slice(0, nb).forEach(function (x) { L.appendChild(carte(x)); });
+    if (nb < l.length) {
+      var plus = el('<button type="button" class="plus">Voir ' + Math.min(4, l.length - nb) + " exercice" + (l.length - nb > 1 ? "s" : "") + " de plus</button>");
+      plus.addEventListener("click", function () {
+        var avant = F_ETAT.n; F_ETAT.n += 4; plus.remove();
+        l.slice(avant, Math.min(F_ETAT.n, l.length)).forEach(function (y) { L.appendChild(carte(y)); });
+        L.querySelector(".compte").textContent = Math.min(F_ETAT.n, l.length) + " exercice" + (l.length > 1 ? "s" : "") + " sur " + l.length;
+        if (F_ETAT.n < l.length) L.appendChild(plus), plus.textContent = "Voir " + Math.min(4, l.length - F_ETAT.n) + " exercice" + (l.length - F_ETAT.n > 1 ? "s" : "") + " de plus";
+        lierGlossaire(L);
+      });
+      L.appendChild(plus);
+    }
+    lierGlossaire(L);
+  }
+  function lierGlossaire(root) { if (window.GLOSSAIRE && window.GLOSSAIRE.lier) window.GLOSSAIRE.lier(root); }
+
+  /* --- une carte d'exercice --- */
+  function instance(e) {
+    if (e.gen) return e.gen(U, F);
+    return { enonce: e.enonce, fig: typeof e.fig === "function" ? e.fig(U, F) : e.fig, champs: e.champs, indice: e.indice, correction: e.correction };
+  }
+
+  function carte(x) {
+    var e = x.e, ch = x.ch, c = Ch(ch), b = CEIN[e.c], st = { x: x, d: instance(e), vu: false };
+    var cle = ch + ":" + e.id;
+    CARTES[cle] = st;
+    var node = el('<article class="exo" style="--bc:' + b.c + '" data-cle="' + cle + '"></article>');
+    st.node = node;
+    remplir(st);
+    return node;
+  }
+
+  function etiquette(st) {
+    var e = st.x.e, ch = st.x.ch;
+    if (e.cahier) return '<span class="badge cahier">✏️ Dans ton cahier</span>';
+    if (estReussi(ch, e.id)) return '<span class="badge ok">✓ Réussi</span>';
+    return '<span class="badge auto">Vérifié ici</span>';
+  }
+
+  function remplir(st) {
+    var e = st.x.e, ch = st.x.ch, c = Ch(ch), b = CEIN[e.c], d = st.d, node = st.node;
+    st.vu = !e.gen && estVu(ch, e.id);
+    var h = '<header class="exo-h">' + ceinture(e.c) + '<span class="exo-meta"><span class="exo-c">Ceinture ' + b.nom + " · " + nomCourt(c) + '</span><h3>' + U.nb(e.titre) + "</h3></span>" + etiquette(st) + "</header>";
+    h += '<div class="exo-corps' + (d.fig ? " a-fig" : "") + '"><div class="exo-texte">' + U.nb(d.enonce || "") + "</div>" + (d.fig ? '<figure class="exo-fig">' + d.fig + "</figure>" : "") + "</div>";
+    if (!e.cahier && d.champs) {
+      h += '<div class="champs">';
+      d.champs.forEach(function (f, i) {
+        if (f.k === "num") {
+          h += '<div class="champ" data-i="' + i + '"><label><span class="pre">' + U.nb(f.pre || "") + '</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + esc((f.pre || "Réponse").replace(/<[^>]+>/g, "")) + '"><span class="post">' + (f.post || "") + '</span></label><span class="retour" role="status"></span></div>';
+        } else if (f.k === "choix") {
+          h += '<div class="champ choix" data-i="' + i + '">' + (f.q ? '<p class="q">' + U.nb(f.q) + "</p>" : "") + '<div class="opts">' +
+            f.o.map(function (o, j) { return '<button type="button" class="opt" data-j="' + j + '" aria-pressed="false">' + U.nb(o.t) + "</button>"; }).join("") +
+            '</div><span class="retour" role="status"></span></div>';
+        }
+      });
+      h += "</div>";
+    } else if (e.cahier) {
+      h += '<p class="consigne-cahier">Fais-le sur ton cahier : un schéma si besoin, puis la rédaction complète. Ensuite, compare avec la correction.</p>';
+    }
+    h += '<div class="actions">' +
+      (!e.cahier && d.champs ? '<button type="button" class="b-verif">Vérifier</button>' : "") +
+      (d.indice ? '<button type="button" class="b-ind">💡 Un indice ?</button>' : "") +
+      '<button type="button" class="b-cor">Correction</button>' +
+      (e.gen ? '<button type="button" class="b-new" title="Le même exercice avec d\'autres nombres">🎲 Nouvelles valeurs</button>' : "") +
+      "</div>";
+    h += '<div class="msg" role="status" aria-live="polite"></div>';
+    if (d.indice) h += '<div class="indice" hidden><b>Indice</b> ' + U.nb(d.indice) + "</div>";
+    h += '<div class="correction" hidden><div class="cor-t">Correction</div>' + U.nb(d.correction || "") + "</div>";
+    node.innerHTML = h;
+    node.classList.toggle("reussi", !e.cahier && estReussi(ch, e.id));
+
+    Array.prototype.forEach.call(node.querySelectorAll(".champ.choix"), function (cz) {
+      Array.prototype.forEach.call(cz.querySelectorAll(".opt"), function (o) {
+        o.addEventListener("click", function () {
+          Array.prototype.forEach.call(cz.querySelectorAll(".opt"), function (z) { z.setAttribute("aria-pressed", "false"); z.classList.remove("ok", "ko"); });
+          o.setAttribute("aria-pressed", "true");
+          cz.querySelector(".retour").textContent = ""; cz.classList.remove("ok", "ko");
+        });
+      });
+    });
+    Array.prototype.forEach.call(node.querySelectorAll("input"), function (inp) {
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); verifier(st); } });
+      inp.addEventListener("input", function () { var cz = inp.closest(".champ"); cz.classList.remove("ok", "ko"); cz.querySelector(".retour").textContent = ""; });
+    });
+    var bv = node.querySelector(".b-verif"); if (bv) bv.addEventListener("click", function () { verifier(st); });
+    var bi = node.querySelector(".b-ind");
+    if (bi) bi.addEventListener("click", function () { var p = node.querySelector(".indice"); p.hidden = !p.hidden; bi.textContent = p.hidden ? "💡 Un indice ?" : "💡 Cacher l'indice"; });
+    var bc = node.querySelector(".b-cor");
+    bc.addEventListener("click", function () {
+      var p = node.querySelector(".correction");
+      if (p.hidden && !e.cahier && !estReussiInst(st) && !st.vu) {
+        st.vu = true;
+        if (!e.gen) marquer(ch, e.id, "vu");
+        msg(st, e.gen ? "Correction ouverte : cette fois, l'exercice ne compte pas pour la ceinture. Touche 🎲 pour le refaire avec d'autres nombres."
+          : "Correction ouverte : cet exercice ne compte plus pour la ceinture. Il en reste d'autres de la même couleur !", "info");
+      }
+      p.hidden = !p.hidden; bc.textContent = p.hidden ? "Correction" : "Cacher la correction";
+      if (!p.hidden) lierGlossaire(p);
+    });
+    var bn = node.querySelector(".b-new");
+    if (bn) bn.addEventListener("click", function () { st.d = instance(e); st.vu = false; st.fait = false; remplir(st); lierGlossaire(node); });
+  }
+  function estReussiInst(st) { return !!st.fait; }
+
+  function msg(st, t, type) { var m = st.node.querySelector(".msg"); m.className = "msg " + (type || ""); m.innerHTML = t; }
+
+  function verifier(st) {
+    var e = st.x.e, ch = st.x.ch, d = st.d, tout = true, vide = false;
+    d.champs.forEach(function (f, i) {
+      var cz = st.node.querySelector('.champ[data-i="' + i + '"]'), r = cz.querySelector(".retour"), bon = false, m = "";
+      if (f.k === "num") {
+        var v = U.lire(cz.querySelector("input").value);
+        if (cz.querySelector("input").value.trim() === "") { vide = true; m = ""; }
+        else if (v === null) m = "Écris seulement un nombre (avec une virgule si besoin).";
+        else {
+          var tol = f.tol == null ? 1e-6 : f.tol;
+          if (Math.abs(v - f.ans) <= tol + 1e-9) bon = true;
+          else {
+            (f.p || []).forEach(function (p) { if (!m && Math.abs(v - p.v) <= (p.tol == null ? Math.max(tol, 1e-6) : p.tol) + 1e-9) m = p.m; });
+            if (!m && f.arr != null && f.exact != null) {
+              var pas = Math.pow(10, -f.arr);
+              if (Math.abs(v - f.exact) < pas) m = f.arr === 0 ? "Presque ! Arrondis à l'unité : aucun chiffre après la virgule." : "Presque ! Arrondis au " + (f.arr === 1 ? "dixième : un seul chiffre" : "centième : deux chiffres") + " après la virgule.";
+            }
+            if (!m) m = "Ce n'est pas ça. Reprends ton calcul étape par étape.";
+          }
+        }
+      } else if (f.k === "choix") {
+        var sel = cz.querySelector('.opt[aria-pressed="true"]');
+        if (!sel) { vide = true; }
+        else {
+          var o = f.o[+sel.getAttribute("data-j")];
+          bon = !!o.ok; m = bon ? "" : (o.m || "Ce n'est pas la bonne réponse.");
+          sel.classList.toggle("ok", bon); sel.classList.toggle("ko", !bon);
+        }
+      }
+      cz.classList.toggle("ok", bon); cz.classList.toggle("ko", !bon && !!m);
+      r.innerHTML = bon ? "✓" : U.nb(m);
+      if (!bon) tout = false;
+    });
+    if (vide && !tout) { msg(st, "Réponds à toutes les questions avant de vérifier.", "info"); return; }
+    if (!tout) { msg(st, "Pas encore : lis le message sous ta réponse, corrige, puis vérifie à nouveau.", "ko"); return; }
+    st.fait = true;
+    if (st.vu) { msg(st, "Juste ! Mais la correction était ouverte : " + (e.gen ? "touche 🎲 et refais-le seul pour qu'il compte." : "essaie un autre exercice de cette couleur."), "info"); return; }
+    var deja = estReussi(ch, e.id);
+    marquer(ch, e.id, "ok");
+    var n = Math.min(POUR, nbReussis(ch, e.c)), b = CEIN[e.c];
+    st.node.classList.add("reussi");
+    var badge = st.node.querySelector(".badge"); if (badge) { badge.className = "badge ok"; badge.textContent = "✓ Réussi"; }
+    st.node.querySelector(".exo-h").insertAdjacentHTML("beforeend", '<span class="tampon" aria-hidden="true">Réussi !</span>');
+    if (aCeinture(ch, e.c)) msg(st, "Bravo, c'est juste ! " + (deja ? "" : "Ceinture " + b.nom + " déjà gagnée : tu t'entraînes encore, c'est parfait."), "ok");
+    else if (n >= POUR) { msg(st, "Bravo, c'est juste !", "ok"); gagner(ch, e.c); }
+    else msg(st, "Bravo, c'est juste ! Ceinture " + b.nom + " : <b>" + n + "/" + POUR + "</b>" + (deja ? " (cet exercice était déjà compté)" : "") + ".", "ok");
+    rendreTableau();
+  }
+
+  /* --- ceinture gagnée --- */
+  function gagner(ch, k) {
+    var neuve = A && A.gagnerCeinture ? A.gagnerCeinture(ch, k) : (function () { var o = lireEtat(); o.cein[ch] = (o.cein[ch] | 0) | (1 << k); ecrireEtat(o); return true; })();
+    if (!neuve) return;
+    var c = Ch(ch), b = CEIN[k], suiv = k < 4 && CH[ch].exos.some(function (e) { return e.c === k + 1; }) ? k + 1 : -1;
+    var v = el('<div class="voile-cein" role="dialog" aria-modal="true" aria-labelledby="gagne-t"><div class="gagne">' +
+      '<div class="gagne-dessin">' + ceinture(k, "ceint geante") + "</div>" +
+      '<h2 id="gagne-t">Ceinture ' + b.nom + " gagnée !</h2>" +
+      "<p>" + nomCourt(c) + " · " + esc(titreCourt(c)) + "</p>" +
+      '<p class="doux">Elle est gardée sur cet appareil et dans ton code de sauvegarde (en bas de la page).</p>' +
+      '<div class="actions">' + (suiv >= 0 ? '<button type="button" class="b-verif" data-s="1">Passer à la ceinture ' + CEIN[suiv].nom + "</button>" : "") +
+      '<button type="button" class="b-cor" data-s="0">Continuer</button></div></div></div>');
+    document.body.appendChild(v);
+    function fermer(aller) {
+      v.remove();
+      if (aller) { F_ETAT.ch = ch; F_ETAT.b = suiv; F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); document.getElementById("filtres").scrollIntoView({ behavior: "smooth" }); }
+    }
+    Array.prototype.forEach.call(v.querySelectorAll("button"), function (bt) { bt.addEventListener("click", function () { fermer(bt.getAttribute("data-s") === "1"); }); });
+    v.addEventListener("click", function (ev) { if (ev.target === v) fermer(false); });
+    setTimeout(function () { var bt = v.querySelector("button"); if (bt) bt.focus(); }, 50);
+    rendreTableau(); rendreSauvegarde();
+  }
+
+  /* --- code de sauvegarde (le même que la montgolfière) --- */
+  function rendreSauvegarde() {
+    var s = document.getElementById("sauv");
+    if (!A || !A.coder) { s.innerHTML = '<h2 id="sauv-t">Ma sauvegarde</h2><p class="doux">Ta progression reste sur cet appareil.</p>'; return; }
+    var code = A.aDuProgres() ? A.coder() : "";
+    s.innerHTML = '<h2 id="sauv-t">Mon code de sauvegarde</h2>' +
+      '<p class="doux">C\'est le même code que ta montgolfière : il garde ton altitude et tes ceintures. Tes ceintures restent sur cet appareil ; le code sert à les retrouver sur un autre.</p>' +
+      (code ? '<div class="code" id="code-sauv">' + esc(code) + '</div><div class="rang"><button type="button" class="b-cor" id="b-copier">Copier mon code</button></div><p class="etat" id="etat-copie" role="status"></p>'
+        : '<p class="doux">Ton code apparaîtra ici dès ta première ceinture.</p>') +
+      '<form id="f-code"><label for="saisie-code">J\'ai changé d\'appareil : je saisis mon code</label><div class="rang"><input id="saisie-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONT-XXXX-XXXX…"><button class="b-cor" type="submit">Retrouver</button></div></form>' +
+      '<p class="etat" id="etat-code" role="status"></p>';
+    var bc = document.getElementById("b-copier");
+    if (bc) bc.addEventListener("click", function () {
+      var elc = document.getElementById("code-sauv"), m = document.getElementById("etat-copie");
+      var choisir = function () { var r = document.createRange(); r.selectNodeContents(elc); var se = getSelection(); se.removeAllRanges(); se.addRange(r); m.textContent = "Code sélectionné : copie-le avec ton appareil."; };
+      try { navigator.clipboard.writeText(elc.textContent.trim()).then(function () { m.textContent = "Code copié. Garde-le dans ton cahier."; }, choisir); } catch (e) { choisir(); }
+    });
+    document.getElementById("f-code").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var m = document.getElementById("etat-code"), r = A.restaurer(document.getElementById("saisie-code").value);
+      if (!r.ok) { m.textContent = r.raison === "controle" ? "Ce code ne marche pas : vérifie chaque signe, il y a peut-être une faute de frappe." : "Ce code n'a pas la bonne forme. Il ressemble à MONT-7K2P-9QXA…"; return; }
+      rendreTableau(); rendreListe(); rendreSauvegarde();
+      document.getElementById("etat-code").textContent = r.ceintures ? "Code lu : " + r.ceintures + " ceinture" + (r.ceintures > 1 ? "s" : "") + " dans ce code" + (r.nouvellesCeintures ? ", dont " + r.nouvellesCeintures + " retrouvée" + (r.nouvellesCeintures > 1 ? "s" : "") : "") + "." : "Code lu : pas de ceinture dans ce code (ton altitude est à jour).";
+    });
+  }
+
+  window.EXO = { U: U, F: F, chapitre: chapitre, lancer: lancer, CEIN: CEIN, POUR: POUR, ceinture: ceinture };
+})();

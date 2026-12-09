@@ -192,35 +192,106 @@
     h = (h ^ (h >>> 15)) >>> 0;
     return h & 0xFFFFF;
   }
+
+  /* ---------- Ceintures des pages « Exercices » : elles voyagent dans le même code ----------
+     Une ceinture par couleur (blanche, jaune, verte, bleue, noire) et par chapitre.
+     Gardées sur l'appareil dans  maths-ceintures  : { v: 1, cein: { "4e-ch4": masque 0..31 }, ok: {…} }
+     (bit 0 = blanche … bit 4 = noire ; « ok » = exercices réussis, géré par assets/exercices.js). */
+  var CLE_CEIN = "maths-ceintures";
+  var CEIN_NIVEAUX = ["6e", "5e", "4e", "3e"];       // ordre figé dans le code
+  function lireCein() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(CLE_CEIN) || "null"); } catch (e) {}
+    if (!o || typeof o !== "object" || o.v !== 1) o = { v: 1, cein: {}, ok: {} };
+    if (!o.cein || typeof o.cein !== "object") o.cein = {};
+    if (!o.ok || typeof o.ok !== "object") o.ok = {};
+    return o;
+  }
+  function ecrireCein(o) { try { localStorage.setItem(CLE_CEIN, JSON.stringify(o)); } catch (e) {} }
+  function ceintures() { return lireCein().cein; }
+  function gagnerCeinture(chap, k) {
+    var o = lireCein(), m = o.cein[chap] | 0, b = 1 << k;
+    if (m & b) return false;
+    o.cein[chap] = m | b; ecrireCein(o); return true;
+  }
+  function decouperChap(id) { var m = /^(6e|5e|4e|3e)-ch(\d+)$/.exec(id); return m ? { L: CEIN_NIVEAUX.indexOf(m[1]), n: +m[2] } : null; }
+  // Valeurs de 5 bits : par niveau, un bloc [en-tête sur 2 caractères : niveau, 1er chapitre, nombre] + un masque par chapitre.
+  function blocsCein(cein) {
+    var parNiv = [[], [], [], []], vals = [];
+    for (var id in cein) {
+      if (!has(cein, id)) continue;
+      var c = decouperChap(id), m = cein[id] & 31;
+      if (c && m && c.n >= 1 && c.n <= 16) parNiv[c.L][c.n] = m;
+    }
+    parNiv.forEach(function (t, L) {
+      var nums = []; for (var n = 1; n <= 16; n++) if (t[n]) nums.push(n);
+      if (!nums.length) return;
+      var a = nums[0], b = nums[nums.length - 1], h = L * 256 + (a - 1) * 16 + (b - a);
+      vals.push(h >> 5, h & 31);
+      for (var k = a; k <= b; k++) vals.push(t[k] || 0);
+    });
+    return vals;
+  }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function controle10(d, vals) {
+    var h = d % 1048576;
+    vals.forEach(function (v) { h = controle20((h * 33 + v + 7) % 1048576); });
+    return controle20(h ^ vals.length) & 1023;
+  }
+
   function coder() {
-    var d = 0; // version 0 sur les 2 bits de poids fort
+    var d = 0, ext = blocsCein(ceintures());
     CODE_NIVEAUX.forEach(function (id) { d = d * 64 + Math.min(NET, ne(id).et); });
+    if (ext.length) d += 262144;            // version 1 : des ceintures suivent
     var v = d * 1048576 + controle20(d), c = "";
     for (var i = 0; i < 8; i++) { c = CODE_ALPHA.charAt(v % 32) + c; v = Math.floor(v / 32); }
-    return "MONT-" + c.slice(0, 4) + "-" + c.slice(4);
+    if (ext.length) {
+      var ch = controle10(d, ext);
+      ext.concat([ch >> 5, ch & 31]).forEach(function (x) { c += CODE_ALPHA.charAt(x); });
+    }
+    var g = [];
+    for (var j = 0; j < c.length; j += 4) g.push(c.slice(j, j + 4));
+    return "MONT-" + g.join("-");
   }
-  function aDuProgres() { return CODE_NIVEAUX.some(function (id) { return ne(id).et > 0; }); }
+  function aDuProgres() { return CODE_NIVEAUX.some(function (id) { return ne(id).et > 0; }) || blocsCein(ceintures()).length > 0; }
   // Lit un code saisi : tolère minuscules, espaces, tirets manquants et confusions O/0, I/L/1.
   function lireCode(txt) {
     var t = String(txt == null ? "" : txt).toUpperCase().replace(/[^0-9A-Z]/g, "");
     if (t.indexOf("MONT") === 0) t = t.slice(4);
     t = t.replace(/O/g, "0").replace(/[IL]/g, "1");
-    if (t.length !== 8) return { ok: false, raison: "forme" };
-    var v = 0;
-    for (var i = 0; i < 8; i++) {
+    if (t.length < 8) return { ok: false, raison: "forme" };
+    var v = 0, xs = [];
+    for (var i = 0; i < t.length; i++) {
       var k = CODE_ALPHA.indexOf(t.charAt(i));
       if (k < 0) return { ok: false, raison: "forme" };
-      v = v * 32 + k;
+      if (i < 8) v = v * 32 + k; else xs.push(k);
     }
     var chk = v % 1048576, d = Math.floor(v / 1048576);
     if (chk !== controle20(d)) return { ok: false, raison: "controle" };
-    if (Math.floor(d / 262144) !== 0) return { ok: false, raison: "version" };
-    var et = {}, r = d;
+    var ver = Math.floor(d / 262144), cein = {};
+    if (ver === 0 && xs.length) return { ok: false, raison: "forme" };
+    if (ver > 1) return { ok: false, raison: "version" };
+    if (ver === 1) {
+      if (xs.length < 5) return { ok: false, raison: "forme" };
+      var ext = xs.slice(0, -2), c10 = xs[xs.length - 2] * 32 + xs[xs.length - 1];
+      if (c10 !== controle10(d, ext)) return { ok: false, raison: "controle" };
+      var p = 0;
+      while (p < ext.length) {
+        if (p + 2 > ext.length) return { ok: false, raison: "forme" };
+        var h = ext[p] * 32 + ext[p + 1], L = h >> 8, a = ((h >> 4) & 15) + 1, nb = (h & 15) + 1;
+        p += 2;
+        if (p + nb > ext.length) return { ok: false, raison: "forme" };
+        for (var q = 0; q < nb; q++) { if (ext[p + q]) cein[CEIN_NIVEAUX[L] + "-ch" + (a + q)] = ext[p + q]; }
+        p += nb;
+      }
+    }
+    var et = {}, r = d % 262144;
     for (var j = CODE_NIVEAUX.length - 1; j >= 0; j--) { et[CODE_NIVEAUX[j]] = r % 64; r = Math.floor(r / 64); }
     for (var id in et) if (et[id] > NET) return { ok: false, raison: "forme" };
-    return { ok: true, et: et };
+    return { ok: true, et: et, cein: cein };
   }
-  // Applique un code : monte chaque classe jusqu'à l'étape du code, sans jamais redescendre.
+  // Applique un code : monte chaque classe jusqu'à l'étape du code, sans jamais redescendre ;
+  // ajoute les ceintures du code à celles de l'appareil (on n'en perd jamais).
   function restaurer(txt) {
     var l = lireCode(txt);
     if (!l.ok) return l;
@@ -231,7 +302,15 @@
       if (l.et[id] > 0) liste.push({ id: id, alt: n.alt, avant: avant, monte: n.alt > avant });
     });
     sauver();
-    return { ok: true, niveaux: liste };
+    var o = lireCein(), nbC = 0, nouv = 0;
+    for (var c in l.cein) {
+      if (!has(l.cein, c)) continue;
+      var avantC = o.cein[c] | 0, apres = avantC | l.cein[c];
+      for (var b = 0; b < 5; b++) { if (l.cein[c] & (1 << b)) nbC++; if ((apres & ~avantC) & (1 << b)) nouv++; }
+      o.cein[c] = apres;
+    }
+    ecrireCein(o);
+    return { ok: true, niveaux: liste, ceintures: nbC, nouvellesCeintures: nouv };
   }
 
   /* ---------- Outils pour écrire des questions ---------- */
@@ -382,6 +461,7 @@
     charger: charger, sauver: sauver, pseudo: pseudo, setPseudo: setPseudo, actif: actif, memoriserActif: memoriserActif,
     alt: alt, stats: stats, dejaAujourdhui: dejaAujourdhui, reinitialiser: reinitialiser, resume: resume, enregistrer: enregistrer,
     coder: coder, lireCode: lireCode, restaurer: restaurer, aDuProgres: aDuProgres,
+    ceintures: ceintures, gagnerCeinture: gagnerCeinture, lireCeintures: lireCein, ecrireCeintures: ecrireCein,
     rng: rng, entier: entier, parmi: parmi, melanger: melanger, nb: nb, euro: euro, pct: pct, qcm: qcm,
     inscrire: inscrire, aTest: aTest, testables: testables, couverts: couverts, tirer: tirer
   };

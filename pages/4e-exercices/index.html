@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exercices (4e) — Gagne tes ceintures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/exercices.css?v=20261209a">
+<style>:root{--accent:#6E4FE0}</style>
+</head>
+<body data-gl-dynamique>
+<div class="wrap">
+
+<header class="banniere">
+  <span class="eti">Classe de 4e · Exercices</span>
+  <h1>Gagne tes <span>ceintures</span></h1>
+  <p class="sub">Des exercices de tous les chapitres, de la ceinture blanche à la ceinture noire. Choisis, cherche, vérifie.</p>
+  <div class="podium" id="podium" aria-hidden="true"></div>
+</header>
+
+<section class="regles" aria-label="Comment ça marche">
+  <b class="tag">Comment ça marche&nbsp;?</b>
+  <ol>
+    <li>Choisis un <b>chapitre</b> et une <b>ceinture</b>, ou touche <b>🎲 Exercice au hasard</b>.</li>
+    <li>Cherche dans ton <b>cahier</b>. Réponse courte&nbsp;: tape-la, puis <b>Vérifier</b>. Rédaction ✏️&nbsp;: écris-la dans ton cahier, puis compare avec la <b>Correction</b>.</li>
+    <li><b>5 exercices vérifiés réussis</b> d'une couleur = la ceinture&nbsp;! Seulement si tu n'as pas ouvert la correction avant.</li>
+  </ol>
+</section>
+
+<div id="exos"><p class="doux">Chargement des exercices…</p></div>
+<noscript><p>Cette page a besoin de JavaScript : active-le dans ton navigateur.</p></noscript>
+
+</div>
+
+<script src="../../assets/catalogue.js?v=20261209a"></script>
+<script src="../../assets/ascension.js?v=20261209a"></script>
+<script src="../../assets/exercices.js?v=20261209a"></script>
+<script>
+  /* Chapitres de la page, dans l'ordre. « pret: true » = le fichier assets/exercices/<id>.js existe.
+     Un chapitre réservé (prive: true dans le catalogue) n'apparaît pas tant que le mot de passe n'a pas été saisi. */
+  var CHAPITRES = [
+    { id: "4e-ch1", court: "Pourcentages" },
+    { id: "4e-ch2", court: "Grandeurs" },
+    { id: "4e-ch3", court: "Divisibilité" },
+    { id: "4e-ch4", court: "Pythagore", pret: true },
+    { id: "4e-ch5", court: "Relatifs × ÷" },
+    { id: "4e-ch6", court: "Réciproque de Pythagore" }
+  ];
+  document.getElementById("podium").innerHTML = [0, 2, 4].map(function (k) { return EXO.ceinture(k); }).join("");
+  EXO.lancer({ niveau: "4e", el: "exos", chapitres: CHAPITRES, version: "20261209a" });
+</script>
+<script src="../../assets/glossaire.js?v=20261209a"></script>
+<script src="../../assets/barre.js"></script>
+</body>
+</html>
