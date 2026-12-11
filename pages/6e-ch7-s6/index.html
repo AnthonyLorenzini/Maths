@@ -317,68 +317,173 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 .pts button:disabled{opacity:.35;cursor:default}
 .podium{margin:0;font:800 1.4rem/1.4 var(--f-text)}
 </style>
+<style>
+/* ---- mise en page « tout à l'écran » pour le vidéoprojecteur ---- */
+.mk{display:flex;flex-direction:column;gap:12px}
+.mk-scene,.mk-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mk-scene{position:relative}
+.mk-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.mk-top h2{margin-right:auto}
+.mk-vue{position:relative;display:flex;flex-direction:column;min-height:0}
+.mk-vue .fig{padding:0;overflow:hidden;background:#152650;border-color:#152650}
+.mk-vue .fig svg{max-width:none}
+.mk-regles .regle{max-width:none}
+.mk-regles .regle .row{margin-top:4px}
+.corr .rep{font:800 1.35rem/1.3 var(--f-text);color:var(--ok)}
+.corr .rep .gr{font:600 1rem var(--f-text);color:var(--muted)}
+.meth div{padding:6px 10px}
+.mk-side .chrono{flex-wrap:nowrap;gap:12px}
+.mk-side .teams{grid-template-columns:minmax(0,1fr);gap:8px}
+.mk-side .team .th{padding:4px 12px}
+.mk-side .team .tn{font-size:1.15rem}
+.mk-side .team .ts{font-size:1.5rem}
+.mk-side .team .tb{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 10px}
+.mk-side .team .draw button{padding:4px 8px;min-height:34px;font-size:.8rem}
+.mk-side .team .who{font-size:1.15rem}
+.mk-side .podium{font-size:1.15rem}
+.mk-side .podium:empty{display:none}
+.mk-side .msg:empty{display:none}
+/* grand écran (vidéoprojecteur) : chaque partie tient dans la hauteur de l'écran,
+   et toutes les tailles suivent la taille de l'écran (unités em, base sur .ecran) */
+.tst{display:flex;flex-direction:column;gap:12px}
+.tst-g{display:flex;flex-direction:column;gap:12px}
+@media (min-width:900px) and (min-height:540px){
+  html{scroll-snap-type:y proximity}
+  .wrap{max-width:min(1900px,100%)}
+  .ecran{font-size:clamp(16px,min(3.4vh,1.85vw),40px);scroll-snap-align:start}
+  .ecran h2{font-size:1.5em}
+  .ecran .ex-h h2 small{font-size:.6em}
+  .ecran a.btn{text-decoration:none;display:inline-flex;align-items:center}
+  .ecran .btn{font-size:.85em;min-height:2.3em;padding:.35em .8em}
+  .ecran .msg{font-size:.9em}
+  /* -- le marché -- */
+  #jeu{height:100vh;height:100dvh;padding:.5em 0 64px;border-top:0}
+  .mk{flex-direction:row;height:100%;gap:.8em}
+  .mk-scene{flex:1 1 auto;min-height:0;gap:.45em}
+  .mk-side{flex:0 0 15.5em;gap:.35em}
+  .mk-top{gap:.3em .8em}
+  .mk-top h2{font-size:1.25em}
+  .mk-top .manche{font-size:1em}
+  .question{font-size:1.3em;line-height:1.25;max-width:none}
+  .mk-vue{flex:1 1 auto}
+  .mk-vue .fig{flex:1 1 auto;min-height:0;justify-content:center}
+  .mk-vue .fig svg{width:100%;height:100%}
+  .mk-regles{position:absolute;inset:2.3em 0 0 0;display:flex;align-items:center;justify-content:center;padding:.6em;background:rgba(21,38,80,.55);border-radius:12px}
+  .mk-regles .regle{max-width:40em;max-height:100%;overflow:auto;font-size:.95em;gap:.3em;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .mk-regles .regle .titre{font-size:1.2em}
+  .mk-regles .settings{font-size:.8em}
+  .corr{gap:.3em}
+  .corr .rep{font-size:1.2em}
+  .corr .rep .gr{font-size:.7em}
+  .meth{grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.4em}
+  .meth div{font-size:.8em;line-height:1.35;padding:.3em .6em}
+  .meth b{font-size:1em}
+  .mk-side .chrono{flex-wrap:nowrap;gap:.5em}
+  .mk-side .chrono.petit .clock{font-size:2.3em;padding:.05em .3em;border-width:4px}
+  .mk-side .chrono .btn{font-size:.95em;flex:1}
+  .mk-side .lvl{font-size:.75em}
+  .mk-side .seg button{font-size:.75em;min-height:2.2em;padding:.3em .7em}
+  .mk-side .teams{gap:.35em}
+  .mk-side .team .th{padding:.05em .6em}
+  .mk-side .team .tn{font-size:1.05em}
+  .mk-side .team .ts{font-size:1.45em}
+  .mk-side .team .tb{padding:.3em .5em;gap:.3em .4em}
+  .mk-side .team .draw{gap:.3em}
+  .mk-side .team .draw button,.mk-side .pts button{font-size:.72em;min-height:2.3em;padding:.2em .6em}
+  .mk-side .team .who{font-size:1em}
+  .mk-side .row .btn{flex:1 1 auto;font-size:.95em}
+  .mk-side .podium{font-size:1em}
+  /* -- le petit test (prof) : une page pour le chrono, une page pour la correction -- */
+  #test.prof{height:100vh;height:100dvh;padding:.5em 0 64px;border-top:0;gap:.6em}
+  #test.prof .tst{flex:1 1 auto;min-height:0;flex-direction:row;gap:1.2em;align-items:stretch}
+  #test.prof .tst-g{flex:1 1 0;justify-content:center;gap:.7em}
+  #test.prof .consigne{font-size:1.15em;max-width:none}
+  #test.prof .steps{font-size:1.15em;gap:.3em;max-width:none}
+  #test.prof .dl .hint{font-size:.7em}
+  #test.prof .tst-c{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+  #test.prof .tst-c .chrono{flex-direction:column;gap:.5em}
+  #test.prof .tst-c .clock{font-size:5em;border-width:6px;padding:.05em .3em}
+  #test.prof .tst-c .chrono .btn{font-size:1em;min-width:9em}
+  #test.prof.show .tst{display:none}
+  #test.prof .ab{flex:1 1 auto;min-height:0;gap:.8em}
+  #test.prof .ver>h3{font-size:1.4em;padding:.15em .6em}
+  #test.prof .tq{font-size:.95em;padding:.4em .7em;gap:.15em}
+  #test.prof .tq .qn{font-size:1.2em}
+}
+</style>
 <div class="wrap">
   <header class="top">
     <div><h1>Le grand <span>marché de Noël</span></h1>
     <p class="sub">Chapitre 7, séance 6</p></div>
+    <a class="btn" href="#jeu">Aller au marché ↓</a>
   </header>
 
   <!-- ================= 1. PETIT TEST ================= -->
-  <section class="ex" id="test">
+  <section class="ex ecran" id="test">
     <div class="ex-h"><h2>Petit test <small>10 min · séances 1 à 4</small></h2><button class="btn" data-sol data-prof hidden>Correction</button></div>
-    <p class="consigne"><b>Objectif.</b> Montrer ce que tu sais faire : reconnaître une situation de <span class="gl" data-t="proportionnalite">proportionnalité</span>, trouver le nombre magique, utiliser les flèches et le <span class="gl" data-t="retour-unite">retour à l'unité</span>.</p>
-    <ol class="steps">
-      <li><b>Seul</b>, sur la feuille, <b>sans calculatrice</b>.</li>
-      <li>Écris tes calculs : ce sont eux qui montrent ta méthode.</li>
-      <li>Stylo posé quand le temps est écoulé.</li>
-    </ol>
-    <form class="row" data-gate hidden><span class="hint">Sujets, chrono et correction réservés au professeur.</span><input type="password" style="font:600 1rem var(--f-text);width:10em;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)" placeholder="Mot de passe" autocomplete="off" aria-label="Mot de passe"><button class="btn" type="submit">Ouvrir</button><span class="msg ko" data-gerr></span></form>
-    <div class="pane" data-prof hidden>
-      <div class="dl">
+    <div class="tst">
+      <div class="tst-g">
+        <p class="consigne"><b>Objectif.</b> Montrer ce que tu sais faire : reconnaître une situation de <span class="gl" data-t="proportionnalite">proportionnalité</span>, trouver le nombre magique, utiliser les flèches et le <span class="gl" data-t="retour-unite">retour à l'unité</span>.</p>
+        <ol class="steps">
+          <li><b>Seul</b>, sur la feuille, <b>sans calculatrice</b>.</li>
+          <li>Écris tes calculs : ce sont eux qui montrent ta méthode.</li>
+          <li>Stylo posé quand le temps est écoulé.</li>
+        </ol>
+      <div class="dl" data-prof hidden>
         <a class="btn main" href="../../evaluations/6e/6e-ch7-petit-test-proportionnalite-sujets-A-et-B.pdf" target="_blank" rel="noopener">Sujets A et B (PDF)</a>
         <a class="btn" href="../../evaluations/6e/6e-ch7-petit-test-proportionnalite-corrige-A-et-B.pdf" target="_blank" rel="noopener">Corrigé (PDF)</a>
         <span class="hint">1 feuille A4 : le sujet A en haut, le sujet B en bas, à couper.</span>
       </div>
+      </div>
+      <div class="tst-c" data-prof hidden>
       <div class="chrono" data-chrono="10">
         <div class="clock" role="timer" aria-label="temps restant">10:00</div>
         <button class="btn main" data-go>Démarrer</button>
         <button class="btn" data-raz>Remettre à zéro</button>
       </div>
       <p class="msg ko" data-cmsg aria-live="polite"></p>
-      <div class="ab" id="ab"></div>
+      </div>
     </div>
+    <form class="row" data-gate hidden><span class="hint">Sujets, chrono et correction réservés au professeur.</span><input type="password" style="font:600 1rem var(--f-text);width:10em;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)" placeholder="Mot de passe" autocomplete="off" aria-label="Mot de passe"><button class="btn" type="submit">Ouvrir</button><span class="msg ko" data-gerr></span></form>
+    <div class="ab" id="ab" data-prof hidden></div>
   </section>
 
   <!-- ================= 2. LE MARCHÉ ================= -->
-  <section class="ex" id="jeu">
-    <div class="ex-h"><h2>Le grand marché de Noël <small>par équipes</small></h2></div>
-    <div class="regle">
-      <p class="titre">Les règles</p>
-      <p>① À chaque chalet, votre équipe écrit sur l'ardoise <b>la réponse et le calcul</b>.</p>
-      <p>② <b>Pas de course</b> : on attend la fin du chrono, puis toutes les équipes montrent leur ardoise <b>en même temps</b>.</p>
-      <p>③ <b>+1 point</b> pour une réponse juste. <b>+1 point de plus</b> pour une <b>2<sup>e</sup> méthode</b> juste.</p>
-      <p>④ L'élève tiré au sort explique la méthode de son équipe : tout le monde doit savoir l'expliquer !</p>
-    </div>
-    <div id="teams"></div>
-    <div id="tset"></div>
-    <div class="panel stand">
-      <div class="jeu-haut"><span class="manche" data-manche></span>
-        <div class="chrono petit" data-chrono="3">
-          <div class="clock" role="timer" aria-label="temps de réflexion">3:00</div>
-          <span class="grp"><span class="lvl">Réflexion</span><div class="seg" data-dur><button data-v="2">2 min</button><button data-v="3">3 min</button><button data-v="4">4 min</button></div></span>
-          <button class="btn main" data-go>Démarrer</button>
+  <!-- Sur grand écran (vidéoprojecteur), toute l'activité tient dans la hauteur de l'écran : scène à gauche, chrono et équipes à droite. -->
+  <section class="ex marche ecran" id="jeu">
+    <div class="mk">
+      <div class="mk-scene">
+        <div class="mk-top"><h2>Le grand marché de Noël</h2><span class="manche" data-manche></span><button class="btn" data-regles aria-expanded="true">Les règles</button></div>
+        <p class="question" data-qq></p>
+        <div class="mk-vue">
+          <div class="fig" data-chalet></div>
+        </div>
+        <div class="corr" data-corr hidden>
+          <p class="rep"><span data-rep></span> <span class="gr" data-gr></span></p>
+          <div class="meth" data-meth></div>
+        </div>
+        <div class="mk-regles" data-rbox>
+          <div class="regle">
+            <p class="titre">Les règles</p>
+            <p>① À chaque chalet, votre équipe écrit sur l'ardoise <b>la réponse et le calcul</b>.</p>
+            <p>② <b>Pas de course</b> : on attend la fin du chrono, puis toutes les équipes montrent leur ardoise <b>en même temps</b>.</p>
+            <p>③ <b>+1 point</b> pour une réponse juste. <b>+1 point de plus</b> pour une <b>2<sup>e</sup> méthode</b> juste.</p>
+            <p>④ L'élève tiré au sort explique la méthode de son équipe : tout le monde doit savoir l'expliquer !</p>
+            <div class="row"><button class="btn main" data-rok>C'est parti !</button><div id="tset"></div></div>
+          </div>
         </div>
       </div>
-      <p class="msg ko" data-cmsg aria-live="polite"></p>
-      <div class="fig" data-chalet></div>
-      <p class="question" data-qq></p>
-      <div class="corr" data-corr hidden>
-        <p class="gr" data-gr></p>
-        <p class="rep" data-rep></p>
-        <div class="meth" data-meth></div>
-      </div>
-      <div class="row"><button class="btn main" data-voir>Montrer la correction</button><button class="btn" data-suiv hidden>Chalet suivant</button></div>
-      <p class="podium" data-podium aria-live="polite"></p>
+      <aside class="mk-side">
+        <div class="chrono petit" data-chrono="3">
+          <div class="clock" role="timer" aria-label="temps de réflexion">3:00</div>
+          <button class="btn main" data-go>Démarrer</button>
+        </div>
+        <span class="grp"><span class="lvl">Réflexion</span><div class="seg" data-dur><button data-v="2">2 min</button><button data-v="3">3 min</button><button data-v="4">4 min</button></div></span>
+        <p class="msg ko" data-cmsg aria-live="polite"></p>
+        <div id="teams"></div>
+        <div class="row"><button class="btn main" data-voir>Montrer la correction</button><button class="btn main" data-suiv hidden>Chalet suivant</button></div>
+        <p class="podium" data-podium aria-live="polite"></p>
+      </aside>
     </div>
   </section>
 </div>
@@ -497,11 +602,12 @@ function chalet(c){
   const n=c.tags.length,big=Math.max(...c.tags.map(t=>t.length))>10,fs=c.tags.map(()=>big?14:19),ws=c.tags.map((t,i)=>t.length*fs[i]*.6+24),gap=Math.max(...ws)+16;
   c.tags.forEach((t,i)=>{const w=ws[i],cx=(x0+x1)/2+(i-(n-1)/2)*gap,cy=yt+112;
     s+=`<g transform="rotate(${(i%2?3:-3)} ${cx} ${cy})"><rect x="${cx-w/2}" y="${cy-18}" width="${w}" height="36" rx="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.5"/>`+T(cx,cy+6.5,t,{w:700,s:fs[i],f:MF})+'</g>';});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chalet ${c.nom} : ${c.tags.join(', ')}">${s}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Chalet ${c.nom} : ${c.tags.join(', ')}">${s}</svg>`;
 }
 
 /* ---------- le déroulement ---------- */
 const TM=Teams($('#teams'));TM.settings($('#tset'));
+$$('#teams [data-drawbtn]').forEach(b=>b.textContent='Tirer au sort');
 const J=$('#jeu');
 const cJ=chrono($('.chrono',J),$('[data-cmsg]',J),'Fin du temps : levez vos ardoises !');
 seg($('[data-dur]',J),v=>cJ.set(+v),'3');
@@ -519,7 +625,7 @@ function manche(){
 }
 $('[data-voir]',J).addEventListener('click',()=>{
   const c=CH[k];
-  $('[data-gr]',J).innerHTML='Les deux grandeurs : '+c.gr;
+  $('[data-gr]',J).innerHTML='— Grandeurs : '+c.gr;
   $('[data-rep]',J).textContent=c.rep;
   $('[data-meth]',J).innerHTML=c.m.map(([t,x])=>`<div><b>${t}</b>${x}</div>`).join('');
   $('[data-corr]',J).hidden=false;$('[data-voir]',J).hidden=true;$('[data-suiv]',J).hidden=false;
@@ -534,13 +640,18 @@ J.addEventListener('click',e=>{
 $('[data-suiv]',J).addEventListener('click',()=>{
   if(k<CH.length-1){k++;manche();return;}
   const sc=TM.scores(),max=Math.max(...sc),win=sc.map((v,i)=>v===max?TM.name(i):null).filter(Boolean);
-  $('[data-podium]',J).innerHTML=`Fin du marché ! ${win.length>1?'Égalité entre les '+win.join(' et les '):'Victoire des '+win[0]} avec ${max} points. 🎄`;
+  $('[data-podium]',J).innerHTML=`Fin du marché ! ${win.length>1?'Égalité entre les '+win.join(' et les '):'Victoire des '+win[0]} avec ${max} point${max>1?"s":""}. 🎄`;
   $('[data-suiv]',J).hidden=true;
   const r=document.createElement('button');r.className='btn';r.textContent='Rejouer';
   r.addEventListener('click',()=>{r.remove();k=0;TM.reset();manche();});
   $('[data-suiv]',J).after(r);
 });
 manche();
+/* règles : affichées par-dessus le chalet au lancement, à refermer puis rouvrir au besoin */
+const RB=$('[data-rbox]',J),RBt=$('[data-regles]',J);
+const regles=on=>{RB.hidden=!on;RBt.setAttribute('aria-expanded',on);RBt.classList.toggle('main',on);};
+$('[data-rok]',J).addEventListener('click',()=>regles(false));
+RBt.addEventListener('click',()=>regles(RB.hidden));
 
 /* ---------- bouton « Correction » du test ---------- */
 document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
@@ -552,7 +663,7 @@ document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if
 (function(){
   const ok=!!window.SITE_PROF;
   document.querySelectorAll('[data-prof]').forEach(e=>e.hidden=!ok);
-  const g=document.querySelector('[data-gate]');g.hidden=ok;
+  const g=document.querySelector('[data-gate]');g.hidden=ok;document.getElementById('test').classList.toggle('prof',ok);
   g.addEventListener('submit',e=>{e.preventDefault();
     if(window.SITE_ouvrir&&window.SITE_ouvrir(g.querySelector('input').value))location.reload();
     else g.querySelector('[data-gerr]').textContent='Mot de passe incorrect.';});
