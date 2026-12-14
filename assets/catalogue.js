@@ -797,7 +797,7 @@ window.SITE = {
           ]
         },
         {
-          id: "6e-ch8", num: 8, titre: "Vocabulaire des angles", prive: true,
+          id: "6e-ch8", num: 8, titre: "Vocabulaire des angles",
           resume: "Reconnaître un angle, son sommet et ses côtés, le nommer, et distinguer les angles aigus, droits, obtus et plats.",
           seances: [
             {
