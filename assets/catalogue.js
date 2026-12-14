@@ -1463,7 +1463,7 @@ window.SITE = {
           ]
         }
         ,{
-          id: "4e-ch6", num: 6, titre: "Égalité de Pythagore : reconnaître un triangle rectangle", prive: true,
+          id: "4e-ch6", num: 6, titre: "Égalité de Pythagore : reconnaître un triangle rectangle",
           resume: "Prouver qu'un triangle est rectangle, ou qu'il ne l'est pas, à partir des longueurs de ses côtés.",
           seances: [
             {
