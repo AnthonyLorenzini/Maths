@@ -243,6 +243,14 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 .ex.show .case.non{border-color:var(--ko)}
 .ex.show .case.non .s{color:var(--ko)}
 .fig .sol{transition:none}
+.exemple{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--fill-2);border:2px dashed var(--ink);border-radius:10px;padding:8px 14px;max-width:75ch}
+.exemple svg{width:150px;height:auto;flex:none}
+.exemple p{margin:0;line-height:1.45}
+.exemple .tag{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--amber-ink)}
+.mission .rep{text-align:left}
+.piege{margin:0;max-width:75ch}
+#g4 svg{max-width:120px}
+
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .ctl label{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--f-title);text-transform:uppercase;letter-spacing:.05em}
 .ctl input{width:min(320px,60vw);accent-color:var(--amber);height:28px;cursor:pointer}
@@ -311,9 +319,18 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 
   <!-- ================= EXERCICE 3 ================= -->
   <section class="ex" id="ex3">
-    <div class="ex-h"><h2>Exercice 3 <small>les angles autour de nous</small></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Chaque objet cache un angle. Dans ton cahier, pour chaque objet :<br>① écris où est le <span class="gl" data-t="sommet">sommet</span> ; ② écris ce qui forme les deux <span class="gl" data-t="cote-angle">côtés</span>.</p>
-    <div class="grille g4" id="g3"></div>
+    <div class="ex-h"><h2>Exercice 3 <small>la chasse aux angles</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">La classe est pleine d'angles ! Sans te lever, trouve un angle pour chaque mission.<br>Dans ton cahier, pour chaque angle : ① écris l'objet ; ② écris où est le <span class="gl" data-t="sommet">sommet</span> et ce qui forme les deux <span class="gl" data-t="cote-angle">côtés</span> ; ③ dessine-le : un point, deux traits droits et le petit arc.</p>
+    <div class="exemple" id="ex3-modele"></div>
+    <div class="grille" id="g3"></div>
+    <p class="s sol piege"><b>Attention :</b> le tour de l'horloge, le bord d'une assiette ou un coin arrondi ne sont <b>pas des angles</b> : ce sont des traits courbes.</p>
+  </section>
+
+  <!-- ================= EXERCICE 4 ================= -->
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>les angles cachés dans les lettres</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Une lettre cache un angle à chaque pointe ou coin où deux traits droits se rejoignent.<br>Dans ton cahier : ① recopie chaque lettre en grand ; ② marque chacun de ses angles par un petit arc ; ③ écris combien elle a d'angles.</p>
+    <div class="grille" id="g4"></div>
   </section>
 
   <!-- ================= DÉFI ================= -->
@@ -530,46 +547,52 @@ stepper($('#act2'),[
   $('#eventail').innerHTML=`<svg viewBox="0 0 450 230" style="max-width:520px" role="img" aria-label="les angles F, G, E, H posés sur un même côté, du moins ouvert au plus ouvert">${s}</svg>`;
 })();
 
-/* ---------- exercice 3 : les angles autour de nous ---------- */
+/* ---------- exercice 3 : la chasse aux angles ---------- */
 (function(){
-  const N=[];
   /* ordinateur portable vu de côté */
   {const c=[50,132];let s='';
    s+=`<g transform="rotate(-108 ${c[0]} ${c[1]})"><rect x="${c[0]}" y="${c[1]-5}" width="118" height="10" rx="3" fill="#3b4566" stroke="var(--ink)" stroke-width="2"/><rect x="${c[0]+8}" y="${c[1]-8}" width="102" height="4" fill="#8fd3ff"/></g>`;
    s+=`<rect x="${c[0]}" y="${c[1]}" width="150" height="12" rx="3" fill="#c9cfdf" stroke="var(--ink)" stroke-width="2"/>`;
    s+=`<circle cx="${c[0]}" cy="${c[1]+2}" r="5" fill="var(--ink)"/>`;
    s+=`<g class="sol">${secteur(c,34,0,108)}${trace(c,0,108,150,120)}</g>`;
-   N.push({nom:'L\'ordinateur portable',svg:box(s,'un ordinateur portable ouvert, vu de côté',220,160),som:'la charnière',cot:'l\'écran et le clavier'});}
-  /* compas */
-  {const c=[110,30];let s='';
-   const b1=P(c,118,250),b2=P(c,118,290);
-   s+=`<g class="sol">${secteur(c,34,250,290)}</g>`;
-   s+=L(c,b1,{w:9,c:'#8a93ad'})+L(c,b1,{w:5,c:'#c9cfdf'})+L(b1,P(c,134,250),{w:2.5});
-   s+=L(c,b2,{w:9,c:'#8a93ad'})+L(c,b2,{w:5,c:'#c9cfdf'});
-   const pc=P(c,138,290);s+=`<path d="M${b2[0]-5} ${b2[1]}L${b2[0]+5} ${b2[1]-2}L${pc[0]} ${pc[1]}Z" fill="#f2c94c" stroke="var(--ink)" stroke-width="2"/>`;
-   s+=`<rect x="${c[0]-7}" y="${c[1]-24}" width="14" height="20" rx="4" fill="var(--ink)"/><circle cx="${c[0]}" cy="${c[1]}" r="9" fill="#8a93ad" stroke="var(--ink)" stroke-width="2.5"/>`;
-   s+=`<g class="sol">${trace(c,250,290,124,124)}</g>`;
-   N.push({nom:'Le compas',svg:box(s,'un compas ouvert',220,160),som:'la tête du compas (la charnière)',cot:'les deux branches'});}
-  /* part de pizza */
-  {const c=[30,140],a1=8,a2=46,R=170;let s='';
-   const p1=P(c,R,a1),p2=P(c,R,a2);
-   s+=`<path d="M${c[0]} ${c[1]}L${p1[0]} ${p1[1]}A${R} ${R} 0 0 0 ${p2[0]} ${p2[1]}Z" fill="#f6cf6b" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
-   const q1=P(c,R-8,a1+1),q2=P(c,R-8,a2-1);
-   s+=`<path d="M${q1[0]} ${q1[1]}A${R-8} ${R-8} 0 0 0 ${q2[0]} ${q2[1]}" fill="none" stroke="#c9853a" stroke-width="13"/>`;
-   [[100,20],[130,34],[70,28],[140,18]].forEach(([r,a])=>{const p=P(c,r,a);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#d8443a" stroke="var(--ink)" stroke-width="1.5"/>`;});
-   s+=`<g class="sol">${secteur(c,40,a1,a2)}${trace(c,a1,a2,R,R)}</g>`;
-   N.push({nom:'La part de pizza',svg:box(s,'une part de pizza',220,160),som:'la pointe (le centre de la pizza)',cot:'les deux bords coupés'});}
-  /* bras plié */
-  {const c=[96,128],ep=[40,40],ma=[188,92];let s='';
-   const a1=Math.atan2(c[1]-ma[1],ma[0]-c[0])*180/Math.PI,a2=Math.atan2(c[1]-ep[1],ep[0]-c[0])*180/Math.PI;
-   s+=`<g class="sol">${secteur(c,30,a1,a2)}</g>`;
-   s+=L(ep,c,{w:28,c:'#e9b48a'})+L(c,ma,{w:24,c:'#e9b48a'});
-   s+=`<path d="M${ep[0]} ${ep[1]}L${c[0]} ${c[1]}L${ma[0]} ${ma[1]}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" opacity=".35"/>`;
-   s+=`<circle cx="${ma[0]+8}" cy="${ma[1]-4}" r="15" fill="#e9b48a" stroke="var(--ink)" stroke-width="2"/>`;
-   s+=`<rect x="${ep[0]-26}" y="${ep[1]-26}" width="46" height="40" rx="14" fill="#1f56d6" stroke="var(--ink)" stroke-width="2" transform="rotate(-30 ${ep[0]} ${ep[1]})"/>`;
-   s+=`<g class="sol">${L(c,ep,{c:'var(--ko)',w:6})+L(c,ma,{c:'var(--ko)',w:6})}<circle cx="${c[0]}" cy="${c[1]}" r="8" fill="var(--ko)" stroke="var(--paper)" stroke-width="2"/></g>`;
-   N.push({nom:'Le bras plié',svg:box(s,'un bras plié',220,160),som:'le coude',cot:'le bras et l\'avant-bras'});}
-  $('#g3').innerHTML=N.map(n=>`<div class="case"><span class="let">${n.nom}</span>${n.svg}<p class="rep">Sommet : <span class="q">?</span><span class="sol s">${n.som}</span><br>Côtés : <span class="q">?</span><span class="sol s">${n.cot}</span></p></div>`).join('');
+   $('#ex3-modele').innerHTML=`<span class="tag">Exemple</span>${box(s.replace(/class="sol"/g,''),'un ordinateur portable ouvert, vu de côté',220,160)}<p><b>L'ordinateur portable</b><br>Sommet : la charnière<br>Côtés : l'écran et le clavier</p>`;}
+  const M=[
+    {t:'① Un angle qui s\'ouvre et se ferme',
+     svg:ang({c:[40,130],a1:0,a2:50,l1:160,l2:140,arc:1,r:34})+L([40,130],P([40,130],120,22),{w:2.5,d:'6 6',c:'var(--muted)'})+L([40,130],P([40,130],110,78),{w:2.5,d:'6 6',c:'var(--muted)'}),
+     rep:'Par exemple : la porte (sommet : les gonds ; côtés : la porte et le mur), un cahier ouvert (la reliure ; les deux couvertures), les ciseaux, le compas, les aiguilles de l\'horloge.'},
+    {t:'② Un angle qui ne bouge jamais',
+     svg:`<rect x="40" y="30" width="150" height="110" fill="#ffffff" stroke="var(--line)" stroke-width="2"/>`+ang({c:[40,140],a1:0,a2:90,l1:150,l2:110,arc:1,r:30}),
+     rep:'Par exemple : le coin du tableau, d\'une table, d\'une feuille ou d\'une vitre (sommet : le coin ; côtés : les deux bords).'},
+    {t:'③ L\'angle le moins ouvert que tu trouves',
+     svg:ang({c:[30,120],a1:4,a2:16,l1:175,l2:170,arc:1,r:70}),
+     rep:'Par exemple : la pointe d\'un crayon taillé (sommet : la pointe ; côtés : les deux bords du bois), la pointe de l\'équerre, des ciseaux presque fermés.'}
+  ];
+  $('#g3').innerHTML=M.map(m=>`<div class="case mission"><span class="let">${m.t}</span>${box(m.svg,m.t,220,160)}<p class="rep"><span class="q">?</span><span class="sol s">${m.rep}</span></p></div>`).join('');
+})();
+
+/* ---------- exercice 4 : les angles cachés dans les lettres ---------- */
+(function(){
+  /* lettre = ligne brisée ; un angle à chaque point intérieur */
+  function lettre(pts){
+    let s=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,arcs='';
+    for(let i=1;i<pts.length-1;i++){
+      const c=pts[i],d=q=>Math.atan2(c[1]-q[1],q[0]-c[0])*180/Math.PI;
+      let a1=d(pts[i-1]),a2=d(pts[i+1]),e=((a2-a1)%360+360)%360;
+      if(e>180){[a1,a2]=[a2,a1];e=360-e;}
+      arcs+=secteur(c,34,a1,a1+e,{w:4});
+    }
+    return s+`<g class="sol">${arcs}</g>`;
+  }
+  const C=`<path d="M112 38A54 58 0 1 0 112 122" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`;
+  const F=[
+    {l:'V',svg:lettre([[28,25],[70,140],[112,25]]),n:'1 angle'},
+    {l:'L',svg:lettre([[40,20],[40,140],[105,140]]),n:'1 angle'},
+    {l:'Z',svg:lettre([[30,25],[110,25],[30,140],[110,140]]),n:'2 angles'},
+    {l:'N',svg:lettre([[30,140],[30,20],[110,140],[110,20]]),n:'2 angles'},
+    {l:'M',svg:lettre([[20,140],[20,20],[70,100],[120,20],[120,140]]),n:'3 angles'},
+    {l:'C',svg:C,n:'0 angle : la lettre est courbe, aucun trait droit ne fait de pointe.'}
+  ];
+  $('#g4').innerHTML=F.map(f=>`<div class="case"><span class="let">${f.l}</span>${box(f.svg,'la lettre '+f.l,140,160)}<p class="rep"><span class="q">?</span><span class="sol s">${f.n}</span></p></div>`).join('');
 })();
 
 /* ---------- défi : combien d'angles ? ---------- */

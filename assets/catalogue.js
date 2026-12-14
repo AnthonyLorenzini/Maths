@@ -807,7 +807,8 @@ window.SITE = {
                 "Exercice 1 (8 min, cahier) : angle ou pas ? Six figures ; écrire « angle » ou « pas un angle », et le sommet. Pièges : deux demi-droites qui ne partent pas du même point, un trait courbe, des côtés tout petits.",
                 "Lequel est le plus grand ? (8 min, projeté, pas à pas) : un angle bleu aux longs côtés et un angle rose plus ouvert aux côtés courts. Nino choisit le bleu ; le papier calque montre que le rose est plus ouvert, et on prolonge ses côtés. La taille d'un angle, c'est son ouverture.",
                 "Exercice 2 (8 min, cahier) : quatre angles E, F, G, H à ranger du plus petit au plus grand, le plus long ayant la plus petite ouverture ; correction avec les quatre angles posés au même sommet.",
-                "Exercice 3 (12 min, cahier) : les angles autour de nous ; pour l'ordinateur portable, le compas, la part de pizza et le bras plié, écrire le sommet et ce qui forme les côtés (correction repassée en rouge). Pour les rapides : le défi « combien d'angles ? » avec trois demi-droites de même origine (il y en a 3)."
+                "Exercice 3 (12 min, cahier) : la chasse aux angles ; sans se lever, trouver dans la classe un angle qui s'ouvre et se ferme, un angle qui ne bouge jamais et l'angle le moins ouvert possible ; pour chacun, l'objet, le sommet, les côtés et un dessin avec le petit arc (modèle : l'ordinateur portable). Piège : les traits courbes (tour de l'horloge, coin arrondi).",
+                "Exercice 4 (8 min, cahier) : les angles cachés dans les lettres V, L, Z, N, M et C ; recopier, marquer chaque angle par un petit arc et compter (1, 1, 2, 2, 3 et 0). Pour les rapides : le défi « combien d'angles ? » avec trois demi-droites de même origine (il y en a 3)."
               ],
               ressources: ["6e-ch8-s1"],
               retenir: [
