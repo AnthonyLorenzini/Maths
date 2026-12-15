@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini-jeux — Le grand parc des angles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:18px 14px 90px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.2rem)/.92 var(--f-title);text-transform:uppercase;margin:0}
+h1 span{color:var(--amber-text)}
+h2{font:800 1.45rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.center{justify-content:center}
+.aide{color:var(--muted);font-size:.92rem;margin:0}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{font:600 .92rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.05em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:480px){.tabs button{padding:8px 7px;font-size:.98rem}}
+.pane{display:flex;flex-direction:column;gap:12px}
+.but{margin:0;font-weight:600}
+.but b{color:var(--amber-ink)}
+.num{font-family:var(--f-num);font-weight:700}
+details.rappel{background:#fff;border:2px dashed var(--line);border-radius:8px;padding:8px 14px}
+details.rappel summary{cursor:pointer;font-weight:700}
+.rappel ul{margin:8px 0 4px;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+
+/* scène commune */
+.scene{position:relative;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.scene>svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.hud{display:flex;justify-content:space-between;gap:6px;font:700 1.05rem var(--f-num);flex-wrap:wrap}
+.hud span{background:#fff;border:2px solid var(--line);border-radius:6px;padding:0 8px}
+.hud span:empty{display:none}
+.ordre{margin:0;font:600 clamp(1.05rem,3.2vw,1.3rem)/1.4 var(--f-text);text-align:center}
+.ordre b{color:var(--amber-ink)}
+.retour{min-height:1.6em;font-weight:600;margin:0;line-height:1.55;text-align:center}
+.retour.ok{color:var(--ok)}.retour.ko{color:var(--ko)}
+.voile{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,254,248,.9);z-index:5;padding:16px}
+.voile>div{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:16px 18px;max-width:560px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;max-height:100%;overflow:auto}
+.voile p{margin:0}
+.big{font:800 2.6rem/1 var(--f-title)}
+.erreurs{text-align:left;margin:0;padding-left:1.1em;line-height:1.5;font-size:.95rem;display:flex;flex-direction:column;gap:4px}
+.plus{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:800 2rem var(--f-title);animation:monte .8s forwards;pointer-events:none;z-index:3}
+.plus.ok{color:var(--ok)}.plus.ko{color:var(--ko)}
+@keyframes monte{to{transform:translate(-50%,-40px);opacity:0}}
+.secoue{animation:secoue .4s}
+@keyframes secoue{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* 1. le croqueur */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px}
+.ctl input[type=range]{width:min(360px,70vw);accent-color:var(--amber);height:28px;cursor:pointer}
+
+/* 2. la bataille */
+.tapis-vert{background:radial-gradient(ellipse at center,#1f8a5b 0,#156b45 70%,#0f5436 100%);padding:12px;display:flex;flex-direction:column;gap:10px}
+.cartes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.carte{background:#fffdf6;border:3px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.25);padding:4px 4px 8px;display:flex;flex-direction:column;align-items:center}
+.carte .nom{font:800 1.4rem var(--f-title);text-transform:uppercase}
+.carte.a .nom{color:var(--blue)}.carte.b .nom{color:var(--magenta)}
+.carte svg{width:100%;max-width:260px;height:auto;display:block}
+.carte.retourne{animation:retourne .45s ease-out}
+@keyframes retourne{from{transform:rotateY(90deg)}}
+.choix3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choix3 button{font:800 clamp(1rem,3.4vw,1.3rem)/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;min-height:54px;border-radius:10px;border:3px solid;cursor:pointer;background:#fff}
+.choix3 .ca{color:var(--blue);border-color:var(--blue)}.choix3 .cp{color:var(--ink);border-color:var(--ink)}.choix3 .cb{color:var(--magenta);border-color:var(--magenta)}
+.choix3 button:disabled{opacity:.5;cursor:default}
+.calque{background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}
+.calque svg{width:220px;height:auto}
+.calque p{margin:0;max-width:40ch;font-weight:600}
+.duo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.joueur{font:700 1rem var(--f-text);border:2px solid var(--line);border-radius:999px;padding:4px 14px;background:#fff}
+.joueur b{font-family:var(--f-num)}
+.joueur.j1{--c:var(--blue);--cb:var(--blue-bg)}.joueur.j2{--c:var(--magenta);--cb:var(--magenta-bg)}
+.joueur.tour{border-color:var(--c);background:var(--cb);color:var(--c);box-shadow:0 0 0 3px var(--c)}
+
+/* 3. le planétarium */
+.ciel{background:radial-gradient(ellipse at 50% 120%,#2b3f8f 0,#16205a 55%,#0b1238 100%)}
+.ciel .star{cursor:pointer}
+.ciel text{font:700 18px var(--f-num);fill:#fff;paint-order:stroke;stroke:#0b1238;stroke-width:4px;pointer-events:none}
+.saisie3{display:flex;justify-content:center;gap:6px;align-items:center;font:700 1.6rem var(--f-num)}
+.saisie3 .l{min-width:1.6em;min-height:1.6em;border:3px solid var(--line);border-radius:8px;display:grid;place-items:center;background:#fff}
+.saisie3 .l.mid{border-color:var(--amber)}
+.saisie3 .l.ok{border-color:var(--ok);background:var(--ok-bg)}.saisie3 .l.ko{border-color:var(--ko);background:var(--ko-bg)}
+
+/* 4. le labyrinthe laser */
+.salle{background:#14152b}
+.salle .proj{cursor:pointer}
+.clign{animation:clign 1s ease-in-out infinite}
+@keyframes clign{50%{opacity:.55}}
+.salle text{font:700 18px var(--f-num);fill:#fff;paint-order:stroke;stroke:#14152b;stroke-width:4px;pointer-events:none}
+.pave{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pave button{font:700 1.3rem var(--f-num);min-width:52px;min-height:50px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+.pave button:disabled{opacity:.5}
+
+/* 5. au tableau */
+.tableau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:start}
+@media (max-width:720px){.tableau{grid-template-columns:minmax(0,1fr)}}
+.figure{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:6px}
+.figure svg{display:block;width:100%;height:auto}
+.puces{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.puce{font:700 1.15rem var(--f-num);min-height:46px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;position:relative}
+.puce.barre{opacity:.3;text-decoration:line-through}
+.puce.gagne{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);opacity:1;text-decoration:none}
+.puce.rate{background:var(--ko-bg);border-color:var(--ko)}
+.puces.propose .puce:not(.barre){box-shadow:0 0 0 3px var(--amber)}
+.questions{background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.questions .q{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.questions .q>span{font-weight:600;min-width:12.5em}
+.mini{font:700 1rem var(--f-num);min-width:44px;min-height:40px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.mini.t{font:600 .9rem var(--f-text);padding:0 10px}
+.oui-non{font:800 clamp(1.6rem,5vw,2.6rem)/1.1 var(--f-title);text-align:center;margin:0;min-height:1.2em}
+.oui-non.oui{color:var(--ok)}.oui-non.non{color:var(--ko)}
+.histo{margin:0;padding-left:1.2em;font-size:.95rem;line-height:1.5}
+
+/* 6. l'atelier */
+.atelier{background:linear-gradient(180deg,#f3e2c4 0,#f7ead2 64%,#8a5a35 64%,#8a5a35 66%,#e9d3b0 66%)}
+.caisses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.caisses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.caisse{font:800 clamp(1.1rem,3.8vw,1.45rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.03em;border:3px solid #6b3f26;border-radius:10px;min-height:64px;cursor:pointer;background:#f6d7a8;color:#5a3216;box-shadow:0 5px 0 #6b3f26}
+.caisse:active{transform:translateY(3px);box-shadow:0 2px 0 #6b3f26}
+.caisse:disabled{opacity:.5;cursor:default}
+.caisse small{display:block;font:600 .75rem var(--f-text);text-transform:none;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Le grand parc <span>des angles</span></h1>
+  <p class="sub">Six attractions pour t'entraîner sur les angles&nbsp;: les reconnaître, les comparer, les nommer et les ranger dans leur famille.</p>
+</header>
+
+<details class="rappel">
+  <summary>Coup de pouce&nbsp;: ce qu'il faut savoir</summary>
+  <ul>
+    <li>Un <b>angle</b> est formé par <b>deux demi-droites qui partent du même point</b>&nbsp;: ce point est le <b>sommet</b>, les demi-droites sont les <b>côtés</b>.</li>
+    <li>La taille d'un angle, c'est son <b>ouverture</b>&nbsp;: elle ne dépend pas de la longueur des côtés.</li>
+    <li>Pour nommer un angle, on écrit trois lettres&nbsp;: <b>la lettre du milieu est le sommet</b>, les deux autres sont un point de chaque côté. L'angle <span class="num">BAC</span> est aussi l'angle <span class="num">CAB</span>.</li>
+    <li>Avec le coin de l'équerre&nbsp;: <b>aigu</b> = moins ouvert, <b>droit</b> = pareil, <b>obtus</b> = plus ouvert (mais pas plat), <b>plat</b> = les côtés forment une ligne droite.</li>
+  </ul>
+</details>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="croq">Le Croqueur</button><button data-tab="bat">La bataille</button><button data-tab="ciel">Le planétarium</button><button data-tab="laser">Les lasers</button><button data-tab="tab">Au tableau</button><button data-tab="atel">L'atelier</button>
+</nav>
+
+<!-- ================= 1. LE CROQUEUR ================= -->
+<section class="pane" data-pane="croq">
+  <p class="but">Seul · 10 commandes. Le Croqueur a faim, mais il est très exigeant&nbsp;! <b>Ouvre sa bouche avec l'angle qu'il demande</b>, puis fais-le croquer. Pose l'équerre pour vérifier avant.</p>
+  <div class="hud"><span id="k-num">Commande 1 / 10</span><span id="k-score">0 fruit</span></div>
+  <p class="ordre" id="k-ordre"></p>
+  <div class="scene" id="k-scene" style="background:linear-gradient(180deg,#d8f3ff 0,#eefaff 62%,#9fdc8f 62%,#7cc96b 100%)">
+    <svg id="k-svg" viewBox="0 0 640 330" role="img" aria-label="le Croqueur : sa bouche forme un angle"></svg>
+    <div id="k-plus"></div>
+    <div class="voile" id="k-voile" hidden><div id="k-fin"></div></div>
+  </div>
+  <div class="ctl">
+    <label class="lvl" for="k-range">Ouvrir la bouche</label><input type="range" id="k-range" min="0" max="180" step="5" value="45">
+  </div>
+  <div class="row center"><button class="btn" id="k-eq">Poser l'équerre</button><button class="btn main" id="k-go">Croquer&nbsp;!</button></div>
+  <p class="retour" id="k-retour" aria-live="polite"></p>
+  <p class="aide">Tu peux aussi attraper la mâchoire du haut avec la souris ou le doigt.</p>
+</section>
+
+<!-- ================= 2. LA BATAILLE ================= -->
+<section class="pane" data-pane="bat" hidden>
+  <p class="but">Seul ou à deux · 12 manches. Deux cartes se retournent. <b>Quel angle est le plus ouvert&nbsp;?</b> Attention&nbsp;: les longs côtés ne veulent rien dire&nbsp;! Le calque vérifie ta réponse.</p>
+  <div class="row"><span class="lvl">Joueurs</span><div class="seg" id="b-mode"><button data-v="1">Seul</button><button data-v="2">À deux</button></div></div>
+  <div class="duo" id="b-duo"></div>
+  <div class="scene tapis-vert" id="b-scene">
+    <div class="hud"><span id="b-num" style="background:#fff">Manche 1 / 12</span></div>
+    <div class="cartes"><div class="carte a"><span class="nom">Carte A</span><div id="b-ca"></div></div><div class="carte b"><span class="nom">Carte B</span><div id="b-cb"></div></div></div>
+    <div class="choix3" id="b-choix"><button class="ca" data-r="a">A est plus ouvert</button><button class="cp" data-r="p">Pareil</button><button class="cb" data-r="b">B est plus ouvert</button></div>
+    <div class="voile" id="b-voile" hidden><div id="b-fin"></div></div>
+  </div>
+  <div class="calque" id="b-calque" hidden><div id="b-cs"></div><p id="b-cp"></p></div>
+  <p class="retour" id="b-retour" aria-live="polite"></p>
+  <div class="row center"><button class="btn main" id="b-suiv" hidden>Manche suivante ▶</button></div>
+</section>
+
+<!-- ================= 3. LE PLANÉTARIUM ================= -->
+<section class="pane" data-pane="ciel" hidden>
+  <p class="but">Seul · 3 constellations. Chaque étoile porte une lettre. <b>Nomme l'angle qui s'allume</b> en touchant trois étoiles dans le bon ordre, ou <b>retrouve l'angle demandé</b> parmi les arcs. Chaque bonne réponse rallume le ciel.</p>
+  <div class="hud"><span id="c-cons"></span><span id="c-score"></span></div>
+  <p class="ordre" id="c-ordre"></p>
+  <div class="scene ciel" id="c-scene">
+    <svg id="c-svg" viewBox="0 0 600 380" role="img" aria-label="une constellation dont les étoiles portent des lettres"></svg>
+    <div class="voile" id="c-voile" hidden><div id="c-fin"></div></div>
+  </div>
+  <div class="saisie3" id="c-saisie"><span>Angle</span><span class="l" data-i="0"></span><span class="l mid" data-i="1"></span><span class="l" data-i="2"></span><button class="btn" id="c-eff">Effacer</button></div>
+  <p class="retour" id="c-retour" aria-live="polite"></p>
+  <div class="row center"><button class="btn main" id="c-suiv" hidden>Suite ▶</button></div>
+</section>
+
+<!-- ================= 4. LE LABYRINTHE LASER ================= -->
+<section class="pane" data-pane="laser" hidden>
+  <p class="but">Seul · 4 salles. Des projecteurs envoient des lasers. Pour traverser, <b>trouve le sommet de l'angle formé par les deux lasers qui clignotent</b>, ou dis que ce n'est pas un angle. À la fin de chaque salle, compte tous ses angles.</p>
+  <div class="hud"><span id="l-salle"></span><span id="l-score"></span></div>
+  <p class="ordre" id="l-ordre"></p>
+  <div class="scene salle" id="l-scene">
+    <svg id="l-svg" viewBox="0 0 600 360" role="img" aria-label="une salle traversée de lasers"></svg>
+    <div class="voile" id="l-voile" hidden><div id="l-fin"></div></div>
+  </div>
+  <div class="row center" id="l-boutons"><button class="btn" id="l-pas">Ce n'est pas un angle</button></div>
+  <div class="pave" id="l-pave" hidden></div>
+  <p class="retour" id="l-retour" aria-live="polite"></p>
+  <div class="row center"><button class="btn main" id="l-suiv" hidden>Suite ▶</button></div>
+</section>
+
+<!-- ================= 5. AU TABLEAU ================= -->
+<section class="pane" data-pane="tab" hidden>
+  <p class="but">Toute la classe · à projeter. L'ordinateur a choisi <b>un angle secret</b> de la figure. La classe pose des questions par oui ou non pour le trouver, <b>en un minimum de questions</b>. Touche un angle pour le barrer quand il est éliminé.</p>
+  <div class="tableau">
+    <div class="figure" id="t-fig"></div>
+    <div class="pane">
+      <div class="hud"><span id="t-nbq">0 question</span></div>
+      <div class="puces" id="t-puces"></div>
+      <div class="questions">
+        <div class="q"><span>Son sommet est-il le point…</span><div class="row" id="t-qs"></div></div>
+        <div class="q"><span>Le point … est-il sur un côté&nbsp;?</span><div class="row" id="t-qc"></div></div>
+        <div class="q"><span>Est-il…</span><div class="row" id="t-qf"></div></div>
+      </div>
+      <p class="oui-non" id="t-rep" aria-live="polite"></p>
+      <ol class="histo" id="t-histo"></ol>
+      <div class="row"><button class="btn main" id="t-prop">Proposer un angle</button><button class="btn" id="t-new">Nouvel angle secret</button></div>
+      <p class="aide">Un même angle a deux noms&nbsp;: <span class="num">DAF</span> et <span class="num">FAD</span>, c'est pareil. Et l'angle <span class="num">DAF</span> est aussi l'angle <span class="num">DAB</span>, car B est sur le côté [AF).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. L'ATELIER ================= -->
+<section class="pane" data-pane="atel" hidden>
+  <p class="but">Seul · 90 secondes. Des pièces en bois arrivent à l'atelier. <b>Range chaque angle dans la bonne caisse</b>. Tu n'as que <b>3 équerres</b> par partie&nbsp;: garde-les pour les angles douteux. Une erreur coûte 5 secondes.</p>
+  <div class="hud"><span id="a-score">0 pièce</span><span id="a-rec"></span><span id="a-temps">90 s</span></div>
+  <div class="scene atelier" id="a-scene">
+    <svg id="a-svg" viewBox="0 0 600 300" role="img" aria-label="une pièce de bois en forme d'angle"></svg>
+    <div id="a-plus"></div>
+    <div class="voile" id="a-voile"><div id="a-fin"><h2>Prêt à ranger&nbsp;?</h2><p class="aide">Compare chaque angle au coin de l'équerre&nbsp;: moins ouvert, pareil ou plus ouvert&nbsp;? Les côtés alignés&nbsp;: plat.</p><button class="btn main" id="a-go">Ouvrir l'atelier · 90 s</button></div></div>
+  </div>
+  <div class="row center"><button class="btn" id="a-eq" disabled>Poser l'équerre (3)</button></div>
+  <div class="caisses" id="a-caisses"><button class="caisse" data-f="aigu" disabled>Aigu</button><button class="caisse" data-f="droit" disabled>Droit</button><button class="caisse" data-f="obtus" disabled>Obtus</button><button class="caisse" data-f="plat" disabled>Plat</button></div>
+  <p class="retour" id="a-retour" aria-live="polite"></p>
+  <p class="aide">Au clavier&nbsp;: touches 1, 2, 3, 4 pour les caisses, E pour l'équerre.</p>
+</section>
+
+</div>
+<script>
+(function(){
+"use strict";
+/* ================= OUTILS COMMUNS ================= */
+const $=id=>document.getElementById(id);
+const rad=d=>d*Math.PI/180, r1=v=>Math.round(v*10)/10;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=t=>t[Math.floor(Math.random()*t.length)];
+const melange=t=>{t=t.slice();for(let i=t.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t[i],t[j]]=[t[j],t[i]];}return t;};
+/* angles « maths » : 0 = droite, 90 = haut ; y de l'écran vers le bas */
+const P=(c,r,a)=>[r1(c[0]+r*Math.cos(rad(a))),r1(c[1]-r*Math.sin(rad(a)))];
+const dir=(c,q)=>Math.atan2(c[1]-q[1],q[0]-c[0])*180/Math.PI;
+const L=(p,q,o={})=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o.c||'var(--ink)'}" stroke-width="${o.w||3}" stroke-linecap="round"${o.d?` stroke-dasharray="${o.d}"`:''}${o.op!=null?` opacity="${o.op}"`:''}/>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||700}" font-size="${o.s||16}" fill="${o.c||'var(--ink)'}">${t}</text>`;
+function arc(c,r,a1,a2,o={}){ /* de a1 à a2 dans le sens inverse des aiguilles (a2 > a1) */
+  const p1=P(c,r,a1),p2=P(c,r,a2),g=(a2-a1)>180?1:0;
+  return (o.f===false?'':`<path d="M${c[0]} ${c[1]}L${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}Z" fill="${o.f||'var(--fill)'}" opacity="${o.op||.85}"/>`)+
+    `<path d="M${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}" fill="none" stroke="${o.c||'var(--amber-text)'}" stroke-width="${o.w||3}"/>`;
+}
+/* ouverture (0 à 180) entre deux directions, et l'ordre pour tracer l'arc */
+function entre(d1,d2){let e=((d2-d1)%360+360)%360;return e<=180?{a1:d1,e}:{a1:d2,e:360-e};}
+function famille(a){return a<89.5?'aigu':a<=90.5?'droit':a<179.5?'obtus':'plat';}
+const article={aigu:'un angle aigu',droit:'un angle droit',obtus:'un angle obtus',plat:'un angle plat'};
+/* l'équerre posée au sommet c, un bord sur la direction a0 */
+function equerre(c,a0,s){
+  const p=P(c,s,a0),q=P(c,s*.62,a0+90),m1=P(c,14,a0),m2=P(c,14*Math.SQRT2,a0+45),m3=P(c,14,a0+90);
+  return `<g><polygon points="${c} ${p} ${q}" fill="#9fd3ff" opacity=".55" stroke="#1f56d6" stroke-width="2.5" stroke-linejoin="round"/>`+
+    `<polyline points="${m1} ${m2} ${m3}" fill="none" stroke="#1f56d6" stroke-width="2.5"/></g>`;
+}
+function svgPt(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y];}
+function store(k,v){try{if(v===undefined){const x=localStorage.getItem("ml6eAng-"+k);return x==null?null:JSON.parse(x);}localStorage.setItem("ml6eAng-"+k,JSON.stringify(v));}catch(e){return null;}}
+function plus(id,ok,txt){const z=$(id);if(!z)return;z.innerHTML=`<div class="plus ${ok?'ok':'ko'}">${txt}</div>`;}
+function retour(id,ok,html){const r=$(id);r.className='retour '+(ok===true?'ok':ok===false?'ko':'');r.innerHTML=html;}
+function secoue(el){el.classList.remove('secoue');void el.offsetWidth;el.classList.add('secoue');}
+const s1=(n,m)=>n+' '+m+(n>1?'s':'');
+
+/* ================= 1. LE CROQUEUR ================= */
+const K={i:0,score:0,a:45,eq:false,ordres:[],essai:0,fini:false,anim:false};
+const O=[272,236];
+const TXT={aigu:['un angle <b>aigu</b>','un angle <b>moins ouvert</b> que le coin de l\'équerre'],
+  droit:['un angle <b>droit</b>','un angle <b>exactement comme le coin</b> de l\'équerre'],
+  obtus:['un angle <b>obtus</b>','un angle <b>plus ouvert</b> que le coin de l\'équerre, <b>mais pas plat</b>'],
+  plat:['un angle <b>plat</b>','un angle dont les deux côtés forment <b>une ligne droite</b>']};
+const FRUITS=[['#e63946','pomme'],['#ff9f1c','orange'],['#8e44ad','prune'],['#f4d35e','citron'],['#2a9d8f','kiwi']];
+function machoire(haut){ /* mâchoire dessinée vers la droite ; le bord intérieur est sur l'axe */
+  const s=haut?-1:1,len=250,ep=34;let d=`M${O[0]} ${O[1]}L${O[0]+len-14} ${O[1]}Q${O[0]+len+6} ${O[1]+s*ep*.4} ${O[0]+len-18} ${O[1]+s*ep}L${O[0]} ${O[1]+s*ep}Z`;
+  let g=`<path d="${d}" fill="${haut?'#4caf50':'#43a047'}" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  for(let x=O[0]+40;x<O[0]+len-24;x+=26)g+=`<path d="M${x} ${O[1]}L${x+9} ${O[1]-s*13}L${x+18} ${O[1]}Z" fill="#fff" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>`;
+  if(haut)g+=`<circle cx="${O[0]+70}" cy="${O[1]-48}" r="17" fill="#fff" stroke="var(--ink)" stroke-width="3"/><circle cx="${O[0]+75}" cy="${O[1]-50}" r="7" fill="var(--ink)"/><path d="M${O[0]+48} ${O[1]-72}q22-12 42-2" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>`;
+  else g+=`<path d="M${O[0]+150} ${O[1]+20}q10 6 20 0" fill="none" stroke="#2e7d32" stroke-width="2.5"/>`;
+  return g;
+}
+function dessineK(){
+  const a=K.a,f=FRUITS[K.i%FRUITS.length];let s='';
+  s+=`<g opacity=".9"><ellipse cx="90" cy="60" rx="40" ry="16" fill="#fff"/><ellipse cx="120" cy="50" rx="30" ry="14" fill="#fff"/><ellipse cx="520" cy="44" rx="44" ry="15" fill="#fff"/></g>`;
+  s+=`<g fill="#5bb04a">${[30,70,560,600].map(x=>`<path d="M${x} 330q8-40 16 0zM${x+10} 330q10-52 20 0z"/>`).join('')}</g>`;
+  /* le fruit qu'il vise */
+  s+=`<g transform="translate(575 70)"><circle r="26" fill="${f[0]}" stroke="var(--ink)" stroke-width="3"/><path d="M0-26q4-14 14-16" fill="none" stroke="#6b3f26" stroke-width="4" stroke-linecap="round"/><ellipse cx="-9" cy="-9" rx="6" ry="4" fill="#fff" opacity=".6"/></g>`;
+  /* corps (derrière), queue */
+  s+=`<path d="M${O[0]-20} ${O[1]+26}Q${O[0]-120} ${O[1]+70} ${O[0]-175} ${O[1]+30}Q${O[0]-120} ${O[1]+40} ${O[0]-40} ${O[1]-4}Z" fill="#388e3c" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=`<g>${machoire(false)}</g>`;
+  s+=`<g transform="rotate(${-a} ${O[0]} ${O[1]})" id="k-haut" style="cursor:grab">${machoire(true)}</g>`;
+  /* l'angle : côtés et arc */
+  if(a>0)s+=arc(O,58,0,a,{op:.9});
+  s+=L(O,P(O,232,0),{c:'var(--amber-text)',w:3.5})+L(O,P(O,232,a),{c:'var(--amber-text)',w:3.5});
+  if(K.eq)s+=equerre(O,0,190);
+  s+=`<circle cx="${O[0]}" cy="${O[1]}" r="15" fill="#2e7d32" stroke="var(--ink)" stroke-width="3"/><circle cx="${O[0]}" cy="${O[1]}" r="4" fill="var(--fill)"/>`;
+  s+=T(O[0]-6,O[1]+50,'sommet',{s:15,c:'var(--ink)'});
+  $('k-svg').innerHTML=s;
+}
+function poseK(){
+  if(K.i>=10){finK();return;}
+  const o=K.ordres[K.i];K.essai=0;K.eq=false;
+  do{K.a=rnd(4,32)*5;}while(famille(K.a)===o.f);
+  $('k-range').value=K.a;$('k-eq').textContent='Poser l\'équerre';
+  $('k-num').textContent=`Commande ${K.i+1} / 10`;$('k-score').textContent=s1(K.score,'fruit');
+  $('k-ordre').innerHTML=`«&nbsp;Ouvre-moi la bouche en ${o.t}&nbsp;!&nbsp;»`;
+  retour('k-retour',null,'');dessineK();
+}
+function lanceK(){
+  const f=melange(['aigu','droit','obtus','plat']);
+  const suite=melange(['aigu','droit','obtus','plat','aigu','obtus']);
+  K.ordres=f.map(x=>({f:x,t:TXT[x][0]})).concat(suite.map(x=>({f:x,t:TXT[x][1]})));
+  K.i=0;K.score=0;K.fini=false;$('k-voile').hidden=true;poseK();
+}
+function croque(){
+  if(K.fini||K.anim)return;
+  const o=K.ordres[K.i],fa=famille(K.a);
+  if(K.a<10){retour('k-retour',false,'Sa bouche est presque fermée&nbsp;: ouvre-la un peu pour qu\'on voie l\'angle&nbsp;!');secoue($('k-scene'));return;}
+  if(fa===o.f){
+    if(K.essai===0)K.score++;
+    K.anim=true;retour('k-retour',true,`Miam&nbsp;! C'est bien ${article[fa]}.`);plus('k-plus',true,K.essai===0?'+1':'Miam');
+    const a0=K.a,t0=performance.now();
+    (function ferme(t){const u=Math.min(1,(t-t0)/350);K.a=Math.round(a0*(1-u));K.eq=false;dessineK();if(u<1)requestAnimationFrame(ferme);else setTimeout(()=>{K.anim=false;K.i++;poseK();},650);})(t0);
+  }else{
+    K.essai++;K.eq=true;dessineK();$('k-eq').textContent='Enlever l\'équerre';secoue($('k-scene'));
+    const pourquoi={aigu:'moins ouvert que le coin de l\'équerre',droit:'exactement comme le coin de l\'équerre',obtus:'plus ouvert que le coin de l\'équerre',plat:'les côtés forment une ligne droite'}[fa];
+    retour('k-retour',false,`Beurk&nbsp;! Sa bouche fait ${article[fa]}&nbsp;: ${pourquoi}. Regarde l'équerre et corrige.`);
+  }
+}
+function finK(){
+  K.fini=true;const rec=store('croq')||0;if(K.score>rec)store('croq',K.score);
+  $('k-fin').innerHTML=`<h2>Le Croqueur est repu&nbsp;!</h2><p class="big">${K.score} / 10</p><p>${K.score===10?'Parfait, chaque fruit du premier coup&nbsp;!':'fruits croqués du premier coup.'}</p>${rec?`<p class="aide">Ton record&nbsp;: ${Math.max(rec,K.score)} / 10</p>`:''}<button class="btn main" id="k-rejouer">Rejouer</button>`;
+  $('k-voile').hidden=false;$('k-rejouer').onclick=lanceK;
+}
+$('k-range').addEventListener('input',e=>{if(K.anim)return;K.a=+e.target.value;dessineK();});
+$('k-eq').addEventListener('click',()=>{K.eq=!K.eq;$('k-eq').textContent=K.eq?'Enlever l\'équerre':'Poser l\'équerre';dessineK();});
+$('k-go').addEventListener('click',croque);
+(function(){const sv=$('k-svg');let drag=false;
+  const bouge=e=>{const p=svgPt(sv,e);let a=dir(O,p);if(a<0)a=a<-90?180:0;K.a=Math.round(a/5)*5;$('k-range').value=K.a;dessineK();};
+  sv.addEventListener('pointerdown',e=>{if(K.anim||K.fini)return;const p=svgPt(sv,e);if(Math.hypot(p[0]-O[0],p[1]-O[1])<40)return;drag=true;sv.setPointerCapture(e.pointerId);bouge(e);});
+  sv.addEventListener('pointermove',e=>{if(drag)bouge(e);});
+  ['pointerup','pointercancel'].forEach(t=>sv.addEventListener(t,()=>{drag=false;}));
+})();
+lanceK();
+
+/* ================= 2. LA BATAILLE ================= */
+const B={mode:store('batMode')||'1',m:0,sc:[0,0],att:false,cur:null,N:12};
+function carteAngle(c){ /* c = {o, r, l1, l2} */
+  const V=[150,150],a1=c.r,a2=c.r+c.o;let s=`<rect x="4" y="4" width="292" height="292" rx="14" fill="none" stroke="#e8dcc0" stroke-width="2" stroke-dasharray="6 6"/>`;
+  s+=arc(V,30,a1,a2,{op:1});s+=L(V,P(V,c.l1,a1),{w:5})+L(V,P(V,c.l2,a2),{w:5});
+  s+=`<circle cx="150" cy="150" r="6" fill="var(--ink)"/>`;
+  return `<svg viewBox="8 8 284 284" role="img" aria-label="un angle">${s}</svg>`;
+}
+function tireB(){
+  const pareil=Math.random()<.25;let a,b;
+  if(pareil){a=b=rnd(4,32)*5;}
+  else{do{a=rnd(4,32)*5;b=a+(Math.random()<.5?-1:1)*rnd(3,7)*5;}while(b<20||b>160||Math.abs(a-b)<15);}
+  const piege=Math.random()<.65,long=()=>rnd(122,138),court=()=>rnd(40,54);
+  const grand=a>=b?'a':'b';
+  const ca={o:a,r:rnd(0,71)*5},cb={o:b,r:rnd(0,71)*5};
+  if(pareil){ca.l1=long();ca.l2=long();cb.l1=court();cb.l2=court();if(Math.random()<.5)[ca.l1,ca.l2,cb.l1,cb.l2]=[cb.l1,cb.l2,ca.l1,ca.l2];}
+  else{const G=grand==='a'?ca:cb,p=grand==='a'?cb:ca;
+    if(piege){G.l1=court();G.l2=court();p.l1=long();p.l2=long();}else{G.l1=rnd(70,130);G.l2=rnd(70,130);p.l1=rnd(70,130);p.l2=rnd(70,130);}}
+  return {ca,cb,rep:pareil?'p':grand,piege:piege&&!pareil};
+}
+function duoB(){
+  if(B.mode==='1'){$('b-duo').innerHTML=`<span class="joueur j1 tour">Ton score&nbsp;: <b>${B.sc[0]}</b></span>`;return;}
+  const t=B.m%2;$('b-duo').innerHTML=[0,1].map(j=>`<span class="joueur j${j+1}${t===j?' tour':''}">Joueur ${j+1}&nbsp;: <b>${B.sc[j]}</b></span>`).join('');
+}
+function poseB(){
+  if(B.m>=B.N){finB();return;}
+  B.cur=tireB();B.att=false;
+  $('b-ca').innerHTML=carteAngle(B.cur.ca);$('b-cb').innerHTML=carteAngle(B.cur.cb);
+  document.querySelectorAll('#b-scene .carte').forEach(c=>{c.classList.remove('retourne');void c.offsetWidth;c.classList.add('retourne');});
+  $('b-num').textContent=`Manche ${B.m+1} / ${B.N}`;
+  document.querySelectorAll('#b-choix button').forEach(b=>b.disabled=false);
+  $('b-calque').hidden=true;$('b-suiv').hidden=true;
+  retour('b-retour',null,B.mode==='2'?`À toi, joueur ${B.m%2+1}&nbsp;!`:'');duoB();
+}
+function repondB(r){
+  if(B.att||B.m>=B.N)return;B.att=true;const c=B.cur,ok=r===c.rep,j=B.mode==='2'?B.m%2:0;
+  if(ok)B.sc[j]++;
+  document.querySelectorAll('#b-choix button').forEach(b=>b.disabled=true);
+  /* le calque : les deux angles posés au même sommet, un côté sur l'autre */
+  const V=[30,150];let s=arc(V,80,0,c.ca.o,{f:'#c9dbff',c:'var(--blue)',op:.75})+arc(V,56,0,c.cb.o,{f:'#ffc9e6',c:'var(--magenta)',op:.75});
+  s+=L(V,P(V,200,0),{w:4})+L(V,P(V,190,c.ca.o),{c:'var(--blue)',w:4})+L(V,P(V,190,c.cb.o),{c:'var(--magenta)',w:4,d:c.rep==='p'?'10 8':null});
+  s+=`<circle cx="${V[0]}" cy="${V[1]}" r="5" fill="var(--ink)"/>`;
+  $('b-cs').innerHTML=`<svg viewBox="0 0 240 170" role="img" aria-label="les deux angles posés l'un sur l'autre">${s}</svg>`;
+  const ver=c.rep==='p'?'Les deux côtés se recouvrent&nbsp;: <b>les deux angles sont pareils</b>.':`Sur le calque, <b>${c.rep==='a'?'A':'B'} est plus ouvert</b>.`;
+  $('b-cp').innerHTML=ver+(c.piege?' Pourtant, ses côtés sont plus courts&nbsp;: la longueur ne compte pas&nbsp;!':c.rep==='p'?' Même avec des côtés de longueurs différentes.':'');
+  $('b-calque').hidden=false;
+  retour('b-retour',ok,ok?'Bien vu&nbsp;! Un point'+(B.mode==='2'?` pour le joueur ${j+1}`:'')+'.':'Raté&nbsp;! Regarde le calque.');
+  duoB();B.m++;$('b-suiv').hidden=false;$('b-suiv').textContent=B.m>=B.N?'Voir le résultat ▶':'Manche suivante ▶';
+}
+function finB(){
+  let h;
+  if(B.mode==='1'){h=`<h2>Fin de la bataille</h2><p class="big">${B.sc[0]} / ${B.N}</p><p>${B.sc[0]>=10?'Tu ne te fais plus piéger par les longs côtés&nbsp;!':'Pense au calque&nbsp;: seule l\'ouverture compte.'}</p>`;}
+  else{const g=B.sc[0]===B.sc[1]?'Égalité parfaite&nbsp;!':`Le joueur ${B.sc[0]>B.sc[1]?1:2} gagne&nbsp;!`;h=`<h2>${g}</h2><p class="big">${B.sc[0]} – ${B.sc[1]}</p>`;}
+  $('b-fin').innerHTML=h+'<button class="btn main" id="b-rejouer">Rejouer</button>';$('b-voile').hidden=false;$('b-rejouer').onclick=lanceB;
+  $('b-calque').hidden=true;$('b-suiv').hidden=true;retour('b-retour',null,'');
+}
+function lanceB(){B.m=0;B.sc=[0,0];$('b-voile').hidden=true;poseB();}
+function setBMode(v){B.mode=v;store('batMode',v);document.querySelectorAll('#b-mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));lanceB();}
+$('b-mode').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setBMode(b.dataset.v);});
+$('b-choix').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)repondB(b.dataset.r);});
+$('b-suiv').addEventListener('click',poseB);
+setBMode(B.mode);
+
+/* ================= 3. LE PLANÉTARIUM ================= */
+const CONS=[
+  {nom:'Le Cerf-volant',pts:{K:[300,36],I:[190,165],T:[300,342],E:[410,165]},seg:['KI','IT','TE','EK','IE']},
+  {nom:'La Casserole',pts:{P:[50,110],O:[160,140],L:[255,205],U:[350,160],N:[372,286],R:[530,300],S:[548,186]},seg:['PO','OL','LU','UN','NR','RS','SU']},
+  {nom:'Le Cygne',pts:{G:[300,40],C:[300,190],D:[96,120],F:[504,120],A:[300,344],H:[150,292]},seg:['GC','CA','DC','CF','AH']}
+];
+CONS.forEach(k=>{k.vois={};Object.keys(k.pts).forEach(p=>k.vois[p]=[]);k.seg.forEach(s=>{k.vois[s[0]].push(s[1]);k.vois[s[1]].push(s[0]);});
+  k.angles=[];Object.keys(k.pts).forEach(v=>{const n=k.vois[v];for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const c=k.pts[v],e=entre(dir(c,k.pts[n[i]]),dir(c,k.pts[n[j]]));if(e.e>=15&&e.e<=172)k.angles.push({v,x:n[i],y:n[j],e});}});});
+const C={k:0,q:0,score:0,qs:[],cur:null,tap:[],att:false,fini:false,done:[]};
+function questionsC(k){
+  const ang=melange(k.angles),out=[];
+  const multi=Object.keys(k.vois).filter(v=>k.angles.filter(a=>a.v===v).length>=3);
+  /* 2 « nomme-le », puis 2 « trouve-le » si possible */
+  ang.slice(0,2).forEach(a=>out.push({t:'nom',a}));
+  for(let n=0;n<2;n++){
+    if(multi.length){const v=pick(multi),cands=melange(k.angles.filter(a=>a.v===v)).slice(0,3),a=pick(cands);out.push({t:'arc',a,cands});}
+    else out.push({t:'nom',a:ang[2+n]});
+  }
+  return out;
+}
+function nomA(a,inv){return inv?a.y+a.v+a.x:a.x+a.v+a.y;}
+function dessineC(){
+  const k=CONS[C.k],q=C.cur;let s='';
+  /* étoiles de fond */
+  for(let i=0;i<70;i++){const x=(i*137.5)%600,y=(i*89.3+i*i*.7)%380;s+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="${i%5?1:1.8}" fill="#fff" opacity="${i%3?.35:.7}"/>`;}
+  const lu=C.done.length;
+  k.seg.forEach(g=>{const p=k.pts[g[0]],r=k.pts[g[1]];s+=L(p,r,{c:'#9fb4ff',w:2,op:.35+.12*lu});});
+  if(q&&q.t==='nom'){const a=q.a,c=k.pts[a.v],px=k.pts[a.x],py=k.pts[a.y];
+    s+=arc(c,34,a.e.a1,a.e.a1+a.e.e,{f:'#ffe45e',c:'#ffc61a',op:.55,w:3.5});
+    s+=L(c,px,{c:'#ffe45e',w:5})+L(c,py,{c:'#ffe45e',w:5});}
+  if(q&&q.t==='arc'){const c=k.pts[q.a.v],cols=['#ff7aa8','#5fd3b5','#ffc61a'];
+    q.cands.forEach((a,i)=>{const r=36+i*22,p1=P(c,r,a.e.a1),p2=P(c,r,a.e.a1+a.e.e),g=a.e.e>180?1:0,d=`M${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}`;
+      s+=`<g class="arcq" data-i="${i}" style="cursor:pointer"><path d="${d}" fill="none" stroke="transparent" stroke-width="20"/><path d="${d}" fill="none" stroke="${cols[i]}" stroke-width="6" stroke-linecap="round"${q.rate===i?' opacity=".25"':''}/></g>`;});}
+  Object.entries(k.pts).forEach(([n,p])=>{const on=C.tap.includes(n),lab=P(p,24,-90);
+    s+=`<g class="star" data-n="${n}"><circle cx="${p[0]}" cy="${p[1]}" r="22" fill="transparent"/><path d="${etoile(p,on?13:10)}" fill="${on?'#ffc61a':'#fff'}" stroke="${on?'#fff':'none'}" stroke-width="2"/></g>`;
+    const bas=lab[1]>360;s+=T(bas?p[0]+30:p[0]+(p[0]>560?-22:p[0]<40?22:0),bas?p[1]+7:lab[1]+6,n,{s:19,c:'#fff',f:'Space Mono,monospace'});});
+  $('c-svg').innerHTML=s;
+}
+function etoile(c,r){let d='';for(let i=0;i<10;i++){const q=P(c,i%2?r*.45:r,90+i*36);d+=(i?'L':'M')+q[0]+' '+q[1];}return d+'Z';}
+function saisieC(cls){document.querySelectorAll('#c-saisie .l').forEach((e,i)=>{e.textContent=C.tap[i]||'';e.classList.remove('ok','ko');if(cls)e.classList.add(cls);});}
+function poseC(){
+  if(C.q>=C.qs.length){
+    C.done.push(CONS[C.k].nom);
+    if(C.k>=CONS.length-1){finC();return;}
+    C.k++;C.q=0;C.qs=questionsC(CONS[C.k]);
+  }
+  C.cur=C.qs[C.q];C.tap=[];C.att=false;C.cur.rate=null;C.essai=0;
+  $('c-cons').textContent=`${CONS[C.k].nom} · ${C.q+1} / 4`;$('c-score').textContent=s1(C.score,'étoile');
+  const q=C.cur;
+  $('c-ordre').innerHTML=q.t==='nom'?'Quel est le nom de l\'angle qui brille&nbsp;? <b>Touche trois étoiles</b> dans le bon ordre.':`Touche l'arc de l'angle <b class="num">${nomA(q.a,Math.random()<.5)}</b>.`;
+  $('c-saisie').hidden=q.t!=='nom';saisieC();retour('c-retour',null,'');$('c-suiv').hidden=true;dessineC();
+}
+function tapC(n){
+  const q=C.cur;if(C.att||q.t!=='nom'||C.tap.length>=3)return;
+  C.tap.push(n);saisieC();dessineC();
+  if(C.tap.length<3)return;
+  const [x,v,y]=C.tap,a=q.a,ok=v===a.v&&((x===a.x&&y===a.y)||(x===a.y&&y===a.x));
+  if(ok){C.att=true;if(C.essai===0)C.score++;saisieC('ok');retour('c-retour',true,`Bravo&nbsp;! C'est l'angle <b class="num">${C.tap.join('')}</b>, ou <b class="num">${C.tap.slice().reverse().join('')}</b>&nbsp;: le sommet ${a.v} est au milieu.`);$('c-suiv').hidden=false;}
+  else{C.essai++;saisieC('ko');let m;
+    if(v!==a.v)m=`La lettre du milieu doit être le <b>sommet</b>&nbsp;: l'étoile d'où partent les deux côtés.`;
+    else m=`Le sommet est bon&nbsp;! Mais les deux autres lettres doivent être une étoile de <b>chaque côté</b> qui brille.`;
+    retour('c-retour',false,m+' Recommence.');setTimeout(()=>{if(!C.att){C.tap=[];saisieC();dessineC();}},1100);}
+}
+function arcC(i){
+  const q=C.cur;if(C.att||q.t!=='arc')return;const a=q.cands[i];
+  if(a===q.a){C.att=true;if(C.essai===0)C.score++;retour('c-retour',true,`Bravo&nbsp;! Son sommet est ${a.v} (au milieu), et ses côtés passent par ${a.x} et par ${a.y}.`);q.cands=[a];dessineC();$('c-suiv').hidden=false;}
+  else{C.essai++;q.rate=i;dessineC();retour('c-retour',false,`Non, cet arc est l'angle <b class="num">${nomA(a)}</b>. Cherche celui dont les côtés passent par ${q.a.x} et ${q.a.y}.`);}
+}
+function finC(){
+  const rec=store('ciel')||0;if(C.score>rec)store('ciel',C.score);
+  $('c-fin').innerHTML=`<h2>Le ciel est rallumé&nbsp;!</h2><p class="big">${C.score} / 12</p><p>étoiles gagnées du premier coup.</p>${rec?`<p class="aide">Ton record&nbsp;: ${Math.max(rec,C.score)} / 12</p>`:''}<button class="btn main" id="c-rejouer">Rejouer</button>`;
+  $('c-voile').hidden=false;$('c-rejouer').onclick=lanceC;
+}
+function lanceC(){C.k=0;C.q=0;C.score=0;C.done=[];C.qs=questionsC(CONS[0]);$('c-voile').hidden=true;poseC();}
+$('c-svg').addEventListener('click',e=>{const a=e.target.closest('.arcq');if(a){arcC(+a.dataset.i);return;}const st=e.target.closest('.star');if(st)tapC(st.dataset.n);});
+$('c-eff').addEventListener('click',()=>{if(C.att)return;C.tap=[];saisieC();dessineC();retour('c-retour',null,'');});
+$('c-suiv').addEventListener('click',()=>{C.q++;poseC();});
+lanceC();
+
+/* ================= 4. LE LABYRINTHE LASER ================= */
+const W=600,H=360;
+const SALLES=[
+  {proj:{R:[50,320],M:[550,318],T:[300,34]},las:[['R',14,'#ff4d5e'],['R',50,'#3dff8b'],['M',148,'#4db8ff'],['T',262,'#ffb84d']]},
+  {proj:{B:[50,50],Q:[550,320],V:[560,60]},las:[['B',-12,'#ff4d5e'],['B',-42,'#3dff8b'],['B',-72,'#c77dff'],['Q',158,'#4db8ff'],['Q',112,'#ffb84d'],['V',205,'#ff7ad9']]},
+  {proj:{S:[300,330],D:[40,170],F:[560,48]},las:[['S',32,'#ff4d5e'],['S',140,'#3dff8b'],['S',90,'#ff7ad9',1],['D',8,'#4db8ff'],['F',198,'#ffb84d'],['F',238,'#c77dff']]},
+  {proj:{H:[300,180],K:[40,340],Z:[560,40]},las:[['H',24,'#ff4d5e'],['H',108,'#3dff8b'],['H',196,'#4db8ff'],['H',290,'#ffb84d'],['K',15,'#c77dff'],['Z',232,'#ff7ad9',1]]}
+];
+function finRayon(p,a){ /* là où la demi-droite sort de la salle */
+  const dx=Math.cos(rad(a)),dy=-Math.sin(rad(a));let t=1e9;
+  if(dx>1e-9)t=Math.min(t,(W-p[0])/dx);if(dx<-1e-9)t=Math.min(t,-p[0]/dx);
+  if(dy>1e-9)t=Math.min(t,(H-p[1])/dy);if(dy<-1e-9)t=Math.min(t,-p[1]/dy);
+  return [r1(p[0]+t*dx),r1(p[1]+t*dy)];
+}
+function croise(s,i,j){ /* intersection de deux lasers droits (demi-droites), dans la salle */
+  const A=s.proj[s.las[i][0]],Bp=s.proj[s.las[j][0]],a=rad(s.las[i][1]),b=rad(s.las[j][1]);
+  const d1=[Math.cos(a),-Math.sin(a)],d2=[Math.cos(b),-Math.sin(b)],den=d1[0]*d2[1]-d1[1]*d2[0];
+  if(Math.abs(den)<1e-9)return null;
+  const t=((Bp[0]-A[0])*d2[1]-(Bp[1]-A[1])*d2[0])/den,u=((Bp[0]-A[0])*d1[1]-(Bp[1]-A[1])*d1[0])/den;
+  if(t<=1||u<=1)return null;const x=A[0]+t*d1[0],y=A[1]+t*d1[1];
+  return x>8&&x<W-8&&y>8&&y<H-8?[r1(x),r1(y)]:null;
+}
+function tordu(p,a){const q=finRayon(p,a),m=[(p[0]+q[0])/2,(p[1]+q[1])/2],n=[-(q[1]-p[1]),q[0]-p[0]],k=.22;
+  return `M${p[0]} ${p[1]}Q${r1(m[0]+n[0]*k)} ${r1(m[1]+n[1]*k)} ${r1((p[0]+m[0])/2+ (q[0]-p[0])*.25)} ${r1((p[1]+m[1])/2+(q[1]-p[1])*.25)}T${q[0]} ${q[1]}`;}
+SALLES.forEach(s=>{
+  s.paires=[];s.non=[];
+  for(let i=0;i<s.las.length;i++)for(let j=i+1;j<s.las.length;j++){
+    const A=s.las[i],Bq=s.las[j];
+    if(A[0]===Bq[0]){if(A[3]||Bq[3])s.non.push({i,j,pq:'tordu'});else s.paires.push({i,j,v:A[0]});}
+    else if(!A[3]&&!Bq[3]){const x=croise(s,i,j);if(x)s.non.push({i,j,pq:'croise',x});}
+  }
+  s.nb=s.paires.length;
+});
+const LZ={s:0,q:0,score:0,qs:[],cur:null,att:false,phase:'q',essai:0};
+function questionsL(s){const a=melange(s.paires),n=melange(s.non);const out=[a[0],n[0],(Math.random()<.5&&a[1])?a[1]:(n[1]||a[1])].filter(Boolean);return melange(out);}
+function dessineL(){
+  const s=SALLES[LZ.s],q=LZ.phase==='q'?LZ.cur:null;let h='';
+  h+=`<defs><filter id="lg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  for(let x=0;x<=W;x+=60)h+=L([x,0],[x,H],{c:'#23254a',w:1});for(let y=0;y<=H;y+=60)h+=L([0,y],[W,y],{c:'#23254a',w:1});
+  h+=`<g fill="#2b2d55" stroke="#3c3f75" stroke-width="2"><rect x="230" y="120" width="44" height="60" rx="4" opacity="${LZ.s===3?0:1}"/><rect x="430" y="210" width="60" height="40" rx="4"/></g>`;
+  s.las.forEach((l,i)=>{const p=s.proj[l[0]],on=!q||i===q.i||i===q.j,op=on?1:.18,cl=q&&on?' class="clign"':'';
+    if(l[3])h+=`<path${cl} d="${tordu(p,l[1])}" fill="none" stroke="${l[2]}" stroke-width="${q&&on?5:3}" opacity="${op}" filter="url(#lg)" stroke-linecap="round"/>`;
+    else h+=`<g${cl} opacity="${op}" filter="url(#lg)">${L(p,finRayon(p,l[1]),{c:l[2],w:q&&on?5:3})}</g>`;});
+  if(q&&q.x)h+=`<circle class="piege" cx="${q.x[0]}" cy="${q.x[1]}" r="22" fill="transparent" style="cursor:pointer"/>`;
+  Object.entries(s.proj).forEach(([n,p])=>{const lab=[p[0]+(p[0]>500?-28:p[0]<100?28:24),p[1]+(p[1]>300?-18:p[1]<60?32:-16)];
+    h+=`<g class="proj" data-n="${n}"><circle cx="${p[0]}" cy="${p[1]}" r="26" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#e8ecff" stroke="#8a93c7" stroke-width="3"/><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#14152b"/></g>`+T(lab[0],lab[1],n,{s:19,c:'#fff',f:'Space Mono,monospace'});});
+  $('l-svg').innerHTML=h;
+}
+function poseL(){
+  const s=SALLES[LZ.s];LZ.att=false;LZ.essai=0;
+  $('l-salle').textContent=`Salle ${LZ.s+1} / 4`;$('l-score').textContent=s1(LZ.score,'point');
+  $('l-suiv').hidden=true;retour('l-retour',null,'');
+  if(LZ.q<LZ.qs.length){LZ.phase='q';LZ.cur=LZ.qs[LZ.q];
+    $('l-ordre').innerHTML='Les deux lasers qui brillent forment-ils un angle&nbsp;? Si oui, <b>touche son sommet</b>.';
+    $('l-boutons').hidden=false;$('l-pave').hidden=true;}
+  else{LZ.phase='n';LZ.cur=null;
+    $('l-ordre').innerHTML='Dernière porte&nbsp;: <b>combien d\'angles</b> les lasers forment-ils dans cette salle&nbsp;?';
+    $('l-boutons').hidden=true;$('l-pave').hidden=false;$('l-pave').innerHTML=[0,1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">${n}</button>`).join('');}
+  dessineL();
+}
+function bonL(m){LZ.att=true;if(LZ.essai===0)LZ.score++;retour('l-retour',true,m);$('l-suiv').hidden=false;$('l-score').textContent=s1(LZ.score,'point');}
+function repL(type,val){
+  if(LZ.att)return;const q=LZ.cur,s=SALLES[LZ.s];
+  if(LZ.phase==='n'){
+    if(type!=='n')return;
+    if(val===s.nb){const d=Object.keys(s.proj).map(n=>{const k=s.las.filter(l=>l[0]===n&&!l[3]).length;return k>=2?`${k} lasers droits partent de ${n} → ${k*(k-1)/2} angle${k>2?'s':''}`:null;}).filter(Boolean);
+      bonL(`Porte ouverte&nbsp;! ${d.join('&nbsp;; ')}.`+(s.las.some(l=>l[3])?' Le laser tordu ne compte pas.':''));}
+    else{LZ.essai++;secoue($('l-scene'));retour('l-retour',false,'Non. Pour chaque projecteur, compte les paires de lasers <b>droits</b> qui en partent. Ceux qui se croisent ailleurs ne forment pas un angle.');}
+    return;
+  }
+  if(q.v){ /* c'est un angle */
+    if(type==='p'&&val===q.v)bonL(`Oui&nbsp;! Les deux lasers partent du même point&nbsp;: ${q.v} est le sommet de l'angle.`);
+    else{LZ.essai++;secoue($('l-scene'));retour('l-retour',false,type==='pas'?'Si, c\'est un angle&nbsp;: regarde d\'où partent les deux lasers qui brillent.':'Ce n\'est pas ce point&nbsp;: le sommet, c\'est le point d\'où partent <b>les deux</b> lasers.');}
+  }else{
+    if(type==='pas')bonL(q.pq==='tordu'?'Exact&nbsp;: un des deux lasers est <b>tordu</b>. Un côté d\'angle est toujours droit.':'Exact&nbsp;: ils se croisent, mais <b>ne partent pas du même point</b>. Ce n\'est pas un angle.');
+    else{LZ.essai++;secoue($('l-scene'));retour('l-retour',false,type==='x'?'Piège&nbsp;! Les lasers se croisent ici, mais aucun des deux ne <b>part</b> de ce point.':q.pq==='tordu'?'Attention, un des lasers n\'est pas droit&nbsp;!':'Ce projecteur n\'envoie qu\'un des deux lasers&nbsp;: ils ne partent pas du même point.');}
+  }
+}
+function finL(){
+  const rec=store('laser')||0;if(LZ.score>rec)store('laser',LZ.score);const tot=SALLES.reduce((n,s)=>n+4,0);
+  $('l-fin').innerHTML=`<h2>Tu as traversé le labyrinthe&nbsp;!</h2><p class="big">${LZ.score} / ${tot}</p><p>portes ouvertes du premier coup.</p>${rec?`<p class="aide">Ton record&nbsp;: ${Math.max(rec,LZ.score)} / ${tot}</p>`:''}<button class="btn main" id="l-rejouer">Rejouer</button>`;
+  $('l-voile').hidden=false;$('l-rejouer').onclick=lanceL;
+}
+function lanceL(){LZ.s=0;LZ.q=0;LZ.score=0;LZ.qs=questionsL(SALLES[0]);$('l-voile').hidden=true;poseL();}
+$('l-svg').addEventListener('click',e=>{if(LZ.phase!=='q')return;if(e.target.closest('.piege')){repL('x');return;}const p=e.target.closest('.proj');if(p)repL('p',p.dataset.n);});
+$('l-pas').addEventListener('click',()=>{if(LZ.phase==='q')repL('pas');});
+$('l-pave').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)repL('n',+b.dataset.n);});
+$('l-suiv').addEventListener('click',()=>{
+  if(LZ.phase==='q'){LZ.q++;poseL();return;}
+  if(LZ.s>=SALLES.length-1){finL();return;}
+  LZ.s++;LZ.q=0;LZ.qs=questionsL(SALLES[LZ.s]);poseL();
+});
+lanceL();
+
+/* ================= 5. AU TABLEAU : LE QUI-EST-CE DES ANGLES ================= */
+const FIG={A:[0,0],F:[100,0],B:[200,0],C:[200,200],D:[0,200],E:[100,340]};
+const SEG=['AF','FB','BC','CD','DA','DE','EC','FD','FC'];
+const scr=p=>[r1(60+p[0]*1.3),r1(500-p[1]*1.3)];
+const TA=(function(){const v={};Object.keys(FIG).forEach(p=>v[p]=[]);SEG.forEach(s=>{v[s[0]].push(s[1]);v[s[1]].push(s[0]);});
+  const out=[];Object.keys(FIG).forEach(s=>{const n=v[s].slice().sort();for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){
+    const c=scr(FIG[s]),e=entre(dir(c,scr(FIG[n[i]])),dir(c,scr(FIG[n[j]])));out.push({nom:n[i]+s+n[j],v:s,x:n[i],y:n[j],e,f:famille(e.e)});}});return out;})();
+/* le point X est-il sur un côté de l'angle a ? (le sommet compte : c'est l'origine des deux côtés) */
+function surCote(a,X){if(X===a.v)return true;const c=FIG[a.v],p=FIG[X];
+  return [a.x,a.y].some(n=>{const q=FIG[n],u=[q[0]-c[0],q[1]-c[1]],w=[p[0]-c[0],p[1]-c[1]];return Math.abs(u[0]*w[1]-u[1]*w[0])<1e-6&&(u[0]*w[0]+u[1]*w[1])>0;});}
+const TB={sec:null,nb:0,prop:false,fini:false};
+function figT(montre){
+  let s='';SEG.forEach(g=>s+=L(scr(FIG[g[0]]),scr(FIG[g[1]]),{w:4}));
+  if(montre){const c=scr(FIG[montre.v]);s=arc(c,44,montre.e.a1,montre.e.a1+montre.e.e,{op:.9,w:4})+s+L(c,scr(FIG[montre.x]),{c:'var(--amber-text)',w:6})+L(c,scr(FIG[montre.y]),{c:'var(--amber-text)',w:6});}
+  /* codage des angles droits de la figure */
+  [['A','D','F'],['B','F','C'],['D','A','C'],['C','B','D']].forEach(([v,x,y])=>{const c=scr(FIG[v]),d1=dir(c,scr(FIG[x])),d2=dir(c,scr(FIG[y]));const p1=P(c,16,d1),p2=P(c,16*Math.SQRT2,(d1+d2)/2+(Math.abs(d1-d2)>180?180:0)),p3=P(c,16,d2);s+=`<polyline points="${p1} ${p2} ${p3}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;});
+  Object.entries(FIG).forEach(([n,p])=>{const c=scr(p),off={A:[-18,22],F:[0,30],B:[18,22],C:[22,-8],D:[-22,-8],E:[0,-16]}[n];s+=`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="var(--ink)"/>`+T(c[0]+off[0],c[1]+off[1],n,{s:26,f:'Space Mono,monospace'});});
+  $('t-fig').innerHTML=`<svg viewBox="0 0 380 540" role="img" aria-label="une maison : carré ABCD avec un toit en E, et le point F au milieu de [AB] relié à D et à C">${s}</svg>`;
+}
+function nouveauT(){
+  TB.sec=pick(TA);TB.nb=0;TB.prop=false;TB.fini=false;
+  $('t-puces').innerHTML=TA.map((a,i)=>`<button class="puce" data-i="${i}">${a.nom}</button>`).join('');
+  $('t-puces').classList.remove('propose');$('t-histo').innerHTML='';$('t-rep').textContent='';$('t-rep').className='oui-non';
+  $('t-nbq').textContent='0 question';$('t-prop').textContent='Proposer un angle';$('t-prop').disabled=false;figT();
+}
+function poserT(txt,rep){
+  if(TB.fini)return;TB.nb++;$('t-nbq').textContent=s1(TB.nb,'question');
+  const r=$('t-rep');r.textContent=rep?'Oui':'Non';r.className='oui-non '+(rep?'oui':'non');
+  $('t-histo').insertAdjacentHTML('beforeend',`<li>${txt} <b style="color:var(--${rep?'ok':'ko'})">${rep?'Oui':'Non'}</b></li>`);
+}
+$('t-qs').innerHTML=Object.keys(FIG).sort().map(n=>`<button class="mini" data-s="${n}">${n}</button>`).join('');
+$('t-qc').innerHTML=Object.keys(FIG).sort().map(n=>`<button class="mini" data-c="${n}">${n}</button>`).join('');
+$('t-qf').innerHTML=['aigu','droit','obtus','plat'].map(f=>`<button class="mini t" data-f="${f}">${f}</button>`).join('');
+$('t-qs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)poserT(`Son sommet est-il ${b.dataset.s}&nbsp;?`,TB.sec.v===b.dataset.s);});
+$('t-qc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)poserT(`Le point ${b.dataset.c} est-il sur un côté&nbsp;?`,surCote(TB.sec,b.dataset.c));});
+$('t-qf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)poserT(`Est-il ${b.dataset.f}&nbsp;?`,TB.sec.f===b.dataset.f);});
+$('t-puces').addEventListener('click',e=>{const b=e.target.closest('.puce');if(!b||TB.fini)return;const a=TA[+b.dataset.i];
+  if(!TB.prop){b.classList.toggle('barre');return;}
+  TB.prop=false;$('t-puces').classList.remove('propose');$('t-prop').textContent='Proposer un angle';
+  if(a===TB.sec){TB.fini=true;b.classList.add('gagne');$('t-rep').textContent=`Trouvé en ${s1(TB.nb,'question')}&nbsp;!`.replace('&nbsp;',' ');$('t-rep').className='oui-non oui';figT(a);$('t-prop').disabled=true;}
+  else{TB.nb++;$('t-nbq').textContent=s1(TB.nb,'question');b.classList.add('barre','rate');$('t-rep').textContent=`Ce n'est pas ${a.nom}`;$('t-rep').className='oui-non non';
+    $('t-histo').insertAdjacentHTML('beforeend',`<li>Est-ce l'angle ${a.nom}&nbsp;? <b style="color:var(--ko)">Non</b> (compte comme une question)</li>`);}
+});
+$('t-prop').addEventListener('click',()=>{if(TB.fini)return;TB.prop=!TB.prop;$('t-puces').classList.toggle('propose',TB.prop);$('t-prop').textContent=TB.prop?'Touche l\'angle proposé…':'Proposer un angle';});
+$('t-new').addEventListener('click',nouveauT);
+nouveauT();
+
+/* ================= 6. L'ATELIER ================= */
+const A={on:false,t:90,score:0,eq:3,cur:null,err:[],timer:null,pose:false};
+function tireA(){
+  const f=pick(['aigu','aigu','droit','droit','obtus','obtus','plat']);let o;
+  if(f==='aigu')o=Math.random()<.3?rnd(80,84):rnd(20,74);
+  else if(f==='droit')o=90;
+  else if(f==='obtus')o=Math.random()<.3?rnd(96,100):Math.random()<.3?rnd(165,172):rnd(110,160);
+  else o=180;
+  return {o,f:famille(o),r:o===180?rnd(-30,30):rnd(0,359),l1:rnd(150,200),l2:rnd(150,200)};
+}
+function dessineA(){
+  let s=`<g opacity=".5" stroke="#b58a5a" stroke-width="2">${[60,180,420,540].map(x=>`<rect x="${x-30}" y="30" width="60" height="110" rx="4" fill="#efd9b6"/>`).join('')}</g>`;
+  s+=`<rect x="0" y="236" width="600" height="64" fill="#c9a77c"/>`;
+  if(A.cur){const c=A.cur,V=[300,170],a1=c.r,a2=c.r+c.o;
+    /* le côté 2 est « au-dessus », le côté 1 « en dessous » : les planches restent à l'extérieur de l'angle */
+    s+=`<g>${plancheExt(V,a1,c.l1,-1)}${plancheExt(V,a2,c.l2,1)}</g>`;
+    s+=arc(V,52,a1,a2,{op:1,w:4});
+    s+=`<circle cx="${V[0]}" cy="${V[1]}" r="9" fill="#8d99ae" stroke="var(--ink)" stroke-width="2.5"/>`;
+    if(A.pose)s+=equerre(V,a1,150);
+  }
+  $('a-svg').innerHTML=s;
+}
+function plancheExt(c,a,l,sens){const e=20,p=P(c,l,a),q=P(p,e,a+sens*90),r=P(c,e,a+sens*90);
+  return `<polygon points="${c} ${p} ${q} ${r}" fill="#d9a066" stroke="#6b3f26" stroke-width="3" stroke-linejoin="round"/>`+L(P(c,l*.4,a),P(P(c,l*.4,a),e,a+sens*90),{c:'#b07a45',w:2})+L(P(c,l*.75,a),P(P(c,l*.75,a),e,a+sens*90),{c:'#b07a45',w:2})+L(c,p,{c:'#4a2a14',w:2.5});}
+/* un angle tourné doit tenir dans l'atelier : on recadre l'orientation si besoin */
+function tientA(c){const V=[300,170];return [P(V,c.l1+24,c.r),P(V,c.l2+24,c.r+c.o)].every(p=>p[0]>8&&p[0]<592&&p[1]>8&&p[1]<292);}
+function suivantA(){let c,n=0;do{c=tireA();c.l1=Math.min(c.l1,150);c.l2=Math.min(c.l2,150);n++;if(n>40){c.l1=c.l2=110;}}while(!tientA(c)&&n<80);A.cur=c;A.pose=false;dessineA();}
+function majA(){$('a-score').textContent=s1(A.score,'pièce');$('a-temps').textContent=Math.max(0,Math.ceil(A.t))+' s';$('a-eq').textContent=`Poser l'équerre (${A.eq})`;$('a-eq').disabled=!A.on||A.eq<=0||A.pose;const r=store('atel');$('a-rec').textContent=r?'Record : '+r:'';}
+function repA(f){
+  if(!A.on)return;const c=A.cur;
+  if(f===c.f){A.score++;plus('a-plus',true,'+1');retour('a-retour',true,`Oui, ${article[c.f]}.`);suivantA();}
+  else{A.t-=5;plus('a-plus',false,'−5 s');secoue($('a-scene'));
+    if(A.err.length<6)A.err.push(`Ce n'était pas ${article[f]} mais ${article[c.f]}`+(c.f==='aigu'&&c.o>=80?' (presque droit, mais moins ouvert que l\'équerre)':c.f==='obtus'&&c.o<=100?' (presque droit, mais plus ouvert que l\'équerre)':c.f==='obtus'&&c.o>=165?' (presque plat, mais les côtés ne sont pas alignés)':'')+'.');
+    retour('a-retour',false,`Non, c'est ${article[c.f]}.`);suivantA();}
+  majA();
+}
+function goA(){
+  A.on=true;A.t=90;A.score=0;A.eq=3;A.err=[];$('a-voile').hidden=true;retour('a-retour',null,'');
+  document.querySelectorAll('#a-caisses .caisse').forEach(b=>b.disabled=false);suivantA();majA();
+  let t0=performance.now();clearInterval(A.timer);
+  A.timer=setInterval(()=>{const t=performance.now();A.t-=(t-t0)/1000;t0=t;majA();if(A.t<=0)finA();},200);
+}
+function finA(){
+  A.on=false;clearInterval(A.timer);A.cur=null;dessineA();
+  document.querySelectorAll('#a-caisses .caisse').forEach(b=>b.disabled=true);
+  const rec=store('atel')||0;if(A.score>rec)store('atel',A.score);majA();
+  $('a-fin').innerHTML=`<h2>L'atelier ferme&nbsp;!</h2><p class="big">${s1(A.score,'pièce')}</p>${A.score>rec&&rec?'<p>Nouveau record&nbsp;!</p>':''}`+
+    (A.err.length?`<ul class="erreurs">${A.err.map(e=>`<li>${e}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo&nbsp;!</p>')+`<button class="btn main" id="a-go2">Rejouer · 90 s</button>`;
+  $('a-voile').hidden=false;$('a-go2').onclick=goA;
+}
+$('a-go').addEventListener('click',goA);
+$('a-caisses').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)repA(b.dataset.f);});
+$('a-eq').addEventListener('click',()=>{if(!A.on||A.eq<=0||A.pose)return;A.eq--;A.pose=true;dessineA();majA();});
+dessineA();majA();
+
+/* ================= ONGLETS, CLAVIER ================= */
+let onglet='croq';
+function go(t){onglet=t;document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.tab===t);});
+  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);
+  if(t!=='atel'&&A.on)finA();store('onglet',t);}
+$('tabs').setAttribute('role','tablist');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(onglet==='atel'&&A.on){const i='1234'.indexOf(e.key);if(i>=0){e.preventDefault();repA(['aigu','droit','obtus','plat'][i]);}else if(e.key==='e'||e.key==='E')$('a-eq').click();}
+});
+go(store('onglet')||'croq');
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch8 */:root:root:root{--bg:#fdf7fb;--grid:#efd8e6;--line:#e3c3d6}</style>
+</body>
+</html>
