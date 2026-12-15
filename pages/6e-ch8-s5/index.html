@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 5 — La fabrique de flocons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.8 séance 4 : les angles autour de nous ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch}
+.verdict{margin:0;font:700 1.1rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.obj{margin:0;max-width:75ch;color:var(--muted);font-size:.95rem}
+.obj b{color:var(--ink)}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.ang{display:inline-block;position:relative;font:italic 700 1em/1 var(--f-text);padding:.46em .1em 0;letter-spacing:.05em;white-space:nowrap}
+.ang::before{content:"";position:absolute;left:.08em;right:.02em;top:.04em;height:.36em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M5 19L52 4L95 19' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M5 19L52 4L95 19' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ang .som{color:var(--amber-text)}
+.c-aigu{--fc:var(--teal);--fb:var(--teal-bg)}.c-droit{--fc:var(--amber-ink);--fb:var(--fill-2)}
+.c-obtus{--fc:var(--magenta);--fb:var(--magenta-bg)}.c-plat{--fc:var(--blue);--fb:var(--blue-bg)}
+svg .app{animation:app .5s both}
+@keyframes app{from{opacity:0}}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dl .hint{max-width:46ch}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.fig.petit svg{max-width:440px}
+.qs .q{font:700 1.15rem var(--f-num);color:var(--amber-ink);margin-left:.3em}
+.qs .sol{display:inline!important}
+.ex.show .qs .q{display:none}
+/* activité : le cadran en couleurs */
+</style>
+<style>
+/* ---- 6e ch.8 séance 5 : la fabrique de flocons ---- */
+h1 .neige{display:inline-block;color:var(--blue);font-size:.7em;vertical-align:.12em;margin-left:.15em}
+.fig.act svg{max-width:520px}
+.badge{font:800 1.2rem var(--f-title)}
+.dep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){.dep{grid-template-columns:minmax(0,1fr)}}
+.fig.part svg{max-width:460px}
+#fxf svg{max-width:300px}
+.qs.fam li{font-size:1.05rem}
+.qs.fam .num1{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border:2px solid var(--ink);border-radius:50%;font:700 .95rem var(--f-num);margin-right:.35em;background:#fff}
+.qs.fam .sol b{color:var(--fc)}
+.qs.fam .pourquoi{color:var(--muted);font-weight:400}
+/* étapes du pliage */
+.etapes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+@media (max-width:900px){.etapes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.etapes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.etapes li{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.9rem;line-height:1.25}
+.etapes li .n{align-self:flex-start;font:700 1rem var(--f-num);color:var(--amber-text)}
+.etapes svg{width:72px;height:60px}
+/* correction de l'exercice 2 */
+.modele{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+@media (max-width:760px){.modele{grid-template-columns:minmax(0,1fr)}}
+.modele .fig svg{max-width:340px}
+.oups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.oups{grid-template-columns:minmax(0,1fr)}}
+.oups figure{margin:0;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.88rem;line-height:1.3}
+.oups svg{width:100%;max-width:130px;height:auto}
+.oups b{color:var(--ko)}
+.sol-titre{margin:0;font:800 1.1rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--ok)}
+.flk{display:block;width:100%;height:auto}
+@keyframes fade{from{opacity:0;transform:scale(.6)}}
+.copie{animation:fade .45s both;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.copie{animation:none}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>La fabrique <span>de flocons</span><span class="neige" aria-hidden="true">❄</span></h1>
+    <p class="sub">Chapitre 8, séance 5 · la séance de l'hiver</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ : LE SECRET DES FLOCONS ================= -->
+  <section class="ex" id="act">
+    <div class="ex-h"><h2>Activité <small>le secret des flocons</small></h2></div>
+    <p class="obj"><b>Objectif :</b> comprendre comment un seul coup de ciseaux se retrouve 12 fois dans un flocon.</p>
+    <p class="consigne">Observe, réponds à voix haute, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig act" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <!-- ================= EXERCICE 1 : LES SIX ENCOCHES ================= -->
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>les huit encoches</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> trouver la famille de l'angle de chaque encoche, avant de découper.</p>
+    <p class="consigne"><b>Ne découpe rien pour l'instant !</b> Sur la part ★ de ton gabarit, il y a huit encoches, les petits triangles à découper.<br>① Pose le coin de ton <span class="gl" data-t="equerre">équerre</span> sur le <span class="gl" data-t="sommet">sommet</span> de chaque encoche, là où est l'arc rouge. ② Dans ton cahier, écris le numéro et la famille : aigu, droit ou obtus.</p>
+    <div class="dl"><a class="btn main" href="../../fiches/6e/6e-ch8-s5-gabarit.pdf" target="_blank" rel="noopener">Gabarit (PDF)</a><p class="hint">Page 1 : un par élève. Page 2 : quelques-uns pour les rapides.</p></div>
+    <div class="dep">
+      <div class="fig part" id="f1"></div>
+      <ol class="qs fam" id="l1" style="list-style:none;padding-left:0"></ol>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 2 : LE FLOCON DE LA CLASSE ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>le flocon de la classe</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> obtenir le bon flocon en ne découpant que les bonnes encoches.</p>
+    <p class="regle"><b>La commande :</b> je découpe les encoches à angle <b>aigu</b> et à angle <b>obtus</b>. Je ne découpe pas les encoches à angle <b>droit</b>.</p>
+    <p class="consigne">Suis les étapes dans l'ordre. Les pointillés sont les plis. Plie bien, en appuyant avec l'ongle.</p>
+    <ol class="etapes" id="et"></ol>
+    <div class="sol">
+      <div class="modele">
+        <div class="fig"><p class="sol-titre">Le flocon modèle</p><div id="fm"></div></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p class="s" style="margin:0">Je découpe ①, ②, ④, ⑤, ⑦ et ⑧ : leurs angles sont aigus ou obtus. Je garde ③ et ⑥ : leurs angles sont droits.</p>
+          <p style="margin:0">Ton flocon ne ressemble pas au modèle ? Cherche ton erreur :</p>
+          <div class="oups" id="oups"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POUR LES RAPIDES : MON FLOCON À MOI ================= -->
+  <section class="ex" id="libre">
+    <div class="ex-h"><h2>Mon flocon <small>à moi</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Exemple</button></div>
+    <p class="consigne">Prends la page 2 du gabarit. ① Sur la part ★, dessine trois encoches qui partent d'un bord : une à angle aigu, une à angle droit, une à angle obtus. ② Vérifie avec l'équerre. ③ Ton voisin retrouve la famille de chaque encoche, puis tu découpes et tu déplies.</p>
+    <div class="dep sol">
+      <div class="fig part" id="fx"></div>
+      <div class="fig part" id="fxf"></div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const r1=v=>Math.round(v*100)/100, rad=d=>d*Math.PI/180;
+/* coordonnées « maths » (y vers le haut), disque de rayon 100, part ★ entre 90° et 120° ; dans le SVG on écrit (x, −y) */
+const S=p=>r1(p[0])+' '+r1(-p[1]);
+const pol=(r,a)=>[r*Math.cos(rad(a)),r*Math.sin(rad(a))];
+const INK='var(--ink)', RED='var(--amber-text)';
+const FAM={aigu:{f:'#bfeee8',c:'var(--teal)'},droit:{f:'var(--fill)',c:'var(--amber-ink)'},obtus:{f:'#ffc9e6',c:'var(--magenta)'},plat:{f:'#c9dbff',c:'var(--blue)'}};
+const ln=(p,q,o={})=>`<line x1="${r1(p[0])}" y1="${r1(-p[1])}" x2="${r1(q[0])}" y2="${r1(-q[1])}" stroke="${o.c||INK}" stroke-width="${o.w||1.6}" stroke-linecap="round"${o.d?` stroke-dasharray="${o.d}"`:''}/>`;
+const tx=(p,t,o={})=>`<text x="${r1(p[0])}" y="${r1(-p[1])}" text-anchor="middle" dominant-baseline="central" font-family="Work Sans,sans-serif" font-weight="${o.w||700}" font-size="${o.s||9}" fill="${o.c||INK}"${o.i?' font-style="italic"':''}>${t}</text>`;
+const N1='①②③④⑤⑥⑦⑧';
+/* ---- les huit encoches du gabarit (mêmes nombres que le PDF) ---- */
+const E=[
+ {f:'aigu',A:[-6,10.39],V:[-5,24.5],B:[0,12],k:'pointe'},
+ {f:'obtus',A:[-13,22.52],V:[-11.78,32.46],B:[-21,36.37]},
+ {f:'droit',A:[0,37],V:[-4.33,39.5],B:[0,47]},
+ {f:'aigu',A:[-23,39.84],V:[-14,55],B:[-33,57.16]},
+ {f:'obtus',A:[0,51],V:[-4.2,56],B:[0,61]},
+ {f:'droit',A:[0,64],V:[-4,68],B:[0,72]},
+ {f:'aigu',A:[-36,62.35],V:[-13,68],B:[-30.9,95.11],k:'coin'},
+ {f:'aigu',A:[-24.19,97.03],V:[-6.5,79],B:[-3.49,99.94],k:'arc'}];
+/* étiquette : juste de l'autre côté du pli, ou dans l'encoche (⑧) */
+const LAB=[[4.6,15],[-21.2,27],[4.4,42],[-32.2,46.1],[4.4,56],[4.4,68],[-39,74],[-8,93]];
+/* zone retirée par les ciseaux (polygone), prolongée hors du disque quand l'encoche touche l'arrondi */
+function zone(e){const x=(p,k)=>[p[0]*k,p[1]*k];
+  if(e.k==='pointe')return [[0,0],e.A,e.V,e.B];
+  if(e.k==='arc')return [x(e.A,1.25),e.A,e.V,e.B,x(e.B,1.25)];
+  if(e.k==='coin')return [e.A,e.V,e.B,x(e.B,1.25),x(e.A,1.5)];
+  return [e.A,e.V,e.B];}
+/* arc du sommet (rayon r) ; secteur colorié de la famille si col */
+function arcV(e,r,col){const a1=Math.atan2(e.A[1]-e.V[1],e.A[0]-e.V[0]),a2=Math.atan2(e.B[1]-e.V[1],e.B[0]-e.V[0]);
+  let d=(a2-a1+4*Math.PI)%(2*Math.PI),s=a1;if(d>Math.PI){s=a2;d=2*Math.PI-d;}
+  const p1=[e.V[0]+r*Math.cos(s),e.V[1]+r*Math.sin(s)],p2=[e.V[0]+r*Math.cos(s+d),e.V[1]+r*Math.sin(s+d)];
+  if(col){const F=FAM[e.f];
+    if(e.f==='droit'){const k=r*.8,u=[Math.cos(s),Math.sin(s)],w=[Math.cos(s+d),Math.sin(s+d)],
+      p=[e.V[0]+k*u[0],e.V[1]+k*u[1]],q=[e.V[0]+k*w[0],e.V[1]+k*w[1]],m=[p[0]+q[0]-e.V[0],p[1]+q[1]-e.V[1]];
+      return `<path d="M${S(e.V)}L${S(p)}L${S(m)}L${S(q)}Z" fill="${F.f}" stroke="${F.c}" stroke-width="1.1" stroke-linejoin="round"/>`;}
+    return `<path d="M${S(e.V)}L${S(p1)}A${r} ${r} 0 0 0 ${S(p2)}Z" fill="${F.f}"/><path d="M${S(p1)}A${r} ${r} 0 0 0 ${S(p2)}" fill="none" stroke="${F.c}" stroke-width="1.2"/>`;}
+  return `<path d="M${S(p1)}A${r} ${r} 0 0 0 ${S(p2)}" fill="none" stroke="${RED}" stroke-width=".8"/>`;}
+const etoile=(c,r)=>{let p=[];for(let k=0;k<10;k++){const rr=k%2?r*.42:r;p.push(S([c[0]+rr*Math.cos(rad(90+36*k)),c[1]+rr*Math.sin(rad(90+36*k))]));}
+  return `<polygon points="${p.join(' ')}" fill="#ffd84a" stroke="${INK}" stroke-width=".6" stroke-linejoin="round"/>`;};
+const rond=(p,t,c)=>`<circle cx="${r1(p[0])}" cy="${r1(-p[1])}" r="3.1" fill="#fff" stroke="${c||INK}" stroke-width=".6"/>`+tx(p,t,{s:4.4,c:c||INK});
+/* la part ★ agrandie : encoches L (liste), sol = familles coloriées */
+function part(L,sol,opt={}){
+  const a=pol(100,120),b=pol(100,90);
+  let s=`<path d="M0 0L${S(b)}A100 100 0 0 0 ${S(a)}Z" fill="var(--paper)"/>`;
+  s+=`<path d="M${S(b)}A100 100 0 0 0 ${S(a)}" fill="none" stroke="${INK}" stroke-width="1.1"/>`;
+  s+=ln([0,0],a,{w:.7,c:'var(--muted)',d:'2.4 2'})+ln([0,0],b,{w:.7,c:'var(--muted)',d:'2.4 2'});
+  L.forEach(e=>{s+=`<g class="q">${arcV(e,opt.r||3.4)}</g>`+(sol?`<g class="sol">${arcV(e,opt.r2||4.6,1)}</g>`:'')+ln(e.V,e.A,{w:.85})+ln(e.V,e.B,{w:.85});});
+  if(opt.lab)L.forEach((e,i)=>{s+=rond(opt.lab[i],opt.txt?opt.txt[i]:N1[i]);});
+  s+=etoile(opt.star||[-9.5,46],2.8);
+  return `<svg viewBox="-60 -106 74 114" role="img" aria-label="${opt.alt||'la part étoile du gabarit'}">${s}</svg>`;}
+/* le flocon déplié : un disque, et chaque zone découpée recopiée 12 fois (6 tours, 6 miroirs) */
+const T12=[0,60,120,180,240,300].flatMap(a=>[`rotate(${a})`,`rotate(${a}) scale(-1,1)`]);
+let uid=0;
+function flocon(L,opt={}){const id='m'+(++uid),pts=e=>zone(e).map(S).join(' ');
+  let h='';L.forEach(e=>T12.forEach(t=>{h+=`<polygon points="${pts(e)}" transform="${t}" fill="#000" stroke="#000" stroke-width="1"/>`;}));
+  let s=`<defs><mask id="${id}"><circle r="100" fill="#fff"/>${h}</mask><radialGradient id="${id}n"><stop offset="0" stop-color="#2c4a9a"/><stop offset="1" stop-color="#1b2a5e"/></radialGradient></defs>`;
+  s+=`<rect x="-108" y="-108" width="216" height="216" rx="14" fill="url(#${id}n)"/>`;
+  s+=`<circle r="100" fill="${opt.fill||'#f4f9ff'}" mask="url(#${id})"/>`;
+  if(opt.contour)s+=`<circle r="100" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>`;
+  return `<svg class="flk" viewBox="-108 -108 216 216" role="img" aria-label="${opt.alt||'un flocon de papier déplié'}">${s}</svg>`;}
+
+/* ================= ACTIVITÉ : LE SECRET DES FLOCONS ================= */
+(function(){
+  const root=$('#act'),fig=$('[data-fig]',root),q=$('[data-q]',root),nx=$('[data-next]',root);
+  const box=s=>`<svg viewBox="-130 -128 260 236" role="img" aria-label="le pliage du disque">${s}</svg>`;
+  const O=[0,0],A=[-100,0],B=[100,0];
+  const disque=(full=true)=>full?`<circle r="100" fill="var(--paper)" stroke="${INK}" stroke-width="2.4"/>`:
+    `<path d="M-100 0A100 100 0 0 1 100 0Z" fill="var(--paper)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const pts=p=>`<circle cx="${r1(p[0])}" cy="${r1(-p[1])}" r="3.2" fill="${INK}"/>`;
+  const lettres=()=>tx([-112,-4],'A',{s:15,i:1})+tx([112,-4],'B',{s:15,i:1})+tx([0,-13],'O',{s:15,i:1,c:RED});
+  const secteur=(a0,a1,r,F)=>{const p=pol(r,a0),q2=pol(r,a1);return `<path d="M0 0L${S(p)}A${r} ${r} 0 0 0 ${S(q2)}Z" fill="${F.f}"/><path d="M${S(p)}A${r} ${r} 0 0 0 ${S(q2)}" fill="none" stroke="${F.c}" stroke-width="3"/>`;};
+  const NEU={f:'rgba(27,42,94,.08)',c:RED};
+  const tiers=()=>ln(O,pol(100,60),{w:2,c:'var(--muted)',d:'6 5'})+ln(O,pol(100,120),{w:2,c:'var(--muted)',d:'6 5'});
+  /* l'équerre posée : coin en O, un bord le long de [OB), l'autre vers le haut */
+  const equerre=()=>{const la=92,lb=70,k=.42,I=[19,19];const P=[[0,0],[la,0],[0,lb]],In=p=>[I[0]+k*(p[0]-I[0]),I[1]+k*(p[1]-I[1])];
+    let s=`<path d="M${P.map(S).join('L')}ZM${P.map(In).map(S).join('L')}Z" fill="rgba(120,165,235,.32)" fill-rule="evenodd" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>`;
+    for(let i=1;i<7;i++){const y=i*10;s+=`<line x1="0" y1="${-y}" x2="${i%5?4:7}" y2="${-y}" stroke="var(--blue)" stroke-width="1"/>`;}
+    s+=`<path d="M0 -9H9V0" fill="none" stroke="var(--blue)" stroke-width="1.6"/>`;
+    return `<g class="app">${s}</g>`;};
+  /* la part ★ et une encoche de démonstration (sur l'arrondi, un peu à gauche) */
+  const demo={A:pol(100,116),V:pol(74,108),B:pol(100,101),k:'arc'};
+  const coin=(w,ombre)=>{const a=pol(100,120),b=pol(100,120-w);return `<path d="M0 0L${S(b)}A100 100 0 0 0 ${S(a)}Z" fill="${ombre?'none':'var(--paper)'}" stroke="${ombre?'var(--muted)':INK}" stroke-width="${ombre?1.6:2.4}"${ombre?' stroke-dasharray="4 5"':''} stroke-linejoin="round"/>`;};
+  const pile=w=>[5,4,3,2,1].map(k=>`<g transform="translate(${k*2.6} ${k*2.6})" opacity="${.18+.06*(5-k)}">${coin(w)}</g>`).join('');
+  const branches=()=>{let s='';for(let k=0;k<6;k++){const a=90+60*k,P=r=>pol(r,a);s+=ln(O,P(96),{w:6,c:'var(--blue)'});
+      [38,62].forEach((r,j)=>{const b=P(r),l=j?20:26;s+=ln(b,[b[0]+l*Math.cos(rad(a+42)),b[1]+l*Math.sin(rad(a+42))],{w:4.5,c:'var(--blue)'})+ln(b,[b[0]+l*Math.cos(rad(a-42)),b[1]+l*Math.sin(rad(a-42))],{w:4.5,c:'var(--blue)'});});
+      s+=`<circle cx="${r1(P(96)[0])}" cy="${r1(-P(96)[1])}" r="5" fill="var(--blue)"/>`;}
+    return s+`<circle r="12" fill="var(--blue)"/>`;};
+  const ST=[
+    {fig:()=>box(branches()),
+     q:'Un vrai flocon de neige a toujours <b>6 branches</b>, toutes pareilles.<br>Comment en découper un dans du papier, sans dessiner six fois la même chose ?',btn:'Le disque'},
+    {fig:()=>box(disque()+secteur(0,180,30,FAM.plat)+ln(A,B,{w:3})+pts(A)+pts(B)+pts(O)+lettres()),
+     q:'Voici un <span class="gl" data-t="disque">disque</span> de papier, de <span class="gl" data-t="centre">centre</span> O. Le <span class="gl" data-t="diametre">diamètre</span> [AB] passe par O.<br>L\'angle <span class="ang">A<span class="som">O</span>B</span> est un <b><span class="gl" data-t="angle-plat">angle plat</span></b> : ses deux côtés forment une droite.',btn:'On plie en deux'},
+    {fig:()=>box(`<path d="M-100 0A100 100 0 0 0 100 0" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 5"/>`+tx([0,-55],'derrière',{s:13,w:600,c:'var(--muted)'})+disque(false)+secteur(0,180,30,FAM.plat)+pts(A)+pts(B)+pts(O)+lettres()),
+     q:'On plie le disque en deux le long de [AB] : la moitié du bas passe <b>derrière</b>.<br>Il reste un demi-disque. L\'angle plat <span class="ang">A<span class="som">O</span>B</span> est toujours là.',btn:'On partage'},
+    {fig:()=>box(disque(false)+secteur(0,60,34,NEU)+secteur(60,120,40,NEU)+secteur(120,180,34,NEU)+tiers()+pts(A)+pts(B)+pts(O)+lettres()),
+     q:'Les pointillés du gabarit partagent l\'angle plat en <b>trois angles égaux</b>, de sommet O.<br>À ton avis, quelle est la <b>famille</b> de chacun de ces trois angles ?',btn:'On vérifie'},
+    {fig:()=>box(disque(false)+secteur(0,60,34,FAM.aigu)+secteur(60,120,40,FAM.aigu)+secteur(120,180,34,FAM.aigu)+tiers()+equerre()+pts(A)+pts(B)+pts(O)+lettres()),
+     q:'On pose le coin de l\'<span class="gl" data-t="equerre">équerre</span> sur O, un bord le long de [OB) : l\'autre côté reste <b>à l\'intérieur</b> du coin. Les trois angles sont <b>aigus</b>.<br>C\'est logique : l\'angle plat vaut deux angles droits, alors un tiers d\'angle plat est plus petit qu\'un angle droit.',btn:'On plie en trois'},
+    {fig:()=>box(`<g transform="translate(0 40)">${pile(60)}${coin(60)}${etoile([-12,72],6)}${tx([58,30],'× 6',{s:22,c:RED})}</g>`),
+     q:'On plie la part de droite derrière, puis la part de gauche derrière. Il reste une part de <b>6 épaisseurs</b> : 2 (le premier pli) fois 3.',btn:'On plie encore'},
+    {fig:()=>box(`<g transform="translate(0 40)">${coin(60,true)}${pile(30)}${coin(30)}${secteur(90,120,30,FAM.aigu)}${etoile([-12,72],6)}${tx([40,30],'× 12',{s:22,c:RED})}</g>`),
+     q:'On plie encore la part en deux, le long des pointillés : la moitié de droite passe derrière. Son angle est partagé en deux : il reste <b>aigu</b>.<br>La part ★ a maintenant <b>12 épaisseurs</b> de papier : 6 fois 2.',btn:'Un coup de ciseaux'},
+    {fig:()=>box(`<g transform="translate(0 40)">${coin(30)}<path d="M${S(demo.A)}L${S(demo.V)}L${S(demo.B)}A100 100 0 0 0 ${S(demo.A)}Z" fill="var(--bg)" stroke="${RED}" stroke-width="2.4" stroke-linejoin="round"/>${etoile([-12,72],6)}${tx([-62,96],'✂',{s:20,w:400})}</g>`),
+     q:'On découpe <b>une seule</b> encoche, à travers les 12 épaisseurs.<br>À ton avis, combien d\'encoches aura le flocon quand on le dépliera ?',btn:'On déplie'},
+    {fig:()=>{const id='md'+(++uid);let h='',c='';T12.forEach((t,i)=>{h+=`<polygon points="${zone(demo).map(S).join(' ')}" transform="${t}" fill="#000"/>`;
+        c+=`<g transform="${t}"><polygon class="copie" style="animation-delay:${.15+i*.18}s" points="${zone(demo).map(S).join(' ')}" fill="none" stroke="${i?'var(--blue)':RED}" stroke-width="2.6" stroke-linejoin="round"/></g>`;});
+      let pl='';for(let a=0;a<180;a+=30)pl+=ln(pol(100,a),pol(100,a+180),{w:1.6,c:'var(--muted)',d:'6 5'});
+      return box(`<defs><clipPath id="${id}c"><circle r="100"/></clipPath><mask id="${id}"><circle r="100" fill="#fff"/>${h}</mask></defs><circle r="100" fill="#cfe6ff" mask="url(#${id})"/><circle r="100" fill="none" stroke="${INK}" stroke-width="2"/>`+pl+`<g clip-path="url(#${id}c)">${c}</g>`);},
+     q:'On déplie : l\'encoche apparaît <b>12 fois</b>, une dans chaque part ! Deux parts voisines sont comme dans un miroir : c\'est pour ça que chaque branche est symétrique.<br>C\'est le secret des flocons de papier : <b>on découpe une part, on en obtient douze</b>.',btn:'Recommencer'}];
+  let st=0;
+  function show(){const s=ST[st];fig.innerHTML=s.fig();q.innerHTML=s.q;nx.textContent=s.btn;if(window.GLOSSAIRE&&GLOSSAIRE.lier)GLOSSAIRE.lier(q);}
+  nx.addEventListener('click',()=>{st=(st+1)%ST.length;show();});
+  show();
+})();
+
+/* ================= EXERCICE 1 : LES SIX ENCOCHES ================= */
+(function(){
+  $('#f1').innerHTML=part(E,true,{lab:LAB,alt:'la part étoile : huit encoches numérotées de 1 à 8'});
+  const P={2:'Elle est penchée, mais le coin de l\'équerre tombe pile sur ses deux côtés.',4:'Elle a l\'air droite, mais avec l\'équerre, le côté dépasse un peu.'};
+  $('#l1').innerHTML=E.map((e,i)=>`<li class="c-${e.f}"><span class="num1">${i+1}</span><span class="q">?</span><span class="sol"><b>angle ${e.f}</b>${P[i]?` <span class="pourquoi">${P[i]}</span>`:''}</span></li>`).join('');
+})();
+
+/* ================= EXERCICE 2 : LE FLOCON DE LA CLASSE ================= */
+(function(){
+  const pv=s=>`<svg viewBox="-60 -60 120 100" aria-hidden="true">${s}</svg>`;
+  const sec=(a0,a1,r=48)=>{const p=pol(r,a0),q2=pol(r,a1),g=((a1-a0+360)%360)>180?1:0;return `<path d="M0 0L${S(p)}A${r} ${r} 0 ${g} 0 ${S(q2)}Z" fill="var(--blue-bg)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`;};
+  const st=(y=26)=>etoile([0,y],7);
+  const ET=[
+    [`<circle cy="-10" r="40" fill="var(--paper)" stroke="${INK}" stroke-width="2.4"/>`+tx([42,40],'✂',{s:18,w:400}),'Découpe le disque.'],
+    [`<g transform="translate(0 20)">${sec(0,180)}${st()}</g>`,'Plie la moitié du bas <b>derrière</b>.'],
+    [`<g transform="translate(0 20)">${sec(60,180)}${st()}</g>`,'Plie la part de droite <b>derrière</b>.'],
+    [`<g transform="translate(0 28)">${sec(60,120,62)}${st(40)}</g>`,'Plie la part de gauche <b>derrière</b>.'],
+    [`<g transform="translate(14 28)">${sec(90,120,62)}${etoile([-12,40],7)}</g>`,'Plie encore en deux : la part ★ reste <b>devant</b>.'],
+    [`<g transform="translate(14 28)">${sec(90,120,62)}<path d="M-20 -55L-12 -46L-24 -40" fill="none" stroke="${RED}" stroke-width="3"/>${etoile([-12,30],7)}${tx([12,48],'✂',{s:16,w:400})}</g>`,'Découpe les encoches de la commande, jusqu\'au sommet.'],
+    [`<circle cy="-10" r="40" fill="#cfe6ff" stroke="${INK}" stroke-width="2.4"/>`+tx([0,10],'❄',{s:44,w:400,c:'var(--blue)'}),'Déplie doucement.']];
+  $('#et').innerHTML=ET.map(([d,t],i)=>`<li><span class="n">${i+1}</span>${pv(d)}<span>${t}</span></li>`).join('');
+  const BON=[0,1,3,4,6,7];
+  $('#fm').innerHTML=flocon(BON.map(i=>E[i]),{alt:'le flocon modèle : 6 branches pointues avec des bras, des trous en dentelle et une étoile percée au centre'});
+  const OUPS=[[[0,1,2,3,4,5,6,7],'Des <b>trous en plus</b> dans les branches ? Tu as découpé ③ ou ⑥ : ils sont droits.'],
+              [[0,1,3,6,7],'Il <b>manque un trou</b> au milieu de chaque branche ? Tu n\'as pas découpé ⑤. Il a l\'air droit, mais il est obtus.'],
+              [[0,3,4,6,7],'Il <b>manque les petits trous</b> autour de l\'étoile ? Tu n\'as pas découpé ②, qui est obtus.']];
+  $('#oups').innerHTML=OUPS.map(([l,t])=>`<figure>${flocon(l.map(i=>E[i]))}<figcaption>${t}</figcaption></figure>`).join('');
+})();
+
+/* ================= MON FLOCON À MOI : UN EXEMPLE ================= */
+(function(){
+  const X=[{f:'aigu',A:[-43.84,89.88],V:[-20.22,62.23],B:[-17.36,98.48],k:'arc'},
+           {f:'droit',A:[0,48],V:[-7,55],B:[0,62]},
+           {f:'obtus',A:[-11,19.05],V:[-11,31.75],B:[-22,38.11]}];
+  $('#fx').innerHTML=part(X,true,{star:[-6,80],alt:'un exemple de part étoile avec trois encoches : aiguë, droite et obtuse'})+
+    '<p class="hint" style="margin:4px 0 0">En vert, l\'angle aigu ; en jaune, l\'angle droit ; en rose, l\'angle obtus.</p>';
+  $('#fxf').innerHTML=flocon(X,{alt:'le flocon obtenu avec ces trois encoches'});
+})();
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');if(!bt.dataset.l)bt.dataset.l=bt.textContent;bt.textContent=on?(bt.dataset.l==='Exemple'?'Cacher l\'exemple':'Cacher la correction'):bt.dataset.l;bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch8 */:root:root:root{--bg:#fdf7fb;--grid:#efd8e6;--line:#e3c3d6}</style>

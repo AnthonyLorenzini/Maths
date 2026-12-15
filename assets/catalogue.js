@@ -874,6 +874,23 @@ window.SITE = {
               ],
               exemple: "À 4 h, les aiguilles de l'horloge forment l'angle MOH : le centre O est le sommet, M et H sont les bouts des aiguilles. Il est plus ouvert que le coin de l'équerre : c'est un angle obtus.",
               savoir: "nommer un angle, trouver sa famille avec l'équerre et reconnaître des angles dans des objets de tous les jours."
+            },
+            {
+              titre: "La fabrique de flocons", duree: "50 min",
+              contenu: [
+                "Le secret des flocons (10 min, projeté, pas à pas) : un vrai flocon a 6 branches. On plie un disque de papier en deux le long d'un diamètre [AB] : l'angle AOB est plat. Les pointillés le partagent en trois angles égaux ; l'équerre montre qu'ils sont aigus (un tiers d'angle plat est plus petit qu'un angle droit). On plie en trois, puis encore en deux : la part ★ a 12 épaisseurs. Une seule encoche découpée apparaît 12 fois quand on déplie.",
+                "Exercice 1 (10 min, gabarit et équerre, cahier) : les huit encoches de la part ★ ; sans rien découper, poser le coin de l'équerre sur le sommet de chaque encoche et écrire sa famille (quatre aiguës, deux obtuses, deux droites). Pièges : l'encoche ⑤ a l'air droite mais elle est obtuse, l'encoche ③ est penchée mais droite.",
+                "Exercice 2 (20 min, gabarit photocopié, ciseaux) : le flocon de la classe ; la commande : découper les encoches à angle aigu et à angle obtus, pas les droites. Découper le disque, le plier en deux, en trois puis encore en deux (la part ★ devant), découper ①, ②, ④, ⑤, ⑦ et ⑧, déplier et comparer avec le flocon modèle (6 branches pointues avec des bras, une dentelle de trous, une étoile percée au centre). La correction montre aussi les flocons ratés (③ ou ⑥ découpé, ⑤ ou ② oublié) pour retrouver son erreur.",
+                "Pour les rapides : mon flocon à moi (page 2 du gabarit) ; dessiner sur la part ★ une encoche aiguë, une droite et une obtuse, vérifier à l'équerre, faire retrouver les familles par le voisin, puis découper et déplier."
+              ],
+              ressources: ["6e-ch8-s5"],
+              retenir: [
+                "Un angle plat vaut **deux angles droits**. Partagé en **trois angles égaux**, il donne trois angles **aigus**.",
+                "Pour trouver la famille d'un angle, même **petit** ou **penché**, je pose le **coin de l'équerre** sur son sommet.",
+                "Un angle peut **avoir l'air droit** sans l'être : seule l'équerre permet de décider."
+              ],
+              exemple: "Un disque plié en deux, en trois, puis encore en deux donne une part de 12 épaisseurs : une seule encoche découpée se retrouve 12 fois dans le flocon déplié.",
+              savoir: "reconnaître la famille d'un angle à l'équerre, même petit ou penché."
             }
           ],
           ressources: [
@@ -881,6 +898,7 @@ window.SITE = {
             { id: "6e-ch8-s2", type: "exos", titre: "Séance 2 — Nommer un angle", resume: "Trois angles au même sommet A : « l'angle A » ne suffit pas. On lit trois lettres et l'angle s'allume ; la lettre du milieu est le sommet, et BAC = CAB. Le jeu par équipes « La chasse aux angles » (nomme-le sur l'ardoise, colorie-le au tableau en cliquant sur ses deux côtés), puis la maison, je lis je trace, qui a raison ?, la toile d'angles (quatre droites entremêlées) et le défi des six angles. Avec corrections.", ajout: "2026-12-01" },
             { id: "6e-ch8-s3", type: "exos", titre: "Séance 3 — Aigu, droit, obtus, plat", resume: "Le coin de l'équerre comme étalon : on pose l'équerre et chaque angle se range dans sa famille, aigu, droit, obtus ou plat, avec des pièges (un angle qui a l'air droit, un angle droit penché). Huit angles à classer sur une demi-fiche, je trace et je nomme, vrai ou faux ? et le défi du quadrilatère. Avec corrections.", ajout: "2026-12-01" },
             { id: "6e-ch8-s4", type: "exos", titre: "Séance 4 — Les angles autour de nous", resume: "Le cadran en couleurs : à chaque heure pile, les aiguilles forment un angle MOH ; on choisit l'heure, on donne sa famille (1 h aigu, 3 h droit, 4 h obtus, 6 h plat) et le cadran se colorie. Puis le carnet du reporter, six objets de tous les jours (toit, bascule, chaise, cadre penché, bras en croix, tente) : nom de l'angle et famille à l'équerre, sur une demi-fiche. Quelle heure est-il ? (le problème inverse du cadran), la chasse aux angles dans la classe et le défi de la bascule. Avec corrections.", ajout: "2026-12-01" },
+            { id: "6e-ch8-s5", type: "exos", titre: "Séance 5 — La fabrique de flocons", resume: "La séance de l'hiver : on plie un disque en deux (angle plat), en trois (trois angles aigus) puis encore en deux, et une seule encoche se retrouve 12 fois. Huit encoches à classer à l'équerre (aiguë, droite ou obtuse, avec des pièges), puis le flocon de la classe : on découpe les angles aigus et obtus, pas les droits, et on compare au modèle. Gabarit à photocopier, flocons ratés pour retrouver son erreur, et un flocon à inventer pour les rapides.", ajout: "2026-12-18" },
             { id: "6e-ch8-minijeux", type: "jeu", titre: "Mini-jeux — Le grand parc des angles", resume: "Ouvre la bouche du Croqueur avec le bon angle (équerre à l'appui), bataille d'ouvertures seul ou à deux avec le calque, nomme les angles des constellations, trouve le sommet des lasers et compte les angles de chaque salle, le Qui-est-ce des angles à projeter pour toute la classe, et range les pièces de l'atelier par famille.", ajout: "2026-12-15" }
           ]
         },
