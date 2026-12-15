@@ -2,9 +2,12 @@
 
 Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est en ligne sur le site.
 
-- `avatar-en-cours-v10.zip` : **version de travail actuelle** (mêmes 6 fichiers ; 233 objets ; cache ?v=20261211j). Contient le lot 5b (compagnons redessinés) et le port de plusieurs objets à la fois.
-- `avatar-en-cours-v9.zip` : version précédente (avant le lot 5b), gardée pour les aperçus avant/après.
-- `outils-apercu.zip` : scripts d'aperçu (planche.js = planches Chrome via playwright-core, gros plans fille/garçon, zones « vX_Y_L_H » ; apercu.js = page avant/après, gros plan des compagnons selon leur place : sol, épaule, vol ; shot.js = capture).
+- `avatar-en-cours-v12.zip` : **version de travail actuelle** (mêmes 6 fichiers ; 233 objets). v10 + : vestiaire téléphone à scène compacte FIXE (plus de repli au défilement, toucher l'avatar l'agrandit) ; phénix v6 « oiseau de feu » (langues de flamme, modèle logo fourni par Antho) ; chapeau de cow-boy et bonnet de Noël remontés (sourcils visibles), arrière du bord du cow-boy ; limite des cheveux sous les chapeaux en courbe (coupes volumineuses arrondies, plus d'« ailes » en biais).
+- `avatar-en-cours-v10.zip` : version précédente, gardée pour les aperçus avant/après.
+- `outils-apercu.zip` : scripts d'aperçu (vitrine.js = page d'aperçu autonome : vitrine des objets fille/garçon + vrai vestiaire à points illimités ; planche-tete.js = un objet sur 6 têtes ; poses-instants.js = animations figées à plusieurs instants ; planche.js = planches Chrome via playwright-core, gros plans fille/garçon, zones « vX_Y_L_H » ; apercu.js = page avant/après, gros plan des compagnons selon leur place : sol, épaule, vol ; shot.js = capture).
+
+## État (15/12/2026)
+v12 validée pour rangement. En cours (demandes du 15/12) : vestiaire avatar en grand à gauche / boutique à droite, avatar plus vivant, positions (poses), nouveaux objets épiques et légendaires travaillés.
 
 ## État (11/12/2026)
 Validé : v5 (coupe M. Lorenzini, 25 habits mode n 205-229, scène avatar, revente avec question de 4e) ; lot 2 bas et chaussures (31) ; lot 3 tête et lunettes (35) ; lot 4 bijoux (35).
