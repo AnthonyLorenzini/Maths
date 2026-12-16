@@ -5,7 +5,7 @@
 <style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
 .ex{border-color:var(--ink);border-radius:8px}
 </style>
-<title>Séance 4 — Les angles autour de nous</title>
+<title>Séance 4 — Les détectives des angles</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
 /* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
@@ -224,13 +224,11 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 .vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
 </style>
 <style>
-/* ---- 6e ch.8 séance 4 : les angles autour de nous ---- */
-.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch}
-.verdict{margin:0;font:700 1.1rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
-.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
-.verdict:empty{display:none}
+
+/* ---- 6e ch.8 séance 4 : les détectives des angles ---- */
 .obj{margin:0;max-width:75ch;color:var(--muted);font-size:.95rem}
 .obj b{color:var(--ink)}
+.aide{font-size:.9rem;color:var(--muted);margin:0;max-width:70ch}
 .rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
 .ang{display:inline-block;position:relative;font:italic 700 1em/1 var(--f-text);padding:.46em .1em 0;letter-spacing:.05em;white-space:nowrap}
 .ang::before{content:"";position:absolute;left:.08em;right:.02em;top:.04em;height:.36em;background:currentColor;
@@ -239,311 +237,308 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
 .ang .som{color:var(--amber-text)}
 .c-aigu{--fc:var(--teal);--fb:var(--teal-bg)}.c-droit{--fc:var(--amber-ink);--fb:var(--fill-2)}
 .c-obtus{--fc:var(--magenta);--fb:var(--magenta-bg)}.c-plat{--fc:var(--blue);--fb:var(--blue-bg)}
+.fam{font-weight:700;color:var(--fc)}
 svg .app{animation:app .5s both}
 @keyframes app{from{opacity:0}}
-.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.dl .hint{max-width:46ch}
-.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
-@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
-.fig.petit svg{max-width:440px}
-.qs .q{font:700 1.15rem var(--f-num);color:var(--amber-ink);margin-left:.3em}
-.qs .sol{display:inline!important}
-.ex.show .qs .q{display:none}
-/* activité : le cadran en couleurs */
-.horloge{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
-@media (max-width:820px){.horloge{grid-template-columns:minmax(0,1fr)}}
-.fig.cadran svg{max-width:560px}
-.hn{cursor:pointer}
-.hn:focus-visible{outline:none}
-.hn:focus-visible circle{stroke:var(--amber);stroke-width:6}
-.hn:hover circle{stroke:var(--amber)}
+/* activité : les angles collés */
+.etapes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.etapes .pas{font:700 .95rem var(--f-num);color:var(--muted)}
+.scene{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.scene{grid-template-columns:minmax(0,1fr)}}
 .cote{display:flex;flex-direction:column;gap:12px;min-width:0}
 .rep4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fb{font:800 1.4rem var(--f-title);text-transform:uppercase;letter-spacing:.06em;border:3px solid var(--fc);color:var(--fc);background:var(--panel);border-radius:10px;padding:10px 8px;min-height:56px;cursor:pointer}
 .fb:hover:not(:disabled){background:var(--fb)}
 .fb:disabled{opacity:.35;cursor:default}
-/* exercice 1 : le carnet du reporter */
-.reportage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:900px){.reportage{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.reportage{grid-template-columns:minmax(0,1fr)}}
-.rc{margin:0;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:6px 8px 8px;position:relative;display:flex;flex-direction:column;gap:2px}
-.rc svg{display:block;width:100%;height:auto}
-.rc .nb{position:absolute;left:8px;top:8px;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:700 .95rem var(--f-num)}
-.rc .rep{margin:0;min-height:1.6em;font-weight:600;text-align:center}
-/* exercice 2 : quelle heure est-il ? */
-.ex.show .qs .sol.hr{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.fb.pari{background:var(--fb);box-shadow:0 0 0 3px var(--fc)}
+.verdict{margin:0;font:600 1.05rem/1.4 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch;background:var(--panel);border:2px solid var(--line)}
+.verdict:empty{display:none}
+.verdict b.ok{color:var(--ok)}.verdict b.ko{color:var(--ko)}
+.curseur{display:flex;flex-direction:column;gap:6px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;padding:10px 14px}
+.curseur label{font-weight:600}
+.curseur input{width:100%;accent-color:var(--amber-text);height:28px}
+.live{font:600 1.1rem var(--f-text);margin:0}
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch}
+/* exercice 1 : toujours, parfois, jamais */
+.tpj{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:12px;max-width:80ch}
+.tpj li::marker{font-weight:700;color:var(--amber-ink)}
+.tpj .q{font:700 1.15rem var(--f-num);color:var(--amber-ink);margin-left:.4em}
+.tpj .sol{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;font-weight:400;color:var(--ink)}
+.ex:not(.show) .tpj .sol{display:none!important}
+.tpj .mot{font:800 1.15rem var(--f-title);text-transform:uppercase;letter-spacing:.06em;color:var(--ok)}
+.tpj svg{width:150px;height:auto;flex:none;background:var(--panel);border:1.5px solid var(--line);border-radius:8px}
+.tpj .ex2{display:flex;gap:8px;flex-wrap:wrap}
+.tpj figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem;color:var(--muted)}
+/* exercice 2 : un seul coup d'équerre */
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dl .hint{max-width:46ch}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+table.tb .ang{font-size:1.15rem}
+.tb td.why{font:400 .92rem/1.35 var(--f-text);text-align:left;max-width:30ch}
+.tb .sol{font-family:var(--f-text)}
+.tb .fam.sol{font:800 1.1rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--fc)}
+.ex.show .tb tr.cle td{background:var(--fill-2)}
+.ex:not(.show) .tb .why .sol{display:none}
+/* défi */
+.qs .q{font:700 1.15rem var(--f-num);color:var(--amber-ink);margin-left:.3em}
+.qs .sol{display:inline!important;font-weight:400}
+.ex.show .qs .q{display:none}
+.ex:not(.show) .qs .sol{display:none!important}
+.qs .sol.hr{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
 .hr svg{width:84px;height:84px;flex:none}
-.hr b{font:700 1.1rem var(--f-num);color:var(--ok)}
-.chasse td.l{height:2.6em;min-width:12em}
-.chasse th{width:7em}
+/* jeu : les missions */
+.regles{margin:0;padding-left:1.4em;max-width:75ch;display:flex;flex-direction:column;gap:4px}
+.regles li::marker{font-weight:700;color:var(--amber-ink)}
+.dossier{position:relative;background:#f3dfb8;border:2px solid #b98a4f;border-radius:4px 12px 12px 12px;padding:26px 20px 18px;margin-top:18px;min-height:190px;box-shadow:4px 5px 0 rgba(27,42,94,.15)}
+.dossier .onglet{position:absolute;top:-20px;left:-2px;background:#f3dfb8;border:2px solid #b98a4f;border-bottom:0;border-radius:8px 8px 0 0;padding:2px 14px;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.08em;color:#7a5326}
+.dossier .mission{margin:0;font:600 clamp(1.15rem,3.2vw,1.5rem)/1.45 var(--f-text);max-width:42ch;background:#fffdf6;padding:12px 16px;border-radius:6px;border:1px dashed #b98a4f}
+.dossier .loupe{position:absolute;right:16px;bottom:10px;width:70px;opacity:.85}
+.dossier .tampon{display:inline-block;margin:14px 0 6px;font:800 1.7rem var(--f-title);text-transform:uppercase;letter-spacing:.1em;padding:2px 14px;border:4px solid;border-radius:8px;transform:rotate(-4deg);animation:tamp .35s both}
+.tampon.pos{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}.tampon.imp{color:var(--ko);border-color:var(--ko);background:var(--ko-bg)}
+@keyframes tamp{from{transform:scale(1.8) rotate(-4deg);opacity:0}}
+.dossier .rep{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.dossier .rep svg{width:240px;max-width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:8px;flex:none}
+.dossier .rep p{margin:0;flex:1 1 26ch;font-size:1.05rem}
+.etoile{display:inline-block;font:800 .95rem var(--f-title);text-transform:uppercase;letter-spacing:.06em;color:#7a5326;background:var(--fill);border-radius:20px;padding:0 10px;margin-right:4px}
 </style>
 <div class="wrap">
   <header class="top">
-    <div><h1>Les angles <span>autour de nous</span></h1>
+    <div><h1>Les détectives <span>des angles</span></h1>
     <p class="sub">Chapitre 8, séance 4</p></div>
   </header>
 
-  <!-- ================= ACTIVITÉ : LE CADRAN EN COULEURS ================= -->
+  <!-- ================= ACTIVITÉ : LES ANGLES COLLÉS ================= -->
   <section class="ex" id="act">
-    <div class="ex-h"><h2>Activité <small>le cadran en couleurs</small></h2></div>
-    <p class="obj"><b>Objectif :</b> trouver la famille de l'<span class="gl" data-t="angle">angle</span> des deux aiguilles d'une horloge, à chaque heure pile.</p>
-    <p class="consigne">① Choisis une heure sur le cadran. ② Dis la famille de l'angle <span class="ang">M<span class="som">O</span>H</span>. ③ Clique sur ta réponse pour vérifier.</p>
-    <div class="horloge">
-      <div class="fig cadran" data-clock></div>
+    <div class="ex-h"><h2>Activité <small>les angles collés</small></h2>
+      <div class="etapes"><button class="btn" data-prev>◀</button><span class="pas" data-pas>1 / 3</span><button class="btn main" data-next>Étape suivante ▶</button></div></div>
+    <p class="obj"><b>Objectif :</b> trouver la famille d'un grand <span class="gl" data-t="angle">angle</span> sans équerre, en regardant les angles qui le composent.</p>
+    <p class="regle">Deux angles <b>collés</b> : ils ont le même <span class="gl" data-t="sommet">sommet</span> et un <span class="gl" data-t="cote-angle">côté</span> en commun, et ils ne se chevauchent pas.</p>
+    <div class="scene">
+      <div class="fig" data-fig></div>
       <div class="cote">
         <p class="recit" data-q aria-live="polite"></p>
         <div class="rep4">
-          <button class="fb c-aigu" data-f="aigu" disabled>Aigu</button>
-          <button class="fb c-droit" data-f="droit" disabled>Droit</button>
-          <button class="fb c-obtus" data-f="obtus" disabled>Obtus</button>
-          <button class="fb c-plat" data-f="plat" disabled>Plat</button>
+          <button class="fb c-aigu" data-f="aigu">Aigu</button>
+          <button class="fb c-droit" data-f="droit">Droit</button>
+          <button class="fb c-obtus" data-f="obtus">Obtus</button>
+          <button class="fb c-plat" data-f="plat">Plat</button>
         </div>
         <p class="verdict" data-v aria-live="polite"></p>
-        <div class="row"><button class="btn" data-redo hidden>Recommencer</button></div>
+        <div class="curseur" data-cur hidden><label for="cur" data-curl></label><input type="range" id="cur"><p class="live" data-live aria-live="polite"></p></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= EXERCICE 1 : LE CARNET DU REPORTER ================= -->
+  <!-- ================= EXERCICE 1 : TOUJOURS, PARFOIS OU JAMAIS ? ================= -->
   <section class="ex" id="ex1">
-    <div class="ex-h"><h2>Exercice 1 <small>le carnet du reporter</small></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="obj"><b>Objectif :</b> retrouver, sur des objets de tous les jours, le nom d'un angle et sa famille.</p>
-    <p class="consigne">Colle la demi-fiche. Pour chaque angle colorié :<br>① écris son nom, trois lettres ; ② pose le coin de ton <span class="gl" data-t="equerre">équerre</span> sur le <span class="gl" data-t="sommet">sommet</span> et écris sa famille ; ③ code les angles droits.</p>
-    <div class="dl"><a class="btn main" href="../../fiches/6e/6e-ch8-s4-demi-fiche.pdf" target="_blank" rel="noopener">Demi-fiche (PDF)</a><p class="hint">Une feuille A4 = deux demi-fiches à couper.</p></div>
-    <div class="reportage" id="rep"></div>
-    <p class="s sol" style="margin:0;max-width:75ch">Le sommet est la lettre du milieu, et on peut lire le nom à l'envers. Les pièges : la chaise ③ et la tente ⑥ ressemblent à des angles droits, mais l'équerre montre un petit espace ou un côté qui dépasse. Le cadre ④ est penché, mais son angle reste droit.</p>
+    <div class="ex-h"><h2>Exercice 1 <small>toujours, parfois ou jamais ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="obj"><b>Objectif :</b> prévoir la famille d'un angle formé par deux angles collés, et le prouver par un dessin.</p>
+    <p class="consigne">① Pour chaque phrase, écris <b>toujours</b>, <b>parfois</b> ou <b>jamais</b>. ② Fais un dessin à main levée pour le prouver. Pour « parfois », il faut deux dessins : un où c'est vrai, un où c'est faux.</p>
+    <ol class="tpj" id="l1"></ol>
   </section>
 
-  <!-- ================= EXERCICE 2 : QUELLE HEURE EST-IL ? ================= -->
-  <section class="ex" id="ex2">
-    <div class="ex-h"><h2>Exercice 2 <small>quelle heure est-il ?</small></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="obj"><b>Objectif :</b> retrouver les heures pile d'après la famille de l'angle des aiguilles.</p>
-    <p class="consigne">① Lis la famille demandée. ② Écris toutes les heures pile possibles, de 1 h à 11 h. ③ Vérifie avec le cadran de l'activité.</p>
-    <ol class="qs" id="l3"></ol>
-    <p class="aide">Aide : regarde de quel côté du cadran se trouve la petite aiguille.</p>
+  <!-- ================= JEU : LES MISSIONS DES DÉTECTIVES ================= -->
+  <section class="ex" id="jeu">
+    <div class="ex-h"><h2>Jeu <small>les missions des détectives</small></h2>
+      <div class="etapes"><button class="btn" data-mprev>◀</button><span class="pas" data-mpas></span><button class="btn main" data-mnext>Mission suivante ▶</button></div></div>
+    <p class="obj"><b>Objectif :</b> fabriquer des angles collés qui respectent une mission, et repérer les missions impossibles.</p>
+    <ol class="regles">
+      <li>Lis la mission. Seul, dans ton cahier : trace-la avec la règle et l'équerre, ou écris <b>IMPOSSIBLE</b> et pourquoi en une phrase.</li>
+      <li>Échange ton cahier avec ton voisin : il vérifie à l'équerre.</li>
+      <li>On révèle. Mission réussie : <b>+1</b>. Mission impossible repérée, avec la bonne raison : <b>+2</b>.</li>
+    </ol>
+    <div class="dossier" data-dos></div>
+    <div class="row"><button class="btn main" data-rev>Révéler</button></div>
   </section>
 
-  <!-- ================= CHASSE AUX ANGLES DANS LA CLASSE ================= -->
-  <section class="ex chasse" id="chasse">
-    <div class="ex-h"><h2>Dans la classe <small>chasse aux angles</small><span class="rapide">s'il reste du temps</span></h2><button class="btn" data-sol>Exemples</button></div>
-    <p class="obj"><b>Objectif :</b> trouver, autour de toi, un angle de chaque famille.</p>
-    <p class="consigne">① Avec ton <span class="gl" data-t="equerre">équerre</span>, cherche dans la classe un angle aigu, un droit, un obtus et un plat. ② Dans ton cahier, écris l'objet et montre son <span class="gl" data-t="sommet">sommet</span>.</p>
-    <table class="tb" id="tc"></table>
-  </section>
-
-  <!-- ================= DÉFI ================= -->
+  <!-- ================= DÉFI : L'HORLOGE SANS ÉQUERRE ================= -->
   <section class="ex" id="defi">
-    <div class="ex-h"><h2>Défi <small>la bascule</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
-    <p class="consigne">Sur la carte ②, la planche et le sol forment deux angles de sommet L. Tu as nommé le premier.<br>① Nomme l'autre angle, colorié ici. ② Donne sa famille.</p>
-    <div class="duo">
-      <div class="fig petit" id="f2"></div>
-      <ul class="qs sol" id="l2" style="list-style:none;padding-left:0"></ul>
-    </div>
+    <div class="ex-h"><h2>Défi <small>l'horloge sans équerre</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">À 3 h pile, les aiguilles forment un angle droit. À 6 h pile, un angle plat.<br>Sans équerre, trouve la famille de l'angle des aiguilles à chaque heure, et explique en une phrase.</p>
+    <ol class="qs" id="l3"></ol>
   </section>
 </div>
 <script>
-/* ---- ch.8 séance 4 : les six cartes du « carnet du reporter » (viewBox 220×150) ----
-   Un objet du quotidien, un angle colorié, trois points en croix, trois lettres.
-   CARD.svg(i, sol) : sol = true ajoute la couleur de la famille (correction). */
-const CARD=(function(){
-const r1=v=>Math.round(v*10)/10, rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
-const P=(c,r,a)=>[r1(c[0]+r*Math.cos(rad(a))),r1(c[1]-r*Math.sin(rad(a)))];
-const dir=(c,p)=>deg(Math.atan2(c[1]-p[1],p[0]-c[0]));        /* direction de c vers p, en degrés (y vers le haut) */
-const pt=p=>p[0]+' '+p[1];
-const INK='var(--ink)';
-const FAMC={aigu:{f:'#bfeee8',c:'var(--teal)'},droit:{f:'var(--fill)',c:'var(--amber-ink)'},obtus:{f:'#ffc9e6',c:'var(--magenta)'},plat:{f:'#c9dbff',c:'var(--blue)'}};
-const poly=(pts,fill,sw=2,st=INK)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const rect=(x,y,w,h,fill,sw=2,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"${sw?` stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"`:''}/>`;
-const circ=(c,r,fill,sw=2)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${fill}"${sw?` stroke="${INK}" stroke-width="${sw}"`:''}/>`;
-const bar=(p,q,w,col)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
-const ray=(p,q)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
-const croix=p=>`<path d="M${p[0]-4.5} ${p[1]-4.5}l9 9m0 -9l-9 9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
-const lab=(p,d,dist,t)=>{const q=P(p,dist,d);return `<text x="${q[0]}" y="${r1(q[1]+6)}" text-anchor="middle" font-family="Work Sans,DejaVu Sans,sans-serif" font-weight="700" font-style="italic" font-size="17" fill="${INK}">${t}</text>`;};
-const sol=(c)=>`<rect x="0" y="${c}" width="220" height="${150-c}" fill="#d3ecca"/><line x1="0" x2="220" y1="${c}" y2="${c}" stroke="#8fbf86" stroke-width="2"/>`;
-const rot=(p,c,t)=>[r1(c[0]+(p[0]-c[0])*Math.cos(rad(t))-(p[1]-c[1])*Math.sin(rad(t))),r1(c[1]+(p[0]-c[0])*Math.sin(rad(t))+(p[1]-c[1])*Math.cos(rad(t)))];
-
-/* secteur neutre (arc rouge, sans carré : on ne donne pas la réponse) et secteur de la famille (avec carré si droit) */
-function neutre(V,d1,a,r){const p1=P(V,r,d1),p2=P(V,r,d1+a),g=a>180?1:0;
-  return `<path d="M${pt(V)}L${pt(p1)}A${r} ${r} 0 ${g} 0 ${pt(p2)}Z" fill="rgba(27,42,94,.10)"/><path d="M${pt(p1)}A${r} ${r} 0 ${g} 0 ${pt(p2)}" fill="none" stroke="var(--amber-text)" stroke-width="2.8"/>`;}
-function famille(V,d1,a,r,f){const F=FAMC[f];
-  if(f==='droit'){const k=r*.62,p=P(V,k,d1),q=P(V,k,d1+90),m=[r1(p[0]+q[0]-V[0]),r1(p[1]+q[1]-V[1])];
-    return `<path d="M${pt(V)}L${pt(p)}L${pt(m)}L${pt(q)}Z" fill="${F.f}" stroke="${F.c}" stroke-width="3" stroke-linejoin="round"/>`;}
-  const p1=P(V,r,d1),p2=P(V,r,d1+a),g=a>180?1:0;
-  return `<path d="M${pt(V)}L${pt(p1)}A${r} ${r} 0 ${g} 0 ${pt(p2)}Z" fill="${F.f}"/><path d="M${pt(p1)}A${r} ${r} 0 ${g} 0 ${pt(p2)}" fill="none" stroke="${F.c}" stroke-width="3"/>`;}
-
-/* ---------- les six objets ---------- */
-const C=[];
-/* 1. la cabane : un toit large, angle obtus au sommet du toit */
-(function(){const T=[110,26],R=[34,64.7],S=[186,64.7];
-  C.push({nom:'RTS',fam:'obtus',V:T,d1:dir(T,R),a:126,r:26,A:R,B:S,
-    decor:sol(130)+rect(58,66,104,64,'#fff0c8')+rect(96,92,28,38,'#e6c08e')+rect(68,82,20,20,'#cfe8ff',2)+rect(132,82,20,20,'#cfe8ff',2)+
-      poly([T,R,S],'#f4b49c',2.4),
-    labels:[lab(R,dir(T,R),16,'R'),lab(S,dir(T,S),16,'S'),lab(T,90,16,'T')]});})();
-/* 2. la bascule : la planche et le sol, angle aigu ; A sert au défi (l'autre angle de sommet L) */
-(function(){const L=[62,122],e=20,pl=(l)=>P(L,l,e),G=[158,122],Pp=pl(112),A=[22,122];
-  C.push({nom:'GLP',fam:'aigu',V:L,d1:0,a:20,r:56,A:G,B:Pp,extra:[A],
-    decor:sol(122)+poly([[114,122],[146,122],[130,97.3]],'#c8d0e6',2)+bar(L,pl(140),9,'#e6c08e'),
-    labels:[lab(L,250,17,'L'),lab(G,270,16,'G'),lab(Pp,e+80,17,'P'),lab(A,270,16,'A')]});})();
-/* 3. la chaise : le dossier est un peu penché en arrière, angle obtus (il ressemble à un angle droit) */
-(function(){const E=[78,92],S=[152,92],D=P(E,64,100);
-  C.push({nom:'DES',fam:'obtus',V:E,d1:0,a:100,r:34,A:S,B:D,
-    decor:sol(138)+bar([86,96],[86,138],7,'#d6a56b')+bar([146,96],[148,138],7,'#d6a56b')+bar([72,92],[158,92],9,'#e6c08e')+bar([75,95],D,8,'#e6c08e'),
-    labels:[lab(S,0,16,'S'),lab(D,100,16,'D'),lab(E,215,17,'E')]});})();
-/* 4. le cadre penché : un angle droit reste droit même penché */
-(function(){const c=[110,80],t=24,K=[64,110],Bp=[156,110],Hp=[64,50],Hd=[156,50];
-  const V=rot(K,c,t),B=rot(Bp,c,t),A=rot(Hp,c,t),D=rot(Hd,c,t),N=[110,12];
-  C.push({nom:'QBN',fam:'droit',V:V,d1:-t,a:90,r:28,A:B,B:A,
-    decor:`<line x1="${N[0]}" y1="${N[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#8a93b5" stroke-width="1.6"/><line x1="${N[0]}" y1="${N[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#8a93b5" stroke-width="1.6"/>`+circ(N,3.2,'#8a93b5',0)+
-      `<g transform="rotate(${t} ${c[0]} ${c[1]})">`+rect(64,50,92,60,'#d6a56b',2)+rect(72,58,76,44,'#d7ecff',1.6)+poly([[72,102],[94,76],[110,92],[124,82],[148,102]],'#a9d6a0',1.6)+circ([132,70],6.5,'#ffd84a',1.6)+`</g>`,
-    labels:[lab(V,dir(c,V),16,'B'),lab(B,dir(c,B),16,'N'),lab(A,dir(c,A),16,'Q')]});})();
-/* 5. les bras en croix : deux bras qui forment une droite, angle plat */
-(function(){const Cc=[110,64],G=[32,64],D=[188,64];
-  C.push({nom:'GCD',fam:'plat',V:Cc,d1:180,a:180,r:34,A:G,B:D,
-    decor:sol(140)+bar([110,66],[96,138],9,'#3c4f9a')+bar([110,66],[124,138],9,'#3c4f9a')+bar([110,56],[110,98],18,'#7fa6ff')+bar(G,Cc,9,'#7fa6ff')+bar(Cc,D,9,'#7fa6ff')+circ(G,7.5,'#ffe0c2')+circ(D,7.5,'#ffe0c2')+circ([110,34],14,'#ffe0c2'),
-    labels:[lab(G,270,18,'G'),lab(D,270,18,'D'),lab(Cc,315,19,'C')]});})();
-/* 6. la tente : un toit pointu, angle aigu (presque droit) */
-(function(){const Y=[110,34],H=[26.5,130],K=[193.5,130];
-  C.push({nom:'HYK',fam:'aigu',V:Y,d1:dir(Y,H),a:82,r:30,A:H,B:K,
-    decor:sol(130)+circ([186,32],11,'#ffe27a',1.6)+poly([Y,H,K],'#a8dcc8',2.4)+poly([[92,130],[110,80],[128,130]],'#6fb79e',2),
-    labels:[lab(Y,90,16,'Y'),lab(H,dir(Y,H),17,'H'),lab(K,dir(Y,K),17,'K')]});})();
-
-function svg(i,withSol){const c=C[i];
-  let s=c.decor+`<g class="q">${neutre(c.V,c.d1,c.a,c.r)}</g>`;
-  if(withSol)s+=`<g class="sol">${famille(c.V,c.d1,c.a,c.r,c.fam)}</g>`;
-  s+=ray(c.V,c.A)+ray(c.V,c.B)+croix(c.V)+croix(c.A)+croix(c.B)+(c.extra||[]).map(croix).join('')+c.labels.join('');
-  return `<svg viewBox="0 0 220 150" role="img" aria-label="${c.alt||''}">${s}</svg>`;}
-/* l'autre angle de la bascule (défi) : sol à gauche + planche */
-function bascule2(withSol){const c=C[1],A=c.extra[0],d=dir(c.V,c.B);
-  let s=c.decor+`<g class="q">${neutre(c.V,d,180-d,50)}</g>`;
-  if(withSol)s+=`<g class="sol">${famille(c.V,d,180-d,50,'obtus')}</g>`;
-  s+=ray(c.V,A)+ray(c.V,c.B)+croix(c.V)+croix(A)+croix(c.B)+croix(c.A)+c.labels.join('');
-  return `<svg viewBox="0 0 220 150" role="img" aria-label="la bascule : l'angle de sommet L entre le sol à gauche et la planche">${s}</svg>`;}
-return {C,svg,bascule2,FAMC};
-})();
-
 (function(){
 const {$,$$}=L4;
-const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}"${o.i?' font-style="italic"':''}>${t}</text>`;
 const r1=v=>Math.round(v*10)/10, rad=d=>d*Math.PI/180;
 const P=(c,r,a)=>[r1(c[0]+r*Math.cos(rad(a))),r1(c[1]-r*Math.sin(rad(a)))];
-const L=(p,q,o={})=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o.c||'var(--ink)'}" stroke-width="${o.w||3}" stroke-linecap="round"${o.d?` stroke-dasharray="${o.d}"`:''}/>`;
-const croix=p=>`<path d="M${p[0]-6} ${p[1]-6}L${p[0]+6} ${p[1]+6}M${p[0]-6} ${p[1]+6}L${p[0]+6} ${p[1]-6}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||700}" font-size="${o.s||22}" fill="${o.c||'var(--ink)'}"${o.i===0?'':' font-style="italic"'}>${t}</text>`;
+const L=(p,q,o={})=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o.c||'var(--ink)'}" stroke-width="${o.w||3}" stroke-linecap="round"/>`;
+const croix=(p,k=6)=>`<path d="M${p[0]-k} ${p[1]-k}L${p[0]+k} ${p[1]+k}M${p[0]-k} ${p[1]+k}L${p[0]+k} ${p[1]-k}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
 const nom=s=>`<span class="ang">${s[0]}<span class="som">${s[1]}</span>${s[2]}</span>`;
 const svgBox=(W,H,s,lab)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab}">${s}</svg>`;
-const FAM={aigu:{f:'#bfeee8',c:'var(--teal)',n:'aigu'},droit:{f:'var(--fill)',c:'var(--amber-ink)',n:'droit'},
-           obtus:{f:'#ffc9e6',c:'var(--magenta)',n:'obtus'},plat:{f:'#c9dbff',c:'var(--blue)',n:'plat'}};
+const FAM={aigu:{f:'#bfeee8',c:'var(--teal)'},droit:{f:'var(--fill)',c:'var(--amber-ink)'},obtus:{f:'#ffc9e6',c:'var(--magenta)'},plat:{f:'#c9dbff',c:'var(--blue)'}};
 const NEUTRE={f:'rgba(27,42,94,.10)',c:'var(--amber-text)'};
-/* l'angle d'ouverture a, premier côté dans la direction d1 : secteur colorié, petit carré si l'angle est droit */
-function marque(V,d1,a,st,r){
-  if(Math.abs(a-90)<.5&&st!==NEUTRE){const k=r*.55,p=P(V,k,d1),q=P(V,k,d1+90),m=[r1(p[0]+q[0]-V[0]),r1(p[1]+q[1]-V[1])];
-    return `<path d="M${V[0]} ${V[1]}L${p[0]} ${p[1]}L${m[0]} ${m[1]}L${q[0]} ${q[1]}Z" fill="${st.f}" stroke="${st.c}" stroke-width="4" stroke-linejoin="round"/>`;}
+const famOf=a=>a===180?'plat':a===90?'droit':a<90?'aigu':'obtus';
+/* secteur d'ouverture a, premier côté dans la direction d1 ; petit carré si droit (sauf neutre) */
+function marque(V,d1,a,st,r,w=4){
+  if(a===90&&st!==NEUTRE){const k=r*.55,p=P(V,k,d1),q=P(V,k,d1+90),m=[r1(p[0]+q[0]-V[0]),r1(p[1]+q[1]-V[1])];
+    return `<path d="M${V[0]} ${V[1]}L${p[0]} ${p[1]}L${m[0]} ${m[1]}L${q[0]} ${q[1]}Z" fill="${st.f}" stroke="${st.c}" stroke-width="${w}" stroke-linejoin="round"/>`;}
   const p1=P(V,r,d1),p2=P(V,r,d1+a),g=a>180?1:0;
   return `<path d="M${V[0]} ${V[1]}L${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}Z" fill="${st.f}"/>`+
-         `<path d="M${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}" fill="none" stroke="${st.c}" stroke-width="4"/>`;
+         `<path d="M${p1[0]} ${p1[1]}A${r} ${r} 0 ${g} 0 ${p2[0]} ${p2[1]}" fill="none" stroke="${st.c}" stroke-width="${w}"/>`;
 }
-/* l'équerre : coin en V, un bord dans la direction da (longueur la), l'autre dans la direction db (longueur lb) */
+/* l'équerre : coin en V, un bord dans la direction da, l'autre dans db */
 function equerre(V,da,db,la,lb){
   const A=P(V,la,da),B=P(V,lb,db),h=Math.hypot(A[0]-B[0],A[1]-B[1]),r=(la+lb-h)/2;
   const ua=[(A[0]-V[0])/la,(A[1]-V[1])/la],ub=[(B[0]-V[0])/lb,(B[1]-V[1])/lb];
   const I=[V[0]+r*(ua[0]+ub[0]),V[1]+r*(ua[1]+ub[1])],k=.42,In=p=>[r1(I[0]+k*(p[0]-I[0])),r1(I[1]+k*(p[1]-I[1]))];
   const [V2,A2,B2]=[V,A,B].map(In);
-  let s=`<path d="M${V[0]} ${V[1]}L${A[0]} ${A[1]}L${B[0]} ${B[1]}ZM${V2[0]} ${V2[1]}L${A2[0]} ${A2[1]}L${B2[0]} ${B2[1]}Z" fill="rgba(120,165,235,.30)" fill-rule="evenodd" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>`;
-  const n=Math.floor(lb/12);for(let i=1;i<n-1;i++){const t=i*12,p=[V[0]+t*ub[0],V[1]+t*ub[1]],l=i%5?5:9;
-    s+=`<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(p[0]+l*ua[0])}" y2="${r1(p[1]+l*ua[1])}" stroke="var(--blue)" stroke-width="1.2"/>`;}
-  return `<g class="app">${s}</g>`;
+  return `<g class="app"><path d="M${V[0]} ${V[1]}L${A[0]} ${A[1]}L${B[0]} ${B[1]}ZM${V2[0]} ${V2[1]}L${A2[0]} ${A2[1]}L${B2[0]} ${B2[1]}Z" fill="rgba(120,165,235,.30)" fill-rule="evenodd" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/></g>`;
+}
+/* une figure : demi-droites issues de O (directions + lettres) et secteurs coloriés */
+function figure(W,H,O,R,rays,parts,o={}){
+  let s='';
+  parts.forEach(p=>s+=marque(O,p.d1,p.a,p.st,p.r,o.w||4));
+  if(o.eq)s+=equerre(O,...o.eq);
+  rays.forEach(d=>{const q=P(O,R,d.d);s+=L(O,q,{w:o.lw||3.2});if(d.l){s+=croix(P(O,R*.86,d.d),o.k||6);const t=P(O,R+(o.ld||18),d.d);s+=T(t[0],r1(t[1]+(o.s||22)*.35),d.l,{s:o.s||22});}});
+  s+=`<circle cx="${O[0]}" cy="${O[1]}" r="${o.k?3.5:5}" fill="var(--amber-text)"/>`;
+  if(o.ol!==false){const t=P(O,o.s?16:26,o.od||270);s+=T(t[0],r1(t[1]+(o.s||22)*.35),'O',{s:o.s||22,c:'var(--amber-text)'});}
+  return svgBox(W,H,s,o.alt||'figure');
 }
 
-/* ================= ACTIVITÉ : LE CADRAN EN COULEURS ================= */
+/* ================= ACTIVITÉ : LES ANGLES COLLÉS ================= */
 (function(){
-  const root=$('#act'),fg=$('[data-clock]',root),q=$('[data-q]',root),v=$('[data-v]',root),redo=$('[data-redo]',root),fb=$$('.fb',root);
-  const W=520,H=440,O=[260,220],RN=166;
-  const aOf=h=>h<=6?30*h:360-30*h;                       /* ouverture de l'angle des aiguilles à h heures pile */
-  const fam=h=>{const a=aOf(h);return a===180?'plat':a===90?'droit':a<90?'aigu':'obtus';};
-  const DIT={aigu:'moins ouvert que le coin de l\'équerre.',droit:'pile le coin de l\'équerre. On le code par un petit carré.',
-             obtus:'plus ouvert que le coin de l\'équerre, mais pas plat.',plat:'les deux aiguilles forment une droite.'};
-  const DEBUT='Les <b>aiguilles</b> sont les côtés d\'un angle. Son <b>sommet</b>, c\'est le centre <b>O</b>. Le bout de la grande aiguille est <b>M</b>, celui de la petite est <b>H</b>.<br>Choisis une heure sur le cadran.';
-  let sel=null,done={},wrong=false;
-  const dash=(p,q)=>L(p,q,{w:2.6,c:'var(--muted)',d:'2 7'});
-  const nb=()=>Object.keys(done).length;
+  const root=$('#act'),fg=$('[data-fig]',root),q=$('[data-q]',root),v=$('[data-v]',root),cur=$('[data-cur]',root),
+        inp=$('#cur'),curl=$('[data-curl]',root),live=$('[data-live]',root),fb=$$('.fb',root),pas=$('[data-pas]',root);
+  const W=560,H=334,O=[280,286],R=220;
+  const S=[
+    { /* 1. un angle droit + un angle aigu */
+      x:35,min:8,max:82,
+      geo:x=>({rays:[{d:0,l:'A'},{d:90,l:'B'},{d:90+x,l:'C'}],tot:90+x,small:[{d1:0,a:90,f:'droit',r:46},{d1:90,a:x,f:'aigu',r:64}],eq:[0,90,150,120]}),
+      intro:()=>`On colle l'angle droit ${nom('AOB')} et l'angle aigu ${nom('BOC')}.<br><b>Quelle est la famille du grand angle ${nom('AOC')} ?</b> Pariez !`,
+      rep:x=>`Le côté [OC) dépasse du coin de l'équerre : le grand angle est plus ouvert qu'un angle droit. Mais il n'arrive pas à l'angle plat : pour ça, il faudrait coller un 2<sup>e</sup> angle droit.`,
+      curl:'Change l\'angle aigu. Le grand angle reste-t-il obtus ?',
+      live:x=>`${nom('AOC')} est <span class="fam c-${famOf(90+x)}">${famOf(90+x)}</span>. Un droit + un aigu : <b>toujours obtus</b>.`
+    },
+    { /* 2. deux angles aigus de même ouverture */
+      x:30,min:10,max:85,
+      geo:x=>({rays:[{d:0,l:'A'},{d:x,l:'B'},{d:2*x,l:'C'}],tot:2*x,small:[{d1:0,a:x,f:'aigu',r:56},{d1:x,a:x,f:'aigu',r:56}],eq:[0,90,150,120]}),
+      intro:()=>`On colle deux angles aigus, ${nom('AOB')} et ${nom('BOC')}, de même ouverture.<br><b>Quelle est la famille du grand angle ${nom('AOC')} ?</b> Pariez !`,
+      rep:x=>`Ici, le côté [OC) reste à l'intérieur du coin de l'équerre. Alors, deux aigus collés, est-ce que ça fait <b>toujours</b> un angle aigu ? Bouge le curseur.`,
+      curl:'Ouvre les deux angles aigus en même temps.',
+      live:x=>`${nom('AOC')} est <span class="fam c-${famOf(2*x)}">${famOf(2*x)}</span>. Deux aigus collés : <b>ça dépend</b>, aigu, droit ou obtus. Seule l'équerre peut décider.`
+    },
+    { /* 3. un angle plat coupé en deux */
+      x:50,min:5,max:175,
+      geo:x=>({rays:[{d:180,l:'A'},{d:0,l:'B'},{d:x,l:'C'}],tot:180-x,small:[{d1:0,a:x,f:famOf(x),r:58}],big:{d1:x,a:180-x},eq:null}),
+      intro:()=>`Les points A, O et B sont alignés : l'angle ${nom('AOB')} est plat. La demi-droite [OC) le coupe en deux angles collés, et ${nom('BOC')} est aigu.<br><b>Quelle est la famille de l'angle ${nom('AOC')} ?</b> Pariez !`,
+      rep:x=>`Les deux morceaux remplissent l'angle plat, qui vaut deux angles droits. Si un morceau est moins ouvert qu'un angle droit, l'autre doit être plus ouvert.`,
+      curl:'Tourne la demi-droite [OC).',
+      live:x=>`${nom('BOC')} est <span class="fam c-${famOf(x)}">${famOf(x)}</span> et ${nom('AOC')} est <span class="fam c-${famOf(180-x)}">${famOf(180-x)}</span>. `+(x===90?'Un morceau droit : l\'autre aussi.':'Un morceau aigu : l\'autre est obtus.')
+    }];
+  let k=0,x,shown=false;
   function draw(){
-    const real=sel&&sel<12,hd=sel?90-30*sel:90;
-    let s=`<circle cx="${O[0]}" cy="${O[1]}" r="205" fill="var(--paper)" stroke="var(--ink)" stroke-width="7"/><circle cx="${O[0]}" cy="${O[1]}" r="192" fill="none" stroke="var(--line)" stroke-width="2"/>`;
-    let d1=0,a=0;
-    if(real){a=aOf(sel);d1=sel<=6?90-30*sel:90;
-      s+=marque(O,d1,a,done[sel]?FAM[done[sel]]:NEUTRE,60);
-      if(wrong)s+=equerre(O,90,sel<=6?0:180,112,92);}
-    const M=P(O,98,90),Hh=P(O,72,hd);
-    s+=dash(M,P(O,134,90));if(sel)s+=dash(Hh,P(O,134,hd));
-    s+=L(O,M,{w:7});if(sel)s+=L(O,Hh,{w:12});
-    s+=croix(M);if(sel&&sel<12)s+=croix(Hh);
-    for(let n=1;n<=12;n++){const p=P(O,RN,90-30*n),F=done[n]?FAM[done[n]]:null,on=sel===n;
-      s+=`<g class="hn" data-h="${n}" tabindex="0" role="button" aria-label="${n} heures"><circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${F?F.f:'var(--paper)'}" stroke="${on?'var(--amber-text)':F?F.c:'var(--line)'}" stroke-width="${on?6:3.5}"/>`+
-        T(p[0],r1(p[1]+9),n,{w:700,s:25,f:'Space Mono,monospace',c:F?F.c:'var(--ink)'})+`</g>`;}
-    const mo=real?d1+a/2+180:225,po=P(O,27,mo);
-    s+=T(...P(O,127,90).map((x,i)=>i?r1(x+8):x),'M',{w:700,s:24,i:1});
-    if(sel&&sel<12){const q2=P(O,97,hd);s+=T(q2[0],r1(q2[1]+8),'H',{w:700,s:24,i:1});}
-    s+=`<circle cx="${O[0]}" cy="${O[1]}" r="8" fill="var(--amber-text)"/>`+T(po[0],r1(po[1]+8),'O',{w:700,s:24,i:1,c:'var(--amber-text)'});
-    fg.innerHTML=svgBox(W,H,s,'une horloge : choisis une heure');
+    const s=S[k],g=s.geo(x),big=g.big||{d1:0,a:g.tot};
+    const parts=[{d1:big.d1,a:big.a,st:shown?FAM[famOf(g.tot)]:NEUTRE,r:k===2?96:118}].concat(g.small.map(p=>({d1:p.d1,a:p.a,st:FAM[p.f],r:p.r})));
+    let svg=figure(W,H,O,R,g.rays,parts,{eq:shown&&g.eq?g.eq:null,alt:'deux angles collés'});
+    if(!shown){const m=P(O,(k===2?96:118)+24,big.d1+big.a/2);svg=svg.replace('</svg>',T(m[0],r1(m[1]+10),'?',{s:30,c:'var(--amber-text)',i:0})+'</svg>');}
+    fg.innerHTML=svg;
   }
-  function etat(){
-    fb.forEach(b=>b.disabled=!(sel&&sel<12&&!done[sel]));
-    redo.hidden=nb()<11;
+  function load(i){
+    k=i;const s=S[k];x=s.x;shown=false;
+    pas.textContent=`${k+1} / 3`;$('[data-prev]',root).disabled=k===0;$('[data-next]',root).disabled=k===2;
+    q.innerHTML=s.intro();v.innerHTML='';cur.hidden=true;
+    fb.forEach(b=>{b.disabled=false;b.classList.remove('pari');});
+    inp.min=s.min;inp.max=s.max;inp.step=1;inp.value=x;curl.textContent=s.curl;
+    draw();
   }
-  function choose(h){
-    sel=h;wrong=false;v.className='verdict';v.innerHTML='';
-    if(h===12)q.innerHTML='À <b>12 h</b>, les deux aiguilles sont l\'une sur l\'autre : il n\'y a pas d\'angle à ranger. Choisis une autre heure.';
-    else if(done[h])q.innerHTML=`À <b>${h} h</b>, l'angle ${nom('MOH')} est <b style="color:${FAM[done[h]].c}">${done[h]}</b> : ${DIT[done[h]]}`;
-    else q.innerHTML=`À <b>${h} h</b>, les aiguilles forment l'angle ${nom('MOH')}.<br>Quelle est sa famille ?`;
-    draw();etat();
+  function bet(f){
+    if(shown)return;shown=true;const s=S[k],good=famOf(s.geo(x).tot);
+    fb.forEach(b=>{b.disabled=true;b.classList.toggle('pari',b.dataset.f===f);});
+    v.innerHTML=(f===good?'<b class="ok">Bien vu !</b> ':'<b class="ko">Pas tout à fait !</b> ')+`L'angle ${nom('AOC')} est <span class="fam c-${good}">${good}</span>. `+s.rep(x);
+    cur.hidden=false;live.innerHTML=s.live(x);draw();
   }
-  function answer(f){
-    if(!sel||sel>11||done[sel])return;
-    if(f===fam(sel)){done[sel]=f;wrong=false;v.className='verdict ok';
-      v.innerHTML=`Oui ! L'angle ${nom('MOH')} est <b>${f}</b> : ${DIT[f]}`;
-      q.innerHTML=`À <b>${sel} h</b>, les aiguilles forment l'angle ${nom('MOH')}.`;
-      if(nb()===11){v.innerHTML+=`<br>Le cadran est tout colorié ! Regarde : la gauche est le miroir de la droite. À 3 h et à 9 h, angle droit ; à 6 h, angle plat.`;}
-    }else{wrong=true;v.className='verdict ko';v.innerHTML='Pas tout à fait. Pose le coin de l\'équerre sur O, un bord le long de la grande aiguille : la petite aiguille est-elle dedans, dessus ou dehors ?';}
-    draw();etat();
-  }
-  fg.addEventListener('click',e=>{const g=e.target.closest('[data-h]');if(g)choose(+g.dataset.h);});
-  fg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-h]');if(!g)return;e.preventDefault();choose(+g.dataset.h);
-    const k=fg.querySelector(`[data-h="${g.dataset.h}"]`);k&&k.focus();});
-  fb.forEach(b=>b.addEventListener('click',()=>answer(b.dataset.f)));
-  redo.addEventListener('click',()=>{sel=null;done={};wrong=false;v.className='verdict';v.innerHTML='';q.innerHTML=DEBUT;draw();etat();});
-  q.innerHTML=DEBUT;draw();etat();
+  fb.forEach(b=>b.addEventListener('click',()=>bet(b.dataset.f)));
+  inp.addEventListener('input',()=>{x=+inp.value;live.innerHTML=S[k].live(x);draw();});
+  $('[data-prev]',root).addEventListener('click',()=>k>0&&load(k-1));
+  $('[data-next]',root).addEventListener('click',()=>k<2&&load(k+1));
+  load(0);
 })();
 
-/* ================= EXERCICE 1 : LE CARNET DU REPORTER ================= */
+/* ================= EXERCICE 1 : TOUJOURS, PARFOIS OU JAMAIS ? ================= */
 (function(){
-  $('#rep').innerHTML=CARD.C.map((c,i)=>`<figure class="rc"><span class="nb">${i+1}</span>${CARD.svg(i,true)}<p class="rep c-${c.fam}"><span class="sol">${nom(c.nom)} : <b style="color:var(--fc)">angle ${c.fam}</b></span></p></figure>`).join('');
+  const mini=(rays,parts,lab)=>figure(200,112,[100,100],86,rays.map(d=>({d})),parts.map(p=>({d1:p[0],a:p[1],st:FAM[p[2]],r:p[3]||30})),{ol:false,lw:2.6,w:2.6,alt:lab});
+  const fig=(svg,cap)=>`<figure>${svg}<figcaption>${cap}</figcaption></figure>`;
+  const Q=[
+    ['Un angle droit et un angle aigu collés forment un angle obtus.','toujours',
+      fig(mini([0,90,125],[[0,125,'obtus',44],[0,90,'droit',26]],'droit et aigu collés'),'droit + aigu = obtus'),
+      'Le grand angle est plus ouvert que l\'angle droit, et il n\'atteint pas l\'angle plat : il lui manquerait un 2<sup>e</sup> angle droit.'],
+    ['Deux angles aigus collés forment un angle aigu.','parfois',
+      `<span class="ex2">${fig(mini([0,25,50],[[0,50,'aigu',44],[0,25,'aigu',26]],'deux petits angles aigus'),'vrai : aigu')}${fig(mini([0,70,140],[[0,140,'obtus',44],[0,70,'aigu',26]],'deux grands angles aigus'),'faux : obtus')}</span>`,
+      'Avec deux petits angles, oui. Avec deux angles presque droits, le grand angle est obtus. Attention au piège : il ne suffit pas que les deux morceaux soient aigus.'],
+    ['Un angle obtus et un angle aigu collés forment un angle aigu.','jamais',
+      fig(mini([0,110,150],[[0,150,'obtus',44],[0,110,'obtus',26]],'obtus et aigu collés'),'obtus + aigu : encore plus ouvert'),
+      'Le grand angle contient l\'angle obtus : il est encore plus ouvert qu\'un angle droit.'],
+    ['Deux angles obtus collés forment un angle plat.','jamais',
+      fig(mini([0,110,180],[[0,110,'obtus',30],[110,70,'aigu',38]],'un angle obtus collé dans un angle plat'),'après un obtus, il ne reste qu\'un aigu'),
+      'Chaque angle obtus est plus ouvert qu\'un angle droit : ensemble, ils dépassent deux angles droits, donc l\'angle plat.']];
+  $('#l1').innerHTML=Q.map(([t,m,f,e])=>`<li>${t}<span class="q">?</span><span class="sol"><span class="mot">${m}</span>${f}<span style="flex:1 1 22ch">${e}</span></span></li>`).join('');
 })();
 
-/* ================= EXERCICE 2 : QUELLE HEURE EST-IL ? ================= */
+/* ================= JEU : LES MISSIONS DES DÉTECTIVES ================= */
 (function(){
-  const O=[45,45],aOf=h=>h<=6?30*h:360-30*h,fam=h=>{const a=aOf(h);return a===180?'plat':a===90?'droit':a<90?'aigu':'obtus';};
-  function mini(h){const f=FAM[fam(h)],a=aOf(h),d1=h<=6?90-30*h:90;let s=`<circle cx="45" cy="45" r="41" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
+  FAM.trou={f:'rgba(214,40,57,.16)',c:'var(--amber-text)'};
+  const mini=(rays,parts,lab)=>figure(240,140,[120,112],92,rays.map(([d,l])=>({d,l})),parts.map(p=>({d1:p[0],a:p[1],st:FAM[p[2]],r:p[3]||30})),{lw:2.6,w:2.6,s:17,ld:11,k:4,od:270,alt:lab});
+  const M=[
+    {t:`Trace un angle droit ${nom('xOy')} et code-le. Ajoute une demi-droite [Oz) pour que l'angle ${nom('xOz')} soit <b>obtus</b>.`,ok:1,
+     f:mini([[0,'x'],[90,'y'],[125,'z']],[[0,125,'obtus',46],[0,90,'droit',24]],'xOz obtus'),
+     e:`Ta figure est juste si [Oz) est <b>en dehors</b> de l'angle droit, du côté de y. Piège : entre [Ox) et [Oy), l'angle ${nom('xOz')} est aigu.`},
+    {t:`Trace une droite (AB) et place O dessus. Ajoute [OC) pour que ${nom('AOC')} soit <b>aigu</b>. Écris la famille de ${nom('COB')} <b>avant</b> de vérifier.`,ok:1,
+     f:mini([[180,'A'],[0,'B'],[125,'C']],[[125,55,'aigu',30],[0,125,'obtus',42]],'AOC aigu'),
+     e:`${nom('COB')} est <span class="fam c-obtus">obtus</span>, quelle que soit ta figure : les deux angles remplissent l'angle plat, et l'un est aigu.`},
+    {t:`Trace deux angles <b>aigus</b> collés qui forment un angle <b>obtus</b>.`,ok:1,
+     f:mini([[0,''],[62,''],[124,'']],[[0,124,'obtus',50],[0,62,'aigu',26],[62,62,'aigu',26]],'deux aigus, un obtus'),
+     e:`Il faut deux angles aigus assez ouverts, presque droits. À l'équerre : les deux petits sont aigus, le grand est obtus.`},
+    {t:`Trace deux angles <b>aigus</b> collés qui forment un angle <b>plat</b>.`,ok:0,
+     f:mini([[180,''],[0,''],[80,''],[160,'']],[[0,80,'aigu',26],[80,80,'aigu',34],[160,20,'trou',62]],'il reste un trou'),
+     e:`Deux angles aigus collés sont moins ouverts que deux angles droits, donc qu'un angle plat : il reste toujours un trou.`},
+    {t:`Trace deux angles <b>aigus</b> collés qui forment un angle <b>droit</b>.`,ok:1,
+     f:mini([[0,''],[90,''],[35,'']],[[0,90,'droit',40],[0,35,'aigu',26],[35,55,'aigu',30]],'un droit coupé en deux'),
+     e:`L'astuce : trace d'abord l'angle droit à l'équerre, puis une demi-droite <b>à l'intérieur</b>. Les deux morceaux sont forcément aigus.`},
+    {t:`Trace un angle <b>obtus</b> et un angle <b>droit</b> collés qui forment un angle <b>plat</b>.`,ok:0,
+     f:mini([[180,''],[0,''],[90,'']],[[0,90,'droit',30],[90,90,'trou',44]],'la place restante est un angle droit'),
+     e:`Après l'angle droit, la place qui reste dans l'angle plat est un autre angle droit : un angle obtus, plus ouvert, n'y tient pas.`},
+    {t:`Trace <b>trois</b> angles <b>aigus</b> collés qui forment un angle <b>plat</b>.`,ok:1,
+     f:mini([[180,''],[0,''],[60,''],[120,'']],[[0,60,'aigu',26],[60,60,'aigu',34],[120,60,'aigu',26]],'trois aigus dans un plat'),
+     e:`Possible, par exemple trois angles de même ouverture. Tu les retrouveras à la prochaine séance, dans les flocons !`},
+    {t:`Coupe un angle <b>droit</b> en deux angles collés, dont un <b>obtus</b>.`,ok:0,
+     f:mini([[0,''],[90,''],[40,'']],[[0,40,'aigu',26],[40,50,'aigu',34]],'un droit coupé en deux'),
+     e:`Un morceau tient toujours à l'intérieur de l'angle droit : il est forcément aigu. Pas de place pour un angle obtus.`},
+    {t:`<span class="etoile">★ Mission experte</span> Trace une droite. Fabrique dessus <b>trois</b> angles collés qui remplissent l'angle plat : <b>un droit et deux aigus</b>.`,ok:1,
+     f:mini([[180,''],[0,''],[30,''],[120,'']],[[0,30,'aigu',30],[30,90,'droit',26],[120,60,'aigu',30]],'un droit et deux aigus'),
+     e:`Trace l'angle droit à l'équerre où tu veux sur la droite : il reste deux places, forcément aiguës. Chacun a une figure différente.`}];
+  const root=$('#jeu'),dos=$('[data-dos]',root),rev=$('[data-rev]',root),pas=$('[data-mpas]',root);
+  let k=0,shown=false;
+  function draw(){
+    const m=M[k];
+    pas.textContent=`${k+1} / ${M.length}`;$('[data-mprev]',root).disabled=k===0;$('[data-mnext]',root).disabled=k===M.length-1;
+    dos.innerHTML=`<div class="onglet">Dossier n°${k+1}</div><p class="mission">${m.t}</p>`+
+      (shown?`<div class="tampon ${m.ok?'pos':'imp'}">${m.ok?'Possible':'Impossible'}</div><div class="rep">${m.f}<p>${m.e}</p></div>`:`<div class="loupe" aria-hidden="true">${LOUPE}</div>`);
+    rev.textContent=shown?'Cacher':'Révéler';rev.classList.toggle('main',!shown);
+  }
+  const LOUPE=`<svg viewBox="0 0 80 80"><circle cx="32" cy="32" r="20" fill="rgba(200,225,255,.6)" stroke="var(--ink)" stroke-width="5"/><path d="M47 47L68 68" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/><path d="M22 26a12 12 0 0 1 10-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
+  rev.addEventListener('click',()=>{shown=!shown;draw();});
+  $('[data-mprev]',root).addEventListener('click',()=>{if(k>0){k--;shown=false;draw();}});
+  $('[data-mnext]',root).addEventListener('click',()=>{if(k<M.length-1){k++;shown=false;draw();}});
+  draw();
+})();
+
+/* ================= DÉFI : L'HORLOGE SANS ÉQUERRE ================= */
+(function(){
+  const O=[45,45],aOf=h=>h<=6?30*h:360-30*h;
+  function mini(h){const a=aOf(h),d1=h<=6?90-30*h:90;let s=`<circle cx="45" cy="45" r="41" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
     for(let n=0;n<12;n++)s+=L(P(O,34,90-30*n),P(O,38,90-30*n),{w:n%3?1.5:2.5});
-    s+=marque(O,d1,a,f,22).replace(/stroke-width="4"/g,'stroke-width="2.5"')+L(O,P(O,31,90),{w:3.2})+L(O,P(O,20,90-30*h),{w:5.5})+`<circle cx="45" cy="45" r="3" fill="var(--ink)"/>`;
+    if(h===2||h===10){const d=h===2?0:90;s+=marque(O,d,90,{f:'none',c:'var(--amber-ink)'},26,2).replace(/fill="none"/,'fill="none" stroke-dasharray="3 3"');}
+    if(h===5)s+=marque(O,0,90,FAM.droit,14,2);
+    s+=marque(O,d1,a,FAM[famOf(a)],22,2.5)+L(O,P(O,31,90),{w:3.2})+L(O,P(O,20,90-30*h),{w:5.5})+`<circle cx="45" cy="45" r="3" fill="var(--ink)"/>`;
     return svgBox(90,90,s,h+' h');}
-  const Q=[['Les aiguilles forment un angle <b>droit</b>. Quelle heure est-il ? <span class="aide">Deux réponses.</span>',[3,9]],
-           ['Les aiguilles forment un angle <b>plat</b>. Quelle heure est-il ?',[6]],
-           ['Les aiguilles forment un angle <b>obtus</b>, et la petite aiguille est <b>à gauche</b> du cadran. Quelle heure est-il ? <span class="aide">Deux réponses.</span>',[7,8]],
-           ['Les aiguilles forment un angle <b>aigu</b>, et la petite aiguille est <b>à droite</b> du cadran. Quelle heure est-il ? <span class="aide">Deux réponses.</span>',[1,2]]];
-  $('#l3').innerHTML=Q.map(([t,hs])=>`<li>${t}<span class="q">?</span><span class="sol hr"><b>${hs.map(h=>h+' h').join(' ou ')}</b>${hs.map(mini).join('')}</span></li>`).join('');
-})();
-
-/* ================= CHASSE DANS LA CLASSE ================= */
-(function(){
-  const E={aigu:'les deux petits coins de l\'équerre, la pointe d\'un crayon taillé',droit:'le coin du tableau, d\'une table, d\'une feuille',
-           obtus:'une porte ouverte en grand',plat:'le bord du tableau, une règle posée à plat'};
-  $('#tc').innerHTML='<tr><th>Famille</th><th>Ce que j\'ai trouvé</th></tr>'+['aigu','droit','obtus','plat'].map(f=>`<tr class="c-${f}"><th style="color:var(--fc);background:var(--fb)">${f}</th><td class="l"><span class="sol">${E[f]}</span></td></tr>`).join('');
-})();
-
-/* ================= DÉFI ================= */
-(function(){
-  $('#f2').innerHTML=CARD.bascule2(true);
-  $('#l2').innerHTML=`<li class="c-obtus">${nom('ALP')} : <b style="color:var(--fc)">angle obtus</b></li>`+
-    `<li style="font-weight:400">On peut aussi écrire ${nom('PLA')}. Les deux angles de la bascule, l'aigu et l'obtus, mis ensemble remplissent l'angle plat du sol.</li>`;
+  const Q=[[2,'aigu','La petite aiguille est entre 12 et 3 : l\'angle tient à l\'intérieur de l\'angle droit de 3 h.'],
+           [5,'obtus','La petite aiguille est entre 3 et 6 : l\'angle contient l\'angle droit de 3 h, et il est moins ouvert que l\'angle plat de 6 h.'],
+           [10,'aigu','C\'est le miroir de 2 h : l\'angle tient à l\'intérieur de l\'angle droit de 9 h.']];
+  $('#l3').innerHTML=Q.map(([h,f,e])=>`<li>À <b>${h} h</b> pile<span class="q">?</span><span class="sol hr">${mini(h)}<span><span class="fam c-${f}">${f}</span> : ${e}</span></span></li>`).join('');
 })();
 
 /* ---------- boutons « Correction » ---------- */

@@ -171,11 +171,13 @@
       '<path class="s-i" d="M26 51H33V58" fill="none" stroke-width="2"/>' +
       '<path class="s-i" d="M26 58H68M26 58L6 23.4" fill="none" stroke-width="3.2" stroke-linecap="round"/>' +
       '<circle class="f-s s-i" cx="26" cy="58" r="4.5" stroke-width="2.2"/>'),
-    "6e-ch8-s4": svg( // les angles autour de nous : une horloge à 4 h, l'angle des aiguilles colorié
-      '<circle class="f-b s-i" cx="36" cy="38" r="28" stroke-width="3.2"/>' +
-      '<path class="f-c" d="M36 38L36 20A18 18 0 0 1 51.6 47Z"/>' +
-      '<path class="s-i" d="M36 38V16M36 38L47.5 44.6" fill="none" stroke-width="3.6" stroke-linecap="round"/>' +
-      '<circle class="f-s s-i" cx="36" cy="38" r="3.6" stroke-width="2"/>'),
+    "6e-ch8-s4": svg( // les détectives des angles : un angle droit et un angle aigu collés, et une loupe
+      '<path class="f-c" d="M22 58L52 58A30 30 0 0 0 4.8 33.4Z" opacity=".55"/>' +
+      '<path class="f-b s-i" d="M22 58H30V50H22Z" stroke-width="1.8"/>' +
+      '<path class="s-i" d="M22 58H58M22 58V22M22 58L2 29.4" fill="none" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle class="f-s s-i" cx="22" cy="58" r="3.6" stroke-width="2"/>' +
+      '<circle class="f-b s-i" cx="50" cy="28" r="11" stroke-width="3.2"/>' +
+      '<path class="s-i" d="M58 36L67 45" fill="none" stroke-width="5" stroke-linecap="round"/>'),
     "6e-ch8-s5": svg( // la fabrique de flocons : le flocon déplié, une étoile à 6 branches percée d'une étoile au centre
       '<path class="f-b s-i" d="M36.0 6.0L28.5 23.0L10.0 21.0L21.0 36.0L10.0 51.0L28.5 49.0L36.0 66.0L43.5 49.0L62.0 51.0L51.0 36.0L62.0 21.0L43.5 23.0Z" stroke-width="2.6" stroke-linejoin="round"/>' +
       '<path class="f-c s-i" d="M36.0 27.0L34.0 32.5L28.2 31.5L32.0 36.0L28.2 40.5L34.0 39.5L36.0 45.0L38.0 39.5L43.8 40.5L40.0 36.0L43.8 31.5L38.0 32.5Z" stroke-width="1.8" stroke-linejoin="round"/>'),
