@@ -1625,6 +1625,34 @@ window.SITE = {
             { id: "4e-ch6-entrainement", type: "plus", titre: "Bilan Pythagore", resume: "50 exercices corrigés pour s'entraîner à la maison, du ★ au ★★★ : calculs, rédactions, problèmes de la vie courante et exercices interactifs (balance de Pythagore, géoplan, point qui glisse). Filtres par niveau, type et thème, nouvelles valeurs à chaque 🎲, progression et badges.", ajout: "2026-12-06" }
           ]
         }
+        ,{
+          id: "4e-ch7", num: 7, prive: true, titre: "Expressions littérales",
+          resume: "Écrire avec une lettre, réduire, tester une égalité, développer et factoriser des expressions simples.",
+          seances: [
+            {
+              titre: "Écrire avec une lettre", duree: "50 min",
+              contenu: [
+                "Flash sans calculatrice : (−6) × (−4), −9 + 15, 5x et x² pour une valeur négative, 25 % de 60 et l'hypoténuse d'un triangle 6 – 8.",
+                "Activité 1 : la machine à nombres. Trois presses (+ 3, × 2, − 6) tapent le jeton qui passe sous elles. Avec 4, 10 et −2 on trouve 8, 20 et −4, puis la lettre n passe dans la machine et donne une seule ligne : (n + 3) × 2 − 6. La machine et le nombre de départ se règlent.",
+                "Exercices 1 et 2 : du programme à la ligne avec n (l'ordre des étapes impose des parenthèses), puis la machine de Lina sur 2, 5, 0, −4 et 0,5.",
+                "Activité 2 : le dictionnaire de la lettre. Double, triple, moitié, successeur, prédécesseur et carré de n, avec le × qui se cache et un nombre n qu'on change pour voir tout bouger. Piège classique : 3 + n n'est pas 3n.",
+                "Exercices 3 à 5 : des mots à la lettre, la copie d'Inès (le double du successeur ou le successeur du double), les vignettes de la cour. Un défi ★★★ à la fin de chaque exercice, puis « Pour aller plus loin » : le terrain de Léo."
+              ],
+              ressources: ["4e-ch7-s1"],
+              retenir: [
+                "Une **lettre** représente un nombre quelconque : un programme de calcul s'écrit en **une seule ligne**.",
+                "Entre un nombre et une lettre, le **× se cache** : 2 × n = 2n. Devant une parenthèse aussi : 2(n + 1).",
+                "Le double : 2n. Le triple : 3n. La moitié : n ÷ 2. Le successeur : n + 1. Le prédécesseur : n − 1. Le carré : n².",
+                "**3 + n n'est pas 3n.** L'ordre des étapes compte : on le marque avec des parenthèses."
+              ],
+              exemple: "Le successeur du double de n s'écrit 2n + 1. Pour n = 5, c'est 11, alors que le double du successeur, 2(n + 1), vaut 12.",
+              savoir: "traduire des mots ou un programme de calcul en une expression avec une lettre."
+            }
+          ],
+          ressources: [
+            { id: "4e-ch7-s1", type: "exos", titre: "Séance 1 — Écrire avec une lettre", resume: "Une machine à presses qui tape le nombre qui passe, réglable, puis la lettre n qui décrit tout le programme en une ligne. Le dictionnaire de la lettre (double, triple, successeur, carré), le piège 3 + n et 3n, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" }
+          ]
+        }
       ]
     }
     ,{

@@ -576,6 +576,13 @@
       '<path class="s-i" d="M33 35L38 40L43 35" fill="none" stroke-width="2.6"/>' +
       '<circle class="f-c s-i" cx="62" cy="18" r="9" stroke-width="2.6"/>' +
       '<path class="s-i" d="M58 18l3 3l5 -6" fill="none" stroke-width="2.6" stroke-linecap="round"/>'),
+    "4e-ch7-s1": svg( // la machine à nombres : un tampon écrase le jeton « n » posé sur le tapis
+      '<rect class="f-c s-i" x="18" y="4" width="36" height="22" rx="6" stroke-width="3"/>' +
+      '<path class="s-i" d="M36 26V40" fill="none" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect class="f-s s-i" x="22" y="38" width="28" height="9" rx="3" stroke-width="2.8"/>' +
+      '<rect class="f-b s-i" x="16" y="49" width="40" height="13" rx="6.5" stroke-width="2.8"/>' +
+      '<text class="tx f-i" x="36" y="56" text-anchor="middle" dominant-baseline="central" font-size="12" font-style="italic">n</text>' +
+      '<path class="s-i" d="M6 66H66" fill="none" stroke-width="3.4" stroke-linecap="round"/>'),
     "4e-ch6-entrainement": svg( // l'entraînement : une fiche avec un triangle à tester et trois étoiles de niveau
       '<rect class="f-b s-i" x="10" y="5" width="52" height="62" rx="6" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M20 42V16L48 42Z" stroke-width="2.6" stroke-linejoin="round"/>' +
@@ -600,6 +607,15 @@
     '<path class="s-c" d="M10 50H20V60" fill="none" stroke-width="3.5"/>' +
     '<circle class="f-s s-i" cx="52" cy="22" r="14" stroke-width="3"/>' +
     '<path class="s-i" d="M45 22L50.5 27.5L60 17" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+  );
+
+  // ----- 4e ch.7 : expressions littérales — une tuile « n » qui devient « 2n » sous une flèche
+  const lettreN = svg(
+    '<rect class="f-c s-i" x="5" y="20" width="26" height="32" rx="6" stroke-width="3"/>' +
+    '<text class="tx f-i" x="18" y="36" text-anchor="middle" dominant-baseline="central" font-size="22" font-style="italic">n</text>' +
+    '<path class="s-i" d="M34 36H42" fill="none" stroke-width="3" stroke-linecap="round"/><path class="f-s s-i" d="M40 30L48 36L40 42Z" stroke-width="2" stroke-linejoin="round"/>' +
+    '<rect class="f-b s-i" x="46" y="20" width="22" height="32" rx="6" stroke-width="3"/>' +
+    '<text class="tx f-b" x="57" y="36" text-anchor="middle" dominant-baseline="central" font-size="15" font-style="italic">2n</text>'
   );
 
   // ----- 6e ch.8 : vocabulaire des angles — un angle colorié, son petit arc et son sommet
@@ -636,7 +652,8 @@
     "4e-ch3": divisibilite,
     "4e-ch4": pythagore,
     "4e-ch5": relatifsMul,
-    "4e-ch6": reciproque
+    "4e-ch6": reciproque,
+    "4e-ch7": lettreN
   };
   Object.assign(window.ILLU, SEANCES);
 })();
