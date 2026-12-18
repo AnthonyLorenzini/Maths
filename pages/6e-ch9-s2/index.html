@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 2 — Panique au CDI !</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.9 séance 1 : comparer deux décimaux ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.case .let{font:800 1.4rem var(--f-title);color:var(--amber-ink)}
+.qui{display:flex;align-items:center;gap:10px}
+.av{width:56px;height:56px;flex:none}
+.case .dit{margin:0;font-size:1.05rem;line-height:1.4}
+.case .rep{margin:0;font-size:.98rem;line-height:1.35}
+.case .rep .q{font:700 1rem var(--f-text);color:var(--amber-ink)}
+.ex.show .case.oui{border-color:var(--ok)}
+.ex.show .case.non{border-color:var(--ko)}
+.ex.show .case.non .s{color:var(--ko)}
+.indice{margin:0;max-width:75ch;font-size:.95rem;color:var(--muted)}
+.carte{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:3.1em;background:var(--amber);color:var(--on-amber);border:3px solid var(--ink);border-radius:8px;font:800 1.6rem var(--f-num)}
+.cartes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nino{margin:0;padding:10px 14px;background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;max-width:75ch}
+.rangs td.g,.rangs th.g{background:var(--fill)}
+.rangs td.vide{color:var(--muted);font-style:italic}
+.rangs td.nom{text-align:left;font-weight:700;white-space:nowrap}
+.liste li{margin:0}
+.plus{margin:6px 0 0;max-width:75ch;font-size:1rem}
+.plus .rapide{margin-left:0;margin-right:.5em;font-size:.9rem}
+.liste .sol{margin-top:2px}
+</style>
+<style>
+/* ---- 6e ch.9 séance 2 : ordonner et intercaler ---- */
+.chaine{display:block;font:700 clamp(1.05rem,3.6vw,1.35rem)/1.5 var(--f-num);margin:0}
+.rayon{font:600 .95rem var(--f-text);color:var(--muted)}.rayon b{color:var(--ink)}
+.prix{display:flex;flex-wrap:wrap;gap:10px}
+.etiq{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:2px solid var(--ink);border-radius:8px 20px 20px 8px;padding:6px 14px 6px 10px;font:700 1.2rem var(--f-num)}
+.etiq::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.devi li{font-size:1.05rem}
+#l3.big li{font-size:1.25rem}
+#l3b .fr,#l3 .fr{font-size:1.1em}
+[data-shelf]{width:100%;display:flex;justify-content:center}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Panique <span>au CDI !</span></h1>
+    <p class="sub">Chapitre 9, séance 2 · Ranger et intercaler des nombres décimaux</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ : L'ÉTAGÈRE DU CDI ================= -->
+  <section class="ex" id="act1">
+    <div class="ex-h"><h2>Activité <small>bibliothécaire d'un jour</small></h2></div>
+    <p class="consigne">Observe, réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="regle" hidden>
+    <div class="ex-h"><h2>Ranger et intercaler <small>des nombres décimaux</small></h2></div>
+    <div class="regle">
+      <p>① Ranger dans l'<b><span class="gl" data-t="ordre-croissant">ordre croissant</span></b>, c'est ranger <b>du plus petit au plus grand</b>, avec le signe &lt; : 4,054 &lt; 4,405 &lt; 4,45.<br>Dans l'<b><span class="gl" data-t="ordre-decroissant">ordre décroissant</span></b>, c'est <b>du plus grand au plus petit</b>, avec le signe &gt;.</p>
+      <p>② Pour ranger beaucoup de nombres, je fais d'abord des tas selon la <b><span class="gl" data-t="partie-entiere">partie entière</span></b>, puis j'écris les nombres d'un même tas avec <b>autant de chiffres après la virgule</b> et je les compare.</p>
+      <p>③ <b><span class="gl" data-t="intercaler">Intercaler</span></b> un nombre, c'est trouver un nombre <b>entre</b> deux autres. <b>Astuce :</b> j'ajoute un <span class="gl" data-t="zero-inutile">zéro inutile</span> : 4,5 = 4,500 et 4,51 = 4,510, donc 4,505 est entre les deux.</p>
+      <p>④ Entre deux nombres décimaux différents, je peux <b>toujours</b> en intercaler un autre.</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 1 ================= -->
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>remets les livres en rayon</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Dans ton cahier, écris la lettre de chaque rayon, puis ses nombres rangés dans l'ordre demandé.</p>
+    <ol class="qs liste" type="a" id="l1"></ol>
+    <ol class="qs liste" type="a" start="5" id="l1b"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 2 ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>les étiquettes tombées</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les livres sont rangés dans l'ordre croissant, mais des étiquettes sont tombées. Dans ton cahier, écris la lettre de chaque livre puis <b>une cote possible</b>.</p>
+    <div class="fig"><span class="cap">Rayon 1</span><div data-shelf="1"></div></div>
+    <ol class="qs liste" id="l2" style="list-style:none;padding-left:0"></ol>
+    <p class="consigne">Sur le rayon 2, les livres E, F et G ont trois cotes différentes.</p>
+    <div class="fig"><span class="cap">Rayon 2</span><div data-shelf="2"></div></div>
+    <ol class="qs liste" id="l2b" style="list-style:none;padding-left:0"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 3 ================= -->
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>le rayon du club de maths</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Au rayon du club de maths, les cotes sont écrites avec des quotients. Dans ton cahier, pose les divisions pour écrire chaque quotient en écriture décimale, puis range chaque liste dans l'<b>ordre croissant</b>.</p>
+    <ol class="qs liste big" type="a" id="l3"></ol>
+    <ol class="qs liste devi" type="a" start="4" id="l3b"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 4 ================= -->
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>la foire aux livres</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">À la foire aux livres du collège, voici les prix des livres. Dans ton cahier, écris la lettre de chaque question puis ta réponse.</p>
+    <div class="prix" aria-label="les prix : 6,5 euros, 6,05 euros, 5,99 euros, 6,45 euros, 7 euros, 6,4 euros"><span class="etiq">6,5 €</span><span class="etiq">6,05 €</span><span class="etiq">5,99 €</span><span class="etiq">6,45 €</span><span class="etiq">7 €</span><span class="etiq">6,4 €</span></div>
+    <ol class="qs liste devi" type="a" id="l4"></ol>
+    <ol class="qs liste devi" type="a" start="4" id="l4b"></ol>
+  </section>
+
+  <!-- ================= DÉFI ================= -->
+  <section class="ex" id="defi">
+    <div class="ex-h"><h2>Défi <small>le livre juste après</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">La documentaliste cherche le livre dont la cote vient <b>juste après 4,5</b>.</p>
+    <p class="consigne">① Quel est le plus petit nombre <b>avec deux chiffres après la virgule</b> qui est plus grand que 4,5 ?<br>② Et avec <b>trois chiffres</b> après la virgule ?<br><span class="rapide" style="margin-left:0">★ encore plus dur</span> ③ Existe-t-il un <b>plus petit nombre décimal</b> plus grand que 4,5 ? Explique.</p>
+    <p class="s sol" style="margin:0;max-width:75ch">① <b>4,51</b>. 4,5 = 4,50, et le nombre suivant avec deux chiffres après la virgule est 4,51. ② <b>4,501</b>. 4,5 = 4,500, et le suivant avec trois chiffres est 4,501 (plus petit que 4,51). ③ <b>Non.</b> Quel que soit le nombre proposé, plus grand que 4,5, on peut toujours en intercaler un autre entre 4,5 et lui : il est encore plus près de 4,5. Par exemple, après 4,501 on trouve 4,5001, puis 4,50001… On ne s'arrête jamais.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}">${t}</text>`;
+
+/* ---------- personnages ---------- */
+const rad=d=>d*Math.PI/180,r1=v=>Math.round(v*10)/10,lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=cl(t);return t*t*(3-2*t);};
+const pt=(o,len,ang)=>[o[0]+len*Math.sin(rad(ang)),o[1]+len*Math.cos(rad(ang))];
+const mix=(A,B,t)=>{const o={};for(const k in A)o[k]=lerp(A[k],B[k],t);return o;};
+const OUT='#2b2b4a';
+const QUI={
+  ines:{nom:'Inès',v:4.5,c:'#c2278a',cs:'#ffffff',sk:'#e9b78e',hair:'#4a2c1a',type:'queue'},
+  tom:{nom:'Tom',v:4.15,c:'#1f56d6',cs:'#1b2a5e',sk:'#a56f4a',hair:'#1c1410',type:'boucles'},
+  nino:{nom:'Nino',c:'#12935b',cs:'#1b2a5e',sk:'#f0c9a0',hair:'#6b4423',type:'lunettes'},
+  lea:{nom:'Léa',c:'#e0731b',cs:'#1b2a5e',sk:'#f4d2ae',hair:'#b5651d',type:'queue'},
+  ina:{nom:'Ina',c:'#0a8a9a',cs:'#1b2a5e',sk:'#d9a47a',hair:'#2a1a12',type:'boucles'},
+  yanis:{nom:'Yanis',c:'#d6a000',cs:'#1b2a5e',sk:'#e2b08a',hair:'#3b2416',type:'lunettes'},
+  mina:{nom:'Mina',c:'#7a3fc2',cs:'#1b2a5e',sk:'#c98e63',hair:'#14110f',type:'queue'}
+};
+/* la tête : hc = centre, a = personnage, ex = expression (0 normal, 1 grand sourire), sw = balancement de la queue */
+function tete(hc,a,ex=0,sw=20){
+  const [x,y]=hc;let s='';
+  if(a.type==='queue'){
+    s+=`<g transform="rotate(${r1(sw)} ${r1(x-9)} ${r1(y-4)})"><ellipse cx="${r1(x-17)}" cy="${r1(y-1)}" rx="9" ry="5" fill="${a.hair}" stroke="${OUT}" stroke-width="1.6"/></g><circle cx="${r1(x-10)}" cy="${r1(y-4)}" r="2.6" fill="#ffd23a" stroke="${OUT}" stroke-width="1"/>`;
+  }
+  if(a.type==='boucles'){
+    for(let i=0;i<7;i++){const an=rad(95+i*24);s+=`<circle cx="${r1(x+11*Math.cos(an)-1)}" cy="${r1(y-11*Math.sin(an)-1)}" r="5.4" fill="${a.hair}" stroke="${OUT}" stroke-width="1.2"/>`;}
+  }
+  s+=`<circle cx="${r1(x-1.5)}" cy="${r1(y-2)}" r="13" fill="${a.hair}" stroke="${OUT}" stroke-width="1.8"/>`;
+  s+=`<circle cx="${r1(x+1)}" cy="${r1(y+1)}" r="11.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.8"/>`;
+  s+=`<path d="M${r1(x-9)} ${r1(y-3)}q9 -11 20 -3q-2 -8 -10 -8q-9 0 -10 11z" fill="${a.hair}"/>`;
+  s+=`<circle cx="${r1(x-4)}" cy="${r1(y+2)}" r="2.6" fill="${a.sk}" stroke="${OUT}" stroke-width="1.2"/>`;
+  s+=`<circle cx="${r1(x+6)}" cy="${r1(y+1)}" r="2" fill="#1b1b2f"/><circle cx="${r1(x+6.7)}" cy="${r1(y+0.3)}" r=".7" fill="#fff"/>`;
+  s+=`<line x1="${r1(x+3)}" y1="${r1(y-3.5)}" x2="${r1(x+9)}" y2="${r1(y-4.2)}" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
+  s+=`<circle cx="${r1(x+2.5)}" cy="${r1(y+6)}" r="2.2" fill="#ff8aa0" opacity=".45"/>`;
+  s+=ex?`<path d="M${r1(x+2.5)} ${r1(y+5.5)}q3.6 6 7.6 0z" fill="#7a1b2a" stroke="${OUT}" stroke-width="1"/>`:`<path d="M${r1(x+3)} ${r1(y+6)}q3 3 6 0" fill="none" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
+  if(a.type==='lunettes')s+=`<circle cx="${r1(x+6)}" cy="${r1(y+1)}" r="4.6" fill="rgba(200,230,255,.35)" stroke="${OUT}" stroke-width="1.5"/><line x1="${r1(x+1.4)}" y1="${r1(y+0.5)}" x2="${r1(x-6)}" y2="${r1(y)}" stroke="${OUT}" stroke-width="1.4"/>`;
+  return s;
+}
+/* poses : angles en degrés depuis la verticale vers le bas, positif = vers l'avant */
+const KJ=[[0,{lean:14,tF:68,bF:-85,tB:-22,bB:-12,aF:105,eF:25,aB:-60,eB:30}],
+ [.22,{lean:8,tF:52,bF:-60,tB:5,bB:-45,aF:150,eF:10,aB:125,eB:10}],
+ [.55,{lean:2,tF:58,bF:-30,tB:48,bB:-28,aF:172,eF:5,aB:165,eB:5}],
+ [.85,{lean:30,tF:78,bF:-4,tB:74,bB:-8,aF:65,eF:12,aB:55,eB:12}],
+ [1,{lean:34,tF:82,bF:0,tB:78,bB:-4,aF:50,eF:10,aB:40,eB:10}]];
+function poseJump(j){for(let i=1;i<KJ.length;i++)if(j<=KJ[i][0])return mix(KJ[i-1][1],KJ[i][1],(j-KJ[i-1][0])/(KJ[i][0]-KJ[i-1][0]));return KJ[KJ.length-1][1];}
+function poseRun(ph){const L=th=>({t:44*Math.sin(th),b:-(8+74*Math.max(0,Math.cos(th)))}),A=th=>-50*Math.sin(th);
+  const f=L(ph),b=L(ph+Math.PI);return {lean:12,tF:f.t,bF:f.b,tB:b.t,bB:b.b,aF:A(ph+Math.PI),eF:75,aB:A(ph),eB:75};}
+const poseIdle=c=>({lean:2,tF:5+2*Math.sin(c*2),bF:0,tB:-5,bB:0,aF:8+3*Math.sin(c*2),eF:14,aB:-6,eB:10});
+const poseWin=c=>({lean:-3,tF:8,bF:0,tB:-8,bB:0,aF:166+7*Math.sin(c*10),eF:8,aB:-166-7*Math.sin(c*10),eB:8});
+const poseCrouch={lean:24,tF:52,bF:-78,tB:44,bB:-78,aF:62,eF:30,aB:42,eB:30};
+const poseMontre=c=>({lean:0,tF:5,bF:0,tB:-5,bB:0,aF:112+5*Math.sin(c*3),eF:8,aB:-8,eB:12});
+function limb(pts,w,col){const p=pts.map(q=>r1(q[0])+','+r1(q[1])).join(' ');return `<polyline points="${p}" fill="none" stroke="${OUT}" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function bonhomme(a,p,o={}){
+  const kF=pt([0,0],22,p.tF),fF=pt(kF,22,p.tF+p.bF),kB=pt([0,0],22,p.tB),fB=pt(kB,22,p.tB+p.bB);
+  const down=Math.max(fF[1],fB[1]),H=[0,-down],T=q=>[q[0]+H[0],q[1]+H[1]];
+  const sh=[H[0]+30*Math.sin(rad(p.lean)),H[1]-30*Math.cos(rad(p.lean))];
+  const hc=[sh[0]+16*Math.sin(rad(p.lean*.7)),sh[1]-17*Math.cos(rad(p.lean*.7))];
+  const eF=pt(sh,15,p.aF),hF=pt(eF,15,p.aF+p.eF),eB=pt(sh,15,p.aB),hB=pt(eB,15,p.aB+p.eB);
+  const shoe=f=>`<path d="M${r1(f[0]-3)} ${r1(f[1]-4)}l11 0q3.5 0 3.5 3.6l0 1.4l-15 0z" fill="#fff" stroke="${OUT}" stroke-width="1.8" stroke-linejoin="round"/><line x1="${r1(f[0]-3)}" y1="${r1(f[1]+1)}" x2="${r1(f[0]+12)}" y2="${r1(f[1]+1)}" stroke="${a.c}" stroke-width="1.6"/>`;
+  let s='';
+  const legB=limb([H,T(kB),T(fB)],8,a.sk),legF=limb([H,T(kF),T(fF)],8,a.sk);
+  s+=legB+shoe(T(fB))+limb([H,pt(H,12,p.tB)],10.5,a.cs);
+  s+=limb([sh,eB,hB],6,a.sk)+`<circle cx="${r1(hB[0])}" cy="${r1(hB[1])}" r="3.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.6"/>`;
+  s+=limb([H,sh],17,a.c)+`<line x1="${r1(H[0]+(sh[0]-H[0])*.55-6)}" y1="${r1(H[1]+(sh[1]-H[1])*.55)}" x2="${r1(H[0]+(sh[0]-H[0])*.55+6)}" y2="${r1(H[1]+(sh[1]-H[1])*.55)}" stroke="#fff" stroke-width="3" opacity=".85"/>`;
+  s+=legF+shoe(T(fF))+limb([H,pt(H,12,p.tF)],10.5,a.cs);
+  s+=tete(hc,a,o.ex||0,o.sw==null?20:o.sw);
+  s+=limb([sh,eF,hF],6,a.sk)+`<circle cx="${r1(hF[0])}" cy="${r1(hF[1])}" r="3.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.6"/>`;
+  return s;
+}
+const placer=(x,y,sc,g,op)=>`<g transform="translate(${r1(x)} ${r1(y)}) scale(${sc})"${op!=null&&op<1?` opacity="${r1(op)}"`:''}>${g}</g>`;
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Pixel, le chat du CDI ---------- */
+const CAT={c:'#f39a3b',d:'#c8661a',w:'#fff3e2'};
+/* chat posé au sol en (0,0) ; pose 'assis', 'saut' (étiré) ou 'fier' ; q = balancement de la queue */
+function chat(pose,q=0){
+  let s='';const S=`stroke="${OUT}" stroke-width="2" stroke-linejoin="round"`;
+  const yeux=(x,y,ferme)=>ferme?`<path d="M${x-7} ${y}q3 -3 6 0M${x+3} ${y}q3 -3 6 0" fill="none" stroke="${OUT}" stroke-width="1.8" stroke-linecap="round"/>`
+    :`<ellipse cx="${x-4}" cy="${y}" rx="2.6" ry="3.4" fill="#203a1e"/><ellipse cx="${x+6}" cy="${y}" rx="2.6" ry="3.4" fill="#203a1e"/><circle cx="${x-3.2}" cy="${y-1.3}" r="1" fill="#fff"/><circle cx="${x+6.8}" cy="${y-1.3}" r="1" fill="#fff"/>`;
+  const tete=(x,y,ferme)=>`<path d="M${x-14} ${y-6}l-1 -15l11 8zM${x+14} ${y-6}l3 -15l-12 7z" fill="${CAT.c}" ${S}/><path d="M${x-12} ${y-9}l-.5 -8l6 4.5zM${x+12} ${y-9}l1.5 -8l-6.5 4z" fill="#ffb3a8"/>`
+    +`<ellipse cx="${x}" cy="${y}" rx="17" ry="14.5" fill="${CAT.c}" ${S}/><path d="M${x-4} ${y-14}l2 6M${x+1} ${y-14.5}l0 6.5M${x+6} ${y-14}l-2 6" stroke="${CAT.d}" stroke-width="2.4" stroke-linecap="round"/>`
+    +`<ellipse cx="${x+1}" cy="${y+6}" rx="8" ry="5.5" fill="${CAT.w}"/>`+yeux(x,y-1,ferme)
+    +`<path d="M${x-.5} ${y+3.5}l3 0l-1.5 2z" fill="#e2687a"/><path d="M${x+1} ${y+5.5}q-2 3 -4 1.5M${x+1} ${y+5.5}q2 3 4 1.5" fill="none" stroke="${OUT}" stroke-width="1.3" stroke-linecap="round"/>`
+    +`<path d="M${x-8} ${y+4}l-12 -2M${x-8} ${y+6}l-12 2M${x+10} ${y+4}l12 -2M${x+10} ${y+6}l12 2" stroke="${OUT}" stroke-width=".9" opacity=".7"/>`;
+  if(pose==='saut'){
+    s+=`<path d="M-26 -30q-22 -6 -30 -22" fill="none" stroke="${OUT}" stroke-width="9" stroke-linecap="round"/><path d="M-26 -30q-22 -6 -30 -22" fill="none" stroke="${CAT.c}" stroke-width="5.5" stroke-linecap="round"/>`;
+    s+=`<path d="M-20 -24l-16 14M-14 -22l-10 16" stroke="${OUT}" stroke-width="8" stroke-linecap="round"/><path d="M-20 -24l-16 14M-14 -22l-10 16" stroke="${CAT.c}" stroke-width="4.6" stroke-linecap="round"/>`;
+    s+=`<path d="M16 -36l20 -10M20 -32l20 -4" stroke="${OUT}" stroke-width="8" stroke-linecap="round"/><path d="M16 -36l20 -10M20 -32l20 -4" stroke="${CAT.c}" stroke-width="4.6" stroke-linecap="round"/>`;
+    s+=`<ellipse cx="0" cy="-30" rx="30" ry="13" transform="rotate(-14 0 -30)" fill="${CAT.c}" ${S}/><path d="M-8 -41l3 7M0 -43l2 8M8 -44l1 8" stroke="${CAT.d}" stroke-width="2.6" stroke-linecap="round"/>`;
+    s+=tete(32,-50,false);return s;}
+  const tq=r1(q*14);
+  s+=`<path d="M14 -6q30 -4 26 -30q-2 -12 ${r1(4+tq*.4)} -18" fill="none" stroke="${OUT}" stroke-width="9.5" stroke-linecap="round"/><path d="M14 -6q30 -4 26 -30q-2 -12 ${r1(4+tq*.4)} -18" fill="none" stroke="${CAT.c}" stroke-width="6" stroke-linecap="round"/>`;
+  s+=`<path d="M-17 0q-4 -34 17 -38q21 4 17 38z" fill="${CAT.c}" ${S}/><path d="M-6 -2q-2 -22 6 -26q8 4 6 26z" fill="${CAT.w}"/><path d="M-15 -20l6 2M-16 -12l6 1M15 -20l-6 2M16 -12l-6 1" stroke="${CAT.d}" stroke-width="2.4" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="-8" cy="-1" rx="6.5" ry="4" fill="${CAT.w}" ${S}/><ellipse cx="8" cy="-1" rx="6.5" ry="4" fill="${CAT.w}" ${S}/>`;
+  s+=tete(0,-46,pose==='fier');
+  return s;
+}
+
+/* ---------- les livres ---------- */
+const LIV=[{v:'4,054',c:'#e8453c',h:92},{v:'4,405',c:'#1f56d6',h:86},{v:'4,45',c:'#12935b',h:98},{v:'4,5',c:'#d6a000',h:84},{v:'4,51',c:'#c2278a',h:94},{v:'5',c:'#7a3fc2',h:88},{v:'4,502',c:'#ff8a2b',h:90},{v:'4,505',c:'#08766f',h:96},{v:'4,508',c:'#5a8f29',h:87}];
+const BW=46;
+/* un livre debout, (x,y) = milieu du bas, r = rotation, lab = texte de l'étiquette, tag = petite étiquette jaune au-dessus */
+function livre(b,x,y,r=0,lab=b.v,tag=''){
+  const h=b.h,w=BW;let s=`<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(r)})">`;
+  s+=`<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="4" fill="${b.c}" stroke="${OUT}" stroke-width="2.2"/>`;
+  s+=`<rect x="${-w/2+3}" y="${-h+8}" width="${w-6}" height="4" fill="#fff" opacity=".55"/><rect x="${-w/2+3}" y="-14" width="${w-6}" height="4" fill="#fff" opacity=".55"/>`;
+  s+=`<rect x="${-w/2+3}" y="${-h+20}" width="${w-6}" height="26" rx="3" fill="#fff" stroke="${OUT}" stroke-width="1.4"/>`;
+  s+=T(0,-h+38.5,lab,{s:lab.length>4?12:14.5,w:700,f:'Space Mono,monospace',c:lab==='?'?'#9c1c2a':'#1b2a5e'});
+  if(tag)s+=`<rect x="-24" y="${-h-30}" width="48" height="22" rx="6" fill="#ffe45e" stroke="${OUT}" stroke-width="1.6"/>`+T(0,-h-14,tag,{s:13.5,w:700,f:'Space Mono,monospace'});
+  return s+'</g>';
+}
+/* ---------- le CDI ---------- */
+const PL=200,SOL=336,TOP=88,slot=i=>164+i*47.5;
+const DECOR=(()=>{let s=`<rect width="700" height="345" fill="#fff6e4"/><rect y="300" width="700" height="45" fill="#d8b88a"/><path d="M0 300H700" stroke="#b8935e" stroke-width="3"/>`;
+  for(let x=0;x<700;x+=70)s+=`<path d="M${x} 300l-14 45" stroke="#c9a674" stroke-width="2"/>`;
+  s+=`<rect x="18" y="26" width="104" height="80" rx="6" fill="#bfe6ff" stroke="${OUT}" stroke-width="3"/><path d="M70 26V106M18 66H122" stroke="${OUT}" stroke-width="3"/><ellipse cx="48" cy="48" rx="16" ry="6" fill="#fff"/>`;
+  s+=`<rect x="590" y="24" width="96" height="34" rx="6" fill="#1b2a5e"/>`+T(638,47,'CDI',{s:20,w:800,c:'#ffd84a',f:'Big Shoulders Display,Arial Narrow,Impact,sans-serif'});
+  s+=`<rect x="608" y="64" width="60" height="22" rx="5" fill="#fff" stroke="${OUT}" stroke-width="1.6"/>`+T(638,80,'chut !',{s:12,w:700,c:'#9c1c2a'});
+  s+=`<path d="M36 300q-6 -40 10 -60q16 20 10 60z" fill="#5aa35a" stroke="${OUT}" stroke-width="2"/><rect x="28" y="290" width="36" height="26" rx="4" fill="#d9775a" stroke="${OUT}" stroke-width="2"/>`;
+  return s;})();
+const ETAG=(()=>{let s=`<rect x="130" y="${TOP}" width="450" height="${SOL-TOP-24}" fill="#b47b45" stroke="${OUT}" stroke-width="3"/><rect x="140" y="${TOP+12}" width="430" height="${PL-TOP-12}" fill="#7a4e2a"/><rect x="140" y="${PL+12}" width="430" height="${SOL-PL-48}" fill="#7a4e2a"/>`;
+  s+=`<rect x="122" y="${TOP-10}" width="466" height="12" rx="3" fill="#c88c52" stroke="${OUT}" stroke-width="2.5"/><rect x="134" y="${PL}" width="442" height="12" fill="#c88c52" stroke="${OUT}" stroke-width="2.5"/>`;
+  const dc=['#5f7fb8','#9a6fb3','#6aa58a','#c99a4a','#b8656a','#7e8fa6'];
+  for(let i=0;i<15;i++){const h=40+((i*37)%22),x=150+i*27;s+=`<rect x="${x}" y="${SOL-36-h}" width="22" height="${h}" rx="2" fill="${dc[i%6]}" stroke="${OUT}" stroke-width="1.5" opacity=".9"/>`;}
+  return s;})();
+const POSE={
+  rayon:LIV.slice(0,6).map((b,i)=>({x:slot(i),y:PL,r:0})),
+  sol:(()=>{const o=[2,5,0,3,1,4],xs=[86,190,300,410,520,628],rs=[-7,5,-4,8,-6,4],p=[];o.forEach((k,j)=>p[k]={x:xs[j],y:SOL,r:rs[j]});return p;})(),
+  tas:(()=>{const p=[];[[2,84],[0,138],[3,192],[1,246],[4,300]].forEach(([k,x])=>p[k]={x,y:SOL,r:0});p[5]={x:540,y:SOL,r:0};return p;})(),
+  fin:[0,1,2,3,7,8,4,5,6].map(s=>({x:slot(s),y:PL,r:0}))
+};
+const NEUF=[470,520,570].map(x=>({x,y:SOL,r:0,lab:'?'}));
+const bulle=(x,y,w,h,qx,l1,l2,c)=>`<g><path d="M${x} ${y}h${w}a10 10 0 0 1 10 10v${h}a10 10 0 0 1-10 10h${-(w-qx-18)}l-8 16l-10-16h${-(qx)}a10 10 0 0 1-10-10v${-h}a10 10 0 0 1 10-10z" fill="#fff" stroke="${OUT}" stroke-width="2.5"/>${T(x+w/2,y+26,l1,{s:17,w:700,c:c||'#9c1c2a'})}${l2?T(x+w/2,y+48,l2,{s:16,w:600}):''}</g>`;
+/* st : livres [{x,y,r,lab,tag}], chat {x,y,pose}, secousse, lea, miaou */
+function cdi(st,c){
+  const sh=st.shake?Math.sin(c*60)*st.shake:0;
+  let s=DECOR+`<g transform="translate(${r1(sh)} 0)">${ETAG}</g>`;
+  if(st.tas)s+=`<path d="M64 ${SOL+3}h218" stroke="${OUT}" stroke-width="0"/>`;
+  const bs=st.books.map((p,k)=>p?livre(LIV[k],p.x+(p.y===PL?sh:0),p.y,p.r,p.lab||LIV[k].v,p.tag||''):'');
+  s+=bs.join('');
+  if(st.tas){s+=`<rect x="56" y="${SOL-168}" width="272" height="24" rx="6" fill="#fff" stroke="${OUT}" stroke-width="1.6"/>`+T(192,SOL-151,'partie entière : 4',{s:14,w:700,c:'#17703f'});
+    s+=`<rect x="484" y="${SOL-168}" width="112" height="24" rx="6" fill="#fff" stroke="${OUT}" stroke-width="1.6"/>`+T(540,SOL-151,'partie entière : 5',{s:12,w:700,c:'#17703f'});}
+  if(st.chat){const k=st.chat;s+=placer(k.x,k.y,k.sc||1,chat(k.pose,Math.sin(c*2.2)));}
+  if(st.miaou)s+=`<g><rect x="248" y="22" width="92" height="34" rx="12" fill="#fff" stroke="${OUT}" stroke-width="2.2"/><path d="M252 44l-18 14l26 -6z" fill="#fff" stroke="${OUT}" stroke-width="2.2" stroke-linejoin="round"/><rect x="253" y="40" width="12" height="12" fill="#fff"/>${T(294,45,'Miaou !',{s:16,w:700,c:'#c8661a'})}</g>`;
+  if(st.lea){s+=`<g transform="translate(668 ${SOL}) scale(-1.15 1.15)">${bonhomme(QUI.lea,poseMontre(c),{ex:0})}</g>`;
+    s+=bulle(318,14,346,48,250,'Impossible ! Entre 4,5 et 4,51,','il n\'y a aucun nombre.');}
+  return `<svg viewBox="0 0 700 345" role="img" aria-label="Le CDI : une étagère, des livres avec leur cote, et Pixel le chat">${s}</svg>`;
+}
+/* ---------- les animations ---------- */
+const CHAT_SOL={x:60,y:SOL,pose:'assis'},CHAT_HAUT={x:232,y:TOP-4,pose:'fier'};
+const arc=(a,b,t,lift)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)-lift*4*t*(1-t),r:lerp(a.r,b.r,t)});
+const ANIM={
+  chute:{T:4.6,f:t=>{
+    let cat;
+    if(t<.5)cat={...CHAT_SOL,pose:'assis'};
+    else if(t<1.5){const u=ease((t-.5)/1),p=arc({x:60,y:SOL,r:0},{x:232,y:TOP-4,r:0},u,120);cat={x:p.x,y:p.y,pose:u<.92?'saut':'assis'};}
+    else cat={...CHAT_HAUT,pose:t>3.6?'fier':'assis'};
+    const shake=t>1.5&&t<2.2?3*(1-(t-1.5)/.7):0;
+    const books=POSE.rayon.map((a,k)=>{const b=POSE.sol[k],t0=1.8+k*.28,u=cl((t-t0)/.85);
+      if(u<=0)return a;const y=lerp(a.y,b.y,u*u),x=lerp(a.x,b.x,u),r=b.r*u+(k%2?-1:1)*70*Math.sin(Math.PI*u);return {x,y,r};});
+    return {books,chat:cat,shake,miaou:t>3.6};}},
+  tri:{T:1.9,f:t=>({books:POSE.sol.map((a,k)=>arc(a,POSE.tas[k],ease((t-k*.12)/1.2),40)),chat:CHAT_HAUT,tas:t>1.6})},
+  range:{T:3.2,f:t=>({books:POSE.tas.map((a,k)=>arc(a,POSE.rayon[k],ease((t-k*.35)/1.1),70)),chat:CHAT_HAUT})},
+  intercale:{T:3.4,f:t=>{const u=ease(t/.7);
+    const books=POSE.rayon.map((a,k)=>k<4?a:{x:lerp(a.x,POSE.fin[k].x,u),y:PL,r:0});
+    [6,7,8].forEach((k,j)=>{const v=ease((t-.8-j*.45)/1.1),p=arc(NEUF[j],POSE.fin[k],v,90);books[k]={...p,lab:v>.55?LIV[k].v:'?'};});
+    return {books,chat:CHAT_HAUT};}}
+};
+/* ---------- le zoom entre 4,5 et 4,51 ---------- */
+function regle(deux){
+  const X0=45,W=610,H=deux?344:190;let s=`<rect width="700" height="${H}" fill="#fbfdff"/>`;
+  s+=T(76,30,'🔍 Zoom entre 4,5 et 4,51',{a:'start',s:20,w:700,c:'#9c1c2a'});
+  const axe=(y,lab,hi,fs)=>{let r=`<rect x="${X0-12}" y="${y}" width="${W+24}" height="34" rx="5" fill="#ffe45e" stroke="${OUT}" stroke-width="2"/>`;
+    for(let i=0;i<=10;i++){const x=r1(X0+i*W/10),bord=i===0||i===10;
+      r+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+(bord?34:22)}" stroke="${OUT}" stroke-width="${bord?3:2}"/>`;
+      r+=T(x,y+56,lab(i),{s:bord?fs+2:fs,w:700,f:'Space Mono,monospace',c:bord?'#1b2a5e':i===hi?'#c8661a':'#17703f'});}
+    return r;};
+  s+=axe(84,i=>i===10?'4,510':'4,50'+i,deux?5:-1,13);
+  [[LIV[3],X0],[LIV[4],X0+W]].forEach(([b,x])=>{s+=`<g transform="translate(${x} 78) scale(.5)">${livre(b,0,0,0)}</g>`;});
+  if(!deux)return `<svg viewBox="0 0 700 ${H}" role="img" aria-label="Règle graduée de 4,500 à 4,510, de millième en millième">${s}<text x="350" y="174" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="700" font-size="15" fill="#17703f">4,5 = 4,500 et 4,51 = 4,510 : entre les deux, des millièmes !</text></svg>`;
+  const a=X0+5*W/10,b=X0+6*W/10;
+  s+=`<path d="M${a} 118L${X0-12} 236H${X0+W+12}L${b} 118z" fill="#08766f" opacity=".1"/><path d="M${a} 118L${X0-12} 236M${b} 118L${X0+W+12} 236" stroke="#08766f" stroke-width="2" stroke-dasharray="6 5"/>`;
+  s+=`<g transform="translate(${(a+b)/2} 78) scale(.5)">${livre(LIV[7],0,0,0)}</g>`;
+  s+=axe(236,i=>i===0?'4,5050':i===10?'4,5060':'4,505'+i,-1,11);
+  s+=T(350,330,'On peut zoomer encore et encore : on trouve toujours un nombre entre les deux !',{s:15,w:700,c:'#17703f'});
+  return `<svg viewBox="0 0 700 ${H}" role="img" aria-label="Deux zooms : de 4,500 à 4,510 en millièmes, puis de 4,5050 à 4,5060">${s}</svg>`;
+}
+
+/* ---------- l'activité, pas à pas ---------- */
+const PAD={'4,054':'4,054','4,405':'4,405','4,45':'4,450','4,5':'4,500','4,51':'4,510'};
+const ETAPES=[
+  {st:{books:POSE.rayon,chat:CHAT_SOL},anim:'chute',btn:'▶ Que fait Pixel ?',
+   q:"Bienvenue au CDI ! Tu es bibliothécaire d'un jour. Chaque livre a une cote : un nombre collé sur son dos. Sur l'étagère, les livres sont rangés de la plus petite cote à la plus grande. Mais Pixel, le chat du CDI, a une idée…"},
+  {st:{books:POSE.sol,chat:CHAT_HAUT},
+   q:"Catastrophe ! Tous les livres sont par terre. Il faut les remettre en rayon, de la plus petite cote à la plus grande. À ton avis, quel livre va tout à gauche ? Et tout à droite ? Lève la main pour voter !"},
+  {st:{books:POSE.sol,chat:CHAT_HAUT},anim:'tri',btn:'▶ Faire des tas',
+   q:"Première étape : on fait des tas selon la partie entière, le nombre avant la virgule."},
+  {st:{books:POSE.tas.map((p,k)=>k<5?{...p,tag:PAD[LIV[k].v]}:p),chat:CHAT_HAUT,tas:1},
+   q:"Le livre 5 ira tout à droite. Dans le tas des 4, les cotes n'ont pas toutes le même nombre de chiffres : on les écrit toutes avec trois chiffres après la virgule (étiquettes jaunes). Dans quel ordre vont ces cinq livres ?"},
+  {st:{books:POSE.tas,chat:CHAT_HAUT,tas:1},anim:'range',btn:'▶ Remettre en rayon',
+   q:"Réponds dans ta tête, puis vérifie en remettant les livres en rayon."},
+  {st:{books:POSE.rayon,chat:CHAT_HAUT},
+   q:"Tout est rangé ! On a rangé les cotes du plus petit au plus grand : c'est l'ordre croissant. On l'écrit avec le signe <. 4,054 a le plus de chiffres, et pourtant c'est le plus petit !",
+   v:{c:'ok',t:"4,054 < 4,405 < 4,45 < 4,5 < 4,51 < 5"}},
+  {st:{books:[...POSE.rayon,...NEUF],chat:CHAT_HAUT,lea:1},
+   q:"Trois nouveaux livres arrivent. La documentaliste explique : leurs cotes sont entre 4,5 et 4,51. Léa n'est pas d'accord. Et toi, es-tu d'accord avec Léa ? Vote !"},
+  {fig:()=>regle(false),
+   q:"On zoome entre 4,5 et 4,51, comme sur une règle. 4,5 = 4,500 et 4,51 = 4,510. Lis les graduations : quels nombres trouves-tu entre les deux ?",
+   v:{c:'ok',t:"4,501 ; 4,502 ; … ; 4,509 : il y en a 9 ! Léa s'est trompée."}},
+  {st:{books:[...POSE.rayon,...NEUF],chat:CHAT_HAUT},anim:'intercale',btn:'▶ Ranger les nouveaux livres',
+   q:"Place aux nouveaux livres ! On décale 4,51 et 5 pour leur faire de la place."},
+  {st:{books:POSE.fin,chat:CHAT_HAUT},
+   q:"Leurs cotes sont 4,502 ; 4,505 et 4,508. On les a intercalés entre 4,5 et 4,51 :",
+   v:{c:'ok',t:"4,5 < 4,502 < 4,505 < 4,508 < 4,51"}},
+  {fig:()=>regle(true),
+   q:"Et si un autre livre doit aller entre 4,505 et 4,506 ? On zoome encore : 4,505 = 4,5050 et 4,506 = 4,5060.",
+   v:{c:'ok',t:"4,5051 ; 4,5052 ; … ; 4,5059. Entre deux nombres décimaux différents, on peut toujours en intercaler un autre !"}}
+];
+(function(){
+  const sec=$('#act1'),fig=$('[data-fig]',sec),q=$('[data-q]',sec),v=$('[data-v]',sec),nx=$('[data-next]',sec);
+  let i=0,t0=null,raf=0;
+  const dessine=()=>{const e=ETAPES[i],c=performance.now()/1000;
+    if(t0!=null){const A=ANIM[e.anim],t=Math.min((performance.now()-t0)/1000,A.T);fig.innerHTML=cdi(A.f(t),c);if(t>=A.T){t0=null;i++;show();return false;}return true;}
+    fig.innerHTML=cdi(e.st,c);return !reduit;};
+  function boucle(){if(dessine())raf=requestAnimationFrame(boucle);}
+  function show(){cancelAnimationFrame(raf);const e=ETAPES[i];
+    q.textContent=e.q;
+    if(e.v){v.className='verdict '+e.v.c;v.textContent=e.v.t;}else{v.className='verdict';v.textContent='';}
+    nx.textContent=e.btn||'Suite';nx.disabled=false;
+    if(e.fig)fig.innerHTML=e.fig();else boucle();
+    if(i===ETAPES.length-1){nx.hidden=true;$('#regle').hidden=false;}}
+  nx.addEventListener('click',()=>{const e=ETAPES[i];
+    if(e.anim){if(t0!=null)return;nx.disabled=true;
+      if(reduit){i++;show();return;}
+      t0=performance.now();boucle();return;}
+    if(i<ETAPES.length-1){i++;show();}});
+  show();
+})();
+
+/* ---------- exercice 1 : ranger ---------- */
+const CR='<b>ordre croissant</b>',DE='<b>ordre décroissant</b>';
+const L1=[
+  [CR,'2,3 ; 2,03 ; 2,33 ; 2,303 ; 2','2 &lt; 2,03 &lt; 2,3 &lt; 2,303 &lt; 2,33','Avec trois chiffres après la virgule : 2,000 &lt; 2,030 &lt; 2,300 &lt; 2,303 &lt; 2,330. Le nombre entier 2 vaut 2,000 : c\'est le plus petit.'],
+  [DE,'10,1 ; 9,99 ; 10,01 ; 10 ; 9,909','10,1 &gt; 10,01 &gt; 10 &gt; 9,99 &gt; 9,909','On commence par le plus grand. Tas des 10 : 10,10 &gt; 10,01 &gt; 10,00. Tas des 9 : 9,990 &gt; 9,909.'],
+  [DE,'7,08 ; 7,8 ; 7,080 ; 7,008 ; 7,88 ; 7,800','7,88 &gt; 7,8 = 7,800 &gt; 7,08 = 7,080 &gt; 7,008','7,880 &gt; 7,800 = 7,800 &gt; 7,080 = 7,080 &gt; 7,008. Deux nombres sont égaux, deux fois : on écrit le signe = entre eux.'],
+  [CR+' · des longueurs','1,5 m ; 1 m 5 cm ; 1,45 m ; 105 cm ; 1 450 mm ; 1,055 m ; 1 m 50 cm','1 m 5 cm = 105 cm &lt; 1,055 m &lt; 1,45 m = 1 450 mm &lt; 1,5 m = 1 m 50 cm','On écrit tout en mètres. 1 m 5 cm = 1,05 m (5 cm = 5 centièmes de mètre) et 105 cm = 1,05 m. 1 450 mm = 1,450 m (1 mm = 1 millième de mètre). 1 m 50 cm = 1,50 m. Puis 1,050 = 1,050 &lt; 1,055 &lt; 1,450 = 1,450 &lt; 1,500 = 1,500.']
+];
+const L1b=[
+  [DE+' · des masses','2,5 kg ; 2 kg 50 g ; 2 050 g ; 2,505 kg ; 250 g ; 2 kg 5 g','2,505 kg &gt; 2,5 kg &gt; 2 kg 50 g = 2 050 g &gt; 2 kg 5 g &gt; 250 g','On écrit tout en kilogrammes (1 g = 1 millième de kg). 2 kg 50 g = 2,050 kg ; 2 050 g = 2,050 kg ; 2 kg 5 g = 2,005 kg ; 250 g = 0,250 kg. Puis 2,505 &gt; 2,500 &gt; 2,050 = 2,050 &gt; 2,005 &gt; 0,250.'],
+  [CR+' · des contenances','1,2 L ; 120 cL ; 1 L 2 cL ; 12 cL ; 1 020 mL ; 0,125 L','12 cL &lt; 0,125 L &lt; 1 L 2 cL = 1 020 mL &lt; 1,2 L = 120 cL','On écrit tout en litres (1 cL = 1 centième de L, 1 mL = 1 millième de L). 120 cL = 1,20 L ; 1 L 2 cL = 1,02 L ; 12 cL = 0,12 L ; 1 020 mL = 1,020 L. Puis 0,120 &lt; 0,125 &lt; 1,020 = 1,020 &lt; 1,200 = 1,200.']
+];
+const li1=e=>`<li><span class="rayon">Rayon · ${e[0]}</span><br><span class="num">${e[1]}</span><span class="sol s"><span class="chaine">${e[2]}</span>${e[3]}</span></li>`;
+$('#l1').innerHTML=L1.map(li1).join('');$('#l1b').innerHTML=L1b.map(li1).join('');
+
+/* ---------- exercice 2 : les étiquettes tombées ---------- */
+const COUL=['#e8453c','#1f56d6','#12935b','#d6a000','#c2278a','#7a3fc2','#ff8a2b','#08766f'];
+function rayonFig(items){
+  const n=items.length,pas=Math.min(60,640/n),x0=350-(n-1)*pas/2;
+  let s=`<rect x="${x0-pas/2-6}" y="118" width="${n*pas+12}" height="12" rx="3" fill="#c88c52" stroke="${OUT}" stroke-width="2.4"/>`;
+  items.forEach((t,k)=>{const b={c:COUL[k%8],h:86+((k*29)%14)},inc=/^[A-Z]$/.test(t);
+    s+=`<g transform="translate(${r1(x0+k*pas)} 118) scale(${r1(Math.min(1,(pas-6)/BW))} 1)">${livre(b,0,0,0,inc?'?':t)}</g>`;
+    if(inc)s+=`<circle cx="${r1(x0+k*pas)}" cy="152" r="14" fill="#ffe45e" stroke="${OUT}" stroke-width="2"/>`+T(r1(x0+k*pas),158,t,{s:16,w:800});});
+  return `<svg viewBox="0 0 700 172" role="img" aria-label="Rayon : ${items.join(', ')}">${s}</svg>`;
+}
+$('[data-shelf="1"]').innerHTML=rayonFig(['2,9','A','3','B','3,01','C','3,1','D','3,11']);
+$('[data-shelf="2"]').innerHTML=rayonFig(['0,7','E','F','G','0,71','6','H','6,001']);
+const L2=[
+  ['A','2,95','2,9 = 2,90 et 3 = 3,00 : de 2,91 à 2,99 (ou 2,905…).'],
+  ['B','3,005','3 = 3,000 et 3,01 = 3,010. Avec deux chiffres après la virgule, il n\'y a rien entre 3,00 et 3,01 : il faut un troisième chiffre. De 3,001 à 3,009.'],
+  ['C','3,05','3,01 et 3,1 = 3,10 : de 3,02 à 3,09 (ou 3,015…).'],
+  ['D','3,105','3,1 = 3,100 et 3,11 = 3,110 : de 3,101 à 3,109.']
+];
+const L2b=[
+  ['E, F, G','0,702 ; 0,705 ; 0,708','0,7 = 0,700 et 0,71 = 0,710. Il faut trois cotes différentes, rangées dans l\'ordre croissant : par exemple 0,702 &lt; 0,705 &lt; 0,708 (ou 0,701 ; 0,702 ; 0,703…).'],
+  ['H','6,0005','6 = 6,000 et 6,001. Avec trois chiffres après la virgule, rien ne rentre : il faut un quatrième chiffre. 6 = 6,0000 et 6,001 = 6,0010 : de 6,0001 à 6,0009.']
+];
+const li2=e=>`<li><b>Livre ${e[0]}</b> : <span class="hole has"><span class="qm q">?</span><span class="ans num">${e[1]}</span></span><span class="sol s">${e[2]}</span></li>`;
+$('#l2').innerHTML=L2.map(li2).join('');$('#l2b').innerHTML=L2b.map(li2).join('');
+
+/* ---------- exercice 3 : les cotes en quotients ---------- */
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const L3=[
+  [fr(1,2)+' ; '+fr(3,4)+' ; '+fr(1,4)+' ; 0,6','<span class="chaine">'+fr(1,4)+' &lt; '+fr(1,2)+' &lt; 0,6 &lt; '+fr(3,4)+'</span>1 ÷ 2 = 0,5 ; 3 ÷ 4 = 0,75 ; 1 ÷ 4 = 0,25. Puis 0,25 &lt; 0,50 &lt; 0,60 &lt; 0,75.'],
+  [fr(7,4)+' ; 1,7 ; '+fr(9,5)+' ; '+fr(3,2)+' ; 2','<span class="chaine">'+fr(3,2)+' &lt; 1,7 &lt; '+fr(7,4)+' &lt; '+fr(9,5)+' &lt; 2</span>7 ÷ 4 = 1,75 ; 9 ÷ 5 = 1,8 ; 3 ÷ 2 = 1,5. Puis 1,50 &lt; 1,70 &lt; 1,75 &lt; 1,80 &lt; 2,00.'],
+  ['12 ÷ 4 ; 2,9 ; '+fr(11,4)+' ; 3,05 ; '+fr(31,10),'<span class="chaine">'+fr(11,4)+' &lt; 2,9 &lt; 12 ÷ 4 &lt; 3,05 &lt; '+fr(31,10)+'</span>12 ÷ 4 = 3 ; 11 ÷ 4 = 2,75 ; 31/10 = 31 dixièmes = 3,1. Puis 2,75 &lt; 2,90 &lt; 3,00 &lt; 3,05 &lt; 3,10.']
+];
+const L3b=[
+  [fr(7,3)+' ; 2,3 ; '+fr(9,4)+' ; 2,34 ; 2,333','<span class="chaine">'+fr(9,4)+' &lt; 2,3 &lt; 2,333 &lt; '+fr(7,3)+' &lt; 2,34</span>9 ÷ 4 = 2,25. 7 ÷ 3 ne s\'arrête jamais : 7/3 = 2,3333… Il est plus grand que 2,333 (il y a encore des 3 après), mais plus petit que 2,34 (centièmes : 3 &lt; 4).'],
+  ['Range dans l\'<b>ordre décroissant</b> : '+fr(5,8)+' ; 0,6 ; '+fr(2,3)+' ; 0,67','<span class="chaine">0,67 &gt; '+fr(2,3)+' &gt; '+fr(5,8)+' &gt; 0,6</span>5 ÷ 8 = 0,625 et 2 ÷ 3 = 0,666… Puis 0,670 &gt; 0,666… &gt; 0,625 &gt; 0,600.'],
+  ['Écris un nombre décimal compris entre '+fr(3,4)+' et '+fr(4,5)+'.','<b>Par exemple 0,77.</b> 3 ÷ 4 = 0,75 et 4 ÷ 5 = 0,8 = 0,80. De 0,76 à 0,79 conviennent (ou 0,755, 0,775…).']
+];
+$('#l3').innerHTML=L3.map(e=>`<li><span class="num">${e[0]}</span><span class="sol s">${e[1]}</span></li>`).join('');
+$('#l3b').innerHTML=L3b.map(e=>`<li>${e[0].startsWith('<span class="fr">')?`<span class="num">${e[0]}</span>`:e[0]}<span class="sol s">${e[1]}</span></li>`).join('');
+
+/* ---------- exercice 4 : la foire aux livres ---------- */
+$('#l4').innerHTML=[
+  ['Range les prix du plus cher au moins cher.','<span class="chaine">7 € &gt; 6,5 € &gt; 6,45 € &gt; 6,4 € &gt; 6,05 € &gt; 5,99 €</span>C\'est l\'ordre décroissant : 7,00 &gt; 6,50 &gt; 6,45 &gt; 6,40 &gt; 6,05 &gt; 5,99.'],
+  ['Hugo a 6,42 € pour acheter un livre. Quels prix peut-il payer ?','<b>6,4 € ; 6,05 € et 5,99 €.</b> 6,4 = 6,40 est plus petit que 6,42. Mais 6,45 € est plus cher que 6,42 € : il lui manque 3 centimes.'],
+  ['Un nouveau livre coûte plus que 6,4 € et moins que 6,45 €. Écris tous les prix possibles, en euros et centimes.','<b>6,41 € ; 6,42 € ; 6,43 € et 6,44 €.</b> 6,4 € = 6,40 €. Ni 6,40 € ni 6,45 € ne conviennent : il faut être strictement entre les deux.']
+].map(e=>`<li>${e[0]}<span class="sol s">${e[1]}</span></li>`).join('');
+$('#l4b').innerHTML=[
+  ['Combien y a-t-il de prix, en euros et centimes, plus grands que 5,9 € et plus petits que 6,1 € ?','<b>19 prix.</b> De 5,91 € à 5,99 € : 9 prix. Puis de 6,00 € à 6,09 € : 10 prix (6 € compte !). 9 + 10 = 19. Ni 5,90 € ni 6,10 € ne comptent.'],
+  ['Léo dit : « Entre 6,4 € et 6,41 €, il n\'y a aucun prix. » A-t-il raison ? Et entre les <b>nombres</b> 6,4 et 6,41 ?','<b>Pour les prix, Léo a raison</b> : 6,40 € et 6,41 € se suivent, on ne paie pas en millièmes d\'euro. <b>Mais pour les nombres, il y en a</b> : 6,4 = 6,400 et 6,41 = 6,410, donc 6,401 ; 6,402 ; … ; 6,409 sont entre les deux.']
+].map(e=>`<li>${e[0]}<span class="sol s">${e[1]}</span></li>`).join('');
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch9 */:root:root:root{--bg:#f6fbf3;--grid:#d8ebd0;--line:#bfdcb3}</style>

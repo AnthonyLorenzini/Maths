@@ -927,10 +927,31 @@ window.SITE = {
               ],
               exemple: "Au saut en longueur, Inès a sauté 4,5 m et Tom 4,15 m. 4,5 = 4,50 : 50 centièmes contre 15 centièmes, donc Inès a sauté plus loin.",
               savoir: "comparer deux nombres décimaux, même quand ils n'ont pas le même nombre de chiffres après la virgule."
+            },
+            {
+              titre: "Panique au CDI !", duree: "50 min",
+              contenu: [
+                "Panique au CDI (15 min, projeté, pas à pas) : Pixel, le chat du CDI, saute sur l'étagère et fait tomber six livres (cotes 4,45 ; 5 ; 4,054 ; 4,5 ; 4,405 ; 4,51). On vote pour le premier et le dernier livre, on fait des tas selon la partie entière, on écrit les cotes du tas des 4 avec trois chiffres après la virgule, puis on remet les livres en rayon : c'est l'ordre croissant (4,054 est le plus petit, même s'il a le plus de chiffres). Trois nouveaux livres doivent aller entre 4,5 et 4,51, Léa dit que c'est impossible ; on vote, on zoome (4,500 … 4,510), les livres 4,502 ; 4,505 ; 4,508 prennent leur place, puis on zoome encore entre 4,505 et 4,506.",
+                "Exercice 1 (10 min, cahier) : remets les livres en rayon ; ranger dans l'ordre croissant ou décroissant, avec un nombre entier, des longueurs différentes et des nombres égaux, puis des longueurs en m, cm et mm. Pour les rapides ★ : des masses en kg et g, et des contenances en L, cL et mL.",
+                "Exercice 2 (8 min, cahier) : les étiquettes tombées ; une cote possible pour chaque livre sans étiquette, entre des nombres très proches (2,9 et 3 ; 3 et 3,01 ; 3,1 et 3,11). ★ Trois cotes entre 0,7 et 0,71, et une cote entre 6 et 6,001.",
+                "Exercice 3 (9 min, cahier) : le rayon du club de maths, rappel du chapitre 6 ; des cotes écrites avec des quotients (1/4, 7/4, 9/5, 12 ÷ 4, 31/10…) : on pose les divisions puis on range dans l'ordre croissant. ★ 7/3 = 2,333… entre 2,333 et 2,34, un rangement décroissant avec 5/8 et 2/3, et un décimal à intercaler entre 3/4 et 4/5.",
+                "Exercice 4 (8 min, cahier) : la foire aux livres ; ranger des prix du plus cher au moins cher, choisir ceux qu'on peut payer avec 6,42 €, puis tous les prix entre 6,4 € et 6,45 €. ★ Combien de prix entre 5,9 € et 6,1 € (19), et la différence entre les prix et les nombres entre 6,4 et 6,41.",
+                "Défi (pour les rapides) : le plus petit nombre plus grand que 4,5, avec deux puis trois chiffres après la virgule (4,51 ; 4,501), puis : existe-t-il un plus petit nombre décimal plus grand que 4,5 ? (non, on peut toujours intercaler)."
+              ],
+              ressources: ["6e-ch9-s2"],
+              retenir: [
+                "Ranger dans l'**ordre croissant**, c'est du plus petit au plus grand, avec le signe < : 4,054 < 4,405 < 4,45. Dans l'**ordre décroissant**, c'est du plus grand au plus petit, avec le signe >.",
+                "Pour ranger beaucoup de nombres, je fais d'abord des tas selon la **partie entière**, puis j'écris les nombres d'un même tas avec **autant de chiffres après la virgule** pour les comparer.",
+                "**Intercaler** un nombre, c'est trouver un nombre entre deux autres. J'ajoute des **zéros inutiles** : 4,5 = 4,500 et 4,51 = 4,510, donc 4,505 est entre les deux.",
+                "Entre deux nombres décimaux différents, je peux **toujours** en intercaler un autre."
+              ],
+              exemple: "Au CDI : 4,054 < 4,405 < 4,45 < 4,5 < 4,51 < 5. Les nouveaux livres s'intercalent entre 4,5 et 4,51 : 4,5 < 4,502 < 4,505 < 4,508 < 4,51.",
+              savoir: "ranger des nombres décimaux dans l'ordre croissant ou décroissant, et intercaler un nombre entre deux nombres décimaux."
             }
           ],
           ressources: [
-            { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" }
+            { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
+            { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Panique au CDI !", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" }
           ]
         },
         {

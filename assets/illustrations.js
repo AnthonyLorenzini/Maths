@@ -159,6 +159,14 @@
       '<line class="s-i" x1="48" y1="48" x2="48" y2="12" stroke-width="3" stroke-linecap="round"/>' +
       '<path class="f-c s-i" d="M48 12L60 17L48 22Z" stroke-width="2.4" stroke-linejoin="round"/>' +
       '<circle class="f-i" cx="26" cy="49" r="2.4"/><circle class="f-i" cx="48" cy="49" r="2.4"/>'),
+    "6e-ch9-s2": svg( // panique au CDI : une étagère, des livres rangés et un nouveau livre qui se glisse au milieu
+      '<rect class="f-s s-i" x="4" y="54" width="64" height="7" rx="2" stroke-width="2.6"/>' +
+      '<rect class="f-b s-i" x="9" y="26" width="10" height="28" rx="2" stroke-width="2.4"/>' +
+      '<rect class="f-b s-i" x="21" y="22" width="10" height="32" rx="2" stroke-width="2.4"/>' +
+      '<rect class="f-b s-i" x="43" y="24" width="10" height="30" rx="2" stroke-width="2.4"/>' +
+      '<rect class="f-b s-i" x="55" y="28" width="10" height="26" rx="2" stroke-width="2.4"/>' +
+      '<rect class="f-c s-i" x="32" y="8" width="10" height="28" rx="2" stroke-width="2.4" transform="rotate(8 37 22)"/>' +
+      '<path class="s-s" d="M37 40V50M33 46L37 50L41 46" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
     // 6e ch.8 : Vocabulaire des angles
     "6e-ch8-s1": svg( // c'est quoi, un angle ? des ciseaux ouverts : la vis est le sommet, les lames sont les côtés
       '<path class="f-c" d="M30 40L64 26A37 37 0 0 1 64 54Z"/>' +
