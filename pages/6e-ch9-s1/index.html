@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 1 — Qui a sauté le plus loin ?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.9 séance 1 : comparer deux décimaux ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.case .let{font:800 1.4rem var(--f-title);color:var(--amber-ink)}
+.qui{display:flex;align-items:center;gap:10px}
+.av{width:56px;height:56px;flex:none}
+.case .dit{margin:0;font-size:1.05rem;line-height:1.4}
+.case .rep{margin:0;font-size:.98rem;line-height:1.35}
+.case .rep .q{font:700 1rem var(--f-text);color:var(--amber-ink)}
+.ex.show .case.oui{border-color:var(--ok)}
+.ex.show .case.non{border-color:var(--ko)}
+.ex.show .case.non .s{color:var(--ko)}
+.indice{margin:0;max-width:75ch;font-size:.95rem;color:var(--muted)}
+.carte{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:3.1em;background:var(--amber);color:var(--on-amber);border:3px solid var(--ink);border-radius:8px;font:800 1.6rem var(--f-num)}
+.cartes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nino{margin:0;padding:10px 14px;background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;max-width:75ch}
+.rangs td.g,.rangs th.g{background:var(--fill)}
+.rangs td.vide{color:var(--muted);font-style:italic}
+.rangs td.nom{text-align:left;font-weight:700;white-space:nowrap}
+.liste li{margin:0}
+.plus{margin:6px 0 0;max-width:75ch;font-size:1rem}
+.plus .rapide{margin-left:0;margin-right:.5em;font-size:.9rem}
+.liste .sol{margin-top:2px}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Qui a sauté <span>le plus loin ?</span></h1>
+    <p class="sub">Chapitre 9, séance 1 · Les Jeux du collège</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ : LE CONCOURS DE SAUT ================= -->
+  <section class="ex" id="act1">
+    <div class="ex-h"><h2>Activité <small>le concours de saut en longueur</small></h2></div>
+    <p class="consigne">Observe, réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="regle" hidden>
+    <div class="ex-h"><h2>Pour comparer <small>deux nombres décimaux</small></h2></div>
+    <div class="regle">
+      <p>① Je compare d'abord les <b><span class="gl" data-t="partie-entiere">parties entières</span></b>. La plus grande l'emporte.</p>
+      <p>② Si elles sont égales, je compare les <b><span class="gl" data-t="dixieme">dixièmes</span></b>, puis les <b><span class="gl" data-t="centieme">centièmes</span></b>… Je m'arrête dès que les chiffres sont différents.</p>
+      <p>③ <b>Astuce :</b> j'ajoute des <span class="gl" data-t="zero-inutile">zéros inutiles</span> pour avoir autant de chiffres après la virgule : 4,5 = 4,50.</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 1 ================= -->
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>plus grand, plus petit ou égal ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Dans ton cahier, écris la lettre de chaque ligne, puis le signe <b>&lt;</b>, <b>&gt;</b> ou <b>=</b> qui remplace le <b>?</b>.</p>
+    <ol class="qs big liste" type="a" id="l1"></ol>
+    <p class="plus"><span class="rapide">★ Pour aller plus loin</span>Même consigne.</p>
+    <ol class="qs big liste" type="a" start="9" id="l1b"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 2 ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>qui a raison ?</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Six élèves donnent leur avis. Dans ton cahier, écris le nom de chaque élève puis « a raison » ou « a tort ». Pour les cartes ★, explique aussi pourquoi.</p>
+    <div class="grille" id="g2"></div>
+  </section>
+
+  <!-- ================= EXERCICE 3 ================= -->
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>le chiffre caché</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Un chiffre est caché sous la case jaune. Dans ton cahier, écris la lettre de chaque ligne puis <b>tous les chiffres</b> qui rendent la ligne vraie.</p>
+    <ol class="qs big liste" type="a" id="l3"></ol>
+    <p class="plus"><span class="rapide">★ Pour aller plus loin</span>Même consigne. Quand il y a deux cases, elles cachent chacune un chiffre ; deux cases identiques cachent le même chiffre.</p>
+    <ol class="qs big liste" type="a" start="5" id="l3b"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 4 ================= -->
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>le gagnant</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Sur la piste du collège, deux élèves s'affrontent à chaque épreuve. Dans ton cahier, écris la lettre de l'épreuve puis le <b>nom du gagnant</b>, ou « égalité ».</p>
+    <ol class="qs liste" type="a" id="l4"></ol>
+    <p class="plus"><span class="rapide">★ Pour aller plus loin</span>Pour chaque épreuve, écris le classement de tous les élèves.</p>
+    <ol class="qs liste" type="a" start="5" id="l4b"></ol>
+  </section>
+
+  <!-- ================= DÉFI ================= -->
+  <section class="ex" id="defi">
+    <div class="ex-h"><h2>Défi <small>l'épreuve finale : les cartes et la virgule</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Tu as trois cartes chiffre et une carte virgule. Tu les alignes pour écrire un nombre : <b>les trois chiffres doivent servir</b> et la virgule se place <b>entre deux chiffres</b>.</p>
+    <div class="cartes" aria-label="les cartes 3, 5, 8 et la virgule"><span class="carte">3</span><span class="carte">5</span><span class="carte">8</span><span class="carte">,</span></div>
+    <p class="consigne">① Quel est le <b>plus grand</b> nombre que tu peux écrire ? ② Et le <b>plus petit</b> ?<br><span class="rapide" style="margin-left:0">★ encore plus dur</span> ③ Combien de nombres <b>différents</b> peux-tu écrire en tout ? Écris-les tous.</p>
+    <p class="s sol" style="margin:0;max-width:75ch">① Le plus grand : <b>85,3</b>. On veut une grande partie entière, donc deux chiffres avant la virgule, et les plus grands : 8 puis 5. ② Le plus petit : <b>3,58</b>. On veut une petite partie entière, donc un seul chiffre avant la virgule, le plus petit : 3, puis 5 et 8 dans l'ordre. (Pour comparer : 8,53 &lt; 35,8 &lt; 85,3.) ③ Il y en a <b>12</b> : 3,58 ; 3,85 ; 5,38 ; 5,83 ; 8,35 ; 8,53 ; 35,8 ; 38,5 ; 53,8 ; 58,3 ; 83,5 ; 85,3. Il y a 6 façons d'ordonner les cartes et 2 places pour la virgule : 6 × 2 = 12.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}">${t}</text>`;
+
+/* ---------- personnages ---------- */
+const rad=d=>d*Math.PI/180,r1=v=>Math.round(v*10)/10,lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=cl(t);return t*t*(3-2*t);};
+const pt=(o,len,ang)=>[o[0]+len*Math.sin(rad(ang)),o[1]+len*Math.cos(rad(ang))];
+const mix=(A,B,t)=>{const o={};for(const k in A)o[k]=lerp(A[k],B[k],t);return o;};
+const OUT='#2b2b4a';
+const QUI={
+  ines:{nom:'Inès',v:4.5,c:'#c2278a',cs:'#ffffff',sk:'#e9b78e',hair:'#4a2c1a',type:'queue'},
+  tom:{nom:'Tom',v:4.15,c:'#1f56d6',cs:'#1b2a5e',sk:'#a56f4a',hair:'#1c1410',type:'boucles'},
+  nino:{nom:'Nino',c:'#12935b',cs:'#1b2a5e',sk:'#f0c9a0',hair:'#6b4423',type:'lunettes'},
+  lea:{nom:'Léa',c:'#e0731b',cs:'#1b2a5e',sk:'#f4d2ae',hair:'#b5651d',type:'queue'},
+  ina:{nom:'Ina',c:'#0a8a9a',cs:'#1b2a5e',sk:'#d9a47a',hair:'#2a1a12',type:'boucles'},
+  yanis:{nom:'Yanis',c:'#d6a000',cs:'#1b2a5e',sk:'#e2b08a',hair:'#3b2416',type:'lunettes'},
+  mina:{nom:'Mina',c:'#7a3fc2',cs:'#1b2a5e',sk:'#c98e63',hair:'#14110f',type:'queue'}
+};
+/* la tête : hc = centre, a = personnage, ex = expression (0 normal, 1 grand sourire), sw = balancement de la queue */
+function tete(hc,a,ex=0,sw=20){
+  const [x,y]=hc;let s='';
+  if(a.type==='queue'){
+    s+=`<g transform="rotate(${r1(sw)} ${r1(x-9)} ${r1(y-4)})"><ellipse cx="${r1(x-17)}" cy="${r1(y-1)}" rx="9" ry="5" fill="${a.hair}" stroke="${OUT}" stroke-width="1.6"/></g><circle cx="${r1(x-10)}" cy="${r1(y-4)}" r="2.6" fill="#ffd23a" stroke="${OUT}" stroke-width="1"/>`;
+  }
+  if(a.type==='boucles'){
+    for(let i=0;i<7;i++){const an=rad(95+i*24);s+=`<circle cx="${r1(x+11*Math.cos(an)-1)}" cy="${r1(y-11*Math.sin(an)-1)}" r="5.4" fill="${a.hair}" stroke="${OUT}" stroke-width="1.2"/>`;}
+  }
+  s+=`<circle cx="${r1(x-1.5)}" cy="${r1(y-2)}" r="13" fill="${a.hair}" stroke="${OUT}" stroke-width="1.8"/>`;
+  s+=`<circle cx="${r1(x+1)}" cy="${r1(y+1)}" r="11.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.8"/>`;
+  s+=`<path d="M${r1(x-9)} ${r1(y-3)}q9 -11 20 -3q-2 -8 -10 -8q-9 0 -10 11z" fill="${a.hair}"/>`;
+  s+=`<circle cx="${r1(x-4)}" cy="${r1(y+2)}" r="2.6" fill="${a.sk}" stroke="${OUT}" stroke-width="1.2"/>`;
+  s+=`<circle cx="${r1(x+6)}" cy="${r1(y+1)}" r="2" fill="#1b1b2f"/><circle cx="${r1(x+6.7)}" cy="${r1(y+0.3)}" r=".7" fill="#fff"/>`;
+  s+=`<line x1="${r1(x+3)}" y1="${r1(y-3.5)}" x2="${r1(x+9)}" y2="${r1(y-4.2)}" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
+  s+=`<circle cx="${r1(x+2.5)}" cy="${r1(y+6)}" r="2.2" fill="#ff8aa0" opacity=".45"/>`;
+  s+=ex?`<path d="M${r1(x+2.5)} ${r1(y+5.5)}q3.6 6 7.6 0z" fill="#7a1b2a" stroke="${OUT}" stroke-width="1"/>`:`<path d="M${r1(x+3)} ${r1(y+6)}q3 3 6 0" fill="none" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
+  if(a.type==='lunettes')s+=`<circle cx="${r1(x+6)}" cy="${r1(y+1)}" r="4.6" fill="rgba(200,230,255,.35)" stroke="${OUT}" stroke-width="1.5"/><line x1="${r1(x+1.4)}" y1="${r1(y+0.5)}" x2="${r1(x-6)}" y2="${r1(y)}" stroke="${OUT}" stroke-width="1.4"/>`;
+  return s;
+}
+/* poses : angles en degrés depuis la verticale vers le bas, positif = vers l'avant */
+const KJ=[[0,{lean:14,tF:68,bF:-85,tB:-22,bB:-12,aF:105,eF:25,aB:-60,eB:30}],
+ [.22,{lean:8,tF:52,bF:-60,tB:5,bB:-45,aF:150,eF:10,aB:125,eB:10}],
+ [.55,{lean:2,tF:58,bF:-30,tB:48,bB:-28,aF:172,eF:5,aB:165,eB:5}],
+ [.85,{lean:30,tF:78,bF:-4,tB:74,bB:-8,aF:65,eF:12,aB:55,eB:12}],
+ [1,{lean:34,tF:82,bF:0,tB:78,bB:-4,aF:50,eF:10,aB:40,eB:10}]];
+function poseJump(j){for(let i=1;i<KJ.length;i++)if(j<=KJ[i][0])return mix(KJ[i-1][1],KJ[i][1],(j-KJ[i-1][0])/(KJ[i][0]-KJ[i-1][0]));return KJ[KJ.length-1][1];}
+function poseRun(ph){const L=th=>({t:44*Math.sin(th),b:-(8+74*Math.max(0,Math.cos(th)))}),A=th=>-50*Math.sin(th);
+  const f=L(ph),b=L(ph+Math.PI);return {lean:12,tF:f.t,bF:f.b,tB:b.t,bB:b.b,aF:A(ph+Math.PI),eF:75,aB:A(ph),eB:75};}
+const poseIdle=c=>({lean:2,tF:5+2*Math.sin(c*2),bF:0,tB:-5,bB:0,aF:8+3*Math.sin(c*2),eF:14,aB:-6,eB:10});
+const poseWin=c=>({lean:-3,tF:8,bF:0,tB:-8,bB:0,aF:166+7*Math.sin(c*10),eF:8,aB:-166-7*Math.sin(c*10),eB:8});
+const poseCrouch={lean:24,tF:52,bF:-78,tB:44,bB:-78,aF:62,eF:30,aB:42,eB:30};
+const poseMontre=c=>({lean:0,tF:5,bF:0,tB:-5,bB:0,aF:112+5*Math.sin(c*3),eF:8,aB:-8,eB:12});
+function limb(pts,w,col){const p=pts.map(q=>r1(q[0])+','+r1(q[1])).join(' ');return `<polyline points="${p}" fill="none" stroke="${OUT}" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function bonhomme(a,p,o={}){
+  const kF=pt([0,0],22,p.tF),fF=pt(kF,22,p.tF+p.bF),kB=pt([0,0],22,p.tB),fB=pt(kB,22,p.tB+p.bB);
+  const down=Math.max(fF[1],fB[1]),H=[0,-down],T=q=>[q[0]+H[0],q[1]+H[1]];
+  const sh=[H[0]+30*Math.sin(rad(p.lean)),H[1]-30*Math.cos(rad(p.lean))];
+  const hc=[sh[0]+16*Math.sin(rad(p.lean*.7)),sh[1]-17*Math.cos(rad(p.lean*.7))];
+  const eF=pt(sh,15,p.aF),hF=pt(eF,15,p.aF+p.eF),eB=pt(sh,15,p.aB),hB=pt(eB,15,p.aB+p.eB);
+  const shoe=f=>`<path d="M${r1(f[0]-3)} ${r1(f[1]-4)}l11 0q3.5 0 3.5 3.6l0 1.4l-15 0z" fill="#fff" stroke="${OUT}" stroke-width="1.8" stroke-linejoin="round"/><line x1="${r1(f[0]-3)}" y1="${r1(f[1]+1)}" x2="${r1(f[0]+12)}" y2="${r1(f[1]+1)}" stroke="${a.c}" stroke-width="1.6"/>`;
+  let s='';
+  const legB=limb([H,T(kB),T(fB)],8,a.sk),legF=limb([H,T(kF),T(fF)],8,a.sk);
+  s+=legB+shoe(T(fB))+limb([H,pt(H,12,p.tB)],10.5,a.cs);
+  s+=limb([sh,eB,hB],6,a.sk)+`<circle cx="${r1(hB[0])}" cy="${r1(hB[1])}" r="3.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.6"/>`;
+  s+=limb([H,sh],17,a.c)+`<line x1="${r1(H[0]+(sh[0]-H[0])*.55-6)}" y1="${r1(H[1]+(sh[1]-H[1])*.55)}" x2="${r1(H[0]+(sh[0]-H[0])*.55+6)}" y2="${r1(H[1]+(sh[1]-H[1])*.55)}" stroke="#fff" stroke-width="3" opacity=".85"/>`;
+  s+=legF+shoe(T(fF))+limb([H,pt(H,12,p.tF)],10.5,a.cs);
+  s+=tete(hc,a,o.ex||0,o.sw==null?20:o.sw);
+  s+=limb([sh,eF,hF],6,a.sk)+`<circle cx="${r1(hF[0])}" cy="${r1(hF[1])}" r="3.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.6"/>`;
+  return s;
+}
+const placer=(x,y,sc,g,op)=>`<g transform="translate(${r1(x)} ${r1(y)}) scale(${sc})"${op!=null&&op<1?` opacity="${r1(op)}"`:''}>${g}</g>`;
+
+/* ---------- le stade ---------- */
+const XB=180,M=86,GY=250,SC=1.45,px=m=>XB+m*M,RUN=1.6,JMP=.9,D=62;
+const ATH=[{...QUI.ines,k:0,s:.3,w:64},{...QUI.tom,k:1,s:3.3,w:22}];
+const END=ATH[1].s+RUN+JMP+1.9;
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FOULE=[];(function(){let z=7;const rnd=()=>{z=(z*9301+49297)%233280;return z/233280;};
+  const C=['#e8453c','#ffd23a','#1f56d6','#12935b','#c2278a','#ff8a2b','#ffffff','#7a3fc2'],SK=['#f2c9a0','#e9b78e','#c98e63','#a56f4a','#7b4f33'];
+  [[96,0],[110,7],[124,2]].forEach(([y,off],r)=>{for(let x=8+off;x<700;x+=15)FOULE.push({x:x+rnd()*4,y:y,c:C[Math.floor(rnd()*C.length)],k:SK[Math.floor(rnd()*SK.length)],p:rnd()*6.28,r});});})();
+const BG=(()=>{let s=`<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient><radialGradient id="sunG"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient></defs>`;
+  s+=`<rect width="700" height="345" fill="url(#skyG)"/><circle cx="640" cy="40" r="46" fill="url(#sunG)"/><circle cx="640" cy="40" r="19" fill="#ffd84a"/>`;
+  s+=`<g fill="#fff" opacity=".9"><ellipse cx="90" cy="34" rx="34" ry="11"/><ellipse cx="116" cy="28" rx="22" ry="10"/><ellipse cx="470" cy="22" rx="30" ry="9"/><ellipse cx="494" cy="17" rx="18" ry="8"/></g>`;
+  s+=`<path d="M0 92Q60 70 140 88T300 84T470 90T700 82V150H0z" fill="#7fc47a"/><path d="M0 100Q90 84 200 98T420 96T700 94V150H0z" fill="#63ad63"/>`;
+  s+=`<rect x="0" y="86" width="700" height="62" fill="#d7dcea" opacity=".0"/><path d="M0 132H700V158H0z" fill="#9aa5c6"/>`;
+  s+=`<rect x="0" y="140" width="700" height="22" fill="#1f56d6"/><text x="350" y="157" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,Impact,sans-serif" font-weight="800" font-size="19" letter-spacing="4" fill="#fff">LES JEUX DU COLLÈGE</text>`;
+  const fl=['#e8453c','#ffd23a','#12935b','#c2278a'];for(let x=0,i=0;x<700;x+=28,i++)s+=`<path d="M${x} 162l14 0l-7 14z" fill="${fl[i%4]}"/>`;
+  s+=`<rect x="0" y="176" width="700" height="${GY-176-34}" fill="#8fd18a"/>`;
+  s+=`<rect x="0" y="${GY-34}" width="700" height="38" fill="#d9775a"/><line x1="0" y1="${GY-17}" x2="700" y2="${GY-17}" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+  s+=`<rect x="0" y="${GY+4}" width="700" height="${345-GY-4}" fill="#e9d9ad"/>`;
+  s+=`<rect x="${px(3.5)}" y="${GY-34}" width="${M*2}" height="38" fill="#f4e3a8"/><g fill="#d7c07a">`;for(let i=0;i<46;i++)s+=`<circle cx="${r1(px(3.5)+6+((i*53)%(M*2-12)))}" cy="${GY-30+((i*17)%32)}" r="1.4"/>`;
+  s+=`</g><rect x="${px(3.5)}" y="${GY-34}" width="${M*2}" height="38" fill="none" stroke="#8a6d3b" stroke-width="2"/>`;
+  s+=`<rect x="${XB-9}" y="${GY-10}" width="18" height="8" rx="2" fill="#fff" stroke="${OUT}" stroke-width="1.6"/>`;
+  s+=`<rect x="${px(0)-6}" y="${GY+14}" width="${5*M+12}" height="30" rx="5" fill="#ffe45e" stroke="${OUT}" stroke-width="2"/>`;
+  for(let m=0;m<=5;m++){s+=`<line x1="${px(m)}" y1="${GY+14}" x2="${px(m)}" y2="${GY+34}" stroke="${OUT}" stroke-width="2.4"/>`+T(px(m),GY+60,m+' m',{s:19,w:700,f:'Space Mono,monospace'});
+    if(m<5)for(let k=1;k<10;k++)s+=`<line x1="${r1(px(m)+k*M/10)}" y1="${GY+14}" x2="${r1(px(m)+k*M/10)}" y2="${GY+(k===5?27:21)}" stroke="${OUT}" stroke-width="1.2"/>`;}
+  return s;})();
+function foule(c,ch){return FOULE.map(f=>{const b=ch*Math.abs(Math.sin(c*8+f.p))*7+Math.sin(c*2+f.p)*.8,y=f.y-b;
+  return `<rect x="${r1(f.x-5)}" y="${r1(y)}" width="10" height="13" rx="4" fill="${f.c}"/><circle cx="${r1(f.x)}" cy="${r1(y-3)}" r="4.6" fill="${f.k}"/>`+(ch>.5&&f.r===0&&Math.sin(c*8+f.p)>.2?`<line x1="${r1(f.x+4)}" y1="${r1(y+2)}" x2="${r1(f.x+8)}" y2="${r1(y-9)}" stroke="${f.k}" stroke-width="2.4" stroke-linecap="round"/>`:'');}).join('');}
+const tableauScores=`<rect x="28" y="6" width="330" height="62" rx="8" fill="#14224f" stroke="#fff" stroke-width="3"/>`+T(193,24,'RÉSULTATS · SAUT EN LONGUEUR',{s:13,w:700,c:'#ffd84a'})+T(113,55,'Inès  4,5 m',{s:22,w:700,c:'#fff',f:'Space Mono,monospace'})+T(278,55,'Tom  4,15 m',{s:22,w:700,c:'#fff',f:'Space Mono,monospace'});
+function etatAth(a,tp,c){
+  const lx=px(a.v);
+  if(tp<0||tp<a.s)return {fig:placer(a.w,GY,SC,bonhomme(a,poseIdle(c+a.k)),1),fl:'',puff:''};
+  const u=tp-a.s;
+  if(u<RUN){const p=u/RUN,x=a.w+(XB-a.w)*Math.pow(p,1.3);return {fig:placer(x,GY,SC,bonhomme(a,poseRun(u*15))),fl:'',puff:''};}
+  const j=(u-RUN)/JMP;
+  if(j<1){const x=XB+(lx-D-XB)*j,lift=62*4*j*(1-j);return {fig:placer(x,GY-lift,SC,bonhomme(a,poseJump(j),{sw:60})),fl:'',puff:''};}
+  const d=u-RUN-JMP;
+  let g,x=lx-D,op=1,ex=1;
+  if(d<.3){g=bonhomme(a,mix(poseJump(1),poseCrouch,ease(d/.3)),{ex:1,sw:40});}
+  else if(d<.9){const t=ease((d-.3)/.6);g=bonhomme(a,mix(poseCrouch,poseWin(c),t),{ex:1,sw:25});x=lx-D+(D+26)*t;}
+  else{g=bonhomme(a,poseWin(c),{ex:1,sw:25});x=lx+26;if(d>1.5)op=1-(d-1.5)/.4;}
+  let fl='';if(d>.2){const sc=d<.5?ease((d-.2)/.3):1,tr=a.k?-1:1;
+    fl=`<g transform="translate(${lx} ${GY-6}) scale(${r1(sc)})"><line x1="0" y1="0" x2="0" y2="-62" stroke="${OUT}" stroke-width="4" stroke-linecap="round"/><path d="M0 -62h${tr*46}v18h${-tr*46}z" fill="${a.c}" stroke="${OUT}" stroke-width="2"/>${T(tr*23,-49,a.nom,{s:12,w:700,c:'#fff'})}</g>`;
+    fl+=`<path d="M${lx} ${GY+12}l-5 -9h10z" fill="${a.c}" stroke="${OUT}" stroke-width="1.2"/>`;
+    if(d>.5)fl+=T(lx+(a.k?-6:6),GY+84,a.nom+' : '+(a.v+'').replace('.',',')+' m',{s:17,w:700,c:a.c,a:a.k?'end':'start'});}
+  let puff='';if(d<.8){const q=d/.8;for(let i=0;i<9;i++){const an=rad(-20-i*17),rr=8+q*34;puff+=`<circle cx="${r1(lx-10+rr*Math.cos(an)*1.3)}" cy="${r1(GY-8+rr*Math.sin(an)*.8)}" r="${r1(4+3*q)}" fill="#e9d49a" opacity="${r1(.8*(1-q))}"/>`;}}
+  return {fig:placer(x,GY,SC,g,op),fl,puff};
+}
+function scene(st){
+  const tp=st.tp,c=st.c;
+  let ch=.12;ATH.forEach(a=>{const d=tp-(a.s+RUN+JMP);if(tp>=0&&d>=0)ch=Math.max(ch,cl(1.6-d/1.4,0,1));});
+  const e=ATH.map(a=>etatAth(a,tp,c));
+  let nino='';
+  if(st.nino&&tp<0){nino=placer(655,GY,1.3,bonhomme(QUI.nino,poseMontre(c),{ex:0}))+
+    `<g><path d="M392 52h258a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-52l-8 16l-10-16h-188a12 12 0 0 1-12-12v-40a12 12 0 0 1 12-12z" fill="#fff" stroke="${OUT}" stroke-width="2.5"/>${T(528,79,'C\'est Tom qui a gagné !',{s:19,w:700,c:'#12935b'})}${T(528,101,'Dans 4,15 il y a 15, et 15 &gt; 5 !',{s:17,w:600})}</g>`;}
+  return `<svg viewBox="0 0 700 345" role="img" aria-label="Stade du collège : Inès et Tom au saut en longueur, résultats 4,5 mètres et 4,15 mètres">${BG}${foule(c,ch)}${st.score?tableauScores:''}${e.map(x=>x.fl+x.puff).join('')}${e.map(x=>x.fig).join('')}${nino}</svg>`;
+}
+/* ---------- la piste zoomée de 4 m à 5 m ---------- */
+const ZX=45,ZW=610,zx=v=>r1(ZX+(v-4)*ZW);
+function piste(){
+  let s=`<rect x="0" y="0" width="700" height="266" fill="#fbfdff"/>`;
+  s+=T(20,28,'🔍 Zoom entre 4 m et 5 m',{a:'start',s:20,w:700,c:'#9c1c2a'});
+  s+=`<rect x="${ZX-15}" y="110" width="${ZW+30}" height="34" rx="6" fill="#f4e3a8" stroke="#8a6d3b" stroke-width="2"/>`;
+  for(let i=0;i<40;i++)s+=`<circle cx="${ZX+((i*97)%ZW)}" cy="${116+((i*13)%24)}" r="1.4" fill="#d7c07a"/>`;
+  s+=`<rect x="${ZX-15}" y="150" width="${ZW+30}" height="36" rx="5" fill="#ffe45e" stroke="${OUT}" stroke-width="2"/>`;
+  for(let i=0;i<=10;i++){const xx=zx(4+i/10);s+=`<line x1="${xx}" y1="150" x2="${xx}" y2="${i%5?172:180}" stroke="${OUT}" stroke-width="${i%5?2:3}"/>`+T(xx,208,i===0?'4 m':i===10?'5 m':'4,'+i,{s:i%5?17:20,w:700,f:'Space Mono,monospace'});}
+  [[QUI.ines,4.5],[QUI.tom,4.15]].forEach(([a,v])=>{const x=zx(v),tr=a===QUI.tom?-1:1;
+    s+=`<line x1="${x}" y1="124" x2="${x}" y2="64" stroke="${OUT}" stroke-width="4" stroke-linecap="round"/><path d="M${x} 64h${tr*58}v20h${-tr*58}z" fill="${a.c}" stroke="${OUT}" stroke-width="2"/>${T(x+tr*29,79,a.nom,{s:15,w:700,c:'#fff'})}`+`<circle cx="${x}" cy="124" r="6" fill="${a.c}" stroke="#fff" stroke-width="2"/>`;});
+  s+=`<path d="M${zx(4.1)} 220v8q0 6 6 6h${r1(ZW/10-12)}q6 0 6-6v-8" fill="none" stroke="#17703f" stroke-width="3"/>`+T(zx(4.15),256,'1 graduation = 1 dixième',{s:16,w:700,c:'#17703f'});
+  return `<svg viewBox="0 0 700 266" role="img" aria-label="Zoom de 4 mètres à 5 mètres, graduation de un dixième : Inès à 4,5 mètres, Tom à 4,15 mètres">${s}</svg>`;
+}
+/* ---------- les barres de dixièmes et de centièmes ---------- */
+function barres(compte){
+  let s=T(20,26,'Après les 4 m, qui a sauté le plus loin ?',{a:'start',s:19,w:700,c:'#9c1c2a'});
+  const X0=70,BW=56;
+  [[QUI.ines,50,58],[QUI.tom,15,150]].forEach(([a,n,y])=>{
+    s+=T(X0-8,y+28,a.nom,{a:'end',s:19,w:800,c:a.c});
+    for(let b=0;b<10;b++){for(let k=0;k<10;k++){const idx=b*10+k,x=X0+b*BW+k*BW/10;
+      s+=`<rect x="${r1(x)}" y="${y}" width="${r1(BW/10)}" height="42" fill="${idx<n?a.c:'#fff'}" stroke="${idx<n?'#fff':'#c3d1ec'}" stroke-width="1"/>`;}
+      s+=`<rect x="${X0+b*BW}" y="${y}" width="${BW}" height="42" fill="none" stroke="${OUT}" stroke-width="3"/>`;}
+    if(compte)s+=T(X0,y+68,(a.v===4.5?'4,5 = 4,50 : ':'4,15 : ')+n+' centièmes',{a:'start',s:20,w:700,c:a.c,f:'Space Mono,monospace'});});
+  s+=`<rect x="70" y="238" width="22" height="16" fill="#fff" stroke="${OUT}" stroke-width="3"/>`+T(100,251,'1 bloc = 1 dixième',{a:'start',s:15,w:600})+`<rect x="262" y="238" width="5.6" height="16" fill="#fff" stroke="#c3d1ec"/>`+T(276,251,'1 petite case = 1 centième',{a:'start',s:15,w:600});
+  return `<svg viewBox="0 0 700 262" role="img" aria-label="Deux barres découpées en dixièmes puis en centièmes : Inès 50 centièmes, Tom 15 centièmes">${s}</svg>`;
+}
+const tableau=`<table class="tb rangs" aria-label="les chiffres de 4,5 et de 4,15 rangés par rang"><thead><tr><th></th><th>unités</th><th></th><th class="g">dixièmes</th><th>centièmes</th></tr></thead><tbody>
+<tr><td class="nom">Inès : 4,5</td><td>4</td><td>,</td><td class="g">5</td><td class="vide">0 (inutile)</td></tr>
+<tr><td class="nom">Tom : 4,15</td><td>4</td><td>,</td><td class="g">1</td><td>5</td></tr></tbody></table>`;
+
+/* ---------- l'activité, pas à pas ---------- */
+const ETAPES=[
+  {sc:{score:1},q:"Bienvenue aux Jeux du collège ! Tu es le juge officiel du saut en longueur. Voici le tableau des résultats : Inès 4,5 m, Tom 4,15 m. À ton avis, qui a gagné ? Vote en levant la main !"},
+  {sc:{score:1,nino:1},lancer:1,q:"Nino n'est pas d'accord : pour lui, c'est Tom ! Es-tu d'accord avec Nino ? Pour vérifier, on rejoue le concours."},
+  {sc:{score:1},q:"Regarde bien les drapeaux : où sont tombés Inès et Tom ? Qui a vraiment sauté le plus loin ?"},
+  {sc:{score:1},q:"Les drapeaux sont là : Inès a gagné ! Mais alors, pourquoi 4,5 est plus grand que 4,15, alors que 15 est plus grand que 5 ? On zoome pour comprendre !",v:{c:'ok',t:"Inès a sauté plus loin que Tom : 4,5 > 4,15. Nino s'est trompé."}},
+  {fig:piste,q:"On zoome entre 4 m et 5 m. Chaque petite graduation vaut 1 dixième de mètre. Compte : à combien de graduations après 4 m est Inès ? Et Tom ?"},
+  {fig:()=>barres(false),q:"On découpe encore : chaque dixième est coupé en 10 petites cases. Un petite case est un centième. Compte les petites cases coloriés : combien pour Inès ? Combien pour Tom ?"},
+  {fig:()=>barres(true),q:"Inès : 5 blocs entiers, 50 petites cases. Tom : 1 bloc et 5 petites cases, 15 petites cases.",v:{c:'ok',t:"4,5 = 4,50 : 50 centièmes contre 15 centièmes. Donc 4,5 > 4,15. Un nombre qui a plus de chiffres n'est pas forcément plus grand !"}},
+  {fig:()=>tableau,q:"Pour comparer sans dessin, on range les chiffres dans leurs rangs et on lit de gauche à droite. Les unités sont égales (4 et 4). Les dixièmes sont différents : 5 et 1.",v:{c:'ok',t:"5 dixièmes > 1 dixième, donc 4,5 > 4,15. On s'arrête dès qu'on trouve des chiffres différents."}}
+];
+(function(){
+  const sec=$('#act1'),fig=$('[data-fig]',sec),q=$('[data-q]',sec),v=$('[data-v]',sec),nx=$('[data-next]',sec);
+  let i=0,t0=null,fini=false,raf=0;
+  const tp=()=>t0==null?-1:fini?END:Math.min((performance.now()-t0)/1000,END);
+  function dessiner(){const e=ETAPES[i];if(e.fig)return;fig.innerHTML=scene({...e.sc,c:performance.now()/1000,tp:reduit&&!fini?-1:tp()});}
+  function boucle(){dessiner();if(!reduit&&!ETAPES[i].fig){raf=requestAnimationFrame(boucle);}}
+  function show(){cancelAnimationFrame(raf);const e=ETAPES[i];
+    q.textContent=e.q;
+    if(e.v){v.className='verdict '+e.v.c;v.textContent=e.v.t;}else{v.className='verdict';v.textContent='';}
+    nx.textContent=e.lancer?'▶ Rejouer le concours':'Suite';nx.disabled=false;
+    if(e.fig)fig.innerHTML=e.fig();else boucle();
+    if(i===ETAPES.length-1){nx.hidden=true;$('#regle').hidden=false;}}
+  nx.addEventListener('click',()=>{
+    if(ETAPES[i].lancer&&!fini&&t0==null){nx.disabled=true;t0=performance.now();q.textContent="C'est parti ! Regarde bien…";
+      if(reduit){fini=true;i++;show();return;}
+      const fin=()=>{if((performance.now()-t0)/1000>=END){fini=true;i++;show();}else setTimeout(fin,100);};setTimeout(fin,100);return;}
+    if(i<ETAPES.length-1){i++;show();}});
+  show();
+})();
+
+
+/* ---------- exercice 1 : comparer ---------- */
+const E1=[
+  ['8,3','7,9','&gt;','Parties entières : 8 &gt; 7.'],
+  ['6,4','6,8','&lt;','Même partie entière (6), puis dixièmes : 4 &lt; 8.'],
+  ['2,5','2,12','&gt;','Dixièmes : 5 &gt; 1. Avec des zéros inutiles : 2,50 &gt; 2,12. <b>Attention :</b> 2,12 a plus de chiffres, mais il n\'est pas plus grand.'],
+  ['3,9','3,10','&gt;','3,9 = 3,90 : 9 dixièmes contre 1 dixième. <b>Attention :</b> 3,10 ne se lit pas « dix » après la virgule : c\'est 1 dixième et 0 centième.'],
+  ['3,05','3,5','&lt;','Dixièmes : 0 &lt; 5. Ici le zéro est utile : il garde la place des dixièmes.'],
+  ['0,6','0,60','=','0,6 = 0,60 : le zéro à la fin est inutile, c\'est le même nombre.'],
+  ['12,4','9,99','&gt;','Parties entières : 12 &gt; 9. On ne regarde pas les chiffres après la virgule.'],
+  ['0,305','0,31','&lt;','0,31 = 0,310. Dixièmes égaux (3), puis centièmes : 0 &lt; 1.']
+];
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const E1b=[
+  ['5 + '+fr(3,10),'5,25','&gt;','<b>Piège :</b> 5 + 3/10 n\'est pas 5,03. 3/10 = 3 dixièmes = 0,3, donc 5 + 3/10 = 5,3. Puis 5,3 &gt; 5,25 (dixièmes : 3 &gt; 2).'],
+  [fr(7,10),'0,07','&gt;','<b>Piège :</b> 7/10 = 0,7 (7 dixièmes), pas 0,07. Et 0,7 &gt; 0,07 : il y a 10 fois plus.'],
+  ['3 + '+fr(5,100),'3,5','&lt;','<b>Piège :</b> 5/100 = 5 centièmes = 0,05, donc 3 + 5/100 = 3,05. Et 3,05 &lt; 3,5 (dixièmes : 0 &lt; 5).'],
+  ['0,5 + 0,05','0,6','&lt;','<b>Piège :</b> 0,5 + 0,05 = 0,55 (pas 0,10, ni 0,6). Et 0,55 &lt; 0,60 : dixièmes 5 &lt; 6.'],
+  [fr(10,100),'0,1','=','<b>Piège :</b> 10 centièmes valent 1 dixième : 10/100 = 0,10 = 0,1. C\'est le même nombre.']
+];
+$('#l1b').innerHTML=E1b.map(e=>`<li><span class="num">${e[0]}</span> <span class="hole has"><span class="qm q">?</span><span class="ans">${e[2]}</span></span> <span class="num">${e[1]}</span><span class="sol s">${e[3]}</span></li>`).join('');
+$('#l1').innerHTML=E1.map(e=>`<li><span class="num">${e[0]}</span> <span class="hole has"><span class="qm q">?</span><span class="ans">${e[2]}</span></span> <span class="num">${e[1]}</span><span class="sol s">${e[3]}</span></li>`).join('');
+
+/* ---------- exercice 2 : qui a raison ? ---------- */
+const E2=[
+  ['Léa','« 4,36 est plus grand que 4,6, parce qu\'il a plus de chiffres. »',false,'<b>Léa a tort.</b> 4,6 € = 4,60 €, et 4,60 € &gt; 4,36 €. Avoir plus de chiffres ne rend pas un nombre plus grand : on compare les dixièmes (6 &gt; 3).'],
+  ['Tom','« 8,7 est plus petit que 8,12, parce que 7 est plus petit que 12. »',false,'<b>Tom a tort.</b> 8,7 € = 8,70 €, et 8,70 € &gt; 8,12 €. 7 dixièmes sont plus grands que 1 dixième : ce sont les <b>dixièmes</b> qu\'on compare (7 et 1), pas 7 et 12.'],
+  ['Nino','« 5,2 et 5,20, c\'est le même nombre. »',true,'<b>Nino a raison.</b> 5,2 € = 5,20 € : 2 dixièmes valent 20 centièmes. Un zéro à la fin de la partie décimale est inutile.'],
+  ['Mina','« 9,8 est plus petit que 10,2, même si 8 est plus grand que 2. »',true,'<b>Mina a raison.</b> On compare d\'abord les parties entières : 9 &lt; 10. Les chiffres après la virgule ne servent pas ici.'],
+  ['Yanis ★','« 3,41 est plus grand que 3,4, parce que 41 est plus grand que 4. » A-t-il raison ? Sa méthode marche-t-elle à chaque fois ?',null,'<b>Sa réponse est juste, mais sa méthode est fausse.</b> 3,41 &gt; 3,40, d\'accord. Mais teste sa méthode avec 3,5 et 3,41 : elle dirait 3,41 &gt; 3,5 (car 41 &gt; 5), alors que 3,5 = 3,50 &gt; 3,41. On ne compare pas les parties décimales comme des nombres entiers.'],
+  ['Ina ★','« J\'ai rajouté un zéro après la virgule : 3,5 devient 3,05, et c\'est le même nombre. » A-t-elle raison ?',false,'<b>Ina a tort.</b> Le zéro à la <b>fin</b> est inutile (3,5 = 3,50), mais ici il est <b>entre la virgule et le 5</b> : il pousse le 5 aux centièmes. 3,05 &lt; 3,5 : 5 centièmes contre 5 dixièmes.']
+];
+const KEY={'Léa':'lea','Tom':'tom','Nino':'nino','Mina':'mina','Ina ★':'ina','Yanis ★':'yanis'};
+const avatar=n=>`<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${QUI[KEY[n]].c}" opacity=".18"/><g transform="translate(32 35) scale(1.9)">${tete([0,0],QUI[KEY[n]],0,15)}</g></svg>`;
+$('#g2').innerHTML=E2.map(e=>`<div class="case ${e[2]===null?'':e[2]?'oui':'non'}"><div class="qui">${avatar(e[0])}<span class="let">${e[0]}</span></div><p class="dit">${e[1]}</p><p class="rep"><span class="q">a raison ou a tort ?</span><span class="sol s">${e[3]}</span></p></div>`).join('');
+
+/* ---------- exercice 3 : le chiffre caché ---------- */
+const C='<span class="hole">&nbsp;</span>';
+const E3=[
+  ['5,'+C+'2','5,3','&lt;','0, 1 ou 2','5,02, 5,12 et 5,22 sont plus petits que 5,3 = 5,30. Mais 5,32 est plus grand que 5,30.'],
+  ['7,'+C+'5','7,8','&gt;','8 ou 9','7,85 &gt; 7,80 et 7,95 &gt; 7,80. Mais 7,75 &lt; 7,80 : un 7 aux dixièmes ne suffit pas.'],
+  ['6,3'+C,'6,37','&gt;','8 ou 9',''],
+  ['9,'+C+'0','9,7','=','7','9,7 = 9,70, donc le chiffre caché ne peut être que 7.']
+];
+E3[2][4]='6,38 et 6,39 sont plus grands que 6,37. De 6,30 à 6,37, ils sont plus petits ou égaux à 6,37.';
+const E3b=[
+  [C+',5','9,5','&gt;','aucun chiffre','Même avec 9, on obtient 9,5 : c\'est égal, pas plus grand. Avec 0 à 8, c\'est plus petit.'],
+  ['5,'+C+C,'5,03','&lt;','5,00 ; 5,01 ; 5,02','<b>Piège :</b> 5,00 compte (c\'est 5). Il faut 0 aux dixièmes (sinon 5,1… dépasse 5,03), puis 0, 1 ou 2 aux centièmes : trois nombres.'],
+  ['6,'+C+'3','6,'+C+'2','&gt;','aucun chiffre ne rend la ligne vraie : elle est toujours <b>fausse</b>','<b>Piège :</b> les deux cases cachent le <b>même</b> chiffre. Les dixièmes sont égaux, donc on regarde les centièmes : 3 &gt; 2. Alors 6,◻3 est toujours <b>plus grand</b> que 6,◻2, jamais plus petit.']
+];
+$('#l3b').innerHTML=E3b.map(e=>`<li><span class="num">${e[0]} ${e[2]} ${e[1]}</span><span class="sol s"><b>${e[3]}.</b> ${e[4]}</span></li>`).join('');
+$('#l3').innerHTML=E3.map(e=>`<li><span class="num">${e[0]} ${e[2]} ${e[1]}</span><span class="sol s"><b>${e[3]}.</b> ${e[4]}</span></li>`).join('');
+
+/* ---------- exercice 4 : le gagnant ---------- */
+const E4=[
+  ['Course de 50 m <small>(le plus petit temps gagne)</small>','Mina : 9,8 s &nbsp;·&nbsp; Hugo : 9,75 s','🥇 <b>Hugo.</b> 9,8 = 9,80 et 9,75 &lt; 9,80 : Hugo a mis moins de temps.'],
+  ['Saut en hauteur <small>(la plus grande hauteur gagne)</small>','Zoé : 1,09 m &nbsp;·&nbsp; Lucas : 1,1 m','🥇 <b>Lucas.</b> 1,1 m = 1,10 m = 1 m 10 cm, et 1,09 m = 1 m 9 cm. Lucas a sauté plus haut.'],
+  ['Lancer de balle <small>(le lancer le plus long gagne)</small>','Inès : 23,4 m &nbsp;·&nbsp; Sam : 23,40 m','🤝 <b>Égalité.</b> 23,4 = 23,40 : le zéro à la fin est inutile.'],
+  ['Course de haies <small>(le plus petit temps gagne)</small>','Eva : 11,03 s &nbsp;·&nbsp; Sam : 11,3 s','🥇 <b>Eva.</b> 11,3 = 11,30 et 11,03 &lt; 11,30 : Eva a mis moins de temps.']
+];
+$('#l4b').innerHTML=`<li><b>Relais <small>(le plus petit temps gagne)</small></b><br><span class="num">Léo : 8,7 s &nbsp;·&nbsp; Aya : 8,07 s &nbsp;·&nbsp; Max : 8,70 s</span><span class="sol s">🥇 <b>Aya gagne</b> : 8,07 est le plus petit temps. 🤝 <b>Léo et Max sont à égalité</b> pour la 2e place : 8,7 = 8,70.</span></li>`;
+$('#l4b').insertAdjacentHTML('beforeend',`<li><b>Saut en longueur <small>(le plus long gagne)</small></b><br><span class="num">Ali : 4,5 m &nbsp;·&nbsp; Bea : 4 m 8 cm &nbsp;·&nbsp; Chloé : 4 m 50 cm</span><span class="sol s"><b>Piège :</b> 4 m 8 cm = 4,08 m (8 centièmes), pas 4,8 m. 🥇 <b>Ali et Chloé sont à égalité</b> : 4 m 50 cm = 4,50 m = 4,5 m. <b>Bea est dernière</b> : 4,08 &lt; 4,5.</span></li>`);
+$('#l4').innerHTML=E4.map(e=>`<li><b>${e[0]}</b><br><span class="num">${e[1]}</span><span class="sol s">${e[2]}</span></li>`).join('');
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch9 */:root:root:root{--bg:#f6fbf3;--grid:#d8ebd0;--line:#bfdcb3}</style>

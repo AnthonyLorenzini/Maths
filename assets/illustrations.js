@@ -151,6 +151,14 @@
     '<path class="f-b s-i" d="M12 54V18L60 54Z" stroke-width="3"/>' +
     '<path class="s-i" d="M12 47H19V54" fill="none" stroke-width="2.2"/>' + etiqs;
   const SEANCES = {
+    // 6e ch.9 : Nombres décimaux, comparaison et arrondi
+    "6e-ch9-s1": svg( // qui a sauté le plus loin ? le bac à sable et deux drapeaux plantés à des distances différentes
+      '<rect class="f-s s-i" x="4" y="46" width="64" height="14" rx="3" stroke-width="2.8"/>' +
+      '<line class="s-i" x1="26" y1="48" x2="26" y2="22" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="f-b s-i" d="M26 22L14 27L26 32Z" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<line class="s-i" x1="48" y1="48" x2="48" y2="12" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="f-c s-i" d="M48 12L60 17L48 22Z" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle class="f-i" cx="26" cy="49" r="2.4"/><circle class="f-i" cx="48" cy="49" r="2.4"/>'),
     // 6e ch.8 : Vocabulaire des angles
     "6e-ch8-s1": svg( // c'est quoi, un angle ? des ciseaux ouverts : la vis est le sommet, les lames sont les côtés
       '<path class="f-c" d="M30 40L64 26A37 37 0 0 1 64 54Z"/>' +
@@ -602,6 +610,15 @@
     '<circle class="f-s s-i" cx="12" cy="58" r="5" stroke-width="2.4"/>'
   );
 
+  // ----- 6e ch.9 : décimaux, comparaison et arrondi — deux tuiles de nombres autour d'un signe « > »
+  const comparaison = svg(
+    '<rect class="f-b s-i" x="3" y="23" width="26" height="22" rx="5" stroke-width="3"/>' + lab(16, 34.5, '4,5', 10.5) +
+    '<rect class="f-c s-i" x="43" y="23" width="26" height="22" rx="5" stroke-width="3"/>' + lab(56, 34.5, '4,15', 9) +
+    '<path class="s-s" d="M32 27L40 34L32 41" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path class="s-i" d="M6 56H66" fill="none" stroke-width="3" stroke-linecap="round"/>' +
+    '<path class="s-i" d="M6 52V60M18 53V59M30 53V59M42 53V59M54 53V59M66 52V60" fill="none" stroke-width="2.2" stroke-linecap="round"/>'
+  );
+
   window.ILLU = {
     "6e-ch1": numeration,
     "6e-ch2": droites,
@@ -611,6 +628,7 @@
     "6e-ch6": quotients,
     "6e-ch7": proportionnalite,
     "6e-ch8": angles,
+    "6e-ch9": comparaison,
     "6e-defis": defis,
     "5e-auto": auto,
     "4e-ch1": pourcentages,

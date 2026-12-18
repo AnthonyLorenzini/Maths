@@ -905,6 +905,35 @@ window.SITE = {
           ]
         },
         {
+          id: "6e-ch9", num: 9, titre: "Nombres décimaux : comparaison et arrondi", prive: true,
+          resume: "Comparer, ranger, encadrer et intercaler des nombres décimaux, puis donner une valeur arrondie.",
+          seances: [
+            {
+              titre: "Qui a sauté le plus loin ?", duree: "50 min",
+              contenu: [
+                "Les Jeux du collège (15 min, projeté, pas à pas) : le tableau des résultats du saut en longueur affiche Inès 4,5 m et Tom 4,15 m ; on vote à main levée, Nino dit que c'est Tom (« 15 > 5 »). On rejoue le concours en animation : Inès et Tom courent, sautent et plantent leur drapeau. On zoome entre 4 m et 5 m (graduations d'un dixième), puis deux barres découpées en dixièmes et en centièmes (50 petites cases contre 15), enfin le tableau des rangs : on lit de gauche à droite et on s'arrête au premier chiffre différent.",
+                "Exercice 1 (10 min, cahier) : plus grand, plus petit ou égal ? Huit comparaisons avec <, > ou =. Pour les rapides ★ : cinq comparaisons où les nombres sont écrits avec des fractions décimales ou des additions (5 + 3/10 et 5,25 ; 3 + 5/100 et 3,5 ; 10/100 et 0,1).",
+                "Exercice 2 (8 min, cahier) : qui a raison ? Quatre élèves donnent leur avis (plus de chiffres, 7 contre 12, zéro à la fin, parties entières). ★ Yanis a la bonne réponse avec une mauvaise méthode, Ina ajoute un zéro entre la virgule et le 5.",
+                "Exercice 3 (8 min, cahier) : le chiffre caché ; écrire tous les chiffres qui rendent la ligne vraie. ★ Un cas sans solution (◻,5 > 9,5), un cas à trois nombres (5,◻◻ < 5,03) et un cas à deux cases identiques (6,◻3 > 6,◻2).",
+                "Exercice 4 (8 min, cahier) : le gagnant ; quatre épreuves sportives où le plus petit temps ou la plus grande mesure gagne, avec une égalité. ★ Un relais à trois élèves (8,7 s ; 8,07 s ; 8,70 s) et un saut en longueur en mètres et centimètres (4,5 m ; 4 m 8 cm ; 4 m 50 cm).",
+                "Défi (pour les rapides) : avec les cartes 3, 5, 8 et la virgule, écrire le plus grand nombre (85,3), le plus petit (3,58), puis tous les nombres possibles (il y en a 12)."
+              ],
+              ressources: ["6e-ch9-s1"],
+              retenir: [
+                "Pour **comparer** deux nombres décimaux, je compare d'abord les **parties entières**. Si elles sont égales, je compare les **dixièmes**, puis les **centièmes**… et je m'arrête au premier chiffre différent.",
+                "Je peux ajouter des **zéros inutiles** pour avoir autant de chiffres après la virgule : 4,5 = 4,50.",
+                "Avoir **plus de chiffres** après la virgule ne rend pas un nombre plus grand : 4,5 > 4,15.",
+                "À ne pas confondre : le zéro à la **fin** est inutile (3,5 = 3,50), mais le zéro **entre la virgule et un chiffre** est utile (3,05 est plus petit que 3,5)."
+              ],
+              exemple: "Au saut en longueur, Inès a sauté 4,5 m et Tom 4,15 m. 4,5 = 4,50 : 50 centièmes contre 15 centièmes, donc Inès a sauté plus loin.",
+              savoir: "comparer deux nombres décimaux, même quand ils n'ont pas le même nombre de chiffres après la virgule."
+            }
+          ],
+          ressources: [
+            { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" }
+          ]
+        },
+        {
           id: "6e-defis", num: null, titre: "Défis calcul",
           resume: "Calculer avec les prix et les durées, en solo ou en équipes.",
           ressources: [
