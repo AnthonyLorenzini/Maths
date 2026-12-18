@@ -982,7 +982,10 @@ window.SITE = {
           versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch3-4-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch3-4-corrige-A-et-B.pdf" } ] },
         { chapitre: "4e-ch3", etiquette: "Chapitre 3 · Petit test", titre: "Petit test — Décomposition et problèmes de répartition",
           resume: "Nombres premiers, décomposition en facteurs premiers, fraction irréductible et plus grand nombre de lots. 15 min, sur 20. Les versions A et B sont dans le même fichier.", ajout: "2026-11-03",
-          versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch3-petit-test-repartition-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch3-petit-test-repartition-corrige-A-et-B.pdf" } ] }
+          versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch3-petit-test-repartition-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch3-petit-test-repartition-corrige-A-et-B.pdf" } ] },
+        { chapitre: "4e-ch6", etiquette: "Chapitre 6 · Petit test", titre: "Petit test — Rectangle ou pas ?",
+          resume: "Prouver qu'un triangle est rectangle ou non, réciproque et contraposée d'une phrase. 15 min, avec calculatrice, sur 20. Les versions A et B sont dans le même fichier.", ajout: "2026-12-18",
+          versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch6-petit-test-rectangle-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch6-petit-test-rectangle-corrige-A-et-B.pdf" } ] }
       ],
       chapitres: [
         {

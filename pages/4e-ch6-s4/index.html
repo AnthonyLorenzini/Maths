@@ -169,18 +169,20 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
 
 <!-- ======================= Petit test ======================= -->
 <section class="panel">
-  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test · Rectangle ou pas&nbsp;? <span class="pill">12 min</span></h2>
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test · Rectangle ou pas&nbsp;? <span class="pill">15 min</span></h2>
   <div class="test">
     <ul>
       <li><b>Calculatrice autorisée.</b></li>
       <li>Réponds sur ta fiche.</li>
       <li>Tu as fini&nbsp;? Relis ta rédaction.</li>
     </ul>
-    <div class="chrono" id="chrono" aria-live="polite">12:00</div>
+    <div class="chrono" id="chrono" aria-live="polite">15:00</div>
   </div>
   <div class="row" style="margin-top:10px">
     <button class="btn main" id="chrono-go">Lancer le chrono ▶</button>
-    <button class="btn" id="chrono-raz">Remettre à 12:00</button>
+    <button class="btn" id="chrono-raz">Remettre à 15:00</button>
+    <a class="btn" href="../../evaluations/4e/4e-ch6-petit-test-rectangle-sujets-A-et-B.pdf" target="_blank" rel="noopener">Sujets A et B (PDF)</a>
+    <a class="btn" href="../../evaluations/4e/4e-ch6-petit-test-rectangle-corrige-A-et-B.pdf" target="_blank" rel="noopener">Corrigé (PDF)</a>
   </div>
 </section>
 
@@ -316,9 +318,9 @@ header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-
   function el(nom, attrs, parent){ var e = document.createElementNS(NS, nom); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function $(id){ return document.getElementById(id); }
 
-  /* ---------- chrono 12 min ---------- */
+  /* ---------- chrono 15 min ---------- */
   (function(){
-    var DUREE = 720, reste = DUREE, tic = null, aff = $("chrono"), go = $("chrono-go");
+    var DUREE = 900, reste = DUREE, tic = null, aff = $("chrono"), go = $("chrono-go");
     function maj(){ var m = Math.floor(reste / 60), s = reste % 60; aff.textContent = m + ":" + (s < 10 ? "0" : "") + s; aff.classList.toggle("fin", reste === 0); }
     function stop(){ clearInterval(tic); tic = null; go.textContent = reste === 0 ? "Terminé" : "Reprendre ▶"; go.disabled = reste === 0; }
     go.onclick = function(){
