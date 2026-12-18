@@ -247,7 +247,85 @@ h1 .neige{display:inline-block;color:var(--blue);font-size:.7em;vertical-align:.
       <div class="fig part" id="fxf"></div>
     </div>
   </section>
+  <!-- ================= L'ATELIER À FLOCONS ================= -->
+  <section class="ex" id="atelier">
+    <div class="ex-h"><h2>L'atelier <small>à flocons</small></h2></div>
+    <p class="obj"><b>Objectif :</b> découper la part ★ et voir le flocon se déplier en direct.</p>
+    <p class="consigne">Touche le papier pour poser les coins de ta découpe, puis touche le <b>premier point</b> (ou « Couper ») pour donner le coup de ciseaux.</p>
+    <div class="dep">
+      <div class="fig at-fig"><svg id="at-part" viewBox="-64 -106 78 114" aria-label="la part étoile, à découper"></svg></div>
+      <div class="fig at-fig"><svg id="at-flocon" viewBox="-108 -108 216 216" aria-label="le flocon déplié, en direct"></svg></div>
+    </div>
+    <div class="row">
+      <button class="btn main" id="at-couper" disabled>✂ Couper</button>
+      <button class="btn" id="at-annuler" disabled>↶ Annuler</button>
+      <button class="btn" id="at-effacer">Nouveau papier</button>
+      <button class="btn" id="at-classe">Flocon de la classe</button>
+      <label class="hint"><input type="checkbox" id="at-plis"> Montrer les plis</label>
+    </div>
+  </section>
 </div>
+<style>
+#at-part{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;max-height:62vh;width:100%;height:auto;background:repeating-linear-gradient(45deg,#fbf3f8 0 6px,#fff 6px 12px);border-radius:10px}
+#at-flocon{max-height:62vh;width:100%;height:auto}
+#atelier .at-fig{display:flex;justify-content:center}
+#atelier button:disabled{opacity:.4;cursor:default}
+</style>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const rad=d=>d*Math.PI/180,pol=(r,a)=>[r*Math.cos(rad(a)),r*Math.sin(rad(a))];
+const S=p=>(+p[0].toFixed(2))+' '+(+(-p[1]).toFixed(2));   // maths (y vers le haut) -> SVG
+const pts=P=>P.map(p=>S(p).replace(' ',',')).join(' ');
+/* les 12 copies : 6 tours et 6 miroirs */
+const T12=[0,60,120,180,240,300].flatMap(a=>[`rotate(${a})`,`rotate(${a}) scale(-1,1)`]);
+/* la part ★ : entre 90° et 120°, rayon 100 ; la zone de découpe est coupée à la part (on ne coupe que le papier plié) */
+const A=pol(100,120),B=pol(100,90);
+const WEDGE=`M${S(pol(1,270))}L${S(pol(160,89.6))}L${S(pol(160,120.4))}Z`;
+/* le flocon de la classe (séance 5) */
+const CLASSE=[[[0,0],[-6.0,10.39],[-5,24.5],[0,12]],[[-13.0,22.52],[-11.78,32.46],[-21.0,36.37]],[[-23.0,39.84],[-14,55],[-33.0,57.16]],[[0,51],[-4.2,56.0],[0,61]],[[-36.0,62.35],[-13,68],[-30.9,95.11],[-40.17,123.64],[-57.6,99.77]],[[-31.45,126.14],[-24.19,97.03],[-6.5,79],[-3.49,99.94],[-4.54,129.92]]];
+let cuts=[],cur=[];
+const part=$('#at-part'),fl=$('#at-flocon');
+function draw(){
+  const holes=cuts.map(c=>`<polygon points="${pts(c)}"/>`).join('');
+  /* --- la part --- */
+  let s=`<defs><clipPath id="atcw"><path d="${WEDGE}"/></clipPath>
+    <mask id="atmp"><rect x="-80" y="-120" width="110" height="140" fill="#fff"/><g clip-path="url(#atcw)" fill="#000" stroke="#000" stroke-width=".4">${holes}</g></mask></defs>`;
+  s+=`<path d="M0 0L${S(B)}A100 100 0 0 0 ${S(A)}Z" fill="#dcebff" stroke="var(--ink)" stroke-width="1.1" mask="url(#atmp)"/>`;
+  s+=`<path d="M0 0L${S(B)}M0 0L${S(A)}" stroke="var(--muted)" stroke-width=".7" stroke-dasharray="2.4 2" fill="none" mask="url(#atmp)"/>`;
+  s+=`<g mask="url(#atmp)">${etoile([-9.5,46],2.8)}</g>`;
+  if(cur.length){
+    s+=`<polyline points="${pts(cur)}" fill="rgba(214,40,57,.12)" stroke="#d62839" stroke-width=".8" stroke-linejoin="round"/>`;
+    cur.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${-p[1]}" r="${i?1.3:2.2}" fill="${i?'#d62839':'#fff'}" stroke="#d62839" stroke-width=".7"/>`;});
+  }
+  part.innerHTML=s;
+  /* --- le flocon déplié --- */
+  let f=`<defs><radialGradient id="atng"><stop offset="0" stop-color="#2c4a9a"/><stop offset="1" stop-color="#1b2a5e"/></radialGradient>
+    <clipPath id="atcw2"><path d="${WEDGE}"/></clipPath>
+    <g id="atzc"><g clip-path="url(#atcw2)">${holes}</g></g>
+    <mask id="atmf"><circle r="100" fill="#fff"/><g fill="#000" stroke="#000" stroke-width=".6">${T12.map(t=>`<use href="#atzc" transform="${t}"/>`).join('')}</g></mask></defs>
+    <rect x="-108" y="-108" width="216" height="216" rx="14" fill="url(#atng)"/>
+    <circle r="100" fill="#f4f9ff" mask="url(#atmf)"/>`;
+  if($('#at-plis').checked){for(let a=0;a<180;a+=30){const p=pol(100,a),q=pol(100,a+180);f+=`<line x1="${p[0]}" y1="${-p[1]}" x2="${q[0]}" y2="${-q[1]}" stroke="#9fb6e8" stroke-width=".6" stroke-dasharray="3 3"/>`;}
+    f+=`<path d="M0 0L${S(B)}A100 100 0 0 0 ${S(A)}Z" fill="none" stroke="#ffd84a" stroke-width="1.4"/>`;}
+  fl.innerHTML=f;
+  $('#at-couper').disabled=cur.length<3;$('#at-annuler').disabled=!(cur.length||cuts.length);
+}
+function etoile(c,r){let p=[];for(let k=0;k<10;k++){const rr=k%2?r*.42:r;p.push([c[0]+rr*Math.cos(rad(90+36*k)),c[1]+rr*Math.sin(rad(90+36*k))]);}
+  return `<polygon points="${pts(p)}" fill="#ffd84a" stroke="var(--ink)" stroke-width=".6" stroke-linejoin="round"/>`;}
+function couper(){if(cur.length>=3){cuts.push(cur);cur=[];draw();}}
+part.addEventListener('pointerdown',e=>{
+  const m=part.getScreenCTM().inverse(),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m),p=[pt.x,-pt.y];
+  if(cur.length>=3&&Math.hypot(p[0]-cur[0][0],p[1]-cur[0][1])<3.5){couper();return;}
+  cur.push(p);draw();});
+$('#at-couper').onclick=couper;
+$('#at-annuler').onclick=()=>{if(cur.length)cur.pop();else cuts.pop();draw();};
+$('#at-effacer').onclick=()=>{cuts=[];cur=[];draw();};
+$('#at-classe').onclick=()=>{cuts=CLASSE.map(c=>c.map(p=>p.slice()));cur=[];draw();};
+$('#at-plis').onchange=draw;
+draw();
+})();
+</script>
 <script>
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
