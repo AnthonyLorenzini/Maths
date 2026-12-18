@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 2 — Réduire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+/* ===== Chapitre 7 · Expressions littérales ===== */
+header.banniere{background:#0f8b8d}
+header.banniere .bulle{color:var(--ink)}
+.flash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.flash{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.piege{margin-top:10px;border-left:5px solid var(--chaud);background:var(--chaud-bg);border-radius:0 8px 8px 0;padding:8px 12px}
+.piege p{margin:2px 0}
+.mini-rect{display:block;width:100%;max-width:250px;height:auto;margin:6px 0}
+.fig-cote{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 12px;align-items:start}
+.fig-cote .mini-rect{margin:2px 0 0}
+@media (max-width:520px){.fig-cote{grid-template-columns:minmax(0,1fr)}}
+/* ===== Séance 2 : les boîtes et les carrés ===== */
+.anim svg{display:block;width:100%;height:auto}
+.anim .it{transition:transform .75s cubic-bezier(.45,0,.25,1),opacity .45s}
+.anim .it.sans{transition:none}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .saute{animation:saute .5s ease}
+@keyframes saute{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+.anim .trace{stroke-dasharray:400;stroke-dashoffset:400;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .compte{opacity:0;animation:apparait .35s ease forwards}
+.anim .g-g{animation:vers-d .9s ease}
+.anim .g-d{animation:vers-g .9s ease}
+@keyframes vers-d{0%,100%{transform:translateX(0)}45%{transform:translateX(22px)}60%{transform:translateX(14px)}}
+@keyframes vers-g{0%,100%{transform:translateX(0)}45%{transform:translateX(-22px)}60%{transform:translateX(-14px)}}
+.anim .secoue{transform-box:fill-box;transform-origin:center;animation:secoue2 .5s ease}
+@keyframes secoue2{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.anim .it{transition:none}.anim .neuf,.anim .saute,.anim .g-g,.anim .g-d,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .compte{animation:none;opacity:1}}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink)}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+.calc span.c{font:700 1.2rem/1.25 var(--f-num)}
+.copie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:6px 0;background:#fffdf3;border:1.5px dashed var(--line);border-radius:6px;padding:6px 10px}
+.copie span{font:700 1.15rem/1.35 var(--f-num);font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--f-num)}
+.copie span i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:4px}
+</style>
+
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 7 · Expressions littérales</span><div class="bulle">Je ne connais pas la longueur de mes boîtes… mais je sais les ranger&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="carton-boxy"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><rect x="40" y="126" width="14" height="18" rx="4" fill="#1b2a5e"/><rect x="66" y="126" width="14" height="18" rx="4" fill="#1b2a5e"/><path d="M28 48L12 30H50L58 48Z" fill="#f7d49b" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/><path d="M92 48L108 30H70L62 48Z" fill="#f7d49b" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="46" width="68" height="82" rx="5" fill="#e9b26a" stroke="#1b2a5e" stroke-width="4"/><rect x="53" y="48" width="14" height="22" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2"/><circle cx="46" cy="80" r="5" fill="#1b2a5e"/><circle cx="74" cy="80" r="5" fill="#1b2a5e"/><circle cx="48" cy="78" r="1.6" fill="#fff"/><circle cx="76" cy="78" r="1.6" fill="#fff"/><path d="M48 91q12 8 24 0" stroke="#1b2a5e" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="60" y="121" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="26" fill="#1b2a5e">x</text><line x1="26" y1="96" x2="12" y2="112" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:94px 96px"><line x1="94" y1="96" x2="108" y2="76" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="72" r="7" fill="#fff" stroke="#1b2a5e" stroke-width="3.5"/></g></svg>
+  <h1>Séance 2 · <span>Réduire</span></h1>
+  <p class="sub"><span class="gl" data-t="reduire">Réduire</span> une <span class="gl" data-t="expression-litterale">expression littérale</span>, c'est l'écrire plus courte, sans changer sa valeur. Boxy va nous montrer comment, avec ses boîtes.</p>
+</header>
+
+<!-- ======================= Flash ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Flash <span class="pill">de tête</span></h2>
+  <p style="margin:0">Écris seulement les résultats sur ton cahier.</p>
+  <div class="flash">
+    <div><i>a)</i>(−7) × 3<span class="rep" hidden>−21<small>signes contraires : le produit est négatif</small></span></div>
+    <div><i>b)</i>−5 − 8<span class="rep" hidden>−13<small>on recule encore de 8</small></span></div>
+    <div><i>c)</i>4 − 3 × 2<span class="rep" hidden>−2<small>la multiplication d'abord : 4 − 6</small></span></div>
+    <div><i>d)</i>2<var>x</var> + 1 pour <var>x</var> = −3<span class="rep" hidden>−5<small>2 × (−3) + 1 = −6 + 1</small></span></div>
+    <div class="txt"><i>e)</i>Pour <var>n</var> = 4, a-t-on 3 + <var>n</var> = 3<var>n</var> ?<span class="rep" hidden>Non<small>3 + 4 = 7, mais 3 × 4 = 12</small></span></div>
+    <div class="txt"><i>f)</i>Quelle est la longueur du côté « ? » ?
+      <svg class="tri" viewBox="0 0 110 80" role="img" aria-label="Triangle rectangle : hypoténuse 10, un côté de l'angle droit 6, l'autre inconnu"><path d="M15 66V12L87 66Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M15 56H25V66" fill="none" stroke="#1b2a5e" stroke-width="2.5"/><text x="6" y="43" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="14" fill="#1b2a5e">6</text><text x="61" y="33" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="14" fill="#1b2a5e">10</text><text x="51" y="79" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="16" fill="#d62839">?</text></svg>
+      <span class="rep" hidden>8<small>10² − 6² = 100 − 36 = 64</small></span></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="flash-btn">Réponses</button></div>
+</section>
+
+<!-- ======================= Activité 1 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · Les boîtes de Boxy</h2>
+  <p style="margin:0">Boxy déménage. Toutes ses boîtes ont la même longueur <var>x</var>… et personne ne la connaît. Peut-on quand même dire combien ça fait ?</p>
+  <div class="scene anim" id="a1">
+    <div class="secours" id="a1-secours"><var>x</var> + <var>x</var> = 2<var>x</var> · 3<var>x</var> + 2<var>x</var> = 5<var>x</var> · 5<var>x</var> − 2<var>x</var> = 3<var>x</var> · 3 + <var>x</var> ne se réduit pas · 2<var>x</var> + 3 + <var>x</var> = 3<var>x</var> + 3</div>
+    <svg id="a1-svg" viewBox="0 0 800 236" role="img" aria-label="Des boîtes de longueur x, que l'on range bout à bout, et des petits cubes de longueur 1" hidden>
+      <text id="a1-eq" x="400" y="56" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="44" fill="#1b2a5e"></text>
+      <rect x="20" y="176" width="760" height="10" rx="5" fill="#c3d1ec"/>
+      <g id="a1-items"></g>
+      <g id="a1-lay"></g>
+    </svg>
+    <div class="legende"><p class="cap" id="a1-cap"></p><p class="val" id="a1-val"></p></div>
+  </div>
+  <div class="chips" id="a1-chips"><b class="lib">Longueur d'une boîte :</b>
+    <button class="chip ferme" data-v="" aria-pressed="true"><var style="color:inherit">x</var> = ?</button>
+    <button class="chip" data-v="3" aria-pressed="false"><var style="color:inherit">x</var> = 3</button>
+    <button class="chip" data-v="5" aria-pressed="false"><var style="color:inherit">x</var> = 5</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a1-next">Étape suivante ▶</button>
+    <button class="btn" id="a1-reset">Recommencer</button>
+    <span class="compteur" id="a1-compteur"></span>
+    <button class="btn" id="a1-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a1-concl" hidden>
+    <p>On regroupe ce qui est de <b>la même sorte</b> : <span class="num"><var>x</var> + <var>x</var> = 2<var>x</var></span> ; <span class="num">3<var>x</var> + 2<var>x</var> = 5<var>x</var></span> ; <span class="num">5<var>x</var> − 2<var>x</var> = 3<var>x</var></span>.</p>
+    <p>Un nombre seul et des <var>x</var>, ce n'est pas la même sorte : <span class="num">3 + <var>x</var></span> ne se réduit pas, et ce n'est <b>pas</b> 3<var>x</var>.</p>
+    <p>Dans un mélange, on range chaque sorte ensemble : <span class="num">2<var>x</var> + 3 + <var>x</var> = 3<var>x</var> + 3</span>.</p>
+  </div>
+</section>
+
+<!-- ======================= Exercices 1 et 2 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis tes réponses.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Range les boîtes</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Réduis. Si c'est impossible, écris « impossible ».</p>
+        <div class="calc"><span class="c"><i>a)</i><var>x</var> + <var>x</var> + <var>x</var></span><span class="c"><i>b)</i>4<var>x</var> + 6<var>x</var></span><span class="c"><i>c)</i>9<var>x</var> − 5<var>x</var></span><span class="c"><i>d)</i>2<var>x</var> + <var>x</var></span><span class="c"><i>e)</i>5 + 2<var>x</var></span><span class="c"><i>f)</i>3<var>x</var> + 7 + 2<var>x</var></span></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>g)</b> Réduis : <span class="num">7<var>x</var> − 3 + 2<var>x</var> − 5<var>x</var> + 10</span></p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Compte les boîtes. d) <var>x</var> tout seul, c'est 1 boîte. e) Un nombre et des boîtes : pas la même sorte. Défi : chaque terme garde le signe qui est devant lui. Range les <var>x</var> d'un côté, les nombres de l'autre.</div>
+        <div class="sol" hidden><p>a) 3<var>x</var> &nbsp; b) 10<var>x</var> &nbsp; c) 4<var>x</var> &nbsp; d) 3<var>x</var>, car <var>x</var> = 1<var>x</var></p><p>e) Impossible : un nombre et des <var>x</var> ne se regroupent pas (on peut l'écrire 2<var>x</var> + 5, c'est pareil). Piège classique : ce n'est <b>pas</b> 7<var>x</var>. &nbsp; f) 5<var>x</var> + 7</p><p>g) Les <var>x</var> : 7<var>x</var> + 2<var>x</var> − 5<var>x</var> = 4<var>x</var> (7 + 2 − 5 = 4). Les nombres : −3 + 10 = 7. Réponse : <b>4<var>x</var> + 7</b>. Vérification avec <var>x</var> = 2 : 14 − 3 + 4 − 10 + 10 = 15 et 4 × 2 + 7 = 15.</p></div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Le food-truck</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Un sandwich coûte <var>x</var> €. Une boisson coûte 2 €.</p>
+        <p>Jade prend 3 sandwichs et 2 boissons. Malik prend 2 sandwichs et 1 boisson.</p>
+        <p><b>a)</b> Écris, avec <var>x</var>, le prix payé par Jade, puis par Malik.</p>
+        <p><b>b)</b> Ils paient ensemble. Écris le total, puis réduis-le.</p>
+        <p><b>c)</b> Un sandwich coûte 5 €. Calcule le total.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Un autre jour, ils font les mêmes achats et paient 36 € en tout. Combien coûte un sandwich ?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>a) 2 boissons à 2 €, c'est 2 × 2 = 4 €. b) Range les sandwichs ensemble, puis les euros des boissons ensemble. Défi : pars du total réduit, puis fais le calcul à l'envers.</div>
+        <div class="sol" hidden><p>a) Jade : 3<var>x</var> + 2 × 2 = 3<var>x</var> + 4. Malik : 2<var>x</var> + 2.</p><p>b) 3<var>x</var> + 4 + 2<var>x</var> + 2 = <b>5<var>x</var> + 6</b>.</p><p>c) 5 × 5 + 6 = 31 €. (Jade 19 €, Malik 12 €.)</p><p>d) 5<var>x</var> + 6 = 36. À l'envers : 36 − 6 = 30, puis 30 ÷ 5 = 6. Un sandwich coûte <b>6 €</b>. Vérification : Jade 18 + 4 = 22, Malik 12 + 2 = 14, et 22 + 14 = 36.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Activité 2 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · Les carrés de Boxy</h2>
+  <p style="margin:0">Et si on <b>multiplie</b> ? Une multiplication de deux longueurs donne une aire. Fais avancer pas à pas.</p>
+  <div class="scene anim" id="a2">
+    <div class="secours" id="a2-secours"><var>x</var> × <var>x</var> = <var>x</var>² (pas 2<var>x</var>) · 3<var>x</var> × 2<var>x</var> = 6<var>x</var>² · 3<var>x</var> + 2<var>x</var>² ne se réduit pas</div>
+    <svg id="a2-svg" viewBox="0 0 800 304" role="img" aria-label="Un carré de côté x, puis un rectangle de 3x sur 2x découpé en 6 carrés de côté x" hidden>
+      <text id="a2-eq" x="400" y="44" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="40" fill="#1b2a5e"></text>
+      <g id="a2-g"></g>
+    </svg>
+    <div class="legende"><p class="cap" id="a2-cap"></p><p class="val" id="a2-val"></p></div>
+  </div>
+  <div class="chips" id="a2-chips"><b class="lib">Côté du carré :</b>
+    <button class="chip ferme" data-v="" aria-pressed="true"><var style="color:inherit">x</var> = ?</button>
+    <button class="chip" data-v="3" aria-pressed="false"><var style="color:inherit">x</var> = 3</button>
+    <button class="chip" data-v="4" aria-pressed="false"><var style="color:inherit">x</var> = 4</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a2-next">Étape suivante ▶</button>
+    <button class="btn" id="a2-reset">Recommencer</button>
+    <span class="compteur" id="a2-compteur"></span>
+    <button class="btn" id="a2-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a2-concl" hidden>
+    <p><span class="num"><var>x</var> × <var>x</var> = <var>x</var>²</span>. Ce n'est <b>pas</b> 2<var>x</var> : 2<var>x</var>, c'est <var>x</var> + <var>x</var>.</p>
+    <p>Pour un produit, on multiplie les nombres entre eux, puis les <var>x</var> entre eux : <span class="num">3<var>x</var> × 2<var>x</var> = 3 × 2 × <var>x</var> × <var>x</var> = 6<var>x</var>²</span>. Et <span class="num">4 × 3<var>x</var> = 12<var>x</var></span>.</p>
+    <p>Des <var>x</var> et des <var>x</var>², ce n'est pas la même sorte : <span class="num">3<var>x</var> + 2<var>x</var>²</span> ne se réduit pas.</p>
+  </div>
+</section>
+
+<!-- ======================= Exercices 3 à 5 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis tes réponses.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 3 · Multiplie, puis range</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Réduis chaque produit.</p>
+        <div class="calc"><span class="c"><i>a)</i><var>x</var> × <var>x</var></span><span class="c"><i>b)</i>4 × 3<var>x</var></span><span class="c"><i>c)</i>5<var>x</var> × 2<var>x</var></span><span class="c"><i>d)</i>3<var>x</var> × <var>x</var></span><span class="c"><i>e)</i>7 × <var>x</var> × <var>x</var></span></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>f)</b> Un carré a pour côté 3<var>x</var>. Écris son aire, réduite. Calcule-la pour <span class="num"><var>x</var> = 2</span>, puis vérifie avec la longueur du côté.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Multiplie les nombres entre eux, puis les <var>x</var> entre eux. b) Il n'y a qu'un seul <var>x</var>. Défi : l'aire d'un carré, c'est côté × côté, donc 3<var>x</var> × 3<var>x</var>.</div>
+        <div class="sol" hidden><p>a) <var>x</var>² &nbsp; b) 12<var>x</var> (4 × 3 = 12, un seul <var>x</var>) &nbsp; c) 10<var>x</var>²</p><p>d) 3<var>x</var>² (3 × 1 = 3 et <var>x</var> × <var>x</var> = <var>x</var>²) &nbsp; e) 7<var>x</var>²</p><p>f) 3<var>x</var> × 3<var>x</var> = <b>9<var>x</var>²</b>. Pour <var>x</var> = 2 : 9 × 2² = 9 × 4 = 36. Vérification : le côté mesure 3 × 2 = 6, et 6 × 6 = 36. Piège classique : 3<var>x</var>² donnerait 3 × 4 = 12, ce qui est faux.</p></div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 5 · La cour pavée</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <div class="fig-cote"><div>
+        <p>Une cour rectangulaire mesure 4<var>x</var> m sur 3<var>x</var> m. On la couvre de dalles carrées de côté <var>x</var> m.</p>
+        <p><b>a)</b> Combien faut-il de dalles ?</p>
+        <p><b>b)</b> Écris l'aire de la cour, réduite.</p>
+        <p><b>c)</b> Écris son périmètre, réduit.</p>
+        <p><b>d)</b> Pour <span class="num"><var>x</var> = 2</span>, calcule l'aire et le périmètre.</p>
+        </div><svg class="mini-rect" viewBox="2 0 208 160" role="img" aria-label="Une cour rectangulaire de 4x sur 3x, avec une dalle carrée de côté x dans un coin"><rect x="40" y="10" width="160" height="120" fill="#eef6e8" stroke="#1b2a5e" stroke-width="3"/><rect x="40" y="10" width="40" height="40" fill="#b8e6c8" stroke="#1b2a5e" stroke-width="2.5"/><text x="60" y="36" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="600" font-size="15" fill="#1b2a5e">dalle</text><text x="60" y="70" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="22" fill="#1b2a5e">x</text><text x="120" y="154" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="25" fill="#1b2a5e">4<tspan font-family="Georgia,serif" font-style="italic">x</tspan></text><text x="20" y="78" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="25" fill="#1b2a5e">3<tspan font-family="Georgia,serif" font-style="italic">x</tspan></text></svg></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>e)</b> Une autre cour de même forme a une aire de 108&nbsp;m². Trouve <var>x</var>.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>a) Combien de dalles sur la longueur ? Et sur la largeur ? c) Additionne les quatre côtés. Défi : pars de l'aire réduite. 108 ÷ 12 = ? Puis quel nombre, multiplié par lui-même, donne ce résultat ?</div>
+        <div class="sol" hidden><p>a) 4 dalles sur la longueur, 3 sur la largeur : 4 × 3 = 12 dalles.</p><p>b) 4<var>x</var> × 3<var>x</var> = <b>12<var>x</var>²</b> (12 dalles de <var>x</var>² chacune). &nbsp; c) 4<var>x</var> + 3<var>x</var> + 4<var>x</var> + 3<var>x</var> = <b>14<var>x</var></b>.</p><p>d) Aire : 12 × 2² = 12 × 4 = 48 m². Périmètre : 14 × 2 = 28 m. Vérification : la cour mesure 8 m sur 6 m, et 8 × 6 = 48 ; 8 + 6 + 8 + 6 = 28.</p><p>e) 12<var>x</var>² = 108, donc <var>x</var>² = 108 ÷ 12 = 9, et <var>x</var> = 3 (car 3 × 3 = 9 ; (−3) × (−3) = 9 aussi, mais une longueur est positive). La cour mesure 12 m sur 9 m : 12 × 9 = 108 m².</p></div>
+      </article>
+
+    </div>
+    <div class="col">
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 4 · La copie de Malo</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Malo a réduit six expressions.</p>
+        <div class="copie"><span><i>a)</i>4<var>x</var> + 5<var>x</var> = 9<var>x</var></span><span><i>b)</i><var>x</var> × <var>x</var> = 2<var>x</var></span><span><i>c)</i>3 + 2<var>x</var> = 5<var>x</var></span><span><i>d)</i>2<var>x</var> × 3<var>x</var> = 6<var>x</var></span><span><i>e)</i>7<var>x</var> − 2<var>x</var> = 5<var>x</var></span><span><i>f)</i>3<var>x</var> + 2<var>x</var>² = 5<var>x</var>²</span></div>
+        <p>Pour chaque ligne : juste ou fausse ? Corrige les lignes fausses.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span>Malo teste la ligne b) avec <span class="num"><var>x</var> = 2</span>. Il trouve 4 des deux côtés : « J'avais raison ! » Explique pourquoi il a tort.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Pense aux boîtes et aux carrés de Boxy. Pour chaque ligne, demande-toi : même sorte ou pas ? Somme ou produit ? Défi : essaie un autre nombre que 2.</div>
+        <div class="sol" hidden><p>Justes : a) et e).</p><p>b) Fausse : <var>x</var> × <var>x</var> = <b><var>x</var>²</b>. Piège classique : 2<var>x</var>, c'est <var>x</var> + <var>x</var>.</p><p>c) Fausse : <b>3 + 2<var>x</var> ne se réduit pas</b> (un nombre et des <var>x</var>).</p><p>d) Fausse : 2 × 3 = 6 et <var>x</var> × <var>x</var> = <var>x</var>², donc <b>6<var>x</var>²</b>.</p><p>f) Fausse : des <var>x</var> et des <var>x</var>², pas la même sorte. <b>3<var>x</var> + 2<var>x</var>² ne se réduit pas.</b></p><p>Défi : avec <var>x</var> = 3, on trouve <var>x</var> × <var>x</var> = 9 mais 2<var>x</var> = 6. La ligne b) est fausse dès qu'une seule valeur ne marche pas. (Elle marche seulement pour <var>x</var> = 0 et <var>x</var> = 2.) Une valeur qui marche ne suffit pas à prouver qu'on a raison : il faudrait que ça marche pour <b>toutes</b> les valeurs.</p></div>
+      </article>
+
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · Le cadre</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <div class="fig-cote"><div>
+        <p>Un cadre de 5<var>x</var> cm sur 4<var>x</var> cm entoure une photo de 3<var>x</var> cm sur 2<var>x</var> cm.</p>
+        <p><b>a)</b> Écris l'aire du cadre entier, puis celle de la photo.</p>
+        <p><b>b)</b> Écris l'aire de la partie orange, réduite.</p>
+        <p><b>c)</b> Calcule l'aire orange pour <span class="num"><var>x</var> = 3</span>.</p>
+        </div><svg class="mini-rect" viewBox="0 0 250 200" role="img" aria-label="Un cadre rectangulaire de 5x sur 4x, avec au centre une photo de 3x sur 2x ; le bord du cadre a pour largeur x"><rect x="34" y="10" width="200" height="160" fill="#ffd9a8" stroke="#1b2a5e" stroke-width="3"/><rect x="74" y="50" width="120" height="80" fill="#e6eeff" stroke="#1b2a5e" stroke-width="2.5"/><path d="M80 124L112 86L134 110L150 94L188 124Z" fill="#9cc3a4"/><circle cx="168" cy="70" r="8" fill="#ffc61a"/><text x="134" y="194" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="26" fill="#1b2a5e">5<tspan font-family="Georgia,serif" font-style="italic">x</tspan></text><text x="15" y="99" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="26" fill="#1b2a5e">4<tspan font-family="Georgia,serif" font-style="italic">x</tspan></text><text x="134" y="154" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1b2a5e">3<tspan font-family="Georgia,serif" font-style="italic">x</tspan></text><text x="54" y="98" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1b2a5e">2<tspan font-family="Georgia,serif" font-style="italic">x</tspan></text><path d="M214 12V48" stroke="#d62839" stroke-width="2.5" marker-start="url(#fl)" marker-end="url(#fl)"/><defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d62839"/></marker></defs><text x="222" y="37" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="22" fill="#d62839">x</text></svg></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Calcule l'aire orange pour <var>x</var> = 1, 2 et 4. Quand <var>x</var> double, que devient-elle ? Pourquoi ?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) La partie orange, c'est le cadre entier moins la photo. Des <var>x</var>² moins des <var>x</var>² : même sorte. Défi : compare 1, 2 et 4 ; puis regarde ce que devient <var>x</var> × <var>x</var> quand <var>x</var> double.</div>
+        <div class="sol" hidden><p>a) 5<var>x</var> × 4<var>x</var> = 20<var>x</var>² et 3<var>x</var> × 2<var>x</var> = 6<var>x</var>².</p><p>b) 20<var>x</var>² − 6<var>x</var>² = <b>14<var>x</var>²</b>.</p><p>c) 14 × 3² = 14 × 9 = 126 cm². Vérification : 15 × 12 = 180 et 9 × 6 = 54 ; 180 − 54 = 126.</p><p>d) <var>x</var> = 1 : 14 cm². <var>x</var> = 2 : 14 × 4 = 56 cm². <var>x</var> = 4 : 14 × 16 = 224 cm². Quand <var>x</var> double, l'aire est <b>multipliée par 4</b> (14 → 56 → 224). Pourquoi : <var>x</var> × <var>x</var> devient 2<var>x</var> × 2<var>x</var> = 4<var>x</var>², car le côté double dans les deux sens.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Bilan ======================= -->
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <ul>
+    <li><span class="gl" data-t="reduire">Réduire</span> une expression, c'est l'écrire plus courte, sans changer sa valeur.</li>
+    <li>Une somme : on regroupe ce qui est de la même sorte. <span class="num"><var>x</var> + <var>x</var> = 2<var>x</var></span> ; <span class="num">3<var>x</var> + 2<var>x</var> = 5<var>x</var></span> ; <span class="num">7<var>x</var> − 2<var>x</var> = 5<var>x</var></span>.</li>
+    <li>Un produit : on multiplie les nombres, puis les <var>x</var>. <span class="num"><var>x</var> × <var>x</var> = <var>x</var>²</span> ; <span class="num">3<var>x</var> × 2<var>x</var> = 6<var>x</var>²</span>.</li>
+    <li><b>Ne se réduisent pas :</b> <span class="num">3 + <var>x</var></span> et <span class="num">3<var>x</var> + 2<var>x</var>²</span>. Et <b><var>x</var> × <var>x</var> n'est pas 2<var>x</var></b>.</li>
+  </ul>
+  <p class="ex-b">Exemple : 3<var>x</var> + 7 + 2<var>x</var> = 5<var>x</var> + 7. Pour <var>x</var> = 2 : 6 + 7 + 4 = 17 et 10 + 7 = 17.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var $ = function(i){ return document.getElementById(i); };
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ecrit(n){ return String(n).replace("-", "−").replace(".", ","); }
+  function bascule(id){ var b = $(id + "-concl-btn"), z = $(id + "-concl"); b.onclick = function(){ z.hidden = !z.hidden; b.setAttribute("aria-pressed", String(!z.hidden)); }; }
+  /* expression écrite dans le SVG : les x en italique */
+  function eSvg(t){ return String(t).replace(/-/g, "−").replace(/x/g, '<tspan font-family="Georgia,serif" font-style="italic">x</tspan>'); }
+  function eHtml(t){ return String(t).replace(/-/g, "−").replace(/x/g, "<var>x</var>"); }
+  function n(v){ return '<span class="num">' + ecrit(v) + "</span>"; }
+  function el(tag, at, parent){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+  function puces(id, rappel){
+    var chips = Array.prototype.slice.call(document.querySelectorAll("#" + id + "-chips .chip"));
+    chips.forEach(function(c){ c.onclick = function(){ chips.forEach(function(o){ o.setAttribute("aria-pressed", String(o === c)); }); rappel(c.dataset.v === "" ? null : +c.dataset.v); }; });
+  }
+  var TXT = 'font-family="Source Sans 3,sans-serif" font-weight="700" fill="#1b2a5e" text-anchor="middle"';
+
+  /* ---------- flash ---------- */
+  (function(){
+    var b = $("flash-btn");
+    b.onclick = function(){ var ouvert = b.getAttribute("aria-pressed") !== "true"; document.querySelectorAll(".flash .rep").forEach(function(r){ r.hidden = !ouvert; }); b.setAttribute("aria-pressed", String(ouvert)); };
+  })();
+
+  /* ---------- activité 1 : les boîtes qu'on range bout à bout ---------- */
+  (function(){
+    var svg = $("a1-svg"), boxG = $("a1-items"), lay = $("a1-lay"), eq = $("a1-eq");
+    var cap = $("a1-cap"), val = $("a1-val"), next = $("a1-next"), cpt = $("a1-compteur");
+    var X = null, k = 0, temps = [], vus = {};
+    var SOL = 176, GAP = 6, OPG = 80;
+    var S = [
+      { eq: "x + x", g: [["b1"], ["b2"]], op: ["+"], cap: "Boxy pose deux boîtes. Chacune mesure <var>x</var> : on ne sait pas combien." },
+      { eq: "x + x = 2x", g: [["b1", "b2"]], cap: "Bout à bout, cela fait <b>2 boîtes</b> : <var>x</var> + <var>x</var> = 2<var>x</var>." },
+      { eq: "3x + 2x", g: [["b1", "b2", "b3"], ["b4", "b5"]], op: ["+"], cap: "3 boîtes d'un côté, 2 boîtes de l'autre." },
+      { eq: "3x + 2x = 5x", g: [["b1", "b2", "b3", "b4", "b5"]], cap: "On les range ensemble : 3 + 2 = 5 boîtes. Donc 3<var>x</var> + 2<var>x</var> = 5<var>x</var>." },
+      { eq: "5x - 2x = 3x", g: [["b1", "b2", "b3"]], parti: ["b4", "b5"], cap: "Boxy en retire 2 : 5 − 2 = 3 boîtes. Donc 5<var>x</var> − 2<var>x</var> = 3<var>x</var>." },
+      { eq: "3 + x", g: [["u1", "u2", "u3"], ["b1"]], op: ["+"], refus: true, cap: "3 petits cubes de longueur 1 et une boîte : <b>pas la même sorte</b>. 3 + <var>x</var> ne se réduit pas. Et ce n'est <b>pas</b> 3<var>x</var> !" },
+      { eq: "2x + 3 + x", g: [["b1", "b2"], ["u1", "u2", "u3"], ["b3"]], op: ["+", "+"], cap: "Un mélange de boîtes et de cubes." },
+      { eq: "2x + 3 + x = 3x + 3", g: [["b1", "b2", "b3"], ["u1", "u2", "u3"]], op: ["+"], cap: "On range <b>chaque sorte ensemble</b> : les boîtes avec les boîtes, les cubes avec les cubes." }
+    ];
+    function V(i, x){
+      var p = "Pour <var>x</var> = " + x + " : ";
+      switch (i) {
+        case 0: return p + "<var>x</var> + <var>x</var> = " + n(x + " + " + x + " = " + 2 * x) + ".";
+        case 1: return p + "<var>x</var> + <var>x</var> = " + n(2 * x) + " et 2<var>x</var> = " + n("2 × " + x + " = " + 2 * x) + " ✓";
+        case 2: return p + "3<var>x</var> + 2<var>x</var> = " + n(3 * x + " + " + 2 * x + " = " + 5 * x) + ".";
+        case 3: return p + "3<var>x</var> + 2<var>x</var> = " + n(5 * x) + " et 5<var>x</var> = " + n("5 × " + x + " = " + 5 * x) + " ✓";
+        case 4: return p + "5<var>x</var> − 2<var>x</var> = " + n(5 * x + " − " + 2 * x + " = " + 3 * x) + " et 3<var>x</var> = " + n(3 * x) + " ✓";
+        case 5: return p + "3 + <var>x</var> = " + n(3 + x) + ", mais 3<var>x</var> = " + n(3 * x) + ". Ce n'est pas pareil.";
+        case 6: return p + "2<var>x</var> + 3 + <var>x</var> = " + n(2 * x + " + 3 + " + x + " = " + (3 * x + 3)) + ".";
+        case 7: return p + "2<var>x</var> + 3 + <var>x</var> = " + n(3 * x + 3) + " et 3<var>x</var> + 3 = " + n(3 * x + " + 3 = " + (3 * x + 3)) + " ✓";
+      }
+    }
+    /* les objets : 5 boîtes et 3 cubes */
+    var IT = {};
+    ["b1", "b2", "b3", "b4", "b5", "u1", "u2", "u3"].forEach(function(id){
+      var g = el("g", { "class": "it", opacity: 0 }, boxG), o = { g: g, boite: id[0] === "b" };
+      o.r = el("rect", { x: 0, y: 0, rx: o.boite ? 7 : 4, fill: o.boite ? "#f2c27e" : "#bcd0ff", stroke: "#1b2a5e", "stroke-width": 3 }, g);
+      if (o.boite) o.s = el("rect", { y: 2, width: 12, fill: "#fff4b8", opacity: .85 }, g);
+      o.t = el("text", { y: 0, "font-size": o.boite ? 26 : 18, "font-weight": 700, fill: "#1b2a5e", "text-anchor": "middle", "dominant-baseline": "central", "font-family": "Source Sans 3,sans-serif" }, g);
+      IT[id] = o;
+    });
+    function L(){ return X ? X * 22 : 92; }          /* longueur d'une boîte */
+    function U(){ return X ? 22 : 30; }              /* côté d'un cube */
+    function taille(){
+      for (var id in IT) {
+        var o = IT[id], w = o.boite ? L() : U(), h = o.boite ? 44 : U();
+        o.w = w; o.h = h;
+        o.r.setAttribute("width", w); o.r.setAttribute("height", h);
+        if (o.s) { o.s.setAttribute("x", w / 2 - 6); o.s.setAttribute("height", h - 4); }
+        o.t.setAttribute("x", w / 2); o.t.setAttribute("y", h / 2 + 1);
+        o.t.innerHTML = o.boite ? (X ? String(X) : eSvg("x")) : "1";
+      }
+    }
+    function place(st, serre){
+      var pos = {}, cen = [], ops = [], ent = serre ? 16 : OPG;
+      var larg = st.g.map(function(gr){ return gr.reduce(function(s, id){ return s + IT[id].w; }, 0) + GAP * (gr.length - 1); });
+      var tot = larg.reduce(function(s, w){ return s + w; }, 0) + ent * (st.g.length - 1), x0 = 400 - tot / 2;
+      st.g.forEach(function(gr, i){
+        var d = x0;
+        gr.forEach(function(id){ pos[id] = x0; x0 += IT[id].w + GAP; });
+        x0 -= GAP; cen.push(d + larg[i] / 2);
+        if (i < st.g.length - 1) { ops.push(x0 + ent / 2); x0 += ent; }
+      });
+      return { pos: pos, cen: cen, ops: ops };
+    }
+    function bouge(o, x, y, sans){
+      if (sans) { o.g.classList.add("sans"); }
+      o.g.style.transform = "translate(" + x + "px," + y + "px)";
+      if (sans) { void o.g.getBoundingClientRect(); o.g.classList.remove("sans"); }
+    }
+    function plus(fn, ms){ temps.push(setTimeout(fn, ms)); }
+    function etiquette(gr){
+      var nb = gr.filter(function(id){ return id[0] === "b"; }).length, nu = gr.length - nb;
+      var t = nb ? (nb === 1 ? "x" : nb + "x") : String(nu), v = nb ? nb * X : nu;
+      return eSvg(t) + (X && nb ? ' <tspan fill="#56608a" font-size="22">= ' + v + "</tspan>" : "");
+    }
+    function rendu(animer){
+      temps.forEach(clearTimeout); temps = [];
+      var st = S[k]; taille();
+      var p = place(st, false), dans = {};
+      st.g.forEach(function(gr){ gr.forEach(function(id){ dans[id] = 1; }); });
+      for (var id in IT) {
+        var o = IT[id], y = SOL - o.h;
+        if (dans[id]) { bouge(o, p.pos[id], y, !animer || !vus[id]); o.g.setAttribute("opacity", 1); vus[id] = 1; }
+        else if (st.parti && st.parti.indexOf(id) >= 0 && vus[id] && animer) { bouge(o, parseFloat(o.g.style.transform.slice(10)) || 400, y - 110, false); o.g.setAttribute("opacity", 0); vus[id] = 0; }
+        else { o.g.setAttribute("opacity", 0); vus[id] = 0; }
+      }
+      /* signes, étiquettes, équation */
+      lay.innerHTML = "";
+      var dessine = function(pp, cls){
+        lay.innerHTML = "";
+        (st.op || []).forEach(function(s, i){ var t = el("text", { x: pp.ops[i], y: 160, "font-size": 40, "class": cls || "" }, lay); t.setAttribute("font-family", "Source Sans 3,sans-serif"); t.setAttribute("font-weight", 700); t.setAttribute("fill", "#d62839"); t.setAttribute("text-anchor", "middle"); t.textContent = s; });
+        st.g.forEach(function(gr, i){ var t = el("text", { x: pp.cen[i], y: 218, "font-size": 28, "class": cls || "" }, lay); t.setAttribute("font-family", "Source Sans 3,sans-serif"); t.setAttribute("font-weight", 700); t.setAttribute("fill", "#1b2a5e"); t.setAttribute("text-anchor", "middle"); t.innerHTML = etiquette(gr); });
+      };
+      if (animer && !calme) plus(function(){ dessine(p, "neuf"); }, 650); else dessine(p, "");
+      eq.innerHTML = eSvg(st.eq);
+      if (animer) { eq.classList.remove("neuf"); void eq.getBoundingClientRect(); eq.classList.add("neuf"); }
+      cap.innerHTML = st.cap;
+      val.innerHTML = X ? V(k, X) : "Les boîtes sont fermées : on ne connaît pas <var>x</var>. Choisis <var>x</var> = 3 ou <var>x</var> = 5 pour les ouvrir.";
+      next.disabled = k >= S.length - 1;
+      cpt.textContent = "Étape " + (k + 1) + " sur " + S.length;
+      /* 3 + x : Boxy essaie de ranger ensemble… ça ne colle pas */
+      if (st.refus && animer && !calme) {
+        var q = place(st, true);
+        plus(function(){ st.g.forEach(function(gr){ gr.forEach(function(id){ bouge(IT[id], q.pos[id], SOL - IT[id].h, false); }); }); }, 900);
+        plus(function(){
+          st.g.forEach(function(gr){ gr.forEach(function(id){ bouge(IT[id], p.pos[id], SOL - IT[id].h, false); }); });
+          IT.b1.r.classList.remove("secoue"); void IT.b1.r.getBoundingClientRect(); IT.b1.r.classList.add("secoue");
+          var t = el("text", { x: 400, y: 104, "font-size": 24, "class": "neuf" }, lay); t.setAttribute("font-family", "Work Sans,sans-serif"); t.setAttribute("font-weight", 600); t.setAttribute("fill", "#b3261e"); t.setAttribute("text-anchor", "middle"); t.textContent = "✗ Ça ne se range pas ensemble !";
+        }, 1700);
+      } else if (st.refus) {
+        var t2 = el("text", { x: 400, y: 104, "font-size": 24 }, lay); t2.setAttribute("font-family", "Work Sans,sans-serif"); t2.setAttribute("font-weight", 600); t2.setAttribute("fill", "#b3261e"); t2.setAttribute("text-anchor", "middle"); t2.textContent = "✗ Ça ne se range pas ensemble !";
+      }
+    }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } };
+    $("a1-reset").onclick = function(){ k = 0; vus = {}; rendu(true); };
+    puces("a1", function(v){ X = v; rendu(false); });
+    $("a1-secours").hidden = true; svg.removeAttribute("hidden");
+    rendu(false); bascule("a1");
+  })();
+
+  /* ---------- activité 2 : le carré x² et le rectangle 3x × 2x ---------- */
+  (function(){
+    var g = $("a2-g"), eq = $("a2-eq"), cap = $("a2-cap"), val = $("a2-val"), next = $("a2-next"), cpt = $("a2-compteur");
+    var X = null, k = 0;
+    var S = [
+      { eq: "x × x", cap: "Un carré de côté <var>x</var>. Son aire : <var>x</var> × <var>x</var>." },
+      { eq: "x × x = x²", cap: "<var>x</var> × <var>x</var> s'écrit <b><var>x</var>²</b> : « <var>x</var> au carré »." },
+      { eq: "x × x = x²", cap: "Et 2<var>x</var> ? C'est <var>x</var> + <var>x</var> : deux boîtes bout à bout. Ce n'est pas un carré. <b><var>x</var> × <var>x</var> n'est pas 2<var>x</var>.</b>" },
+      { eq: "3x × 2x", cap: "Un rectangle de 3<var>x</var> sur 2<var>x</var>. Son aire : 3<var>x</var> × 2<var>x</var>." },
+      { eq: "3x × 2x", cap: "On le découpe en carrés de côté <var>x</var> : 3 colonnes et 2 rangées." },
+      { eq: "3x × 2x = 6x²", cap: "3 × 2 = 6 carrés <var>x</var>². Donc <b>3<var>x</var> × 2<var>x</var> = 6<var>x</var>²</b> : on multiplie les nombres, puis les <var>x</var>." },
+      { eq: "3x + 2x²", cap: "3 boîtes et 2 carrés : <b>pas la même sorte</b>. 3<var>x</var> + 2<var>x</var>² ne se réduit pas." }
+    ];
+    function V(i, x){
+      var p = "Pour <var>x</var> = " + x + " : ", c = x * x;
+      switch (i) {
+        case 0: return p + "<var>x</var> × <var>x</var> = " + n(x + " × " + x + " = " + c) + ".";
+        case 1: return p + "<var>x</var>² = " + n(c) + " : on compte " + c + " petits carreaux.";
+        case 2: return p + "<var>x</var>² = " + n(c) + ", mais 2<var>x</var> = " + n(2 * x) + ".";
+        case 3: return p + "3<var>x</var> = " + n(3 * x) + " et 2<var>x</var> = " + n(2 * x) + ", donc l'aire vaut " + n(3 * x + " × " + 2 * x + " = " + 6 * c) + ".";
+        case 4: return p + "chaque carré vaut <var>x</var>² = " + n(c) + ".";
+        case 5: return p + "3<var>x</var> × 2<var>x</var> = " + n(6 * c) + " et 6<var>x</var>² = " + n("6 × " + c + " = " + 6 * c) + " ✓";
+        case 6: return p + "3<var>x</var> + 2<var>x</var>² = " + n(3 * x + " + " + 2 * c + " = " + (3 * x + 2 * c)) + ". Ce n'est ni 5<var>x</var> (" + n(5 * x) + "), ni 5<var>x</var>² (" + n(5 * c) + ").";
+      }
+    }
+    function quad(x0, y0, w, h){ /* petits carreaux de côté 1 quand x est connu */
+      if (!X) return "";
+      var u = 24, s = "";
+      for (var a = x0 + u; a < x0 + w - 1; a += u) s += "M" + a + " " + y0 + "V" + (y0 + h);
+      for (var b = y0 + u; b < y0 + h - 1; b += u) s += "M" + x0 + " " + b + "H" + (x0 + w);
+      return '<path d="' + s + '" stroke="#1b2a5e" stroke-opacity=".22" stroke-width="1.2" fill="none"/>';
+    }
+    function lettre(x, y, t, taille, cls){ return '<text x="' + x + '" y="' + y + '" ' + TXT + ' font-size="' + (taille || 26) + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + eSvg(t) + "</text>"; }
+    function boite(x, y, w, cls){ return '<g' + (cls ? ' class="' + cls + '"' : "") + '><rect x="' + x + '" y="' + y + '" width="' + w + '" height="30" rx="6" fill="#f2c27e" stroke="#1b2a5e" stroke-width="3"/><rect x="' + (x + w / 2 - 6) + '" y="' + (y + 2) + '" width="12" height="26" fill="#fff4b8" opacity=".85"/>' + lettre(x + w / 2, y + 23, X ? String(X) : "x", 20) + "</g>"; }
+    function rendu(animer){
+      var s = X ? X * 24 : 100, h = "", A = animer ? "neuf" : "";
+      if (k <= 2) {
+        var cx = k === 2 ? 230 : 400, x0 = cx - s / 2, y0 = 94 + (196 - s) / 2;
+        h += '<rect x="' + x0 + '" y="' + y0 + '" width="' + s + '" height="' + s + '" fill="' + (k >= 1 ? "#b8e6c8" : "#fff") + '" stroke="#1b2a5e" stroke-width="3.5"' + (animer && k === 1 ? ' class="neuf"' : "") + "/>";
+        if (k >= 1) h += quad(x0, y0, s, s);
+        h += lettre(cx, y0 - 10, "x") + lettre(x0 - 18, y0 + s / 2 + 9, "x");
+        if (k >= 1) h += lettre(cx, y0 + s / 2 + 12, "x²", 34, k === 1 ? A : "");
+        if (k === 2) {
+          var bx = 560 - s - 3, by = y0 + s / 2 - 15;
+          h += '<g class="' + A + '">' + boite(bx, by, s) + boite(bx + s + 6, by, s) + lettre(563, by + 66, "2x", 30) + '<text x="400" y="' + (y0 + s / 2 + 16) + '" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="52" fill="#d62839" text-anchor="middle">≠</text></g>';
+        }
+      } else if (k <= 5) {
+        var W = 3 * s, H = 2 * s, x1 = 400 - W / 2, y1 = 94 + (196 - H) / 2;
+        h += '<rect x="' + x1 + '" y="' + y1 + '" width="' + W + '" height="' + H + '" fill="' + (k >= 5 ? "#b8e6c8" : k === 4 ? "#e4f5ea" : "#fff") + '" stroke="#1b2a5e" stroke-width="3.5"' + (animer && k === 3 ? ' class="neuf"' : "") + "/>";
+        if (k >= 4) {
+          var tr = animer && k === 4 && !calme ? ' class="trace"' : "";
+          h += quad(x1, y1, W, H);
+          h += '<path d="M' + (x1 + s) + " " + y1 + "V" + (y1 + H) + '" stroke="#1b2a5e" stroke-width="3"' + tr + "/>";
+          h += '<path d="M' + (x1 + 2 * s) + " " + y1 + "V" + (y1 + H) + '" stroke="#1b2a5e" stroke-width="3"' + tr + (tr ? ' style="animation-delay:.3s"' : "") + "/>";
+          h += '<path d="M' + x1 + " " + (y1 + s) + "H" + (x1 + W) + '" stroke="#1b2a5e" stroke-width="3"' + tr + (tr ? ' style="animation-delay:.6s"' : "") + "/>";
+        }
+        if (k >= 5) {
+          for (var r = 0; r < 2; r++) for (var c = 0; c < 3; c++) {
+            var i = r * 3 + c, ccx = x1 + c * s + s / 2, ccy = y1 + r * s + s / 2;
+            var st = animer && !calme ? ' class="compte" style="animation-delay:' + (i * .35) + 's"' : "";
+            h += "<g" + st + '><circle cx="' + (x1 + c * s + 15) + '" cy="' + (y1 + r * s + 15) + '" r="11" fill="#1b2a5e"/><text x="' + (x1 + c * s + 15) + '" y="' + (y1 + r * s + 20) + '" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">' + (i + 1) + "</text>" + lettre(ccx, ccy + 10, "x²", s >= 70 ? 26 : 20) + "</g>";
+          }
+        }
+        h += lettre(400, y1 - 10, "3x") + lettre(x1 - 28, y1 + s + 9, "2x");
+      } else {
+        var gap = 6, wb = 3 * s + 2 * gap, wc = 2 * s + gap, ent = 80, tot = wb + ent + wc, xa = 400 - tot / 2, yb = 94 + s + (196 - s - 76) / 2;
+        var gg = animer && !calme ? "g-g" : "", gd = animer && !calme ? "g-d" : "";
+        h += '<g class="' + gg + '" style="animation-delay:.5s">';
+        for (var j = 0; j < 3; j++) h += boite(xa + j * (s + gap), yb - 30, s);
+        h += "</g>";
+        var xc = xa + wb + ent;
+        h += '<g class="' + gd + '" style="animation-delay:.5s">';
+        for (var m = 0; m < 2; m++) h += '<rect x="' + (xc + m * (s + gap)) + '" y="' + (yb - s) + '" width="' + s + '" height="' + s + '" fill="#b8e6c8" stroke="#1b2a5e" stroke-width="3"/>' + quad(xc + m * (s + gap), yb - s, s, s) + lettre(xc + m * (s + gap) + s / 2, yb - s / 2 + 10, "x²", s >= 70 ? 26 : 20);
+        h += "</g>";
+        h += '<text x="' + (xa + wb + ent / 2) + '" y="' + (yb - s / 2 + 14) + '" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="40" fill="#d62839" text-anchor="middle">+</text>';
+        h += lettre(xa + wb / 2, yb + 34, "3x", 28) + lettre(xc + wc / 2, yb + 34, "2x²", 28);
+        h += '<text x="400" y="' + (yb + 72) + '" font-family="Work Sans,sans-serif" font-weight="600" font-size="24" fill="#b3261e" text-anchor="middle"' + (animer && !calme ? ' class="compte" style="animation-delay:1.3s"' : "") + ">✗ Pas la même sorte : ça ne se range pas !</text>";
+      }
+      g.innerHTML = h;
+      eq.innerHTML = eSvg(S[k].eq);
+      if (animer) { eq.classList.remove("neuf"); void eq.getBoundingClientRect(); eq.classList.add("neuf"); }
+      cap.innerHTML = S[k].cap;
+      val.innerHTML = X ? V(k, X) : "On ne connaît pas <var>x</var>. Choisis <var>x</var> = 3 ou <var>x</var> = 4 pour voir les petits carreaux de côté 1.";
+      next.disabled = k >= S.length - 1;
+      cpt.textContent = "Étape " + (k + 1) + " sur " + S.length;
+    }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } };
+    $("a2-reset").onclick = function(){ k = 0; rendu(true); };
+    puces("a2", function(v){ X = v; rendu(false); });
+    $("a2-secours").hidden = true; $("a2-svg").removeAttribute("hidden");
+    rendu(false); bascule("a2");
+  })();
+
+  /* ---------- astuces / solutions ---------- */
+  document.querySelectorAll("[data-ouvre]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var bloc = b.closest(".ex").querySelector("." + b.dataset.ouvre);
+      bloc.hidden = !bloc.hidden; b.setAttribute("aria-pressed", String(!bloc.hidden));
+    });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

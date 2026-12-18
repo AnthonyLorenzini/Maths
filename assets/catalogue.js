@@ -1647,10 +1647,30 @@ window.SITE = {
               ],
               exemple: "Le successeur du double de n s'écrit 2n + 1. Pour n = 5, c'est 11, alors que le double du successeur, 2(n + 1), vaut 12.",
               savoir: "traduire des mots ou un programme de calcul en une expression avec une lettre."
+            },
+            {
+              titre: "Réduire", duree: "50 min",
+              contenu: [
+                "Flash sans calculatrice : (−7) × 3, −5 − 8, 4 − 3 × 2, 2x + 1 pour x = −3, 3 + n et 3n pour n = 4, et le côté d'un triangle rectangle d'hypoténuse 10.",
+                "Activité 1 : les boîtes de Boxy. Des boîtes de longueur x qu'on range bout à bout : x + x = 2x, 3x + 2x = 5x, 5x − 2x = 3x. Trois cubes et une boîte ne se rangent pas ensemble : 3 + x ne se réduit pas. On ouvre les boîtes (x = 3 ou 5) pour vérifier.",
+                "Exercices 1 et 2 : range les boîtes, puis le food-truck (des sandwichs à x € et des boissons à 2 €).",
+                "Activité 2 : les carrés de Boxy. x × x est l'aire d'un carré : x², et non 2x. Le rectangle de 3x sur 2x se découpe en 6 carrés : 3x × 2x = 6x². Des boîtes et des carrés : 3x + 2x² ne se réduit pas.",
+                "Exercices 3 à 5 : des produits à réduire, la copie de Malo (six réductions à corriger), la cour pavée. Un défi ★★★ à la fin de chaque exercice, puis « Pour aller plus loin » : le cadre photo."
+              ],
+              ressources: ["4e-ch7-s2"],
+              retenir: [
+                "**Réduire** une expression, c'est l'écrire plus courte sans changer sa valeur.",
+                "Une somme : on regroupe ce qui est de la même sorte. x + x = 2x ; 3x + 2x = 5x ; 7x − 2x = 5x.",
+                "Un produit : on multiplie les nombres, puis les x. x × x = x² ; 3x × 2x = 6x².",
+                "**Ne se réduisent pas** : 3 + x et 3x + 2x². Et **x × x n'est pas 2x**."
+              ],
+              exemple: "3x + 7 + 2x = 5x + 7. Pour x = 2 : 6 + 7 + 4 = 17 et 10 + 7 = 17.",
+              savoir: "réduire une somme ou un produit simple qui contient une lettre."
             }
           ],
           ressources: [
-            { id: "4e-ch7-s1", type: "exos", titre: "Séance 1 — Écrire avec une lettre", resume: "Une machine à presses qui tape le nombre qui passe, réglable, puis la lettre n qui décrit tout le programme en une ligne. Le dictionnaire de la lettre (double, triple, successeur, carré), le piège 3 + n et 3n, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" }
+            { id: "4e-ch7-s1", type: "exos", titre: "Séance 1 — Écrire avec une lettre", resume: "Une machine à presses qui tape le nombre qui passe, réglable, puis la lettre n qui décrit tout le programme en une ligne. Le dictionnaire de la lettre (double, triple, successeur, carré), le piège 3 + n et 3n, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
+            { id: "4e-ch7-s2", type: "exos", titre: "Séance 2 — Réduire", resume: "Les boîtes de Boxy, de longueur x inconnue, qu'on range bout à bout (3x + 2x = 5x), puis ses carrés x² : un rectangle de 3x sur 2x découpé en 6 carrés (3x × 2x = 6x²). Les pièges 3 + x, x × x et 3x + 2x², des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" }
           ]
         }
       ]

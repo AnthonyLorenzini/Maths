@@ -583,6 +583,14 @@
       '<rect class="f-b s-i" x="16" y="49" width="40" height="13" rx="6.5" stroke-width="2.8"/>' +
       '<text class="tx f-i" x="36" y="56" text-anchor="middle" dominant-baseline="central" font-size="12" font-style="italic">n</text>' +
       '<path class="s-i" d="M6 66H66" fill="none" stroke-width="3.4" stroke-linecap="round"/>'),
+    "4e-ch7-s2": svg( // réduire : deux boîtes « x » bout à bout, et le carré x² de Boxy
+      '<rect class="f-s s-i" x="34" y="5" width="30" height="30" rx="2" stroke-width="3"/>' +
+      '<text class="tx f-i" x="49" y="21" text-anchor="middle" dominant-baseline="central" font-size="13" font-style="italic">x²</text>' +
+      '<rect class="f-c s-i" x="6" y="44" width="29" height="16" rx="4" stroke-width="2.8"/>' +
+      '<rect class="f-c s-i" x="37" y="44" width="29" height="16" rx="4" stroke-width="2.8"/>' +
+      '<text class="tx f-i" x="20.5" y="52.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-style="italic">x</text>' +
+      '<text class="tx f-i" x="51.5" y="52.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-style="italic">x</text>' +
+      '<path class="s-i" d="M6 66H66" fill="none" stroke-width="3.4" stroke-linecap="round"/>'),
     "4e-ch6-entrainement": svg( // l'entraînement : une fiche avec un triangle à tester et trois étoiles de niveau
       '<rect class="f-b s-i" x="10" y="5" width="52" height="62" rx="6" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M20 42V16L48 42Z" stroke-width="2.6" stroke-linejoin="round"/>' +

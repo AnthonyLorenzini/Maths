@@ -170,6 +170,8 @@
       long: ["Exemple : 5 − 2 × (−3) = 5 − (−6) = 11. La multiplication passe avant la soustraction.", "La barre de fraction agit comme des parenthèses invisibles autour du haut et du bas."] },
     { id: "expression-litterale", nom: "expression littérale", chap: "4e · Nombres relatifs", court: "Un calcul qui contient une ou plusieurs lettres. Ex : 3x + 5. Entre un nombre et une lettre, il y a un × caché.",
       long: ["Pour calculer 3x + 5 quand x = −2, on remplace x par (−2), avec ses parenthèses : 3 × (−2) + 5 = −1.", "La même lettre a la même valeur partout dans l'expression : pour x = −3, x² − x = (−3)² − (−3) = 12."] },
+    { id: "reduire", nom: "réduire", chap: "4e · Nombres relatifs", court: "Réduire une expression, c'est l'écrire plus courte sans changer sa valeur. Ex : 3x + 2x = 5x ; 3x × 2x = 6x².",
+      long: ["On regroupe ce qui est de la même sorte : des x avec des x, des nombres avec des nombres.", "3 + x et 3x + 2x² ne se réduisent pas. Et x × x = x², pas 2x."] },
     { id: "programme-calcul", nom: "programme de calcul", chap: "4e · Nombres relatifs", court: "Une suite d'étapes à appliquer à un nombre choisi. Ex : choisis un nombre, multiplie-le par −3, ajoute 4.",
       long: ["En appelant x le nombre choisi, on le traduit par une expression : −3x + 4.", "Des parenthèses gardent l'ordre des étapes : « ajoute 3, puis multiplie par −2 » donne (x + 3) × (−2)."] },
     { id: "parentheses", nom: "parenthèses", chap: "Tous niveaux · Calcul et nombres", court: "Dans un calcul, on effectue d'abord ce qui est entre parenthèses. Ex : (5 − 2) × (−3) = 3 × (−3) = −9.",
