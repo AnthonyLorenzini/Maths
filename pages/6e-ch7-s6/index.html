@@ -430,8 +430,8 @@ table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(-
           <li>Stylo posé quand le temps est écoulé.</li>
         </ol>
       <div class="dl" data-prof hidden>
-        <a class="btn main" href="../../evaluations/6e/6e-ch7-petit-test-proportionnalite-sujets-A-et-B.pdf" target="_blank" rel="noopener">Sujets A et B (PDF)</a>
-        <a class="btn" href="../../evaluations/6e/6e-ch7-petit-test-proportionnalite-corrige-A-et-B.pdf" target="_blank" rel="noopener">Corrigé (PDF)</a>
+        <a class="btn main" href="../../pages/coffre/index.html?d=09798a7a20c88d8d" target="_blank" rel="noopener">Sujets A et B (PDF)</a>
+        <a class="btn" href="../../pages/coffre/index.html?d=1cb153b75870a3fc" target="_blank" rel="noopener">Corrigé (PDF)</a>
         <span class="hint">1 feuille A4 : le sujet A en haut, le sujet B en bas, à couper.</span>
       </div>
       </div>
@@ -494,18 +494,7 @@ const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" fo
 const TF='Big Shoulders Display,Arial Narrow,sans-serif', MF='Space Mono,monospace';
 
 /* =============== 1. PETIT TEST =============== */
-const TEST={
- A:['<b>Proportionnel ou pas ?</b>|6 ÷ 2 = 3 ; 9 ÷ 3 = 3 ; 16 ÷ 5 = 3,2. <b>Non</b> : on ne multiplie pas toujours par 3.',
-    '<b>Le nombre magique.</b>|12 ÷ 2 = <b>6</b>. 5 × 6 = 30 ; 7 × 6 = 42 ; 54 ÷ 6 = 9 paquets.',
-    '<b>Les flèches.</b>|8 = 4 × 2 : <b>600 g</b>. 2 = 4 ÷ 2 : <b>150 g</b>. 6 = 4 + 2 : 300 + 150 = <b>450 g</b>.',
-    '<b>Le retour à l\'unité.</b>|1 stylo : 6 ÷ 4 = 1,50 €. 7 stylos : 1,50 × 7 = <b>10,50 €</b>.'],
- B:['<b>Proportionnel ou pas ?</b>|8 ÷ 2 = 4 ; 12 ÷ 3 = 4 ; 21 ÷ 5 = 4,2. <b>Non</b> : on ne multiplie pas toujours par 4.',
-    '<b>Le nombre magique.</b>|10 ÷ 2 = <b>5</b>. 3 × 5 = 15 ; 7 × 5 = 35 ; 45 ÷ 5 = 9 sacs.',
-    '<b>Les flèches.</b>|12 = 6 × 2 : <b>480 g</b>. 3 = 6 ÷ 2 : <b>120 g</b>. 9 = 6 + 3 : 240 + 120 = <b>360 g</b>.',
-    '<b>Le retour à l\'unité.</b>|1 crayon : 10 ÷ 4 = 2,50 €. 7 crayons : 2,50 × 7 = <b>17,50 €</b>.']
-};
-$('#ab').innerHTML=['A','B'].map(L=>`<div class="ver ${L.toLowerCase()}"><h3>Version ${L}</h3>`+TEST[L].map((q,i)=>{const [e,s]=q.split('|');
-  return `<div class="tq"><p><span class="qn">${i+1}</span>${e}</p><p class="s">${s}</p></div>`;}).join('')+'</div>').join('');
+/* la correction projetée du test est chiffrée (assets/coffre.js) : voir le script du bas */
 
 /* chronomètre réutilisable : <div data-chrono="minutes"> + .clock + [data-go] + [data-raz] ; message dans [data-cmsg] voisin */
 function chrono(box,msg,fin){
@@ -658,11 +647,20 @@ document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if
 })();
 </script>
 <script src="../../assets/catalogue.js"></script>
+<script src="../../assets/coffre.js"></script>
 <script>
 /* petit test sous code : même mot de passe que les chapitres réservés */
 (function(){
   const ok=!!window.SITE_PROF;
   document.querySelectorAll('[data-prof]').forEach(e=>e.hidden=!ok);
+  if(ok){ /* correction chiffrée : demande le code du coffre une fois par session */
+    const ab=document.getElementById('ab'),url='../../evaluations/coffre/be05efb56dee9e40.bin';
+    const ouvre=async(c,muet)=>{try{const o=await COFFRE.ouvrir(url,c);ab.innerHTML=new TextDecoder().decode(o.octets);}
+      catch(e){if(!muet)ab.querySelector('.msg').textContent=e.message==='code'?'Code incorrect.':'Pas de connexion.';}};
+    ab.innerHTML='<form class="row" style="grid-column:1/-1"><label class="hint" for="cof">Correction à projeter : code du coffre</label><input id="cof" type="password" autocomplete="current-password" autocapitalize="none" style="font:600 1rem var(--f-text);width:14em;max-width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)"><button class="btn" type="submit">Ouvrir</button><span class="msg ko" aria-live="polite"></span></form>';
+    ab.querySelector('form').addEventListener('submit',e=>{e.preventDefault();ouvre(ab.querySelector('input').value);});
+    if(COFFRE.code())ouvre(COFFRE.code(),true);
+  }
   const g=document.querySelector('[data-gate]');g.hidden=ok;document.getElementById('test').classList.toggle('prof',ok);
   g.addEventListener('submit',e=>{e.preventDefault();
     if(window.SITE_ouvrir&&window.SITE_ouvrir(g.querySelector('input').value))location.reload();

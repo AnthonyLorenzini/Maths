@@ -18,6 +18,9 @@
    Le mot de passe se règle plus bas (CODE). Pour ouvrir un chapitre à tous, supprime « prive: true ».
    Ce n'est pas une sécurité forte : quelqu'un qui connaît l'adresse d'une page peut l'ouvrir.
 
+   ÉVALUATION RÉSERVÉE : ne jamais déposer le PDF en clair (le dépôt est public). Le chiffrer avec _travail/coffre/chiffrer.py
+   et mettre le lien obtenu (pages/coffre/index.html?d=…) à la place du PDF. Pour l'ouvrir à tous : remettre le PDF en clair et ôter « prive: true ».
+
    Un chapitre avec  bientot: true  s'affiche grisé « Bientôt en ligne ».
    Un niveau sans chapitre (ex. 3e) : mets  bientot: true  sur le niveau ; il affiche « Bientôt » et une page vide propre.
    Escape games : voir la liste  escapes  tout en bas du catalogue (bloc « Escape games » de l'accueil).
@@ -135,10 +138,10 @@ window.SITE = {
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch5-petit-test-cercle-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch5-petit-test-cercle-corrige-A-et-B.pdf" } ] }
         ,{ chapitre: "6e-ch8", etiquette: "Chapitre 8 · Petit test", titre: "Petit test — Vocabulaire des angles", prive: true,
           resume: "Nommer quatre angles sur une figure, tracer en couleur des angles donnés par leur nom, tracer un angle aigu, un droit et un obtus à partir d'une même demi-droite, puis classer cinq angles (équerre, puis famille). Des points sont accessibles sans le vocabulaire des familles. 15 min, avec équerre et crayons de couleur, sur 8 (note sur 20 = note × 2,5 : un clin d'œil à la proportionnalité).", ajout: "2026-12-01",
-          versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch8-petit-test-angles-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch8-petit-test-angles-corrige-A-et-B.pdf" } ] }
+          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=ecf6a8c618c498bd", corrige: "pages/coffre/index.html?d=f06a467661a0f78c" } ] }
         ,{ chapitre: "6e-ch7", etiquette: "Chapitre 7 · Petit test", titre: "Petit test — Proportionnalité", prive: true,
           resume: "Proportionnel ou pas ?, le nombre magique, les flèches et le retour à l'unité : un exercice par compétence. 10 min, sans calculatrice, sur 4.", ajout: "2026-11-30",
-          versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch7-petit-test-proportionnalite-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch7-petit-test-proportionnalite-corrige-A-et-B.pdf" } ] }
+          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=09798a7a20c88d8d", corrige: "pages/coffre/index.html?d=1cb153b75870a3fc" } ] }
         ,{ etiquette: "Chapitres 5 et 6", titre: "Évaluation — Cercle et disque & Quotients",
           resume: "Recto sans calculatrice (quotients), verso avec calculatrice (division, cercle, périmètres). 50 min, sur 20.", ajout: "2026-11-30",
           versions: [ { nom: "", sujet: "evaluations/6e/6e-ch5-6-sujet.pdf", corrige: "evaluations/6e/6e-ch5-6-corrige.pdf" } ] }
@@ -1026,10 +1029,10 @@ window.SITE = {
           versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch1-2-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch1-2-corrige-A-et-B.pdf" } ] },
         { etiquette: "Chapitres 5 et 6", titre: "Évaluation — Nombres relatifs et réciproque de Pythagore", prive: true,
           resume: "Règle des signes, priorités, remplacer une lettre, analyse d'erreurs, réciproque et contraposée, problème concret. 50 min, sur 20 (partie 1 sans calculatrice, partie 2 avec). Les versions A et B sont dans le même fichier.", ajout: "2026-12-02",
-          versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch5-6-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch5-6-corrige-A-et-B.pdf" } ] },
+          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=450aa216f0f3f350", corrige: "pages/coffre/index.html?d=91f0ffb384e5a4cc" } ] },
         { etiquette: "Chapitres 3 et 4", titre: "Évaluation — Divisibilité et théorème de Pythagore", prive: true,
           resume: "Nombres premiers, décomposition, égalité de Pythagore, problème concret. 50 min, sur 20. Les versions A et B sont dans le même fichier.", ajout: "2026-11-20",
-          versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch3-4-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch3-4-corrige-A-et-B.pdf" } ] },
+          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=7a02e3de43d2917e", corrige: "pages/coffre/index.html?d=cd703a1b6df59b38" } ] },
         { chapitre: "4e-ch3", etiquette: "Chapitre 3 · Petit test", titre: "Petit test — Décomposition et problèmes de répartition",
           resume: "Nombres premiers, décomposition en facteurs premiers, fraction irréductible et plus grand nombre de lots. 15 min, sur 20. Les versions A et B sont dans le même fichier.", ajout: "2026-11-03",
           versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch3-petit-test-repartition-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch3-petit-test-repartition-corrige-A-et-B.pdf" } ] },

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Document réservé</title>
+<link rel="icon" type="image/png" href="../../assets/icone-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px 16px;background:#F6F8FD;color:#1B2333;font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{width:100%;max-width:420px;background:#fff;border:2px solid #E0E5F0;border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+h1{font:800 1.5rem/1.15 'Bricolage Grotesque',system-ui,sans-serif;margin:0}
+p{margin:0}form{display:flex;flex-direction:column;gap:10px}label{font-weight:700}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid #E0E5F0;border-radius:12px;background:#F6F8FD;color:inherit}
+.b{display:block;width:100%;text-align:center;font:800 1.05rem 'Bricolage Grotesque',system-ui,sans-serif;padding:13px 18px;border-radius:14px;border:2px solid #6E4FE0;background:#6E4FE0;color:#fff;text-decoration:none;cursor:pointer}
+.b.clair{background:#fff;color:#5638C4}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+.ok{display:flex;flex-direction:column;gap:10px}
+.msg{min-height:1.5em;font-weight:700;color:#B3261E}.retour{color:#596379;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titre">Document réservé</h1>
+  <form id="f">
+    <label for="code">Code du professeur</label>
+    <input id="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+    <button class="b" type="submit">Ouvrir</button>
+  </form>
+  <div id="ok" class="ok" hidden>
+    <a class="b" id="voir" target="_blank" rel="noopener">Ouvrir le document</a>
+    <a class="b clair" id="tel">Télécharger</a>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <a class="retour" href="../../index.html">Retour au site</a>
+</main>
+<script src="../../assets/coffre.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},id=new URLSearchParams(location.search).get("d")||"";
+  if(!/^[a-z0-9]{8,40}$/.test(id)){$("f").hidden=true;$("msg").textContent="Ce document n'existe pas.";return}
+  async function essai(code,muet){
+    $("msg").textContent=muet?"":"Ouverture…";
+    try{
+      var o=await COFFRE.ouvrir("../../evaluations/coffre/"+id+".bin",code);
+      var u=URL.createObjectURL(new Blob([o.octets],{type:o.type}));
+      $("titre").textContent=o.titre;$("voir").href=u;$("tel").href=u;$("tel").download=o.nom;
+      if(o.type!=="application/pdf")$("voir").hidden=true;
+      $("f").hidden=true;$("ok").hidden=false;$("msg").textContent="";
+    }catch(e){if(!muet){$("msg").textContent=e.message==="code"?"Code incorrect.":"Document introuvable. Vérifie ta connexion.";$("code").select()}}
+  }
+  $("f").addEventListener("submit",function(e){e.preventDefault();essai($("code").value)});
+  if(COFFRE.code())essai(COFFRE.code(),true);
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
 .ex{border-color:var(--ink);border-radius:8px}
+/* téléphone : les longues listes passent à la ligne, sans couper une valeur (« 1 m 5 cm ») */
+.liste .num{white-space:normal}
 </style>
 <title>Séance 2 — Panique au CDI !</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
@@ -555,6 +557,11 @@ document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if
 })();
 </script>
 <script src="../../assets/catalogue.js"></script>
+<script>
+/* listes de valeurs : espaces insécables à l'intérieur d'une valeur et avant « ; », coupure possible après */
+document.querySelectorAll('.liste .num').forEach(n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const t=w.currentNode;t.nodeValue=t.nodeValue.replace(/[ \u00a0]+·[ \u00a0]+/g,'\u00a0\u00a0·  ').replace(/ (?=[;:<>=])/g,'\u00a0').replace(/([\d:]) (?=[\da-zA-Z÷×+−])/g,'$1\u00a0').replace(/([a-zA-Z÷×+−]) (?=\d)/g,'$1\u00a0');}});
+</script>
 <script src="../../assets/barre.js"></script>
 <script src="../../assets/glossaire.js"></script>
 <style id="nuance-chapitre">/* Nuance du cahier : ch9 */:root:root:root{--bg:#f6fbf3;--grid:#d8ebd0;--line:#bfdcb3}</style>
