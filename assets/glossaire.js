@@ -180,6 +180,8 @@
       long: ["On regroupe ce qui est de la même sorte : des x avec des x, des nombres avec des nombres.", "3 + x et 3x + 2x² ne se réduisent pas. Et x × x = x², pas 2x."] },
     { id: "developper", nom: "développer", chap: "4e · Expressions littérales", court: "Développer, c'est enlever la parenthèse : le facteur multiplie chaque terme. Ex : 3(x + 2) = 3x + 6.",
       long: ["Avec un signe − : 4(x − 2) = 4x − 8.", "Le facteur peut être une lettre : x(x + 3) = x² + 3x."] },
+    { id: "factoriser", nom: "factoriser", chap: "4e · Expressions littérales", court: "Factoriser, c'est transformer une somme en produit, grâce à un facteur commun. Ex : 4x + 12 = 4(x + 3).",
+      long: ["On cherche ce qui est commun à chaque terme : x² + 5x = x × x + x × 5 = x(x + 5).", "Pour vérifier, on développe. Piège : 5x + 5 = 5(x + 1), on n'oublie pas le 1."] },
     { id: "programme-calcul", nom: "programme de calcul", chap: "4e · Nombres relatifs", court: "Une suite d'étapes à appliquer à un nombre choisi. Ex : choisis un nombre, multiplie-le par −3, ajoute 4.",
       long: ["En appelant x le nombre choisi, on le traduit par une expression : −3x + 4.", "Des parenthèses gardent l'ordre des étapes : « ajoute 3, puis multiplie par −2 » donne (x + 3) × (−2)."] },
     { id: "parentheses", nom: "parenthèses", chap: "Tous niveaux · Calcul et nombres", court: "Dans un calcul, on effectue d'abord ce qui est entre parenthèses. Ex : (5 − 2) × (−3) = 3 × (−3) = −9.",

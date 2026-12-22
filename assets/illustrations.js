@@ -623,6 +623,12 @@
       '<path class="s-s" d="M30 28L20 38M42 28L52 38" fill="none" stroke-width="4" stroke-linecap="round"/>' +
       '<path class="f-b s-i" d="M7 66V52L18 42L29 52V66Z" stroke-width="3" stroke-linejoin="round"/>' +
       '<path class="f-s s-i" d="M43 66V52L54 42L65 52V66Z" stroke-width="3" stroke-linejoin="round"/>'),
+    "4e-ch7-s4": svg( // factoriser : deux rectangles de même hauteur, recollés en un seul
+      '<rect class="f-c s-i" x="6" y="6" width="22" height="22" rx="2" stroke-width="3"/>' +
+      '<rect class="f-s s-i" x="40" y="6" width="26" height="22" rx="2" stroke-width="3"/>' +
+      '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
+      '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
     "4e-ch6-entrainement": svg( // l'entraînement : une fiche avec un triangle à tester et trois étoiles de niveau
       '<rect class="f-b s-i" x="10" y="5" width="52" height="62" rx="6" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M20 42V16L48 42Z" stroke-width="2.6" stroke-linejoin="round"/>' +

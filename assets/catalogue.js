@@ -1751,12 +1751,32 @@ window.SITE = {
               ],
               exemple: "3(x + 2) = 3x + 6. Pour x = 5 : 3 × 7 = 21 et 15 + 6 = 21.",
               savoir: "développer une expression comme 3(x + 2), 4(x − 2) ou x(x + 3)."
+            },
+            {
+              titre: "Factoriser", duree: "50 min",
+              contenu: [
+                "Flash sans calculatrice : (−8) × 5, −12 + 7, développer 5(x + 2) et x(x − 4), le plus grand diviseur commun à 12 et 18, un triangle de côtés 3, 4 et 6 est-il rectangle ?",
+                "Activité 1 : le carnet sous la neige. Les dimensions des papiers cadeaux sont effacées, on recolle les morceaux. Deux rectangles de hauteur 4 : 4x + 4y = 4(x + y). Puis deux rectangles de hauteur x : xy + 5x = x(y + 5).",
+                "Exercices 1 et 2 : repère le facteur, puis calcul éclair (24 × 98 + 24 × 2).",
+                "Activité 2 : le facteur se cache. On teste les hauteurs 2, 3 et 4 pour 4x + 12 = 4(x + 3). Puis x² + 5x = x(x + 5). Et le 1 à ne pas oublier : 5x + 5 = 5(x + 1).",
+                "Exercices 3 et 4 : démasque le facteur, puis la soirée bowling. Un défi ★★★ à la fin de chaque exercice, puis « Pour aller plus loin » : la bordure du bassin."
+              ],
+              ressources: ["4e-ch7-s4"],
+              retenir: [
+                "**Factoriser**, c'est transformer une somme en **produit**. C'est l'inverse de développer.",
+                "On cherche le **facteur commun** : ka + kb = k(a + b) et ka − kb = k(a − b).",
+                "Le facteur commun peut être une lettre : x² + 5x = x(x + 5).",
+                "**5x + 5 = 5(x + 1)** : on n'oublie pas le 1."
+              ],
+              exemple: "4x + 12 = 4 × x + 4 × 3 = 4(x + 3). On vérifie en développant.",
+              savoir: "factoriser une expression comme 4x + 4y, 4x + 12 ou x² + 5x."
             }
           ],
           ressources: [
             { id: "4e-ch7-s1", type: "exos", titre: "Séance 1 — Écrire avec une lettre", resume: "Une machine à presses qui tape le nombre qui passe, réglable, puis la lettre n qui décrit tout le programme en une ligne. Le dictionnaire de la lettre (double, triple, successeur, carré), le piège 3 + n et 3n, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
             { id: "4e-ch7-s2", type: "exos", titre: "Séance 2 — Réduire", resume: "Les boîtes de Boxy, de longueur x inconnue, qu'on range bout à bout (3x + 2x = 5x), puis ses carrés x² : un rectangle de 3x sur 2x découpé en 6 carrés (3x × 2x = 6x²). Les pièges 3 + x, x × x et 3x + 2x², des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
-            { id: "4e-ch7-s3", type: "exos", titre: "Séance 3 — Développer", resume: "La tournée du facteur : Basile oublie des colis (3x + 2), Firmin sert tout le monde, 3(x + 2) = 3x + 6. Puis un rectangle découpé pour x(x + 3) et 4(x − 2), du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" }
+            { id: "4e-ch7-s3", type: "exos", titre: "Séance 3 — Développer", resume: "La tournée du facteur : Basile oublie des colis (3x + 2), Firmin sert tout le monde, 3(x + 2) = 3x + 6. Puis un rectangle découpé pour x(x + 3) et 4(x − 2), du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" },
+            { id: "4e-ch7-s4", type: "exos", titre: "Séance 4 — Factoriser", resume: "Le carnet du facteur est sous la neige : pour retrouver les dimensions, on recolle deux rectangles. 4x + 4y = 4(x + y) et xy + 5x = x(y + 5). Puis le facteur se cache dans 4x + 12, x² + 5x et 5x + 5, du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" }
           ]
         }
       ]
