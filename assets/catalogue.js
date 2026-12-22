@@ -1672,7 +1672,7 @@ window.SITE = {
         }
         ,{
           id: "4e-ch7", num: 7, prive: true, titre: "Expressions littérales",
-          resume: "Écrire avec une lettre, réduire, tester une égalité, développer et factoriser des expressions simples.",
+          resume: "Écrire avec une lettre, réduire, développer, factoriser et démontrer avec des expressions simples.",
           seances: [
             {
               titre: "Écrire avec une lettre", duree: "50 min",
@@ -1711,11 +1711,31 @@ window.SITE = {
               ],
               exemple: "3x + 7 + 2x = 5x + 7. Pour x = 2 : 6 + 7 + 4 = 17 et 10 + 7 = 17.",
               savoir: "réduire une somme ou un produit simple qui contient une lettre."
+            },
+            {
+              titre: "Développer", duree: "50 min",
+              contenu: [
+                "Petit test sur la réduction (12 min, sans calculatrice).",
+                "Activité 1 : la tournée de Basile. Trois maisons attendent chacune x cartes et 2 colis. L'apprenti facteur part avec 3x + 2 objets : deux maisons n'ont pas leurs colis. Firmin en prend 3x + 6. Donc 3(x + 2) = 3x + 6, avec deux flèches qui partent du facteur.",
+                "Exercices 1 et 2 : fais la tournée, puis les tenues du club de hand.",
+                "Activité 2 : coupe-colis. Un rectangle découpé en deux montre que x(x + 3) = x² + 3x. Une bande retirée montre que 4(x − 2) = 4x − 8.",
+                "Exercices 3 et 4 : tournée de nuit (signe − et x²), puis calcul éclair (6 × 99, 36 × 11). Un défi ★★★ à la fin de chaque exercice, puis « Pour aller plus loin » : les deux jardins."
+              ],
+              ressources: ["4e-ch7-s3"],
+              retenir: [
+                "**Développer**, c'est enlever la parenthèse : le facteur multiplie **chaque** terme.",
+                "k(a + b) = ka + kb et k(a − b) = ka − kb.",
+                "Le facteur peut être une lettre : x(x + 3) = x² + 3x.",
+                "**3(x + 2) n'est pas 3x + 2** : on n'oublie personne."
+              ],
+              exemple: "3(x + 2) = 3x + 6. Pour x = 5 : 3 × 7 = 21 et 15 + 6 = 21.",
+              savoir: "développer une expression comme 3(x + 2), 4(x − 2) ou x(x + 3)."
             }
           ],
           ressources: [
             { id: "4e-ch7-s1", type: "exos", titre: "Séance 1 — Écrire avec une lettre", resume: "Une machine à presses qui tape le nombre qui passe, réglable, puis la lettre n qui décrit tout le programme en une ligne. Le dictionnaire de la lettre (double, triple, successeur, carré), le piège 3 + n et 3n, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
-            { id: "4e-ch7-s2", type: "exos", titre: "Séance 2 — Réduire", resume: "Les boîtes de Boxy, de longueur x inconnue, qu'on range bout à bout (3x + 2x = 5x), puis ses carrés x² : un rectangle de 3x sur 2x découpé en 6 carrés (3x × 2x = 6x²). Les pièges 3 + x, x × x et 3x + 2x², des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" }
+            { id: "4e-ch7-s2", type: "exos", titre: "Séance 2 — Réduire", resume: "Les boîtes de Boxy, de longueur x inconnue, qu'on range bout à bout (3x + 2x = 5x), puis ses carrés x² : un rectangle de 3x sur 2x découpé en 6 carrés (3x × 2x = 6x²). Les pièges 3 + x, x × x et 3x + 2x², des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
+            { id: "4e-ch7-s3", type: "exos", titre: "Séance 3 — Développer", resume: "La tournée du facteur : Basile oublie des colis (3x + 2), Firmin sert tout le monde, 3(x + 2) = 3x + 6. Puis un rectangle découpé pour x(x + 3) et 4(x − 2), du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" }
           ]
         }
       ]

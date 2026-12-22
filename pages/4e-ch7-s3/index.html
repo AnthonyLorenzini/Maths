@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 3 — Développer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+/* ===== Chapitre 7 · Expressions littérales ===== */
+header.banniere{background:#0f8b8d}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.calc span.c{font:700 1.25rem/1.3 var(--f-num)}
+.trous{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;font:700 1.25rem/1.3 var(--f-num)}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink);white-space:normal}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+/* petit test */
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+@media (max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
+.test ul{margin:4px 0 0;padding-left:20px}
+.test li{margin:2px 0;font-size:1.1rem}
+.chrono{font:700 clamp(3rem,10vw,5.2rem)/1 var(--f-num);text-align:center;border:3px solid var(--ink);border-radius:10px;padding:10px 22px;background:#fff;min-width:250px;font-variant-numeric:tabular-nums}
+.chrono.fin{background:var(--ko-bg);color:var(--ko);border-color:var(--ko)}
+/* ===== Séance 3 : la tournée du facteur ===== */
+.anim svg{display:block;width:100%;max-width:780px;margin:0 auto;height:auto}
+.anim .it{transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .35s}
+.anim .marche{transition:transform 2.6s linear}
+.anim .sans{transition:none!important}
+.anim .pas{animation:pas .32s ease-in-out 8}
+@keyframes pas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .maison{transition:opacity .4s}
+.anim .secoue{transform-box:fill-box;transform-origin:50% 100%;animation:secoue3 .5s ease 2}
+@keyframes secoue3{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.anim .trace{stroke-dasharray:700;stroke-dashoffset:700;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .tard{opacity:0;animation:apparait .45s ease forwards}
+.anim .part{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.anim .it,.anim .marche,.anim .part{transition:none}.anim .pas,.anim .neuf,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .tard{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.plans svg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+</style>
+
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 7 · Expressions littérales</span><div class="bulle">Bienvenue dans ma tournée&nbsp;! Je suis Firmin, le facteur.</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="facteur-firmin"><ellipse cx="60" cy="146" rx="32" ry="4" fill="rgba(0,0,0,.18)"/><rect x="43" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="64" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="36" y="74" width="48" height="52" rx="12" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><path d="M42 78L80 112" stroke="#8a4b16" stroke-width="6"/><rect x="66" y="98" width="38" height="30" rx="5" fill="#c9803a" stroke="#1b2a5e" stroke-width="3.5"/><path d="M66 106Q85 120 104 106" fill="none" stroke="#1b2a5e" stroke-width="3"/><circle cx="60" cy="50" r="24" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="4"/><circle cx="52" cy="52" r="3.6" fill="#1b2a5e"/><circle cx="69" cy="52" r="3.6" fill="#1b2a5e"/><path d="M50 62q5-5 10 0q5-5 11 0" stroke="#7a4510" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M35 40Q36 18 60 18Q84 18 85 40Z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 41H94" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="53" y="24" width="15" height="10" rx="1.5" fill="#fff" stroke="#1b2a5e" stroke-width="2"/><path d="M53 25L60.500 30L68 25" fill="none" stroke="#1b2a5e" stroke-width="1.600"/><g class="bras" style="transform-origin:38px 86px"><line x1="38" y1="86" x2="20" y2="68" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="4" y="50" width="26" height="18" rx="2" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M4 52L17 61L30 52" fill="none" stroke="#1b2a5e" stroke-width="2.400"/></g></svg>
+  <h1>Séance 3 · <span>Développer</span></h1>
+  <p class="sub">Enlever une parenthèse sans changer le résultat : c'est tout un métier. On apprend avec Firmin et son apprenti.</p>
+</header>
+
+<!-- ======================= Petit test ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test · Réduire <span class="pill">12 min</span></h2>
+  <div class="test">
+    <ul>
+      <li><b>Sans calculatrice.</b></li>
+      <li>Réponds sur ta fiche.</li>
+      <li>Bloqué&nbsp;? Passe à la question suivante.</li>
+    </ul>
+    <div class="chrono" id="chrono">12:00</div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="chrono-go">Lancer le chrono ▶</button>
+    <button class="btn" id="chrono-raz">Remettre à 12:00</button>
+  </div>
+</section>
+
+<!-- ======================= Activité 1 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · La tournée de Basile</h2>
+  <p style="margin:0">Premier jour pour Basile, l'apprenti facteur. Trois maisons l'attendent. A-t-il tout pris dans son sac&nbsp;?</p>
+  <div class="scene anim" id="a1">
+    <div class="secours" id="a1-secours">3 maisons, <var>x</var> cartes et 2 colis chacune : 3(<var>x</var> + 2) = 3 × <var>x</var> + 3 × 2 = 3<var>x</var> + 6, et pas 3<var>x</var> + 2.</div>
+    <svg id="a1-svg" viewBox="0 0 640 280" role="img" aria-label="Un facteur livre à trois maisons un paquet de x cartes et deux colis chacune" hidden>
+      <text id="a1-eq" x="320" y="42" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="38" fill="#1b2a5e"></text>
+      <g id="a1-decor"><rect x="10" y="250" width="620" height="8" rx="4" fill="#c3d1ec"/></g>
+      <g id="a1-maisons"></g><g id="a1-items"></g><g id="a1-perso"></g><g id="a1-lay"></g>
+    </svg>
+    <div class="legende"><p class="cap" id="a1-cap"></p><p class="val" id="a1-val"></p></div>
+  </div>
+  <div class="chips" id="a1-chips"><b class="lib">Cartes dans un paquet :</b>
+    <button class="chip ferme" data-v="" aria-pressed="true"><var style="color:inherit">x</var> = ?</button>
+    <button class="chip" data-v="5" aria-pressed="false"><var style="color:inherit">x</var> = 5</button>
+    <button class="chip" data-v="10" aria-pressed="false"><var style="color:inherit">x</var> = 10</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a1-next">Étape suivante ▶</button>
+    <button class="btn" id="a1-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a1-reset">Recommencer</button>
+    <span class="compteur" id="a1-compteur"></span>
+    <button class="btn" id="a1-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a1-concl" hidden>
+    <p><span class="gl" data-t="developper">Développer</span>, c'est enlever la parenthèse. Le <span class="gl" data-t="facteur">facteur</span> (le nombre devant) multiplie <b>chaque</b> terme.</p>
+    <p><span class="num">3(<var>x</var> + 2) = 3 × <var>x</var> + 3 × 2</span> <span class="num">= 3<var>x</var> + 6</span></p>
+    <p>Piège classique : 3<var>x</var> + 2. Le 2 a été oublié pendant la tournée&nbsp;!</p>
+  </div>
+</section>
+
+<!-- ======================= Exercices 1 et 2 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis tes réponses.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Fais la tournée</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Recopie et complète.</p>
+        <div class="trous"><span>a) 4(<var>x</var> + 5) = 4 × … + 4 × … = …</span><span>b) 6(<var>x</var> + 1) = 6 × … + 6 × … = …</span></div>
+        <p>Développe.</p>
+        <div class="calc"><span class="c"><i>c)</i>3(<var>x</var> + 7)</span><span class="c"><i>d)</i>10(<var>x</var> + 4)</span><span class="c"><i>e)</i>2(3<var>x</var> + 5)</span></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>f)</b> Retrouve les nombres cachés.<br><span class="num">5(<var>x</var> + ▢) = 5<var>x</var> + 35</span><br><span class="num">▢(<var>x</var> + 4) = 9<var>x</var> + 36</span><br><span class="num">▢(2<var>x</var> + ▢) = 8<var>x</var> + 12</span></p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Trace deux flèches qui partent du facteur, une vers chaque terme. e) 2 × 3<var>x</var>, c'est 2 paquets de 3<var>x</var>. Défi : commence par les <var>x</var>.</div>
+        <div class="sol" hidden><p>a) 4 × <var>x</var> + 4 × 5 = <b>4<var>x</var> + 20</b></p><p>b) 6 × <var>x</var> + 6 × 1 = <b>6<var>x</var> + 6</b></p><p>c) 3<var>x</var> + 21 &nbsp; d) 10<var>x</var> + 40 &nbsp; e) 2 × 3<var>x</var> + 2 × 5 = 6<var>x</var> + 10</p><p>f) 5 × <b>7</b> = 35. &nbsp; <b>9</b> × <var>x</var> = 9<var>x</var>, et 9 × 4 = 36.</p><p>Le dernier : <b>4</b> × 2<var>x</var> = 8<var>x</var>, puis 4 × <b>3</b> = 12. Donc 4(2<var>x</var> + 3) = 8<var>x</var> + 12.</p></div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Les tenues du club</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Un club de hand commande 5 tenues. Une tenue, c'est un maillot à <var>x</var> € et un short à 12 €.</p>
+        <p><b>a)</b> Écris le prix d'une tenue.</p>
+        <p><b>b)</b> Écris le prix des 5 tenues, avec une parenthèse.</p>
+        <p><b>c)</b> Développe.</p>
+        <p><b>d)</b> Un maillot coûte 20 €. Calcule le prix total avec l'expression du b), puis avec celle du c).</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>e)</b> Le vendeur s'est trompé : son logiciel calcule <span class="num">5<var>x</var> + 12</span>. Combien d'argent perd-il ? Est-ce que cela dépend du prix du maillot ? Explique.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Cinq fois la tenue entière : il faut une parenthèse. d) Remplace <var>x</var> par 20 ; tu dois trouver deux fois le même prix. Défi : combien de shorts le logiciel fait-il payer ?</div>
+        <div class="sol" hidden><p>a) <var>x</var> + 12 &nbsp; b) 5(<var>x</var> + 12) &nbsp; c) 5 × <var>x</var> + 5 × 12 = <b>5<var>x</var> + 60</b></p><p>d) 5 × (20 + 12) = 5 × 32 = 160 € et 5 × 20 + 60 = 100 + 60 = 160 €.</p><p>e) Le logiciel fait payer les 5 maillots, mais un seul short. Il manque 4 shorts : 4 × 12 = <b>48 €</b>. Les 5<var>x</var> sont dans les deux calculs : la perte ne dépend <b>pas</b> du prix du maillot (60 − 12 = 48).</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Activité 2 ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · Coupe-colis</h2>
+  <p style="margin:0">Et si le facteur est <var>x</var> lui-même&nbsp;? Et s'il y a un «&nbsp;moins&nbsp;» dans la parenthèse&nbsp;? Firmin sort son papier cadeau et ses ciseaux.</p>
+  <div class="scene anim" id="a2">
+    <div class="secours" id="a2-secours"><var>x</var>(<var>x</var> + 3) = <var>x</var>² + 3<var>x</var> · 4(<var>x</var> − 2) = 4<var>x</var> − 8</div>
+    <svg id="a2-svg" viewBox="0 0 640 290" role="img" aria-label="Un rectangle découpé en deux pour développer x(x + 3), puis une bande retirée pour développer 4(x − 2)" hidden>
+      <text id="a2-eq" x="320" y="40" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="38" fill="#1b2a5e"></text>
+      <g id="a2-g"></g>
+    </svg>
+    <div class="legende"><p class="cap" id="a2-cap"></p><p class="val" id="a2-val"></p></div>
+  </div>
+  <div class="chips" id="a2-chips"><b class="lib">Valeur de <var>x</var> :</b>
+    <button class="chip ferme" data-v="" aria-pressed="true"><var style="color:inherit">x</var> = ?</button>
+    <button class="chip" data-v="5" aria-pressed="false"><var style="color:inherit">x</var> = 5</button>
+    <button class="chip" data-v="6" aria-pressed="false"><var style="color:inherit">x</var> = 6</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a2-next">Étape suivante ▶</button>
+    <button class="btn" id="a2-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a2-reset">Recommencer</button>
+    <span class="compteur" id="a2-compteur"></span>
+    <button class="btn" id="a2-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a2-concl" hidden>
+    <p>Le facteur peut être une lettre : <span class="num"><var>x</var>(<var>x</var> + 3) = <var>x</var>² + 3<var>x</var></span>.</p>
+    <p>Le signe ne bouge pas : <span class="num">4(<var>x</var> − 2) = 4<var>x</var> − 8</span>.</p>
+    <p>Pour tous les nombres <var>k</var>, <var>a</var> et <var>b</var> : <span class="num"><var>k</var>(<var>a</var> + <var>b</var>) = <var>ka</var> + <var>kb</var></span> et <span class="num"><var>k</var>(<var>a</var> − <var>b</var>) = <var>ka</var> − <var>kb</var></span>. C'est la <span class="gl" data-t="distributivite">distributivité</span>.</p>
+  </div>
+</section>
+
+<!-- ======================= Exercices 3, 4 et plus ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis tes réponses.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 3 · Tournée de nuit</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Développe. Attention au signe et aux <var>x</var>².</p>
+        <div class="calc"><span class="c"><i>a)</i>5(<var>x</var> − 3)</span><span class="c"><i>b)</i>2(4<var>x</var> − 1)</span><span class="c"><i>c)</i><var>x</var>(<var>x</var> + 6)</span><span class="c"><i>d)</i><var>x</var>(<var>x</var> − 2)</span><span class="c"><i>e)</i>3<var>x</var>(<var>x</var> + 2)</span></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>f)</b> Développe, puis réduis : <span class="num">5(<var>x</var> + 2) + 3(<var>x</var> − 4)</span>. Vérifie ta réponse avec <span class="num"><var>x</var> = 1</span>.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Deux flèches à chaque fois. c) <var>x</var> × <var>x</var> = <var>x</var>². e) 3<var>x</var> × 2 = 6<var>x</var>. Défi : fais les deux tournées, puis range les <var>x</var> ensemble et les nombres ensemble.</div>
+        <div class="sol" hidden><p>a) 5<var>x</var> − 15 &nbsp; b) 8<var>x</var> − 2 &nbsp; c) <var>x</var>² + 6<var>x</var></p><p>d) <var>x</var>² − 2<var>x</var> &nbsp; e) 3<var>x</var> × <var>x</var> + 3<var>x</var> × 2 = 3<var>x</var>² + 6<var>x</var></p><p>Piège classique au c) : <var>x</var> × <var>x</var>, ce n'est pas 2<var>x</var>. Et <var>x</var>² + 6<var>x</var> ne se réduit pas.</p><p>f) 5<var>x</var> + 10 + 3<var>x</var> − 12 = <b>8<var>x</var> − 2</b>. Avec <var>x</var> = 1 : 5 × 3 + 3 × (−3) = 15 − 9 = 6, et 8 × 1 − 2 = 6.</p></div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 4 · Calcul éclair</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Firmin calcule plus vite qu'une calculatrice : <span class="num">7 × 102</span> <span class="num">= 7 × (100 + 2)</span> <span class="num">= 700 + 14</span> <span class="num">= 714</span>.</p>
+        <p>Calcule de la même façon.</p>
+        <div class="calc"><span class="c"><i>a)</i>4 × 103</span><span class="c"><i>b)</i>15 × 101</span><span class="c"><i>c)</i>6 × 99</span></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Développe <span class="num"><var>n</var>(10 + 1)</span>, puis <span class="num"><var>n</var>(100 − 1)</span>. Déduis-en, de tête, <span class="num">36 × 11</span> et <span class="num">36 × 99</span>.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Cherche le nombre rond le plus proche. c) 99 = 100 − 1. Défi : <var>n</var> × 10 s'écrit 10<var>n</var>. Ensuite, remplace <var>n</var> par 36.</div>
+        <div class="sol" hidden><p>a) 4 × (100 + 3) = 400 + 12 = <b>412</b></p><p>b) 15 × (100 + 1) = 1 500 + 15 = <b>1 515</b></p><p>c) 6 × (100 − 1) = 600 − 6 = <b>594</b></p><p>d) <var>n</var>(10 + 1) = 10<var>n</var> + <var>n</var> : pour multiplier par 11, on prend 10 fois le nombre, puis on ajoute le nombre. 36 × 11 = 360 + 36 = <b>396</b>.</p><p><var>n</var>(100 − 1) = 100<var>n</var> − <var>n</var> : pour multiplier par 99, on prend 100 fois le nombre, puis on retire le nombre. 36 × 99 = 3 600 − 36 = <b>3 564</b>.</p></div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · Les deux jardins</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>Les longueurs sont en mètres. Le jardin B est un carré entouré de deux bandes.</p>
+        <div class="plans">
+          <svg viewBox="0 0 250 200" role="img" aria-label="Jardin A : un rectangle de largeur x et de longueur x + 8"><text x="135" y="24" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="600" font-size="23" fill="#1b2a5e">Jardin A</text><rect x="40" y="62" width="196" height="84" fill="#cfeed9" stroke="#1b2a5e" stroke-width="3"/><g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="28" fill="#1b2a5e" text-anchor="middle"><text x="138" y="178"><tspan font-family="Georgia,serif" font-style="italic">x</tspan> + 8</text><text x="20" y="112" font-family="Georgia,serif" font-style="italic">x</text></g></svg>
+          <svg viewBox="0 0 250 200" role="img" aria-label="Jardin B : un carré de côté x, une bande de 4 sur x à droite, une bande de x sur 4 en dessous ; le coin de 4 sur 4 est vide"><text x="125" y="24" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="600" font-size="23" fill="#1b2a5e">Jardin B</text><rect x="60" y="62" width="84" height="84" fill="#cfeed9" stroke="#1b2a5e" stroke-width="3"/><rect x="144" y="62" width="50" height="84" fill="#ffe9a8" stroke="#1b2a5e" stroke-width="3"/><rect x="60" y="146" width="84" height="50" fill="#ffe9a8" stroke="#1b2a5e" stroke-width="3"/><path d="M144 196H194V146" fill="none" stroke="#d62839" stroke-width="2.500" stroke-dasharray="6 5"/><g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="26" fill="#1b2a5e" text-anchor="middle"><text x="102" y="55" font-family="Georgia,serif" font-style="italic">x</text><text x="169" y="55">4</text><text x="42" y="112" font-family="Georgia,serif" font-style="italic">x</text><text x="42" y="180">4</text></g></svg>
+        </div>
+        <p><b>a)</b> Écris l'aire du jardin A, puis développe-la.</p>
+        <p><b>b)</b> Écris l'aire du jardin B : le carré et les deux bandes. Réduis.</p>
+        <p><b>c)</b> Quel jardin est le plus grand&nbsp;?</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Le jardin B a une aire de 84 m². On remplit le coin en pointillés pour former un grand carré. Quelle est l'aire de ce grand carré ? Trouve <var>x</var>.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>a) Longueur × largeur : <var>x</var> est le facteur. b) Une bande mesure 4 sur <var>x</var>. Défi : le coin mesure 4 sur 4. Le côté du grand carré, c'est <var>x</var> + 4.</div>
+        <div class="sol" hidden><p>a) <var>x</var>(<var>x</var> + 8) = <b><var>x</var>² + 8<var>x</var></b></p><p>b) <var>x</var>² + 4<var>x</var> + 4<var>x</var> = <b><var>x</var>² + 8<var>x</var></b></p><p>c) Aucun ! Ils ont la même aire, quelle que soit la valeur de <var>x</var>.</p><p>d) Le coin : 4 × 4 = 16 m². Le grand carré : 84 + 16 = <b>100 m²</b>. Son côté mesure 10 m, car 10 × 10 = 100. Donc <var>x</var> + 4 = 10, et <b><var>x</var> = 6</b>. Vérification avec le jardin A : 6 × 14 = 84.</p><p>Compléter un carré : le savant Al-Khwarizmi utilisait déjà cette idée il y a 1 200 ans.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Bilan ======================= -->
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.500l6.1-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <ul>
+    <li><span class="gl" data-t="developper">Développer</span>, c'est enlever la parenthèse : le facteur multiplie <b>chaque</b> terme.</li>
+    <li><span class="num"><var>k</var>(<var>a</var> + <var>b</var>) = <var>ka</var> + <var>kb</var></span> &nbsp;et&nbsp; <span class="num"><var>k</var>(<var>a</var> − <var>b</var>) = <var>ka</var> − <var>kb</var></span></li>
+    <li><span class="num">3(<var>x</var> + 2) = 3<var>x</var> + 6</span> ; <span class="num">4(<var>x</var> − 2) = 4<var>x</var> − 8</span> ; <span class="num"><var>x</var>(<var>x</var> + 3) = <var>x</var>² + 3<var>x</var></span>.</li>
+    <li><b>Piège :</b> <span class="num">3(<var>x</var> + 2)</span> n'est pas <span class="num">3<var>x</var> + 2</span>. On n'oublie personne&nbsp;!</li>
+  </ul>
+  <p class="ex-b">Pour vérifier, on teste un nombre. Avec <var>x</var> = 5 : 3 × (5 + 2) = 21 et 3 × 5 + 6 = 21.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var $ = function(i){ return document.getElementById(i); };
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IT = '<tspan font-family="Georgia,serif" font-style="italic">x</tspan>';
+  function eSvg(t){ return String(t).replace(/-/g, "−").replace(/x/g, IT); }
+  function n(v){ return '<span class="num">' + String(v).replace(/-/g, "−") + "</span>"; }
+  function el(tag, at, parent, html){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+  function txt(parent, x, y, t, taille, coul, cls, delai){
+    var e = el("text", { x: x, y: y, "font-size": taille || 28, fill: coul || "#1b2a5e", "font-family": "Source Sans 3,sans-serif", "font-weight": 700, "text-anchor": "middle", "class": cls || "" }, parent, eSvg(t));
+    if (delai) e.style.animationDelay = delai + "s";
+    return e;
+  }
+  function bascule(id){ var b = $(id + "-concl-btn"), z = $(id + "-concl"); b.onclick = function(){ z.hidden = !z.hidden; b.setAttribute("aria-pressed", String(!z.hidden)); }; }
+  function puces(id, rappel){
+    var chips = Array.prototype.slice.call(document.querySelectorAll("#" + id + "-chips .chip"));
+    chips.forEach(function(c){ c.onclick = function(){ chips.forEach(function(o){ o.setAttribute("aria-pressed", String(o === c)); }); rappel(c.dataset.v === "" ? null : +c.dataset.v); }; });
+  }
+  var BLEU = "#1f56d6", ROUGE = "#d62839";
+
+  /* ---------- les deux flèches du facteur : k(a ± b) ---------- */
+  function fleches(g, o, animer){
+    var A = animer && !calme, y = 122, T = 58, mots = [o.k, "(", o.a, " " + o.s + " ", o.b, ")"], pos = [], x = 0;
+    var es = mots.map(function(m){ var e = txt(g, 0, y, m, T); e.setAttribute("xml:space", "preserve"); e.style.whiteSpace = "pre"; e.setAttribute("text-anchor", "start"); return e; });
+    es.forEach(function(e){ var w = e.getComputedTextLength(); pos.push([x, w]); x += w; });
+    var d = 320 - x / 2;
+    es.forEach(function(e, i){ e.setAttribute("x", d + pos[i][0]); });
+    es[0].setAttribute("fill", "#0f7374");
+    var c = function(i){ return d + pos[i][0] + pos[i][1] / 2; };
+    [[2, BLEU, 26, 0], [4, ROUGE, 52, 1.3]].forEach(function(f){
+      var x0 = c(0), x1 = c(f[0]), h = 70, p = h - f[2] * 1.15;
+      var t = el("path", { d: "M" + x0 + " " + h + "C" + x0 + " " + p + " " + x1 + " " + p + " " + x1 + " " + (h - 3), fill: "none", stroke: f[1], "stroke-width": 5, "stroke-linecap": "round", "class": A ? "trace" : "" }, g);
+      var q = el("path", { d: "M" + (x1 - 9) + " " + (h - 5) + "L" + x1 + " " + (h + 8) + "L" + (x1 + 9) + " " + (h - 5) + "Z", fill: f[1], "class": A ? "tard" : "" }, g);
+      if (A) { t.style.animationDelay = f[3] + "s"; q.style.animationDelay = f[3] + .55 + "s"; }
+    });
+    var l = "tard", m2 = [["= ", "#1b2a5e", 0], [o.k + " × " + o.a, BLEU, .7], [" " + o.s + " ", "#1b2a5e", 2], [o.k + " × " + o.b, ROUGE, 2]], x2 = 0;
+    var e2 = m2.map(function(m){ var e = txt(g, 0, 190, m[0], 44, m[1], A ? l : "", m[2]); e.style.whiteSpace = "pre"; e.setAttribute("text-anchor", "start"); return e; });
+    var w2 = e2.map(function(e){ var w = e.getComputedTextLength(); x2 += w; return w; }), dd = 320 - x2 / 2;
+    e2.forEach(function(e, i){ e.setAttribute("x", dd); dd += w2[i]; });
+    txt(g, 320, 254, "= " + o.r, 50, "#17703f", A ? l : "", 3);
+  }
+
+  /* ---------- chrono du petit test ---------- */
+  (function(){
+    var D = 12 * 60, reste = D, fin = 0, t = null, z = $("chrono"), go = $("chrono-go");
+    function aff(){ z.textContent = Math.floor(reste / 60) + ":" + ("0" + reste % 60).slice(-2); z.classList.toggle("fin", reste === 0); }
+    function stop(){ clearInterval(t); t = null; go.textContent = reste && reste < D ? "Reprendre ▶" : "Lancer le chrono ▶"; go.disabled = !reste; }
+    go.onclick = function(){
+      if (t) { stop(); return; }
+      fin = Date.now() + reste * 1000; go.textContent = "Pause ❚❚";
+      t = setInterval(function(){ reste = Math.max(0, Math.round((fin - Date.now()) / 1000)); aff(); if (!reste) stop(); }, 250);
+    };
+    $("chrono-raz").onclick = function(){ reste = D; stop(); aff(); };
+    aff();
+  })();
+
+  /* ---------- activité 1 : la tournée ---------- */
+  (function(){
+    var svg = $("a1-svg"), eq = $("a1-eq"), lay = $("a1-lay"), cap = $("a1-cap"), val = $("a1-val"), next = $("a1-next");
+    var X = null, k = 0, temps = [], CX = [240, 370, 500];
+    var S = [
+      { eq: "x + 2", cap: "Chaque maison attend un paquet de <var>x</var> cartes de vœux et 2 colis. Pour une maison : <var>x</var> + 2 objets." },
+      { eq: "3(x + 2)", cap: "Trois maisons, donc trois fois la commande : <b>3(<var>x</var> + 2)</b> objets." },
+      { eq: "3x + 2 ?", cap: "Basile prépare son sac : « 3 paquets et 2 colis, c'est bon ! » <b>À main levée : a-t-il raison ?</b>" },
+      { eq: "3x + 2 ✗", cap: "Raté ! Les cartes sont arrivées partout, mais deux maisons n'ont <b>pas leurs colis</b>." },
+      { eq: "3x + 6 ✓", cap: "Firmin, lui, prend 2 colis <b>pour chaque maison</b>. Tout le monde est servi !" },
+      { eq: "3(x + 2) = 3x + 6", cap: "On compte tout : 3 paquets de <var>x</var> cartes et 3 × 2 = 6 colis." },
+      { eq: "", cap: "Au cahier : deux flèches partent du facteur, une vers <b>chaque</b> terme. On a <b>développé</b>." }
+    ];
+    function V(i, x){
+      var p = "Pour <var>x</var> = " + x + " : ";
+      return p + [
+        n(x + " + 2 = " + (x + 2)) + " objets par maison.",
+        n("3 × (" + x + " + 2) = 3 × " + (x + 2) + " = " + 3 * (x + 2)) + " objets à livrer.",
+        "il faut " + n(3 * (x + 2)) + " objets. Compte ceux du sac de Basile…",
+        "Basile en a " + n("3 × " + x + " + 2 = " + (3 * x + 2)) + ". Il en fallait " + n(3 * (x + 2)) + " : il manque 4 colis.",
+        "Firmin en a " + n("3 × " + x + " + 6 = " + (3 * x + 6)) + ". C'est bien " + n("3 × " + (x + 2)) + " ✓",
+        n("3 × " + (x + 2) + " = " + 3 * (x + 2)) + " et " + n(3 * x + " + 6 = " + (3 * x + 6)) + " ✓",
+        n("3 × (" + x + " + 2) = " + 3 * (x + 2)) + " et " + n("3 × " + x + " + 6 = " + (3 * x + 6)) + " ✓"
+      ][i];
+    }
+    /* maisons-visages */
+    var M = CX.map(function(cx, i){
+      var g = el("g", { "class": "maison" }, $("a1-maisons")), t = ["#ffd9c9", "#d9e6ff", "#dcf3e2"][i], r = ["#e0402f", "#1f56d6", "#20a35a"][i];
+      var c = el("g", {}, g);
+      el("rect", { x: cx - 55, y: 122, width: 110, height: 128, fill: t, stroke: "#1b2a5e", "stroke-width": 3 }, c);
+      el("path", { d: "M" + (cx - 64) + " 124L" + cx + " 84L" + (cx + 64) + " 124Z", fill: r, stroke: "#1b2a5e", "stroke-width": 3, "stroke-linejoin": "round" }, c);
+      [-22, 22].forEach(function(dx){ el("rect", { x: cx + dx - 9, y: 133, width: 18, height: 18, rx: 4, fill: "#fff", stroke: "#1b2a5e", "stroke-width": 2.5 }, c); el("circle", { cx: cx + dx, cy: 143, r: 4, fill: "#1b2a5e" }, c); });
+      var b = el("path", { fill: "none", stroke: "#1b2a5e", "stroke-width": 3.5, "stroke-linecap": "round" }, c);
+      el("rect", { x: cx - 43, y: 176, width: 86, height: 32, rx: 5, fill: "#fff", stroke: "#1b2a5e", "stroke-width": 2.5 }, c);
+      return { g: g, c: c, b: b, cx: cx, t: txt(c, cx, 202, "", 27) };
+    });
+    function humeur(m, h){ var a = m.cx - 12, z = m.cx + 12; m.b.setAttribute("d", h > 0 ? "M" + a + " 159Q" + m.cx + " 173 " + z + " 159" : h < 0 ? "M" + a + " 168Q" + m.cx + " 155 " + z + " 168" : "M" + a + " 163H" + z); }
+    /* 3 paquets de cartes, 6 colis */
+    var P = [], C = [], i;
+    for (i = 0; i < 3; i++) { var g = el("g", { "class": "it" }, $("a1-items")); el("rect", { x: 4, y: -3, width: 46, height: 26, rx: 2, fill: "#dfe8ff", stroke: "#1b2a5e", "stroke-width": 2 }, g); el("rect", { x: 0, y: 0, width: 50, height: 27, rx: 2, fill: "#fff", stroke: "#1b2a5e", "stroke-width": 2.5 }, g); P.push({ g: g, t: txt(g, 25, 22, "x", 27) }); }
+    for (i = 0; i < 6; i++) { var h = el("g", { "class": "it" }, $("a1-items")); el("rect", { x: 0, y: 0, width: 23, height: 23, rx: 3, fill: "#f2c27e", stroke: "#1b2a5e", "stroke-width": 2.5 }, h); el("path", { d: "M11.5 1V22M1 11.5H22", stroke: "#d62839", "stroke-width": 3 }, h); C.push({ g: h }); }
+    /* le facteur */
+    var F = el("g", { "class": "marche" }, $("a1-perso")), Fi = el("g", {}, F);
+    Fi.innerHTML = '<rect x="-13" y="226" width="10" height="24" rx="3" fill="#1b2a5e"/><rect x="3" y="226" width="10" height="24" rx="3" fill="#1b2a5e"/><rect class="veste" x="-19" y="184" width="38" height="46" rx="10" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/><path d="M-15 188L14 212" stroke="#8a4b16" stroke-width="5"/><rect x="2" y="204" width="24" height="20" rx="4" fill="#c9803a" stroke="#1b2a5e" stroke-width="2.500"/><circle cx="0" cy="166" r="19" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="3"/><circle cx="-5" cy="167" r="2.800" fill="#1b2a5e"/><circle cx="8" cy="167" r="2.800" fill="#1b2a5e"/><path class="mou" d="M-7 176q4-4 8 0q4-4 9 0" stroke="#7a4510" stroke-width="4" fill="none" stroke-linecap="round"/><path class="bou" d="M-5 176h12" stroke="#1b2a5e" stroke-width="2.500" stroke-linecap="round"/><path class="kep" d="M-19 158Q-18 141 0 141Q18 141 19 158Z" stroke="#1b2a5e" stroke-width="3"/><path d="M-21 159H27" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/>';
+    function qui(firmin){ Fi.querySelector(".kep").setAttribute("fill", firmin ? "#1f56d6" : "#e0402f"); Fi.querySelector(".mou").style.display = firmin ? "" : "none"; Fi.querySelector(".bou").style.display = firmin ? "none" : ""; }
+    function pose(o, x, y, op, sans){ if (sans) o.g.classList.add("sans"); o.g.style.transform = "translate(" + x + "px," + y + "px)"; o.g.style.opacity = op; if (sans) { void o.g.getBoundingClientRect(); o.g.classList.remove("sans"); } }
+    function va(x, sans){ if (sans) F.classList.add("sans"); F.style.transform = "translateX(" + x + "px)"; if (sans) { void F.getBoundingClientRect(); F.classList.remove("sans"); } }
+    function plus(f, ms){ temps.push(setTimeout(f, ms)); }
+    function pile(nc, sans){
+      P.forEach(function(o, i){ pose(o, 66, 222 - i * 31, 1, sans); });
+      C.forEach(function(o, j){ pose(o, 123 + (j % 2) * 26, 226 - Math.floor(j / 2) * 26, j < nc ? 1 : 0, sans); });
+    }
+    function chez(m, nc, sans){
+      pose(P[m], CX[m] - 52, 222, 1, sans);
+      [2 * m, 2 * m + 1].forEach(function(j, q){ if (j < nc) pose(C[j], CX[m] + 4 + q * 25, 226, 1, sans); });
+    }
+    function rendu(animer){
+      temps.forEach(clearTimeout); temps = [];
+      var A = animer && !calme, st = S[k]; lay.innerHTML = "";
+      P.forEach(function(o){ o.t.innerHTML = X ? String(X) : eSvg("x"); });
+      M.forEach(function(m){ m.t.innerHTML = eSvg((X || "x") + " + 2"); m.c.classList.remove("secoue"); });
+      eq.innerHTML = eSvg(st.eq); eq.setAttribute("fill", k === 3 ? "#b3261e" : k === 4 ? "#17703f" : "#1b2a5e");
+      eq.classList.remove("neuf");
+      Fi.setAttribute("class", "");
+      $("a1-decor").style.opacity = k < 5 ? 1 : 0; F.style.opacity = k < 5 ? 1 : 0;
+      M.forEach(function(m, i){ m.g.style.opacity = k >= 5 ? 0 : k === 0 && i ? .25 : 1; humeur(m, 0); });
+      qui(k === 4);
+      if (k < 2 || k === 6) { pile(0, true); P.forEach(function(o){ o.g.style.opacity = 0; }); va(36, true); }
+      if (k === 0) { chez(0, 2, true); humeur(M[0], 1); }
+      if (k === 2) { va(36, true); pile(2, true); }
+      if (k === 3 || k === 4) {
+        var nc = k === 3 ? 2 : 6;
+        var bilan = function(anim){ if (k === 3) [1, 2].forEach(function(i){ humeur(M[i], -1); txt(lay, CX[i], 78, "?!", 34, "#b3261e", anim ? "neuf" : ""); if (anim) M[i].c.classList.add("secoue"); }); };
+        if (A) {
+          pile(nc, true); va(36, true); eq.innerHTML = eSvg(k === 3 ? "3x + 2" : "3x + 6"); eq.setAttribute("fill", "#1b2a5e");
+          plus(function(){ va(604); Fi.setAttribute("class", "pas"); }, 500);
+          [0, 1, 2].forEach(function(m){ plus(function(){ chez(m, nc, false); if (k === 4 || m === 0) humeur(M[m], 1); }, 500 + (CX[m] - 36) / 568 * 2600 - 250); });
+          plus(function(){ eq.innerHTML = eSvg(st.eq); eq.setAttribute("fill", k === 3 ? "#b3261e" : "#17703f"); bilan(true); }, 3300);
+        } else { pile(nc, true); [0, 1, 2].forEach(function(m){ chez(m, nc, true); if (k === 4 || m === 0) humeur(M[m], 1); }); va(604, true); bilan(false); }
+      }
+      if (k === 5) {
+        if (A) [0, 1, 2].forEach(function(m){ chez(m, 6, true); });
+        P.forEach(function(o, i){ pose(o, 105 + i * 62, 140, 1, !A); });
+        C.forEach(function(o, j){ pose(o, 375 + j * 30, 142, 1, !A); });
+        txt(lay, 322, 166, "+", 42, ROUGE, A ? "tard" : "", .7); txt(lay, 192, 222, X ? "3 × " + X + " = " + 3 * X : "3x", 40, BLEU, A ? "tard" : "", .7); txt(lay, 462, 222, "3 × 2 = 6", 40, ROUGE, A ? "tard" : "", .7);
+      }
+      if (k === 6) fleches(lay, { k: "3", a: "x", s: "+", b: "2", r: "3x + 6" }, animer);
+      if (animer && k !== 3 && k !== 4) { void eq.getBoundingClientRect(); eq.classList.add("neuf"); }
+      cap.innerHTML = st.cap;
+      if (A && (k === 3 || k === 4)) { cap.textContent = k === 3 ? "En route !" : "Au tour de Firmin."; plus(function(){ cap.innerHTML = st.cap; }, 3300); }
+      val.innerHTML = X ? V(k, X) : "Combien de cartes dans un paquet ? On ne le sait pas. Choisis une valeur pour vérifier.";
+      next.disabled = k >= S.length - 1;
+      $("a1-compteur").textContent = "Étape " + (k + 1) + " sur " + S.length;
+    }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } };
+    $("a1-rejoue").onclick = function(){ rendu(true); };
+    $("a1-reset").onclick = function(){ k = 0; rendu(true); };
+    puces("a1", function(v){ X = v; rendu(false); });
+    $("a1-secours").hidden = true; svg.removeAttribute("hidden");
+    rendu(false); bascule("a1");
+  })();
+
+  /* ---------- activité 2 : couper le rectangle ---------- */
+  (function(){
+    var g = $("a2-g"), eq = $("a2-eq"), cap = $("a2-cap"), val = $("a2-val"), next = $("a2-next"), X = null, k = 0, U = 26, tm = null;
+    var S = [
+      { eq: "x(x + 3)", cap: "Un papier cadeau de largeur <var>x</var> et de longueur <var>x</var> + 3. Son aire : <b><var>x</var>(<var>x</var> + 3)</b>." },
+      { eq: "x(x + 3)", cap: "Un coup de ciseaux : la longueur <var>x</var> d'un côté, 3 de l'autre." },
+      { eq: "x(x + 3) = x² + 3x", cap: "Deux morceaux : un carré <var>x</var> × <var>x</var> = <b><var>x</var>²</b>, et un rectangle <var>x</var> × 3 = <b>3<var>x</var></b>." },
+      { eq: "", cap: "Avec les flèches : le facteur <var>x</var> sert <var>x</var>, puis 3. Et <var>x</var> × <var>x</var> = <var>x</var>², <b>pas 2<var>x</var></b>." },
+      { eq: "4(x - 2)", cap: "Autre papier : largeur 4, longueur <var>x</var>. La bande rouge, de longueur 2, est en trop. Il restera <b>4(<var>x</var> − 2)</b>." },
+      { eq: "4(x - 2) = 4x - 8", cap: "Le papier entier vaut 4<var>x</var>. On retire la bande : 4 × 2 = 8. Il reste <b>4<var>x</var> − 8</b>." },
+      { eq: "", cap: "Avec les flèches : le facteur sert tout le monde, et le signe <b>−</b> reste un <b>−</b>." }
+    ];
+    function V(i, x){
+      var a = x * (x + 3), b = 4 * (x - 2), p = "Pour <var>x</var> = " + x + " : ";
+      if (i === 0) return p + n(x + " × (" + x + " + 3) = " + x + " × " + (x + 3) + " = " + a) + ".";
+      if (i === 1) return p + "compte les petits carreaux de chaque morceau : " + n(x * x) + " et " + n(3 * x) + ".";
+      if (i < 4) return p + n(x + " × " + (x + 3) + " = " + a) + " et " + n(x * x + " + " + 3 * x + " = " + a) + " ✓";
+      if (i === 4) return p + n("4 × (" + x + " − 2) = 4 × " + (x - 2) + " = " + b) + ".";
+      return p + n("4 × " + (x - 2) + " = " + b) + " et " + n("4 × " + x + " − 8 = " + 4 * x + " − 8 = " + b) + " ✓";
+    }
+    function rect(par, x, y, w, h, c, U){ U = U || 26;
+      el("rect", { x: x, y: y, width: w, height: h, fill: c, stroke: "#1b2a5e", "stroke-width": 3.5 }, par);
+      if (X) { var s = "", a; for (a = U; a < w - 1; a += U) s += "M" + (x + a) + " " + y + "V" + (y + h); for (a = U; a < h - 1; a += U) s += "M" + x + " " + (y + a) + "H" + (x + w); el("path", { d: s, stroke: "#1b2a5e", "stroke-opacity": .25, "stroke-width": 1.2, fill: "none" }, par); }
+    }
+    function rendu(animer){
+      clearTimeout(tm);
+      var A = animer && !calme, L = X ? X * U : 150, st = S[k]; g.innerHTML = "";
+      eq.innerHTML = eSvg(st.eq);
+      if (k < 3) {
+        var W = L + 3 * U, e = k === 2 ? 60 : 0, x0 = 330 - W / 2, y0 = 92 + (180 - L) / 2;
+        var G = el("g", { "class": "part" }, g), D = el("g", { "class": "part" }, g);
+        if (k === 0) { rect(G, x0, y0, W, L, "#e4f5ea"); txt(g, x0 + W / 2, y0 - 12, "x + 3", 30); }
+        else {
+          rect(G, x0, y0, L, L, "#b8e6c8"); rect(D, x0 + L, y0, 3 * U, L, "#ffe08a");
+          txt(G, x0 + L / 2, y0 - 12, "x", 30, BLEU); txt(D, x0 + L + 1.5 * U, y0 - 12, "3", 30, ROUGE);
+          if (k === 1) { el("path", { d: "M" + (x0 + L) + " " + (y0 - 14) + "V" + (y0 + L + 14), stroke: ROUGE, "stroke-width": 5, "stroke-dasharray": A ? "" : "9 7", "class": A ? "trace" : "" }, g); }
+          if (k === 2) {
+            var M = function(){ G.style.transform = "translateX(-" + e / 2 + "px)"; D.style.transform = "translateX(" + e / 2 + "px)"; };
+            if (A) tm = setTimeout(M, 80); else M();
+            txt(G, x0 + L / 2, y0 + L / 2 + 13, "x²", 40, "#1b2a5e", A ? "tard" : "", .9); txt(D, x0 + L + 1.5 * U, y0 + L / 2 + 13, "3x", 36, "#1b2a5e", A ? "tard" : "", .9);
+            txt(g, x0 + L, y0 + L / 2 + 15, "+", 46, ROUGE, A ? "tard" : "", .9);
+          }
+        }
+        txt(k === 0 ? g : G, x0 - 22, y0 + L / 2 + 9, "x", 30);
+      } else if (k === 4 || k === 5) {
+        var u = 36, H = 4 * u, xa = 320 - (L = X ? X * 36 : 205) / 2 - (k === 5 ? 45 : 0), ya = 100, R = L - 2 * u;
+        var g1 = el("g", {}, g), g2 = el("g", { "class": "part" }, g);
+        rect(g1, xa, ya, R, H, "#b8e6c8", u); rect(g2, xa + R, ya, 2 * u, H, "#ffb9b0", u);
+        txt(g1, xa - 24, ya + H / 2 + 10, "4", 30);
+        txt(g1, xa + R / 2, ya + H + 34, "x - 2", 30, "#17703f"); txt(g2, xa + R + u, ya + H + 34, "2", 30, ROUGE);
+        if (k === 4) { el("path", { d: "M" + xa + " " + (ya - 14) + "H" + (xa + L) + "M" + xa + " " + (ya - 20) + "v12M" + (xa + L) + " " + (ya - 20) + "v12", stroke: "#1b2a5e", "stroke-width": 3, fill: "none" }, g1); txt(g1, xa + L / 2, ya - 24, "x", 30); }
+        else {
+          var Q = function(){ g2.style.transform = "translate(90px,0)"; }; if (A) tm = setTimeout(Q, 80); else Q();
+          txt(g2, xa + R + u, ya + H / 2 + 13, "8", 38, "#1b2a5e", A ? "tard" : "", .8);
+          txt(g1, xa + R / 2, ya + H / 2 + 11, "4x - 8", 32, "#1b2a5e", A ? "tard" : "", 1.2);
+        }
+      } else fleches(g, k === 3 ? { k: "x", a: "x", s: "+", b: "3", r: "x² + 3x" } : { k: "4", a: "x", s: "−", b: "2", r: "4x - 8" }, animer);
+      eq.classList.remove("neuf"); if (animer) { void eq.getBoundingClientRect(); eq.classList.add("neuf"); }
+      cap.innerHTML = st.cap;
+      val.innerHTML = X ? V(k, X) : "Choisis une valeur de <var>x</var> pour compter les petits carreaux de côté 1.";
+      next.disabled = k >= S.length - 1;
+      $("a2-compteur").textContent = "Étape " + (k + 1) + " sur " + S.length;
+    }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } };
+    $("a2-rejoue").onclick = function(){ rendu(true); };
+    $("a2-reset").onclick = function(){ k = 0; rendu(true); };
+    puces("a2", function(v){ X = v; rendu(false); });
+    $("a2-secours").hidden = true; $("a2-svg").removeAttribute("hidden");
+    rendu(false); bascule("a2");
+  })();
+
+  /* ---------- astuces / solutions ---------- */
+  document.querySelectorAll("[data-ouvre]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var bloc = b.closest(".ex").querySelector("." + b.dataset.ouvre);
+      bloc.hidden = !bloc.hidden; b.setAttribute("aria-pressed", String(!bloc.hidden));
+    });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

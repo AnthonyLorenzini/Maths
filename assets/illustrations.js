@@ -609,6 +609,12 @@
       '<text class="tx f-i" x="20.5" y="52.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-style="italic">x</text>' +
       '<text class="tx f-i" x="51.5" y="52.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-style="italic">x</text>' +
       '<path class="s-i" d="M6 66H66" fill="none" stroke-width="3.4" stroke-linecap="round"/>'),
+    "4e-ch7-s3": svg( // développer : une enveloppe d'où partent deux flèches vers deux maisons
+      '<rect class="f-c s-i" x="22" y="6" width="28" height="19" rx="2.5" stroke-width="3"/>' +
+      '<path class="s-i" d="M22 8L36 18L50 8" fill="none" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path class="s-s" d="M30 28L20 38M42 28L52 38" fill="none" stroke-width="4" stroke-linecap="round"/>' +
+      '<path class="f-b s-i" d="M7 66V52L18 42L29 52V66Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-s s-i" d="M43 66V52L54 42L65 52V66Z" stroke-width="3" stroke-linejoin="round"/>'),
     "4e-ch6-entrainement": svg( // l'entraînement : une fiche avec un triangle à tester et trois étoiles de niveau
       '<rect class="f-b s-i" x="10" y="5" width="52" height="62" rx="6" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M20 42V16L48 42Z" stroke-width="2.6" stroke-linejoin="round"/>' +
