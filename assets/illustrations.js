@@ -629,6 +629,13 @@
       '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
       '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
+    "4e-ch7-s5": svg( // démontrer : un chapeau de magicien d'où sort une carte « x »
+      '<rect class="f-b s-i" x="24" y="5" width="24" height="32" rx="3" stroke-width="3"/>' +
+      '<text class="tx f-i" x="36" y="21" text-anchor="middle" dominant-baseline="central" font-size="18" font-style="italic">x</text>' +
+      '<path class="f-s s-i" d="M18 38H54L50 65H22Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="s-i" d="M8 38H64" fill="none" stroke-width="5" stroke-linecap="round"/>' +
+      '<path class="f-c s-i" d="M59 10l1.800 4.200 4.200 1.800-4.200 1.800L59 22l-1.800-4.200L53 16l4.200-1.800Z" stroke-width="1.600"/>' +
+      '<path class="f-c s-i" d="M12 14l1.600 3.600 3.600 1.600-3.600 1.600L12 24.400l-1.600-3.600L6.800 19.200l3.600-1.600Z" stroke-width="1.600"/>'),
     "4e-ch6-entrainement": svg( // l'entraînement : une fiche avec un triangle à tester et trois étoiles de niveau
       '<rect class="f-b s-i" x="10" y="5" width="52" height="62" rx="6" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M20 42V16L48 42Z" stroke-width="2.6" stroke-linejoin="round"/>' +

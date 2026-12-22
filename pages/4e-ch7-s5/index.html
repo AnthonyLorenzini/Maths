@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 5 — Démontrer avec des lettres</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+/* ===== Chapitre 7 · Expressions littérales ===== */
+header.banniere{background:#0f8b8d}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.calc span.c{font:700 1.25rem/1.3 var(--f-num)}
+.trous{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;font:700 1.25rem/1.3 var(--f-num)}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink);white-space:normal}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+/* animations */
+.anim svg{display:block;width:100%;max-width:780px;margin:0 auto;height:auto}
+.anim .it{transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .35s}
+.anim .marche{transition:transform 2.6s linear}
+.anim .sans{transition:none!important}
+.anim .pas{animation:pas .32s ease-in-out 8}
+@keyframes pas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .maison{transition:opacity .4s}
+.anim .secoue{transform-box:fill-box;transform-origin:50% 100%;animation:secoue3 .5s ease 2}
+@keyframes secoue3{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.anim .trace{stroke-dasharray:700;stroke-dashoffset:700;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .tard{opacity:0;animation:apparait .45s ease forwards}
+.anim .part{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.anim .it,.anim .marche,.anim .part{transition:none}.anim .pas,.anim .neuf,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .tard{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.plans svg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+</style>
+
+<style>
+/* ===== Séance 5 : les coulisses de la magie ===== */
+.flash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash .num{font-size:1.4rem}
+.bulle{right:136px}
+.anim .sort{animation:sort 1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes sort{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+.anim .brille{animation:brille 1.1s ease-in-out 3;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes brille{50%{transform:scale(1.5) rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){.anim .sort,.anim .brille{animation:none}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;margin-top:10px}
+@media (max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .scene{margin-top:0}
+.cahier{border:2px solid var(--line);border-left:5px solid #f3a0a8;border-radius:8px;background:repeating-linear-gradient(#fff 0 35px,#dbe5f6 35px 36px);padding:0 14px 36px}
+.cahier .lig b.t{display:block;font:800 1.05rem/36px var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);padding-top:4px;height:36px}
+.cahier .lig .e{display:block;font:700 1.3rem/36px var(--f-num);padding-bottom:0;margin-bottom:0}
+.cahier .lig{margin-bottom:0}
+@media (min-width:821px){.cahier .lig{margin-bottom:36px}.cahier{padding-top:36px;padding-bottom:0}}
+.cahier .lig.vide .e{color:#9aa6c6;font-weight:400}
+.cahier .lig.neuf .e{animation:monte .5s ease}
+@media (max-width:1240px){.bulle{display:none}}
+.mois{border-collapse:collapse;margin:6px auto;background:#fff}
+.mois caption{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;padding:2px}
+.mois th,.mois td{border:1.5px solid var(--line);width:38px;height:31px;text-align:center;font:700 1.05rem var(--f-num);padding:0}
+.mois th{background:var(--blue-bg);font-size:.9rem}
+.mois td.ch{background:var(--fill)}
+.etapes5{margin:4px 0;padding-left:22px}
+.etapes5 li{margin:1px 0}
+</style>
+
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 7 · Expressions littérales</span><div class="bulle">Pense à un nombre… Je sais déjà ce que tu vas trouver&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="zelie-magicienne"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><path d="M34 80L18 138H102L86 80Z" fill="#b8217a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="44" y="122" width="12" height="23" rx="4" fill="#1b2a5e"/><rect x="64" y="122" width="12" height="23" rx="4" fill="#1b2a5e"/><rect x="38" y="76" width="44" height="50" rx="11" fill="#1f2f6e" stroke="#1b2a5e" stroke-width="4"/><path d="M60 82L50 76V90ZM60 82L70 76V90Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/><path d="M36 42Q28 74 42 78M84 42Q92 74 78 78" fill="none" stroke="#7a4510" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="54" r="22" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="4"/><circle cx="52" cy="55" r="3.500" fill="#1b2a5e"/><circle cx="68" cy="55" r="3.500" fill="#1b2a5e"/><path d="M53 64Q60 70 67 64" stroke="#1b2a5e" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="42" y="6" width="36" height="32" rx="2" fill="#1b2a5e"/><rect x="42" y="27" width="36" height="7" fill="#ffc61a"/><path d="M32 38H88" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:38px 88px"><line x1="38" y1="88" x2="22" y2="72" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><line x1="24" y1="76" x2="10" y2="50" stroke="#1b2a5e" stroke-width="4.500" stroke-linecap="round"/><path d="M9 34l2.800 7 7.200 .6-5.500 4.700 1.800 7.100L9 49.500l-6.300 3.900 1.800-7.100L-1 41.600l7.200-.6z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="1.800" stroke-linejoin="round"/></g></svg>
+  <h1>Séance 5 · <span>Démontrer avec des lettres</span></h1>
+  <p class="sub">Un tour de magie, puis ses coulisses. Avec une lettre, on prouve pour tous les nombres d'un coup.</p>
+</header>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span>Flash <span class="pill">sans calculatrice</span></h2>
+  <div class="flash">
+    <div><i>a)</i>(−6) × (−7)<span class="rep" hidden>42<small>deux facteurs négatifs : le produit est positif</small></span></div>
+    <div><i>b)</i>−9 − 4<span class="rep" hidden>−13<small>on recule encore de 4</small></span></div>
+    <div class="txt"><i>c)</i>Factorise <span class="num">6<var>x</var> + 18</span><span class="rep" hidden>6(<var>x</var> + 3)<small>18 = 6 × 3</small></span></div>
+    <div class="txt"><i>d)</i>Réduis <span class="num"><var>n</var> + <var>n</var> + 1</span><span class="rep" hidden>2<var>n</var> + 1<small><var>n</var> + <var>n</var> = 2<var>n</var></small></span></div>
+    <div class="txt"><i>e)</i>Trois entiers se suivent. Le premier est <var>n</var>. Écris les deux autres.<span class="rep" hidden><var>n</var> + 1 et <var>n</var> + 2<small>comme 7, puis 8, puis 9</small></span></div>
+    <div class="txt"><i>f)</i>Un jeu à 40 € baisse de 25 %. Quel est son nouveau prix&nbsp;?<span class="rep" hidden>30 €<small>25 %, c'est un quart : 40 − 10</small></span></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="flash-btn">Réponses</button></div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · Le tour de Zélie</h2>
+  <p style="margin:0">Prends un nombre, garde-le secret, et suis la magicienne.</p>
+  <div class="scene anim">
+    <div class="secours" id="a1-secours"><var>x</var> → <var>x</var> + 5 → 2<var>x</var> + 10 → 2<var>x</var> + 6 → <var>x</var> + 3 → 3</div>
+    <svg id="a1-svg" viewBox="0 0 640 300" role="img" aria-label="Un tour de magie sur un nombre, puis le même tour avec une enveloppe x et des jetons" hidden>
+      <text id="a1-eq" x="320" y="46" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-weight="700" font-size="40" fill="#1b2a5e"></text>
+      <g id="a1-items"></g><g id="a1-lay"></g>
+    </svg>
+    <div class="legende"><p class="cap" id="a1-cap"></p><p class="val" id="a1-val"></p></div>
+  </div>
+  <div class="chips" id="a1-chips"><b class="lib">Dans l'enveloppe :</b>
+    <button class="chip ferme" data-v="" aria-pressed="true"><var style="color:inherit">x</var> = ?</button>
+    <button class="chip" data-v="4" aria-pressed="false">4</button>
+    <button class="chip" data-v="10" aria-pressed="false">10</button>
+    <button class="chip" data-v="-2" aria-pressed="false">−2</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a1-next">Étape suivante ▶</button>
+    <button class="btn" id="a1-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a1-reset">Recommencer</button>
+    <button class="btn" id="a1-coul">Aller aux coulisses</button>
+    <span class="compteur" id="a1-compteur"></span>
+    <button class="btn" id="a1-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a1-concl" hidden>
+    <p>Tester des exemples, même beaucoup, <b>ne prouve rien</b> : il reste toujours des nombres qu'on n'a pas testés.</p>
+    <p>Avec une <b>lettre</b>, on traite <b>tous</b> les nombres d'un coup. C'est une <span class="gl" data-t="demonstration">démonstration</span>.</p>
+    <p>Ici, <var>x</var> disparaît à la fin : on trouve 3, quel que soit le nombre choisi.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis tes réponses.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Démonte le tour</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <ol class="etapes5"><li>Choisis un nombre.</li><li>Multiplie-le par 3.</li><li>Ajoute 6.</li><li>Divise par 3.</li><li>Retire ton nombre de départ.</li></ol>
+        <p><b>a)</b> Fais le tour avec 5, puis avec −4.</p>
+        <p><b>b)</b> Refais-le avec <var>x</var>. Recopie et complète :</p>
+        <div class="trous"><span><var>x</var> → 3<var>x</var> → 3<var>x</var> + 6 = 3(… + …) → … → …</span></div>
+        <p><b>c)</b> Complète : «&nbsp;Quel que soit le nombre choisi, on trouve toujours …&nbsp;»</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Change un seul nombre à l'étape 3 pour que le tour donne toujours 10. Puis prouve-le.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Factorise 3<var>x</var> + 6. Diviser 3(<var>x</var> + 2) par 3, c'est enlever le « 3 × ». Défi : avant de retirer <var>x</var>, il faut avoir <var>x</var> + 10.</div>
+        <div class="sol" hidden><p>a) 5 → 15 → 21 → 7 → <b>2</b> et −4 → −12 → −6 → −2 → <b>2</b>.</p><p>Pour la fin : −2 − (−4) = −2 + 4 = 2.</p><p>b) <var>x</var> → 3<var>x</var> → 3<var>x</var> + 6 = 3(<var>x</var> + 2) → <var>x</var> + 2 → <b>2</b></p><p>c) On trouve toujours <b>2</b>.</p><p>d) Il faut ajouter <b>30</b> : <var>x</var> → 3<var>x</var> → 3<var>x</var> + 30 = 3(<var>x</var> + 10) → <var>x</var> + 10 → 10.</p></div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Le tour de Sami</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <ol class="etapes5"><li>Choisis un nombre.</li><li>Ajoute 4.</li><li>Multiplie par 2.</li><li>Retire 8.</li></ol>
+        <p><b>a)</b> Fais le tour avec 3, puis avec 10.</p>
+        <p><b>b)</b> Que fait ce tour au nombre de départ&nbsp;? Écris ton idée.</p>
+        <p><b>c)</b> Prouve ton idée avec la lettre <var>x</var>.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Le tour de Lou : choisis un nombre, ajoute 4, multiplie par <b>le nombre de départ</b>, puis retire 4 fois le nombre de départ. Que trouve-t-on toujours&nbsp;? Prouve-le.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>c) Après l'étape 2, on a <var>x</var> + 4. N'oublie pas la parenthèse à l'étape 3. Défi : essaie d'abord avec 3 et 5. Puis développe <var>x</var>(<var>x</var> + 4).</div>
+        <div class="sol" hidden><p>a) 3 → 7 → 14 → <b>6</b> et 10 → 14 → 28 → <b>20</b>.</p><p>b) On dirait qu'il donne le double du nombre de départ.</p><p>c) 2(<var>x</var> + 4) − 8 = 2<var>x</var> + 8 − 8 = <b>2<var>x</var></b>. C'est bien le double, pour tous les nombres.</p><p>d) Avec 3 : 7 × 3 − 12 = 9. Avec 5 : 9 × 5 − 20 = 25. On trouve le <b>carré</b> du nombre.</p><p>Preuve : <var>x</var>(<var>x</var> + 4) − 4<var>x</var> = <var>x</var>² + 4<var>x</var> − 4<var>x</var> = <b><var>x</var>²</b>.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · L'escalier de Zélie</h2>
+  <p style="margin:0">«&nbsp;Donne-moi trois entiers qui se suivent. Leur somme est toujours un multiple de 3&nbsp;!&nbsp;» Toujours, vraiment&nbsp;?</p>
+  <div class="duo">
+    <div class="scene anim">
+      <div class="secours" id="a2-secours"><var>n</var> + (<var>n</var> + 1) + (<var>n</var> + 2) = 3<var>n</var> + 3 = 3(<var>n</var> + 1)</div>
+      <svg id="a2-svg" viewBox="0 0 460 330" role="img" aria-label="Trois colonnes de hauteurs n, n + 1 et n + 2 ; on déplace un cube de la plus haute vers la plus basse et les trois deviennent égales" hidden><g id="a2-g"></g></svg>
+      <div class="legende"><p class="cap" id="a2-cap"></p><p class="val" id="a2-val"></p></div>
+    </div>
+    <div class="cahier" id="a2-cahier"></div>
+  </div>
+  <div class="chips" id="a2-chips"><b class="lib">Premier entier :</b>
+    <button class="chip ferme" data-v="" aria-pressed="true"><var style="color:inherit">n</var> = ?</button>
+    <button class="chip" data-v="4" aria-pressed="false">4</button>
+    <button class="chip" data-v="6" aria-pressed="false">6</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a2-next">Étape suivante ▶</button>
+    <button class="btn" id="a2-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a2-reset">Recommencer</button>
+    <span class="compteur" id="a2-compteur"></span>
+    <button class="btn" id="a2-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a2-concl" hidden>
+    <p>Une preuve se rédige toujours pareil : <b>je nomme</b>, <b>je calcule</b>, <b>je transforme</b>, <b>je conclus</b>.</p>
+    <p>Pour montrer un multiple de 3, on écrit le résultat sous la forme <span class="num">3 × (un entier)</span>. C'est là que <b>factoriser</b> sert&nbsp;!</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis tes réponses.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 3 · Cinq à la suite</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p><b>a)</b> Calcule <span class="num">2 + 3 + 4 + 5 + 6</span> et <span class="num">10 + 11 + 12 + 13 + 14</span>. Les résultats sont-ils des multiples de 5&nbsp;?</p>
+        <p><b>b)</b> Prouve que c'est toujours vrai. Recopie et complète :</p>
+        <div class="vf"><span>Je nomme : les cinq entiers sont <var>n</var>, <var>n</var> + 1, …, … et …</span><span>Je calcule : leur somme est 5<var>n</var> + …</span><span>Je transforme : 5<var>n</var> + … = 5(… + …)</span><span>Je conclus : …</span></div>
+        <p><b>c)</b> Trouve cinq entiers qui se suivent et dont la somme est 500.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Et avec <b>quatre</b> entiers qui se suivent&nbsp;? Prouve que leur somme n'est <b>jamais</b> un multiple de 4.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>c) La somme vaut 5 fois le nombre du milieu. Défi : calcule la somme avec <var>n</var>. Tu trouves 4<var>n</var> + 6. Coupe 6 en 4 + 2.</div>
+        <div class="sol" hidden><p>a) 20 et 60. Oui : 20 = 5 × 4 et 60 = 5 × 12.</p><p>b) Les cinq entiers sont <var>n</var>, <var>n</var> + 1, <var>n</var> + 2, <var>n</var> + 3 et <var>n</var> + 4. Leur somme est 5<var>n</var> + 10 = <b>5(<var>n</var> + 2)</b>. Comme <var>n</var> + 2 est un entier, la somme est un multiple de 5.</p><p>c) <var>n</var> + 2, c'est le nombre du milieu : 500 ÷ 5 = 100. Les nombres sont <b>98, 99, 100, 101 et 102</b>.</p><p>d) <var>n</var> + (<var>n</var> + 1) + (<var>n</var> + 2) + (<var>n</var> + 3) = 4<var>n</var> + 6 = 4<var>n</var> + 4 + 2 = <b>4(<var>n</var> + 1) + 2</b>. Un multiple de 4, plus 2 : la division par 4 donne toujours un reste de 2. Ce n'est donc jamais un multiple de 4.</p></div>
+      </article>
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 4 · Pair ou impair&nbsp;?</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Un nombre <span class="gl" data-t="pair">pair</span> s'écrit <span class="num">2<var>n</var></span>. Un nombre <span class="gl" data-t="impair">impair</span> s'écrit <span class="num">2<var>n</var> + 1</span>. Ici, <var>n</var> est un entier.</p>
+        <p><b>a)</b> Calcule 2<var>n</var> et 2<var>n</var> + 1 pour <var>n</var> = 7.</p>
+        <p><b>b)</b> Prouve que la somme de deux entiers qui se suivent est toujours impaire.</p>
+        <p><b>c)</b> Deux nombres pairs s'écrivent <span class="num">2<var>a</var></span> et <span class="num">2<var>b</var></span>. Prouve que leur somme est paire.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Et la somme de deux nombres impairs&nbsp;? Fais des essais, puis prouve ta réponse.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Les deux entiers sont <var>n</var> et <var>n</var> + 1. c) Il faut arriver à 2 × (un entier) : factorise. Défi : utilise deux lettres, 2<var>a</var> + 1 et 2<var>b</var> + 1.</div>
+        <div class="sol" hidden><p>a) 14 (pair) et 15 (impair).</p><p>b) <var>n</var> + (<var>n</var> + 1) = <b>2<var>n</var> + 1</b> : c'est l'écriture d'un nombre impair.</p><p>c) 2<var>a</var> + 2<var>b</var> = <b>2(<var>a</var> + <var>b</var>)</b>. Comme <var>a</var> + <var>b</var> est un entier, la somme est paire.</p><p>d) 3 + 5 = 8, 7 + 1 = 8, 9 + 5 = 14 : la somme semble paire.</p><p>Preuve : (2<var>a</var> + 1) + (2<var>b</var> + 1) = 2<var>a</var> + 2<var>b</var> + 2 = <b>2(<var>a</var> + <var>b</var> + 1)</b>. Elle est toujours paire.</p><p>Pourquoi deux lettres ? Avec la même lettre, on ne prouverait que pour deux nombres égaux.</p></div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · La magie du calendrier</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>Entoure un carré de quatre dates. Donne leur somme à Zélie : elle retrouve tout de suite tes quatre dates&nbsp;!</p>
+        <table class="mois"><caption>Janvier 2027</caption><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td class=ch>5</td><td class=ch>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>11</td><td class=ch>12</td><td class=ch>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr><tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr><tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr></table>
+        <p><b>a)</b> Calcule la somme des quatre dates du carré jaune. Choisis un autre carré et recommence.</p>
+        <p><b>b)</b> La plus petite date s'appelle <var>n</var>. Écris les trois autres avec <var>n</var>.</p>
+        <p><b>c)</b> Prouve que la somme est toujours un multiple de 4.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Nino annonce 76. Quelles sont ses quatre dates&nbsp;? Explique la méthode de Zélie. Puis fais le tour à ton voisin.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Juste en dessous d'une date, c'est une semaine plus tard. Défi : divise la somme par 4. Que reste-t-il à faire pour retrouver <var>n</var> ?</div>
+        <div class="sol" hidden><p>a) 5 + 6 + 12 + 13 = <b>36</b>.</p><p>b) <var>n</var> + 1, <var>n</var> + 7 et <var>n</var> + 8.</p><p>c) <var>n</var> + (<var>n</var> + 1) + (<var>n</var> + 7) + (<var>n</var> + 8) = 4<var>n</var> + 16 = <b>4(<var>n</var> + 4)</b>. Comme <var>n</var> + 4 est un entier, c'est un multiple de 4.</p><p>d) Zélie divise par 4, puis retire 4. 76 ÷ 4 = 19 et 19 − 4 = 15. Les dates sont <b>15, 16, 22 et 23</b>. Vérification : 15 + 16 + 22 + 23 = 76.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.500l6.1-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <ul>
+    <li>Des exemples <b>ne prouvent pas</b> qu'une règle est toujours vraie. Une <b>lettre</b>, si : elle représente tous les nombres.</li>
+    <li>Pour <span class="gl" data-t="demonstration">démontrer</span> : je nomme, je calcule, je transforme, je conclus.</li>
+    <li>Des entiers <span class="gl" data-t="consecutifs">qui se suivent</span> : <span class="num"><var>n</var></span>, <span class="num"><var>n</var> + 1</span>, <span class="num"><var>n</var> + 2</span>… Un nombre pair : <span class="num">2<var>n</var></span>. Un nombre impair : <span class="num">2<var>n</var> + 1</span>.</li>
+    <li>Un <span class="gl" data-t="multiple">multiple</span> de 3 s'écrit <span class="num">3 × (un entier)</span> : on <b>factorise</b>.</li>
+  </ul>
+  <p class="ex-b">Exemple : <var>n</var> + (<var>n</var> + 1) + (<var>n</var> + 2) = 3<var>n</var> + 3 = 3(<var>n</var> + 1). La somme est donc un multiple de 3.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var $ = function(i){ return document.getElementById(i); };
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IT = '<tspan font-family="Georgia,serif" font-style="italic">x</tspan>';
+  function eSvg(t){ return String(t).replace(/-/g, "−").replace(/[xyn]/g, function(l){ return IT.replace(">x<", ">" + l + "<"); }); }
+  function n(v){ return '<span class="num">' + String(v).replace(/-/g, "−") + "</span>"; }
+  function el(tag, at, parent, html){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+  function txt(parent, x, y, t, taille, coul, cls, delai){
+    var e = el("text", { x: x, y: y, "font-size": taille || 28, fill: coul || "#1b2a5e", "font-family": "'Source Sans 3',sans-serif", "font-weight": 700, "text-anchor": "middle", "class": cls || "" }, parent, eSvg(t));
+    if (delai) e.style.animationDelay = delai + "s";
+    return e;
+  }
+  function bascule(id){ var b = $(id + "-concl-btn"), z = $(id + "-concl"); b.onclick = function(){ z.hidden = !z.hidden; b.setAttribute("aria-pressed", String(!z.hidden)); }; }
+  function puces(id, rappel){
+    var chips = Array.prototype.slice.call(document.querySelectorAll("#" + id + "-chips .chip"));
+    chips.forEach(function(c){ c.onclick = function(){ chips.forEach(function(o){ o.setAttribute("aria-pressed", String(o === c)); }); rappel(c.dataset.v === "" ? null : +c.dataset.v); }; });
+  }
+  var BLEU = "#1f56d6", ROUGE = "#d62839";
+
+  /* ---------- flash ---------- */
+  (function(){
+    var b = $("flash-btn");
+    b.onclick = function(){ var ouvert = b.getAttribute("aria-pressed") !== "true"; document.querySelectorAll(".flash .rep").forEach(function(r){ r.hidden = !ouvert; }); b.setAttribute("aria-pressed", String(ouvert)); };
+  })();
+  function mot(g, x, y, t, taille, coul, cls){ var e = txt(g, x, y, "", taille, coul, cls); e.textContent = t; return e; }
+  function pose(o, x, y, op, sans){ if (sans) o.classList.add("sans"); o.style.transform = "translate(" + x + "px," + y + "px)"; o.style.opacity = op; if (sans) { void o.getBoundingClientRect(); o.classList.remove("sans"); } }
+
+  /* ---------- activité 1 : le tour, puis les coulisses ---------- */
+  (function(){
+    var eq = $("a1-eq"), its = $("a1-items"), lay = $("a1-lay"), cap = $("a1-cap"), val = $("a1-val"), next = $("a1-next"), X = null, k = 0, tm = [], N = "#1b2a5e";
+    var T = ["Choisis un nombre", "Ajoute 5", "Multiplie par 2", "Retire 4", "Divise par 2", "Retire ton nombre de départ"];
+    var C = [
+      { eq: "x", cap: "On ne connaît pas le nombre choisi : il est dans une <b>enveloppe</b>. On l'appelle <b><var>x</var></b>." },
+      { eq: "x + 5", cap: "Ajoute 5 : l'enveloppe et <b>5 jetons</b>." },
+      { eq: "2(x + 5) = 2x + 10", cap: "Multiplie par 2 : <b>tout</b> est doublé, l'enveloppe et les jetons." },
+      { eq: "2x + 10 − 4 = 2x + 6", cap: "Retire 4 jetons. Il reste 2 enveloppes et 6 jetons." },
+      { eq: "2x + 6 = 2(x + 3)  →  x + 3", cap: "Divise par 2 : deux lignes pareilles, on en garde <b>une</b>." },
+      { eq: "x + 3 − x = 3", cap: "Retire le nombre de départ : l'enveloppe s'en va. Il reste <b>3 jetons</b>, toujours !" }
+    ];
+    var nT = 7;
+    var E = [0, 1].map(function(){
+      var g = el("g", { "class": "it" }, its);
+      el("rect", { x: -52, y: -32, width: 104, height: 64, rx: 6, fill: "#fff4b8", stroke: N, "stroke-width": 3.5 }, g);
+      el("path", { d: "M-52 -29L0 -2L52 -29", fill: "none", stroke: N, "stroke-width": 2.5, "stroke-linejoin": "round" }, g);
+      return { g: g, t: txt(g, 0, 25, "x", 34) };
+    });
+    var J = []; for (var i = 0; i < 10; i++) { var g = el("g", { "class": "it" }, its); el("circle", { r: 20, fill: "#ffc61a", stroke: N, "stroke-width": 3.5 }, g); el("circle", { r: 13, fill: "none", stroke: "#c98a00", "stroke-width": 2 }, g); J.push(g); }
+    function chapeau(sorti, A){
+      if (sorti) { var c = el("g", { "class": A ? "sort" : "" }, lay); el("rect", { x: 275, y: 56, width: 90, height: 112, rx: 8, fill: "#fff", stroke: N, "stroke-width": 4 }, c); mot(c, 320, 138, "3", 78, "#b8217a"); }
+      el("path", { d: "M262 162H378L366 272Q320 284 274 272Z", fill: "#1f2f6e", stroke: N, "stroke-width": 4, "stroke-linejoin": "round" }, lay);
+      el("path", { d: "M268 218L372 218L370 238H270Z", fill: "#ffc61a" }, lay);
+      el("rect", { x: 234, y: 150, width: 172, height: 18, rx: 9, fill: "#1f2f6e", stroke: N, "stroke-width": 4 }, lay);
+      [[190, 90], [452, 104], [160, 200], [488, 196]].forEach(function(p, i){ el("path", { transform: "translate(" + p[0] + " " + p[1] + ")", d: "M0 -16L4 -4L16 0L4 4L0 16L-4 4L-16 0L-4 -4Z", fill: "#ffc61a", stroke: N, "stroke-width": 2 }, lay).innerHTML = ""; });
+    }
+    function decor(A){
+      if (k < 6) {
+        el("rect", { x: 40, y: 78, width: 560, height: 120, rx: 18, fill: "#1f2f6e", stroke: N, "stroke-width": 4 }, lay);
+        mot(lay, 320, 153, T[k], k === 5 ? 40 : 48, "#fff", A ? "neuf" : "");
+        for (var i = 0; i < 6; i++) { el("circle", { cx: 195 + i * 50, cy: 240, r: 15, fill: i <= k ? "#ffc61a" : "#fff", stroke: N, "stroke-width": 3 }, lay); mot(lay, 195 + i * 50, 248, String(i + 1), 22, i <= k ? N : "#9aa6c6"); }
+      } else chapeau(true, A);
+    }
+    /* positions des enveloppes et des jetons à l'étape c des coulisses */
+    function place(c, sans){
+      var deux = c === 2 || c === 3, y1 = deux ? 125 : 170, y2 = 225, nj = [0, 5, 5, 3, 3, 3][c], larg = 104 + (nj ? 26 + nj * 46 : 0), x0 = 320 - larg / 2 + 52;
+      if (c === 5) x0 = 320 - (nj * 46) / 2 - 55;
+      pose(E[0].g, c === 5 ? -80 : x0, c === 5 ? 60 : y1, c === 5 ? 0 : 1, sans);
+      pose(E[1].g, x0, deux ? y2 : y1, deux ? 1 : 0, sans);
+      for (var i = 0; i < 5; i++) {
+        var x = x0 + 98 + i * 46;
+        pose(J[i], x, i < nj ? y1 : y1 - 60, i < nj ? 1 : 0, sans);
+        pose(J[5 + i], x, i < nj ? (deux ? y2 : y1) : y2 + 60, deux && i < nj ? 1 : 0, sans);
+      }
+    }
+    function rendu(animer){
+      tm.forEach(clearTimeout); tm = [];
+      var A = animer && !calme, c = k - nT, st = C[c]; lay.innerHTML = "";
+      E.forEach(function(e){ e.t.innerHTML = eSvg(X === null ? "x" : X); });
+      eq.innerHTML = st ? eSvg(st.eq) : ""; eq.setAttribute("fill", c === 5 ? "#17703f" : N);
+      $("a1-chips").hidden = !st; $("a1-coul").textContent = st ? "Revoir le tour" : "Aller aux coulisses";
+      if (!st) {
+        E.concat().forEach(function(e){ pose(e.g, 320, 170, 0, true); }); J.forEach(function(j){ pose(j, 320, 170, 0, true); });
+        decor(A);
+        cap.innerHTML = k === 6 ? "Tu trouves… <b>3 !</b> Et ton voisin aussi, avec un autre nombre." : k === 0 ? "Un nombre entre 1 et 20, facile à calculer. Ne le dis à personne." : k === 5 ? "Le nombre du tout début. Garde bien le résultat dans ta tête…" : "Calcule dans ta tête ou au brouillon.";
+        val.innerHTML = k === 6 ? "On pourrait tester mille nombres… Il en resterait toujours d'autres. <b>Comment être sûr pour tous ?</b>" : "";
+      } else {
+        if (A && c > 0) { place(c - 1, true); tm.push(setTimeout(function(){ place(c, false); }, 150)); } else place(c, true);
+        cap.innerHTML = st.cap;
+        if (X === null) val.innerHTML = "Ouvre l'enveloppe avec un nombre pour vérifier.";
+        else { var v = [X, X + 5, 2 * X + 10, 2 * X + 6, X + 3, 3]; val.innerHTML = "Avec " + String(X).replace("-", "−") + " : " + v.slice(0, c + 1).map(function(q){ return n(q); }).join(" → "); }
+      }
+      eq.classList.remove("neuf"); if (animer) { void eq.getBoundingClientRect(); eq.classList.add("neuf"); }
+      next.disabled = k >= nT + C.length - 1; next.textContent = k === 6 ? "Dans les coulisses ▶" : "Étape suivante ▶";
+      $("a1-compteur").textContent = st ? "Coulisses : " + (c + 1) + " sur " + C.length : "Le tour : " + (k + 1) + " sur " + nT;
+    }
+    next.onclick = function(){ if (k < nT + C.length - 1) { k++; rendu(true); } };
+    $("a1-rejoue").onclick = function(){ rendu(true); };
+    $("a1-reset").onclick = function(){ k = k < nT ? 0 : nT; rendu(true); };
+    $("a1-coul").onclick = function(){ k = k < nT ? nT : 0; rendu(true); };
+    puces("a1", function(v){ X = v; rendu(false); });
+    $("a1-secours").hidden = true; $("a1-svg").removeAttribute("hidden");
+    rendu(false); bascule("a1");
+  })();
+
+  /* ---------- activité 2 : l'escalier ---------- */
+  (function(){
+    var g = $("a2-g"), cap = $("a2-cap"), val = $("a2-val"), next = $("a2-next"), cah = $("a2-cahier"), X = null, k = 0, tm = [], N = "#1b2a5e", n_ = "<var>n</var>";
+    var L = [
+      ["Je nomme", "Soit " + n_ + " un entier. Les trois entiers sont " + n_ + ", " + n_ + " + 1 et " + n_ + " + 2."],
+      ["Je calcule", n_ + " + (" + n_ + " + 1) + (" + n_ + " + 2) = 3" + n_ + " + 3"],
+      ["Je transforme", "3" + n_ + " + 3 = 3(" + n_ + " + 1)"],
+      ["Je conclus", n_ + " + 1 est un entier, donc la somme est un multiple de 3."]
+    ];
+    var S = [
+      "Trois colonnes de cubes, comme un escalier. <b>Leur somme est-elle toujours un multiple de 3 ?</b>",
+      "On appelle " + n_ + " le premier entier. Les suivants : <b>un cube de plus</b>, puis <b>deux cubes de plus</b>.",
+      "On compte tout : trois colonnes " + n_ + ", et 1 + 2 = <b>3 cubes roses</b>.",
+      "Un cube passe de la plus haute à la plus basse… <b>Trois colonnes égales !</b>",
+      "Trois fois la même colonne : c'est un multiple de 3. Et on n'a jamais eu besoin de connaître " + n_ + "."
+    ];
+    function rendu(animer){
+      tm.forEach(clearTimeout); tm = []; g.innerHTML = "";
+      var A = animer && !calme, U = 26, H = X ? X * U : 120, sol = 268, W = 74, xs = [70, 193, 316], fini = k >= 3, el3;
+      el("path", { d: "M30 " + (sol + 2) + "H430", stroke: "#c3d1ec", "stroke-width": 5, "stroke-linecap": "round" }, g);
+      xs.forEach(function(x, i){
+        el("rect", { x: x, y: sol - H, width: W, height: H, fill: "#cfe0ff", stroke: N, "stroke-width": 3 }, g);
+        if (X) for (var j = 1; j < X; j++) el("path", { d: "M" + x + " " + (sol - j * U) + "h" + W, stroke: N, "stroke-opacity": .35, "stroke-width": 1.5 }, g);
+        if (k > 0 && !X) txt(g, x + W / 2, sol - H / 2 + 12, "n", 38);
+        for (var u = 0; u < i; u++) { var c = el("g", { "class": "it" }, g); el("rect", { x: x, y: sol - H - (u + 1) * U, width: W, height: U, fill: "#ffb3cf", stroke: N, "stroke-width": 3 }, c); if (k > 0) txt(c, x + W / 2, sol - H - u * U - 5, "1", 22); if (i === 2 && u === 1) el3 = c; }
+      });
+      var noms = function(f){ xs.forEach(function(x, i){ var t = X ? String(X + (f ? 1 : i)) : k === 0 ? "?" : f ? "n + 1" : ["n", "n + 1", "n + 2"][i]; txt(g, x + W / 2, sol + 40, t, 30, f ? "#17703f" : BLEU, A && (f || k === 1) ? "neuf" : ""); }); };
+      if (fini) {
+        var bouge = function(){ el3.style.transform = "translate(" + (xs[0] - xs[2]) + "px," + U + "px)"; };
+        if (A && k === 3) { void el3.getBoundingClientRect(); tm.push(setTimeout(bouge, 500), setTimeout(function(){ noms(true); }, 1400)); } else { bouge(); noms(true); }
+      } else noms(false);
+      cap.innerHTML = S[k];
+      if (X) { var s = 3 * X + 3; val.innerHTML = "Avec " + X + " : " + n(X + " + " + (X + 1) + " + " + (X + 2) + " = " + s) + (fini ? " et " + n("3 × " + (X + 1) + " = " + s) + " ✓" : k === 0 ? ". C'est 3 × " + (X + 1) + "." : "."); }
+      else val.innerHTML = k === 0 ? "Teste avec 4, puis avec 6. Ça marche… mais pour les autres ?" : "Choisis un nombre pour vérifier.";
+      cah.innerHTML = L.map(function(l, i){ var vu = i < k; return '<div class="lig' + (vu ? "" : " vide") + (vu && i === k - 1 && animer ? " neuf" : "") + '"><b class="t">' + l[0] + '</b><span class="e">' + (vu ? l[1] : "…") + "</span></div>"; }).join("");
+      next.disabled = k >= S.length - 1;
+      $("a2-compteur").textContent = "Étape " + (k + 1) + " sur " + S.length;
+    }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } };
+    $("a2-rejoue").onclick = function(){ rendu(true); };
+    $("a2-reset").onclick = function(){ k = 0; rendu(true); };
+    puces("a2", function(v){ X = v; rendu(false); });
+    $("a2-secours").hidden = true; $("a2-svg").removeAttribute("hidden");
+    rendu(false); bascule("a2");
+  })();
+
+  /* ---------- astuces / solutions ---------- */
+  document.querySelectorAll("[data-ouvre]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var bloc = b.closest(".ex").querySelector("." + b.dataset.ouvre);
+      bloc.hidden = !bloc.hidden; b.setAttribute("aria-pressed", String(!bloc.hidden));
+    });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

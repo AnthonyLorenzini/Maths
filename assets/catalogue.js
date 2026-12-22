@@ -1770,13 +1770,33 @@ window.SITE = {
               ],
               exemple: "4x + 12 = 4 × x + 4 × 3 = 4(x + 3). On vérifie en développant.",
               savoir: "factoriser une expression comme 4x + 4y, 4x + 12 ou x² + 5x."
+            },
+            {
+              titre: "Démontrer avec des lettres", duree: "50 min",
+              contenu: [
+                "Flash sans calculatrice : (−6) × (−7), −9 − 4, factoriser 6x + 18, réduire n + n + 1, les entiers qui suivent n, une baisse de 25 % sur 40 €.",
+                "Activité 1 : le tour de Zélie. Toute la classe choisit un nombre, suit les étapes et trouve 3. Dans les coulisses, une enveloppe x et des jetons : x + 5, 2x + 10, 2x + 6, x + 3, puis 3. Avec une lettre, on prouve pour tous les nombres d'un coup.",
+                "Exercices 1 et 2 : démonte le tour, puis le tour de Sami (il donne toujours le double).",
+                "Activité 2 : l'escalier de Zélie. Trois entiers qui se suivent, trois colonnes de cubes. On déplace un cube : n + (n + 1) + (n + 2) = 3(n + 1). La preuve se rédige en quatre temps.",
+                "Exercices 3 et 4 : cinq entiers à la suite, puis pair ou impair. Un défi ★★★ à la fin de chaque exercice, puis « Pour aller plus loin » : la magie du calendrier."
+              ],
+              ressources: ["4e-ch7-s5"],
+              retenir: [
+                "Des exemples **ne prouvent pas** qu'une règle est toujours vraie. Une **lettre** représente tous les nombres.",
+                "Pour démontrer : je nomme, je calcule, je transforme, je conclus.",
+                "Des entiers qui se suivent : n, n + 1, n + 2. Un nombre pair : 2n. Un nombre impair : 2n + 1.",
+                "Un multiple de 3 s'écrit **3 × (un entier)** : on factorise."
+              ],
+              exemple: "n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1) : la somme de trois entiers qui se suivent est un multiple de 3.",
+              savoir: "prouver avec une lettre qu'une règle est vraie pour tous les nombres."
             }
           ],
           ressources: [
             { id: "4e-ch7-s1", type: "exos", titre: "Séance 1 — Écrire avec une lettre", resume: "Une machine à presses qui tape le nombre qui passe, réglable, puis la lettre n qui décrit tout le programme en une ligne. Le dictionnaire de la lettre (double, triple, successeur, carré), le piège 3 + n et 3n, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
             { id: "4e-ch7-s2", type: "exos", titre: "Séance 2 — Réduire", resume: "Les boîtes de Boxy, de longueur x inconnue, qu'on range bout à bout (3x + 2x = 5x), puis ses carrés x² : un rectangle de 3x sur 2x découpé en 6 carrés (3x × 2x = 6x²). Les pièges 3 + x, x × x et 3x + 2x², des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-18" },
             { id: "4e-ch7-s3", type: "exos", titre: "Séance 3 — Développer", resume: "La tournée du facteur : Basile oublie des colis (3x + 2), Firmin sert tout le monde, 3(x + 2) = 3x + 6. Puis un rectangle découpé pour x(x + 3) et 4(x − 2), du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" },
-            { id: "4e-ch7-s4", type: "exos", titre: "Séance 4 — Factoriser", resume: "Le carnet du facteur est sous la neige : pour retrouver les dimensions, on recolle deux rectangles. 4x + 4y = 4(x + y) et xy + 5x = x(y + 5). Puis le facteur se cache dans 4x + 12, x² + 5x et 5x + 5, du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" }
+            { id: "4e-ch7-s4", type: "exos", titre: "Séance 4 — Factoriser", resume: "Le carnet du facteur est sous la neige : pour retrouver les dimensions, on recolle deux rectangles. 4x + 4y = 4(x + y) et xy + 5x = x(y + 5). Puis le facteur se cache dans 4x + 12, x² + 5x et 5x + 5, du calcul éclair, des exercices corrigés avec un défi à la fin de chacun.", ajout: "2026-12-22" },
+            { id: "4e-ch7-s5", type: "exos", titre: "Séance 5 — Démontrer avec des lettres", resume: "Un tour de magie où tout le monde trouve 3, puis ses coulisses avec une enveloppe x et des jetons. L'escalier de cubes pour prouver que la somme de trois entiers qui se suivent est un multiple de 3, pair ou impair, la magie du calendrier. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-22" }
           ]
         }
       ]
