@@ -159,6 +159,16 @@
       '<line class="s-i" x1="48" y1="48" x2="48" y2="12" stroke-width="3" stroke-linecap="round"/>' +
       '<path class="f-c s-i" d="M48 12L60 17L48 22Z" stroke-width="2.4" stroke-linejoin="round"/>' +
       '<circle class="f-i" cx="26" cy="49" r="2.4"/><circle class="f-i" cx="48" cy="49" r="2.4"/>'),
+    "6e-ch9-s3": svg( // le trésor : deux drapeaux plantés de part et d'autre d'un coffre, sur une règle graduée
+      '<line class="s-i" x1="4" y1="54" x2="68" y2="54" stroke-width="2.6"/>' +
+      '<path class="s-i" d="M8 50V58M20 51V57M32 51V57M44 51V57M56 51V57M64 50V58" stroke-width="2"/>' +
+      '<line class="s-i" x1="20" y1="54" x2="20" y2="14" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="f-c s-i" d="M20 14L33 19L20 24Z" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<line class="s-i" x1="56" y1="54" x2="56" y2="14" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="f-c s-i" d="M56 14L69 19L56 24Z" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<rect class="f-b s-i" x="28" y="36" width="20" height="14" rx="2" stroke-width="2.4"/>' +
+      '<path class="f-s s-i" d="M28 36Q38 28 48 36Z" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<rect class="f-s s-i" x="36" y="39" width="4" height="5" rx="1" stroke-width="1.6"/>'),
     "6e-ch9-s2": svg( // panique au CDI : une étagère, des livres rangés et un nouveau livre qui se glisse au milieu
       '<rect class="f-s s-i" x="4" y="54" width="64" height="7" rx="2" stroke-width="2.6"/>' +
       '<rect class="f-b s-i" x="9" y="26" width="10" height="28" rx="2" stroke-width="2.4"/>' +

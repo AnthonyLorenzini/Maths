@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 3 — Le trésor de l’île aux Décimales</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.9 séance 1 : comparer deux décimaux ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.case .let{font:800 1.4rem var(--f-title);color:var(--amber-ink)}
+.qui{display:flex;align-items:center;gap:10px}
+.av{width:56px;height:56px;flex:none}
+.case .dit{margin:0;font-size:1.05rem;line-height:1.4}
+.case .rep{margin:0;font-size:.98rem;line-height:1.35}
+.case .rep .q{font:700 1rem var(--f-text);color:var(--amber-ink)}
+.ex.show .case.oui{border-color:var(--ok)}
+.ex.show .case.non{border-color:var(--ko)}
+.ex.show .case.non .s{color:var(--ko)}
+.indice{margin:0;max-width:75ch;font-size:.95rem;color:var(--muted)}
+.carte{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:3.1em;background:var(--amber);color:var(--on-amber);border:3px solid var(--ink);border-radius:8px;font:800 1.6rem var(--f-num)}
+.cartes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nino{margin:0;padding:10px 14px;background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;max-width:75ch}
+.rangs td.g,.rangs th.g{background:var(--fill)}
+.rangs td.vide{color:var(--muted);font-style:italic}
+.rangs td.nom{text-align:left;font-weight:700;white-space:nowrap}
+.liste li{margin:0}
+.plus{margin:6px 0 0;max-width:75ch;font-size:1rem}
+.plus .rapide{margin-left:0;margin-right:.5em;font-size:.9rem}
+.liste .sol{margin-top:2px}
+</style>
+<style>
+/* ---- 6e ch.9 séance 3 : encadrer ---- */
+.chaine{display:block;font:700 clamp(1.05rem,3.6vw,1.35rem)/1.5 var(--f-num);margin:0}
+table.tb.enc td{font:700 1.02rem var(--f-num);padding:8px 10px}
+table.tb.enc td.c{font:800 1.2rem var(--f-num);color:var(--ink)}
+.tb .ans{display:none}
+.ex.show .tb .ans{display:block;color:var(--ok);font:700 1rem var(--f-num);white-space:nowrap}
+.ex.show .tb .qm{display:none}
+.tb .qm{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tbwrap{overflow-x:auto;max-width:100%}
+.regles{display:flex;flex-direction:column;gap:14px}
+.regles li .fig{margin:6px 0}
+.coco li{font-size:1.05rem}
+.coco li .num{font-size:1.15rem}
+.qual{font:600 .85rem var(--f-text);color:var(--muted)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Le trésor <span>de l'île aux Décimales</span></h1>
+    <p class="sub">Chapitre 9, séance 3 · Encadrer un nombre décimal</p></div>
+  </header>
+
+  <!-- ================= ACTIVITÉ : LA CHASSE AU TRÉSOR ================= -->
+  <section class="ex" id="act1">
+    <div class="ex-h"><h2>Activité <small>la chasse au trésor</small></h2></div>
+    <p class="consigne">Observe, réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex" id="regle" hidden>
+    <div class="ex-h"><h2>Encadrer <small>un nombre décimal</small></h2></div>
+    <div class="regle">
+      <p>① <b><span class="gl" data-t="encadrer">Encadrer</span></b> un nombre, c'est l'écrire <b>entre</b> un nombre plus petit et un nombre plus grand : 3 &lt; 3,472 &lt; 4.</p>
+      <p>② <b>À l'unité</b> : entre deux nombres entiers <span class="gl" data-t="consecutifs">consécutifs</span> (qui se suivent) → 3 &lt; 3,472 &lt; 4.<br><b>Au dixième</b> : entre deux nombres à <b>un</b> chiffre après la virgule qui se suivent → 3,4 &lt; 3,472 &lt; 3,5.<br><b>Au centième</b> : entre deux nombres à <b>deux</b> chiffres après la virgule qui se suivent → 3,47 &lt; 3,472 &lt; 3,48.</p>
+      <p>③ <b>Méthode :</b> je garde les chiffres jusqu'au rang demandé, c'est le nombre de gauche. J'ajoute 1 à ce rang (un dixième, un centième…), c'est le nombre de droite. Au dixième : 2,9 &lt; 2,96 &lt; 3, car 2,9 + 0,1 = 3.</p>
+      <p>④ Sur une droite <span class="gl" data-t="graduee">graduée</span>, le nombre est entre deux graduations qui se suivent.</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCICE 1 ================= -->
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Exercice 1 <small>les coffres de l'île</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Chaque coffre est enterré à une distance du palmier, en mètres. Dans ton cahier, écris la lettre de chaque coffre, puis ses trois encadrements.</p>
+    <div class="tbwrap"><table class="tb enc" id="t1"></table></div>
+  </section>
+
+  <!-- ================= EXERCICE 2 ================= -->
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Exercice 2 <small>les cartes au trésor</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Sur chaque carte, un drapeau marque un coffre. Dans ton cahier, écris la lettre de chaque question puis ta réponse.</p>
+    <ol class="qs liste regles" type="a" id="l2" style="list-style:none;padding-left:0"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 3 ================= -->
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Exercice 3 <small>Coco s'emmêle les plumes</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Coco a écrit ces encadrements. Pour chacun, écris dans ton cahier <b>juste</b> ou <b>faux</b>. S'il est faux, écris un encadrement juste.</p>
+    <ol class="qs liste coco" type="a" id="l3"></ol>
+  </section>
+
+  <!-- ================= EXERCICE 4 ================= -->
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Exercice 4 <small>le partage du butin</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Les pirates partagent leur butin. Pose les divisions ou utilise ta calculatrice. Dans ton cahier, écris la lettre de chaque question puis ta réponse.</p>
+    <ol class="qs liste devi" type="a" id="l4"></ol>
+  </section>
+
+  <!-- ================= DÉFI ================= -->
+  <section class="ex" id="defi">
+    <div class="ex-h"><h2>Défi <small>le code du coffre</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Le code du grand coffre est un nombre avec <b>trois chiffres après la virgule</b>. Coco a entendu ces indices :</p>
+    <p class="consigne">• À l'unité, il est entre 6 et 7.<br>• Au dixième, il est entre 6,2 et 6,3.<br>• Au centième, il est entre 6,25 et 6,26.<br>• Son chiffre des millièmes est le double de son chiffre des dixièmes.</p>
+    <p class="consigne">① Trouve le code.<br>② Sans le dernier indice, combien de codes seraient possibles ?<br>③ Pour un autre coffre, Coco a noté : « à l'unité, entre 4 et 5 ; au dixième, entre 4,5 et 4,6 ; au centième, entre 4,61 et 4,62 ». Ce code existe-t-il ? Explique.</p>
+    <p class="s sol" style="margin:0;max-width:75ch">① <b>6,254.</b> Au centième, il est entre 6,25 et 6,26 : il commence par 6,25. Son chiffre des dixièmes est 2, donc son chiffre des millièmes est 4. ② <b>9 codes</b> : 6,251 ; 6,252 ; … ; 6,259 (6,250 = 6,25 n'est pas strictement entre 6,25 et 6,26). ③ <b>Non.</b> Au dixième, le code est entre 4,5 et 4,6, donc il commence par 4,5. Mais au centième, il commencerait par 4,61 : il serait plus grand que 4,6. Les indices se contredisent.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="${o.w||600}" font-size="${o.s||15}" fill="${o.c||'var(--ink)'}">${t}</text>`;
+
+/* ---------- personnages ---------- */
+const rad=d=>d*Math.PI/180,r1=v=>Math.round(v*10)/10,lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=cl(t);return t*t*(3-2*t);};
+const pt=(o,len,ang)=>[o[0]+len*Math.sin(rad(ang)),o[1]+len*Math.cos(rad(ang))];
+const mix=(A,B,t)=>{const o={};for(const k in A)o[k]=lerp(A[k],B[k],t);return o;};
+const OUT='#2b2b4a';
+const QUI={
+  ines:{nom:'Inès',v:4.5,c:'#c2278a',cs:'#ffffff',sk:'#e9b78e',hair:'#4a2c1a',type:'queue'},
+  tom:{nom:'Tom',v:4.15,c:'#1f56d6',cs:'#1b2a5e',sk:'#a56f4a',hair:'#1c1410',type:'boucles'},
+  nino:{nom:'Nino',c:'#12935b',cs:'#1b2a5e',sk:'#f0c9a0',hair:'#6b4423',type:'lunettes'},
+  lea:{nom:'Léa',c:'#e0731b',cs:'#1b2a5e',sk:'#f4d2ae',hair:'#b5651d',type:'queue'},
+  ina:{nom:'Ina',c:'#0a8a9a',cs:'#1b2a5e',sk:'#d9a47a',hair:'#2a1a12',type:'boucles'},
+  yanis:{nom:'Yanis',c:'#d6a000',cs:'#1b2a5e',sk:'#e2b08a',hair:'#3b2416',type:'lunettes'},
+  maelle:{nom:'Maëlle',c:'#e8302a',cs:'#1b2a5e',sk:'#c98e63',hair:'#3b2416',type:'queue',pirate:1},
+  mina:{nom:'Mina',c:'#7a3fc2',cs:'#1b2a5e',sk:'#c98e63',hair:'#14110f',type:'queue'}
+};
+/* la tête : hc = centre, a = personnage, ex = expression (0 normal, 1 grand sourire), sw = balancement de la queue */
+function tete(hc,a,ex=0,sw=20){
+  const [x,y]=hc;let s='';
+  if(a.type==='queue'){
+    s+=`<g transform="rotate(${r1(sw)} ${r1(x-9)} ${r1(y-4)})"><ellipse cx="${r1(x-17)}" cy="${r1(y-1)}" rx="9" ry="5" fill="${a.hair}" stroke="${OUT}" stroke-width="1.6"/></g><circle cx="${r1(x-10)}" cy="${r1(y-4)}" r="2.6" fill="#ffd23a" stroke="${OUT}" stroke-width="1"/>`;
+  }
+  if(a.type==='boucles'){
+    for(let i=0;i<7;i++){const an=rad(95+i*24);s+=`<circle cx="${r1(x+11*Math.cos(an)-1)}" cy="${r1(y-11*Math.sin(an)-1)}" r="5.4" fill="${a.hair}" stroke="${OUT}" stroke-width="1.2"/>`;}
+  }
+  s+=`<circle cx="${r1(x-1.5)}" cy="${r1(y-2)}" r="13" fill="${a.hair}" stroke="${OUT}" stroke-width="1.8"/>`;
+  s+=`<circle cx="${r1(x+1)}" cy="${r1(y+1)}" r="11.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.8"/>`;
+  s+=`<path d="M${r1(x-9)} ${r1(y-3)}q9 -11 20 -3q-2 -8 -10 -8q-9 0 -10 11z" fill="${a.hair}"/>`;
+  s+=`<circle cx="${r1(x-4)}" cy="${r1(y+2)}" r="2.6" fill="${a.sk}" stroke="${OUT}" stroke-width="1.2"/>`;
+  s+=`<circle cx="${r1(x+6)}" cy="${r1(y+1)}" r="2" fill="#1b1b2f"/><circle cx="${r1(x+6.7)}" cy="${r1(y+0.3)}" r=".7" fill="#fff"/>`;
+  s+=`<line x1="${r1(x+3)}" y1="${r1(y-3.5)}" x2="${r1(x+9)}" y2="${r1(y-4.2)}" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
+  s+=`<circle cx="${r1(x+2.5)}" cy="${r1(y+6)}" r="2.2" fill="#ff8aa0" opacity=".45"/>`;
+  s+=ex?`<path d="M${r1(x+2.5)} ${r1(y+5.5)}q3.6 6 7.6 0z" fill="#7a1b2a" stroke="${OUT}" stroke-width="1"/>`:`<path d="M${r1(x+3)} ${r1(y+6)}q3 3 6 0" fill="none" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
+  if(a.type==='lunettes')s+=`<circle cx="${r1(x+6)}" cy="${r1(y+1)}" r="4.6" fill="rgba(200,230,255,.35)" stroke="${OUT}" stroke-width="1.5"/><line x1="${r1(x+1.4)}" y1="${r1(y+0.5)}" x2="${r1(x-6)}" y2="${r1(y)}" stroke="${OUT}" stroke-width="1.4"/>`;
+  if(a.pirate){s+=`<path d="M${r1(x-17)} ${r1(y-6)}q18 -10 34 -2l-3 -8q-14 -14 -28 0z" fill="#1b1b2f" stroke="${OUT}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${r1(x-14)} ${r1(y-9)}q15 -7 28 -1" fill="none" stroke="#ffd23a" stroke-width="2"/><circle cx="${r1(x)}" cy="${r1(y-14)}" r="2.4" fill="#fff"/>`;}
+  return s;
+}
+/* poses : angles en degrés depuis la verticale vers le bas, positif = vers l'avant */
+const KJ=[[0,{lean:14,tF:68,bF:-85,tB:-22,bB:-12,aF:105,eF:25,aB:-60,eB:30}],
+ [.22,{lean:8,tF:52,bF:-60,tB:5,bB:-45,aF:150,eF:10,aB:125,eB:10}],
+ [.55,{lean:2,tF:58,bF:-30,tB:48,bB:-28,aF:172,eF:5,aB:165,eB:5}],
+ [.85,{lean:30,tF:78,bF:-4,tB:74,bB:-8,aF:65,eF:12,aB:55,eB:12}],
+ [1,{lean:34,tF:82,bF:0,tB:78,bB:-4,aF:50,eF:10,aB:40,eB:10}]];
+function poseJump(j){for(let i=1;i<KJ.length;i++)if(j<=KJ[i][0])return mix(KJ[i-1][1],KJ[i][1],(j-KJ[i-1][0])/(KJ[i][0]-KJ[i-1][0]));return KJ[KJ.length-1][1];}
+function poseRun(ph){const L=th=>({t:44*Math.sin(th),b:-(8+74*Math.max(0,Math.cos(th)))}),A=th=>-50*Math.sin(th);
+  const f=L(ph),b=L(ph+Math.PI);return {lean:12,tF:f.t,bF:f.b,tB:b.t,bB:b.b,aF:A(ph+Math.PI),eF:75,aB:A(ph),eB:75};}
+const poseIdle=c=>({lean:2,tF:5+2*Math.sin(c*2),bF:0,tB:-5,bB:0,aF:8+3*Math.sin(c*2),eF:14,aB:-6,eB:10});
+const poseWin=c=>({lean:-3,tF:8,bF:0,tB:-8,bB:0,aF:166+7*Math.sin(c*10),eF:8,aB:-166-7*Math.sin(c*10),eB:8});
+const poseCrouch={lean:24,tF:52,bF:-78,tB:44,bB:-78,aF:62,eF:30,aB:42,eB:30};
+const poseMontre=c=>({lean:0,tF:5,bF:0,tB:-5,bB:0,aF:112+5*Math.sin(c*3),eF:8,aB:-8,eB:12});
+function limb(pts,w,col){const p=pts.map(q=>r1(q[0])+','+r1(q[1])).join(' ');return `<polyline points="${p}" fill="none" stroke="${OUT}" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function bonhomme(a,p,o={}){
+  const kF=pt([0,0],22,p.tF),fF=pt(kF,22,p.tF+p.bF),kB=pt([0,0],22,p.tB),fB=pt(kB,22,p.tB+p.bB);
+  const down=Math.max(fF[1],fB[1]),H=[0,-down],T=q=>[q[0]+H[0],q[1]+H[1]];
+  const sh=[H[0]+30*Math.sin(rad(p.lean)),H[1]-30*Math.cos(rad(p.lean))];
+  const hc=[sh[0]+16*Math.sin(rad(p.lean*.7)),sh[1]-17*Math.cos(rad(p.lean*.7))];
+  const eF=pt(sh,15,p.aF),hF=pt(eF,15,p.aF+p.eF),eB=pt(sh,15,p.aB),hB=pt(eB,15,p.aB+p.eB);
+  const shoe=f=>`<path d="M${r1(f[0]-3)} ${r1(f[1]-4)}l11 0q3.5 0 3.5 3.6l0 1.4l-15 0z" fill="#fff" stroke="${OUT}" stroke-width="1.8" stroke-linejoin="round"/><line x1="${r1(f[0]-3)}" y1="${r1(f[1]+1)}" x2="${r1(f[0]+12)}" y2="${r1(f[1]+1)}" stroke="${a.c}" stroke-width="1.6"/>`;
+  let s='';
+  const legB=limb([H,T(kB),T(fB)],8,a.sk),legF=limb([H,T(kF),T(fF)],8,a.sk);
+  s+=legB+shoe(T(fB))+limb([H,pt(H,12,p.tB)],10.5,a.cs);
+  s+=limb([sh,eB,hB],6,a.sk)+`<circle cx="${r1(hB[0])}" cy="${r1(hB[1])}" r="3.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.6"/>`;
+  s+=limb([H,sh],17,a.c)+`<line x1="${r1(H[0]+(sh[0]-H[0])*.55-6)}" y1="${r1(H[1]+(sh[1]-H[1])*.55)}" x2="${r1(H[0]+(sh[0]-H[0])*.55+6)}" y2="${r1(H[1]+(sh[1]-H[1])*.55)}" stroke="#fff" stroke-width="3" opacity=".85"/>`;
+  s+=legF+shoe(T(fF))+limb([H,pt(H,12,p.tF)],10.5,a.cs);
+  s+=tete(hc,a,o.ex||0,o.sw==null?20:o.sw);
+  s+=limb([sh,eF,hF],6,a.sk)+`<circle cx="${r1(hF[0])}" cy="${r1(hF[1])}" r="3.4" fill="${a.sk}" stroke="${OUT}" stroke-width="1.6"/>`;
+  return s;
+}
+const placer=(x,y,sc,g,op)=>`<g transform="translate(${r1(x)} ${r1(y)}) scale(${sc})"${op!=null&&op<1?` opacity="${r1(op)}"`:''}>${g}</g>`;
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- nombres ---------- */
+const fmt=v=>String(Math.round(v*10000)/10000).replace('.',',');
+
+/* ---------- Coco, le perroquet ---------- */
+function perroquet(bat=0){
+  const S=`stroke="${OUT}" stroke-width="1.8" stroke-linejoin="round"`;
+  let s=`<path d="M-4 6l-6 16l5 -2l2 6l3 -16z" fill="#1f56d6" ${S}/><path d="M-1 6l1 18l3 -4l4 4l-2 -18z" fill="#ffd23a" ${S}/>`;
+  s+=`<ellipse cx="0" cy="-4" rx="9" ry="13" fill="#e8302a" ${S}/>`;
+  s+=`<g transform="rotate(${r1(-10-bat*40)} -4 -8)"><path d="M-4 -8q-12 4 -10 18q8 -2 12 -14z" fill="#12935b" ${S}/><path d="M-10 4q2 -4 6 -6" stroke="#ffd23a" stroke-width="2" fill="none"/></g>`;
+  s+=`<circle cx="2" cy="-18" r="8" fill="#e8302a" ${S}/><circle cx="4" cy="-19.5" r="3.2" fill="#fff" stroke="${OUT}" stroke-width="1"/><circle cx="4.6" cy="-19.5" r="1.6" fill="#1b1b2f"/>`;
+  s+=`<path d="M8 -20q8 1 7 9q-4 -5 -8 -4z" fill="#ffd23a" ${S}/>`;
+  s+=`<path d="M-3 9l-2 4M3 9l2 4" stroke="${OUT}" stroke-width="2" stroke-linecap="round"/>`;
+  return s;
+}
+/* ---------- la plage ---------- */
+const X0=80,X1=620,SOLY=282;
+const NIV=[
+  {a:0,b:6,n:6,cap:'Un piquet à chaque mètre, à partir du palmier'},
+  {a:3,b:4,n:10,cap:'Zoom de 3 m à 4 m : un piquet tous les dixièmes de mètre (10 cm)'},
+  {a:3.4,b:3.5,n:10,cap:'Zoom de 3,4 m à 3,5 m : un repère tous les centièmes de mètre (1 cm)'},
+  {a:2,b:3,n:10,cap:'Zoom de 2 m à 3 m : un piquet tous les dixièmes de mètre (10 cm)'}
+];
+const xv=(L,v)=>X0+(v-L.a)/(L.b-L.a)*(X1-X0);
+const FOND=(()=>{let s=`<defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient></defs>`;
+  s+=`<rect width="700" height="345" fill="url(#ciel)"/><circle cx="600" cy="56" r="26" fill="#ffd84a"/>`;
+  s+=`<path d="M0 150h700v62H0z" fill="#2f9ed8"/><path d="M0 150h700" stroke="#1f7fb8" stroke-width="3"/>`;
+  for(let i=0;i<9;i++)s+=`<path d="M${30+i*80} ${172+(i%3)*12}q8 -6 16 0q8 6 16 0" fill="none" stroke="#bfe9ff" stroke-width="2.4" stroke-linecap="round"/>`;
+  s+=`<path d="M0 212q120 -14 240 -4t240 2t220 -6V345H0z" fill="#f6d79c"/><path d="M0 212q120 -14 240 -4t240 2t220 -6" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>`;
+  s+=`<g transform="translate(560 128)"><path d="M0 22h70l-10 14H8z" fill="#8a4f2a" stroke="${OUT}" stroke-width="2"/><path d="M32 22V-14" stroke="${OUT}" stroke-width="2.5"/><path d="M34 -12l26 26H34z" fill="#fff" stroke="${OUT}" stroke-width="1.8"/><path d="M32 -14h-14v8h14z" fill="#1b1b2f"/></g>`;
+  return s;})();
+const PALMIER=`<g transform="translate(${X0} ${SOLY})"><path d="M-6 0q-14 -70 6 -150" fill="none" stroke="${OUT}" stroke-width="15" stroke-linecap="round"/><path d="M-6 0q-14 -70 6 -150" fill="none" stroke="#a8733f" stroke-width="10" stroke-linecap="round"/>`
+  +[[-60,-30],[-50,0],[45,-25],[55,8],[5,-45]].map(([dx,dy])=>`<path d="M0 -150q${dx/2} ${dy-20} ${dx} ${dy+10}q${-dx/3} ${-12} ${-dx} ${-dy-10}z" fill="#2f9e4a" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/>`).join('')
+  +`<circle cx="-4" cy="-146" r="6" fill="#7a4e2a" stroke="${OUT}" stroke-width="1.5"/><circle cx="6" cy="-144" r="6" fill="#7a4e2a" stroke="${OUT}" stroke-width="1.5"/></g>`;
+function piquets(L){
+  let s='';
+  for(let i=0;i<=L.n;i++){const v=L.a+i*(L.b-L.a)/L.n,x=r1(xv(L,v)),gros=i===0||i===L.n||L.n===6;
+    s+=`<rect x="${x-3.5}" y="${SOLY-(gros?40:30)}" width="7" height="${gros?44:34}" rx="2" fill="#a8733f" stroke="${OUT}" stroke-width="1.8"/>`;
+    const lab=fmt(v),w=lab.length*8.6+10;
+    s+=`<rect x="${r1(x-w/2)}" y="${SOLY+8}" width="${r1(w)}" height="22" rx="5" fill="#fff" stroke="${OUT}" stroke-width="1.5"/>`+T(x,SOLY+24,lab,{s:13.5,w:700,f:'Space Mono,monospace'});}
+  s+=`<path d="M${X0} ${SOLY}H${X1}" stroke="#c9a46a" stroke-width="2" stroke-dasharray="4 5"/>`;
+  return s;
+}
+function drapeau(x,k=1){return `<g transform="translate(${r1(x)} ${SOLY}) scale(${r1(k)})"><path d="M0 0V-70" stroke="${OUT}" stroke-width="3"/><path d="M1 -70l30 9l-30 9z" fill="#e8302a" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/></g>`;}
+function coffre(x,sort,ouvert,k=1){
+  return `<g transform="translate(${r1(x)} 0) scale(${k} ${k}) translate(0 ${r1(SOLY/k-SOLY)})">`+coffre0(0,sort,ouvert)+'</g>';}
+function coffre0(x,sort,ouvert){
+  const y=SOLY+4-sort*34;
+  let s=`<ellipse cx="${r1(x)}" cy="${SOLY+6}" rx="30" ry="8" fill="#b88a4e" stroke="${OUT}" stroke-width="1.5"/>`;
+  s+=`<g transform="translate(${r1(x)} ${r1(y)})">`;
+  if(ouvert)for(let i=0;i<5;i++)s+=`<circle cx="${-14+i*7}" cy="${-30-(i%2)*5}" r="5" fill="#ffd23a" stroke="#b07d00" stroke-width="1.5"/>`;
+  s+=`<rect x="-22" y="-26" width="44" height="26" rx="3" fill="#a0522d" stroke="${OUT}" stroke-width="2"/><rect x="-22" y="-16" width="44" height="5" fill="#ffd23a" stroke="${OUT}" stroke-width="1.2"/><rect x="-4" y="-19" width="8" height="10" rx="1.5" fill="#ffd23a" stroke="${OUT}" stroke-width="1.2"/>`;
+  s+=ouvert?`<path d="M-22 -26l4 -18h36l4 18z" fill="#8b4513" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/>`:`<path d="M-22 -26q22 -16 44 0z" fill="#8b4513" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/>`;
+  s+='</g>';
+  if(ouvert)for(let i=0;i<6;i++){const a=rad(i*60+15);s+=`<path d="M${r1(x+30*Math.cos(a))} ${r1(y-48+20*Math.sin(a))}l3 -7l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3z" fill="#fff59a" stroke="#d6a000" stroke-width="1"/>`;}
+  return s;
+}
+function carte(u,dist){if(u<=0)return '';const w=r1(30+260*u);
+  let s=`<g><rect x="18" y="14" width="${w}" height="80" fill="#f6e3b4" stroke="${OUT}" stroke-width="2"/>`;
+  if(u>.85)s+=T(30,40,'Du palmier, marche tout droit.',{a:'start',s:15,w:600,c:'#6b3d14'})+T(30,70,'Le coffre est à',{a:'start',s:16,w:700,c:'#6b3d14'})+T(160,71,dist+' m',{a:'start',s:21,w:700,f:'Space Mono,monospace',c:'#b3261e'})+`<path d="M${r1(w-14)} 30l12 12M${r1(w-2)} 30l-12 12" stroke="#b3261e" stroke-width="3"/>`;
+  s+=`<rect x="12" y="10" width="12" height="88" rx="6" fill="#e2c37f" stroke="${OUT}" stroke-width="2"/><rect x="${r1(12+w)}" y="10" width="12" height="88" rx="6" fill="#e2c37f" stroke="${OUT}" stroke-width="2"/>`;
+  return s+'</g>';}
+function bulleCoco(x,y,txt){const w=txt.length*9.2+28,bx=Math.max(8,x-4);
+  return `<g><path d="M${r1(bx+14)} ${y+30}l-6 44l26 -40z" fill="#fff" stroke="${OUT}" stroke-width="2.4" stroke-linejoin="round"/><rect x="${r1(bx)}" y="${y}" width="${r1(w)}" height="38" rx="12" fill="#fff" stroke="${OUT}" stroke-width="2.4"/><rect x="${r1(bx+12)}" y="${y+30}" width="26" height="7" fill="#fff"/>${T(bx+w/2,y+25,txt,{s:16.5,w:700,c:'#b3261e'})}</g>`;}
+/* poses de marche */
+function poseMarche(ph){const L=th=>({t:26*Math.sin(th),b:-(4+30*Math.max(0,Math.cos(th)))}),f=L(ph),b=L(ph+Math.PI);
+  return {lean:5,tF:f.t,bF:f.b,tB:b.t,bB:b.b,aF:-24*Math.sin(ph),eF:20,aB:24*Math.sin(ph),eB:20};}
+const poseCreuse=c=>({lean:30,tF:40,bF:-40,tB:-10,bB:-10,aF:120+30*Math.sin(c*14),eF:30,aB:100+30*Math.sin(c*14),eB:30});
+/* st : niv, fille {x,p:'idle'|'marche'|'win'|'creuse'|'montre',ph}, fl:[v,…], zone, coffre:{v,sort,ouvert}, carte:{u,d}, coco:'texte' */
+function plage(st,c){
+  const L=NIV[st.niv];let s=FOND;
+  if(st.niv===0)s+=PALMIER;
+  if(st.zone&&st.fl){const a=xv(L,st.fl[0]),b=xv(L,st.fl[1]);s+=`<rect x="${r1(a)}" y="${SOLY-8}" width="${r1(b-a)}" height="14" rx="4" fill="#d9a85c" opacity=".85"/>`;}
+  s+=piquets(L);
+  if(st.coffre)s+=coffre(xv(L,st.coffre.v),st.coffre.sort||0,st.coffre.ouvert,st.niv===2?.5:.75);
+  (st.fl||[]).forEach((v,k)=>{const sc=st.flk?st.flk[k]:1;if(sc>0)s+=drapeau(xv(L,v),sc);});
+  s+=T(350,334,L.cap,{s:13.5,w:700,c:'#6b3d14'});
+  if(st.carte)s+=carte(st.carte.u,st.carte.d);
+  const f=st.fille||{x:40,p:'idle'},sc=1.05;
+  const pose=f.p==='marche'?poseMarche(f.ph||0):f.p==='win'?poseWin(c):f.p==='creuse'?poseCreuse(c):f.p==='montre'?poseMontre(c):poseIdle(c);
+  s+=placer(f.x,SOLY,sc,bonhomme(QUI.maelle,pose,{ex:f.p==='win'?1:0}));
+  const bob=f.p==='marche'?Math.abs(Math.sin(f.ph||0))*3:0;
+  s+=placer(f.x-30,SOLY-58*sc-bob,1,perroquet(f.p==='marche'||st.coco?Math.max(0,Math.sin(c*12)):0));
+  if(st.coco)s+=bulleCoco(f.x-30,108,st.coco);
+  return `<svg viewBox="0 0 700 345" role="img" aria-label="Une plage avec des piquets gradués, la capitaine Maëlle et son perroquet Coco">${s}</svg>`;
+}
+/* ---------- les animations ---------- */
+const MAP1={u:1,d:'3,472'};
+const marche=(t,x0,x1,dur)=>{const u=cl(t/dur);return u<1?{x:lerp(x0,x1,u),p:'marche',ph:u*dur*7}:null;};
+const pop=(t,t0)=>{const u=cl((t-t0)/.35);return u<=0?0:u<1?1.25*Math.sin(u*Math.PI/2)+(u>.7?-.25*(u-.7)/.3:0):1;};
+const ANIM={
+  carte:{T:1.6,f:t=>({niv:0,carte:{u:ease(t/1.4),d:'3,472'},fille:{x:40,p:'idle'}})},
+  m0:{T:3.6,f:t=>{const L=NIV[0],xe=xv(L,3.5);
+    return {niv:0,carte:MAP1,fille:marche(t,40,xe,2.4)||{x:xe,p:'montre'},fl:[3,4],flk:[pop(t,2.5),pop(t,2.8)],zone:t>3.2};}},
+  m1:{T:3.4,f:t=>{const L=NIV[1],xe=xv(L,3.45);
+    return {niv:1,carte:MAP1,fille:marche(t,40,xe,2.2)||{x:xe,p:'montre'},fl:[3.4,3.5],flk:[pop(t,2.3),pop(t,2.6)],zone:t>3};}},
+  m2:{T:5.2,f:t=>{const L=NIV[2],xe=xv(L,3.472)-64;
+    const fil=marche(t,40,xe,2.2)||(t<4?{x:xe,p:'creuse'}:{x:xe,p:'win'});
+    return {niv:2,carte:MAP1,fille:fil,fl:[3.47,3.48],flk:[pop(t,2.3),pop(t,2.6)],zone:t>2.9,coffre:t>3?{v:3.472,sort:ease((t-3)/1),ouvert:t>4}:null};}}
+};
+
+/* ---------- l'activité, pas à pas ---------- */
+const xS=(n,v)=>xv(NIV[n],v);
+const ETAPES=[
+  {st:{niv:0,fille:{x:40,p:'idle'}},anim:'carte',btn:'▶ Ouvrir la carte',
+   q:"Bienvenue sur l'île aux Décimales ! La capitaine Maëlle et son perroquet Coco ont trouvé une vieille carte au trésor…"},
+  {st:{niv:0,carte:MAP1,fille:{x:40,p:'idle'},coco:'Entre 4 et 7 ! Croâ !'},
+   q:"Sur la plage, il y a un piquet à chaque mètre, à partir du palmier. Entre quels piquets faut-il creuser ? Coco a-t-il raison ? Vote !"},
+  {st:{niv:0,carte:MAP1,fille:{x:40,p:'idle'}},anim:'m0',btn:'▶ Suivre la carte',
+   q:"Maëlle suit la carte et plante deux drapeaux."},
+  {st:{niv:0,carte:MAP1,fille:{x:xS(0,3.5),p:'montre'},fl:[3,4],zone:1},
+   q:"Le coffre est entre les piquets 3 et 4. Ce sont deux nombres entiers qui se suivent : on dit qu'ils sont consécutifs. On a encadré 3,472 à l'unité. Coco s'est trompé : il a seulement lu les chiffres 4 et 7 !",
+   v:{c:'ok',t:"3 < 3,472 < 4"}},
+  {st:{niv:1,carte:MAP1,fille:{x:40,p:'idle'}},
+   q:"Mais il reste 1 mètre de sable à creuser : c'est long ! On zoome entre 3 m et 4 m. Il y a un piquet tous les dixièmes de mètre. Entre quels piquets faut-il creuser maintenant ?"},
+  {st:{niv:1,carte:MAP1,fille:{x:40,p:'idle'}},anim:'m1',btn:'▶ Vérifier',
+   q:"Réponds dans ta tête, puis vérifie."},
+  {st:{niv:1,carte:MAP1,fille:{x:xS(1,3.45),p:'montre'},fl:[3.4,3.5],zone:1},
+   q:"On a encadré 3,472 au dixième : 3,4 et 3,5 ont un chiffre après la virgule et se suivent. On a gardé 3,4, puis ajouté un dixième : 3,5. Plus que 10 cm de sable !",
+   v:{c:'ok',t:"3,4 < 3,472 < 3,5"}},
+  {st:{niv:2,carte:MAP1,fille:{x:40,p:'idle'}},
+   q:"On zoome encore entre 3,4 m et 3,5 m : un repère tous les centièmes de mètre. Entre quels repères est le coffre ?"},
+  {st:{niv:2,carte:MAP1,fille:{x:40,p:'idle'}},anim:'m2',btn:'▶ Creuser !',
+   q:"Réponds dans ta tête, puis creuse !"},
+  {st:{niv:2,carte:MAP1,fille:{x:xS(2,3.472)-64,p:'win'},fl:[3.47,3.48],zone:1,coffre:{v:3.472,sort:1,ouvert:1}},
+   q:"Le trésor ! On a encadré 3,472 au centième. Plus l'encadrement est précis, plus le trou est petit : 1 m, puis 10 cm, puis 1 cm.",
+   v:{c:'ok',t:"3,47 < 3,472 < 3,48"}},
+  {st:{niv:3,carte:{u:1,d:'2,96'},fille:{x:40,p:'idle'},coco:'Au dixième : 2,9 < 2,96 < 2,10 !'},
+   q:"Une deuxième carte ! Ce coffre est enterré à 2,96 m. Coco donne un encadrement au dixième. A-t-il raison ? Vote !"},
+  {st:{niv:3,carte:{u:1,d:'2,96'},fille:{x:xS(3,2.96)-70,p:'win'},fl:[2.9,3],zone:1,coffre:{v:2.96,sort:1,ouvert:1}},
+   q:"Coco s'est encore trompé : 2,10 = 2,1, c'est plus petit que 2,9 ! Le dixième qui suit 2,9, c'est 3, car 2,9 + 0,1 = 3.",
+   v:{c:'ok',t:"2,9 < 2,96 < 3"}}
+];
+(function(){
+  const sec=$('#act1'),fig=$('[data-fig]',sec),q=$('[data-q]',sec),v=$('[data-v]',sec),nx=$('[data-next]',sec);
+  let i=0,t0=null,raf=0;
+  const dessine=()=>{const e=ETAPES[i],c=performance.now()/1000;
+    if(t0!=null){const A=ANIM[e.anim],t=Math.min((performance.now()-t0)/1000,A.T);fig.innerHTML=plage(A.f(t),c);if(t>=A.T){t0=null;i++;show();return false;}return true;}
+    fig.innerHTML=plage(e.st,c);return !reduit;};
+  function boucle(){if(dessine())raf=requestAnimationFrame(boucle);}
+  function show(){cancelAnimationFrame(raf);const e=ETAPES[i];
+    q.textContent=e.q;
+    if(e.v){v.className='verdict '+e.v.c;v.textContent=e.v.t;}else{v.className='verdict';v.textContent='';}
+    nx.textContent=e.btn||'Suite';nx.disabled=false;
+    boucle();
+    if(i===ETAPES.length-1){nx.hidden=true;$('#regle').hidden=false;}}
+  nx.addEventListener('click',()=>{const e=ETAPES[i];
+    if(e.anim){if(t0!=null)return;nx.disabled=true;
+      if(reduit){i++;show();return;}
+      t0=performance.now();boucle();return;}
+    if(i<ETAPES.length-1){i++;show();}});
+  show();
+})();
+
+/* ---------- exercice 1 : les coffres ---------- */
+const enc=(n,p)=>{const k=Math.pow(10,p),a=Math.floor(Math.round(n*1e6)/1e6*k)/k,b=(Math.round(a*k)+1)/k;return [a,b];};
+const C1=[['A','5,836'],['B','12,409'],['C','0,275'],['D','7,093'],['E','9,968'],['F','29,996']];
+$('#t1').innerHTML='<tr><th>Coffre</th><th>à l\'unité</th><th>au dixième</th><th>au centième</th></tr>'+C1.map(([l,s])=>{const n=parseFloat(s.replace(',','.'));
+  return `<tr><td class="c">${l} · ${s} m</td>`+[0,1,2].map(p=>{const [a,b]=enc(n,p);return `<td><span class="qm">?</span><span class="ans">${fmt(a)} &lt; ${s} &lt; ${fmt(b)}</span></td>`;}).join('')+'</tr>';}).join('')
+  +`<tr><td colspan="4" class="l" style="font:500 .95rem var(--f-text)"><span class="s sol">D : au dixième, on garde 7,0 = 7 et on ajoute un dixième : 7 &lt; 7,093 &lt; 7,1. Au centième, 7,09 + 0,01 = 7,1 (on peut écrire 7,10).<br>E et F : le nombre de droite passe à l'unité suivante. 9,9 + 0,1 = 10 ; 29,99 + 0,01 = 30. On peut aussi écrire 10,0 ou 30,00.<br>B : au centième, 12,40 = 12,4 : on peut écrire 12,4 &lt; 12,409 &lt; 12,41.</span></td></tr>`;
+
+/* ---------- exercice 2 : les cartes au trésor ---------- */
+/* a,b = extrémités ; n = nombre d'intervalles ; fl = [valeur, lettre] */
+function regle2(a,b,n,fl){
+  const x=v=>60+(v-a)/(b-a)*580;let s=`<rect width="700" height="118" fill="#f6e3b4" rx="10"/>`;
+  s+=`<path d="M40 74H660" stroke="${OUT}" stroke-width="3"/><path d="M652 66l12 8l-12 8" fill="none" stroke="${OUT}" stroke-width="3"/>`;
+  for(let i=0;i<=n;i++){const xx=r1(x(a+i*(b-a)/n)),bord=i===0||i===n;s+=`<line x1="${xx}" y1="${bord?60:64}" x2="${xx}" y2="${bord?88:84}" stroke="${OUT}" stroke-width="${bord?3:2}"/>`;
+    if(bord)s+=T(xx,108,fmt(i?b:a),{s:17,w:700,f:'Space Mono,monospace'});}
+  const xf=r1(x(fl[0]));s+=`<path d="M${xf} 74V22" stroke="${OUT}" stroke-width="2.6"/><path d="M${xf+1} 22l24 8l-24 8z" fill="#e8302a" stroke="${OUT}" stroke-width="1.8" stroke-linejoin="round"/>`+T(xf+12,18,fl[1],{s:16,w:800,c:'#b3261e'})+`<circle cx="${xf}" cy="74" r="4.5" fill="#e8302a" stroke="${OUT}" stroke-width="1.5"/>`;
+  return `<div class="fig"><svg viewBox="0 0 700 118" role="img" aria-label="Droite graduée de ${fmt(a)} à ${fmt(b)}, ${n} intervalles égaux, un drapeau ${fl[1]}">${s}</svg></div>`;
+}
+const L2=[
+  ['Carte 1',regle2(6,7,10,[6.36,'A']),[
+    ['a','Encadre la position du drapeau A entre deux graduations qui se suivent.','<b>6,3 &lt; A &lt; 6,4.</b> Entre 6 et 7, il y a 10 intervalles : chaque graduation vaut 0,1. A est entre la 3<sup>e</sup> et la 4<sup>e</sup> graduation après 6.'],
+    ['b','Sur cette carte, entre quelles graduations qui se suivent se trouve 6,85 ? Et 6,08 ?','<b>6,8 &lt; 6,85 &lt; 6,9</b> et <b>6 &lt; 6,08 &lt; 6,1</b>. 6,08 n\'a que 0 dixième : il est entre 6 et la première graduation.']]],
+  ['Carte 2',regle2(0,1,5,[0.5,'B']),[
+    ['c','Combien vaut l\'écart entre deux graduations qui se suivent ? Encadre B entre deux graduations qui se suivent.','<b>0,2</b>, car 5 intervalles égaux font 1 (5 × 0,2 = 1). Les graduations sont 0 ; 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1. <b>0,4 &lt; B &lt; 0,6</b> (B est au milieu : B = 0,5).'],
+    ['d','Sur cette carte, entre quelles graduations qui se suivent se trouve 0,75 ?','<b>0,6 &lt; 0,75 &lt; 0,8.</b> 0,60 &lt; 0,75 &lt; 0,80. Ici, ce n\'est pas un encadrement au dixième, car on saute de 0,2 en 0,2.']]],
+  ['Carte 3',regle2(4.5,4.6,10,[4.537,'C']),[
+    ['e','Encadre C entre deux graduations qui se suivent.','<b>4,53 &lt; C &lt; 4,54.</b> 4,5 = 4,50 et 4,6 = 4,60 : 10 intervalles, donc chaque graduation vaut 0,01 (un centième).']]],
+  ['Carte 4',regle2(1,2,4,[1.6,'D']),[
+    ['f','Encadre D entre deux graduations qui se suivent.','<b>1,5 &lt; D &lt; 1,75.</b> Entre 1 et 2, il y a 4 intervalles : chacun vaut un quart, 1 ÷ 4 = 0,25. Les graduations sont 1 ; 1,25 ; 1,5 ; 1,75 ; 2.']]]
+];
+$('#l2').innerHTML=L2.map(([t,f,qs])=>`<li><span class="rayon"><b>${t}</b></span>${f}<ol class="qs" style="list-style:none;padding-left:0">`+qs.map(([l,q,r])=>`<li><b>${l}.</b> ${q}<span class="sol s">${r}</span></li>`).join('')+'</ol></li>').join('');
+
+/* ---------- exercice 3 : Coco s'emmêle les plumes ---------- */
+const L3=[
+  ['4 &lt; 4,7 &lt; 5','à l\'unité',1,'4 et 5 sont deux entiers qui se suivent.'],
+  ['8,5 &lt; 8,52 &lt; 8,6','au dixième',1,'8,5 et 8,6 ont un chiffre après la virgule et se suivent.'],
+  ['11 &lt; 12,8 &lt; 13','à l\'unité',0,'<b>12 &lt; 12,8 &lt; 13.</b> 11 et 13 ne se suivent pas.'],
+  ['5,1 &lt; 5,08 &lt; 5,2','au dixième',0,'<b>5 &lt; 5,08 &lt; 5,1.</b> 5,08 a 0 dixième : il est plus petit que 5,1 (5,08 &lt; 5,10).'],
+  ['6,3 &lt; 6,35 &lt; 6,36','au dixième',0,'<b>6,3 &lt; 6,35 &lt; 6,4.</b> 6,36 a deux chiffres après la virgule : 6,3 et 6,36 ne sont pas deux dixièmes qui se suivent.'],
+  ['9,9 &lt; 9,97 &lt; 9,10','au dixième',0,'<b>9,9 &lt; 9,97 &lt; 10.</b> 9,10 = 9,1, c\'est plus petit que 9,9. Le dixième qui suit 9,9 est 10.'],
+  ['0,7 m &lt; 75 cm &lt; 0,8 m','au dixième de mètre',1,'75 cm = 0,75 m (1 cm = 0,01 m), et 0,7 &lt; 0,75 &lt; 0,8.'],
+  ['3 kg &lt; 3 kg 50 g &lt; 3,1 kg','au dixième de kilogramme',1,'3 kg 50 g = 3,050 kg (1 g = 0,001 kg), et 3,000 &lt; 3,050 &lt; 3,100.'],
+  ['1,2 L &lt; 125 mL &lt; 1,3 L','au dixième de litre',0,'<b>0,1 L &lt; 125 mL &lt; 0,2 L.</b> 125 mL = 0,125 L (1 mL = 0,001 L) : il y a moins d\'un litre !'],
+  ['2 h &lt; 150 min &lt; 3 h','à l\'heure',1,'1 h = 60 min, donc 150 min = 120 min + 30 min = 2 h 30 min : c\'est entre 2 h et 3 h.']
+];
+$('#l3').innerHTML=L3.map(([e,r,ok,x])=>`<li><span class="num">${e}</span> <span class="qual">(${r})</span><span class="sol s"><span class="vf ${ok?'t':'f'}">${ok?'Juste.':'Faux.'}</span> ${x}</span></li>`).join('');
+
+/* ---------- exercice 4 : le partage du butin ---------- */
+$('#l4').innerHTML=[
+  ['Trois pirates se partagent 10 lingots d\'or en trois parts égales. Encadre '+'<span class="fr"><span>10</span><span>3</span></span>'+' à l\'unité, au dixième puis au centième.','10 ÷ 3 = 3,333… (la division ne s\'arrête jamais). <b>3 &lt; <span class="fr"><span>10</span><span>3</span></span> &lt; 4 ; 3,3 &lt; <span class="fr"><span>10</span><span>3</span></span> &lt; 3,4 ; 3,33 &lt; <span class="fr"><span>10</span><span>3</span></span> &lt; 3,34.</b>'],
+  ['Les trois pirates se partagent ensuite 100 € en parts égales. On ne peut pas couper un centime. Combien chacun reçoit-il au maximum ? Combien reste-t-il ?','100 ÷ 3 = 33,333… donc 33,33 &lt; <span class="fr"><span>100</span><span>3</span></span> &lt; 33,34. <b>Chacun reçoit 33,33 €.</b> 3 × 33,33 € = 99,99 € : <b>il reste 1 centime</b> (0,01 €). Avec 33,34 €, il faudrait 100,02 € : trop !'],
+  ['Une corde de 22 m est coupée en 7 morceaux de même longueur. Encadre la longueur d\'un morceau au centième de mètre, puis au millimètre près.','22 ÷ 7 = 3,142857… <b>3,14 m &lt; longueur &lt; 3,15 m.</b> 1 mm = 0,001 m, donc au millimètre près : <b>3,142 m &lt; longueur &lt; 3,143 m</b> (ou 3 142 mm &lt; longueur &lt; 3 143 mm).'],
+  ['Avec la touche π de ta calculatrice, encadre π au centième, puis au millième.','π = 3,14159… <b>3,14 &lt; π &lt; 3,15</b> et <b>3,141 &lt; π &lt; 3,142.</b>'],
+  ['Le capitaine dit : « <span class="fr"><span>22</span><span>7</span></span>, c\'est exactement π ! » A-t-il raison ? Utilise tes encadrements.','<b>Non.</b> Au centième, les deux sont entre 3,14 et 3,15 : on ne voit pas la différence. Mais au millième, π &lt; 3,142 alors que <span class="fr"><span>22</span><span>7</span></span> &gt; 3,142. Donc π &lt; <span class="fr"><span>22</span><span>7</span></span> : ils sont très proches, mais différents.']
+].map(e=>`<li>${e[0]}<span class="sol s">${e[1]}</span></li>`).join('');
+
+/* ---------- boutons « Correction » ---------- */
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch9 */:root:root:root{--bg:#f6fbf3;--grid:#d8ebd0;--line:#bfdcb3}</style>

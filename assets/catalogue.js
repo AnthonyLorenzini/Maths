@@ -950,11 +950,32 @@ window.SITE = {
               ],
               exemple: "Au CDI : 4,054 < 4,405 < 4,45 < 4,5 < 4,51 < 5. Les nouveaux livres s'intercalent entre 4,5 et 4,51 : 4,5 < 4,502 < 4,505 < 4,508 < 4,51.",
               savoir: "ranger des nombres décimaux dans l'ordre croissant ou décroissant, et intercaler un nombre entre deux nombres décimaux."
+            },
+            {
+              titre: "Le trésor de l'île aux Décimales", duree: "50 min",
+              contenu: [
+                "La chasse au trésor (15 min, projeté, pas à pas) : la capitaine Maëlle et son perroquet Coco ouvrent une carte, le coffre est à 3,472 m du palmier. On vote entre quels piquets creuser ; Coco dit « entre 4 et 7 » (il lit les chiffres). Maëlle plante deux drapeaux en 3 et 4 (à l'unité), puis on zoome en dixièmes (3,4 et 3,5) et en centièmes (3,47 et 3,48) : le trou à creuser passe de 1 m à 10 cm puis à 1 cm, et le coffre sort du sable. Deuxième carte : 2,96 m, Coco écrit 2,9 < 2,96 < 2,10 ; on vote, puis 2,9 < 2,96 < 3.",
+                "Exercice 1 (10 min, cahier) : les coffres de l'île ; encadrer six nombres à l'unité, au dixième et au centième (5,836 ; 12,409 ; 0,275 ; 7,093 ; 9,968 ; 29,996), avec des passages à l'unité suivante.",
+                "Exercice 2 (9 min, cahier) : les cartes au trésor ; encadrer un drapeau entre deux graduations sur des droites graduées de pas 0,1 ; 0,2 ; 0,01 et 0,25, et placer 6,85 ; 6,08 et 0,75.",
+                "Exercice 3 (8 min, cahier) : Coco s'emmêle les plumes ; dix encadrements, juste ou faux, à corriger (entiers non consécutifs, rangs mélangés, 9,9 < 9,97 < 9,10, conversions m/cm, kg/g, L/mL, h/min).",
+                "Exercice 4 (9 min, cahier) : le partage du butin, rappel du chapitre 6 ; encadrer 10/3, partager 100 € entre trois pirates (il reste 1 centime), encadrer 22/7 au millimètre près et π au millième, puis 22/7 est-il égal à π ?",
+                "Défi (pour les rapides) : le code du coffre ; quatre indices d'encadrement pour trouver 6,254, compter les codes possibles (9), puis repérer des indices qui se contredisent."
+              ],
+              ressources: ["6e-ch9-s3"],
+              retenir: [
+                "**Encadrer** un nombre, c'est l'écrire entre un nombre plus petit et un nombre plus grand : 3 < 3,472 < 4.",
+                "**À l'unité** : entre deux nombres entiers **consécutifs** (3 et 4). **Au dixième** : entre deux nombres à **un** chiffre après la virgule qui se suivent (3,4 et 3,5). **Au centième** : **deux** chiffres après la virgule (3,47 et 3,48).",
+                "Méthode : je garde les chiffres jusqu'au rang demandé, c'est le nombre de gauche ; j'ajoute 1 à ce rang, c'est le nombre de droite.",
+                "À ne pas confondre : après 2,9, le dixième suivant est **3** (2,9 + 0,1 = 3), pas 2,10. Sur une droite graduée, le nombre est entre deux graduations qui se suivent."
+              ],
+              exemple: "Le coffre est à 3,472 m : 3 < 3,472 < 4 (à l'unité) ; 3,4 < 3,472 < 3,5 (au dixième) ; 3,47 < 3,472 < 3,48 (au centième).",
+              savoir: "encadrer un nombre décimal à l'unité, au dixième ou au centième, et le repérer entre deux graduations d'une droite graduée."
             }
           ],
           ressources: [
             { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
-            { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Panique au CDI !", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" }
+            { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Panique au CDI !", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
+            { id: "6e-ch9-s3", type: "exos", titre: "Séance 3 — Le trésor de l'île aux Décimales", resume: "La capitaine Maëlle et son perroquet Coco cherchent un coffre enterré à 3,472 m du palmier : on plante deux drapeaux à l'unité, puis on zoome au dixième et au centième, et le trou à creuser rétrécit. Les coffres de l'île, les cartes au trésor (droites graduées), Coco s'emmêle les plumes (juste ou faux, avec des conversions), le partage du butin (quotients et π) et le défi du code du coffre. Avec corrections.", ajout: "2026-12-22" }
           ]
         },
         {
