@@ -19,6 +19,13 @@ Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est 
 - `avatar-en-cours-v10.zip` : ancienne version, gardée pour les aperçus avant/après.
 - `outils-apercu.zip` : scripts d'aperçu (build17.sh, vitrine17.js, perf-tn.js, test-tn.js, achat-tn.js = v17 ; vitrine15.js = page d'aperçu v15, onglet « Refaits v15 » ; rend2.js = planches rendues dans Chrome (canvas disponible : texture du trou noir, Mandelbrot), « id:genre:fond » ; vitrine14.js = page d'aperçu v14, onglet « Nouveautés v14 » ; planche5c.js + rend.js (variable T = instant des animations, en secondes) = planches du lot 5c ; vitrine13.js = page d'aperçu v13 avec les onglets « Nouveautés v13 » et « Positions » (lancer depuis un dossier contenant Maths/assets/exercices.css et av/assets/ = assets de la version) ; rend.js = planches rapides cfg → PNG ; vest.js = vrai vestiaire sur téléphone 390 px, scénario de clics ; vitrine.js = page d'aperçu autonome : vitrine des objets fille/garçon + vrai vestiaire à points illimités ; planche-tete.js = un objet sur 6 têtes ; poses-instants.js = animations figées à plusieurs instants ; planche.js = planches Chrome via playwright-core, gros plans fille/garçon, zones « vX_Y_L_H » ; apercu.js = page avant/après, gros plan des compagnons selon leur place : sol, épaule, vol ; shot.js = capture).
 
+## Galerie en ligne des avatars (choix d'Antho, 22/12/2026 : automatique) — à faire après le vestiaire
+- But : l'élève appuie sur « Exposer mon avatar », les autres le voient. Pas ouverte aux élèves avant l'accord du chef d'établissement (et avis du délégué à la protection des données de l'académie).
+- Technique proposée : petit programme Cloudflare Workers + base D1, offre gratuite ; base créée avec la juridiction `eu` (réglable seulement à la création). Écarté : Supabase gratuit, mis en pause après 7 jours sans activité (vacances). Compte Cloudflare à créer par Antho lui-même.
+- Enregistré : code avatar (apparence seule, JAMAIS le code de sauvegarde, qui contient la progression), pseudo composé à partir de listes, classe, date. Pas de nom, pas de texte libre, pas de message ni de vote.
+- Le serveur refuse tout code invalide (numéros d'objets et listes connus). Accès par code de classe, retrait par l'élève, suppression par Antho, effacement en fin d'année.
+- Le code avatar servira aussi à « Voir un ami » dans le vestiaire (sans serveur).
+
 ## À la mise en ligne finale
 La page pages/4e-exercices/ et les fichiers d'exercices du site ont évolué depuis (ch. 6 ajouté le 22/12) : intégrer l'avatar aux fichiers ACTUELS du site (comparer index.html, exercices.js, ascension.js), ne pas les remplacer par ceux du zip.
 
