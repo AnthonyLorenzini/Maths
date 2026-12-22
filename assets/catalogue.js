@@ -970,12 +970,33 @@ window.SITE = {
               ],
               exemple: "Le coffre est à 3,472 m : 3 < 3,472 < 4 (à l'unité) ; 3,4 < 3,472 < 3,5 (au dixième) ; 3,47 < 3,472 < 3,48 (au centième).",
               savoir: "encadrer un nombre décimal à l'unité, au dixième ou au centième, et le repérer entre deux graduations d'une droite graduée."
+            },
+            {
+              titre: "Gribouille et les nénuphars", duree: "50 min",
+              contenu: [
+                "Saute, Gribouille ! (15 min, projeté, pas à pas) : Gribouille la grenouille est sur une feuille morte à 3,7 m du bord, la feuille coule et elle doit sauter sur le nénuphar le plus proche. Bob le crapaud dit « sur le 3, j'efface la virgule et la suite ». On vote, on zoome et on compte les dixièmes (7 contre 3) : 3,7 ≈ 4. Puis 3,5 pile au milieu (on arrondit au-dessus), 3,47 ≈ 3,5 au dixième (on regarde le chiffre juste après), 3,449 que Bob arrondit en plusieurs étapes (le milieu 3,45 montre que 3,449 ≈ 3,4), et 9,96 ≈ 10 au dixième.",
+                "Exercice 1 (10 min, cahier) : les feuilles de la mare ; arrondir six nombres à l'unité, au dixième et au centième (7,384 ; 12,651 ; 0,449 ; 5,095 ; 19,973 ; 2,999).",
+                "Exercice 2 (9 min, cahier) : les chiffres effacés ; retrouver des nombres à partir de leur arrondi (4,◻ ; 2,8◻ ; 3,◻7), le plus petit et le plus grand nombre dont l'arrondi au dixième est 8,0, les nombres qui ont deux arrondis donnés.",
+                "Exercice 3 (8 min, cahier) : Bob le crapaud ; dix arrondis, juste ou faux, à corriger (couper n'est pas arrondir, le milieu, le double arrondi, 9,97 ≈ 9,10, conversions m/cm, kg/g, h/min).",
+                "Exercice 4 (9 min, cahier) : la calculatrice de la mare, rappel du chapitre 6 ; arrondir 7/4, 10/3, 2/3, 5/8 et π, puis comparer 22/7 et π (même arrondi au centième, pas au millième).",
+                "Défi (pour les rapides) : le nombre de Gribouille (4,99), les dix nombres à deux chiffres après la virgule dont l'arrondi au dixième est 5,0, et l'arrondi en plusieurs étapes de 4,4445 (4, pas 5)."
+              ],
+              ressources: ["6e-ch9-s4"],
+              retenir: [
+                "**Arrondir** un nombre, c'est le remplacer par le nombre **le plus proche** à l'unité, au dixième ou au centième. On écrit ≈ (« environ égal ») : 3,7 ≈ 4.",
+                "Je regarde **le chiffre juste après** le rang demandé : 0, 1, 2, 3 ou 4 → je garde le plus petit nombre de l'encadrement ; 5, 6, 7, 8 ou 9 → je prends le plus grand. 3,47 ≈ 3,5 et 3,449 ≈ 3,4 (au dixième).",
+                "**Pile au milieu**, on arrondit au-dessus : 3,5 ≈ 4.",
+                "À ne pas confondre : arrondir n'est pas couper (3,7 ≈ 4, pas 3), et on n'arrondit pas en plusieurs étapes (3,449 ≈ 3,4, pas 3,5)."
+              ],
+              exemple: "La feuille de Gribouille est à 3,7 m : 3 < 3,7 < 4, et 3,7 est à 3 dixièmes de 4 mais à 7 dixièmes de 3. Donc 3,7 ≈ 4.",
+              savoir: "arrondir un nombre décimal à l'unité, au dixième ou au centième."
             }
           ],
           ressources: [
             { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
             { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Panique au CDI !", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
-            { id: "6e-ch9-s3", type: "exos", titre: "Séance 3 — Le trésor de l'île aux Décimales", resume: "La capitaine Maëlle et son perroquet Coco cherchent un coffre enterré à 3,472 m du palmier : on plante deux drapeaux à l'unité, puis on zoome au dixième et au centième, et le trou à creuser rétrécit. Les coffres de l'île, les cartes au trésor (droites graduées), Coco s'emmêle les plumes (juste ou faux, avec des conversions), le partage du butin (quotients et π) et le défi du code du coffre. Avec corrections.", ajout: "2026-12-22" }
+            { id: "6e-ch9-s3", type: "exos", titre: "Séance 3 — Le trésor de l'île aux Décimales", resume: "La capitaine Maëlle et son perroquet Coco cherchent un coffre enterré à 3,472 m du palmier : on plante deux drapeaux à l'unité, puis on zoome au dixième et au centième, et le trou à creuser rétrécit. Les coffres de l'île, les cartes au trésor (droites graduées), Coco s'emmêle les plumes (juste ou faux, avec des conversions), le partage du butin (quotients et π) et le défi du code du coffre. Avec corrections.", ajout: "2026-12-22" },
+            { id: "6e-ch9-s4", type: "exos", titre: "Séance 4 — Gribouille et les nénuphars", resume: "Gribouille la grenouille saute sur le nénuphar le plus proche : on arrondit à l'unité, au dixième, au centième, avec le cas du milieu, le double arrondi de Bob le crapaud et 9,96 ≈ 10. Les feuilles de la mare, les chiffres effacés, Bob le crapaud (juste ou faux, avec des conversions), la calculatrice de la mare (quotients et π) et le défi du nombre de Gribouille. Avec corrections.", ajout: "2026-12-22" }
           ]
         },
         {

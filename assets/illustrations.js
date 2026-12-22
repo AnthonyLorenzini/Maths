@@ -159,6 +159,14 @@
       '<line class="s-i" x1="48" y1="48" x2="48" y2="12" stroke-width="3" stroke-linecap="round"/>' +
       '<path class="f-c s-i" d="M48 12L60 17L48 22Z" stroke-width="2.4" stroke-linejoin="round"/>' +
       '<circle class="f-i" cx="26" cy="49" r="2.4"/><circle class="f-i" cx="48" cy="49" r="2.4"/>'),
+    "6e-ch9-s4": svg( // Gribouille et les nénuphars : une grenouille saute d'une feuille vers le nénuphar le plus proche
+      '<ellipse class="f-b s-i" cx="14" cy="54" rx="11" ry="4" stroke-width="2.2"/>' +
+      '<ellipse class="f-b s-i" cx="58" cy="54" rx="11" ry="4" stroke-width="2.2"/>' +
+      '<ellipse class="f-s s-i" cx="40" cy="55" rx="7" ry="2.6" stroke-width="1.8"/>' +
+      '<path class="s-s" d="M40 50Q48 26 56 46" fill="none" stroke-width="2.4" stroke-dasharray="3 3" stroke-linecap="round"/>' +
+      '<ellipse class="f-c s-i" cx="40" cy="42" rx="8" ry="7" stroke-width="2.2"/>' +
+      '<circle class="f-c s-i" cx="36" cy="34" r="3.4" stroke-width="1.8"/><circle class="f-c s-i" cx="44" cy="34" r="3.4" stroke-width="1.8"/>' +
+      '<circle class="f-i" cx="36" cy="34" r="1.3"/><circle class="f-i" cx="44" cy="34" r="1.3"/>'),
     "6e-ch9-s3": svg( // le trésor : deux drapeaux plantés de part et d'autre d'un coffre, sur une règle graduée
       '<line class="s-i" x1="4" y1="54" x2="68" y2="54" stroke-width="2.6"/>' +
       '<path class="s-i" d="M8 50V58M20 51V57M32 51V57M44 51V57M56 51V57M64 50V58" stroke-width="2"/>' +
