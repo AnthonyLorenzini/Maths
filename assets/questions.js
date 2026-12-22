@@ -1392,4 +1392,555 @@
     ]
   });
 
+  /* =====================  Outils des chapitres 5 à 8 (6e) et 4 à 6 (4e)  ===================== */
+
+  var REL = -1e9;                                    // min : autorise les réponses négatives ou nulles
+  function cm(x) { return nb(x) + " cm"; }
+  function met(x) { return nb(x) + " m"; }
+  function par(x) { return x < 0 ? "(" + nb(x) + ")" : nb(x); }          // −3 → « (−3) »
+  function lettres(R, k) {                           // k sommets différents, dans le désordre
+    return A.melanger(R, parmi(R, [["A", "B", "C"], ["R", "S", "T"], ["E", "F", "G"], ["M", "N", "P"], ["I", "J", "K"]])).slice(0, k);
+  }
+  function dessin(l, h, dedans, titre) {
+    return '<svg viewBox="0 0 ' + l + " " + h + '" role="img" aria-label="' + titre + '" style="display:block;width:100%;max-width:' + l + 'px;margin:10px auto 0">' + dedans + "</svg>";
+  }
+  function pol(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+  function xy(p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }
+  function trait(p, q, c, w) { return '<path d="M' + xy(p) + "L" + xy(q) + '" stroke="' + (c || "#1B2333") + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" fill="none"/>'; }
+  function mot(p, s) { return '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 6).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#1B2333">' + s + "</text>"; }
+  /* un angle : sommet (cx, cy), premier côté à deb degrés, ouverture ouv, longueurs l1 et l2 */
+  function angle(cx, cy, deb, ouv, l1, l2) {
+    var o = [cx, cy], r = Math.min(26, l1 * 0.5, l2 * 0.5), s = trait(o, pol(cx, cy, l1, deb)) + trait(o, pol(cx, cy, l2, deb + ouv)), d;
+    if (ouv === 90) { r = 16; d = "M" + xy(pol(cx, cy, r, deb)) + "L" + xy(pol(cx, cy, r * Math.SQRT2, deb + 45)) + "L" + xy(pol(cx, cy, r, deb + 90)); }
+    else d = "M" + xy(pol(cx, cy, r, deb)) + "A" + r + "," + r + " 0 0 0 " + xy(pol(cx, cy, r, deb + ouv));
+    return s + '<path d="' + d + '" fill="none" stroke="#D9433B" stroke-width="2.5"/>';
+  }
+
+  /* =====================  6e · Chapitre 5 — Cercle et disque  ===================== */
+
+  /* Séance 1 — Le cercle et son vocabulaire */
+  function cerRayon(R) {
+    var r = entier(R, 2, 15) + (R() < 0.4 ? 0.5 : 0), d = 2 * r;
+    if (R() < 0.5) return qcm(R, {
+      q: "Un cercle a un rayon de " + cm(r) + ". Quel est son diamètre ?", bonne: d, fmt: cm, pas: 1, erreurs: [r, r / 2, r + 2, 4 * r],
+      expl: "Le diamètre est le double du rayon : 2 × " + nb(r) + " = " + cm(d) + "."
+    });
+    return qcm(R, {
+      q: "Un cercle a un diamètre de " + cm(d) + ". Quel est son rayon ?", bonne: r, fmt: cm, pas: 1, erreurs: [d, 2 * d, d - 2, r + 1],
+      expl: "Le rayon est la moitié du diamètre : " + nb(d) + " ÷ 2 = " + cm(r) + "."
+    });
+  }
+  function cerVocab(R) {
+    var quoi = entier(R, 0, 2), a = entier(R, 0, 11) * 30 + 15, O = [130, 90], r = 72, p = pol(130, 90, r, a), q = quoi === 0 ? O : pol(130, 90, r, a + (quoi === 1 ? 105 : 180));
+    var noms = ["un rayon", "une corde, mais pas un diamètre", "un diamètre"], autres = noms.filter(function (_, i) { return i !== quoi; });
+    var s = '<circle cx="130" cy="90" r="72" fill="#fff" stroke="#1B2333" stroke-width="2.5"/>' + trait(p, q, "#D9433B", 4) + '<circle cx="130" cy="90" r="4" fill="#1B2333"/>';
+    var ec = quoi === 2 ? pol(130, 90, 17, a + 90) : pol(130, 90, 17, a + (quoi ? 232 : 180));
+    return qcm(R, {
+      q: "Le point O est le centre du cercle. Que représente le segment rouge ?" + dessin(260, 180, s + mot(ec, "O"), "Un cercle de centre O et un segment rouge"),
+      bonne: noms[quoi], erreurs: autres.concat(["un arc de cercle"]),
+      expl: ["Il relie le centre O à un point du cercle : c'est un rayon.", "Il relie deux points du cercle sans passer par le centre O : c'est une corde, mais pas un diamètre.", "Il relie deux points du cercle en passant par le centre O : c'est un diamètre."][quoi]
+    });
+  }
+  /* Séance 2 — Le disque */
+  function cerDisque(R) {
+    var r = entier(R, 3, 9), sens = entier(R, -1, 1), om = Math.round((r + sens * parmi(R, [0.2, 0.5, 1])) * 10) / 10, mm = R() < 0.5;
+    var c = ["dans le disque, mais pas sur le cercle", "sur le cercle", "en dehors du disque"];
+    return qcm(R, {
+      q: "Un cercle a pour centre O et pour rayon " + cm(r) + ". Le point M est tel que OM = " + (mm ? nb(Math.round(om * 10)) + " mm" : cm(om)) + ". Où est le point M ?",
+      n: 3, bonne: c[sens + 1], erreurs: c.filter(function (_, i) { return i !== sens + 1; }),
+      expl: (mm ? nb(Math.round(om * 10)) + " mm = " + cm(om) + ". " : "") + "On compare OM au rayon : " + nb(om) + (sens < 0 ? " < " : sens > 0 ? " > " : " = ") + nb(r) + ", donc M est " + c[sens + 1] + "."
+    });
+  }
+  /* Séance 3 — Le tour d'un cercle */
+  function cerTour(R) {
+    var d = parmi(R, [2, 4, 5, 6, 8, 10, 20, 30, 50, 100]), P = 3.14 * d;
+    var o = parmi(R, ["Une assiette", "Une roue", "Une table ronde", "Un couvercle"]);
+    return qcm(R, {
+      q: o + " a un diamètre de " + cm(d) + ". Avec π ≈ 3,14, quel est environ son tour ?", bonne: P, fmt: cm, pas: d,
+      erreurs: [P / 2, 2 * P, 3.14 + d],
+      expl: "Périmètre ≈ 3,14 × diamètre = 3,14 × " + nb(d) + " = " + cm(P) + "."
+    });
+  }
+  function cerTourRayon(R) {
+    var r = parmi(R, [2, 3, 4, 5, 10, 15, 20, 50]), P = 6.28 * r;
+    return qcm(R, {
+      q: "Un cercle a un rayon de " + cm(r) + ". Avec π ≈ 3,14, quel est environ son périmètre ?", bonne: P, fmt: cm, pas: r,
+      erreurs: [3.14 * r, 2 * P, 3.14 + 2 * r],
+      expl: "On cherche d'abord le diamètre : 2 × " + nb(r) + " = " + cm(2 * r) + ". Puis 3,14 × " + nb(2 * r) + " = " + cm(P) + "."
+    });
+  }
+  /* Séance 4 — Les formules du tour */
+  function cerExacte(R) {
+    var r = entier(R, 3, 20), rayon = R() < 0.6, d = 2 * r;
+    return qcm(R, {
+      q: "Un cercle a un " + (rayon ? "rayon de " + cm(r) : "diamètre de " + cm(d)) + ". Quelle est la valeur exacte de son périmètre, en cm ?",
+      bonne: "π × " + d, erreurs: [rayon ? "π × " + r : "π × " + 2 * d, "3,14 × " + d, "π + " + d],
+      expl: (rayon ? "Le diamètre est 2 × " + r + " = " + d + " cm. " : "") + "P = π × d = π × " + d + ". Avec 3,14, on n'a qu'une valeur approchée."
+    });
+  }
+  /* Séance 5 — Le tour d'une piste */
+  function cerDemi(R) {
+    var d = parmi(R, [2, 4, 6, 8, 10, 20, 40, 100]), quart = R() < 0.4, P = 3.14 * d;
+    return qcm(R, {
+      q: "Un cercle entier a un tour d'environ " + cm(P) + ". Quelle est environ la longueur d'un " + (quart ? "quart" : "demi") + (quart ? " de " : "-") + "cercle de ce cercle (l'arc seul) ?",
+      bonne: P / (quart ? 4 : 2), fmt: cm, pas: d, erreurs: [P / (quart ? 2 : 4), P * 2, P],
+      expl: "Un " + (quart ? "quart de cercle, c'est le tour divisé par 4 : " : "demi-cercle, c'est la moitié du tour : ") + nb(P) + " ÷ " + (quart ? 4 : 2) + " = " + cm(P / (quart ? 4 : 2)) + "."
+    });
+  }
+  function cerPiste(R) {
+    var l = parmi(R, [10, 20, 30, 40, 50]), L = parmi(R, [60, 70, 80, 90, 100]), P = 2 * L + 3.14 * l;
+    var s = '<path d="M80,30H200A45,45 0 0 1 200,120H80A45,45 0 0 1 80,30Z" fill="#FFF4D1" stroke="#1B2333" stroke-width="3"/><path d="M80,30V120M200,30V120" stroke="#596379" stroke-width="2" stroke-dasharray="6 5"/>' + mot([140, 14], L + " m") + mot([112, 75], l + " m");
+    return qcm(R, {
+      q: "Cette piste est formée de deux lignes droites et de deux demi-cercles. Avec π ≈ 3,14, quelle est environ la longueur d'un tour ?" + dessin(280, 135, s, "Piste : lignes droites de " + L + " m, demi-cercles de diamètre " + l + " m"),
+      bonne: P, fmt: met, pas: 10, erreurs: [P + 2 * l, L + 3.14 * l, 2 * L + 6.28 * l],
+      expl: "Deux lignes droites : 2 × " + L + " = " + 2 * L + " m. Deux demi-cercles forment un cercle entier : 3,14 × " + l + " = " + met(3.14 * l) + ". Total : " + met(P) + ". Les pointillés sont à l'intérieur, ils ne comptent pas."
+    });
+  }
+  A.inscrire("6e-ch5", {
+    types: [
+      { id: "cer-rayon", seance: 1, gen: cerRayon }, { id: "cer-vocab", seance: 1, gen: cerVocab },
+      { id: "cer-disque", seance: 2, gen: cerDisque },
+      { id: "cer-tour", seance: 3, gen: cerTour }, { id: "cer-tour-rayon", seance: 3, gen: cerTourRayon },
+      { id: "cer-exacte", seance: 4, gen: cerExacte },
+      { id: "cer-demi", seance: 5, gen: cerDemi }, { id: "cer-piste", seance: 5, gen: cerPiste }
+    ]
+  });
+
+  /* =====================  6e · Chapitre 6 — Quotients  ===================== */
+
+  /* Séance 1 — Le quotient, un nombre à trouver */
+  function quoDef(R) {
+    var a, b; do { a = entier(R, 2, 15); b = entier(R, 3, 9); } while (a % b === 0 || b % a === 0);
+    return qcm(R, {
+      q: "Quel nombre, multiplié par " + b + ", donne " + a + " ?", bonne: a + "/" + b, erreurs: [b + "/" + a, a + " × " + b, a > b ? a + " − " + b : b + " − " + a],
+      expl: "C'est le quotient de " + a + " par " + b + " : " + a + "/" + b + " × " + b + " = " + a + "."
+    });
+  }
+  /* Séance 2 — Les égalités à trous */
+  function quoDefait(R) {
+    var a, b; do { a = entier(R, 2, 25); b = entier(R, 3, 9); } while (a === b);
+    return qcm(R, {
+      q: "Calcule sans poser d'opération : " + a + "/" + b + " × " + b, bonne: a, fmt: nb, pas: 1, erreurs: [a * b, b, a + b],
+      expl: "Multiplier par " + b + " défait la division par " + b + " : on retrouve " + a + "."
+    });
+  }
+  function quoTrou(R) {
+    var b = entier(R, 3, 9), k = entier(R, 3, 12);
+    if (R() < 0.5) return qcm(R, {
+      q: "Quel nombre se cache sous le « ? » : ? × " + b + " = " + b * k, bonne: k, fmt: nb, pas: 1, erreurs: [b * k - b, b * k * b, k + 1],
+      expl: "On divise : " + b * k + " ÷ " + b + " = " + k + ". Vérification : " + k + " × " + b + " = " + b * k + "."
+    });
+    return qcm(R, {
+      q: "Quel nombre se cache sous le « ? » : ? ÷ " + b + " = " + k, bonne: b * k, fmt: nb, pas: b, erreurs: [k + b, k - b, b * k + b],
+      expl: "On multiplie : " + k + " × " + b + " = " + b * k + ". Vérification : " + b * k + " ÷ " + b + " = " + k + "."
+    });
+  }
+  /* Séance 3 — Un même nombre, plusieurs écritures */
+  function quoDecimal(R) {
+    var c = parmi(R, [[1, 4], [3, 4], [5, 4], [7, 4], [9, 4], [1, 2], [7, 2], [9, 2], [3, 5], [7, 5], [12, 5], [2, 5], [3, 8], [5, 8]]), v = c[0] / c[1];
+    return qcm(R, {
+      q: "Quelle est l'écriture décimale de " + c[0] + "/" + c[1] + " ?", bonne: v, fmt: nb, pas: 0.1, min: 0.01, erreurs: [c[0] + c[1] / 10, v * 10, v / 10, (c[0] * 10 + c[1]) / 100],
+      expl: c[0] + " ÷ " + c[1] + " = " + nb(v) + ". Vérification : " + nb(v) + " × " + c[1] + " = " + c[0] + "."
+    });
+  }
+  /* Séance 4 — Ça s'arrête ou ça boucle ? */
+  var FINIES = [[7, 4], [9, 5], [3, 8], [6, 5], [11, 2], [13, 10], [9, 4], [17, 5]], INFINIES = [[5, 3], [7, 3], [4, 3], [2, 3], [8, 3], [5, 6], [7, 9], [4, 9], [11, 6]];
+  function div(c) { return c[0] + " ÷ " + c[1]; }
+  function quoBoucle(R) {
+    var bo = parmi(R, INFINIES);
+    return qcm(R, {
+      q: "Laquelle de ces divisions ne s'arrête jamais ?", bonne: div(bo), erreurs: A.melanger(R, FINIES).slice(0, 3).map(div),
+      expl: "Dans " + div(bo) + ", un reste revient toujours : on refait les mêmes calculs sans fin. Les autres divisions arrivent au reste 0."
+    });
+  }
+  function quoApproche(R) {
+    var c = parmi(R, INFINIES), v = c[0] / c[1], p = R() < 0.5 ? 10 : 100, b = Math.round(v * p) / p, t = nb(Math.floor(v * 1000) / 1000);
+    return qcm(R, {
+      q: "On sait que " + c[0] + "/" + c[1] + " = " + t + "… (la division ne s'arrête jamais). Quelle est sa valeur approchée au " + (p === 10 ? "dixième" : "centième") + ", la plus proche ?",
+      bonne: b, fmt: nb, pas: 1 / p, min: 0.01, erreurs: [Math.floor(v * p) / p, Math.ceil(v * p) / p, Math.round(v * p) / p + 2 / p, Math.round(v * (110 - p)) / (110 - p)],
+      expl: t + "… est entre " + nb(Math.floor(v * p) / p) + " et " + nb(Math.ceil(v * p) / p) + " ; le plus proche est " + nb(b) + "."
+    });
+  }
+  /* Séance 5 — Carte d'identité d'un quotient */
+  function quoNature(R) {
+    var k = entier(R, 0, 2), b = entier(R, 3, 8), c = k === 0 ? [b * entier(R, 3, 9), b] : parmi(R, k === 1 ? FINIES : INFINIES);
+    var n = ["un nombre entier", "un nombre décimal, mais pas un entier", "ni l'un ni l'autre : la division ne s'arrête jamais"];
+    return qcm(R, {
+      q: "Le quotient de " + c[0] + " par " + c[1] + " est :", n: 3, bonne: n[k], erreurs: n.filter(function (_, i) { return i !== k; }),
+      expl: k === 0 ? div(c) + " = " + c[0] / c[1] + " : le reste 0 arrive avant la virgule." : k === 1 ? div(c) + " = " + nb(c[0] / c[1]) + " : le reste 0 arrive après la virgule." : "Dans " + div(c) + ", un reste revient : la division ne s'arrête jamais."
+    });
+  }
+  /* Séance 6 — Le bon quotient pour le bon problème */
+  function quoSens(R) {
+    var p, N, f; do { p = parmi(R, [6, 7, 8, 9]); N = entier(R, 20, 70); } while (N % p === 0); f = Math.floor(N / p);
+    if (R() < 0.5) return qcm(R, {
+      q: N + " personnes veulent prendre des minibus de " + p + " places. Combien de minibus faut-il, au minimum ?", bonne: f + 1, fmt: nb, pas: 1, erreurs: [f, f + 2, N - p],
+      expl: N + " = " + p + " × " + f + " + " + (N - p * f) + ". Avec " + f + " minibus, il reste " + (N - p * f) + (N - p * f > 1 ? " personnes" : " personne") + " : il en faut " + (f + 1) + "."
+    });
+    return qcm(R, {
+      q: "On range " + N + " macarons dans des boîtes de " + p + ". Combien de boîtes pleines obtient-on ?", bonne: f, fmt: nb, pas: 1, erreurs: [f + 1, N - p * f, N - p],
+      expl: N + " = " + p + " × " + f + " + " + (N - p * f) + " : on remplit " + f + " boîtes et il reste " + (N - p * f) + " macaron" + (N - p * f > 1 ? "s" : "") + "."
+    });
+  }
+  /* Séance 7 — Un problème, plusieurs étapes */
+  function quoEtapes(R) {
+    var n, u, k, e, t; do { n = entier(R, 2, 4); u = entier(R, 8, 13); k = entier(R, 3, 6); e = entier(R, 6, 14); t = k * e - n * u; } while (t < 4 || t > 14 || t === u);
+    return qcm(R, {
+      q: k + " amis commandent " + n + " pizzas à " + euro(u) + " chacune et un dessert à partager à " + euro(t) + ". Ils partagent la note en parts égales. Combien paie chacun ?",
+      bonne: e, fmt: euro, pas: 1, erreurs: [n * u + t, (u + t) / k, n * u / k, e + 2].map(function (x) { return Math.round(x * 100) / 100; }),
+      expl: "D'abord le total : " + n + " × " + u + " + " + t + " = " + (n * u + t) + " €. Puis le partage : " + (n * u + t) + " ÷ " + k + " = " + euro(e) + "."
+    });
+  }
+  A.inscrire("6e-ch6", {
+    types: [
+      { id: "quo-def", seance: 1, gen: quoDef },
+      { id: "quo-defait", seance: 2, gen: quoDefait }, { id: "quo-trou", seance: 2, gen: quoTrou },
+      { id: "quo-decimal", seance: 3, gen: quoDecimal },
+      { id: "quo-boucle", seance: 4, gen: quoBoucle }, { id: "quo-approche", seance: 4, gen: quoApproche },
+      { id: "quo-nature", seance: 5, gen: quoNature },
+      { id: "quo-sens", seance: 6, gen: quoSens },
+      { id: "quo-etapes", seance: 7, gen: quoEtapes }
+    ]
+  });
+
+  /* =====================  6e · Chapitre 7 — Proportionnalité  ===================== */
+
+  /* Séance 1 — Proportionnel… ou pas ? */
+  function proSituation(R) {
+    var oui = parmi(R, [
+      ["Le prix payé et le nombre de croissants, à 1,10 € pièce", "on multiplie toujours le nombre de croissants par 1,10"],
+      ["Le périmètre d'un carré et la longueur de son côté", "on multiplie toujours le côté par 4"],
+      ["Le nombre de roues et le nombre de vélos", "on multiplie toujours le nombre de vélos par 2"],
+      ["La distance parcourue et la durée, à 5 km par heure tout le long", "on multiplie toujours la durée en heures par 5"]
+    ]);
+    var non = A.melanger(R, ["L'âge et la taille d'un enfant", "La température et l'heure de la journée", "Le nombre de buts et la durée d'un match", "La pointure et l'âge d'une personne", "Le nombre de pages et le prix d'un livre"]);
+    return qcm(R, { q: "Dans quel cas les deux grandeurs sont-elles proportionnelles ?", bonne: oui[0], erreurs: non.slice(0, 3), expl: "Ici, " + oui[1] + ". Dans les autres cas, on ne multiplie pas toujours par le même nombre." });
+  }
+  /* Séance 2 — Le nombre magique */
+  function proCoef(R) {
+    var k = parmi(R, [2, 3, 4, 5, 6, 1.5, 2.5, 0.5]), a = entier(R, 2, 6) * 2, xs = [a, a + 2, a + 6];
+    return qcm(R, {
+      q: table("Masse (kg)", xs, "Prix (€)", xs.map(function (x) { return x * k; })) + "<p>Ce tableau est proportionnel. Quel est le coefficient, du haut vers le bas ?</p>",
+      bonne: k, fmt: nb, pas: k < 2 ? 0.5 : 1, min: 0.1, erreurs: [Math.abs(a * k - a), k + 1, a * k],
+      expl: "On divise bas ÷ haut : " + nb(a * k) + " ÷ " + nb(a) + " = " + nb(k) + ". C'est pareil dans toutes les colonnes."
+    });
+  }
+  function proCoefSert(R) {
+    var k = parmi(R, [2, 3, 4, 5, 1.5, 2.5]), h = entier(R, 2, 10) * 2, b = h * k, bas = R() < 0.5;
+    return qcm(R, {
+      q: "Dans un tableau de proportionnalité, on multiplie par " + nb(k) + " pour passer du haut vers le bas. " + (bas ? "Quel nombre est en bas, sous " + nb(h) + " ?" : "Quel nombre est en haut, au-dessus de " + nb(b) + " ?"),
+      bonne: bas ? b : h, fmt: nb, pas: 1, erreurs: bas ? [h + k, h / k, b + k] : [b * k, b - k, b + k],
+      expl: bas ? "Du haut vers le bas, on multiplie : " + nb(h) + " × " + nb(k) + " = " + nb(b) + "." : "Du bas vers le haut, on divise : " + nb(b) + " ÷ " + nb(k) + " = " + nb(h) + "."
+    });
+  }
+  /* Séance 3 — Quand le coefficient ne marche pas (les flèches) */
+  function proFleches(R) {
+    var n = 6, v = parmi(R, [220, 250, 280, 320, 340]), m = parmi(R, [[2, "×"], [3, "×"], [2, "÷"]]), x = m[1] === "×" ? n * m[0] : n / m[0], y = m[1] === "×" ? v * m[0] : v / m[0];
+    return qcm(R, {
+      q: "Pour " + n + " personnes, il faut " + v + " g de farine. Combien en faut-il pour " + x + " personnes ?", bonne: y, fmt: gram, pas: 20, erreurs: [v + (x - n), m[1] === "×" ? v * (m[0] + 1) : v * 2, v],
+      expl: x + " = " + n + " " + m[1] + " " + m[0] + ", donc on fait pareil avec la farine : " + v + " " + m[1] + " " + m[0] + " = " + gram(y) + "."
+    });
+  }
+  function proAjout(R) {
+    var a = entier(R, 2, 5), b; do { b = entier(R, 2, 7); } while (b === a); var u = entier(R, 3, 9);
+    return qcm(R, {
+      q: a + " tickets coûtent " + euro(a * u) + " et " + b + " tickets coûtent " + euro(b * u) + ". Le prix est proportionnel au nombre de tickets. Combien coûtent " + (a + b) + " tickets ?",
+      bonne: (a + b) * u, fmt: euro, pas: u, erreurs: [a * u * b, Math.abs(b - a) * u, (a + b) * u + a],
+      expl: a + b + " = " + a + " + " + b + ", donc on additionne les prix : " + a * u + " + " + b * u + " = " + euro((a + b) * u) + "."
+    });
+  }
+  /* Séance 4 — Le retour à l'unité */
+  function proUnite(R) {
+    var u = parmi(R, [0.5, 1.2, 1.5, 2.5, 3, 4]), a, b; do { a = entier(R, 2, 6); b = entier(R, 3, 13); } while (b === a || b % a === 0 || a % b === 0);
+    return qcm(R, {
+      q: a + " kg de fruits coûtent " + euro(a * u) + ". Combien coûtent " + b + " kg de ces fruits ?", bonne: b * u, fmt: euro, pas: u, erreurs: [Math.abs(a * u + b - a), a * u * b, u],
+      expl: "Pour 1 kg : " + nb(a * u) + " ÷ " + a + " = " + euro(u) + ". Pour " + b + " kg : " + b + " × " + nb(u) + " = " + euro(b * u) + "."
+    });
+  }
+  /* Séance 5 — Plans et échelles */
+  function proEchelle(R) {
+    var E = parmi(R, [50, 100, 200, 500]), c = entier(R, 2, 12), v = c * E / 100;
+    if (R() < 0.6) return qcm(R, {
+      q: "Sur un plan à l'échelle 1/" + E + ", un mur mesure " + cm(c) + ". Quelle est sa longueur en vrai ?", bonne: v, fmt: met, pas: 1, min: 0.01, erreurs: [v * 10, v / 10, v * 100],
+      expl: "En vrai : " + c + " × " + E + " = " + cm(c * E) + ", soit " + met(v) + "."
+    });
+    return qcm(R, {
+      q: "En vrai, un mur mesure " + met(v) + ". Combien mesure-t-il sur un plan à l'échelle 1/" + E + " ?", bonne: c, fmt: cm, pas: 1, min: 0.01, erreurs: [c * 10, c / 10, v],
+      expl: met(v) + " = " + cm(c * E) + ". Du vrai vers le plan, on divise : " + nb(c * E) + " ÷ " + E + " = " + cm(c) + "."
+    });
+  }
+  /* Séance 6 — Le grand marché de Noël */
+  function proLots(R) {
+    var U = [1.2, 1.5, 1.8, 2, 2.2, 2.5], u = parmi(R, U), w = R() < 0.25 ? u : parmi(R, U), a = parmi(R, [3, 4, 5]), b = parmi(R, [6, 8, 10]);
+    var c = ["Le lot de " + a, "Le lot de " + b, "Les deux reviennent au même prix"], i = u < w ? 0 : u > w ? 1 : 2;
+    return qcm(R, {
+      q: "Au marché, un lot de " + a + " bougies coûte " + euro(a * u) + " et un lot de " + b + " bougies coûte " + euro(b * w) + ". Dans quel lot la bougie est-elle la moins chère ?",
+      n: 3, bonne: c[i], erreurs: c.filter(function (_, j) { return j !== i; }),
+      expl: "Prix d'une bougie : " + nb(a * u) + " ÷ " + a + " = " + euro(u) + " et " + nb(b * w) + " ÷ " + b + " = " + euro(w) + "."
+    });
+  }
+  A.inscrire("6e-ch7", {
+    types: [
+      { id: "pro-situation", seance: 1, gen: proSituation }, { id: "pro-tableau", seance: 1, gen: propTableau },
+      { id: "pro-coef", seance: 2, gen: proCoef }, { id: "pro-coef-sert", seance: 2, gen: proCoefSert },
+      { id: "pro-fleches", seance: 3, gen: proFleches }, { id: "pro-ajout", seance: 3, gen: proAjout },
+      { id: "pro-unite", seance: 4, gen: proUnite },
+      { id: "pro-echelle", seance: 5, gen: proEchelle },
+      { id: "pro-lots", seance: 6, gen: proLots }
+    ]
+  });
+
+  /* =====================  6e · Chapitre 8 — Vocabulaire des angles  ===================== */
+
+  function figAngle(R, L, ouv) {                     // L[1] est le sommet
+    var deb = entier(R, 0, 35) * 10, l = 78, cx = 130, cy = 100, bis = deb + ouv / 2;
+    var c = pol(130, 100, ouv < 150 ? 28 : 0, bis + 180), o; cx = c[0]; cy = c[1]; o = pol(cx, cy, 19, bis + 180);
+    var dec = 14, s = angle(cx, cy, deb, ouv, l, l), p = pol(cx, cy, l + dec, deb), q = pol(cx, cy, l + dec, deb + ouv);
+    return dessin(260, 200, s + (L ? mot(p, L[0]) + mot(o, L[1]) + mot(q, L[2]) : ""), L ? "Un angle dont le sommet et un point de chaque côté sont nommés" : "Un angle");
+  }
+  /* Séance 1 — C'est quoi, un angle ? */
+  function angSommet(R) {
+    var L = lettres(R, 3);
+    return qcm(R, { q: "Quel est le sommet de cet angle ?" + figAngle(R, L, entier(R, 4, 13) * 10 + 5), n: 3, bonne: "Le point " + L[1], erreurs: ["Le point " + L[0], "Le point " + L[2]], expl: "Le sommet est le point d'où partent les deux côtés de l'angle : c'est " + L[1] + "." });
+  }
+  function angOuverture(R) {
+    var a = entier(R, 4, 7) * 10 + 5, k = entier(R, 0, 2), b = k === 2 ? a : a + 35, c = ["L'angle 1", "L'angle 2", "Ils ont la même ouverture"];
+    var un = k === 0 ? b : a, deux = k === 0 ? a : b, longs = k === 0 ? [44, 92] : k === 1 ? [92, 44] : R() < 0.5 ? [44, 92] : [92, 44];
+    var s = angle(30, 120, 0, un, longs[0], longs[0]) + angle(170, 120, 0, deux, longs[1], longs[1]) + mot([60, 146], "1") + mot([200, 146], "2");
+    return qcm(R, {
+      q: "Quel angle est le plus ouvert ?" + dessin(280, 160, s, "Deux angles numérotés 1 et 2, avec des côtés de longueurs différentes"), n: 3, bonne: c[k], erreurs: c.filter(function (_, i) { return i !== k; }),
+      expl: "La taille d'un angle, c'est son ouverture. La longueur des côtés ne compte pas." + (k === 2 ? " Superposés, ces deux angles se recouvrent." : "")
+    });
+  }
+  /* Séance 2 — Nommer un angle */
+  function angNom(R) {
+    var L = lettres(R, 3), a = L[0], s = L[1], b = L[2];
+    if (R() < 0.6) return qcm(R, { q: "Comment s'appelle cet angle ?" + figAngle(R, L, entier(R, 4, 13) * 10 + 5), n: 3, bonne: "L'angle " + a + s + b, erreurs: ["L'angle " + s + a + b, "L'angle " + a + b + s], expl: "La lettre du milieu est toujours le sommet : ici " + s + "." });
+    return qcm(R, { q: "Quel est l'autre nom de l'angle " + a + s + b + " ?", bonne: "L'angle " + b + s + a, erreurs: ["L'angle " + s + a + b, "L'angle " + a + b + s, "L'angle " + s + b + a], expl: "On peut lire dans les deux sens, mais le sommet " + s + " reste au milieu." });
+  }
+  /* Séance 3 — Aigu, droit, obtus, plat */
+  var FAM = ["aigu", "droit", "obtus", "plat"];
+  function angFamille(R) {
+    var k = entier(R, 0, 3), ouv = [entier(R, 3, 7) * 10, 90, entier(R, 11, 15) * 10, 180][k];
+    return qcm(R, {
+      q: "Quel est cet angle ?" + figAngle(R, null, ouv), bonne: "Un angle " + FAM[k], erreurs: FAM.filter(function (_, i) { return i !== k; }).map(function (x) { return "Un angle " + x; }),
+      expl: ["Il est moins ouvert qu'un angle droit : il est aigu.", "Le petit carré indique un angle droit.", "Il est plus ouvert qu'un angle droit, mais moins qu'un angle plat : il est obtus.", "Ses deux côtés forment une droite : il est plat."][k]
+    });
+  }
+  /* Séance 4 — Les détectives des angles */
+  function angDetective(R) {
+    var x = parmi(R, [
+      ["On colle un angle droit et un angle aigu. L'angle obtenu est :", 2, "Il est plus ouvert qu'un angle droit, mais moins que deux angles droits."],
+      ["On colle deux angles droits. L'angle obtenu est :", 3, "Un angle plat vaut deux angles droits."],
+      ["On coupe un angle plat en deux. Un morceau est aigu. L'autre est :", 2, "Un angle plat vaut deux angles droits : si un morceau est plus petit qu'un angle droit, l'autre est plus grand."],
+      ["On coupe un angle plat en deux. Un morceau est droit. L'autre est :", 1, "Un angle plat vaut deux angles droits : il reste un angle droit."],
+      ["On coupe un angle plat en deux. Un morceau est obtus. L'autre est :", 0, "Un angle plat vaut deux angles droits : si un morceau est plus grand qu'un angle droit, l'autre est plus petit."],
+      ["On coupe un angle droit en deux. Chaque morceau est :", 0, "Un angle qui tient à l'intérieur d'un angle droit est aigu."]
+    ]);
+    return qcm(R, { q: x[0], bonne: FAM[x[1]], erreurs: FAM.filter(function (_, i) { return i !== x[1]; }), expl: x[2] });
+  }
+  /* Séance 5 — La fabrique de flocons */
+  function angPartage(R) {
+    var n = entier(R, 2, 6), k = n === 2 ? 1 : 0;
+    return qcm(R, { q: "On partage un angle plat en " + n + " angles égaux. Chacun de ces angles est :", bonne: FAM[k], erreurs: FAM.filter(function (_, i) { return i !== k; }), expl: n === 2 ? "Un angle plat vaut deux angles droits." : "Partagé en 2, l'angle plat donne deux angles droits. Partagé en " + n + ", il donne des angles plus petits : ils sont aigus." });
+  }
+  function angDecider(R) {
+    return qcm(R, { q: parmi(R, ["Sur une figure, un angle a l'air droit, mais il n'est pas codé.", "Un angle penché a l'air droit."]) + " Comment en être sûr ?", bonne: "Je pose le coin de mon équerre dessus", erreurs: ["Je regarde bien la figure", "Je mesure la longueur des côtés", "Je tourne la feuille"], expl: "Un angle peut avoir l'air droit sans l'être : seule l'équerre permet de décider." });
+  }
+  A.inscrire("6e-ch8", {
+    types: [
+      { id: "ang-sommet", seance: 1, gen: angSommet }, { id: "ang-ouverture", seance: 1, gen: angOuverture },
+      { id: "ang-nom", seance: 2, gen: angNom },
+      { id: "ang-famille", seance: 3, gen: angFamille },
+      { id: "ang-detective", seance: 4, gen: angDetective },
+      { id: "ang-partage", seance: 5, gen: angPartage }, { id: "ang-decider", seance: 5, gen: angDecider }
+    ]
+  });
+
+  /* =====================  4e · Chapitre 4 — Le théorème de Pythagore  ===================== */
+
+  var TRIPLETS = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25]];
+  function rectEn(L) { return "Le triangle " + L.slice().sort().join("") + " est rectangle en " + L[0] + ". "; }
+
+  /* Séance 1 — Découvrir le théorème de Pythagore */
+  function pyHypo(R) {
+    var L = lettres(R, 3);
+    return qcm(R, { q: rectEn(L) + "Quelle est son hypoténuse ?", n: 3, bonne: "[" + L[1] + L[2] + "]", erreurs: ["[" + L[0] + L[1] + "]", "[" + L[0] + L[2] + "]"], expl: "L'hypoténuse est le côté opposé à l'angle droit, celui qui ne passe pas par " + L[0] + " : c'est [" + L[1] + L[2] + "]." });
+  }
+  function pyAires(R) {
+    var a = entier(R, 4, 30), b = a + entier(R, 3, 25);
+    return qcm(R, {
+      q: "Dans un triangle rectangle, les carrés construits sur les côtés de l'angle droit ont pour aires " + a + " cm² et " + b + " cm². Quelle est l'aire du carré construit sur l'hypoténuse ?",
+      bonne: a + b, fmt: function (x) { return nb(x) + " cm²"; }, pas: 5, erreurs: [b - a, 2 * (a + b), a * b], expl: "D'après le théorème de Pythagore, on additionne les aires : " + a + " + " + b + " = " + (a + b) + " cm²."
+    });
+  }
+  /* Séance 2 — Racine carrée */
+  function pyRacine(R) {
+    var n = entier(R, 3, 13);
+    return qcm(R, { q: "Combien vaut √" + n * n + " ?", bonne: n, fmt: nb, pas: 1, erreurs: [n * n / 2, n * n * 2, n + 1], expl: "√" + n * n + " = " + n + " car " + n + "² = " + n * n + ". Prendre la racine carrée, ce n'est pas diviser par 2." });
+  }
+  function pyEncadre(R) {
+    var k = entier(R, 2, 11), n = entier(R, k * k + 1, (k + 1) * (k + 1) - 1), f = function (x) { return "Entre " + x + " et " + (x + 1); };
+    return qcm(R, { q: "Entre quels nombres entiers se trouve √" + n + " ?", bonne: f(k), erreurs: [f(k - 1), f(k + 1), f(Math.max(k + 2, Math.floor(n / 2)))], expl: k + "² = " + k * k + " et " + (k + 1) + "² = " + (k + 1) * (k + 1) + ". Comme " + k * k + " < " + n + " < " + (k + 1) * (k + 1) + ", √" + n + " est entre " + k + " et " + (k + 1) + "." });
+  }
+  /* Séance 3 — Écrire l'égalité de Pythagore */
+  function pyEgalite(R) {
+    var L = lettres(R, 3), h = L[1] + L[2], a = L[0] + L[1], b = L[0] + L[2];
+    return qcm(R, { q: rectEn(L) + "Quelle égalité est vraie ?", bonne: h + "² = " + a + "² + " + b + "²", erreurs: [a + "² = " + h + "² + " + b + "²", b + "² = " + h + "² + " + a + "²", h + " = " + a + " + " + b], expl: "L'hypoténuse est [" + h + "] (en face de " + L[0] + "). Elle est seule d'un côté du signe =, et chaque longueur est au carré." });
+  }
+  /* Séance 4 — Rédiger le calcul de l'hypoténuse */
+  function pyCalcHypo(R) {
+    var t = parmi(R, TRIPLETS), a = t[0], b = t[1], c = t[2];
+    return qcm(R, { q: "Dans un triangle rectangle, les côtés de l'angle droit mesurent " + cm(a) + " et " + cm(b) + ". Combien mesure l'hypoténuse ?", bonne: c, fmt: cm, pas: 1, erreurs: [a + b, c * c, c + 2], expl: a + "² + " + b + "² = " + a * a + " + " + b * b + " = " + c * c + ", et √" + c * c + " = " + c + ". L'hypoténuse mesure " + cm(c) + "." });
+  }
+  function pyExacte(R) {
+    var a, b, s; do { a = entier(R, 2, 7); b = entier(R, a + 1, 9); s = a * a + b * b; } while (Math.sqrt(s) % 1 === 0);
+    return qcm(R, { q: "Dans un triangle rectangle, les côtés de l'angle droit mesurent " + cm(a) + " et " + cm(b) + ". Quelle est la valeur exacte de l'hypoténuse ?", bonne: "√" + s + " cm", erreurs: ["√" + (a + b) + " cm", "√" + (b * b - a * a) + " cm", s + " cm", (a + b) + " cm"], expl: a + "² + " + b + "² = " + a * a + " + " + b * b + " = " + s + ", donc l'hypoténuse mesure √" + s + " cm (environ " + nb(Math.round(Math.sqrt(s) * 10) / 10) + " cm)." });
+  }
+  /* Séance 5 — Calculer un côté de l'angle droit */
+  function pyCote(R) {
+    var t = parmi(R, TRIPLETS), i = entier(R, 0, 1), a = t[i], b = t[1 - i], c = t[2];
+    return qcm(R, { q: "Dans un triangle rectangle, l'hypoténuse mesure " + cm(c) + " et un autre côté mesure " + cm(a) + ". Combien mesure le troisième côté ?", bonne: b, fmt: cm, pas: 1, erreurs: [c - a, c + a, b * b], expl: "On cherche un côté de l'angle droit : on soustrait. " + c + "² − " + a + "² = " + c * c + " − " + a * a + " = " + b * b + ", et √" + b * b + " = " + b + ". Il mesure " + cm(b) + "." });
+  }
+  /* Séance 6 — Problèmes */
+  function pyProbleme(R) {
+    if (R() < 0.5) {
+      var e = parmi(R, [[1.5, 2, 2.5], [3, 4, 5], [2.5, 6, 6.5], [0.7, 2.4, 2.5]]);
+      return qcm(R, { q: "Une échelle de " + met(e[2]) + " est appuyée contre un mur vertical. Son pied est à " + met(e[0]) + " du mur, sur un sol horizontal. À quelle hauteur touche-t-elle le mur ?", bonne: e[1], fmt: met, pas: 0.5, erreurs: [e[2] - e[0], e[2] + e[0], e[2]], expl: "L'échelle est l'hypoténuse : on soustrait. " + nb(e[2]) + "² − " + nb(e[0]) + "² = " + nb(e[2] * e[2]) + " − " + nb(e[0] * e[0]) + " = " + nb(e[1] * e[1]) + ", et √" + nb(e[1] * e[1]) + " = " + nb(e[1]) + ". Hauteur : " + met(e[1]) + "." });
+    }
+    var t = parmi(R, TRIPLETS), km = function (x) { return nb(x) + " km"; };
+    return qcm(R, { q: "Un bateau part du port. Il avance de " + km(t[0]) + " vers le nord, puis de " + km(t[1]) + " vers l'est. À quelle distance du port est-il, en ligne droite ?", bonne: t[2], fmt: km, pas: 1, erreurs: [t[0] + t[1], t[1] - t[0], t[2] + 2], expl: "Nord et est forment un angle droit : la ligne droite est l'hypoténuse. " + t[0] + "² + " + t[1] + "² = " + t[2] * t[2] + ", et √" + t[2] * t[2] + " = " + t[2] + ". Distance : " + km(t[2]) + "." });
+  }
+  A.inscrire("4e-ch4", {
+    types: [
+      { id: "py-hypo", seance: 1, gen: pyHypo }, { id: "py-aires", seance: 1, gen: pyAires },
+      { id: "py-racine", seance: 2, gen: pyRacine }, { id: "py-encadre", seance: 2, gen: pyEncadre },
+      { id: "py-egalite", seance: 3, gen: pyEgalite },
+      { id: "py-calc-hypo", seance: 4, gen: pyCalcHypo }, { id: "py-exacte", seance: 4, gen: pyExacte },
+      { id: "py-cote", seance: 5, gen: pyCote },
+      { id: "py-probleme", seance: 6, gen: pyProbleme }
+    ]
+  });
+
+  /* =====================  4e · Chapitre 5 — Relatifs : multiplication et division  ===================== */
+
+  function relatif(R, a, b) { return entier(R, a, b) * (R() < 0.5 ? -1 : 1); }
+  function calc(R, q, v, err, expl, pas) { return qcm(R, { q: "Calcule : " + q, bonne: v, fmt: nb, min: REL, pas: pas || 1, erreurs: err, expl: expl }); }
+
+  /* Séance 1 — Ajouter et soustraire */
+  function reSomme(R) {
+    var a = relatif(R, 2, 12), b = relatif(R, 2, 12), moins = R() < 0.6; if (a > 0 && b > 0) a = -a;
+    var v = moins ? a - b : a + b, A1 = Math.abs(a), B1 = Math.abs(b);
+    return calc(R, nb(a) + (moins ? " − " : " + ") + par(b), v, [-v, moins ? a + b : a - b, A1 + B1, A1 - B1],
+      moins ? "Soustraire, c'est ajouter l'opposé : " + nb(a) + " + " + par(-b) + " = " + nb(v) + "." : nb(a) + " + " + par(b) + " = " + nb(v) + " : on part de " + nb(a) + " et on avance de " + B1 + " vers la " + (b < 0 ? "gauche" : "droite") + ".");
+  }
+  /* Séance 2 — Un seul facteur négatif */
+  function reUnNeg(R) {
+    var a = entier(R, 2, 9), b = entier(R, 2, 9) + (R() < 0.3 ? 0.5 : 0), v = -a * b, q = R() < 0.5 ? a + " × " + par(-b) : par(-b) + " × " + a;
+    return calc(R, q, v, [-v, a - b, -a - b], "Un seul facteur est négatif : le produit est négatif. " + a + " × " + nb(b) + " = " + nb(a * b) + ", donc le résultat est " + nb(v) + ".");
+  }
+  /* Séance 3 — Deux facteurs négatifs */
+  function reDeuxNeg(R) {
+    var a = entier(R, 2, 9), b = entier(R, 2, 9) + (R() < 0.3 ? 0.5 : 0), v = a * b;
+    return calc(R, par(-a) + " × " + par(-b), v, [-v, -a - b, a + b], "Deux facteurs négatifs : le produit est positif. " + a + " × " + nb(b) + " = " + nb(v) + ".");
+  }
+  /* Séance 4 — Plusieurs facteurs */
+  function reSigne(R) {
+    var n = entier(R, 4, 9), k = entier(R, 1, n - 1), c = ["Positif", "Négatif", "Nul", "On ne peut pas savoir"], i = k % 2;
+    return qcm(R, { q: "Un produit a " + n + " facteurs, tous différents de 0. " + (k > 1 ? k + " d'entre eux sont négatifs." : "Un seul est négatif.") + " Quel est le signe du produit ?", bonne: c[i], erreurs: c.filter(function (_, j) { return j !== i; }), expl: "On compte les facteurs négatifs : " + k + ", c'est " + (i ? "impair, donc le produit est négatif." : "pair, donc le produit est positif.") });
+  }
+  function reProduit3(R) {
+    var f = [relatif(R, 2, 5), relatif(R, 2, 5), relatif(R, 2, 5)]; if (f[0] > 0 && f[1] > 0 && f[2] > 0) f[1] = -f[1];
+    var v = f[0] * f[1] * f[2], k = f.filter(function (x) { return x < 0; }).length;
+    return calc(R, f.map(par).join(" × "), v, [-v, f[0] + f[1] + f[2], f[0] * f[1] + f[2]], k + " facteur" + (k > 1 ? "s négatifs" : " négatif") + " : le produit est " + (v > 0 ? "positif" : "négatif") + ". " + f.map(Math.abs).join(" × ") + " = " + Math.abs(v) + ", donc le résultat est " + nb(v) + ".", 2);
+  }
+  /* Séance 5 — Quotients */
+  function reQuotient(R) {
+    var b = relatif(R, 2, 9), k = relatif(R, 2, 9), a; if (b > 0 && k > 0) k = -k; a = b * k;
+    return calc(R, nb(a) + " ÷ " + par(b), k, [-k, a - b, a + b], "Règle des signes : " + (k > 0 ? "mêmes signes, le quotient est positif" : "signes contraires, le quotient est négatif") + ". Vérification : " + par(k) + " × " + par(b) + " = " + nb(a) + ".");
+  }
+  /* Séance 6 — Priorités opératoires */
+  function rePriorite(R) {
+    var a = entier(R, 2, 12), b = entier(R, 2, 6), c = entier(R, 2, 6), v = a + b * c;
+    if (R() < 0.6) return calc(R, a + " − " + b + " × " + par(-c), v, [a - b * c, (a - b) * -c, -v], "D'abord la multiplication : " + b + " × " + par(-c) + " = −" + b * c + ". Puis " + a + " − (−" + b * c + ") = " + a + " + " + b * c + " = " + v + ".");
+    var w = -a - b * c;
+    return calc(R, "−" + a + " + " + b + " × " + par(-c), w, [(-a + b) * -c, -a + b * c, -w], "D'abord la multiplication : " + b + " × " + par(-c) + " = −" + b * c + ". Puis −" + a + " + (−" + b * c + ") = " + nb(w) + ".");
+  }
+  function reCarre(R) {
+    var n = entier(R, 2, 10), p = R() < 0.5, v = p ? n * n : -n * n;
+    return calc(R, p ? "(−" + n + ")²" : "−" + n + "²", v, [-v, p ? -2 * n : 2 * n, p ? 2 * n : -2 * n], p ? "(−" + n + ")² = (−" + n + ") × (−" + n + ") = " + v + "." : "Sans parenthèses, le carré ne porte que sur " + n + " : −" + n + "² = −(" + n + " × " + n + ") = " + nb(v) + ".");
+  }
+  /* Séance 7 — Remplacer la lettre */
+  function reLettre(R) {
+    var x = -entier(R, 2, 9), a = entier(R, 2, 6), b = entier(R, 1, 12), t = entier(R, 0, 2), v = [a * x + b, x * x + b, b - x][t];
+    var e = [a + "x + " + b, "x² + " + b, b + " − x"][t], err = [[-a * x + b, a + x + b, a * (x + b)], [-x * x + b, 2 * x + b, -2 * x + b], [b + x, -b - x, -b + x]][t];
+    return qcm(R, { q: "Pour x = " + nb(x) + ", combien vaut " + e + " ?", bonne: v, fmt: nb, min: REL, pas: 1, erreurs: err, expl: [a + " × " + par(x) + " + " + b + " = " + nb(a * x) + " + " + b, par(x) + "² + " + b + " = " + x * x + " + " + b, b + " − " + par(x) + " = " + b + " + " + -x][t] + " = " + nb(v) + "." });
+  }
+  A.inscrire("4e-ch5", {
+    types: [
+      { id: "re-somme", seance: 1, gen: reSomme }, { id: "re-un-neg", seance: 2, gen: reUnNeg }, { id: "re-deux-neg", seance: 3, gen: reDeuxNeg },
+      { id: "re-signe", seance: 4, gen: reSigne }, { id: "re-produit3", seance: 4, gen: reProduit3 }, { id: "re-quotient", seance: 5, gen: reQuotient },
+      { id: "re-priorite", seance: 6, gen: rePriorite }, { id: "re-carre", seance: 6, gen: reCarre }, { id: "re-lettre", seance: 7, gen: reLettre }
+    ]
+  });
+
+  /* =====================  4e · Chapitre 6 — Reconnaître un triangle rectangle  ===================== */
+
+  /* Séance 1 — Rectangle ou pas ? */
+  function rrComparer(R) {
+    var t = parmi(R, TRIPLETS), a = t[0], b = t[1], c = t[2] + entier(R, 0, 1), o = A.melanger(R, [a, b, c]);
+    return qcm(R, { q: "Un triangle a des côtés de " + cm(o[0]) + ", " + cm(o[1]) + " et " + cm(o[2]) + ". Quels calculs faut-il comparer pour savoir s'il est rectangle ?", bonne: c + "² et " + a + "² + " + b + "²", erreurs: [a + "² et " + b + "² + " + c + "²", b + "² et " + a + "² + " + c + "²", c + " et " + a + " + " + b], expl: "On compare le carré du plus grand côté (" + c + "²) à la somme des carrés des deux autres (" + a + "² + " + b + "²)." });
+  }
+  function rrDecider(R) {
+    var t = parmi(R, TRIPLETS), oui = R() < 0.5, a = t[0], b = t[1], c = t[2] + (oui ? 0 : 1), L = lettres(R, 3), N = "Non, il n'est pas rectangle";
+    var f = function (x) { return "Oui, il est rectangle en " + x; }, s = a * a + b * b;
+    return qcm(R, {
+      q: "Dans un triangle, " + L[0] + L[1] + " = " + cm(a) + ", " + L[0] + L[2] + " = " + cm(b) + " et " + L[1] + L[2] + " = " + cm(c) + ". Ce triangle est-il rectangle ?", bonne: oui ? f(L[0]) : N, erreurs: oui ? [f(L[1]), f(L[2]), N] : [f(L[0]), f(L[1]), f(L[2])],
+      expl: c + "² = " + c * c + " et " + a + "² + " + b + "² = " + s + ". " + (oui ? "C'est égal : il est rectangle, et l'angle droit est en face du plus grand côté, donc en " + L[0] + "." : "Ce n'est pas égal : il n'est pas rectangle.")
+    });
+  }
+  /* Séance 2 — Prouver qu'il est rectangle */
+  function rrOu(R) {
+    var L = lettres(R, 3), f = function (x) { return "En " + x; };
+    return qcm(R, { q: "Dans un triangle, on a trouvé " + L[1] + L[2] + "² = " + L[0] + L[1] + "² + " + L[0] + L[2] + "². En quel point est-il rectangle ?", bonne: f(L[0]), erreurs: [f(L[1]), f(L[2]), "On ne peut pas savoir"], expl: "D'après la réciproque du théorème de Pythagore, il est rectangle. L'angle droit est en face du plus grand côté [" + L[1] + L[2] + "], donc en " + L[0] + "." });
+  }
+  var PHRASES = [
+    ["un nombre", "est un multiple de 10", "est pair", "n'est pas un multiple de 10", "n'est pas pair"],
+    ["un quadrilatère", "est un carré", "est un rectangle", "n'est pas un carré", "n'est pas un rectangle"],
+    ["un animal", "est un chat", "a quatre pattes", "n'est pas un chat", "n'a pas quatre pattes"],
+    ["une personne", "habite à Metz", "habite en France", "n'habite pas à Metz", "n'habite pas en France"]
+  ];
+  function si(p, i, j) { return "Si " + p[0] + " " + p[i] + ", alors " + (p[0] === "une personne" ? "elle " : "il ") + p[j] + "."; }
+  function rrReciproque(R) {
+    var p = parmi(R, PHRASES);
+    return qcm(R, { q: "Quelle est la réciproque de cette phrase ?<p>« " + si(p, 1, 2) + " »</p>", bonne: si(p, 2, 1), erreurs: [si(p, 4, 3), si(p, 3, 4), si(p, 2, 3)], expl: "La réciproque échange le « si » et le « alors », sans ajouter de « non ». Elle n'est pas toujours vraie." });
+  }
+  /* Séance 3 — L'œil ment */
+  function rrContraposee(R) {
+    var p = parmi(R, PHRASES);
+    return qcm(R, { q: "Quelle est la contraposée de cette phrase ?<p>« " + si(p, 1, 2) + " »</p>", bonne: si(p, 4, 3), erreurs: [si(p, 2, 1), si(p, 3, 4), si(p, 2, 3)], expl: "La contraposée échange le « si » et le « alors » et met un « non » partout. Elle est vraie quand la phrase de départ est vraie." });
+  }
+  /* Séance 4 — Quel outil ? */
+  function rrOutil(R) {
+    var t = parmi(R, TRIPLETS), k = entier(R, 0, 2), L = lettres(R, 3), T = L.slice().sort().join("");
+    var o = ["Le théorème de Pythagore", "La réciproque du théorème de Pythagore", "La contraposée du théorème de Pythagore"];
+    var q = k === 0 ? "Le triangle " + T + " est rectangle en " + L[0] + ", avec " + L[0] + L[1] + " = " + cm(t[0]) + " et " + L[0] + L[2] + " = " + cm(t[1]) + ". On veut calculer " + L[1] + L[2] + "."
+      : "Le triangle " + T + " a des côtés de " + cm(t[0]) + ", " + cm(t[1]) + " et " + cm(t[2] + (k === 2 ? 1 : 0)) + ". On veut savoir s'il est rectangle.";
+    return qcm(R, { q: q + " Quel outil permet de conclure ?", n: 3, bonne: o[k], erreurs: o.filter(function (_, i) { return i !== k; }), expl: ["L'angle droit est annoncé et on cherche une longueur : c'est le théorème de Pythagore.", "On connaît les trois longueurs et " + t[2] + "² = " + t[0] + "² + " + t[1] + "² : l'égalité est vraie, donc c'est la réciproque.", "On connaît les trois longueurs et " + (t[2] + 1) + "² ≠ " + t[0] + "² + " + t[1] + "² : l'égalité est fausse, donc c'est la contraposée."][k] });
+  }
+  /* Séance 5 — Au chantier ! */
+  function rrChantier(R) {
+    var t = parmi(R, TRIPLETS), a = t[0] * 10, b = t[1] * 10, oui = R() < 0.5, d = t[2] * 10 + (oui ? 0 : parmi(R, [-1, 1, 2])), s = a + "² + " + b + "²";
+    var O = "Oui, car " + s + " = " + d + "²", N = "Non, car " + s + " ≠ " + d + "²";
+    return qcm(R, { q: "Un menuisier fabrique un cadre. Deux côtés qui se touchent mesurent " + cm(a) + " et " + cm(b) + ", et la diagonale qui relie leurs extrémités mesure " + cm(d) + ". Le coin est-il droit ?", bonne: oui ? O : N, erreurs: [oui ? N : O, "Non, car " + a + " + " + b + " ≠ " + d, "Oui, car la diagonale est le plus grand côté"], expl: s + " = " + nb(a * a + b * b) + " et " + d + "² = " + nb(d * d) + ". " + (oui ? "C'est égal : le coin est droit (réciproque)." : "Ce n'est pas égal : le coin n'est pas droit, même si c'est presque pareil.") });
+  }
+  A.inscrire("4e-ch6", {
+    types: [
+      { id: "rr-comparer", seance: 1, gen: rrComparer }, { id: "rr-decider", seance: 1, gen: rrDecider },
+      { id: "rr-ou", seance: 2, gen: rrOu }, { id: "rr-reciproque", seance: 2, gen: rrReciproque },
+      { id: "rr-contraposee", seance: 3, gen: rrContraposee },
+      { id: "rr-outil", seance: 4, gen: rrOutil },
+      { id: "rr-chantier", seance: 5, gen: rrChantier }
+    ]
+  });
 })(typeof window !== "undefined" ? window.ASC : global.ASC);

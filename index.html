@@ -21,6 +21,7 @@
   color-scheme:light;
   --fond:#F6F8FD; --carte:#FFFFFF; --encre:#1B2333; --encre-2:#596379; --trait:#E0E5F0; --blanc:#FFFFFF;
   --vert:#0F9562; --vert-clair:#DDF6EA; --orange:#E8700F; --orange-clair:#FFEBD9; --violet:#6E4FE0; --violet-clair:#ECE6FF; --bleu:#1F7AE0; --bleu-clair:#DCEBFF;
+  --orange-texte:#A34700; --vert-texte:#0B7049; /* mêmes teintes, assez foncées pour du texte */
   --soleil:#FFC93C; --soleil-clair:#FFF4D1;
   --ciel-haut:#A9DCFF; --ciel-bas:#EEF8FF; --colline:#B9E3C9; --colline-2:#8FD0AA; --nuage:#FFFFFF;
   --f-titre:'Bricolage Grotesque','Arial Rounded MT Bold','Segoe UI',sans-serif;
@@ -40,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a,button{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:10px}
 .vue{display:flex;flex-direction:column;gap:20px}
-.c-vert{--c:var(--vert);--cc:var(--vert-clair)} .c-orange{--c:var(--orange);--cc:var(--orange-clair)} .c-violet{--c:var(--violet);--cc:var(--violet-clair)} .c-bleu{--c:var(--bleu);--cc:var(--bleu-clair)}
+.c-vert{--ct:#0B7049;--c:var(--vert);--cc:var(--vert-clair)} .c-orange{--ct:#A34700;--c:var(--orange);--cc:var(--orange-clair)} .c-violet{--ct:#5638C4;--c:var(--violet);--cc:var(--violet-clair)} .c-bleu{--ct:#1A5FB4;--c:var(--bleu);--cc:var(--bleu-clair)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-titre);font-weight:800;font-size:1.05rem;padding:13px 20px;border-radius:14px;background:var(--c,var(--vert));color:var(--blanc);text-decoration:none;box-shadow:0 4px 0 color-mix(in srgb,var(--c,var(--vert)) 65%,#000);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,var(--vert)) 65%,#000)}
@@ -82,7 +83,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .niv:hover{border-color:var(--c)}
 .niv:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cc)}
 .niv svg{width:64px;height:64px}
-.niv .gros{font-family:var(--f-titre);font-weight:800;font-size:2rem;line-height:1;color:var(--c)}
+.niv .gros{font-family:var(--f-titre);font-weight:800;font-size:2rem;line-height:1;color:var(--ct,var(--c))}
 .niv .info{font-size:.8rem;line-height:1.3;color:var(--encre-2)}
 .frac{fill:var(--c);stroke:none}
 .frac-trait{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linejoin:round}
@@ -104,10 +105,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .fig .ap{animation:pop .5s cubic-bezier(.3,1.5,.5,1) backwards;transform-box:fill-box;transform-origin:center}
 .fig .fond{animation:fondre .6s ease-out backwards}
 .eni .actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn.violet{--c:var(--violet)}
+.btn.violet{--ct:#fff;--c:var(--violet)}
 .eni .indice,.eni .sol{padding:12px 14px;border-radius:14px;background:var(--carte);border:2px solid var(--trait)}
 .eni .indice{border-color:var(--violet);background:var(--violet-clair)}
-.eni .sol .rep{padding:0;background:none;font-size:1.08rem;color:var(--vert);margin-bottom:8px}
+.eni .sol .rep{padding:0;background:none;font-size:1.08rem;color:var(--vert-texte);margin-bottom:8px}
 .eni .sol .expl{line-height:1.55}
 .suite-enigmes{display:flex;gap:10px;flex-wrap:wrap}
 .suite-enigmes .btn{flex:1 1 200px}
@@ -124,9 +125,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .ceint-mini{display:flex;gap:4px;margin-top:8px}
 .ceint-mini i{width:26px;height:9px;border-radius:3px;border:1.5px solid var(--encre);opacity:.28}
 .ceint-mini i.oui{opacity:1}
-.chap.exos-niv .fl{margin-left:auto;color:var(--c);font-size:1.6rem;font-weight:800}
+.chap.exos-niv .fl{margin-left:auto;color:var(--ct,var(--c));font-size:1.6rem;font-weight:800}
 /* code de sauvegarde de la montgolfière */
-.sauv{--c:var(--violet);display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--carte);border:2px solid var(--trait)}
+.sauv{--ct:#5638C4;--c:var(--violet);display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--carte);border:2px solid var(--trait)}
 .sauv .code{font-family:var(--f-texte);font-weight:700;font-size:clamp(1.05rem,5.2vw,1.5rem);letter-spacing:.12em;overflow-wrap:anywhere;padding:12px 14px;border-radius:12px;background:var(--fond);border:2px dashed var(--encre-2);text-align:center;user-select:all}
 .sauv .rang{display:flex;gap:8px;flex-wrap:wrap}
 .sauv input{flex:1 1 160px;min-width:0;font:inherit;font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:11px 12px;border:2px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--encre)}
@@ -208,8 +209,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 /* bandeau de niveau / chapitre */
 .bandeau{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;background:var(--cc);display:flex;flex-direction:column;gap:6px;min-height:110px}
 .bandeau > *{position:relative;max-width:72%}
-.bandeau .gros{font-family:var(--f-titre);font-weight:800;font-size:3rem;line-height:.95;color:var(--c)}
-.bandeau .eti{color:var(--c)}
+.bandeau .gros{font-family:var(--f-titre);font-weight:800;font-size:3rem;line-height:.95;color:var(--ct,var(--c))}
+.bandeau .eti{color:var(--ct,var(--c))}
 .bandeau .deco{position:absolute;right:-14px;bottom:-14px;width:130px;height:130px;opacity:.35;max-width:none}
 
 .sec-auto{display:flex;flex-direction:column;gap:12px}
@@ -221,11 +222,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .seance-auto .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .seance-auto .t{font-family:var(--f-titre);font-weight:800;font-size:1.05rem;line-height:1.15}
 .seance-auto .s{font-size:.85rem;color:var(--encre-2)}
-.seance-auto .fl{color:var(--c);flex:none;display:grid}
+.seance-auto .fl{color:var(--ct,var(--c));flex:none;display:grid}
 .seance-auto .fl svg{width:20px;height:20px}
 .seance-auto .num{display:grid;place-items:center;flex:none}
 .seance-auto .num svg{width:24px;height:24px}
-.seance-auto .gain{font-size:.75rem;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.seance-auto .gain{font-size:.75rem;font-weight:800;color:var(--orange-texte);text-transform:uppercase;letter-spacing:.04em}
 .seance-auto.chrono{background:var(--soleil-clair);border-color:var(--soleil)}
 .chapitres{display:flex;flex-direction:column;gap:12px}
 .chap{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:var(--carte);border:2px solid var(--trait);transition:border-color .15s,transform .15s}
@@ -237,7 +238,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .chap.verrou button{padding:8px 14px;border:0;border-radius:10px;background:var(--c);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .chap.verrou .err{color:#c0392b;font-size:.9rem;min-height:1.1em}
 .chap .haut{display:flex;align-items:center;gap:12px}
-.num{width:42px;height:42px;flex:none;border-radius:12px;background:var(--cc);color:var(--c);display:grid;place-items:center;font-family:var(--f-titre);font-weight:800;font-size:1.25rem}
+.num{width:42px;height:42px;flex:none;border-radius:12px;background:var(--cc);color:var(--ct,var(--c));display:grid;place-items:center;font-family:var(--f-titre);font-weight:800;font-size:1.25rem}
 .vig{width:72px;height:72px;flex:none;border-radius:18px;background:var(--cc);display:grid;place-items:center;overflow:hidden}
 .vig svg{width:100%;height:100%;display:block;transition:transform .2s ease}
 .chap:hover .vig svg{transform:rotate(-4deg) scale(1.07)}
@@ -262,7 +263,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .seance .tete{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--cc);cursor:pointer;list-style:none}
 .seance .tete::-webkit-details-marker{display:none}
 .seance .tete > div{flex:1;min-width:0}
-.seance .tete .chev{flex:none;width:22px;height:22px;color:var(--c);transition:transform .2s}
+.seance .tete .chev{flex:none;width:22px;height:22px;color:var(--ct,var(--c));transition:transform .2s}
 .seance[open] .tete .chev,.blocjeux[open] .tete .chev{transform:rotate(180deg)}
 .blocjeux{border-radius:20px;background:var(--carte);border:1px solid var(--trait);overflow:hidden}
 .blocjeux .tete{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--soleil-clair);cursor:pointer;list-style:none}
@@ -278,15 +279,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .seance .tete:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.seance .tete .chev{transition:none}}
 .seance .tete .num{background:var(--c);color:var(--blanc)}
-.seance .tete .eti{color:var(--c)}
+.seance .tete .eti{color:var(--ct,var(--c))}
 .seance .corps{padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .etape{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
-.etape .rond{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fond);color:var(--c)}
+.etape .rond{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fond);color:var(--ct,var(--c))}
 .etape .rond svg{width:16px;height:16px}
 .etape .cont{min-width:0;display:flex;flex-direction:column;gap:8px}
 .etape .cont > .eti{color:var(--encre-2);padding-top:6px}
 .lien{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--encre);text-decoration:none;padding:11px 14px;border:2px solid var(--trait);border-radius:12px;background:var(--carte)}
-.lien:hover{border-color:var(--c);color:var(--c)}
+.lien:hover{border-color:var(--c);color:var(--ct,var(--c))}
 .lien svg{width:18px;height:18px;flex:none}
 .lien .fl{margin-left:auto;color:var(--encre-2);white-space:nowrap}
 .lien.jeu{background:var(--soleil-clair);border-color:var(--soleil)}
@@ -302,7 +303,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .carte-jeu .ico svg{width:18px;height:18px}
 .carte-jeu .t{font-family:var(--f-titre);font-weight:800;font-size:1rem;line-height:1.15}
 .carte-jeu .s{font-size:.82rem;color:var(--encre-2)}
-.carte-jeu .gain{font-size:.8rem;font-weight:700;color:var(--orange)}
+.carte-jeu .gain{font-size:.8rem;font-weight:700;color:var(--orange-texte)}
 @media (max-width:380px){.jeux{grid-template-columns:1fr}.niv svg{width:52px;height:52px}.niv .gros{font-size:1.7rem}}
 
 .lien-app{color:inherit;text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:3px}
@@ -338,7 +339,7 @@ svg .nacelle{fill:#A9733F}
 .fenetre{width:100%;max-width:440px;background:var(--carte);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .fenetre label{font-weight:700}
 .fenetre input{font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:12px;border:2px solid var(--trait);background:var(--fond);color:var(--encre);width:100%}
-.erreur{font-size:.9rem;font-weight:700;color:var(--orange)}
+.erreur{font-size:.9rem;font-weight:700;color:var(--orange-texte)}
 .actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--carte);color:var(--encre);border:2px solid var(--soleil);box-shadow:0 8px 24px color-mix(in srgb,#1B2333 15%,transparent);padding:12px 18px;border-radius:16px;font-weight:700;z-index:11;max-width:calc(100% - 32px)}
 .toast b{color:var(--orange)}
@@ -378,7 +379,7 @@ a.niv,a.chap,a.reprendre{text-decoration:none;color:inherit}
 .reprendre span{color:var(--encre-2);font-weight:700}
 .reprendre strong{font-family:var(--f-titre)}
 .savoir{margin-top:8px;font-weight:700}
-.savoir strong{font-family:var(--f-titre);color:var(--c);margin-right:4px}
+.savoir strong{font-family:var(--f-titre);color:var(--ct,var(--c));margin-right:4px}
 .deroule{font-size:.95rem;color:var(--encre-2)}
 .deroule summary{cursor:pointer;font-weight:700;padding:4px 0}
 .deroule ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
@@ -386,12 +387,13 @@ a.niv,a.chap,a.reprendre{text-decoration:none;color:inherit}
 
 /* onglets d'une classe */
 .onglets{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:18px;background:var(--cc)}
-.onglets a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:13px;text-decoration:none;color:var(--c);font-family:var(--f-titre);font-weight:800}
+.onglets a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:13px;text-decoration:none;color:var(--ct,var(--c));font-family:var(--f-titre);font-weight:800}
 .onglets a.on{background:var(--carte);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 30%,transparent)}
 .onglets svg{width:18px;height:18px;flex:none}
 /* onglet Évaluations */
 .onglets.trois{grid-template-columns:repeat(3,1fr)}
 .onglets.trois a{font-size:.86rem;gap:5px;padding:12px 2px}
+@media (max-width:460px){.onglets.trois a{flex-direction:column;gap:3px;padding:10px 2px}}
 .onglets:not(.trois){grid-template-columns:1fr 1fr}
 .onglets.quatre{grid-template-columns:repeat(4,1fr)}
 .onglets.quatre a{flex-direction:column;gap:3px;font-size:.78rem;padding:10px 2px}
@@ -399,7 +401,7 @@ a.niv,a.chap,a.reprendre{text-decoration:none;color:inherit}
 .onglets.cinq a{flex-direction:column;gap:3px;font-size:.7rem;padding:10px 1px}
 /* onglet Projet */
 .pj-tete{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:center;padding:16px;border-radius:20px;background:var(--carte);border:2px solid var(--c);box-shadow:0 4px 0 var(--cc)}
-.pj-tete h2{font-size:1.35rem;margin:2px 0 0}.pj-tete p{margin:6px 0 0}.pj-tete .eti{color:var(--c)}
+.pj-tete h2{font-size:1.35rem;margin:2px 0 0}.pj-tete p{margin:6px 0 0}.pj-tete .eti{color:var(--ct,var(--c))}
 .pj-vig svg{width:120px;height:120px;display:block}
 @media(max-width:420px){.pj-tete{grid-template-columns:1fr}.pj-vig{order:-1}.pj-vig svg{width:96px;height:96px}}
 .pj-boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.pj-boutons .btn{margin:0}
@@ -451,9 +453,9 @@ a.enq-photo:hover,a.enq-photo:focus-visible{transform:rotate(0) scale(1.04)!impo
 .eval h3{margin:0}
 .eval .versions{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .eval .version{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--cc)}
-.eval .v{font-family:var(--f-titre);font-weight:800;color:var(--c)}
+.eval .v{font-family:var(--f-titre);font-weight:800;color:var(--ct,var(--c))}
 .eval .boutons{display:flex;flex-wrap:wrap;gap:8px}
-.btn-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--c);color:var(--c);background:var(--carte)}
+.btn-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--c);color:var(--ct,var(--c));background:var(--carte)}
 .btn-pdf.sujet{background:var(--c);color:#fff}
 .lien .fl svg{width:18px;height:18px;display:block}
 .lien .num{width:34px;height:34px;border-radius:10px;font-size:1.05rem;flex:none}
@@ -482,11 +484,11 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 .enonce p{margin:12px 0 0}
 .tab{border-collapse:collapse;margin:2px 0;font-variant-numeric:tabular-nums;max-width:100%}
 .tab th,.tab td{border:2px solid var(--trait);padding:8px 12px;text-align:center;font-weight:700}
-.tab th{background:var(--cc);color:var(--c);text-align:left;font-family:var(--f-titre)}
+.tab th{background:var(--cc);color:var(--ct,var(--c));text-align:left;font-family:var(--f-titre)}
 .reps{display:flex;flex-direction:column;gap:10px}
 .rep{display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 16px;border-radius:16px;background:var(--carte);border:2px solid var(--trait);font-weight:700;font-size:1.05rem;line-height:1.3;transition:border-color .12s,transform .08s,background .12s}
 .rep:hover:not(:disabled){border-color:var(--c)} .rep:active:not(:disabled){transform:translateY(2px)}
-.rep .lettre{width:32px;height:32px;border-radius:50%;background:var(--cc);color:var(--c);display:grid;place-items:center;font-family:var(--f-titre);font-weight:800;flex:none}
+.rep .lettre{width:32px;height:32px;border-radius:50%;background:var(--cc);color:var(--ct,var(--c));display:grid;place-items:center;font-family:var(--f-titre);font-weight:800;flex:none}
 .rep.bonne{border-color:var(--vert);background:var(--vert-clair)} .rep.bonne .lettre{background:var(--vert);color:#fff}
 .rep.faux{border-color:var(--orange);background:var(--orange-clair)} .rep.faux .lettre{background:var(--orange);color:#fff}
 .rep:disabled{cursor:default}
@@ -500,7 +502,7 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 .res-test .score{font-size:1.15rem}
 .a-revoir{border-radius:18px;padding:14px 16px;background:var(--carte);border:2px solid var(--trait)}
 .a-revoir ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.a-revoir a{font-weight:700;color:var(--c)}
+.a-revoir a{font-weight:700;color:var(--ct,var(--c))}
 </style>
 <script src="assets/stats.js?v=20261116a"></script>
 </head>
@@ -510,8 +512,8 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="assets/catalogue.js?v=20261130a"></script>
 <script src="assets/illustrations.js?v=20261130a"></script>
-<script src="assets/ascension.js?v=20261018a"></script>
-<script src="assets/questions.js?v=20261016b"></script>
+<script src="assets/ascension.js?v=20261222a"></script>
+<script src="assets/questions.js?v=20261222a"></script>
 <script src="assets/enigmes.js?v=20261024c"></script>
 <script>
 
@@ -660,7 +662,7 @@ let eCourante=null;
 function carteEnigme(e,o){
  o=o||{};eCourante=e;const H=o.tag||'h3';
  return `<article class="eni" aria-labelledby="eni-t">
-  <span class="eti" style="color:var(--orange)">${esc(o.label||'Énigme du jour')}</span>
+  <span class="eti" style="color:var(--orange-texte)">${esc(o.label||'Énigme du jour')}</span>
   <${H} id="eni-t">${esc(e.titre)}</${H}>
   <div class="meta"><span class="genre">${esc(e.genre)}</span><span class="etoiles" aria-hidden="true">${etoiles(e.niv)}</span><span>${NIV_ENIGME[e.niv]}</span></div>
   <p class="enonce">${esc(e.q).replace(/\n/g,'<br>')}</p>
@@ -1077,9 +1079,9 @@ function rendreQuestion(){
  const el=document.getElementById('test');if(!el||!T)return;
  const q=T.qs[T.i],L='ABCD';
  const pastilles=T.qs.map((_,k)=>`<i class="${k<T.rep.length?(T.rep[k]?'v':'f'):(k===T.i?'c':'')}"></i>`).join('');
- el.innerHTML=`<div class="t-tete"><span class="eti" style="color:var(--c)">Test · ${esc(T.titre)}</span><span class="doux">Question ${T.i+1} sur ${T.qs.length}</span></div>
+ el.innerHTML=`<div class="t-tete"><span class="eti" style="color:var(--ct,var(--c))">Test · ${esc(T.titre)}</span><span class="doux">Question ${T.i+1} sur ${T.qs.length}</span></div>
   <div class="progres" aria-hidden="true">${pastilles}</div>
-  <div class="enonce a-pop">${q.q}</div>
+  <div class="enonce a-pop">${q.q.replace(/ ([?:;!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}</div>
   <div class="reps" role="group" aria-label="Réponses possibles">${q.choix.map((t,k)=>`<button class="rep" type="button" onclick="repondre(${k})"><span class="lettre">${L[k]}</span><span>${esc(t)}</span></button>`).join('')}</div>
   <div class="correction" id="corr" role="status" hidden></div>`;
  window.scrollTo(0,0);
@@ -1219,7 +1221,7 @@ function vueEscape(){
   <button class="retour a-haut" data-parent="#">${ICO.gauche} Accueil</button>
   <section class="vue a-monte" ${d(0,.05)} style="gap:6px"><h1>Escape games</h1><p class="doux">Une équipe, un défi, des énigmes à résoudre pour t’échapper. Choisis ton niveau.</p></section>
   ${S.niveaux.map((n,k)=>{const L=E.filter(e=>e.niveau===n.id);
-   const V=(S.escapesVerrous||[]).filter(e=>e.niveau===n.id).map(()=>`<div class="chap verrou a-monte"><span class="haut"><span><span class="eti" style="color:var(--c)">Escape game</span><br><span class="t">🔒 Pas encore vu en classe</span></span></span>
+   const V=(S.escapesVerrous||[]).filter(e=>e.niveau===n.id).map(()=>`<div class="chap verrou a-monte"><span class="haut"><span><span class="eti" style="color:var(--ct,var(--c))">Escape game</span><br><span class="t">🔒 Pas encore vu en classe</span></span></span>
  <form onsubmit="return ouvrirVerrou(event)"><input type="password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="off"><button type="submit">Entrer</button></form><span class="err" aria-live="polite"></span></div>`).join('');
    return `<section class="groupe-escape c-${n.couleur} a-monte" ${d(k,.15,.08)}><h2><span class="pastille">${esc(n.nom)}</span></h2>${V}
    ${L.length?`<div class="liens">${L.map(e=>`<a class="lien" href="pages/${esc(e.id)}/index.html">${ICO.escape}<span class="res"><strong>${esc(e.titre)}</strong>${e.resume||e.duree?`<small>${esc([e.duree,e.resume].filter(Boolean).join(' · '))}</small>`:''}</span>${estNeuf(e)?NEUF:''}<span class="fl">${ICO.fleche}</span></a>`).join('')}</div>`:(V?'':'<p class="vide">Bientôt</p>')}</section>`}).join('')}
@@ -1245,7 +1247,7 @@ function vueEnigme(e){
  </div>`,null,{note:false});
 }
 
-function verrousApres(n,id){return (n.verrous||[]).filter(v=>v.apres===id).map(v=>`<div class="chap verrou a-monte"><span class="haut"><span class="num">${v.num??'★'}</span><span><span class="eti" style="color:var(--c)">${v.num?'Chapitre '+v.num:'Entraînement'}</span><br><span class="t">🔒 Pas encore vu en classe</span></span></span>
+function verrousApres(n,id){return (n.verrous||[]).filter(v=>v.apres===id).map(v=>`<div class="chap verrou a-monte"><span class="haut"><span class="num">${v.num??'★'}</span><span><span class="eti" style="color:var(--ct,var(--c))">${v.num?'Chapitre '+v.num:'Entraînement'}</span><br><span class="t">🔒 Pas encore vu en classe</span></span></span>
  <form onsubmit="return ouvrirVerrou(event)"><input type="password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="off"><button type="submit">Entrer</button></form><span class="err" aria-live="polite"></span></div>`).join('')}
 function ouvrirVerrou(e){e.preventDefault();const f=e.target;if(SITE_ouvrir(f.querySelector('input').value)){location.reload()}else{f.parentNode.querySelector('.err').textContent='Mot de passe incorrect.';f.querySelector('input').select()}return false}
 function sectionListe(c){
@@ -1268,7 +1270,7 @@ function carteExercices(n){
  let m=0,nb=0;try{const c=AS.ceintures(),ids=n.chapitres.map(x=>x.id);for(const k in c)if(ids.includes(k)){m|=c[k];for(let b=0;b<5;b++)if(c[k]&(1<<b))nb++}}catch(e){}
  const vig=`<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 30h56v12H8z" fill="#1b1b1f"/><path d="M33 27h6v18h-6z" fill="#3a3a40"/><path d="M34 42l-9 22 7 1 6-17zM38 42l9 22-7 1-6-17z" fill="#1b1b1f"/><path d="M8 33h56M8 39h56" stroke="#ffd23f" stroke-width="1.4"/></svg>`;
  return `<a class="chap exos-niv a-monte" ${d(0,.15)} href="pages/${esc(n.exercices)}/index.html"><span class="vig">${vig}</span>
-  <span><span class="eti" style="color:var(--c)">Exercices</span><br><span class="t">Gagne tes ceintures</span>
+  <span><span class="eti" style="color:var(--ct,var(--c))">Exercices</span><br><span class="t">Gagne tes ceintures</span>
   <span class="s">${nb?nb+' ceinture'+(nb>1?'s':'')+' gagnée'+(nb>1?'s':'')+' · ':''}De la blanche à la noire, tous les chapitres.</span>
   <span class="ceint-mini" aria-hidden="true">${CEINT.map((c,b)=>`<i class="${m&(1<<b)?'oui':''}" style="background:${c[1]}"></i>`).join('')}</span></span>
   <span class="fl" aria-hidden="true">›</span></a>`;
@@ -1281,7 +1283,7 @@ function niveau(n){
   <div class="chapitres">
    ${carteExercices(n)}
    ${n.bientot&&!n.chapitres.length||!n.chapitres.some(c=>!c.liste)?`<div class="enigme a-monte"><p class="q">Les chapitres de ${esc(n.nom)} arrivent bientôt.</p><p class="doux">Les pages seront mises en ligne au fil du temps.</p></div>`:''}${verrousApres(n,null)}${n.chapitres.map((c,i)=>{if(c.liste)return '';const ns=(c.seances||[]).length,nj=nbJeux(c),le=c.ressources.some(r=>r.type==='lecon');
-    const dedans=`<span class="haut">${window.ILLU&&ILLU[c.id]?`<span class="vig">${ILLU[c.id]}</span>`:`<span class="num">${c.num??'★'}</span>`}<span><span class="eti" style="color:var(--c)">${c.num?'Chapitre '+c.num:'Entraînement'}</span><br><span class="t">${esc(c.titre)}</span></span></span>
+    const dedans=`<span class="haut">${window.ILLU&&ILLU[c.id]?`<span class="vig">${ILLU[c.id]}</span>`:`<span class="num">${c.num??'★'}</span>`}<span><span class="eti" style="color:var(--ct,var(--c))">${c.num?'Chapitre '+c.num:'Entraînement'}</span><br><span class="t">${esc(c.titre)}</span></span></span>
      ${c.bientot?'<span class="s">Bientôt en ligne</span>':`<span class="puces">${le?`<span class="puce">${ICO.lecon} Leçon</span>`:''}${ns?`<span class="puce">${ICO.exos} ${ns} séance${ns>1?'s':''}</span>`:''}${nj?`<span class="puce jeu">${ICO.jeu} ${nj} mini-jeu${nj>1?'x':''}</span>`:''}</span>`}`;
     return (c.bientot?`<div class="chap a-monte" ${d(i,.2,.07)} aria-disabled="true">${dedans}</div>`:`<a class="chap a-monte" ${d(i,.2,.07)} href="#${c.id}">${dedans}</a>`)+verrousApres(n,c.id)}).join('')}
   </div>

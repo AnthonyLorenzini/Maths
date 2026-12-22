@@ -43,7 +43,7 @@ h3{font-family:var(--display);font-weight:400;font-size:1.5em;margin:10px 0 4px}
 .tab.done .tick{display:inline}
 .recipe{display:flex;gap:6px;align-items:flex-end}
 .recipe .cau{width:74px;height:74px}
-.slot{width:54px;text-align:center;font-size:.55em;line-height:1.1}
+.slot{width:54px;text-align:center;font-size:max(12px,.55em);line-height:1.1}
 .slot svg{width:44px;height:44px;display:block;margin:0 auto 2px;border:2.5px dashed var(--soft);border-radius:12px;background:#f6f6f6;padding:3px}
 .slot svg *{opacity:.25}
 .slot.on svg{border:2.5px solid var(--ok);background:var(--okbg)}
@@ -209,6 +209,7 @@ body.prof .note{display:block}
 .confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:50;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.bub,.fl,.cb.bad,.win .box,.milli.shiny .spark{animation:none}.beam{transition:none}}
+@media (max-width:480px){.slot{width:50px}.slot svg{width:40px;height:40px}}
 </style>
 <body class="">
 <div class="wrap">

@@ -396,7 +396,7 @@
 
   var css =
     ".gl{cursor:pointer;border-radius:3px}" +
-    ".gl-aide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 16px 0;padding:6px 10px;box-sizing:border-box;" +
+    ".gl-aide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 16px 14px;padding:6px 10px;box-sizing:border-box;" +
     "background:#fff;color:var(--muted,#56608a);border:1px solid var(--line,#c3d1ec);border-radius:8px;" +
     "font:400 13px/1.4 var(--f-text,system-ui,-apple-system,'Segoe UI',sans-serif)}" +
     ".gl-aide a{color:var(--ink,#1b2a5e);font-weight:600}" +

@@ -404,19 +404,20 @@
   }
 
   /* Nombre de questions par chapitre : on partage NB_Q à parts égales, le reste va d'abord au chapitre
-     du test, puis aux chapitres les plus récents. S'il y a plus de chapitres que de questions, le
-     chapitre du test est toujours là et les autres sont tirés au sort. */
+     du test, puis aux chapitres les plus récents. À partir de 5 chapitres, le chapitre du test garde
+     toujours 3 questions et les autres viennent de chapitres précédents tirés au sort. */
   function repartir(ids, R) {
     var n = ids.length, Q = CONFIG.NB_Q, quota = {};
     ids.forEach(function (id) { quota[id] = 0; });
-    if (n <= Q) {
+    if (n > 4) {
+      // Beaucoup de chapitres : 3 questions sur le chapitre du test, les autres tirées parmi les chapitres précédents.
+      var avant = melanger(R, ids.slice(0, n - 1)), aPlacer = Q - 3;
+      quota[ids[n - 1]] = 3;
+      for (var j = 0; j < aPlacer; j++) quota[avant[j % avant.length]]++;
+    } else {
       var base = Math.floor(Q / n), reste = Q % n;
       ids.forEach(function (id) { quota[id] = base; });
       for (var i = 0; i < reste; i++) quota[ids[n - 1 - i]]++;
-    } else {
-      var autres = melanger(R, ids.slice(0, n - 1)).slice(0, Q - 1);
-      quota[ids[n - 1]] = 1;
-      autres.forEach(function (id) { quota[id] = 1; });
     }
     return quota;
   }
