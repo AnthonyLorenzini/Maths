@@ -912,7 +912,7 @@ window.SITE = {
           resume: "Comparer, ranger, encadrer et intercaler des nombres décimaux, puis donner une valeur arrondie.",
           seances: [
             {
-              titre: "Qui a sauté le plus loin ?", duree: "50 min",
+              titre: "Comparer des nombres décimaux", duree: "50 min",
               contenu: [
                 "Les Jeux du collège (15 min, projeté, pas à pas) : le tableau des résultats du saut en longueur affiche Inès 4,5 m et Tom 4,15 m ; on vote à main levée, Nino dit que c'est Tom (« 15 > 5 »). On rejoue le concours en animation : Inès et Tom courent, sautent et plantent leur drapeau. On zoome entre 4 m et 5 m (graduations d'un dixième), puis deux barres découpées en dixièmes et en centièmes (50 petites cases contre 15), enfin le tableau des rangs : on lit de gauche à droite et on s'arrête au premier chiffre différent.",
                 "Exercice 1 (10 min, cahier) : plus grand, plus petit ou égal ? Huit comparaisons avec <, > ou =. Pour les rapides ★ : cinq comparaisons où les nombres sont écrits avec des fractions décimales ou des additions (5 + 3/10 et 5,25 ; 3 + 5/100 et 3,5 ; 10/100 et 0,1).",
@@ -932,7 +932,7 @@ window.SITE = {
               savoir: "comparer deux nombres décimaux, même quand ils n'ont pas le même nombre de chiffres après la virgule."
             },
             {
-              titre: "Panique au CDI !", duree: "50 min",
+              titre: "Ranger et intercaler des nombres décimaux", duree: "50 min",
               contenu: [
                 "Panique au CDI (15 min, projeté, pas à pas) : Pixel, le chat du CDI, saute sur l'étagère et fait tomber six livres (cotes 4,45 ; 5 ; 4,054 ; 4,5 ; 4,405 ; 4,51). On vote pour le premier et le dernier livre, on fait des tas selon la partie entière, on écrit les cotes du tas des 4 avec trois chiffres après la virgule, puis on remet les livres en rayon : c'est l'ordre croissant (4,054 est le plus petit, même s'il a le plus de chiffres). Trois nouveaux livres doivent aller entre 4,5 et 4,51, Léa dit que c'est impossible ; on vote, on zoome (4,500 … 4,510), les livres 4,502 ; 4,505 ; 4,508 prennent leur place, puis on zoome encore entre 4,505 et 4,506.",
                 "Exercice 1 (10 min, cahier) : remets les livres en rayon ; ranger dans l'ordre croissant ou décroissant, avec un nombre entier, des longueurs différentes et des nombres égaux, puis des longueurs en m, cm et mm. Pour les rapides ★ : des masses en kg et g, et des contenances en L, cL et mL.",
@@ -952,7 +952,7 @@ window.SITE = {
               savoir: "ranger des nombres décimaux dans l'ordre croissant ou décroissant, et intercaler un nombre entre deux nombres décimaux."
             },
             {
-              titre: "Le trésor de l'île aux Décimales", duree: "50 min",
+              titre: "Encadrer un nombre décimal", duree: "50 min",
               contenu: [
                 "La chasse au trésor (15 min, projeté, pas à pas) : la capitaine Maëlle et son perroquet Coco ouvrent une carte, le coffre est à 3,472 m du palmier. On vote entre quels piquets creuser ; Coco dit « entre 4 et 7 » (il lit les chiffres). Maëlle plante deux drapeaux en 3 et 4 (à l'unité), puis on zoome en dixièmes (3,4 et 3,5) et en centièmes (3,47 et 3,48) : le trou à creuser passe de 1 m à 10 cm puis à 1 cm, et le coffre sort du sable. Deuxième carte : 2,96 m, Coco écrit 2,9 < 2,96 < 2,10 ; on vote, puis 2,9 < 2,96 < 3.",
                 "Exercice 1 (10 min, cahier) : les coffres de l'île ; encadrer six nombres à l'unité, au dixième et au centième (5,836 ; 12,409 ; 0,275 ; 7,093 ; 9,968 ; 29,996), avec des passages à l'unité suivante.",
@@ -972,7 +972,7 @@ window.SITE = {
               savoir: "encadrer un nombre décimal à l'unité, au dixième ou au centième, et le repérer entre deux graduations d'une droite graduée."
             },
             {
-              titre: "Gribouille et les nénuphars", duree: "50 min",
+              titre: "Arrondir un nombre décimal", duree: "50 min",
               contenu: [
                 "Saute, Gribouille ! (15 min, projeté, pas à pas) : Gribouille la grenouille est sur une feuille morte à 3,7 m du bord, la feuille coule et elle doit sauter sur le nénuphar le plus proche. Bob le crapaud dit « sur le 3, j'efface la virgule et la suite ». On vote, on zoome et on compte les dixièmes (7 contre 3) : 3,7 ≈ 4. Puis 3,5 pile au milieu (on arrondit au-dessus), 3,47 ≈ 3,5 au dixième (on regarde le chiffre juste après), 3,449 que Bob arrondit en plusieurs étapes (le milieu 3,45 montre que 3,449 ≈ 3,4), et 9,96 ≈ 10 au dixième.",
                 "Exercice 1 (10 min, cahier) : les feuilles de la mare ; arrondir six nombres à l'unité, au dixième et au centième (7,384 ; 12,651 ; 0,449 ; 5,095 ; 19,973 ; 2,999).",
@@ -992,7 +992,7 @@ window.SITE = {
               savoir: "arrondir un nombre décimal à l'unité, au dixième ou au centième."
             },
             {
-              titre: "Bip ne s'arrête plus !", duree: "50 min",
+              titre: "Résoudre des problèmes avec des arrondis", duree: "50 min",
               contenu: [
                 "Petit test A/B (12 min, seul, sans calculatrice) sur les séances 1 à 4 : comparer, une course à classer (gagnant, rangement, temps à intercaler, arrondi), puis encadrer et arrondir un nombre, sur 10.",
                 "Les pizzas de Nova (5 min, projeté, pas à pas) : 3 pizzas coûtent 20 €. Bip le robot calcule 20 ÷ 3 et imprime 6,666666… sans s'arrêter. Quel prix écrire sur l'étiquette ? On vote entre 6 €, 6,66 € et 6,67 €, puis on arrondit au centime.",
@@ -1016,11 +1016,11 @@ window.SITE = {
             }
           ],
           ressources: [
-            { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
-            { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Panique au CDI !", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
-            { id: "6e-ch9-s3", type: "exos", titre: "Séance 3 — Le trésor de l'île aux Décimales", resume: "La capitaine Maëlle et son perroquet Coco cherchent un coffre enterré à 3,472 m du palmier : on plante deux drapeaux à l'unité, puis on zoome au dixième et au centième, et le trou à creuser rétrécit. Les coffres de l'île, les cartes au trésor (droites graduées), Coco s'emmêle les plumes (juste ou faux, avec des conversions), le partage du butin (quotients et π) et le défi du code du coffre. Avec corrections.", ajout: "2026-12-22" },
-            { id: "6e-ch9-s4", type: "exos", titre: "Séance 4 — Gribouille et les nénuphars", resume: "Gribouille la grenouille saute sur le nénuphar le plus proche : on arrondit à l'unité, au dixième, au centième, avec le cas du milieu, le double arrondi de Bob le crapaud et 9,96 ≈ 10. Les feuilles de la mare, les chiffres effacés, Bob le crapaud (juste ou faux, avec des conversions), la calculatrice de la mare (quotients et π) et le défi du nombre de Gribouille. Avec corrections.", ajout: "2026-12-22" },
-            { id: "6e-ch9-s5", type: "exos", titre: "Séance 5 — Bip ne s'arrête plus !", resume: "3 pizzas coûtent 20 € : Bip le robot calcule le prix d'une pizza et imprime 6,666666… sans s'arrêter ! Puis cinq problèmes à plusieurs étapes, avec une scène animée et un indice : la station-service, le cadeau de la classe, la roue du vélo, la planche, le grand huit, et un défi. Avec un petit test A/B et les corrections.", ajout: "2026-12-22" }
+            { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Comparer des nombres décimaux", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
+            { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Ranger et intercaler des nombres décimaux", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
+            { id: "6e-ch9-s3", type: "exos", titre: "Séance 3 — Encadrer un nombre décimal", resume: "La capitaine Maëlle et son perroquet Coco cherchent un coffre enterré à 3,472 m du palmier : on plante deux drapeaux à l'unité, puis on zoome au dixième et au centième, et le trou à creuser rétrécit. Les coffres de l'île, les cartes au trésor (droites graduées), Coco s'emmêle les plumes (juste ou faux, avec des conversions), le partage du butin (quotients et π) et le défi du code du coffre. Avec corrections.", ajout: "2026-12-22" },
+            { id: "6e-ch9-s4", type: "exos", titre: "Séance 4 — Arrondir un nombre décimal", resume: "Gribouille la grenouille saute sur le nénuphar le plus proche : on arrondit à l'unité, au dixième, au centième, avec le cas du milieu, le double arrondi de Bob le crapaud et 9,96 ≈ 10. Les feuilles de la mare, les chiffres effacés, Bob le crapaud (juste ou faux, avec des conversions), la calculatrice de la mare (quotients et π) et le défi du nombre de Gribouille. Avec corrections.", ajout: "2026-12-22" },
+            { id: "6e-ch9-s5", type: "exos", titre: "Séance 5 — Résoudre des problèmes avec des arrondis", resume: "3 pizzas coûtent 20 € : Bip le robot calcule le prix d'une pizza et imprime 6,666666… sans s'arrêter ! Puis cinq problèmes à plusieurs étapes, avec une scène animée et un indice : la station-service, le cadeau de la classe, la roue du vélo, la planche, le grand huit, et un défi. Avec un petit test A/B et les corrections.", ajout: "2026-12-22" }
           ]
         },
         {
