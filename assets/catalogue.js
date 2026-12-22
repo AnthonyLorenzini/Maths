@@ -18,8 +18,9 @@
    Le mot de passe se règle plus bas (CODE). Pour ouvrir un chapitre à tous, supprime « prive: true ».
    Ce n'est pas une sécurité forte : quelqu'un qui connaît l'adresse d'une page peut l'ouvrir.
 
-   ÉVALUATION RÉSERVÉE : ne jamais déposer le PDF en clair (le dépôt est public). Le chiffrer avec _travail/coffre/chiffrer.py
-   et mettre le lien obtenu (pages/coffre/index.html?d=…) à la place du PDF. Pour l'ouvrir à tous : remettre le PDF en clair et ôter « prive: true ».
+   ÉVALUATION RÉSERVÉE : ne jamais déposer le PDF ici (le dépôt est public, son historique garde tout). Le ranger dans le Google Drive
+   de M. Lorenzini, dossier « Évaluations réservées », et mettre son lien Drive à la place du PDF, avec « prive: true ».
+   Pour l'ouvrir à tous (« publie l'éval ») : déposer le PDF dans evaluations/, remettre son chemin ici et ôter « prive: true ».
 
    Un chapitre avec  bientot: true  s'affiche grisé « Bientôt en ligne ».
    Un niveau sans chapitre (ex. 3e) : mets  bientot: true  sur le niveau ; il affiche « Bientôt » et une page vide propre.
@@ -138,10 +139,10 @@ window.SITE = {
           versions: [ { nom: "A et B", sujet: "evaluations/6e/6e-ch5-petit-test-cercle-sujets-A-et-B.pdf", corrige: "evaluations/6e/6e-ch5-petit-test-cercle-corrige-A-et-B.pdf" } ] }
         ,{ chapitre: "6e-ch8", etiquette: "Chapitre 8 · Petit test", titre: "Petit test — Vocabulaire des angles", prive: true,
           resume: "Nommer quatre angles sur une figure, tracer en couleur des angles donnés par leur nom, tracer un angle aigu, un droit et un obtus à partir d'une même demi-droite, puis classer cinq angles (équerre, puis famille). Des points sont accessibles sans le vocabulaire des familles. 15 min, avec équerre et crayons de couleur, sur 8 (note sur 20 = note × 2,5 : un clin d'œil à la proportionnalité).", ajout: "2026-12-01",
-          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=ecf6a8c618c498bd", corrige: "pages/coffre/index.html?d=f06a467661a0f78c" } ] }
+          versions: [ { nom: "A et B", sujet: "https://drive.google.com/file/d/14hoGtxPbeWw46siuaqpOvQxb6wrcMrsB/view", corrige: "https://drive.google.com/file/d/1VLplYvt_64LlgPqS3DH8cvLWA424Ffc6/view" } ] }
         ,{ chapitre: "6e-ch7", etiquette: "Chapitre 7 · Petit test", titre: "Petit test — Proportionnalité", prive: true,
           resume: "Proportionnel ou pas ?, le nombre magique, les flèches et le retour à l'unité : un exercice par compétence. 10 min, sans calculatrice, sur 4.", ajout: "2026-11-30",
-          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=09798a7a20c88d8d", corrige: "pages/coffre/index.html?d=1cb153b75870a3fc" } ] }
+          versions: [ { nom: "A et B", sujet: "https://drive.google.com/file/d/19_8Cx8d281xlTT6_jgv7ssa9_fCYNR9R/view", corrige: "https://drive.google.com/file/d/1_TZnFCcdUuT9xLs79xuPiCAipqVdFPgz/view" } ] }
         ,{ etiquette: "Chapitres 5 et 6", titre: "Évaluation — Cercle et disque & Quotients",
           resume: "Recto sans calculatrice (quotients), verso avec calculatrice (division, cercle, périmètres). 50 min, sur 20.", ajout: "2026-11-30",
           versions: [ { nom: "", sujet: "evaluations/6e/6e-ch5-6-sujet.pdf", corrige: "evaluations/6e/6e-ch5-6-corrige.pdf" } ] }
@@ -1095,10 +1096,10 @@ window.SITE = {
           versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch1-2-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch1-2-corrige-A-et-B.pdf" } ] },
         { etiquette: "Chapitres 5 et 6", titre: "Évaluation — Nombres relatifs et réciproque de Pythagore", prive: true,
           resume: "Règle des signes, priorités, tester une égalité, correction de copies, problème avec des relatifs, réciproque et contraposée. 50 min, sur 20 (partie 1 sans calculatrice, partie 2 avec). Les versions A et B sont dans le même fichier.", ajout: "2026-12-02",
-          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=de8fb2d20419b1c2", corrige: "pages/coffre/index.html?d=6412ad6e60559dda" } ] },
+          versions: [ { nom: "A et B", sujet: "https://drive.google.com/file/d/1ktEHnQpiE_qWEkxaqEIF3-2AmNAGX0dY/view", corrige: "https://drive.google.com/file/d/1JaiIJAwcdMvIlbVR41sfPXX6u1Os1HJD/view" } ] },
         { etiquette: "Chapitres 3 et 4", titre: "Évaluation — Divisibilité et théorème de Pythagore", prive: true,
           resume: "Nombres premiers, décomposition, égalité de Pythagore, problème concret. 50 min, sur 20. Les versions A et B sont dans le même fichier.", ajout: "2026-11-20",
-          versions: [ { nom: "A et B", sujet: "pages/coffre/index.html?d=03f7001f6f2687d6", corrige: "pages/coffre/index.html?d=c5933f38acd04808" } ] },
+          versions: [ { nom: "A et B", sujet: "https://drive.google.com/file/d/1Xvf3V35diEywTSOebxcIEkfSjIdizmw7/view", corrige: "https://drive.google.com/file/d/1jW-T6epHk7-D-A2XyH0N3H1F5XwYRn80/view" } ] },
         { chapitre: "4e-ch3", etiquette: "Chapitre 3 · Petit test", titre: "Petit test — Décomposition et problèmes de répartition",
           resume: "Nombres premiers, décomposition en facteurs premiers, fraction irréductible et plus grand nombre de lots. 15 min, sur 20. Les versions A et B sont dans le même fichier.", ajout: "2026-11-03",
           versions: [ { nom: "A et B", sujet: "evaluations/4e/4e-ch3-petit-test-repartition-sujets-A-et-B.pdf", corrige: "evaluations/4e/4e-ch3-petit-test-repartition-corrige-A-et-B.pdf" } ] },
