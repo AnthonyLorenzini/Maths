@@ -159,6 +159,13 @@
       '<line class="s-i" x1="48" y1="48" x2="48" y2="12" stroke-width="3" stroke-linecap="round"/>' +
       '<path class="f-c s-i" d="M48 12L60 17L48 22Z" stroke-width="2.4" stroke-linejoin="round"/>' +
       '<circle class="f-i" cx="26" cy="49" r="2.4"/><circle class="f-i" cx="48" cy="49" r="2.4"/>'),
+    "6e-ch9-s5": svg( // Bip ne s'arrête plus ! un robot imprime un ruban de chiffres
+      '<path class="f-b s-i" d="M30 42H66V58H30Z" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path class="s-s" d="M38 50H42M48 50H52M58 50H62" stroke-width="3" stroke-linecap="round"/>' +
+      '<line class="s-i" x1="22" y1="16" x2="22" y2="8" stroke-width="2.6"/><circle class="f-s s-i" cx="22" cy="7" r="3.4" stroke-width="2"/>' +
+      '<rect class="f-c s-i" x="8" y="16" width="28" height="20" rx="6" stroke-width="2.6"/>' +
+      '<circle class="f-i" cx="17" cy="25" r="2.4"/><circle class="f-i" cx="27" cy="25" r="2.4"/>' +
+      '<rect class="f-s s-i" x="10" y="38" width="24" height="22" rx="5" stroke-width="2.6"/>'),
     "6e-ch9-s4": svg( // Gribouille et les nénuphars : une grenouille saute d'une feuille vers le nénuphar le plus proche
       '<ellipse class="f-b s-i" cx="14" cy="54" rx="11" ry="4" stroke-width="2.2"/>' +
       '<ellipse class="f-b s-i" cx="58" cy="54" rx="11" ry="4" stroke-width="2.2"/>' +

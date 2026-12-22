@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Cahier à carreaux : cartes aux coins nets, contour encre */
+.ex{border-color:var(--ink);border-radius:8px}
+</style>
+<title>Séance 5 — Bip ne s'arrête plus !</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Base commune Leçon 4 — titres condensés, texte Work Sans, nombres Space Mono ; ambre = action, vert = juste, rouge = faux */
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#ffffff; --paper:#ffffff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --amber-ink:#9c1c2a; --fill:#ffe45e; --fill-2:#fff4b8; --on-amber:#1b2a5e;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3; --teal:#08766f; --teal-bg:#dcf5f2;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Space Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding-inline:16px;padding-block:16px 40px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/.9 var(--f-title);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.4rem,4.5vw,2rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{font:700 1.1rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+@media (max-width:440px){.tabs button{padding:8px 8px;font-size:1rem}}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 .9rem var(--f-text);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--on-amber)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.recit{margin:0;padding:12px 16px;background:var(--panel);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;max-width:75ch}
+.num{font-family:var(--f-num);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 1em var(--f-num);line-height:1.05;vertical-align:middle}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.msg{min-height:1.5em;font-weight:600;margin:0}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+input.ans{font:700 1.25rem var(--f-num);text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 4px;width:6em;max-width:100%}
+input.ans:focus{outline:none;border-color:var(--amber)}
+input.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.ans.ko{border-color:var(--ko);background:var(--ko-bg)}
+.lvl{font:600 .85rem var(--f-text);color:var(--muted)}
+/* équipes */
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}}
+.team{border:2px solid var(--tc);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.team.t0{--tc:var(--blue);--tb:var(--blue-bg)}.team.t1{--tc:var(--magenta);--tb:var(--magenta-bg)}.team.t2{--tc:var(--teal);--tb:var(--teal-bg)}
+.team .th{background:var(--tb);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.team .tn{font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.team .ts{font:700 1.5rem var(--f-num);color:var(--tc)}
+.team .tb{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.team .draw{display:flex;align-items:center;gap:10px}
+.team .draw button{font:600 .85rem var(--f-text);border:2px solid var(--tc);color:var(--tc);background:none;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:38px}
+.team .who{font:700 1.4rem var(--f-num);color:var(--tc);min-width:2ch}
+.team.turn{box-shadow:0 0 0 4px var(--tc)}
+.team.win{animation:pop .5s}
+.team .res{font-weight:600;min-height:1.4em}
+.team .res.ok{color:var(--ok)}.team .res.ko{color:var(--ko)}
+@keyframes pop{50%{transform:scale(1.04)}}
+.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.settings input{width:4em;font:700 .95rem var(--f-num);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team .slot:empty,.team .res:empty{display:none}
+.teams.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teams.compact .th{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.teams.compact .tn{font-size:1.05rem}
+.teams.compact .ts{font-size:1.3rem}
+.teams.compact .tb{padding:6px 10px}
+.teams.compact .draw{flex-wrap:wrap;gap:4px 8px}
+.teams.compact .draw button{padding:4px 8px;min-height:32px;font-size:.8rem}
+.teams.compact .who{font-size:1.1rem}
+@media (max-width:420px){.teams.compact .tn{font-size:.9rem;letter-spacing:.02em}}
+.pane{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+</style>
+<style>
+/* ---- séance 6e ch.7 : page légère, une figure à la fois ---- */
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:2px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.ex-h h2 small{font:600 .9rem var(--f-text);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:.4em}
+.consigne{margin:0;max-width:70ch;font-size:1.05rem}
+.fig{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fig svg{display:block;width:100%;height:auto;max-width:700px}
+.fig .cap{font:700 .95rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:6px}
+.ex:not(.show) .sol,.ex:not(.show) .ans{display:none!important}
+.ex.show .q{display:none}
+.s{color:var(--ok);font-weight:600}
+.qs{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+.qs li::marker{font-weight:700;color:var(--amber-ink)}
+.qs .sol{display:block}
+.qs.big{padding-left:2.4em}
+.qs.big li{font:700 1.4rem var(--f-num);padding-block:2px}
+.qs.big .sol{font:600 1rem var(--f-text)}
+.hole{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;background:var(--amber);color:var(--on-amber);border-radius:8px;border:3px solid var(--ink);font-weight:800}
+table.tb{border-collapse:collapse;font:600 1.1rem var(--f-text);background:var(--panel);max-width:100%}
+.tb th,.tb td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.tb th{font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.05em;background:var(--fill-2)}
+.tb td.l{text-align:left}
+.tb .q{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tb .sol{color:var(--ok);font:700 1.05rem var(--f-num)}
+.tb td.l .sol{font-family:var(--f-text)}
+.cas{display:flex;flex-wrap:wrap;gap:10px}
+.cas .btn{font-size:1.05rem;padding:10px 16px}
+.res{margin:0;display:flex;flex-direction:column;gap:6px}
+.res .eq{font:800 clamp(1.9rem,7vw,2.8rem)/1.15 var(--f-num);margin:0;min-height:1.2em}
+.res .eq .fr{font-size:1.05em}
+.res .ver{margin:0;font-size:1.05rem}
+.hole .ans{display:none}
+.ex.show .hole.has{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);padding:0 .3em;height:auto;min-height:1.35em}
+.ex.show .hole.has .qm{display:none}
+.ex.show .hole.has .ans{display:inline-flex;align-items:center}
+.hole.has .fr{font-size:.8em}
+.num{white-space:nowrap}
+@media (max-width:440px){.tb th,.tb td{padding:8px 8px}.tb td.l{min-width:8.5em}}
+.vf{font-weight:700}.vf.t{color:var(--ok)}.vf.f{color:var(--ko)}
+</style>
+<style>
+/* ---- 6e ch.9 séance 1 : comparer deux décimaux ---- */
+.regle{margin:0;padding:12px 16px;background:var(--fill-2);border:2px solid var(--ink);border-radius:8px;max-width:75ch;display:flex;flex-direction:column;gap:6px}
+.regle p{margin:0}
+.verdict{margin:0;font:700 1.15rem/1.35 var(--f-text);padding:10px 14px;border-radius:8px;max-width:75ch}
+.verdict.ok{color:var(--ok);background:var(--ok-bg)}.verdict.ko{color:var(--ko);background:var(--ko-bg)}
+.verdict:empty{display:none}
+.rapide{font:600 .8rem var(--f-text);text-transform:none;letter-spacing:0;background:var(--blue-bg);color:var(--blue);border-radius:20px;padding:2px 10px;margin-left:.5em;vertical-align:middle}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.case .let{font:800 1.4rem var(--f-title);color:var(--amber-ink)}
+.qui{display:flex;align-items:center;gap:10px}
+.av{width:56px;height:56px;flex:none}
+.case .dit{margin:0;font-size:1.05rem;line-height:1.4}
+.case .rep{margin:0;font-size:.98rem;line-height:1.35}
+.case .rep .q{font:700 1rem var(--f-text);color:var(--amber-ink)}
+.ex.show .case.oui{border-color:var(--ok)}
+.ex.show .case.non{border-color:var(--ko)}
+.ex.show .case.non .s{color:var(--ko)}
+.indice{margin:0;max-width:75ch;font-size:.95rem;color:var(--muted)}
+.carte{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:3.1em;background:var(--amber);color:var(--on-amber);border:3px solid var(--ink);border-radius:8px;font:800 1.6rem var(--f-num)}
+.cartes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nino{margin:0;padding:10px 14px;background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;max-width:75ch}
+.rangs td.g,.rangs th.g{background:var(--fill)}
+.rangs td.vide{color:var(--muted);font-style:italic}
+.rangs td.nom{text-align:left;font-weight:700;white-space:nowrap}
+.liste li{margin:0}
+.plus{margin:6px 0 0;max-width:75ch;font-size:1rem}
+.plus .rapide{margin-left:0;margin-right:.5em;font-size:.9rem}
+.liste .sol{margin-top:2px}
+</style>
+<style>
+/* ---- 6e ch.9 séance 5 : problèmes avec arrondis ---- */
+.chaine{display:block;font:700 clamp(1.05rem,3.6vw,1.35rem)/1.5 var(--f-num);margin:0}
+table.tb.enc td{font:700 1.05rem var(--f-num);padding:8px 10px}
+table.tb.enc td.c{font:800 1.2rem var(--f-num);color:var(--ink)}
+.tb .ans{display:none}
+.ex.show .tb .ans{display:block;color:var(--ok);font:700 1.05rem var(--f-num);white-space:nowrap}
+.ex.show .tb .qm{display:none}
+.tb .qm{color:var(--amber-ink);font:700 1.3rem var(--f-num)}
+.tbwrap{overflow-x:auto;max-width:100%}
+.coco li{font-size:1.05rem}
+.coco li .num{font-size:1.15rem}
+.qual{font:600 .85rem var(--f-text);color:var(--muted)}
+.devi li{font-size:1.05rem}
+.devi .num{font-size:1.15rem}
+</style>
+<style>
+.ind{margin:4px 0 0;padding:10px 14px 10px 32px;background:#fff;border-left:4px solid var(--fill);border-radius:0 8px 8px 0;max-width:70ch}
+.ind li,.etapes li{margin:3px 0}.etapes{max-width:75ch}.etapes ol{margin:0;padding-left:24px}.etapes p{margin:6px 0 0}
+.fig svg{max-width:640px;border-radius:8px}
+.clock{font:700 2rem var(--f-num)}
+.clock.fin{color:var(--ko)}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Bip <span>ne s'arrête plus !</span></h1>
+    <p class="sub">Chapitre 9, séance 5 · Résoudre des problèmes avec des arrondis</p></div>
+  </header>
+
+  <section class="ex" id="test">
+    <div class="ex-h"><h2>Petit test <small>12 min · séances 1 à 4</small></h2></div>
+    <p class="consigne">Seul, sur la feuille, sans calculatrice.</p>
+    <div class="row"><span class="clock" role="timer" aria-label="temps restant">12:00</span><button class="btn main" data-go>Démarrer</button><button class="btn" data-raz>Remettre à zéro</button></div>
+  </section>
+
+  <section class="ex" id="act1">
+    <div class="ex-h"><h2>Activité <small>les pizzas de Nova</small></h2></div>
+    <p class="consigne">Observe, réponds de tête, puis clique sur le bouton jaune pour avancer.</p>
+    <div class="fig" data-fig></div>
+    <p class="recit" data-q aria-live="polite"></p>
+    <p class="verdict" data-v aria-live="polite"></p>
+    <div class="row"><button class="btn main" data-next>Suite</button></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-h"><h2>Problèmes <small>avec la calculatrice</small></h2></div>
+    <p class="consigne">Une seule question par problème, mais plusieurs étapes à trouver. Dans ton cahier, écris tes calculs l'un sous l'autre, puis une phrase de réponse.</p>
+  </section>
+
+  <section class="ex" id="ex1">
+    <div class="ex-h"><h2>Problème 1 <small>la station-service</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Le père de Lina prend 12 L d'essence. Un litre coûte 1,789 €. Il paie avec 30 €.<br><b>Combien lui rend-on ?</b></p>
+    <div class="fig" data-sc="pompe"></div>
+    <div class="row"><button class="btn main" data-play="pompe">▶ Faire le plein</button><button class="btn" data-ind aria-expanded="false">Un indice ?</button></div>
+    <ul class="ind" hidden><li>Combien coûtent les 12 L d'essence ?</li><li>Combien reste-t-il sur les 30 € ?</li></ul>
+    <div class="s sol etapes"><ol><li>Prix de l'essence : 12 × 1,789 = 21,468 €, donc il paie 21,47 €.</li><li>Monnaie : 30 − 21,47 = 8,53.</li></ol><p><b>On lui rend 8,53 €.</b></p></div>
+  </section>
+
+  <section class="ex" id="ex2">
+    <div class="ex-h"><h2>Problème 2 <small>le cadeau de la classe</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">27 élèves offrent à leur professeur un livre à 32,50 € et un bouquet à 17,90 €. Ils ont déjà 8 € dans la boîte. Pour le reste, chacun donne la même somme.<br><b>Combien donne chaque élève ? Arrondis au centime.</b></p>
+    <div class="fig" data-sc="cadeau"></div>
+    <div class="row"><button class="btn main" data-play="cadeau">▶ Faire passer la boîte</button><button class="btn" data-ind aria-expanded="false">Un indice ?</button></div>
+    <ul class="ind" hidden><li>Combien coûtent les deux cadeaux ?</li><li>Combien manque-t-il, avec les 8 € de la boîte ?</li><li>Combien d'élèves se partagent cette somme ?</li></ul>
+    <div class="s sol etapes"><ol><li>Les deux cadeaux : 32,50 + 17,90 = 50,40 €.</li><li>Ce qui manque : 50,40 − 8 = 42,40 €.</li><li>La part de chacun : 42,40 ÷ 27 = 1,570…</li></ol><p><b>Chaque élève donne 1,57 €.</b></p></div>
+  </section>
+
+  <section class="ex" id="ex3">
+    <div class="ex-h"><h2>Problème 3 <small>la roue du vélo</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">La roue du vélo de Sami a un diamètre de 0,70 m. Elle fait 500 tours pour aller au collège. Sami fait l'aller et le retour.<br><b>Combien de kilomètres parcourt-il ? Arrondis au dixième.</b></p>
+    <div class="fig" data-sc="roue"></div>
+    <div class="row"><button class="btn main" data-play="roue">▶ Faire un tour</button><button class="btn" data-ind aria-expanded="false">Un indice ?</button></div>
+    <ul class="ind" hidden><li>De combien de mètres avance le vélo en un tour ? Pense au périmètre du cercle.</li><li>Combien de tours la roue fait-elle en tout ?</li><li>1 km = 1 000 m.</li></ul>
+    <div class="s sol etapes"><ol><li>En un tour : π × 0,70 = 2,199… m, environ 2,20 m.</li><li>Aller et retour : 2 × 500 = 1 000 tours.</li><li>Distance : 1 000 × π × 0,70 = 2 199,1… m, c'est 2,1991… km. (Avec 2,20 m, on trouve aussi 2,2 km.)</li></ol><p><b>Il parcourt environ 2,2 km.</b></p></div>
+  </section>
+
+  <section class="ex" id="ex4">
+    <div class="ex-h"><h2>Problème 4 <small>la planche</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Nour a une planche de 2,50 m. Elle coupe d'abord un morceau de 30 cm. Puis elle partage le reste en 6 morceaux de même longueur.<br><b>Combien mesure chacun de ces 6 morceaux ? Arrondis au centimètre.</b></p>
+    <div class="fig" data-sc="planche"></div>
+    <div class="row"><button class="btn main" data-play="planche">▶ Scier</button><button class="btn" data-ind aria-expanded="false">Un indice ?</button></div>
+    <ul class="ind" hidden><li>Écris les deux longueurs dans la même unité.</li><li>Quelle longueur de planche reste-t-il après le premier morceau ?</li></ul>
+    <div class="s sol etapes"><ol><li>Conversion : 2,50 m = 250 cm.</li><li>Ce qui reste : 250 − 30 = 220 cm.</li><li>Un morceau : 220 ÷ 6 = 36,6…</li></ol><p><b>Chaque morceau mesure environ 37 cm.</b></p></div>
+  </section>
+
+  <section class="ex" id="ex5">
+    <div class="ex-h"><h2>Problème 5 <small>le grand huit</small></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">Pour monter dans le grand huit, il faut mesurer au moins 1,40 m. Il y a un an, Zoé mesurait 1,348 m. Depuis, elle a grandi de 4 mm par mois.<br><b>Zoé dit : « Je mesure environ 1,40 m, donc je peux monter. » A-t-elle raison ?</b></p>
+    <div class="fig" data-sc="manege"></div>
+    <div class="row"><button class="btn main" data-play="manege">▶ Mesurer Zoé</button><button class="btn" data-ind aria-expanded="false">Un indice ?</button></div>
+    <ul class="ind" hidden><li>De combien de millimètres a-t-elle grandi en un an ?</li><li>1 mm = 0,001 m. Combien mesure-t-elle maintenant ?</li><li>Compare sa vraie taille avec 1,40 m.</li></ul>
+    <div class="s sol etapes"><ol><li>En un an : 12 × 4 = 48 mm, c'est 0,048 m.</li><li>Sa taille : 1,348 + 0,048 = 1,396 m.</li><li>Son arrondi au centimètre est bien 1,40 m, mais 1,396 &lt; 1,40 : il lui manque 4 mm. Pour comparer, on garde le vrai nombre.</li></ol><p><b>Non, elle ne peut pas monter.</b></p></div>
+  </section>
+
+  <section class="ex" id="defi">
+    <div class="ex-h"><h2>Défi <small>qui a raison ?</small><span class="rapide">pour les rapides</span></h2><button class="btn" data-sol>Correction</button></div>
+    <p class="consigne">7 stylos coûtent 9 €. Le collège achète 100 stylos au même prix.</p>
+    <p class="consigne">Tom calcule 9 ÷ 7 ≈ 1,30, puis 1,30 × 100 = 130. Il trouve 130 €.<br>Lina tape 9 ÷ 7 × 100 sur sa calculatrice. Elle arrondit à la fin et trouve 128,57 €.</p>
+    <p class="consigne">Qui a la réponse la plus précise ? Explique d'où vient la différence.</p>
+    <p class="s sol" style="margin:0;max-width:75ch"><b>Lina.</b> 9 ÷ 7 = 1,2857… Tom a arrondi trop tôt : il compte un peu plus d'un centime en trop pour chaque stylo. Avec 100 stylos, cela fait 1,43 € de trop. Lina a arrondi seulement à la fin.</p>
+  </section>
+
+  <section class="ex" id="regle">
+    <div class="ex-h"><h2>Bilan <small>arrondir dans un problème</small></h2><button class="btn" data-bilan>Afficher</button></div>
+    <div class="regle" hidden>
+      <p>① Je cherche les <b>étapes</b> : que dois-je calculer en premier ?</p>
+      <p>② Je fais les calculs. J'écris les longueurs dans la <b>même unité</b>.</p>
+      <p>③ J'<b>arrondis à la fin</b>, au rang demandé. Un prix s'arrondit au centime, c'est au <b>centième</b> : 1,570… € ≈ 1,57 €.</p>
+      <p>④ J'écris une <b>phrase</b> avec l'unité.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const r1=v=>Math.round(v*10)/10,lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=cl(t);return t*t*(3-2*t);};
+const OUT='#2b2b4a',S=`stroke="${OUT}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+const T=(x,y,t,o={})=>`<text x="${r1(x)}" y="${r1(y)}" text-anchor="${o.a||'middle'}" font-family="${o.f||'Work Sans,sans-serif'}" font-weight="700" font-size="${o.s||21}" fill="${o.c||OUT}">${t}</text>`;
+const placer=(x,y,sc,g,rot)=>`<g transform="translate(${r1(x)} ${r1(y)})${rot?` rotate(${r1(rot)})`:''} scale(${sc})">${g}</g>`;
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SOL=272;
+const esp=t=>t.replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0').replace(/ (?=[?!:;»€])/g,'\u00a0').replace(/« /g,'«\u00a0').replace(/(\d) (?=(m|cm|kg|g|L|t|min|s|h|km)\b)/g,'$1\u00a0');
+
+/* ---------- décor : la Lune, la Terre, la base ---------- */
+const FOND=(()=>{let s=`<defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171b4d"/><stop offset="1" stop-color="#4a3f8f"/></linearGradient><linearGradient id="lune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6f5"/><stop offset="1" stop-color="#b5b0d0"/></linearGradient></defs><rect width="520" height="330" fill="url(#ciel)"/>`;
+  for(let i=0;i<46;i++){const x=(i*137.5)%520,y=(i*61.8)%200;s+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="${i%5===0?1.9:1}" fill="#fff" opacity="${i%3?.65:.95}"/>`;}
+  s+=`<circle cx="62" cy="52" r="33" fill="#3d8fe0" stroke="${OUT}" stroke-width="2"/><path d="M38 38q12 -14 26 -12q4 8 -6 12q2 10 -10 10q-8 0 -10 -10zM66 54q14 -8 24 -2q0 16 -12 24q-10 -6 -12 -22zM46 70q6 -4 10 4l-2 8q-8 -4 -8 -12z" fill="#63c25b"/><path d="M36 30a33 33 0 0 1 30 -11" fill="none" stroke="#bfe0ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  s+=`<path d="M0 226q70 -30 150 -10t170 -8t200 8V330H0z" fill="#9088b8"/><path d="M0 250q90 -16 200 -8t320 -4V330H0z" fill="url(#lune)"/>`;
+  [[70,312,30,7],[210,318,20,5],[330,308,34,7],[470,316,26,6],[262,256,14,3],[24,264,14,3]].forEach(([x,y,a,b])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#9a94bd"/><path d="M${x-a} ${y}a${a} ${b} 0 0 0 ${2*a} 0" fill="none" stroke="#f6f4ff" stroke-width="2"/>`);
+  return s;})();
+
+/* ---------- personnages (pieds en 0,0) ---------- */
+const COUL=[['#59d18c','#2c9a5c'],['#ff9f5a','#d66d22'],['#c58bff','#8a4fd0'],['#5cc8f2','#2389b8'],['#ffd84d','#cf9e12']];
+function zorb(i,hum=0,c=0){ // hum : 1 content, -1 triste
+  const [a,b]=COUL[i%5],un=i%3===0,cl2=(c*.9+i*.37)%3<.12;let s='';
+  s+=`<path d="M-5 -26q-3 -8 -7 -9M5 -26q3 -8 7 -9" fill="none" stroke="${OUT}" stroke-width="2" stroke-linecap="round"/><circle cx="-12" cy="-36" r="3" fill="${b}" stroke="${OUT}" stroke-width="1.5"/><circle cx="12" cy="-36" r="3" fill="${b}" stroke="${OUT}" stroke-width="1.5"/>`;
+  s+=`<ellipse cx="-5" cy="-1" rx="5" ry="3" fill="${b}" stroke="${OUT}" stroke-width="1.5"/><ellipse cx="5" cy="-1" rx="5" ry="3" fill="${b}" stroke="${OUT}" stroke-width="1.5"/>`;
+  s+=hum>0?`<path d="M-11 -13l-7 -9M11 -13l7 -9" stroke="${OUT}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M-11 -13l-6 7M11 -13l6 7" stroke="${OUT}" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<path d="M-12 -4q-3 -25 12 -25t12 25q-12 5 -24 0z" fill="${a}" ${S}/><ellipse cx="0" cy="-8" rx="7" ry="4.5" fill="#fff" opacity=".35"/>`;
+  const oeil=(x,r)=>cl2?`<path d="M${x-r} -19h${2*r}" stroke="${OUT}" stroke-width="2" stroke-linecap="round"/>`:`<circle cx="${x}" cy="-19" r="${r}" fill="#fff" stroke="${OUT}" stroke-width="1.4"/><circle cx="${x}" cy="${hum<0?-18:-19.5}" r="${r*.52}" fill="#1b1b2f"/><circle cx="${x+1}" cy="-20.5" r="${r*.18}" fill="#fff"/>`;
+  s+=un?oeil(0,6):oeil(-5,4.3)+oeil(5,4.3);
+  s+=hum<0?`<path d="M-4 -8q4 -4 8 0" fill="none" stroke="${OUT}" stroke-width="1.8" stroke-linecap="round"/><path d="M8 -15q3 4 0 6q-3 -2 0 -6z" fill="#8fd6ff"/>`:`<path d="M-4 -11q4 5 8 0z" fill="#8c2340" stroke="${OUT}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  return s;}
+function bip(parle=0,c=0,triste=0){const v=reduit?0:Math.sin(c*3)*2;let s=`<ellipse cx="0" cy="0" rx="18" ry="4" fill="#2b2b4a" opacity=".22"/><g transform="translate(0 ${r1(-8+v)})">`;
+  s+=`<path d="M-8 -3l-5 9h26l-5 -9z" fill="#ffb43a" ${S}/><path d="M0 -74v-10" stroke="${OUT}" stroke-width="3"/><circle cx="0" cy="-87" r="5" fill="${parle?'#ff4d5e':'#ffd84d'}" ${S}/>`;
+  s+=parle?`<path d="M17 -27l13 -14" stroke="${OUT}" stroke-width="7" stroke-linecap="round"/><path d="M17 -27l13 -14" stroke="#9fb4c9" stroke-width="3.5" stroke-linecap="round"/><circle cx="31" cy="-43" r="5" fill="#ffb43a" ${S}/>`:`<path d="M17 -27l9 13" stroke="${OUT}" stroke-width="7" stroke-linecap="round"/><path d="M17 -27l9 13" stroke="#9fb4c9" stroke-width="3.5" stroke-linecap="round"/><circle cx="27" cy="-12" r="5" fill="#ffb43a" ${S}/>`;
+  s+=`<path d="M-17 -27l-9 13" stroke="${OUT}" stroke-width="7" stroke-linecap="round"/><path d="M-17 -27l-9 13" stroke="#9fb4c9" stroke-width="3.5" stroke-linecap="round"/><circle cx="-27" cy="-12" r="5" fill="#ffb43a" ${S}/>`;
+  s+=`<rect x="-18" y="-36" width="36" height="34" rx="10" fill="#dfe9f3" ${S}/><circle cx="0" cy="-19" r="8" fill="#5cc8f2" ${S}/>${T(0,-14.5,'≈',{s:14})}<rect x="-26" y="-75" width="52" height="37" rx="12" fill="#eef4fa" ${S}/><rect x="-20" y="-69" width="40" height="25" rx="8" fill="#1d2456"/>`;
+  s+=triste?`<path d="M-13 -58l6 -3M13 -58l-6 -3" stroke="#7df0ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="-9" cy="-55" r="2.8" fill="#7df0ff"/><circle cx="9" cy="-55" r="2.8" fill="#7df0ff"/><path d="M-5 -47q5 -4 10 0" fill="none" stroke="#7df0ff" stroke-width="2.2" stroke-linecap="round"/>`
+    :`<circle cx="-9" cy="-59" r="4" fill="#7df0ff"/><circle cx="9" cy="-59" r="4" fill="#7df0ff"/><path d="M-6 -51q6 ${parle?8:5} 12 0" fill="${parle?'#7df0ff':'none'}" stroke="#7df0ff" stroke-width="2.2" stroke-linecap="round"/>`;
+  return s+'</g>';}
+/* Nova, l'astronaute ; club = angle du club de golf (ou null) */
+function nova(club=null,joie=0){let s='';
+  s+=`<rect x="-24" y="-56" width="13" height="30" rx="5" fill="#b9c3d6" ${S}/>`;
+  s+=`<path d="M-8 -24L-11 -5M8 -24L11 -5" stroke="${OUT}" stroke-width="15" stroke-linecap="round"/><path d="M-8 -24L-11 -5M8 -24L11 -5" stroke="#f7f9ff" stroke-width="11" stroke-linecap="round"/><path d="M-19 0q0 -8 9 -8h4v8zM4 0v-8h5q10 0 10 8z" fill="#ff7a3c" ${S}/>`;
+  s+=`<path d="M-15 -24q-2 -32 5 -33h20q7 1 5 33q-15 5 -30 0z" fill="#f7f9ff" ${S}/><path d="M-15 -30h30" stroke="#ff7a3c" stroke-width="4"/><rect x="-7" y="-50" width="14" height="10" rx="3" fill="#5cc8f2" stroke="${OUT}" stroke-width="1.6"/><circle cx="-3" cy="-45" r="1.6" fill="#ff4d5e"/><circle cx="3" cy="-45" r="1.6" fill="#ffd84d"/>`;
+  s+=`<circle cx="0" cy="-73" r="20" fill="#f7f9ff" ${S}/><path d="M-13 -76q0 -11 14 -11t14 11v5q0 10 -14 10t-14 -10z" fill="#5a3420" ${S}/><ellipse cx="2" cy="-71" rx="10" ry="9" fill="#c98a5e"/><path d="M-9 -74q2 -10 12 -9q8 1 9 8q-10 0 -13 -5q-2 5 -8 6z" fill="#2d1a10"/><circle cx="-1" cy="-71" r="1.9" fill="#1b1b2f"/><circle cx="7" cy="-71" r="1.9" fill="#1b1b2f"/><path d="M-1 -66q4 ${joie?6:3} 8 0" fill="${joie?'#fff':'none'}" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/><path d="M-9 -83q5 -4 10 -3" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8"/>`;
+  const bras=(d)=>`<path d="${d}" fill="none" stroke="${OUT}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f7f9ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(club!=null){const a=club*Math.PI/180,mx=20*Math.sin(a),my=-50+20*Math.cos(a),ex=mx+32*Math.sin(a),ey=my+32*Math.cos(a);
+    s+=`<path d="M${r1(mx)} ${r1(my)}L${r1(ex)} ${r1(ey)}" stroke="${OUT}" stroke-width="5" stroke-linecap="round"/><path d="M${r1(mx)} ${r1(my)}L${r1(ex)} ${r1(ey)}" stroke="#ffd84d" stroke-width="2.4" stroke-linecap="round"/><circle cx="${r1(ex)}" cy="${r1(ey)}" r="5" fill="#8b95a8" ${S}/>`;
+    s+=bras(`M-11 -50L${r1(mx)} ${r1(my)}`)+bras(`M11 -50L${r1(mx)} ${r1(my)}`)+`<circle cx="${r1(mx)}" cy="${r1(my)}" r="6" fill="#ff7a3c" ${S}/>`;}
+  else s+=joie?bras('M-13 -50L-26 -68')+bras('M13 -50L26 -68'):bras('M-13 -50L-22 -32')+bras('M13 -50L22 -32');
+  return s;}
+function bulle(x,y,w,txt,qx,qy){return `<path d="M${qx-14} ${y+30}L${qx} ${qy}L${qx+10} ${y+30}z" fill="#fff" ${S}/><rect x="${x}" y="${y}" width="${w}" height="38" rx="13" fill="#fff" ${S}/><rect x="${qx-12}" y="${y+29}" width="20" height="7" fill="#fff"/>`+T(x+w/2,y+26,txt);}
+const cadre=(s,l)=>`<svg viewBox="0 0 520 330" role="img" aria-label="${l}">${FOND}${s}</svg>`;
+
+/* ---------- la scène : Bip imprime un nombre qui ne s'arrête jamais ---------- */
+function pizzas(){let s='';for(let k=0;k<3;k++)s+=`<rect x="${-34+k*2}" y="${-14-k*13}" width="68" height="13" rx="2" fill="${k%2?'#f3e2c0':'#fff3d9'}" ${S}/>`;
+  return s+`<g transform="translate(2 -50)"><path d="M-22 8Q0 -4 22 8L0 -30z" fill="#ffd05a" ${S} transform="rotate(180 0 -8)"/><path d="M-23 -24Q0 -36 23 -24" fill="none" stroke="#c9782f" stroke-width="7" stroke-linecap="round"/><circle cx="-7" cy="-17" r="4" fill="#e0483e"/><circle cx="7" cy="-14" r="4" fill="#e0483e"/><circle cx="0" cy="-3" r="3.4" fill="#e0483e"/></g>`;}
+/* n : nombre de chiffres imprimés */
+function scene(n,c,o={}){let s='';const L=33,secoue=o.bug&&!reduit?Math.sin(c*45)*2.5:0;
+  if(n>0){const txt=('6,'+'6'.repeat(400)).slice(0,n);
+    for(let k=0;k*L<n;k++){const m=txt.slice(k*L,(k+1)*L),y=14+k*34,x1=k*L+L<n?510:26+m.length*14.6;
+      s+=`<rect x="10" y="${y}" width="${r1(x1-10)}" height="28" fill="#fff" stroke="${OUT}" stroke-width="1.6"/>`+T(18,y+21,m,{a:'start',f:'Space Mono,Courier New,monospace',s:23,c:'#d62839'}).replace('<text ',`<text textLength="${r1(m.length*14.6)}" `);}}
+  [[104,284],[140,298],[176,284]].forEach(([x,y],i)=>{const b=reduit||!o.fete?0:Math.abs(Math.sin(c*4+i))*8;s+=placer(x,y-b,1.15,zorb(i+(i===2?2:0),o.bug?0:1,c));});
+  s+=placer(40,292,1,nova(null,o.fete))+placer(282,296,1.05,pizzas())+placer(440+secoue,292,1.1,bip(o.dit||o.bug?1:0,c,0));
+  if(o.prix)s+=`<path d="M206 84h150l22 26l-22 26h-150z" fill="#ffe45e" ${S}/><circle cx="360" cy="110" r="5" fill="#fff" ${S}/>`+T(276,121,o.prix,{s:32,f:'Space Mono,monospace'});
+  return cadre(s,'Sur la Lune, Nova a acheté trois pizzas pour ses amis les Zorbs ; Bip le robot calcule le prix d\'une pizza');}
+
+const ETAPES=[
+  {d:c=>scene(0,c),q:"Nova achète 3 pizzas pour ses amis les Zorbs. Elle paie 20 € en tout. Les 3 pizzas sont au même prix. Quel calcul donne le prix d'une pizza ?"},
+  {d:c=>scene(0,c),btn:'▶ Lancer Bip',T:5,a:(t,c)=>scene(Math.floor(lerp(0,152,Math.pow(cl(t/4.8),1.7))),c,{bug:1}),q:"Bip le robot calcule 20 ÷ 3."},
+  {d:c=>scene(152,c,{bug:1}),q:"Au secours, Bip ne s'arrête plus ! On ne peut pas payer 6,666666… €. Quel prix écrire sur l'étiquette : 6 € ; 6,66 € ou 6,67 € ? Vote !"},
+  {d:c=>scene(0,c,{fete:1,prix:'6,67 €'}),q:"La plus petite pièce est 1 centime : on arrondit au centième. Le chiffre juste après est 6, donc on prend 6,67.",v:"20 ÷ 3 = 6,666… donc une pizza coûte environ 6,67 €"}
+];
+(function(){
+  const sec=$('#act1'),fig=$('[data-fig]',sec),q=$('[data-q]',sec),v=$('[data-v]',sec),nx=$('[data-next]',sec);
+  let i=0,t0=null,raf=0;
+  function boucle(){const e=ETAPES[i],n=performance.now(),c=n/1000;
+    if(t0!=null){const t=(n-t0)/1000;if(t>=e.T){t0=null;i++;show();return;}fig.innerHTML=e.a(t,c);}
+    else fig.innerHTML=e.d(c);
+    if(!reduit)raf=requestAnimationFrame(boucle);}
+  function show(){cancelAnimationFrame(raf);const e=ETAPES[i];q.textContent=esp(e.q);
+    v.className='verdict'+(e.v?' ok':'');v.textContent=esp(e.v||'');nx.textContent=e.btn||'Suite';nx.disabled=false;boucle();
+    if(i===ETAPES.length-1)nx.hidden=true;}
+  nx.addEventListener('click',()=>{const e=ETAPES[i];if(t0!=null)return;
+    if(e.a&&!reduit){nx.disabled=true;t0=performance.now();return;}
+    i++;show();});
+  show();
+})();
+
+/* ---------- chrono du petit test ---------- */
+(function(){const h=$('.clock'),go=$('[data-go]');let fin=0,reste=720,id=0;
+  const aff=()=>{h.textContent=Math.floor(reste/60)+':'+String(reste%60).padStart(2,'0');h.classList.toggle('fin',reste===0);};
+  const stop=()=>{clearInterval(id);id=0;go.textContent=reste&&reste<720?'Reprendre':'Démarrer';};
+  go.onclick=()=>{if(id)return stop();if(!reste)return;fin=Date.now()+reste*1000;go.textContent='Pause';id=setInterval(()=>{reste=Math.max(0,Math.ceil((fin-Date.now())/1000));aff();if(!reste)stop();},200);};
+  $('[data-raz]').onclick=()=>{reste=720;stop();aff();};
+})();
+
+$$('[data-ind]').forEach(b=>b.onclick=()=>{const u=b.closest('.ex').querySelector('.ind'),o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Cacher l\'indice':'Un indice ?';});
+/* ---------- les scènes des problèmes : u va de 0 à 1 ---------- */
+const PEAU=['#f6c9a0','#c98a5e','#8a5a3a','#eab58a','#a86f48'],CHEV=['#3a2416','#1f1410','#c9802f','#6b3f22','#e2b04a'],PULL=['#ff7a3c','#3f7bff','#2fa866','#c04fd0','#ffcf33','#e0483e'];
+const MO='Space Mono,monospace';
+const qr=(x,y,q,a,o)=>`<g class="q">${T(x,y,q,o)}</g><g class="ans">${T(x,y,a,{...o,c:'#17703f'})}</g>`;
+const etiq=(x,y,w,t,o={})=>`<rect x="${r1(x-w/2)}" y="${r1(y-24)}" width="${w}" height="33" rx="8" fill="${o.f||'#ffe45e'}" ${S}/>`+(o.a?qr(x,y,t,o.a,{f:MO}):T(x,y,t,{f:MO}));
+const ciel=(sol)=>`<rect width="520" height="230" fill="#dff1ff"/><circle cx="52" cy="40" r="19" fill="#ffd84d"/><path d="M150 46q4 -17 21 -13q9 -15 25 -5q17 -2 17 18zM318 34q3 -12 16 -10q8 -11 20 -3q13 -1 13 13z" fill="#fff"/><path d="M0 150q120 -46 260 -14t260 -12V230H0z" fill="#a9d99a"/><rect y="${sol}" width="520" height="${230-sol}" fill="#8b90a8"/>`;
+/* enfant de 140 px de haut, pieds en 0,0 ; pas : angle de marche */
+function enfant(i,pas=0,long=0,bras=0){const pe=PEAU[i%5],ch=CHEV[i%5],pu=PULL[i%6],a=pas*13;let g='';
+  if(long)g+=`<path d="M-23 -120q-6 44 -4 50h54q2 -6 -4 -50z" fill="${ch}" ${S}/>`;
+  g+=`<path d="M-7 -42L${r1(-7+a)} -6M7 -42L${r1(7-a)} -6" stroke="${OUT}" stroke-width="15" stroke-linecap="round"/><path d="M-7 -42L${r1(-7+a)} -6M7 -42L${r1(7-a)} -6" stroke="#4a62b8" stroke-width="11" stroke-linecap="round"/>`;
+  [-7+a,7-a].forEach(x=>g+=`<path d="M${r1(x-8)} 0q0 -8 9 -8q12 1 13 8z" fill="#fff" ${S}/>`);
+  const br=(x,s2)=>{const ex=bras?x+s2*13:x+s2*(6+Math.abs(a)*.5),ey=bras?-62:-46;return `<path d="M${x} -80L${r1(ex)} ${ey}" stroke="${OUT}" stroke-width="13" stroke-linecap="round"/><path d="M${x} -80L${r1(ex)} ${ey}" stroke="${pu}" stroke-width="9" stroke-linecap="round"/><circle cx="${r1(ex)}" cy="${ey+2}" r="5.5" fill="${pe}" ${S}/>`;};
+  g+=br(-16,-1)+br(16,1)+`<path d="M-20 -86q20 -8 40 0l-3 48h-34z" fill="${pu}" ${S}/>`;
+  return g+`<g transform="translate(0 -116)">${visage(i,long)}</g>`;}
+function visage(i,long=0){const pe=PEAU[i%5],ch=CHEV[i%5];
+  let g=`<ellipse cx="0" cy="1" rx="21" ry="22" fill="${pe}" ${S}/><circle cx="-8" cy="3" r="2.6" fill="#1b1b2f"/><circle cx="8" cy="3" r="2.6" fill="#1b1b2f"/><circle cx="-13" cy="9" r="3" fill="#ff8a8a" opacity=".5"/><circle cx="13" cy="9" r="3" fill="#ff8a8a" opacity=".5"/><path d="M-6 11q6 6 12 0" fill="none" stroke="${OUT}" stroke-width="2" stroke-linecap="round"/>`;
+  g+=long||i%3===0?`<path d="M-22 6q-6 -29 22 -29t22 29q-6 -4 -8 -14q-14 6 -28 -2q-1 11 -8 16z" fill="${ch}" ${S}/>`:i%3===1?`<path d="M-21 0q-5 -23 21 -23t21 23l-6 -7l-7 3l-8 -5l-8 5l-7 -3z" fill="${ch}" ${S}/>`:`<path d="M-21 -1q-2 -22 21 -22t21 22q-20 -13 -42 0z" fill="${ch}" ${S}/>`;
+  return g;}
+const vue=(g,l,h=230)=>`<svg viewBox="0 0 520 ${h}" role="img" aria-label="${l}">${g}</svg>`;
+const SC={
+pompe:{T:3600,f:u=>{const l=12*u;let g=ciel(178);
+  g+=`<path d="M40 176q-12 0 -12 -14v-22q2 -14 18 -16l28 -6q22 -34 40 -34h62q26 0 46 38l28 6q18 4 18 24v14q0 10 -12 10z" fill="#ff7a3c" ${S}/><path d="M84 116q16 -24 32 -24h20v24zM146 92h30q18 2 30 24h-60z" fill="#cfeeff" ${S}/><path d="M141 92v80M150 132h14" stroke="${OUT}" stroke-width="2.4" stroke-linecap="round"/>`;
+  [82,214].forEach(x=>g+=`<circle cx="${x}" cy="178" r="22" fill="#2b2b4a"/><circle cx="${x}" cy="178" r="10" fill="#dfe9f3" ${S}/>`);
+  g+=`<g transform="translate(182 111) scale(.52)">${visage(1,1)}</g>`+placer(292,200,1.05,enfant(3,0,0,1));
+  g+=`<path d="M330 120q-34 72 -58 40t-22 -26" fill="none" stroke="${OUT}" stroke-width="7" stroke-linecap="round"/><path d="M262 124l-20 6l4 14l20 -6z" fill="#17703f" ${S}/>`;
+  if(u>0&&u<1)for(let k=0;k<4;k++){const w=(u*9+k/4)%1;g+=`<circle cx="${r1(330-62*w)}" cy="${r1(120+Math.sin(w*3)*46)}" r="3" fill="#ffe45e"/>`;}
+  g+=`<rect x="326" y="10" width="180" height="172" rx="12" fill="#17703f" ${S}/><rect x="316" y="180" width="200" height="12" rx="4" fill="#5b6080" ${S}/>`;
+  [[18,l.toFixed(1).replace('.',',')+' L'],[72,'1,789 €/L']].forEach(([y,t])=>g+=`<rect x="338" y="${y}" width="156" height="44" rx="6" fill="#d9f7df" ${S}/>`+T(416,y+30,t,{f:MO,s:23}));
+  g+=`<rect x="338" y="126" width="156" height="46" rx="6" fill="#ffe45e" ${S}/>`+qr(416,158,'? €','21,47 €',{f:MO,s:25});
+  return vue(g,'Une voiture fait le plein : la pompe affiche les litres, le prix d\'un litre est 1,789 €, le montant est caché');}},
+cadeau:{T:5200,f:u=>{let g=`<rect width="520" height="230" fill="#fff4d6"/><rect y="196" width="520" height="34" fill="#e2b77a"/><path d="M0 196H520" stroke="${OUT}" stroke-width="2"/>`,p='';
+  for(let i=0;i<27;i++){const li=Math.floor(i/9),x=28+(i%9)*35+(li%2?8:0),y=48+li*58,w=cl(u*30-i,0,3)/3;
+    g+=`<g transform="translate(${x} ${y}) scale(.72)"><path d="M-22 44q0 -22 22 -22t22 22z" fill="${PULL[i%6]}" ${S}/>${visage(i*7%15,i%4===0)}</g>`;
+    if(w>0&&w<1)p+=`<circle cx="${r1(lerp(x,430,w))}" cy="${r1(lerp(y,132,w)-70*4*w*(1-w)*.6)}" r="9" fill="#ffcf33" ${S}/>`+T(lerp(x,430,w),lerp(y,132,w)-70*4*w*(1-w)*.6+5,'€',{s:13});}
+  g+=p+`<rect x="366" y="136" width="128" height="62" rx="6" fill="#3f7bff" ${S}/><rect x="400" y="130" width="60" height="9" rx="4" fill="${OUT}"/>`+etiq(430,176,108,'8 €',{f:'#fff'});
+  g+=`<g transform="translate(378 36)"><path d="M-16 -20h30v40h-30q-6 0 -6 -6v-28q0 -6 6 -6z" fill="#e0483e" ${S}/><path d="M-22 14q0 -5 6 -5h30" fill="none" stroke="#fff" stroke-width="3"/><path d="M-8 -10h14" stroke="#ffe45e" stroke-width="4" stroke-linecap="round"/></g>`+etiq(458,43,104,'32,50 €',{f:'#fff'});
+  g+=`<g transform="translate(378 92)"><path d="M-10 4L0 28L10 4z" fill="#a9d99a" ${S}/>${[[-11,-4,'#ff8fb3'],[11,-4,'#ffcf33'],[0,-12,'#e0483e'],[0,2,'#c04fd0']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" ${S}/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join('')}</g>`+etiq(458,99,104,'17,90 €',{f:'#fff'});
+  return vue(g,'27 élèves mettent chacun la même somme dans une boîte qui contient déjà 8 €, pour un livre à 32,50 € et un bouquet à 17,90 €');}},
+roue:{T:2600,f:u=>{const R=56,P=Math.PI*112,A=74,Y=156,x=A+P*u;let g=ciel(Y),ra='';
+  g+=`<path d="M${A} ${Y+2}H${r1(x)}" stroke="#d62839" stroke-width="7"/>`;
+  for(let k=0;k<12;k++){const a=k*Math.PI/6;ra+=`<path d="M0 0L${r1(50*Math.sin(a))} ${r1(-50*Math.cos(a))}" stroke="#8b95a8" stroke-width="1.8"/>`;}
+  g+=placer(x,Y-R,1,`<circle r="51" fill="#fff" opacity=".35"/><circle r="52" fill="none" stroke="${OUT}" stroke-width="8"/>${ra}<circle r="7" fill="#ffb43a" ${S}/><circle cy="52" r="6" fill="#d62839" stroke="#fff" stroke-width="2"/>`,360*u);
+  if(u===0)g+=`<path d="M${A+72} ${Y-2*R}h12M${A+72} ${Y}h12M${A+78} ${Y-2*R}V${Y}" stroke="${OUT}" stroke-width="2.4"/>`+T(A+92,Y-R+7,'0,70 m',{a:'start'});
+  if(u===1)g+=`<path d="M${A} ${Y+14}v14H${r1(x)}v-14" fill="none" stroke="#fff" stroke-width="2.6"/>`+etiq((A+x)/2,Y+38,104,'? m',{a:'2,20 m'});
+  return vue(g,'Une roue de 0,70 m de diamètre avance d\'un tour complet et laisse une trace rouge sur la route');}},
+planche:{T:5600,f:u=>{const n=u*6,k=Math.min(5,Math.floor(n)),w=n-k,X=35,B=[0,54,120,186,252,318,384,450];let g=`<rect width="520" height="230" fill="#f3e6d2"/><path d="M0 40H520M0 80H520M0 120H520" stroke="#e2cfae" stroke-width="2"/><rect y="200" width="520" height="30" fill="#b98a57"/>`;
+  g+=`<path d="M340 24h70M352 24v26l-5 12h10l-5 -12M388 24v32" stroke="${OUT}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="388" cy="58" r="9" fill="none" stroke="#e0483e" stroke-width="5"/>`;
+  const xs=X+B[k+1],scie=u>0&&u<1,xn=scie?lerp(X+(k?B[k]:B[7]-10),xs,ease(w/.3))+34:X+B[7]-10;
+  g+=placer(xn,200,.98,enfant(2,0,1,1));
+  [100,420].forEach(x=>g+=`<path d="M${x-20} 202L${x-6} 160M${x+20} 202L${x+6} 160" stroke="${OUT}" stroke-width="9" stroke-linecap="round"/><path d="M${x-20} 202L${x-6} 160M${x+20} 202L${x+6} 160" stroke="#8a5a2e" stroke-width="5" stroke-linecap="round"/><rect x="${x-32}" y="154" width="64" height="9" rx="2" fill="#8a5a2e" ${S}/>`);
+  const coup=u===1?6:k;
+  for(let i=0;i<7;i++){const a=i>0&&i<=coup,b=i<coup,x1=X+B[i]+(a?2.5:0),x2=X+B[i+1]-(b?2.5:0);
+    g+=`<rect x="${r1(x1)}" y="126" width="${r1(x2-x1)}" height="28" fill="${i===0&&coup>0?'#b9c3d6':'#e8ab5a'}"/><path d="M${r1(x1)} 126H${r1(x2)}M${r1(x1)} 154H${r1(x2)}${a||i===0?`M${r1(x1)} 126V154`:''}${b||i===6?`M${r1(x2)} 126V154`:''}" stroke="${OUT}" stroke-width="2.4"/><path d="M${r1(x1+8)} 136h${B[i+1]-B[i]-22}M${r1(x1+14)} 145h${B[i+1]-B[i]-30}" stroke="#8a5a2e" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;}
+  if(scie){const d=Math.sin(w*Math.PI*8)*9;g+=`<g transform="translate(${xs} ${r1(118+w*24)}) rotate(-24) translate(${r1(d)} 0)"><path d="M-46 0H22V-16H-46z" fill="#dfe9f3" ${S}/><path d="M-46 0l5 5l5 -5l5 5l5 -5l5 5l5 -5l5 5l5 -5l5 5l5 -5l5 5l5 -5l5 5l5 -5" fill="#dfe9f3" ${S}/><path d="M22 -20h20q8 12 0 24H22z" fill="#e0483e" ${S}/></g><circle cx="${xs-6}" cy="${r1(160+w*30)}" r="2.4" fill="#c98f45"/><circle cx="${xs+5}" cy="${r1(158+((w*3)%1)*36)}" r="2" fill="#c98f45"/>`;}
+  if(u===0)g+=`<path d="M${X} 118v-12H${X+B[7]}v12" fill="none" stroke="${OUT}" stroke-width="2.4"/>`+etiq(230,104,104,'2,50 m',{f:'#fff'});
+  if(coup>0)g+=etiq(X+B[1]/2+8,104,86,'30 cm',{f:'#fff'});
+  if(u===1)g+=`<path d="M${X+B[2]+2} 118v-12H${X+B[3]-2}v12" fill="none" stroke="${OUT}" stroke-width="2.4"/>`+etiq(X+(B[2]+B[3])/2,96,88,'? cm',{a:'37 cm'});
+  return vue(g,'Nour coupe un morceau de 30 cm dans une planche de 2,50 m, puis partage le reste en six morceaux de même longueur');}},
+manege:{T:3800,f:u=>{const Y=206,m=cl(u/.75),x=lerp(60,268,m);let g=`<rect width="520" height="230" fill="#dff1ff"/><path d="M0 176q130 -30 260 -10t260 -6V230H0z" fill="#a9d99a"/><rect y="${Y}" width="520" height="24" fill="#e8d3a2"/>`;
+  const ry=t=>104+58*Math.cos(t/520*Math.PI*4)*(1-t/900);let d='';for(let t=0;t<=520;t+=8)d+=(t?'L':'M')+t+' '+r1(ry(t)-24);
+  for(let t=20;t<520;t+=40)g+=`<path d="M${t} ${r1(ry(t)-24)}V${Y}" stroke="#c7a3e8" stroke-width="4"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#8a4fd0" stroke-width="7"/>`;
+  for(let k=0;k<3;k++){const t=u*430+20+k*30,an=Math.atan2(ry(t+3)-ry(t-3),6)*180/Math.PI;g+=placer(t,ry(t)-28,1,`<circle cx="0" cy="-22" r="7" fill="${PEAU[k]}" ${S}/><path d="M-13 -16H13V0H-13z" fill="${PULL[k*2]}" ${S}/>`,an);}
+  g+=`<rect x="306" y="40" width="12" height="${Y-40}" fill="#fff" ${S}/>`;for(let k=0;k<7;k++)g+=`<path d="M306 ${66+k*20}h12" stroke="${OUT}" stroke-width="2"/>`;
+  g+=`<path d="M232 65H318" stroke="${OUT}" stroke-width="7"/><path d="M234 65H316" stroke="#e0483e" stroke-width="3.4"/>`;
+  g+=placer(x,Y,1,enfant(6,u>0&&m<1?Math.sin(u*46):0,1));
+  g+=etiq(368,54,100,'1,40 m',{f:'#fff'});if(u===1||u===0)g+=etiq(u?172:148,u?136:136,112,'? m',{a:'1,396 m'});
+  g+=`<g class="ans"><circle cx="428" cy="146" r="66" fill="#fff" stroke="${OUT}" stroke-width="5"/><path d="M368 124H488" stroke="#e0483e" stroke-width="7"/><path d="M373 182Q428 122 483 182Q428 232 373 182z" fill="${CHEV[1]}"/><path d="M428 129V151" stroke="#17703f" stroke-width="4"/>${T(462,152,'4 mm',{s:20,c:'#17703f'})}</g>`;
+  return vue(g,'Zoé passe sous la toise du grand huit placée à 1,40 m');}}
+};
+Object.keys(SC).forEach(k=>{const f=$(`[data-sc="${k}"]`),b=$(`[data-play="${k}"]`),o=SC[k];f.innerHTML=o.f(0);
+  b.onclick=()=>{const fin=()=>{f.innerHTML=o.f(1);b.disabled=false;b.textContent='▶ Encore';};if(reduit)return fin();b.disabled=true;const t0=performance.now();
+    requestAnimationFrame(function go(n){const u=(n-t0)/o.T;if(u>=1)return fin();f.innerHTML=o.f(cl(u,.0001,1));requestAnimationFrame(go);});};});
+$('[data-bilan]').onclick=e=>{const r=$('.regle'),o=r.hidden;r.hidden=!o;e.target.textContent=o?'Cacher':'Afficher';};
+{const w=document.createTreeWalker($('.wrap'),4);let n;while(n=w.nextNode())if(!n.parentElement.closest('svg'))n.data=esp(n.data);}
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-sol]');if(!bt)return;const s=bt.closest('.ex');const on=s.classList.toggle('show');bt.textContent=on?'Cacher la correction':'Correction';bt.classList.toggle('main',on);bt.setAttribute('aria-pressed',on);});
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<style id="nuance-chapitre">/* Nuance du cahier : ch9 */:root:root:root{--bg:#f6fbf3;--grid:#d8ebd0;--line:#bfdcb3}</style>

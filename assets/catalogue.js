@@ -990,13 +990,37 @@ window.SITE = {
               ],
               exemple: "La feuille de Gribouille est à 3,7 m : 3 < 3,7 < 4, et 3,7 est à 3 dixièmes de 4 mais à 7 dixièmes de 3. Donc 3,7 ≈ 4.",
               savoir: "arrondir un nombre décimal à l'unité, au dixième ou au centième."
+            },
+            {
+              titre: "Bip ne s'arrête plus !", duree: "50 min",
+              contenu: [
+                "Petit test A/B (12 min, seul, sans calculatrice) sur les séances 1 à 4 : comparer, une course à classer (gagnant, rangement, temps à intercaler, arrondi), puis encadrer et arrondir un nombre, sur 10.",
+                "Les pizzas de Nova (5 min, projeté, pas à pas) : 3 pizzas coûtent 20 €. Bip le robot calcule 20 ÷ 3 et imprime 6,666666… sans s'arrêter. Quel prix écrire sur l'étiquette ? On vote entre 6 €, 6,66 € et 6,67 €, puis on arrondit au centime.",
+                "Problèmes à étapes (30 min, cahier, calculatrice) : une seule question par problème, à l'élève de trouver les étapes ; une scène animée à lancer avant de chercher, un bouton « Un indice ? » pour ceux qui bloquent. Problème 1 (2 étapes), la station-service : 12 L à 1,789 € le litre, la monnaie sur 30 €.",
+                "Problème 2 (3 étapes), le cadeau de la classe : un livre et un bouquet, 8 € déjà dans la boîte, le reste partagé entre 27 élèves.",
+                "Problème 3 (3 étapes et une conversion), la roue du vélo, rappel du chapitre 5 : 500 tours à l'aller, autant au retour, en kilomètres.",
+                "Problème 4 (3 étapes), la planche : 2,50 m, un morceau de 30 cm en moins, le reste en 6 morceaux égaux.",
+                "Problème 5 (3 étapes), le grand huit : Zoé mesurait 1,348 m et grandit de 4 mm par mois ; peut-elle monter à 1,40 m ? On compare avec le vrai nombre, pas avec son arrondi.",
+                "Défi (pour les rapides), rappel du chapitre 7 : 7 stylos coûtent 9 €, combien coûtent 100 stylos ? Tom arrondit trop tôt, Lina à la fin.",
+                "Bilan (3 min) : affiché à la fin seulement."
+              ],
+              ressources: ["6e-ch9-s5"],
+              retenir: [
+                "Je cherche les **étapes** : que dois-je calculer en premier ? J'écris les longueurs dans la **même unité**.",
+                "J'**arrondis à la fin**, au rang demandé. Un **prix** s'arrondit au centime : au **centième**.",
+                "J'écris une **phrase** avec l'unité.",
+                "À ne pas confondre : pour **comparer** à une limite, je garde le **vrai nombre**. 1,396 m est plus petit que 1,40 m."
+              ],
+              exemple: "3 pizzas coûtent 20 €. 20 ÷ 3 = 6,666… donc une pizza coûte environ 6,67 €.",
+              savoir: "résoudre un problème à plusieurs étapes et arrondir le résultat au bon rang."
             }
           ],
           ressources: [
             { id: "6e-ch9-s1", type: "exos", titre: "Séance 1 — Qui a sauté le plus loin ?", resume: "Les Jeux du collège : Inès et Tom au saut en longueur, un vote, une animation, un zoom en dixièmes puis en centièmes pour comprendre pourquoi 4,5 > 4,15. Plus grand, plus petit ou égal ?, qui a raison ?, le chiffre caché, le gagnant, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
             { id: "6e-ch9-s2", type: "exos", titre: "Séance 2 — Panique au CDI !", resume: "Pixel, le chat du CDI, fait tomber les livres : on les range par leur cote, en tas selon la partie entière puis avec autant de chiffres après la virgule. Trois livres doivent aller entre 4,5 et 4,51 : impossible ? On zoome pour intercaler. Remets les livres en rayon (avec des conversions), les étiquettes tombées, les cotes en quotients, la foire aux livres, avec des questions ★ plus difficiles et un défi. Avec corrections.", ajout: "2026-12-18" },
             { id: "6e-ch9-s3", type: "exos", titre: "Séance 3 — Le trésor de l'île aux Décimales", resume: "La capitaine Maëlle et son perroquet Coco cherchent un coffre enterré à 3,472 m du palmier : on plante deux drapeaux à l'unité, puis on zoome au dixième et au centième, et le trou à creuser rétrécit. Les coffres de l'île, les cartes au trésor (droites graduées), Coco s'emmêle les plumes (juste ou faux, avec des conversions), le partage du butin (quotients et π) et le défi du code du coffre. Avec corrections.", ajout: "2026-12-22" },
-            { id: "6e-ch9-s4", type: "exos", titre: "Séance 4 — Gribouille et les nénuphars", resume: "Gribouille la grenouille saute sur le nénuphar le plus proche : on arrondit à l'unité, au dixième, au centième, avec le cas du milieu, le double arrondi de Bob le crapaud et 9,96 ≈ 10. Les feuilles de la mare, les chiffres effacés, Bob le crapaud (juste ou faux, avec des conversions), la calculatrice de la mare (quotients et π) et le défi du nombre de Gribouille. Avec corrections.", ajout: "2026-12-22" }
+            { id: "6e-ch9-s4", type: "exos", titre: "Séance 4 — Gribouille et les nénuphars", resume: "Gribouille la grenouille saute sur le nénuphar le plus proche : on arrondit à l'unité, au dixième, au centième, avec le cas du milieu, le double arrondi de Bob le crapaud et 9,96 ≈ 10. Les feuilles de la mare, les chiffres effacés, Bob le crapaud (juste ou faux, avec des conversions), la calculatrice de la mare (quotients et π) et le défi du nombre de Gribouille. Avec corrections.", ajout: "2026-12-22" },
+            { id: "6e-ch9-s5", type: "exos", titre: "Séance 5 — Bip ne s'arrête plus !", resume: "3 pizzas coûtent 20 € : Bip le robot calcule le prix d'une pizza et imprime 6,666666… sans s'arrêter ! Puis cinq problèmes à plusieurs étapes, avec une scène animée et un indice : la station-service, le cadeau de la classe, la roue du vélo, la planche, le grand huit, et un défi. Avec un petit test A/B et les corrections.", ajout: "2026-12-22" }
           ]
         },
         {
