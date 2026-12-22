@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leçon — Expressions littérales (4e)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --froid:#1f56d6; --chaud:#e0402f; --froid-bg:#e8f0ff; --chaud-bg:#ffece8;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 90px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.1rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.3rem,4vw,1.75rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+h3{font:800 1.15rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 4px}
+p{margin:6px 0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:inherit}
+.gl{cursor:help}
+
+/* bandeau */
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 150px 16px 20px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden;min-height:150px}
+header.banniere h1 span{color:var(--fill)}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte .bras{transform-origin:74px 74px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+
+.imprimer{align-self:flex-start;display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 .95rem var(--f-text);text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.imprimer:hover{background:var(--fill-2)}
+
+/* cartes */
+.panel{background:var(--panel);border:2px solid var(--ink);border-top-width:6px;border-radius:8px;padding:14px 16px 16px}
+.panel.c-or{border-top-color:var(--amber)}.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:var(--amber);color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* énoncés encadrés */
+.cadre{position:relative;background:#fff8d6;border:3px solid #c79a00;border-radius:12px;padding:18px 16px 12px;margin:16px 0 10px}
+.cadre .tag{position:absolute;top:-15px;left:14px;background:var(--ink);color:var(--fill);font:800 1.05rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;padding:2px 14px;border-radius:12px}
+.cadre p{font-size:1.08rem;margin:4px 0}
+.cadre .big{font:700 1.5rem/1.3 var(--f-num);text-align:center;background:#fff;border:2px solid #c79a00;border-radius:10px;padding:4px 10px;margin:8px 0}
+.plus{color:#17703f}.moins{color:var(--chaud)}
+
+/* le marcheur : règles */
+.regles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:700px){.regles{grid-template-columns:minmax(0,1fr)}}
+.regle{border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.regle b.t{display:block;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.regle p{margin:2px 0;font-size:.98rem}
+.tag-op{display:inline-block;min-width:1.6em;text-align:center;font:700 1.15rem/1.25 var(--f-num);background:var(--fill-2);border:1.5px solid var(--amber);border-radius:5px}
+
+/* saisies */
+.saisie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0;font-size:1rem}
+.saisie label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.saisie input,.saisie select{font:700 1.3rem/1.2 var(--f-num);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:3px 6px;background:#fff;width:4.6em}
+.saisie select{width:auto}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.num{font-size:1.1rem}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* rédaction type */
+.lignes{background:#fffef8;border:2px solid var(--line);border-radius:8px;padding:2px 12px;margin:8px 0}
+.lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0 7px 36px;position:relative;border-bottom:1px solid var(--grid)}
+.lg:last-child{border-bottom:none}
+.lg .n{position:absolute;left:0;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--fill);font:700 .85rem var(--f-num);display:flex;align-items:center;justify-content:center;line-height:1}
+.lg .txt{font:600 1.4rem/1.3 var(--f-num)}
+.lg .note{font-size:.88rem;line-height:1.35;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.lg.fin .txt{font-weight:700}
+.lg.fin .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+@media (max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}.lg .note{border-left:none;padding-left:0}}
+.b1{background:var(--blue-bg);box-shadow:0 0 0 2px var(--blue);border-radius:4px;padding:0 3px}
+.b2{background:var(--magenta-bg);box-shadow:0 0 0 2px var(--magenta);border-radius:4px;padding:0 3px}
+.res{font-weight:600;margin:6px 0}
+.res:empty{display:none}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+.controle{margin:8px 0 0;font-size:.95rem;background:#fff;border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:6px 12px}
+.aide{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+
+/* scène du marcheur */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:8px;overflow-x:auto}
+.scene svg{display:block;width:100%;min-width:560px;height:auto}
+.marche-g{transition:transform .9s ease-in-out}
+.marche-f{transition:transform .45s ease-in-out}
+@media (prefers-reduced-motion:reduce){.marche-g,.marche-f{transition:none}.panel{animation:none}.mascotte .bras{animation:none}}
+
+/* table prolongée */
+table.tp{border-collapse:collapse;margin:8px 0;font:700 1.25rem/1.3 var(--f-num)}
+table.tp td{border:2px solid var(--ink);padding:3px 12px;text-align:center}
+table.tp td.pas{border:none;color:var(--chaud);font-size:1rem;padding:3px 8px}
+table.tp tr.neg td:not(.pas){background:var(--fill)}
+
+/* messieurs */
+.mrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:620px){.mrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mr{text-align:center;border:2px solid var(--line);border-radius:8px;padding:8px 4px;background:#fff}
+.mr svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto}
+.mr b{display:block;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin-top:2px}
+.mr .num{display:block;font-size:1.25rem;margin-top:2px}
+.phrase{font-size:1.05rem;margin:8px 0}
+.jeu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}
+.jeu svg{width:120px;height:auto;flex:none}
+
+/* priorités */
+.marches{list-style:none;margin:8px 0;padding:0;counter-reset:m}
+.marches li{counter-increment:m;position:relative;padding:5px 10px 5px 46px;margin:4px 0;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:1.05rem}
+.marches li::before{content:counter(m);position:absolute;left:8px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);font:800 1.1rem/24px var(--f-num);text-align:center}
+.marches li small{color:var(--muted);font-size:.85rem;margin-left:6px}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:620px){.deux{grid-template-columns:minmax(0,1fr)}}
+.carre{border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;font:600 1.25rem/1.5 var(--f-num)}
+.carre small{display:block;font:400 .85rem var(--f-text);color:var(--muted)}
+.frac{display:inline-block;vertical-align:middle;text-align:center;font:600 1.1em var(--f-num);margin:0 3px}
+.frac span{display:block;padding:0 4px}
+.frac span:first-child{border-bottom:2px solid var(--ink)}
+
+/* à retenir */
+.retenir{border:3px solid var(--ink);border-radius:8px;background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 var(--amber);padding:12px 16px 10px}
+.retenir h2{display:flex;align-items:center;gap:8px}
+.retenir ul{margin:6px 0 0;padding-left:20px}
+.retenir li{margin:6px 0}
+footer{font-size:.8rem;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:8px}
+/* ===== chapitre 7 ===== */
+header.banniere{background:#0f8b8d;padding-right:20px;min-height:0}
+header.banniere h1{max-width:11em}
+@media (min-width:861px){header.banniere{padding-right:360px;min-height:165px}}
+.troupe{position:absolute;right:14px;bottom:-2px;display:flex;align-items:flex-end}
+.troupe .mascotte{position:static;display:block;width:82px;height:auto}
+@media (max-width:860px){.troupe{position:static;margin:0 0 8px}.troupe .mascotte{width:54px}}
+.ph2 .mascotte{position:static;display:block;width:46px;height:58px;margin:-6px 0 -4px auto;flex:none}
+.ph2 .mascotte text{text-transform:none}.ph2 .bras{animation:none}
+.insec{display:inline-block;white-space:nowrap}
+.cadre .big{white-space:normal}
+i.k,i.u,i.v{font:italic 700 1.08em Georgia,"Times New Roman",serif}
+.k{color:var(--amber-text)}.u{color:var(--blue)}.v{color:var(--magenta)}
+.aide0{font-size:.92rem;color:var(--muted)}
+.grp,.grp2{display:inline-flex;align-items:center;gap:4px;font-size:1.25rem}.grp2{gap:14px}
+.saisie select{min-height:40px}
+.dico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+@media (max-width:640px){.dico{grid-template-columns:minmax(0,1fr)}}
+.dico div{display:grid;grid-template-columns:minmax(0,1fr) 4.4em 3.4em;align-items:center;gap:8px;border:2px solid var(--line);border-radius:8px;padding:4px 10px;background:#fff}
+.dico b{font:700 1.4rem/1.2 var(--f-num);white-space:nowrap}
+.dico b.val{text-align:center;background:var(--fill-2);border-radius:6px}
+.scene{overflow:hidden;}
+.scene svg{min-width:0;max-width:640px;margin:0 auto}
+.scene .cap{margin:0;padding:6px 14px 10px;text-align:center;font-weight:600}
+.it{transition:transform 1s cubic-bezier(.45,0,.25,1),opacity .5s}
+.sans .it{transition:none!important}
+@media (prefers-reduced-motion:reduce){.it{transition:none!important}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}
+@media (max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .lg{grid-template-columns:minmax(0,1fr)}.duo .lg .note{border-left:none;padding-left:0}
+.piege{border-left:5px solid var(--chaud);background:var(--chaud-bg);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 0}
+.sens{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin:8px 0}
+.sens .bloc{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 16px 8px;text-align:center;min-width:140px}
+.sens .bloc b{font:700 1.5rem/1.2 var(--f-num);white-space:nowrap}
+.sens small{display:block;font-size:.88rem;color:var(--muted)}
+.sens .fl{display:flex;flex-direction:column;font-weight:700}.sens .d{color:var(--blue)}.sens .f{color:var(--amber-text)}
+.retenir{background:#fffbe6}
+.duo .scene svg{max-width:460px}
+.duo .scene,.duo .lignes{margin:8px 0;height:100%}.duo .scene{display:flex;flex-direction:column;justify-content:center}
+.lg .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+@media (max-width:480px){.sens{flex-wrap:nowrap;gap:6px}.sens .bloc{min-width:0;padding:4px 7px 6px}.sens .bloc b{font-size:1.15rem}.sens .fl{font-size:.8rem;white-space:nowrap}.sens small{font-size:.78rem}}
+.sousdico{margin:10px 0 6px}
+.dico .large{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto minmax(7em,auto)}.dico .large .val{padding:0 10px}
+@media (max-width:480px){.dico .large{grid-template-columns:minmax(0,1fr)}.dico .large b{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 7 · Expressions littérales</span>
+<div class="troupe" aria-hidden="true"><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="robot-lettrix"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><line x1="60" y1="14" x2="60" y2="30" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="11" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/><rect x="30" y="30" width="60" height="42" rx="12" fill="#fff" stroke="#1b2a5e" stroke-width="4"/><circle cx="48" cy="48" r="5" fill="#1b2a5e"/><circle cx="72" cy="48" r="5" fill="#1b2a5e"/><path d="M48 60q12 8 24 0" stroke="#1b2a5e" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="34" y="76" width="52" height="54" rx="10" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><text x="60" y="114" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="#1b2a5e">n</text><rect x="40" y="130" width="14" height="14" rx="4" fill="#1b2a5e"/><rect x="66" y="130" width="14" height="14" rx="4" fill="#1b2a5e"/><line x1="34" y1="92" x2="18" y2="108" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:86px 92px"><line x1="86" y1="92" x2="104" y2="72" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="106" cy="68" r="7" fill="#fff" stroke="#1b2a5e" stroke-width="3.5"/></g></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="carton-boxy"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><rect x="40" y="126" width="14" height="18" rx="4" fill="#1b2a5e"/><rect x="66" y="126" width="14" height="18" rx="4" fill="#1b2a5e"/><path d="M28 48L12 30H50L58 48Z" fill="#f7d49b" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/><path d="M92 48L108 30H70L62 48Z" fill="#f7d49b" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="46" width="68" height="82" rx="5" fill="#e9b26a" stroke="#1b2a5e" stroke-width="4"/><rect x="53" y="48" width="14" height="22" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2"/><circle cx="46" cy="80" r="5" fill="#1b2a5e"/><circle cx="74" cy="80" r="5" fill="#1b2a5e"/><circle cx="48" cy="78" r="1.6" fill="#fff"/><circle cx="76" cy="78" r="1.6" fill="#fff"/><path d="M48 91q12 8 24 0" stroke="#1b2a5e" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="60" y="121" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="26" fill="#1b2a5e">x</text><line x1="26" y1="96" x2="12" y2="112" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:94px 96px"><line x1="94" y1="96" x2="108" y2="76" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="72" r="7" fill="#fff" stroke="#1b2a5e" stroke-width="3.5"/></g></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="facteur-firmin"><ellipse cx="60" cy="146" rx="32" ry="4" fill="rgba(0,0,0,.18)"/><rect x="43" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="64" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="36" y="74" width="48" height="52" rx="12" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><path d="M42 78L80 112" stroke="#8a4b16" stroke-width="6"/><rect x="66" y="98" width="38" height="30" rx="5" fill="#c9803a" stroke="#1b2a5e" stroke-width="3.5"/><path d="M66 106Q85 120 104 106" fill="none" stroke="#1b2a5e" stroke-width="3"/><circle cx="60" cy="50" r="24" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="4"/><circle cx="52" cy="52" r="3.6" fill="#1b2a5e"/><circle cx="69" cy="52" r="3.6" fill="#1b2a5e"/><path d="M50 62q5-5 10 0q5-5 11 0" stroke="#7a4510" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M35 40Q36 18 60 18Q84 18 85 40Z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 41H94" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="53" y="24" width="15" height="10" rx="1.5" fill="#fff" stroke="#1b2a5e" stroke-width="2"/><path d="M53 25L60.500 30L68 25" fill="none" stroke="#1b2a5e" stroke-width="1.600"/><g class="bras" style="transform-origin:38px 86px"><line x1="38" y1="86" x2="20" y2="68" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="4" y="50" width="26" height="18" rx="2" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M4 52L17 61L30 52" fill="none" stroke="#1b2a5e" stroke-width="2.400"/></g></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="basile-enqueteur"><ellipse cx="60" cy="146" rx="32" ry="4" fill="rgba(0,0,0,.18)"/><rect x="43" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="64" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="36" y="76" width="48" height="50" rx="12" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><path d="M80 92L98 108" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="82" y="100" width="28" height="34" rx="3" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M89 112H103M89 126H98" stroke="#c3d1ec" stroke-width="3"/><path d="M80 101Q86 92 96 97Q106 91 112 102Q104 108 96 104Q88 109 80 101Z" fill="#fff" stroke="#8fb3dd" stroke-width="2.500"/><circle cx="60" cy="50" r="24" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="4"/><circle cx="52" cy="52" r="3.600" fill="#1b2a5e"/><circle cx="69" cy="52" r="3.600" fill="#1b2a5e"/><path d="M53 62Q61 68 69 62" stroke="#1b2a5e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 74Q60 86 82 74L82 84Q60 95 38 84Z" fill="#20a35a" stroke="#1b2a5e" stroke-width="3"/><path d="M35 40Q36 18 60 18Q84 18 85 40Z" fill="#e0402f" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 41H94" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><path d="M38 25Q42 10 60 11Q78 10 82 25Q74 21 68 26Q60 20 52 26Q46 21 38 25Z" fill="#fff" stroke="#8fb3dd" stroke-width="2.500"/><g class="bras" style="transform-origin:38px 90px"><line x1="38" y1="90" x2="24" y2="74" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><line x1="24" y1="76" x2="20" y2="64" stroke="#8a4b16" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="51" r="13" fill="#dff0ff" stroke="#1b2a5e" stroke-width="4"/></g></svg></div>
+  <h1>Leçon · <span>Calculer avec des lettres</span></h1>
+  <p class="sub">Change les valeurs : tout se met à jour.</p>
+</header>
+
+<a class="imprimer" href="../../fiches/4e/4e-ch7-lecon-expressions-litterales.pdf" target="_blank" rel="noopener">🖨 Version imprimable (PDF, 1 page)</a>
+
+<!-- ============ 1. Écrire ============ -->
+<section class="panel c-or" id="s1">
+  <h2 class="ph2"><span class="picto p-or"><b>1</b></span><span>Écrire avec une lettre</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="robot-lettrix"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><line x1="60" y1="14" x2="60" y2="30" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="11" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/><rect x="30" y="30" width="60" height="42" rx="12" fill="#fff" stroke="#1b2a5e" stroke-width="4"/><circle cx="48" cy="48" r="5" fill="#1b2a5e"/><circle cx="72" cy="48" r="5" fill="#1b2a5e"/><path d="M48 60q12 8 24 0" stroke="#1b2a5e" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="34" y="76" width="52" height="54" rx="10" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><text x="60" y="114" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="#1b2a5e">n</text><rect x="40" y="130" width="14" height="14" rx="4" fill="#1b2a5e"/><rect x="66" y="130" width="14" height="14" rx="4" fill="#1b2a5e"/><line x1="34" y1="92" x2="18" y2="108" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:86px 92px"><line x1="86" y1="92" x2="104" y2="72" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="106" cy="68" r="7" fill="#fff" stroke="#1b2a5e" stroke-width="3.5"/></g></svg></h2>
+  <div class="cadre">
+    <div class="tag">La lettre</div>
+    <p>Une lettre représente un <b>nombre quelconque</b>.</p>
+    <p>Devant une lettre ou une parenthèse, le <b>× se cache</b> :</p>
+    <div class="big">2 × <var>n</var> = 2<var>n</var>&emsp; <span class="insec">2 × (<var>n</var> + 1) = 2(<var>n</var> + 1)</span></div>
+  </div>
+  <h3>Le dictionnaire</h3>
+  <div class="saisie"><label><var>n</var> = <select id="d-n"></select></label></div>
+  <div class="dico" id="d-t"></div>
+  <p class="sousdico">Et si <var>n</var> est un nombre entier :</p>
+  <div class="dico" id="d-e"></div>
+  <h3>Un programme en une seule ligne</h3>
+  <div class="saisie">
+    <label>Étape 1 <select id="e-o1" aria-label="Opération de l'étape 1"></select><select id="e-n1" aria-label="Nombre de l'étape 1"></select></label>
+    <label>Étape 2 <select id="e-o2" aria-label="Opération de l'étape 2"></select><select id="e-n2" aria-label="Nombre de l'étape 2"></select></label>
+    <button class="btn" id="e-sw" type="button">⇄ Échanger les étapes</button>
+    <button class="btn main" id="e-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="scene"><svg id="e-svg" viewBox="0 14 640 108" role="img" aria-label="Le nombre n passe dans deux machines"></svg></div>
+  <p class="controle" id="e-ctl" aria-live="polite"></p>
+  <p class="piege"><b>Piège.</b> <span class="num">3 + <var>n</var></span> n'est pas <span class="num">3<var>n</var></span>. Pour <var>n</var>&nbsp;=&nbsp;4 : 3 + 4 = 7, mais 3 × 4 = 12.</p>
+</section>
+
+<!-- ============ 2. Réduire ============ -->
+<section class="panel c-bleu" id="s2">
+  <h2 class="ph2"><span class="picto p-bleu"><b>2</b></span><span>Réduire</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="carton-boxy"><ellipse cx="60" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><rect x="40" y="126" width="14" height="18" rx="4" fill="#1b2a5e"/><rect x="66" y="126" width="14" height="18" rx="4" fill="#1b2a5e"/><path d="M28 48L12 30H50L58 48Z" fill="#f7d49b" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/><path d="M92 48L108 30H70L62 48Z" fill="#f7d49b" stroke="#1b2a5e" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="46" width="68" height="82" rx="5" fill="#e9b26a" stroke="#1b2a5e" stroke-width="4"/><rect x="53" y="48" width="14" height="22" fill="#fff4b8" stroke="#1b2a5e" stroke-width="2"/><circle cx="46" cy="80" r="5" fill="#1b2a5e"/><circle cx="74" cy="80" r="5" fill="#1b2a5e"/><circle cx="48" cy="78" r="1.6" fill="#fff"/><circle cx="76" cy="78" r="1.6" fill="#fff"/><path d="M48 91q12 8 24 0" stroke="#1b2a5e" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="60" y="121" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="26" fill="#1b2a5e">x</text><line x1="26" y1="96" x2="12" y2="112" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><g class="bras" style="transform-origin:94px 96px"><line x1="94" y1="96" x2="108" y2="76" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="72" r="7" fill="#fff" stroke="#1b2a5e" stroke-width="3.5"/></g></svg></h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="reduire">Réduire</span></div>
+    <p>C'est écrire <b>plus court</b>, sans changer la valeur.</p>
+    <p><b>Une somme</b> : je regroupe ce qui est de la <b>même sorte</b>.</p>
+    <p><b>Un produit</b> : je multiplie les nombres, puis les lettres.</p>
+  </div>
+  <h3>Une somme</h3>
+  <div class="saisie">
+    <span class="num">A =</span>
+    <span class="grp"><select id="r-a" aria-label="Nombre de x"></select><var>x</var></span><span class="num">+</span>
+    <select id="r-b" aria-label="Premier nombre"></select>
+    <select id="r-s" aria-label="Signe"><option value="1">+</option><option value="-1">−</option></select>
+    <span class="grp"><select id="r-c" aria-label="Nombre de x, deuxième terme"></select><var>x</var></span><span class="num">+</span>
+    <select id="r-d" aria-label="Deuxième nombre"></select>
+    <button class="btn main" id="r-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="scene"><svg id="r-svg" viewBox="0 20 640 142" role="img" aria-label="Des boîtes x et des cubes que l'on range"></svg></div>
+  <div class="lignes" id="r-l"></div>
+  <p class="controle" id="r-ctl"></p>
+  <h3>Un produit</h3>
+  <div class="saisie">
+    <span class="num">B =</span>
+    <span class="grp"><select id="p-a" aria-label="Premier facteur"></select><var>x</var></span><span class="num">×</span>
+    <span class="grp"><select id="p-b" aria-label="Second facteur"></select><var>x</var></span>
+    <button class="btn main" id="p-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="duo">
+    <div class="scene"><svg id="p-svg" viewBox="0 0 400 320" role="img" aria-label="Un rectangle découpé en carrés x²"></svg></div>
+    <div class="lignes" id="p-l"></div>
+  </div>
+  <p class="piege"><b>Pièges.</b> <span class="num">3 + <var>x</var></span> et <span class="num">3<var>x</var> + 2<var>x</var>²</span> ne se réduisent pas : ce n'est pas la même sorte. Et <span class="num"><var>x</var> × <var>x</var> = <var>x</var>²</span>, pas <span class="num">2<var>x</var></span>.</p>
+</section>
+
+<!-- ============ 3. Développer ============ -->
+<section class="panel c-rouge" id="s3">
+  <h2 class="ph2"><span class="picto p-rouge"><b>3</b></span><span>Développer</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="facteur-firmin"><ellipse cx="60" cy="146" rx="32" ry="4" fill="rgba(0,0,0,.18)"/><rect x="43" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="64" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="36" y="74" width="48" height="52" rx="12" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><path d="M42 78L80 112" stroke="#8a4b16" stroke-width="6"/><rect x="66" y="98" width="38" height="30" rx="5" fill="#c9803a" stroke="#1b2a5e" stroke-width="3.5"/><path d="M66 106Q85 120 104 106" fill="none" stroke="#1b2a5e" stroke-width="3"/><circle cx="60" cy="50" r="24" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="4"/><circle cx="52" cy="52" r="3.6" fill="#1b2a5e"/><circle cx="69" cy="52" r="3.6" fill="#1b2a5e"/><path d="M50 62q5-5 10 0q5-5 11 0" stroke="#7a4510" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M35 40Q36 18 60 18Q84 18 85 40Z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 41H94" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="53" y="24" width="15" height="10" rx="1.5" fill="#fff" stroke="#1b2a5e" stroke-width="2"/><path d="M53 25L60.500 30L68 25" fill="none" stroke="#1b2a5e" stroke-width="1.600"/><g class="bras" style="transform-origin:38px 86px"><line x1="38" y1="86" x2="20" y2="68" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="4" y="50" width="26" height="18" rx="2" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M4 52L17 61L30 52" fill="none" stroke="#1b2a5e" stroke-width="2.400"/></g></svg></h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="developper">Développer</span></div>
+    <p>C'est <b>enlever la parenthèse</b>.</p>
+    <p>Le <span class="gl" data-t="facteur">facteur</span> multiplie <b>chaque terme</b>.</p>
+    <div class="big"><span class="insec"><i class="k">k</i>(<i class="u">a</i> + <i class="v">b</i>) = <i class="k">k</i><i class="u">a</i> + <i class="k">k</i><i class="v">b</i></span> &emsp;<span class="insec"><i class="k">k</i>(<i class="u">a</i> − <i class="v">b</i>) = <i class="k">k</i><i class="u">a</i> − <i class="k">k</i><i class="v">b</i></span></div>
+  </div>
+  <div class="saisie">
+    <span class="num">C =</span>
+    <select id="v-k" aria-label="Facteur"></select><span class="num">(<var>x</var></span>
+    <select id="v-s" aria-label="Signe"><option value="+">+</option><option value="−">−</option></select>
+    <select id="v-b" aria-label="Second terme"></select><span class="num">)</span>
+    <button class="btn main" id="v-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="duo">
+  <div class="scene">
+    <svg id="v-fl" viewBox="90 0 460 96" aria-hidden="true"></svg>
+    <svg id="v-svg" viewBox="90 0 460 250" role="img" aria-label="Un rectangle coupé en deux morceaux"></svg>
+    <p class="cap" id="v-cap"></p>
+  </div>
+  <div class="lignes" id="v-l"></div>
+  </div>
+  <p class="controle" id="v-ctl"></p>
+  <p class="piege" id="v-pg"></p>
+</section>
+
+<!-- ============ 4. Factoriser ============ -->
+<section class="panel c-vert" id="s4">
+  <h2 class="ph2"><span class="picto p-vert"><b>4</b></span><span>Factoriser</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="basile-enqueteur"><ellipse cx="60" cy="146" rx="32" ry="4" fill="rgba(0,0,0,.18)"/><rect x="43" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="64" y="120" width="13" height="25" rx="4" fill="#1b2a5e"/><rect x="36" y="76" width="48" height="50" rx="12" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><path d="M80 92L98 108" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><rect x="82" y="100" width="28" height="34" rx="3" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M89 112H103M89 126H98" stroke="#c3d1ec" stroke-width="3"/><path d="M80 101Q86 92 96 97Q106 91 112 102Q104 108 96 104Q88 109 80 101Z" fill="#fff" stroke="#8fb3dd" stroke-width="2.500"/><circle cx="60" cy="50" r="24" fill="#ffe0bd" stroke="#1b2a5e" stroke-width="4"/><circle cx="52" cy="52" r="3.600" fill="#1b2a5e"/><circle cx="69" cy="52" r="3.600" fill="#1b2a5e"/><path d="M53 62Q61 68 69 62" stroke="#1b2a5e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 74Q60 86 82 74L82 84Q60 95 38 84Z" fill="#20a35a" stroke="#1b2a5e" stroke-width="3"/><path d="M35 40Q36 18 60 18Q84 18 85 40Z" fill="#e0402f" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 41H94" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><path d="M38 25Q42 10 60 11Q78 10 82 25Q74 21 68 26Q60 20 52 26Q46 21 38 25Z" fill="#fff" stroke="#8fb3dd" stroke-width="2.500"/><g class="bras" style="transform-origin:38px 90px"><line x1="38" y1="90" x2="24" y2="74" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><line x1="24" y1="76" x2="20" y2="64" stroke="#8a4b16" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="51" r="13" fill="#dff0ff" stroke="#1b2a5e" stroke-width="4"/></g></svg></h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="factoriser">Factoriser</span></div>
+    <p>C'est transformer une somme (ou une différence) en <b>produit</b>.</p>
+    <p>Je cherche le <b>facteur commun</b> et je le sors.</p>
+    <div class="big"><span class="insec"><i class="k">k</i><i class="u">a</i> + <i class="k">k</i><i class="v">b</i> = <i class="k">k</i>(<i class="u">a</i> + <i class="v">b</i>)</span> &emsp;<span class="insec"><i class="k">k</i><i class="u">a</i> − <i class="k">k</i><i class="v">b</i> = <i class="k">k</i>(<i class="u">a</i> − <i class="v">b</i>)</span></div>
+  </div>
+  <p>Choisis un modèle.</p>
+  <div class="onglets" id="f-choix" role="group" aria-label="Choisir une expression"></div>
+  <div class="onglets">
+    <button class="btn" id="f-alea" type="button">🎲 Autres nombres</button>
+    <button class="btn main" id="f-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="duo">
+  <div class="scene">
+    <svg id="f-svg" viewBox="90 0 460 250" role="img" aria-label="Deux rectangles que l'on recolle"></svg>
+    <p class="cap" id="f-cap"></p>
+  </div>
+  <div class="lignes" id="f-l"></div>
+  </div>
+  <h3>Un aller, un retour</h3>
+  <div class="sens">
+    <div class="bloc"><small>un produit</small><b id="f-p"></b></div>
+    <div class="fl"><span class="d">développer ⟶</span><span class="f">⟵ factoriser</span></div>
+    <div class="bloc"><small id="f-mot">une somme</small><b id="f-q"></b></div>
+  </div>
+  <p class="piege"><b>Piège.</b> On n'oublie pas le 1 : <span class="num">5<var>x</var> + 5 = 5(<var>x</var> + 1)</span>, car 5 = 5 × 1.</p>
+</section>
+
+<section class="retenir">
+  <h2>À retenir</h2>
+  <ul>
+    <li>Une lettre représente un <b>nombre quelconque</b>. Le × se cache : 2 × <var>n</var> = 2<var>n</var>.</li>
+    <li><b>Réduire</b> : je regroupe la même sorte. 3<var>x</var> + 2<var>x</var> = 5<var>x</var> et <var>x</var> × <var>x</var> = <var>x</var>².</li>
+    <li><b>Développer</b> : le facteur multiplie <b>chaque</b> terme. 3(<var>x</var> + 2) = 3<var>x</var> + 6.</li>
+    <li><b>Factoriser</b> : je sors le facteur commun. 4<var>x</var> + 12 = 4(<var>x</var> + 3).</li>
+    <li>Nombre <b>pair</b> : 2<var>n</var>. Nombre <b>impair</b> : 2<var>n</var> + 1.</li>
+  </ul>
+</section>
+<footer>Cahier de leçons — Chapitre 7 — Expressions littérales. Change les valeurs pour t'entraîner.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var INK = "#1b2a5e", ROUGE = "#d62839", BLEU = "#1f56d6", MAG = "#b8217a";
+  var CALME = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { var s = String(Math.abs(n)).replace(".", ","); return n < 0 ? "−" + s : s; }
+  function par(n) { return n < 0 ? "(" + fmt(n) + ")" : fmt(n); }
+  function alea(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  /* écriture mathématique : les lettres passent en italique */
+  function H(s) { return s.replace(/[a-z]/g, "<var>$&</var>"); }
+  function S(s) { return s.replace(/[a-z]/g, '<tspan font-family="Georgia,serif" font-style="italic">$&</tspan>'); }
+  function t(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || "middle") + '" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="' + (o.s || 30) + '" fill="' + (o.c || INK) + '">' + S(s) + "</text>";
+  }
+  function r(x, y, w, h, f, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r || 3) + '" fill="' + f + '" stroke="' + (o.c || INK) + '" stroke-width="' + (o.w || 3) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + "/>"; }
+  function remplir(sel, liste, val) { sel.innerHTML = ""; liste.forEach(function (v) { sel.add(new Option(typeof v === "number" ? fmt(v) : v, v)); }); if (val !== undefined) sel.value = val; }
+  function suite(a, b) { var L = []; for (; a <= b; a++) L.push(a); return L; }
+  function rediger(id, L) {
+    $(id).innerHTML = L.map(function (l, i) {
+      return '<div class="lg' + (i === L.length - 1 ? " fin" : "") + '"><span class="n">' + (i + 1) + '</span><div class="txt">' + l[0] + '</div><div class="note">' + l[1] + "</div></div>";
+    }).join("");
+  }
+  function onglets(id, L, cb) {
+    var B = L.map(function (nom, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.innerHTML = nom;
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.addEventListener("click", function () { B.forEach(function (x, j) { x.setAttribute("aria-pressed", String(i === j)); }); cb(i); });
+      $(id).appendChild(b); return b;
+    });
+    return B;
+  }
+
+  /* ---------- petite scène : chaque morceau va de l'état A à l'état B ----------
+     morceau : { h: dessin, A: [x, y, opacité], B: [x, y, opacité], d: retard en s } */
+  var SC = [];
+  function Scene(id) {
+    var svg = $(id), M = [], G = [], tm = null, s = { vu: false };
+    function pose(k) { G.forEach(function (g, i) { var p = M[i][k]; g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; g.style.opacity = p[2] === undefined ? 1 : p[2]; }); }
+    s.joue = function () {
+      clearTimeout(tm);
+      if (CALME) return pose("B");
+      svg.classList.add("sans"); pose("A"); void svg.getBoundingClientRect(); svg.classList.remove("sans");
+      tm = setTimeout(function () { pose("B"); }, 800);
+    };
+    s.met = function (morceaux) {
+      M = morceaux; svg.innerHTML = M.map(function (m) { return '<g class="it" style="transition-delay:' + (m.d || 0) + 's">' + m.h + "</g>"; }).join("");
+      G = Array.prototype.slice.call(svg.children);
+      if (s.vu) s.joue(); else { svg.classList.add("sans"); pose(CALME ? "B" : "A"); }
+    };
+    s.svg = svg; SC.push(s); return s;
+  }
+  function lance() {
+    if (!("IntersectionObserver" in window)) { SC.forEach(function (s) { s.vu = true; s.joue(); }); return; }
+    var io = new IntersectionObserver(function (E) {
+      E.forEach(function (e) { if (e.isIntersecting) SC.forEach(function (s) { if (s.svg === e.target && !s.vu) { s.vu = true; s.joue(); io.unobserve(s.svg); } }); });
+    }, { threshold: .5 });
+    SC.forEach(function (s) { io.observe(s.svg); });
+  }
+  var ICI = [0, 0, 1], CACHE = [0, 0, 0];
+
+  /* ================= 1. Écrire ================= */
+  remplir($("d-n"), suite(-5, 10), 6);
+  function dico() {
+    var n = +$("d-n").value;
+    function lignes(L) { return L.map(function (l) { return '<div' + (l[3] ? ' class="large"' : "") + "><span>" + l[0].replace(/ n(?= |$)/, " <var>n</var>") + "</span><b>" + H(l[1]) + '</b><b class="val">' + (typeof l[2] === "number" ? fmt(l[2]) : l[2]) + "</b></div>"; }).join(""); }
+    $("d-t").innerHTML = lignes([["Le double de n", "2n", 2 * n], ["Le triple de n", "3n", 3 * n], ["La moitié de n", "n ÷ 2", n / 2], ["Le carré de n", "n²", n * n]]);
+    $("d-e").innerHTML = lignes([["Le successeur de n (juste après)", "n + 1", n + 1], ["Le prédécesseur de n (juste avant)", "n − 1", n - 1], ["Un nombre pair", "2n", 2 * n], ["Un nombre impair", "2n + 1", 2 * n + 1], ["Trois entiers qui se suivent", "n, n + 1, n + 2", [n, n + 1, n + 2].map(fmt).join(" ; "), 1]]);
+  }
+  $("d-n").addEventListener("change", dico); dico();
+
+  var OPS = ["+", "−", "×"];
+  remplir($("e-o1"), OPS, "+"); remplir($("e-o2"), OPS, "×"); remplir($("e-n1"), suite(2, 9), 3); remplir($("e-n2"), suite(2, 9), 2);
+  var sE = Scene("e-svg");
+  function ecrire(o1, a, o2, b) { /* → [après l'étape 1, après l'étape 2] */
+    var e1 = o1 === "×" ? a + "n" : "n " + o1 + " " + a, e2;
+    if (o2 !== "×") e2 = e1 + " " + o2 + " " + b;
+    else e2 = o1 === "×" ? (a * b) + "n" : b + "(" + e1 + ")";
+    return [e1, e2];
+  }
+  function appl(o, x, k) { return o === "+" ? x + k : o === "−" ? x - k : x * k; }
+  function majE() {
+    var o1 = $("e-o1").value, o2 = $("e-o2").value, a = +$("e-n1").value, b = +$("e-n2").value, E = ecrire(o1, a, o2, b), F = ecrire(o2, b, o1, a);
+    function machine(x, o, k, c) { return r(x, 38, 92, 70, c, { r: 10 }) + r(x + 12, 26, 68, 12, INK, { r: 4 }) + t(x + 46, 84, o + " " + k, { s: 34, c: "#fff" }); }
+    sE.met([
+      { h: t(30, 84, "n", { s: 38 }), A: ICI, B: ICI },
+      { h: '<path d="M52 73H72m-7 -7l8 7l-8 7M182 73H200m-7 -7l8 7l-8 7M328 73H346m-7 -7l8 7l-8 7M458 73H476m-7 -7l8 7l-8 7" fill="none" stroke="#56608a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>', A: ICI, B: ICI },
+      { h: t(30, 84, "n", { s: 38, c: BLEU }), A: ICI, B: [98, 0, 0] },
+      { h: t(265, 84, E[0], { s: 32, c: BLEU }), A: [-130, 0, 0], B: ICI, d: .7 },
+      { h: t(558, 84, E[1], { s: 32, c: ROUGE }), A: [-140, 0, 0], B: ICI, d: 2 },
+      { h: machine(82, o1, a, BLEU) + machine(356, o2, b, "#0f8b8d"), A: ICI, B: ICI }
+    ]);
+    var v1 = appl(o2, appl(o1, 5, a), b), v2 = appl(o1, appl(o2, 5, b), a);
+    $("e-ctl").innerHTML = (v1 === v2 && (o1 === "×") === (o2 === "×"))
+      ? "Dans l'autre ordre, on trouve pareil : ici, l'ordre ne change rien."
+      : "Dans l'autre ordre : <span class=\"num\">" + H(F[1]) + "</span>. Pour <var>n</var>&nbsp;=&nbsp;5, on trouve <b>" + fmt(v1) + "</b> avec le premier et <b>" + fmt(v2) + "</b> avec l'autre. L'ordre compte !";
+  }
+  ["e-o1", "e-o2", "e-n1", "e-n2"].forEach(function (i) { $(i).addEventListener("change", majE); });
+  $("e-sw").addEventListener("click", function () { [["e-o1", "e-o2"], ["e-n1", "e-n2"]].forEach(function (p) { var v = $(p[0]).value; $(p[0]).value = $(p[1]).value; $(p[1]).value = v; }); majE(); });
+  $("e-go").addEventListener("click", sE.joue); majE();
+
+  /* ================= 2. Réduire ================= */
+  function cx(k, l) { return (k === 1 ? "" : k) + (l || "x"); }
+  remplir($("r-a"), [2, 3, 4], 3); remplir($("r-b"), suite(1, 5), 4); remplir($("r-c"), [1, 2, 3], 2); remplir($("r-d"), suite(1, 5), 5);
+  var sR = Scene("r-svg"), BX = 46, CU = 20, GAP = 26;
+  function boite(o) { o = o || {}; return r(1.5, 0, BX - 3, 46, o.f || "#e9b26a", { c: o.c, d: o.d }) + (o.vide ? "" : r(18, 1.5, 10, 12, "#fff4b8", { w: 1.5, r: 1 })) + t(23, 38, "x", { s: 28, c: o.c }); }
+  function majR() {
+    var a = +$("r-a").value, b = +$("r-b").value, s = +$("r-s").value, c = +$("r-c").value, d = +$("r-d").value;
+    var maxC = s < 0 ? a - 1 : 3;
+    if ($("r-c").options.length !== maxC) { c = Math.min(c, maxC); remplir($("r-c"), suite(1, maxC), c); }
+    var L = [], w = [a * BX, b * CU, c * BX, d * CU], tot = w[0] + w[1] + w[2] + w[3] + 3 * GAP, x = (640 - tot) / 2, X = w.map(function (l) { var p = x; x += l + GAP; return p; });
+    var nb = a + s * c, W = nb * BX + GAP + (b + d) * CU, x0 = (640 - W) / 2, x1 = x0 + nb * BX + GAP, Y = 60, i;
+    for (i = 0; i < a; i++) { var parti = s < 0 && i >= nb; L.push({ h: boite(), A: [X[0] + i * BX, Y], B: parti ? [x0 + i * BX, Y - 40, 0] : [x0 + i * BX, Y], d: parti ? 1 : 0 }); }
+    for (i = 0; i < c; i++) L.push(s > 0
+      ? { h: boite(), A: [X[2] + i * BX, Y], B: [x0 + (a + i) * BX, Y] }
+      : { h: boite({ f: "none", c: ROUGE, d: "6 4", vide: 1 }), A: [X[2] + i * BX, Y], B: [x0 + (nb + i) * BX, Y - 40, 0], d: i < 0 ? 0 : .2 });
+    function cube() { return r(1.5, 0, CU - 3, CU - 3, "#7fd3c0", { w: 2.5 }); }
+    for (i = 0; i < b; i++) L.push({ h: cube(), A: [X[1] + i * CU, Y + 28], B: [x1 + i * CU, Y + 28] });
+    for (i = 0; i < d; i++) L.push({ h: cube(), A: [X[3] + i * CU, Y + 28], B: [x1 + (b + i) * CU, Y + 28] });
+    [[cx(a), 0], [String(b), 1], [cx(c), 2], [String(d), 3]].forEach(function (q) {
+      L.push({ h: t(X[q[1]] + w[q[1]] / 2, 150, q[0], { c: q[1] === 2 && s < 0 ? ROUGE : INK }), A: ICI, B: CACHE });
+      if (q[1]) L.push({ h: t(X[q[1]] - GAP / 2, 150, q[1] === 2 && s < 0 ? "−" : "+", { s: 26 }), A: ICI, B: CACHE });
+    });
+    L.push({ h: t(x0 + nb * BX / 2, 150, cx(nb), { s: 36, c: ROUGE }) + t(x1 - GAP / 2, 150, "+", { s: 30 }) + t(x1 + (b + d) * CU / 2, 150, String(b + d), { s: 36, c: ROUGE }), A: CACHE, B: ICI, d: 1.3 });
+    sR.met(L);
+    var sg = s > 0 ? " + " : " − ", rs = cx(nb) + " + " + (b + d);
+    rediger("r-l", [
+      ["A = " + H(cx(a) + " + " + b + sg + cx(c) + " + " + d), "L'expression."],
+      ["A = <span class=\"b1\">" + H(cx(a) + sg + cx(c)) + "</span> + <span class=\"b2\">" + b + " + " + d + "</span>", s > 0 ? "Je regroupe les <var>x</var> ensemble, les nombres ensemble." : "Je regroupe. Le signe − reste devant " + H(cx(c)) + "."],
+      ["A = <span class=\"r\">" + H(rs) + "</span>", "Je compte les <var>x</var>, puis les nombres. Fini !"]
+    ]);
+    function m(k) { return k === 1 ? "2" : k + " × 2"; }
+    $("r-ctl").innerHTML = "Contrôle avec <var>x</var>&nbsp;=&nbsp;2 : <span class=\"insec\">" + m(a) + " + " + b + sg + m(c) + " + " + d + " = <b>" + (2 * nb + b + d) + "</b></span> et <span class=\"insec\">" + m(nb) + " + " + (b + d) + " = <b>" + (2 * nb + b + d) + "</b></span>.";
+  }
+  ["r-a", "r-b", "r-s", "r-c", "r-d"].forEach(function (i) { $(i).addEventListener("change", majR); });
+  $("r-go").addEventListener("click", sR.joue); majR();
+
+  remplir($("p-a"), suite(1, 4), 3); remplir($("p-b"), suite(1, 4), 2);
+  var sP = Scene("p-svg");
+  function majP() {
+    var a = +$("p-a").value, b = +$("p-b").value, C = 60, x0 = (400 - a * C) / 2 + 20, y0 = (320 - b * C) / 2 + 20, L = [], i, j, n = 0;
+    L.push({ h: r(x0, y0, a * C, b * C, "#e6eeff"), A: ICI, B: ICI });
+    for (j = 0; j < b; j++) for (i = 0; i < a; i++) L.push({ h: r(x0 + i * C, y0 + j * C, C, C, "#ffe45e", { w: 2.5 }) + t(x0 + i * C + C / 2, y0 + j * C + 40, "x²", { s: 28 }), A: CACHE, B: ICI, d: .18 * n++ });
+    L.push({ h: t(x0 + a * C / 2, y0 - 14, cx(a), { c: BLEU, s: 32 }) + t(x0 - 26, y0 + b * C / 2 + 10, cx(b), { c: MAG, s: 32 }), A: ICI, B: ICI });
+    $("p-svg").setAttribute("viewBox", "50 " + (y0 - 52) + " 320 " + (b * C + 64));
+    sP.met(L);
+    var R = cx(a * b) + "²", l = [["B = " + H(cx(a) + " × " + cx(b)), "L'expression."]];
+    if (a > 1 && b > 1) l.push(["B = <span class=\"b1\">" + a + " × " + b + "</span> × <span class=\"b2\">" + H("x × x") + "</span>", "Les nombres, puis les lettres."]);
+    else if (a * b > 1) l.push(["B = " + a * b + " × <span class=\"b2\">" + H("x × x") + "</span>", "Le nombre d'abord, puis les lettres."]);
+    l.push(["B = <span class=\"r\">" + H(R) + "</span>", a * b === 1 ? "Un carré de côté <var>x</var>." : "Il y a " + a * b + " carrés <var>x</var>²."]);
+    rediger("p-l", l);
+  }
+  ["p-a", "p-b"].forEach(function (i) { $(i).addEventListener("change", majP); });
+  $("p-go").addEventListener("click", sP.joue); majP();
+
+  /* ================= 3 et 4. Couper / recoller ================= */
+  /* e : k facteur, u et v les deux termes (textes), ku et kv les aires, g le signe.
+     sens « dev » : du produit vers la somme ; « fac » : de la somme vers le produit. */
+  function rectangles(e, sens) {
+    var Hh = 120, y = 52, L = [], P, Q; /* P = place dans le produit, Q = place dans la somme */
+    function aj(h, p, q, d) { L.push(sens === "dev" ? { h: h, A: p, B: q, d: d || 0 } : { h: h, A: q, B: p, d: d || 0 }); }
+    var yk = y + Hh / 2 + 11, v = parseInt(e.v, 10), w2 = isNaN(v) ? 110 : 70 + 8 * Math.min(v, 9), w1, x0, m;
+    if (e.g === "+") {
+      w1 = e.k === e.u ? Hh : 160; m = 62; x0 = (640 - w1 - w2) / 2 + 14;
+      aj(r(x0, y, w1, Hh, "#e6eeff") + t(x0 + w1 / 2, y - 14, e.u, { c: BLEU }) + t(x0 + w1 / 2, yk, e.ku, { s: 34 }) + t(x0 - 24, yk, e.k, { c: ROUGE, s: 34 }), [0, 0], [-m / 2, 0]);
+      aj(t(x0 + w1 - 24, yk, e.k, { c: ROUGE, s: 34 }), [m / 2 - 6, 0, 0], [m / 2, 0, 1], sens === "dev" ? .5 : 0);
+      aj(r(x0 + w1, y, w2, Hh, "#ffe6f3") + t(x0 + w1 + w2 / 2, y - 14, e.v, { c: MAG }) + t(x0 + w1 + w2 / 2, yk, e.kv, { s: 34 }), [0, 0], [m / 2, 0]);
+    } else {
+      w1 = 270; x0 = (640 - w1) / 2 - 20; var wr = w1 - w2;
+      aj(r(x0, y, wr, Hh, "#e6eeff") + t(x0 - 24, yk, e.k, { c: ROUGE, s: 34 }), [0, 0], [0, 0]);
+      aj(r(x0 + wr, y, w2, Hh, "#ffe6f3", { d: "7 5" }) + t(x0 + wr + w2 / 2, yk, e.kv, { s: 34, c: MAG }) , [70, 0, .45], [0, 0, 1]);
+      aj(t(x0 + wr / 2, y - 14, e.u + " − " + e.v), ICI, CACHE);
+      aj('<path d="M' + x0 + " " + (y - 8) + "v-6H" + (x0 + w1) + 'v6" fill="none" stroke="' + BLEU + '" stroke-width="3"/>' + '<rect x="' + (x0 + w1 / 2 - 24) + '" y="' + (y - 34) + '" width="48" height="30" fill="#fff"/>' + t(x0 + w1 / 2, y - 10, e.u, { c: BLEU }), CACHE, ICI);
+    }
+    var fin = sens === "dev" ? 1.1 : .9;
+    aj(t(320, 232, e.prod, { s: 38, c: sens === "fac" ? ROUGE : INK }), ICI, CACHE, sens === "fac" ? fin : 0);
+    aj(t(320, 232, e.somme, { s: 38, c: sens === "dev" ? ROUGE : INK }), CACHE, ICI, sens === "dev" ? fin : 0);
+    return L;
+  }
+  function prodTxt(k, u) { /* k × u écrit réduit */
+    if (k === "x") return u === "x" ? "x²" : u === "1" ? "x" : u + "x";
+    var m = /^(\d*)([a-z]?)$/.exec(u);
+    return m[2] ? (m[1] ? +k * +m[1] : k) + m[2] : String(+k * +u);
+  }
+  function expr(k, u, g, v) {
+    var ku = prodTxt(k, u), kv = prodTxt(k, v);
+    return { k: k, u: u, v: v, g: g, ku: ku, kv: kv, prod: k + "(" + u + " " + g + " " + v + ")", somme: ku + " " + g + " " + kv };
+  }
+  function col(c, s) { return '<span class="' + c + '">' + H(s) + "</span>"; }
+
+  /* ---- développer ---- */
+  remplir($("v-k"), suite(2, 9).concat("x"), 3); remplir($("v-b"), suite(1, 9), 2);
+  var sV = Scene("v-svg"), sF1 = Scene("v-fl");
+  function majV() {
+    var e = expr($("v-k").value, "x", $("v-s").value, $("v-b").value);
+    sV.met(rectangles(e, "dev"));
+    function arc(x2, c, h) { return '<path d="M232 50Q' + (232 + x2) / 2 + " " + h + " " + x2 + ' 48" fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/><path d="M' + x2 + " 52l-11 -9l13 -5z" + '" fill="' + c + '"/>'; }
+    sF1.met([
+      { h: t(232, 86, e.k, { s: 42, c: ROUGE }) + t(256, 86, "(", { s: 42 }) + t(284, 86, "x", { s: 42, c: BLEU }) + t(326, 86, e.g, { s: 42 }) + t(367, 86, e.v, { s: 42, c: MAG }) + t(390, 86, ")", { s: 42 }), A: ICI, B: ICI },
+      { h: arc(284, BLEU, 22), A: CACHE, B: ICI, d: .1 },
+      { h: arc(367, MAG, -22), A: CACHE, B: ICI, d: .7 }
+    ]);
+    $("v-cap").innerHTML = e.g === "+" ? "Je coupe : la hauteur " + H(e.k) + " sert aux deux morceaux." : "Le grand rectangle " + H(e.ku) + ", moins la bande " + H(e.kv) + ".";
+    rediger("v-l", [
+      ["C = " + col("k", e.k) + "(" + col("u", "x") + " " + e.g + " " + col("v", e.v) + ")", "Je repère le facteur : " + H(e.k) + "."],
+      ["C = " + col("k", e.k) + " × " + col("u", "x") + " " + e.g + " " + col("k", e.k) + " × " + col("v", e.v), "Il multiplie chaque terme." + (e.g === "−" ? " Le − reste un −." : "")],
+      ["C = <span class=\"r\">" + H(e.somme) + "</span>", "Je réduis chaque produit."]
+    ]);
+    var X = 10, k = e.k === "x" ? X : +e.k, b = +e.v, s = e.g === "+" ? 1 : -1;
+    var pl = e.k === "x" ? "10² " + e.g + " " + (b === 1 ? "10" : b + " × 10") : e.k + " × 10 " + e.g + " " + k * b;
+    $("v-ctl").innerHTML = "Contrôle avec <var>x</var>&nbsp;=&nbsp;10 : <span class=\"insec\">" + k + " × " + (X + s * b) + " = <b>" + k * (X + s * b) + "</b></span> et <span class=\"insec\">" + pl + " = <b>" + (k * X + s * k * b) + "</b></span>.";
+    $("v-pg").innerHTML = "<b>Piège.</b> " + "<span class=\"num\">" + H(e.prod) + "</span> n'est pas <span class=\"num\">" + H(e.ku + " " + e.g + " " + e.v) + "</span>. Le facteur n'oublie personne.";
+  }
+  ["v-k", "v-s", "v-b"].forEach(function (i) { $(i).addEventListener("change", majV); });
+  $("v-go").addEventListener("click", function () { sV.joue(); sF1.joue(); }); majV();
+
+  /* ---- factoriser ---- */
+  function pgcd(a, b) { return b ? pgcd(b, a % b) : a; }
+  var MOD = [
+    { p: ["4", "x", "+", "y"], f: function () { return [alea(2, 9), "x", alea(0, 1) ? "+" : "−", "y"]; }, n: "Le facteur commun se voit : c'est " },
+    { p: ["4", "x", "+", "3"], f: function () { return [alea(2, 9), "x", "+", alea(2, 9)]; }, n: "Le plus grand facteur commun : " },
+    { p: ["5", "x", "+", "1"], f: function () { return [alea(2, 9), "x", alea(0, 1) ? "+" : "−", 1]; }, n: "Le 1 apparaît ! Facteur commun : " },
+    { p: ["x", "x", "+", "5"], f: function () { return ["x", "x", alea(0, 1) ? "+" : "−", alea(2, 9)]; }, n: "Le facteur commun est une lettre : " },
+    { p: ["3", "2x", "−", "5"], f: function () { var a, b; do { a = alea(2, 5); b = alea(2, 9); } while (pgcd(a, b) > 1); return [alea(2, 6), a + "x", alea(0, 1) ? "+" : "−", b]; }, n: "Le plus grand facteur commun : " }
+  ];
+  MOD.forEach(function (m) { m.c = m.p.slice(); });
+  var sF = Scene("f-svg"), iF = 1, bF;
+  function E(m) { return expr.apply(null, m.c.map(String)); }
+  function majF() {
+    var m = MOD[iF], e = E(m);
+    MOD.forEach(function (q, i) { bF[i].innerHTML = '<span class="num">' + H(E(q).somme) + "</span>"; });
+    sF.met(rectangles(e, "fac"));
+    $("f-cap").innerHTML = e.g === "+" ? "Même hauteur " + H(e.k) + " : je recolle les deux morceaux." : "J'enlève la bande : il reste un rectangle de hauteur " + H(e.k) + ".";
+    rediger("f-l", [
+      ["D = " + H(e.somme), "L'expression."],
+      ["D = " + col("k", e.k) + " × " + col("u", e.u) + " " + e.g + " " + col("k", e.k) + " × " + col("v", e.v), m.n + H(e.k) + "."],
+      ["D = <span class=\"r\">" + H(e.prod) + "</span>", "Je le sors devant la parenthèse."],
+      [H(e.k + " × " + e.u + " " + e.g + " " + e.k + " × " + e.v + " = " + e.somme) + ' <span class="ok">✓</span>', "Je vérifie : je développe."]
+    ]);
+    $("f-p").innerHTML = H(e.prod); $("f-q").innerHTML = H(e.somme);
+    $("f-mot").textContent = e.g === "+" ? "une somme" : "une différence";
+  }
+  bF = onglets("f-choix", MOD.map(function () { return ""; }), function (i) { iF = i; majF(); });
+  bF.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === iF)); });
+  $("f-alea").addEventListener("click", function () { var m = MOD[iF], av = E(m).somme; do { m.c = m.f(); } while (E(m).somme === av); majF(); });
+  $("f-go").addEventListener("click", sF.joue); majF();
+
+  lance();
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>
