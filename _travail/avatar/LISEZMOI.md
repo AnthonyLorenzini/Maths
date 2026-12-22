@@ -22,8 +22,10 @@ Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est 
 ## Galerie en ligne des avatars (choix d'Antho, 22/12/2026 : automatique) — à faire après le vestiaire
 - But : l'élève appuie sur « Exposer mon avatar », les autres le voient. Pas ouverte aux élèves avant l'accord du chef d'établissement (et avis du délégué à la protection des données de l'académie).
 - Technique proposée : petit programme Cloudflare Workers + base D1, offre gratuite ; base créée avec la juridiction `eu` (réglable seulement à la création). Écarté : Supabase gratuit, mis en pause après 7 jours sans activité (vacances). Compte Cloudflare à créer par Antho lui-même.
-- Enregistré : code avatar (apparence seule, JAMAIS le code de sauvegarde, qui contient la progression), pseudo composé à partir de listes, classe, date. Pas de nom, pas de texte libre, pas de message ni de vote.
-- Le serveur refuse tout code invalide (numéros d'objets et listes connus). Accès par code de classe, retrait par l'élève, suppression par Antho, effacement en fin d'année.
+- Version retenue par Antho (22/12/2026) : UNE SALLE PAR CLASSE + UN NUMÉRO par avatar. Pas de pseudo, pas de nom tiré au hasard.
+- Parcours élève : « Exposer mon avatar » → il tape une seule fois le code de salle donné par Antho (ex. DRAGON) → le site répond « Ton avatar est le n° 27 ». Dans la salle : tous les avatars avec leur numéro ; taper un numéro l'affiche en grand. « Mettre à jour » garde le même numéro ; « Retirer » le supprime (depuis le même appareil, qui garde une clé secrète au hasard).
+- Enregistré : code avatar (apparence seule, JAMAIS le code de sauvegarde, qui contient la progression), nom de salle, numéro, date, empreinte de la clé de l'appareil. Jamais la classe réelle, ni nom, ni texte libre, ni message, ni vote ; notre programme n'enregistre pas les adresses IP.
+- Le serveur refuse tout code invalide (numéros d'objets et listes connus). Sans code de salle, on ne voit rien ; Antho peut changer un code et supprimer un avatar ; effacement en fin d'année. Salle commune à toutes les classes : possible, à décider.
 - Le code avatar servira aussi à « Voir un ami » dans le vestiaire (sans serveur).
 
 ## À la mise en ligne finale
