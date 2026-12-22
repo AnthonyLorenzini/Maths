@@ -29,6 +29,11 @@
        p: [{ v: 225, m: "message ciblé pour cette erreur" }] }
          arr = nombre de chiffres après la virgule attendus (valeur approchée) ; exact = la valeur exacte
      { k: "choix", q: "question", o: [{ t: "réponse", ok: true }, { t: "…", m: "pourquoi c'est faux" }] }
+     { k: "expr", pre: "3(x + 2) =", ans: "3x+6", forme: "reduit", lettres: "x",
+       p: [{ v: "3x+2", m: "message ciblé" }] }
+         l'élève tape une expression littérale ; toute écriture égale à « ans » est reconnue (ordre libre, × facultatif).
+         forme : "reduit" (ni parenthèse ni ×, tout regroupé), "facto" (un produit, avec le plus grand facteur commun)
+         ou rien (n'importe quelle écriture égale). Sinon : « c'est égal, mais… », sans donner la réponse.
    ========================================================= */
 (function () {
   "use strict";
@@ -75,6 +80,114 @@
     /* une rédaction modèle, ligne par ligne, sur un cahier réglé */
     redac: function (lignes) {
       return '<ol class="redac">' + lignes.map(function (l) { return "<li>" + U.nb(l) + "</li>"; }).join("") + "</ol>";
+    }
+  };
+
+  /* ---------------- expressions littérales (champs « expr ») ----------------
+     Un polynôme est un objet { "xx": 3, "x": 5, "": -2 } pour 3x² + 5x − 2. */
+  var X_ = {
+    lire: function (txt) {
+      var s = String(txt).toLowerCase().replace(/[\s\u00a0\u202f]/g, "").replace(/[−–—]/g, "-").replace(/[×*·⋅]/g, "*").replace(/[÷:]/g, "/").replace(/\^2/g, "²").replace(/,/g, ".");
+      if (!s) return { err: "Écris une expression." };
+      if (/[a-z)]\d/.test(s)) return { err: "Le nombre s'écrit devant la lettre. Pour un carré, utilise la touche ²." };
+      if (/[^0-9a-z.+\-*\/²()]/.test(s)) return { err: "Écris seulement une expression, sans le signe =." };
+      var i = 0, faux = {};
+      function somme() {
+        var l = [], sg = 1;
+        if (s[i] === "+" || s[i] === "-") { sg = s[i] === "-" ? -1 : 1; i++; }
+        l.push({ s: sg, n: produit() });
+        while (s[i] === "+" || s[i] === "-") { sg = s[i] === "-" ? -1 : 1; i++; l.push({ s: sg, n: produit() }); }
+        return { t: "somme", l: l };
+      }
+      function produit() {
+        var l = [{ d: false, n: facteur() }];
+        while (i < s.length && s[i] !== "+" && s[i] !== "-" && s[i] !== ")") {
+          var d = false;
+          if (s[i] === "*" || s[i] === "/") { d = s[i] === "/"; i++; }
+          l.push({ d: d, n: facteur() });
+        }
+        return { t: "produit", l: l };
+      }
+      function facteur() {
+        var a, m;
+        if (s[i] === "(") { i++; a = somme(); if (s[i] !== ")") throw faux; i++; a = { t: "par", n: a }; }
+        else if ((m = /^\d+(\.\d+)?/.exec(s.slice(i)))) { i += m[0].length; a = { t: "nb", v: parseFloat(m[0]) }; }
+        else if (/[a-z]/.test(s[i] || "")) a = { t: "let", v: s[i++] };
+        else throw faux;
+        if (s[i] === "²") { i++; a = { t: "carre", n: a }; }
+        return a;
+      }
+      try { var arbre = somme(); if (i < s.length) throw faux; return { a: arbre, p: X_.poly(arbre), s: s }; }
+      catch (e) { if (e !== faux) throw e; return { err: "Je n'arrive pas à lire. Vérifie les signes et les parenthèses." }; }
+    },
+    fois: function (p, q) {
+      var r = {}; Object.keys(p).forEach(function (a) { Object.keys(q).forEach(function (b) { var k = (a + b).split("").sort().join(""); r[k] = (r[k] || 0) + p[a] * q[b]; }); });
+      return r;
+    },
+    poly: function (n) {
+      var r = {}, k;
+      if (n.t === "nb") return { "": n.v };
+      if (n.t === "let") { r[n.v] = 1; return r; }
+      if (n.t === "par") return X_.poly(n.n);
+      if (n.t === "carre") { r = X_.poly(n.n); return X_.fois(r, r); }
+      if (n.t === "somme") { n.l.forEach(function (z) { var p = X_.poly(z.n); for (k in p) r[k] = (r[k] || 0) + z.s * p[k]; }); return r; }
+      r = { "": 1 };
+      n.l.forEach(function (z) {
+        var p = X_.poly(z.n);
+        if (z.d) { var c = X_.net(p), kk = Object.keys(c); p = { "": kk.length === 1 && kk[0] === "" ? 1 / c[""] : NaN }; }
+        r = X_.fois(r, p);
+      });
+      return r;
+    },
+    net: function (p) { var r = {}; for (var k in p) if (!(Math.abs(p[k]) < 1e-9)) r[k] = p[k]; return r; },
+    egal: function (p, q) {
+      p = X_.net(p); q = X_.net(q);
+      var a = Object.keys(p), b = Object.keys(q);
+      return a.length === b.length && a.every(function (k) { return k in q && Math.abs(p[k] - q[k]) < 1e-6; });
+    },
+    /* "" si la réponse est bonne, sinon le message pour l'élève */
+    juger: function (txt, f) {
+      var e = X_.lire(txt), L = f.lettres || "x";
+      if (e.err) return e.err;
+      var autre = (e.s.match(/[a-z]/g) || []).filter(function (c) { return L.indexOf(c) < 0; });
+      if (autre.length) return "Utilise seulement " + (L.length > 1 ? "les lettres " : "la lettre ") + L.split("").join(" et ") + ".";
+      if (X_.egal(e.p, X_.lire(f.ans).p)) return X_.forme(e, f.forme);
+      var m = "";
+      (f.p || []).forEach(function (p) { if (!m && X_.egal(e.p, X_.lire(p.v).p)) m = p.m; });
+      return m || "Ce n'est pas ça. Reprends étape par étape, puis teste avec un nombre.";
+    },
+    /* "" si l'écriture a la forme demandée, sinon le message */
+    forme: function (e, f) {
+      var P = X_.net(e.p), nbT = Math.max(1, Object.keys(P).length);
+      if (f === "reduit") {
+        if (e.s.indexOf("(") >= 0) return "C'est égal, mais il reste une parenthèse.";
+        if (/[*\/]/.test(e.s)) return "C'est égal, mais il reste un signe × ou ÷ à faire disparaître.";
+        if (e.a.l.length > nbT) return "C'est égal, mais on peut encore réduire.";
+        var m = "";
+        e.a.l.forEach(function (z) {
+          var vu = {};
+          z.n.l.forEach(function (x) {
+            var y = x.n;
+            if (y.t === "nb" && y.v === 1 && z.n.l.length > 1) m = "C'est égal, mais on n'écrit pas le 1 devant une lettre.";
+            var c = y.t === "let" ? y.v : y.t === "carre" && y.n.t === "let" ? y.n.v : "";
+            if (c) { if (vu[c]) m = "C'est égal, mais " + c + " × " + c + " s'écrit plus court."; vu[c] = 1; }
+            else if (y.t === "carre") m = "C'est égal, mais on peut encore réduire.";
+          });
+        });
+        return m;
+      }
+      if (f === "facto") {
+        var pasP = "C'est égal, mais ce n'est pas un produit : sors le facteur commun devant une parenthèse.";
+        if (e.a.l.length !== 1) return pasP;
+        var par = e.a.l[0].n.l.filter(function (x) { return x.n.t === "par" && X_.net(X_.poly(x.n)) && Object.keys(X_.net(X_.poly(x.n))).length > 1; });
+        if (par.length !== 1 || e.a.l[0].n.l.length < 2) return pasP;
+        var q = X_.net(X_.poly(par[0].n)), ks = Object.keys(q), g = 0;
+        if (par[0].n.n.l.length > ks.length) return "C'est égal, mais réduis la parenthèse.";
+        ks.forEach(function (k) { var a = Math.round(Math.abs(q[k])), b = g; while (a) { var t = b % a; b = a; a = t; } g = b; });
+        var com = ks[0].split("").some(function (c) { return ks.every(function (k) { return k.indexOf(c) >= 0; }); });
+        if (g > 1 || com) return "C'est égal, mais il reste un facteur commun dans la parenthèse.";
+      }
+      return "";
     }
   };
 
@@ -411,6 +524,8 @@
       d.champs.forEach(function (f, i) {
         if (f.k === "num") {
           h += '<div class="champ" data-i="' + i + '"><label><span class="pre">' + U.nb(f.pre || "") + '</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + esc((f.pre || "Réponse").replace(/<[^>]+>/g, "")) + '"><span class="post">' + (f.post || "") + '</span></label><span class="retour" role="status"></span></div>';
+        } else if (f.k === "expr") {
+          h += '<div class="champ expr" data-i="' + i + '"><label><span class="pre">' + U.nb(f.pre || "") + '</span><input type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="' + esc((f.pre || "Réponse").replace(/<[^>]+>/g, "")) + '"><span class="post">' + (f.post || "") + '</span></label><span class="retour" role="status"></span></div>';
         } else if (f.k === "choix") {
           h += '<div class="champ choix" data-i="' + i + '">' + (f.q ? '<p class="q">' + U.nb(f.q) + "</p>" : "") + '<div class="opts">' +
             f.o.map(function (o, j) { return '<button type="button" class="opt" data-j="' + j + '" aria-pressed="false">' + U.nb(o.t) + "</button>"; }).join("") +
@@ -418,6 +533,9 @@
         }
       });
       h += "</div>";
+      var lx = {}; d.champs.forEach(function (f) { if (f.k === "expr") (f.lettres || "x").split("").forEach(function (c) { lx[c] = 1; }); });
+      if (Object.keys(lx).length) h += '<div class="touches" role="group" aria-label="Touches pour écrire l\'expression">' + Object.keys(lx).concat(["²", "(", ")", "+", "−"]).map(function (c) {
+        return '<button type="button" data-t="' + c + '" aria-label="' + (c === "²" ? "au carré" : c) + '">' + (/[a-z]/.test(c) ? "<i>" + c + "</i>" : c) + "</button>"; }).join("") + "</div>";
     }
     h += '<div class="actions">' +
       (!e.cahier && d.champs ? '<button type="button" class="b-verif">Vérifier</button>' : "") +
@@ -442,6 +560,20 @@
     Array.prototype.forEach.call(node.querySelectorAll("input"), function (inp) {
       inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); verifier(st); } });
       inp.addEventListener("input", function () { var cz = inp.closest(".champ"); cz.classList.remove("ok", "ko"); cz.querySelector(".retour").textContent = ""; });
+    });
+    /* touches : elles écrivent dans le dernier champ « expr » touché, sans fermer le clavier du téléphone */
+    var cible = node.querySelector(".champ.expr input");
+    Array.prototype.forEach.call(node.querySelectorAll(".champ.expr input"), function (inp) { inp.addEventListener("focus", function () { cible = inp; }); });
+    Array.prototype.forEach.call(node.querySelectorAll(".touches button"), function (bt) {
+      bt.addEventListener("pointerdown", function (ev) { ev.preventDefault(); });
+      bt.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+      bt.addEventListener("click", function () {
+        var c = bt.getAttribute("data-t"), a = cible.selectionStart, b = cible.selectionEnd;
+        if (a == null) a = b = cible.value.length;
+        cible.value = cible.value.slice(0, a) + c + cible.value.slice(b);
+        cible.focus(); cible.setSelectionRange(a + 1, a + 1);
+        cible.dispatchEvent(new Event("input", { bubbles: true }));
+      });
     });
     var bv = node.querySelector(".b-verif"); if (bv) bv.addEventListener("click", function () { verifier(st); });
     var bi = node.querySelector(".b-ind");
@@ -485,6 +617,10 @@
             if (!m) m = "Ce n'est pas ça. Reprends ton calcul étape par étape.";
           }
         }
+      } else if (f.k === "expr") {
+        var w = cz.querySelector("input").value;
+        if (w.trim() === "") { vide = true; }
+        else { m = X_.juger(w, f); bon = !m; }
       } else if (f.k === "choix") {
         var sel = cz.querySelector('.opt[aria-pressed="true"]');
         if (!sel) { vide = true; }
@@ -565,5 +701,5 @@
     });
   }
 
-  window.EXO = { U: U, F: F, chapitre: chapitre, lancer: lancer, CEIN: CEIN, POUR: POUR, ceinture: ceinture };
+  window.EXO = { U: U, F: F, EXPR: X_, chapitre: chapitre, lancer: lancer, CEIN: CEIN, POUR: POUR, ceinture: ceinture };
 })();
