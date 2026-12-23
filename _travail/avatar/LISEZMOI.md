@@ -2,7 +2,7 @@
 
 Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est en ligne sur le site.
 
-- `avatar-en-cours-v34.zip` : **version la plus récente ; À VALIDER par Antho (23/12/2026)**. v33 + tenues enregistrées + collections avec bonus. Changent : avatar.js, avatar.css, galerie.js (une ligne × 2). Catalogue identique (274 objets, dernier n° 270) : **aucun n° utilisé** ; les 548 dessins sans socle sont identiques à la v33.
+- `avatar-en-cours-v34.zip` : **version la plus récente, VALIDÉE par Antho (23/12/2026)** : tenues, 9 collections (prix, titres) et socles. v33 + tenues enregistrées + collections avec bonus. Changent : avatar.js, avatar.css, galerie.js (une ligne × 2). Catalogue identique (274 objets, dernier n° 270) : **aucun n° utilisé** ; les 548 dessins sans socle sont identiques à la v33.
   - Tenues : 3 emplacements, « Mes tenues » dans la famille Tenue. o.looks[k] = { eq, p: coupe, cheveux, pose, expr, socle } ; genre, peau et yeux ne changent pas. Pièce revendue : laissée de côté, et signalée. Remplacement avec confirmation. Pas dans le code de sauvegarde (comme position et expression) : à refaire sur un nouvel appareil.
   - Collections : table COLLECS (9 ensembles de 4 ou 5 objets existants, un seul par rayon, jamais d'édition limitée), famille « Trophées » (ancien « Titres »). Prix : Matériel de maths 70, Bain de capybara 145, Mode pixel 190, Soir de finale 270, Grand froid 290, En concert 395, Conte de fées 630, Mission spatiale 750, La voie du samouraï 935. Repère : ≈ 100 pts gagnables par chapitre de 4e (692 pour les ch. 1 à 7).
   - Bonus : un titre (o.titreC, passe devant o.titre) et un SOCLE animé sous les pieds (o.perso.socle, fonction socle()). « Complète » se déduit des objets possédés : rien à ajouter au code de sauvegarde ; un objet revendu fait perdre le bonus (prévenu avant), racheté il revient. Ne jamais changer l'ORDRE de COLLECS (code de la galerie) : ajouter à la fin.
@@ -76,7 +76,7 @@ Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est 
 La page pages/4e-exercices/ et les fichiers d'exercices du site ont évolué depuis (ch. 6 et ch. 7 ajoutés le 22/12) : intégrer l'avatar aux fichiers ACTUELS du site (comparer index.html, exercices.js, ascension.js), ne pas les remplacer par ceux du zip.
 
 ## État (23/12/2026, fin d'après-midi)
-Partir de la **v34** (à valider : tenues enregistrées, collections, socles). v33 validée. Ensuite : vitrine de la semaine −20 %, coloris des habits de mode, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
+Partir de la **v34**, **validée** (tenues enregistrées, collections, socles). Ensuite : vitrine de la semaine −20 %, coloris des habits de mode, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
 
 ## État (23/12/2026, après-midi)
 Partir de la **v33** (positions validées depuis). Validés : raccords, expressions et seuils, aura de flammes telle quelle. Ensuite : tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
