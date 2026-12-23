@@ -2,7 +2,7 @@
 
 Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est en ligne sur le site.
 
-- `avatar-en-cours-v35.zip` : **version la plus récente, À VALIDER** : vitrine de la semaine (−20 %) et coloris des habits de mode. Changent : avatar.js, avatar.css, ascension.js. 274 objets, dernier n° 270 : **aucun n° utilisé**, prix et raretés identiques ; deux noms sans leur couleur (« Trench », « Veste en tweed »).
+- `avatar-en-cours-v35.zip` : **version la plus récente, VALIDÉE par Antho (23/12/2026)** : vitrine de la semaine (−20 %) et coloris des habits de mode. Changent : avatar.js, avatar.css, ascension.js. 274 objets, dernier n° 270 : **aucun n° utilisé**, prix et raretés identiques ; deux noms sans leur couleur (« Trench », « Veste en tweed »).
   - Vitrine : 1re famille du vestiaire, ouverte en premier. 6 objets (2 communs, 2 rares, 1 épique, 1 légendaire) de 6 rayons différents, jamais d'édition limitée, les mêmes pour tous, renouvelés le lundi (date de l'appareil). Fonction vitrine(date) : une file par rareté depuis le lundi 21/12/2026, un objet montré repart au bout. ⚠ Ajouter un objet au catalogue change la suite des vitrines : le faire de préférence avec une mise en ligne le lundi. Garder des prix multiples de 5 (−20 % tombe juste). Le prix réduit s'affiche aussi dans les rayons et les collections.
   - Prix payé : o.promo = n° des objets achetés en vitrine. prix(x) = prix du jour, paye(o, x) = prix payé, reprise(o, x) = valeur de revente (le plus petit des deux : sinon, revendre puis racheter en vitrine ferait gagner des points).
   - Code de sauvegarde : version 3 (ascension.js, blocPromo) = version 2 + un signe pour 5 objets possédés, seulement s'il y a un objet acheté en vitrine ; versions 0 à 2 toujours lues. ⚠ À la mise en ligne, reporter ces changements dans l'ascension.js ACTUEL du site.
@@ -85,7 +85,7 @@ Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est 
 La page pages/4e-exercices/ et les fichiers d'exercices du site ont évolué depuis (ch. 6 et ch. 7 ajoutés le 22/12) : intégrer l'avatar aux fichiers ACTUELS du site (comparer index.html, exercices.js, ascension.js), ne pas les remplacer par ceux du zip.
 
 ## État (23/12/2026, v35)
-Partir de la **v35**, **à valider par Antho** (vitrine de la semaine, coloris). Ensuite : carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
+Partir de la **v35**, **validée** (vitrine de la semaine, coloris). Ensuite : carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
 
 ## État (23/12/2026, fin d'après-midi)
 Partir de la **v34**, **validée** (tenues enregistrées, collections, socles). Ensuite : vitrine de la semaine −20 %, coloris des habits de mode, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
