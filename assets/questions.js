@@ -1757,6 +1757,144 @@
     ]
   });
 
+  /* =====================  6e · Chapitre 9 — Nombres décimaux : comparaison et arrondi  =====================
+     Tous les nombres sont tirés en millièmes (entiers) : aucune erreur de calcul à virgule. */
+
+  function mil(n) { return nb(n / 1000); }                                // 3472 → « 3,472 »
+  function suite(t, s) { return t.map(mil).join(" " + s + " "); }
+  var RANG = [{ au: "à l'unité", p: 1000, apres: "dixièmes" }, { au: "au dixième", p: 100, apres: "centièmes" }, { au: "au centième", p: 10, apres: "millièmes" }];
+  function arr(n, p) { return Math.floor((n + p / 2) / p) * p; }          // pile au milieu : au-dessus
+
+  /* Séance 1 — Comparer */
+  function decExtreme(R) {
+    var u = entier(R, 1, 19) * 1000, d = entier(R, 4, 8), a = entier(R, 1, 9), b = entier(R, 1, 9), k = entier(R, 0, 3), x, e;
+    if (k === 0) { x = d * 100; e = [(d - 1) * 100 + a * 10 + b, (d - 2) * 100 + 90 + a, 90 + b]; }            // le plus grand a le moins de chiffres
+    else if (k === 1) { x = d * 100 + a; e = [d * 100, (d - 1) * 100 + 90, 90 + b]; }                          // le plus grand est le plus long
+    else if (k === 2) { x = d * 10 + a; e = [d * 100, 100 + a * 10, (d - 1) * 100 + a * 10 + b]; }             // le plus petit est long : 4,085
+    else { x = 100; e = [100 + b, 100 + a * 10, d * 100]; }                                                    // le plus petit est court : 4,1
+    var g = k < 2, t = [x].concat(e).sort(function (m, n) { return m - n; });
+    return qcm(R, {
+      q: "Quel est le plus " + (g ? "grand" : "petit") + " de ces nombres ?", bonne: mil(u + x), erreurs: e.map(function (y) { return mil(u + y); }),
+      expl: "Les parties entières sont égales : on compare les dixièmes, puis les centièmes, puis les millièmes. " + suite(t.map(function (y) { return u + y; }), "<") + ". Le nombre de chiffres ne compte pas."
+    });
+  }
+  function decSigne(R) {
+    var u = entier(R, 1, 19), d = entier(R, 2, 9), k = entier(R, 0, 3), a, b, c = entier(R, 1, d - 1), z;
+    if (k === 0) { a = mil(u * 1000 + d * 100); b = mil(u * 1000 + c * 100 + entier(R, 1, 9) * 10); z = 1; }    // 3,9 et 3,14
+    else if (k === 1) { a = mil(u * 1000 + d * 100); b = a + "0"; z = 0; }                                     // 3,9 et 3,90
+    else if (k === 2) { a = mil(u * 1000 + d * 10); b = mil(u * 1000 + d * 100); z = -1; }                     // 3,09 et 3,9
+    else { a = mil(u * 1000 + d * 100 + c); b = mil(u * 1000 + d * 100 + c * 10); z = -1; }                    // 3,902 et 3,92
+    if (R() < 0.5) { var t = a; a = b; b = t; z = -z; }
+    var S = ["<", "=", ">"], P = S.map(function (s) { return a + " " + s + " " + b; });
+    return qcm(R, {
+      q: "Quelle ligne est vraie ?", n: 3, bonne: P[z + 1], erreurs: P.filter(function (_, i) { return i !== z + 1; }),
+      expl: z === 0 ? "Le zéro à la fin de la partie décimale est inutile : " + P[1] + "." : "Les parties entières sont égales. On écrit autant de chiffres après la virgule, puis on compare rang par rang : " + P[z + 1] + "."
+    });
+  }
+
+  /* Séance 2 — Ranger et intercaler */
+  function decRanger(R) {
+    var u = entier(R, 1, 19) * 1000, d = entier(R, 2, 9), c; do { c = entier(R, 1, 9); } while (c === d);
+    var x = u + d * 10 + c, y = u + d * 100 + c, z = u + d * 100 + c * 10, cr = R() < 0.6, s = cr ? "<" : ">";   // 4,054 ; 4,504 ; 4,54
+    function l(t) { return suite(cr ? t : t.slice().reverse(), s); }
+    return qcm(R, {
+      q: "Quelle liste est bien rangée dans l'ordre " + (cr ? "croissant" : "décroissant") + " ?",
+      bonne: l([x, y, z]), erreurs: [l([z, x, y]), l([x, z, y]), l([y, x, z]), l([z, y, x])],
+      expl: "Ordre " + (cr ? "croissant : du plus petit au plus grand. " : "décroissant : du plus grand au plus petit. ") + "Avec trois chiffres après la virgule, " + mil(z) + " = " + mil(z) + "0. Donc " + l([x, y, z]) + "."
+    });
+  }
+  function decIntercaler(R) {
+    var u = entier(R, 1, 19) * 1000, d = entier(R, 2, 8), k = entier(R, 0, 4), m = entier(R, 1, 9), a = u + d * 100, b, x, e;
+    if (k === 0) return qcm(R, {
+      q: "Combien de nombres décimaux peut-on trouver entre " + mil(a) + " et " + mil(a + 100) + " ?",
+      bonne: "Autant qu'on veut", erreurs: ["Aucun", "Un seul", "Neuf"],
+      expl: "Il y a " + mil(a + 10) + " ; " + mil(a + 20) + "… mais aussi " + mil(a + 11) + " ; " + mil(a + 12) + "… Entre deux nombres décimaux différents, on peut toujours en intercaler un autre."
+    });
+    if (k < 3) { b = a + 100; x = a + m * 10; e = [b + m * 10, u + d * 10 + m, a - 100 + m * 10]; }           // entre 2,3 et 2,4
+    else { b = a + 10; x = a + m; e = [b + m, a + 20, u + d * 10 + m]; }                                       // entre 4,5 et 4,51
+    return qcm(R, {
+      q: "Quel nombre peut-on intercaler entre " + mil(a) + " et " + mil(b) + " ?", bonne: mil(x), erreurs: e.map(mil),
+      expl: "On ajoute des zéros inutiles : " + (k < 3 ? mil(a) + "0 et " + mil(b) + "0. " : mil(a) + "00 et " + mil(b) + "0. ") + suite([a, x, b], "<") + "."
+    });
+  }
+
+  /* Séance 3 — Encadrer */
+  function decEncadrer(R) {
+    var i = entier(R, 0, 2), p = RANG[i].p, n = entier(R, 2, 19) * 1000 + entier(R, 1, 9) * 100 + entier(R, 1, 9) * 10 + entier(R, 1, 9);
+    if (i > 0 && R() < 0.35) n = n - n % (p * 10) + 9 * p + n % p;                                             // le cas 2,9 < 2,96 < 3
+    var g = n - n % p, autre = RANG[i === 0 ? 1 : i - 1].p, h = n - n % autre;
+    function l(a, b) { return suite([a, n, b], "<"); }
+    return qcm(R, {
+      q: "Quel est l'encadrement de " + mil(n) + " " + RANG[i].au + " ?",
+      bonne: l(g, g + p), erreurs: [l(h, h + autre), l(g - p, g), l(g + p, g + 2 * p)],
+      expl: "On garde les chiffres jusqu'au rang demandé : " + mil(g) + ". On ajoute " + mil(p) + " : " + mil(g + p) + ". Donc " + l(g, g + p) + "."
+    });
+  }
+  function decDrapeau(R) {
+    var u = entier(R, 1, 19), d = entier(R, 1, 8), c = entier(R, 3, 7), s = "", j, X = 20 + 26 * (d + c / 10);
+    s += trait([20, 78], [280, 78]);
+    for (j = 0; j <= 10; j++) s += trait([20 + 26 * j, j % 10 ? 71 : 66], [20 + 26 * j, j % 10 ? 85 : 90], null, j % 10 ? 2 : 3);
+    s += trait([X, 78], [X, 26], "#D9433B", 2.5) + '<path d="M' + X.toFixed(1) + ',26l20,8l-20,8z" fill="#D9433B"/>' + mot([20, 106], nb(u)) + mot([280, 106], nb(u + 1));
+    var n = u * 1000 + d * 100 + c * 10;
+    return qcm(R, {
+      q: "Quel nombre peut correspondre au drapeau ?" + dessin(300, 122, s, "Droite graduée de " + u + " à " + (u + 1) + " en dix parties égales, avec un drapeau entre deux graduations"),
+      bonne: mil(n), erreurs: [mil(u * 1000 + d * 10 + c), mil(n + 100), mil(n - 100), mil(n + 1000)],
+      expl: "Une graduation vaut 0,1. Le drapeau est entre " + mil(u * 1000 + d * 100) + " et " + mil(u * 1000 + d * 100 + 100) + ", et " + suite([u * 1000 + d * 100, n, u * 1000 + d * 100 + 100], "<") + "."
+    });
+  }
+
+  /* Séance 4 — Arrondir */
+  function decArrondir(R) {
+    var i = entier(R, 0, 2), p = RANG[i].p, n = entier(R, 2, 19) * 1000 + entier(R, 1, 9) * 100 + entier(R, 1, 9) * 10 + entier(R, 1, 9), z = R();
+    if (i < 2 && z < 0.4) n = n - n % p + (i === 0 ? 400 + entier(R, 5, 9) * 10 + n % 10 : 40 + entier(R, 5, 9));   // 3,449 : on n'arrondit pas en deux fois
+    else if (i > 0 && z < 0.55) n = n - n % (p * 10) + 9 * p + (p / 10) * entier(R, 5, 9) + (p === 100 ? n % 10 : 0); // 2,97 : on change d'unité
+    var g = n - n % p, x = arr(n, p), c = Math.floor((n % p) / (p / 10)), haut = c >= 5;
+    return qcm(R, {
+      q: "Quel est l'arrondi de " + mil(n) + " " + RANG[i].au + " ?", bonne: x, fmt: mil, pas: p,
+      erreurs: [haut ? g : g + p, haut ? g + 2 * p : g - p, arr(n, RANG[i === 0 ? 1 : i - 1].p)],
+      expl: "On regarde seulement le chiffre des " + RANG[i].apres + " : " + c + ". " + (haut ? "C'est 5 ou plus : on prend le plus grand" : "C'est moins que 5 : on garde le plus petit") + " de l'encadrement. " + mil(n) + " ≈ " + mil(x) + "."
+    });
+  }
+  function decQuiArrondi(R) {
+    var i = entier(R, 0, 1), p = RANG[i].p, q = p / 10, t = i === 0 ? entier(R, 2, 19) * 1000 : entier(R, 2, 19) * 1000 + entier(R, 1, 9) * 100;
+    var x = t + parmi(R, [-5, -4, -3, 2, 3, 4]) * q, bas = x < t;
+    return qcm(R, {
+      q: "Quel nombre a pour arrondi " + mil(t) + " " + RANG[i].au + " ?", bonne: mil(x),
+      erreurs: bas ? [mil(t - 6 * q), mil(t + 5 * q), mil(t - 5 * q - q / 10)] : [mil(t + 5 * q), mil(t + 7 * q), mil(t - 6 * q)],
+      expl: mil(x) + " ≈ " + mil(t) + " : c'est le seul dont le nombre le plus proche, " + RANG[i].au + ", est " + mil(t) + ". Les autres sont avant " + mil(t - 5 * q) + ", ou à partir de " + mil(t + 5 * q) + "."
+    });
+  }
+
+  /* Séance 5 — Résoudre des problèmes avec des arrondis */
+  function decPrix(R) {
+    var o = parmi(R, [["pizzas", "une pizza", 7, 12], ["places de cinéma", "une place", 5, 9], ["cahiers", "un cahier", 2, 4], ["livres", "un livre", 5, 15]]), n = parmi(R, [3, 6, 7, 9]), T;
+    do { T = entier(R, n * o[2], n * o[3]); } while (T * 1000 % n === 0);
+    var c = Math.floor(T * 100 / n), m = Math.floor(T * 1000 / n) % 10, x = m >= 5 ? c + 1 : c, dixm = Math.floor(T * 1e6 / n), aff = Math.floor(dixm / 1e6) + "," + ("00000" + dixm % 1e6).slice(-6) + "…";
+    return qcm(R, {
+      q: n + " " + o[0] + " coûtent " + euro(T) + ". La calculatrice affiche " + T + " ÷ " + n + " = " + aff + " Quel est le prix d'" + o[1] + ", arrondi au centime ?",
+      bonne: x / 100, fmt: euro, pas: 0.01, erreurs: [(m >= 5 ? c : c + 1) / 100, Math.round(T * 10 / n) / 10, Math.round(T / n)],
+      expl: "Au centime, c'est au centième. Le chiffre des millièmes est " + m + " : " + (m >= 5 ? "5 ou plus, on prend le plus grand" : "moins que 5, on garde le plus petit") + ". Le prix est environ " + euro(x / 100) + "."
+    });
+  }
+  function decSeuil(R) {
+    var s = parmi(R, [1200, 1300, 1400]), e = entier(R, 1, 4), ok = R() < 0.35, t = ok ? s + e : s - e, S = mil(s) + "0", T = mil(t), nom = parmi(R, ["Zoé", "Lina", "Nour", "Jade"]);
+    var C = ["Oui, car " + T + " > " + S, "Non, car " + T + " < " + S, "Oui, car " + T + " ≈ " + S];
+    return qcm(R, {
+      q: "Pour monter dans un manège, il faut mesurer au moins " + S + " m. " + nom + " mesure " + T + " m. Peut-elle monter ?",
+      n: 3, bonne: C[ok ? 0 : 1], erreurs: ok ? [C[1], "Non, car " + T + " ≈ " + S] : [C[0], C[2]],
+      expl: "Pour comparer, on garde le vrai nombre, pas son arrondi : " + suite(ok ? [s, t] : [t, s], "<").replace(mil(s), S) + ". " + (ok ? "Elle dépasse la limite de " : "Il lui manque ") + e + " mm."
+    });
+  }
+  A.inscrire("6e-ch9", {
+    types: [
+      { id: "dec-extreme", seance: 1, gen: decExtreme }, { id: "dec-signe", seance: 1, gen: decSigne },
+      { id: "dec-ranger", seance: 2, gen: decRanger }, { id: "dec-intercaler", seance: 2, gen: decIntercaler },
+      { id: "dec-encadrer", seance: 3, gen: decEncadrer }, { id: "dec-drapeau", seance: 3, gen: decDrapeau },
+      { id: "dec-arrondir", seance: 4, gen: decArrondir }, { id: "dec-qui-arrondi", seance: 4, gen: decQuiArrondi },
+      { id: "dec-prix", seance: 5, gen: decPrix }, { id: "dec-seuil", seance: 5, gen: decSeuil }
+    ]
+  });
+
   /* =====================  4e · Chapitre 4 — Le théorème de Pythagore  ===================== */
 
   var TRIPLETS = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25]];
