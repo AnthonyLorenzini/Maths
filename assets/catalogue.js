@@ -1847,12 +1847,32 @@ window.SITE = {
               ],
               exemple: "AM = 4, AN = 6, MN = 5 et AB = 12. On multiplie par 3, donc AC = 18 et BC = 15.",
               savoir: "expliquer pourquoi les trois quotients sont égaux, et dire à quelle condition."
+            },
+            {
+              titre: "Écrire l'égalité des quotients", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, réduire, tester une égalité, une fraction à compléter et la condition du théorème de Thalès.",
+                "Activité 1 : Acro, le triangle danseur, se met sur la tête, et son égalité ne change pas. Puis la méthode en trois gestes sur d'autres lettres : le sommet commun, le petit puis le grand triangle, les trois quotients.",
+                "Exercice 1, avec les couleurs : des trous à compléter, puis un cadre vide, puis une figure à retrouver à partir de l'égalité.",
+                "Activité 2 : juste ou piège ? Cinq quotients veulent entrer dans l'égalité, on vote et on vérifie avec les longueurs.",
+                "Exercice 2, sans les couleurs : écrire l'égalité tout seul, corriger l'erreur de Tom, trouver les trois égalités quand il y a trois parallèles. Pour aller plus loin : l'escabeau, sans figure. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch8-s2"],
+              retenir: [
+                "**Geste 1 :** je repère le **sommet commun** aux deux triangles.",
+                "**Geste 2 :** je repasse le **petit** triangle, puis le **grand** triangle.",
+                "**Geste 3 :** j'écris les trois quotients, **petit côté sur grand côté**.",
+                "**Piège :** le morceau entre les deux parallèles n'entre pas. Ce n'est un côté d'aucun des deux triangles."
+              ],
+              exemple: "E est sur [RS], F est sur [RT], (EF) et (ST) sont parallèles : RE/RS = RF/RT = EF/ST.",
+              savoir: "écrire seul l'égalité des quotients, quelles que soient les lettres et la position de la figure."
             }
           ],
           ressources: [
             // lieu : « classe » ou « maison » → deux cartes bien distinctes dans la séance (voir lien() dans index.html)
             { id: "4e-ch8-s1-classe", type: "classe", lieu: "classe", titre: "Séance 1 en classe — L'ombre de la pyramide", resume: "Cinq activités à valider l'une après l'autre, puis les exercices, avec des astuces mais sans solution.", ajout: "2026-12-23" },
-            { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" }
+            { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" },
+            { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" }
           ]
         }
       ]

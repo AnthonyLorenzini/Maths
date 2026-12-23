@@ -642,6 +642,12 @@
       '<path class="s-s" d="M46 25L5 59" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5"/>' +
       '<path class="s-i" d="M18 60V48" fill="none" stroke-width="4.5" stroke-linecap="round"/>' +
       '<path class="s-i" d="M4 60H68" fill="none" stroke-width="3" stroke-linecap="round"/>'),
+    "4e-ch8-s2": svg( // écrire l'égalité : Acro, le triangle danseur, la tête en bas
+      '<path class="f-s s-i" d="M10 14H62L36 66Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-c s-i" d="M23 40H49L36 66Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="s-i" d="M21 39H51" fill="none" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle class="f-i" cx="32" cy="48" r="1.8"/><circle class="f-i" cx="40" cy="48" r="1.8"/>' +
+      '<path class="f-b s-i" d="M6 13V6H20V13ZM52 13V6H66V13Z" stroke-width="2.600" stroke-linejoin="round"/>'),
     "4e-ch7-s5": svg( // démontrer : un chapeau de magicien d'où sort une carte « x »
       '<rect class="f-b s-i" x="24" y="5" width="24" height="32" rx="3" stroke-width="3"/>' +
       '<text class="tx f-i" x="36" y="21" text-anchor="middle" dominant-baseline="central" font-size="18" font-style="italic">x</text>' +
