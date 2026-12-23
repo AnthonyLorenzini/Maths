@@ -2,7 +2,15 @@
 
 Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est en ligne sur le site.
 
-- `avatar-en-cours-v33.zip` : **version la plus récente ; positions À VALIDER par Antho (23/12/2026)**. v32 + les 3 positions redessinées (Antho trouvait celles de la v32 pas assez naturelles). Seul avatar.js change, catalogue identique. Corps toujours droit, position « Naturelle » inchangée.
+- `avatar-en-cours-v34.zip` : **version la plus récente ; À VALIDER par Antho (23/12/2026)**. v33 + tenues enregistrées + collections avec bonus. Changent : avatar.js, avatar.css, galerie.js (une ligne × 2). Catalogue identique (274 objets, dernier n° 270) : **aucun n° utilisé** ; les 548 dessins sans socle sont identiques à la v33.
+  - Tenues : 3 emplacements, « Mes tenues » dans la famille Tenue. o.looks[k] = { eq, p: coupe, cheveux, pose, expr, socle } ; genre, peau et yeux ne changent pas. Pièce revendue : laissée de côté, et signalée. Remplacement avec confirmation. Pas dans le code de sauvegarde (comme position et expression) : à refaire sur un nouvel appareil.
+  - Collections : table COLLECS (9 ensembles de 4 ou 5 objets existants, un seul par rayon, jamais d'édition limitée), famille « Trophées » (ancien « Titres »). Prix : Matériel de maths 70, Bain de capybara 145, Mode pixel 190, Soir de finale 270, Grand froid 290, En concert 395, Conte de fées 630, Mission spatiale 750, La voie du samouraï 935. Repère : ≈ 100 pts gagnables par chapitre de 4e (692 pour les ch. 1 à 7).
+  - Bonus : un titre (o.titreC, passe devant o.titre) et un SOCLE animé sous les pieds (o.perso.socle, fonction socle()). « Complète » se déduit des objets possédés : rien à ajouter au code de sauvegarde ; un objet revendu fait perdre le bonus (prévenu avant), racheté il revient. Ne jamais changer l'ORDRE de COLLECS (code de la galerie) : ajouter à la fin.
+  - Galerie : code A3 = A1 + un signe d'expression + un signe de socle, seulement si un socle est porté ; A1 et A2 toujours lus. galerie/worker.js accepte A3 (32 contrôles réussis). Socle retiré sur la photo de classe, visible quand on touche l'avatar.
+  - Fluidité : défaut ancien corrigé (déjà en v33 : 130 à 320 ms par image avec un décor 3D + un effet portés, car l'effet était animé dans chaque vignette). Vignettes immobiles (.vest-grille.fige) et sans l'effet porté, sauf au rayon Effets. Mesuré en 390 px, processeur ×4 : 17 ms avec chacune des 9 collections portées ; 17 à 50 ms selon le rayon.
+  - ⚠ Avant d'ajouter une fonction dans avatar.js, vérifier que son nom n'existe pas déjà (même portée : la dernière écrase l'autre).
+  - Outils v34/ : `integre34.py <assets v33> <assets v34>` (lit socles34.js, vest34.js, ajout34.css) ; cat34.js (contrôles ; « scene … 1 » = identifiant double déjà présent en v33, lunettes étoiles, sans effet) ; look34.js (planche des collections, option « pieds ») ; tp34.js (parcours complet en 390 px) ; flu34.js (fluidité) ; `PAGE=chemin/page34.html python3 v34/page34.py <assets v33> <assets v34> exercices.css sortie.html`.
+- `avatar-en-cours-v33.zip` : version précédente, **positions VALIDÉES par Antho (23/12/2026)**. v32 + les 3 positions redessinées (Antho trouvait celles de la v32 pas assez naturelles). Seul avatar.js change, catalogue identique. Corps toujours droit, position « Naturelle » inchangée.
   - Bras croisés : coudes près du corps, avant-bras l'un sur l'autre, chaque main posée sur le bras opposé. Victoire : un poing levé, l'autre bras plié (poing serré, ou main qui montre l'objet tenu). Main sur la hanche : poing posé à la taille. Tête légèrement inclinée dans les trois.
   - ARTIC : `poing` (fonction poing() : main fermée vue de dos, jamais si la main tient un objet), `dessus` (main qui passe par-dessus l'autre bras), `tete` (degrés), `leve` et `dec` maintenant par côté, `objets` (inclinaison d'un objet long ; ici le sabre, sinon il barre le visage).
   - Contrôlé : 44 hauts × 3 positions, objets tenus, vrai vestiaire en 390 px ; fluidité 17 à 33 ms par image (processeur ×4).
@@ -67,8 +75,11 @@ Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est 
 ## À la mise en ligne finale
 La page pages/4e-exercices/ et les fichiers d'exercices du site ont évolué depuis (ch. 6 et ch. 7 ajoutés le 22/12) : intégrer l'avatar aux fichiers ACTUELS du site (comparer index.html, exercices.js, ascension.js), ne pas les remplacer par ceux du zip.
 
+## État (23/12/2026, fin d'après-midi)
+Partir de la **v34** (à valider : tenues enregistrées, collections, socles). v33 validée. Ensuite : vitrine de la semaine −20 %, coloris des habits de mode, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
+
 ## État (23/12/2026, après-midi)
-Partir de la **v33** (à valider : les 3 positions redessinées). Validés : raccords, expressions et seuils, aura de flammes telle quelle. Ensuite : tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
+Partir de la **v33** (positions validées depuis). Validés : raccords, expressions et seuils, aura de flammes telle quelle. Ensuite : tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
 
 ## État (22/12/2026, fin de nuit)
 **23/12/2026** : partir de la **v31** (matières validées, posture droite). Posture : droite, choix définitif d'Antho. Ensuite : raccords des épaules et aisselles sur « bras croisés » et « victoire », puis expressions à débloquer, aura de flammes à valider, puis tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
