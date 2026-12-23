@@ -636,6 +636,12 @@
       '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
       '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
+    "4e-ch8-s1": svg( // l'ombre de la pyramide : le soleil, la pyramide, le bâton et le rayon commun
+      '<circle class="f-s s-i" cx="59" cy="13" r="7" stroke-width="3"/>' +
+      '<path class="f-c s-i" d="M27 60L46 25L65 60Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="s-s" d="M46 25L5 59" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5"/>' +
+      '<path class="s-i" d="M18 60V48" fill="none" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path class="s-i" d="M4 60H68" fill="none" stroke-width="3" stroke-linecap="round"/>'),
     "4e-ch7-s5": svg( // démontrer : un chapeau de magicien d'où sort une carte « x »
       '<rect class="f-b s-i" x="24" y="5" width="24" height="32" rx="3" stroke-width="3"/>' +
       '<text class="tx f-i" x="36" y="21" text-anchor="middle" dominant-baseline="central" font-size="18" font-style="italic">x</text>' +
@@ -695,6 +701,13 @@
     '<path class="s-i" d="M6 52V60M18 53V59M30 53V59M42 53V59M54 53V59M66 52V60" fill="none" stroke-width="2.2" stroke-linecap="round"/>'
   );
 
+  // ----- 4e ch.8 : Thalès — un petit triangle emboîté dans un grand, deux côtés parallèles
+  const thales = svg(
+    '<path class="f-c s-i" d="M30 8L7 62H66Z" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path class="f-s s-i" d="M30 8L18.5 35H48Z" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path class="s-i" d="M18.5 35H48M7 62H66" fill="none" stroke-width="5" stroke-linecap="round"/>'
+  );
+
   window.ILLU = {
     "6e-ch1": numeration,
     "6e-ch2": droites,
@@ -713,7 +726,8 @@
     "4e-ch4": pythagore,
     "4e-ch5": relatifsMul,
     "4e-ch6": reciproque,
-    "4e-ch7": lettreN
+    "4e-ch7": lettreN,
+    "4e-ch8": thales
   };
   Object.assign(window.ILLU, SEANCES);
 })();

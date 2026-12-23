@@ -1825,6 +1825,34 @@ window.SITE = {
             { id: "4e-ch7-lecon", type: "lecon", titre: "Leçon — Calculer avec des lettres", resume: "Le dictionnaire de la lettre, réduire, développer et factoriser : les règles encadrées, des boîtes et des rectangles qui bougent, et des valeurs à changer pour s'entraîner.", ajout: "2026-12-22" }
           ]
         }
+        ,{
+          id: "4e-ch8", num: 8, prive: true, titre: "Thalès",
+          resume: "Un petit triangle dans un grand, des droites parallèles et des longueurs proportionnelles.",
+          seances: [
+            {
+              titre: "L'ombre de la pyramide", duree: "50 min",
+              contenu: [
+                "Pas d'automatisme : toute la séance est consacrée à la découverte, en salle informatique. Chaque activité validée ouvre la suivante.",
+                "Activité 1 : le défi du pharaon. Thalès plante un bâton pour que les deux ombres finissent au même endroit : un petit triangle est caché dans un grand, avec deux côtés parallèles. Chacun parie sur la hauteur de la pyramide.",
+                "Activité 2 : j'explore. Trois quotients à calculer (0,4 partout), puis un triangle à déformer et trois cas à relever. Activité 3 : je cherche la faille. L'égalité ne casse que si (MN) n'est plus parallèle à (BC).",
+                "Activité 4 : je prouve. Le triangle est posé sur les lignes d'un cahier et recouvert de petits triangles identiques : 3/4 trois fois, puis 2/5 trois fois. On écrit l'égalité avec des blocs, dont deux pièges.",
+                "Activité 5 : la hauteur de la pyramide en six petites questions, environ 150 m. Puis les exercices, avec l'égalité des quotients à trous : du petit au grand, l'arbre du collège et, pour aller plus loin, cacher la tour Eiffel avec un crayon. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch8-s1-classe"],
+              retenir: [
+                "**Théorème de Thalès :** M est sur [AB], N est sur [AC]. Si **(MN) et (BC) sont parallèles**, alors AM/AB = AN/AC = MN/BC.",
+                "En haut : les côtés du petit triangle AMN. En bas : les côtés du grand triangle ABC.",
+                "On passe du petit au grand en **multipliant** les trois côtés par le même nombre. On n'ajoute pas !",
+                "Si (MN) et (BC) ne sont **pas** parallèles, l'égalité est fausse."
+              ],
+              exemple: "AM = 4, AN = 6, MN = 5 et AB = 12. On multiplie par 3, donc AC = 18 et BC = 15.",
+              savoir: "expliquer pourquoi les trois quotients sont égaux, et dire à quelle condition."
+            }
+          ],
+          ressources: [
+            { id: "4e-ch8-s1-classe", type: "classe", titre: "Séance 1 en classe — L'ombre de la pyramide", resume: "Cinq activités à valider l'une après l'autre, puis les exercices, avec des astuces mais sans solution.", ajout: "2026-12-22" }
+          ]
+        }
       ]
     }
     ,{
