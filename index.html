@@ -385,6 +385,15 @@ a.niv,a.chap,a.reprendre{text-decoration:none;color:inherit}
 .deroule ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .bandeau .doux{max-width:72%}
 
+/* une séance en deux versions : en classe (violet) / à la maison (vert) */
+.liens:has(>.carte-lieu){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.carte-lieu{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:2px solid var(--l);background:var(--lc);color:var(--lt);text-decoration:none}
+.carte-lieu.classe{--l:#6E4FE0;--lc:#ECE6FF;--lt:#4527A8}.carte-lieu.maison{--l:#0F9562;--lc:#DDF6EA;--lt:#0B5F3F}
+.carte-lieu .pic-lieu{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--l);color:#fff}
+.carte-lieu .pic-lieu svg{width:26px;height:26px}
+.carte-lieu strong{display:block;font-family:var(--f-titre);font-weight:800;font-size:1.15rem;line-height:1.2}
+.carte-lieu small{display:block;font-size:.88rem;line-height:1.3;color:var(--encre)}
+.carte-lieu .neuf{position:absolute;top:-9px;right:12px}
 /* onglets d'une classe */
 .onglets{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:18px;background:var(--cc)}
 .onglets a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:13px;text-decoration:none;color:var(--ct,var(--c));font-family:var(--f-titre);font-weight:800}
@@ -523,6 +532,7 @@ const ICO={
  lecon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1.5 5.5-1.5 8 0 2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>',
  jeu:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>',
  exos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="m8.5 9 2 2 4-4M8.5 15h7"/></svg>',
+ maison:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg>',
  classe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18v12H3Z"/><path d="M8 20h8M12 16v4"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
  imprimer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
@@ -1159,6 +1169,7 @@ const url=r=>'pages/'+r.id+'/index.html';
 function estNeuf(r){if(!r.ajout)return false;const t=new Date(r.ajout+'T12:00:00');return Date.now()-t.getTime()<12*864e5}
 const NEUF='<span class="neuf">Nouveau</span>';
 function lien(r){
+ if(r.lieu){const m=r.lieu==='maison';return `<a class="carte-lieu ${m?'maison':'classe'}" href="${url(r)}"><span class="pic-lieu">${m?ICO.maison:ICO.classe}</span><span><strong>${m?'À la maison':'En classe'}</strong><small>${m?'Tout est ouvert, avec les solutions':'Activité par activité, avec des astuces'}</small></span>${estNeuf(r)?NEUF:''}</a>`}
  if(r.type==='jeu')return `<a class="lien jeu" href="${url(r)}">${ICO.jeu} <span class="res">${esc(r.titre)}</span>${estNeuf(r)?NEUF:''}<span class="fl">${ICO.fleche}</span></a>`;
  return `<a class="lien" href="${url(r)}">${ICO[r.type]||ICO.exos} <span class="res">${esc(r.titre)}</span>${estNeuf(r)?NEUF:''}<span class="fl">${ICO.fleche}</span></a>`;
 }

@@ -1838,7 +1838,7 @@ window.SITE = {
                 "Activité 4 : je prouve. Le triangle est posé sur les lignes d'un cahier et recouvert de petits triangles identiques : 3/4 trois fois, puis 2/5 trois fois. On écrit l'égalité avec des blocs, dont deux pièges.",
                 "Activité 5 : la hauteur de la pyramide en six petites questions, environ 150 m. Puis les exercices, avec l'égalité des quotients à trous : du petit au grand, l'arbre du collège et, pour aller plus loin, cacher la tour Eiffel avec un crayon. Un défi ★★★ à la fin de chacun."
               ],
-              ressources: ["4e-ch8-s1-classe"],
+              ressources: ["4e-ch8-s1-classe", "4e-ch8-s1"],
               retenir: [
                 "**Théorème de Thalès :** M est sur [AB], N est sur [AC]. Si **(MN) et (BC) sont parallèles**, alors AM/AB = AN/AC = MN/BC.",
                 "En haut : les côtés du petit triangle AMN. En bas : les côtés du grand triangle ABC.",
@@ -1850,7 +1850,9 @@ window.SITE = {
             }
           ],
           ressources: [
-            { id: "4e-ch8-s1-classe", type: "classe", titre: "Séance 1 en classe — L'ombre de la pyramide", resume: "Cinq activités à valider l'une après l'autre, puis les exercices, avec des astuces mais sans solution.", ajout: "2026-12-22" }
+            // lieu : « classe » ou « maison » → deux cartes bien distinctes dans la séance (voir lien() dans index.html)
+            { id: "4e-ch8-s1-classe", type: "classe", lieu: "classe", titre: "Séance 1 en classe — L'ombre de la pyramide", resume: "Cinq activités à valider l'une après l'autre, puis les exercices, avec des astuces mais sans solution.", ajout: "2026-12-23" },
+            { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" }
           ]
         }
       ]
