@@ -2,7 +2,9 @@
 
 Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est en ligne sur le site.
 
-- `avatar-en-cours-v30.zip` : **version la plus récente, À VALIDER** (aperçu envoyé le 22/12/2026). v29 + posture moins droite + matières jean, cuir, satin. Seul avatar.js change ; catalogue comparé avec la v29 : identique (274 objets, dernier n° 270).
+- `avatar-en-cours-v31.zip` : **version la plus récente, base de travail**. Matières jean, cuir, satin **VALIDÉES par Antho (23/12/2026)** ; posture de la v30 **REFUSÉE**, l'avatar est de nouveau droit comme en v29. La posture se règle en un mot, `POSTURE` : "droite" (en place), "ancree", "legere", "v30" (essais, planche « Postures au choix » envoyée le 23/12/2026, choix attendu). Catalogue identique à la v29. Outil : v31/integre31.py (avatar_v30.js → avatar_v31.js).
+  - Défaut ancien (déjà en v29), à reprendre : épaules et aisselles mal raccordées sur « bras croisés » et « victoire ».
+- `avatar-en-cours-v30.zip` : matières validées, posture refusée (22/12/2026). v29 + posture moins droite + matières jean, cuir, satin. Seul avatar.js change ; catalogue comparé avec la v29 : identique (274 objets, dernier n° 270).
   - Posture (« debout », DEBOUT = réglages fille / garçon : glissement et pente du bassin, genoux, pieds, pente des épaules, tête). Tout reste dessiné droit, puis incliné par morceaux autour de lignes partagées (bassin, cuisses, mollets) : aucun objet à redessiner. Bras souples : ARTIC.naturelle, deux nombres = écart du coude et de la main. S'applique aussi aux 3 positions. Les vignettes en gros plan et la loupe (o.neutre) restent droites. Hauts qui descendent sous les hanches : les déclarer dans HAUTS_LONGS (1 = manteau, 2 = robe qui cache les jambes). Pantalons amples : ampleur() élargit sous les hanches.
   - Matières (bloc « MATIÈRES ») : relief calculé point par point (plis + volume), éclairé selon la matière, image JPEG gardée dans MAT_CACHE. Pour un habit : écrire `MATIERE = { m: "jean" | "cuir" | "satin", c: couleur, o: réglages };` juste avant tissu() ou base(), et ajouter le haut à VOL_HAUT. Chaussures : matBotte(). Jamais de plis symétriques sur la poitrine (ils dessinent des muscles).
     Jean : h-jean, h-denim, b-jean, b-noir, b-baggy, b-jorts, b-midi. Cuir : h-aviateur, manches de h-varsity, b-cuir, s-bottines, s-mocassins, s-chelsea, s-cavalieres. Satin : h-bomber, h-dragon, buste de h-bal.
@@ -53,7 +55,7 @@ Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est 
 La page pages/4e-exercices/ et les fichiers d'exercices du site ont évolué depuis (ch. 6 et ch. 7 ajoutés le 22/12) : intégrer l'avatar aux fichiers ACTUELS du site (comparer index.html, exercices.js, ascension.js), ne pas les remplacer par ceux du zip.
 
 ## État (22/12/2026, fin de nuit)
-v29 **validée**. v30 (posture, puis jean, cuir, satin) construite, vérifiée dans le vrai vestiaire en 390 px, **à valider**. Ensuite : expressions à débloquer, aura de flammes à valider, puis tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
+**23/12/2026** : partir de la **v31** (matières validées, posture droite). Posture : attendre le choix d'Antho sur la planche, ou rester droit. Ensuite : expressions à débloquer, aura de flammes à valider, puis tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
 
 ## État (22/12/2026, nuit)
 v28 **validée**. v29 (skatepark, setup gaming, rétro néon, jungle, pyramides, la zone, îles flottantes) construite, vérifiée dans le vrai vestiaire en 390 px, **validée**. Tous les décors prévus en scènes 3D sont faits ; fonds unis et fonds de maths inchangés. Ensuite : posture moins droite, matières (jean, cuir, satin), expressions à débloquer, aura de flammes à valider, puis tenues enregistrées, collections, vitrine −20 %, carte photo, danses. Prochain n° : 271 (max 304). Rien n'est publié.
