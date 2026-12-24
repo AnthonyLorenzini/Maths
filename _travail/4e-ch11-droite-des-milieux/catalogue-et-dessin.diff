@@ -1,0 +1,57 @@
+diff --git a/assets/catalogue.js b/assets/catalogue.js
+index 05001aa..72ca386 100644
+--- a/assets/catalogue.js
++++ b/assets/catalogue.js
+@@ -1904,6 +1904,24 @@ window.SITE = {
+               ],
+               exemple: "AM = 3 cm, MB = 6 cm, BC = 12 cm : AB = 9 cm, puis 3/9 = MN/12, donc MN = 4 cm.",
+               savoir: "repérer le petit bout, et trouver la longueur dont l'égalité a besoin."
++            },
++            {
++              titre: "La droite des milieux", duree: "50 min",
++              contenu: [
++                "Flash : relatifs, factoriser, un milieu, deux droites parallèles à une même troisième et un rappel de Pythagore.",
++                "Activité 1 : les quadruplés. Un puzzle : couper un triangle en 4 triangles identiques. On fait glisser le petit triangle le long des deux côtés, puis il fait un demi-tour : la preuve est faite, pour tous les triangles. Ensuite, la rédaction ligne par ligne.",
++                "Exercice 1 : une rédaction à trous, puis seulement les débuts de phrases. Peut-on utiliser le théorème ? Deux cas à trancher.",
++                "Activité 2 : répare Zéph, le cerf-volant. Quelle baguette recouper ? Et pourquoi tourne-t-il en rond quand une poche n'est plus au milieu ?",
++                "Exercice 2, sans aide : le cross du collège et l'erreur de Tom. Pour aller plus loin : le quadrilatère surprise, sans figure. Un défi ★★★ à la fin de chacun."
++              ],
++              ressources: ["4e-ch8-s5"],
++              retenir: [
++                "**Théorème de la droite des milieux :** dans un triangle ABC, si M est le **milieu** de [AB] et N est le **milieu** de [AC], alors **(MN) et (BC) sont parallèles** et **MN est la moitié de BC**.",
++                "Il faut **deux milieux**. Un seul ne suffit pas.",
++                "Thalès : on me **donne** les parallèles. Droite des milieux : je les **prouve**."
++              ],
++              exemple: "M milieu de [AB], N milieu de [AC] et BC = 12 cm : (MN) et (BC) sont parallèles, et MN = 12 ÷ 2 = 6 cm.",
++              savoir: "prouver que deux droites sont parallèles avec deux milieux, et calculer une longueur."
+             }
+           ],
+           ressources: [
+@@ -1912,7 +1930,8 @@ window.SITE = {
+             { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" },
+             { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" },
+             { id: "4e-ch8-s3", type: "exos", titre: "Séance 3 — Calculer une longueur", resume: "La rédaction complète, ligne par ligne, puis le tremplin de Gaston, le bouledogue en skate. Ensuite des exercices avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
+-            { id: "4e-ch8-s4", type: "exos", titre: "Séance 4 — Le piège du petit bout", resume: "Une longueur de l'énoncé n'entre pas dans l'égalité : apprends à la repérer. Puis la soirée ciné du collège avec Pop, le télésiège et la rivière. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" }
++            { id: "4e-ch8-s4", type: "exos", titre: "Séance 4 — Le piège du petit bout", resume: "Une longueur de l'énoncé n'entre pas dans l'égalité : apprends à la repérer. Puis la soirée ciné du collège avec Pop, le télésiège et la rivière. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
++            { id: "4e-ch8-s5", type: "exos", titre: "Séance 5 — La droite des milieux", resume: "Un triangle coupé en quatre triangles identiques, et une preuve qui glisse. Puis Zéph, le cerf-volant à réparer, le cross du collège et le quadrilatère surprise. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" }
+           ]
+         }
+       ]
+diff --git a/assets/illustrations.js b/assets/illustrations.js
+index 18016a0..21dc9e9 100644
+--- a/assets/illustrations.js
++++ b/assets/illustrations.js
+@@ -654,6 +654,13 @@
+       '<path class="s-i" d="M40 50V31M62 54V12" fill="none" stroke-width="5" stroke-linecap="round"/>' +
+       '<rect class="f-b s-i" x="3" y="42" width="13" height="13" rx="3" stroke-width="3"/>' +
+       '<path d="M41 62H61M41 58v8M61 58v8" fill="none" stroke="#d9620b" stroke-width="4" stroke-linecap="round"/>'),
++    "4e-ch8-s5": svg( // la droite des milieux : Zéph, le cerf-volant cousu dans quatre triangles identiques
++      '<path class="s-i" d="M36 42Q42 50 35 56T37 68" fill="none" stroke-width="3" stroke-linecap="round"/>' +
++      '<path class="f-s s-i" d="M4 42L20 25L36 42Z" stroke-width="3" stroke-linejoin="round"/>' +
++      '<path class="f-s s-i" d="M36 42L52 25L68 42Z" stroke-width="3" stroke-linejoin="round"/>' +
++      '<path class="f-c s-i" d="M20 25L36 8L52 25Z" stroke-width="3" stroke-linejoin="round"/>' +
++      '<path class="f-b s-i" d="M20 25H52L36 42Z" stroke-width="3" stroke-linejoin="round"/>' +
++      '<path d="M20 25H52" fill="none" stroke="#d9620b" stroke-width="5" stroke-linecap="round"/>'),
+     "4e-ch8-s3": svg( // calculer une longueur : le tremplin, ses deux poteaux et un skate qui monte
+       '<path class="f-s s-i" d="M6 60H62V34Z" stroke-width="3" stroke-linejoin="round"/>' +
+       '<path class="f-c s-i" d="M6 60H38V45Z" stroke-width="3" stroke-linejoin="round"/>' +

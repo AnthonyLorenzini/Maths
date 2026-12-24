@@ -654,6 +654,15 @@
       '<path class="s-i" d="M40 50V31M62 54V12" fill="none" stroke-width="5" stroke-linecap="round"/>' +
       '<rect class="f-b s-i" x="3" y="42" width="13" height="13" rx="3" stroke-width="3"/>' +
       '<path d="M41 62H61M41 58v8M61 58v8" fill="none" stroke="#d9620b" stroke-width="4" stroke-linecap="round"/>'),
+    "4e-ch8-s5": svg( // les ceintures de Thalès : la tête de Miso, le chat judoka, et sa ceinture nouée
+      '<path class="f-s s-i" d="M17 24L15 5L29 13ZM55 24L57 5L43 13Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse class="f-s s-i" cx="36" cy="27" rx="22" ry="18" stroke-width="3"/>' +
+      '<ellipse class="f-b" cx="36" cy="34" rx="10" ry="7"/>' +
+      '<circle class="f-i" cx="27" cy="25" r="3"/><circle class="f-i" cx="45" cy="25" r="3"/>' +
+      '<path class="s-i" d="M31 34Q33.500 38 36 34Q38.500 38 41 34" fill="none" stroke-width="2.400" stroke-linecap="round"/>' +
+      '<path class="f-i s-i" d="M5 51H67V59H5Z" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path class="f-i s-i" d="M33 57L25 69L32 70L38 58ZM39 57L47 69L40 70L34 58Z" stroke-width="2" stroke-linejoin="round"/>' +
+      '<rect class="f-c s-i" x="30" y="49" width="12" height="12" rx="2.500" stroke-width="2.600"/>'),
     "4e-ch8-s3": svg( // calculer une longueur : le tremplin, ses deux poteaux et un skate qui monte
       '<path class="f-s s-i" d="M6 60H62V34Z" stroke-width="3" stroke-linejoin="round"/>' +
       '<path class="f-c s-i" d="M6 60H38V45Z" stroke-width="3" stroke-linejoin="round"/>' +

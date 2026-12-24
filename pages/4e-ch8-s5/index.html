@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 5 — Les ceintures de Thalès</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.calc span.c{font:700 1.25rem/1.3 var(--f-num)}
+.trous{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;font:700 1.25rem/1.3 var(--f-num)}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink);white-space:normal}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+/* animations */
+.anim svg{display:block;width:100%;max-width:780px;margin:0 auto;height:auto}
+.anim .it{transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .35s}
+.anim .marche{transition:transform 2.6s linear}
+.anim .sans{transition:none!important}
+.anim .pas{animation:pas .32s ease-in-out 8}
+@keyframes pas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .maison{transition:opacity .4s}
+.anim .secoue{transform-box:fill-box;transform-origin:50% 100%;animation:secoue3 .5s ease 2}
+@keyframes secoue3{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.anim .trace{stroke-dasharray:700;stroke-dashoffset:700;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .tard{opacity:0;animation:apparait .45s ease forwards}
+.anim .part{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.anim .it,.anim .marche,.anim .part{transition:none}.anim .pas,.anim .neuf,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .tard{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.plans svg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+</style>
+
+<style>
+/* ===== Chapitre 8 · Thalès ===== */
+header.banniere{background:#6a3fa3}
+header.banniere .sub{color:#f4ecff}
+/* deux versions, deux couleurs : violet en classe, vert à la maison */
+[data-mode="maison"] header.banniere{background:#0f6b4a}[data-mode="maison"] header.banniere .sub{color:#e3f7ec}
+.lieu{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#5a3392;border-radius:20px;padding:3px 13px 3px 9px;margin:0 0 8px 8px;font:700 1rem var(--f-text);vertical-align:middle}
+[data-mode="maison"] .lieu{color:#0f6b4a}
+.lieu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+/* ===== Séance 1 : l'ombre de la pyramide ===== */
+.bulle{right:142px}
+@media (max-width:1100px){.bulle{display:none}}
+.anim svg{max-width:560px;overflow:visible;position:relative}
+.legende{position:relative;background:#fff;z-index:1}
+.anim .pulse{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.anim .pulse{animation:none}}
+.figx{display:block;width:100%;max-width:380px;height:auto;margin:6px auto}
+/* parcours */
+.parcours{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.parcours li{flex:1 1 130px;background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;font:600 .92rem var(--f-text);color:var(--muted)}
+.parcours li.la{border-color:var(--ink);color:var(--ink);background:var(--fill-2)}
+.parcours li.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.parcours li.ok::after{content:" ✓"}
+.cadenas{display:none;margin:0;color:var(--muted)}
+.ferme>*:not(h2):not(.cadenas){display:none!important}
+.ferme>.cadenas{display:block}
+.ferme{opacity:.75}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .scene{margin-top:0}
+.pas{margin:0 0 10px;padding:8px 12px;border-left:5px solid var(--line);background:#f7f9ff;border-radius:0 8px 8px 0}
+.anim .pas{all:unset}
+.pas.la{border-left-color:var(--amber);background:var(--fill-2)}
+.pas.fait{border-left-color:var(--ok);background:var(--ok-bg)}
+.pas p{margin:2px 0}
+.pas .row{margin-top:6px}
+.msg{min-height:1.5em;margin:6px 0 0!important;font-weight:600}
+.msg.non{color:var(--ko)}.msg.oui{color:var(--ok)}
+.gagne{margin-top:12px;border:3px solid var(--ok);background:var(--ok-bg);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.gagne>b{color:var(--ok);font:800 1.3rem var(--f-title);text-transform:uppercase}
+.gagne .btn{margin-left:auto}
+.outils-act{margin-top:10px}
+input.chp{font:700 1.15rem var(--f-num);width:4.6em;border:2px solid var(--ink);border-radius:6px;padding:3px 6px;text-align:center;background:#fff;color:var(--ink)}
+input.chp:focus{outline:3px solid var(--amber)}
+input.chp.oui{border-color:var(--ok);background:var(--ok-bg)}input.chp.non{border-color:var(--ko);background:var(--ko-bg)}
+.reps{display:inline-block;margin:3px 10px 3px 0}
+/* figure à déformer */
+.fig{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.fig .pt{cursor:grab;touch-action:none}
+.fig .pt:focus{outline:none}.fig .pt:focus-visible circle:last-of-type{stroke:var(--amber);stroke-width:5}
+table.mes{border-collapse:collapse;width:100%}
+table.mes td{padding:5px 6px;border-bottom:2px solid var(--line);font:600 1.02rem var(--f-num);white-space:nowrap}
+table.mes td b{font-size:1.2em}
+table.mes .bl td{color:#1f56d6}table.mes .ro td{color:#c22432}table.mes .ve td{color:#17703f}
+.barre{display:block;height:7px;border-radius:4px;background:#e6ebf7;margin-top:3px;overflow:hidden}
+.barre u{display:block;height:100%;background:currentColor;width:0}
+@media (max-width:520px){table.mes td{padding:5px 3px;font-size:.92rem}input.chp{width:3.9em;padding:3px}.nq{display:block}}
+table.rel{border-collapse:collapse;margin:6px 0}
+table.rel th,table.rel td{border:2px solid var(--line);padding:2px 10px;text-align:center;font:700 1.1rem var(--f-num);min-width:4.2em}
+table.rel th{background:var(--blue-bg);font-size:.95rem}
+/* puzzle */
+.pz{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.pz .pile{cursor:grab;touch-action:none}
+.pz .pile:focus{outline:none}.pz .pile:focus-visible polygon{stroke:#c98a00;stroke-width:5}
+.fracs{display:flex;flex-wrap:wrap;gap:12px 20px;margin:8px 0;font:700 1.25rem var(--f-num);align-items:center}
+.fracs .fr input{width:2.7em;margin:3px 0}
+table.t5{margin:10px auto 0}table.t5 th{font-family:var(--f-text);font-size:.92rem}table.t5 td{font-size:1.3rem}
+table.t5 .fois th,table.t5 .fois td{border-color:transparent;background:none;color:var(--amber-text)}
+@media (max-width:520px){table.t5{width:100%}table.t5 th,table.t5 td{padding:2px 5px;min-width:0}}
+.egx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:700 1.25rem var(--f-num);margin:6px 0}
+.egx input.chp,.exp input.chp{width:3.6em;margin:3px 0}
+@media (max-width:520px){.egx{gap:6px;font-size:1.1rem}.egx input.chp{width:3em;padding:2px}}
+.pg{font-size:.95rem;margin:0 0 6px!important}
+/* activité 5 : une question réussie se résume en une phrase */
+.exp{display:none}.pas.resume .exp{display:block}.pas.resume>:not(.exp){display:none}
+.repere{margin:0;padding-left:1.1em}.repere li{margin:2px 0}
+.egx .fr{display:inline-grid;justify-items:stretch;text-align:center}.egx .fr>span{display:block;width:auto}
+.ex>.tampon{top:auto;bottom:12px}
+/* une couleur, un quotient : [AB] bleu, [AC] rouge, [MN] et [BC] verts */
+.cb,.trois .fr:nth-child(1){color:#1f56d6}.cr,.trois .fr:nth-child(2){color:#c22432}.cv,.trois .fr:nth-child(3){color:#17703f}
+.trois .fr:nth-child(1) input{border-color:#1f56d6}.trois .fr:nth-child(2) input{border-color:#c22432}.trois .fr:nth-child(3) input{border-color:#17703f}
+.trois input.chp.oui{border-color:var(--ok)}.trois input.chp.non{border-color:var(--ko)}
+/* blocs */
+.banque{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bloc{font:700 1.25rem var(--f-num);border:2.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:5px 13px;min-height:42px;cursor:pointer}
+.bloc:disabled{opacity:.25}
+.case{font:700 1.25rem var(--f-num);width:64px;height:42px;border:2.5px dashed var(--muted);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;display:block;margin:4px 0}
+.case.la{border-color:var(--blue);background:var(--blue-bg)}.case.plein{border-style:solid;border-color:var(--ink)}
+.egal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:700 1.6rem var(--f-num);margin:8px 0}
+.theo{border:3px solid #6a3fa3;border-radius:8px;background:#f7f1ff;padding:10px 16px;margin-top:12px}
+.theo h3{color:#6a3fa3;margin-bottom:4px}
+.theo p{margin:3px 0}.theo .gros{font:700 1.7rem/1.5 var(--f-num);text-align:center;margin:8px 0}
+.lig{margin-top:12px;border:2px solid var(--line);border-left:5px solid #f3a0a8;border-radius:8px;padding:8px 14px;background:repeating-linear-gradient(#fff 0 27px,#dbe5f6 27px 28px);line-height:28px}
+.lig p{margin:0;line-height:28px}
+</style>
+
+<style>
+/* ===== Séance 2 : Acro, le triangle danseur ===== */
+.bulle{top:auto;bottom:14px;max-width:210px}
+.flash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash .num{font-size:1.35rem}
+.eqs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-num);font-weight:700}
+.duo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.anim svg{max-width:530px}
+.gestes{margin-top:10px}
+.gestes li{font-size:1.02rem}
+/* le cahier qui se remplit */
+.cahier{border:2px solid var(--line);border-left:6px solid #f3a0a8;border-radius:8px;padding:6px 14px 10px;background:repeating-linear-gradient(#fff 0 35px,#dbe5f6 35px 36px)}
+.cahier p{margin:0;font-size:1.15rem;line-height:36px}
+.cahier .t{font:700 .85rem/36px var(--f-text);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cahier .gros{font-size:1.75rem;line-height:1.2;padding:14px 0 8px}
+.verif{margin-top:10px;border-left:5px solid var(--ok);background:var(--ok-bg);border-radius:0 8px 8px 0;padding:8px 12px;font-size:1.05rem}
+.verif p{margin:2px 0}
+/* cases vides */
+.tr{display:inline-block;width:2.300em;height:1.350em;border:2.5px dashed currentColor;border-radius:6px;background:#fff;margin:3px 0}
+.fr>span:has(.tr){line-height:1}
+.trous2{font-size:1.45rem;margin:4px 0 6px}
+.figt{display:block;width:100%;max-width:330px;height:auto;max-height:225px;margin:6px auto}
+.trous2 .fr{align-items:stretch;text-align:center}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;align-items:start}
+.trio .defi{margin-top:0!important}
+@media (max-width:900px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio>:last-child{grid-column:1/-1}}
+@media (max-width:620px){.trio{grid-template-columns:minmax(0,1fr)}}
+.trio .c{text-align:center}
+.paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+@media (max-width:420px){.paire{grid-template-columns:minmax(0,1fr)}}
+.ex>.sol{padding-bottom:46px}
+.sol .eqs{margin:3px 0;font-size:1.15rem}
+/* activité 2 */
+.cand{display:flex;align-items:center;justify-content:center;gap:18px;border:2.5px solid var(--ink);border-radius:10px;padding:10px;min-height:112px;background:#fff;font:700 2.500rem var(--f-num)}
+.cand.oui{border-color:var(--ok);background:var(--ok-bg)}.cand.non{border-color:var(--ko);background:var(--ko-bg)}
+.cand small{font:800 1.400rem var(--f-title);text-transform:uppercase}
+.cand.oui small{color:var(--ok)}.cand.non small{color:var(--ko)}
+.verdict{margin:8px 0;min-height:5.200em;font-size:1.1rem}
+.verdict p{margin:2px 0}
+.garde{border-top:2px dashed var(--line);padding-top:8px;font-size:1.5rem;min-height:3.200em}
+.garde>small{display:block;font:600 .92rem var(--f-text);color:var(--muted)}
+.bil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:6px 18px;align-items:center}
+@media (max-width:760px){.bil{grid-template-columns:minmax(0,1fr)}}
+.bilan ol{margin:6px 0 0;padding-left:22px}
+</style>
+
+<style>
+/* ===== Séance 3 : le tremplin de Gaston ===== */
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+@media (max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
+.test ul{margin:4px 0 0;padding-left:20px}.test li{margin:2px 0;font-size:1.1rem}
+.chrono{font:700 clamp(3rem,10vw,5.2rem)/1 var(--f-num);text-align:center;border:3px solid var(--ink);border-radius:10px;padding:10px 22px;background:#fff;min-width:250px;font-variant-numeric:tabular-nums}
+.chrono.fin{background:var(--ko-bg);color:var(--ko);border-color:var(--ko)}
+.anim svg.tyro{max-width:none}
+.duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.cahier .gros{font-size:1.55rem;padding:9px 0 5px}
+.cahier .rep{font-size:1.4rem;line-height:1.2;padding:8px 0}
+.cahier.petit p{font-size:1.05rem}.cahier.petit .gros,.cahier.petit .rep{font-size:1.3rem}
+.cahier .pale{opacity:.3}
+.dg{background:var(--fill);border-radius:5px;box-shadow:0 0 0 2px #c98a00}
+.dv{border-radius:5px;box-shadow:0 0 0 2.5px var(--ink);background:#fff}
+.fr .dg,.fr .dv{display:inline-block;line-height:1;padding:1px 6px;margin:5px 3px}
+.tr{vertical-align:middle}.cahier.petit p .tr{margin:0 2px;height:1.2em}
+.ex1g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-items:start}
+@media (max-width:900px){.ex1g{grid-template-columns:minmax(0,1fr)}}
+.verif .dg,.verif .dv,.ast .dg,.ast .dv{padding:0 5px}
+.don{background:var(--blue-bg);border-radius:6px;padding:4px 10px!important;font:700 1.12rem/1.5 var(--f-num)}
+.aide{font:600 .88rem var(--f-text);color:#6a3fa3}
+.sol .eqs{font-size:1.1rem}
+.deux{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.deux .figt{max-width:230px}.deux .don{text-align:center}
+@media (max-width:520px){.deux{grid-template-columns:minmax(0,1fr)}}
+.copie .eqs{font-size:1.2rem}.copie{border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:#fff;margin:6px 0}
+.cab{display:block;width:100%;max-width:330px;height:auto;margin:4px auto}
+.scene .coul{animation:apparait .5s ease both}
+.cahier .neuf{position:relative;animation:apparait .6s ease both}.cahier .neuf::before{content:'';position:absolute;left:-11px;top:5px;bottom:5px;width:5px;border-radius:3px;background:var(--amber)}
+.donnees{font:700 1.12em/1.5 var(--f-num)}.chip{font-size:1.05rem}
+.nb,.dg,.dv{white-space:nowrap}.verif .dg,.verif .dv,.ast .dg,.ast .dv,.bilan li .dg,.bilan li .dv{padding:0 5px;margin:0 4px}
+.fr>span>.tr{margin:4px 2px}
+</style>
+<style>
+/* ===== Séance 4 : le piège du petit bout ===== */
+.flash .seg{display:block;width:100%;max-width:230px;height:auto;margin:4px auto 0}
+.pb{color:#b84a00;font-weight:700}
+.cahier .colle{font:700 1.3rem/1.3 var(--f-num);padding:7px 0}
+.cahier .colle b,.cahier.petit .colle b{color:#b84a00}
+.cahier.petit .colle{font-size:1.15rem}
+.cahier .rate{border-bottom:2.5px wavy var(--ko);color:var(--ko)}
+.verif.non{border-left-color:var(--ko);background:var(--ko-bg)}
+@media (max-width:520px){.cahier .gros{font-size:1.35rem}.cahier .rep{font-size:1.2rem}}
+</style>
+<style>.anim .pulse2{animation:cligne .5s ease-in-out 4}@keyframes cligne{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.anim .pulse2{animation:none}}</style>
+<style>
+/* ===== Séance 5 : les ceintures de Thalès ===== */
+html{overflow-x:clip}
+.ex{overflow:hidden}
+.regles{margin:8px 0 0;padding-left:22px}.regles li{margin:2px 0}
+.ct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+@media (max-width:760px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}.ct>:last-child{grid-column:1/-1}}
+.cbt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;min-height:50px;padding:6px 8px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:800 1.15rem var(--f-title);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.cbt .rub{width:34px;height:14px;border:2px solid var(--ink);border-radius:3px;background:var(--cc)}
+.cbt .nbx{font:700 .95rem var(--f-num);color:var(--muted)}
+.cbt.fait{background:var(--ok-bg)}.cbt.fait .nbx{color:var(--ok)}
+.cbt[aria-selected="true"]{background:var(--ink);color:#fff}.cbt[aria-selected="true"] .nbx{color:#ffe45e}.cbt[aria-selected="true"] .rub{border-color:#fff}
+.resume{margin:0 0 12px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.cp-tete{border:2px solid var(--ink);border-left:14px solid var(--cc);background:#fff;border-radius:8px;padding:8px 14px;margin:0 0 12px}
+.cp-tete p{margin:2px 0 0}
+.gagnee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border:3px solid var(--ok);background:var(--ok-bg);border-radius:10px;padding:8px 14px;margin:0 0 12px}
+.gagnee svg{width:92px;height:104px;flex:none}.gagnee b{font:800 1.4rem/1.1 var(--f-title);text-transform:uppercase;color:var(--ok)}
+.gagnee .btn{margin-left:auto}
+.gagnee svg g.saut{animation:saut .55s cubic-bezier(.3,0,.5,1) 4 alternate}
+@keyframes saut{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+@media (prefers-reduced-motion:reduce){.gagnee svg g.saut{animation:none}}
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media (max-width:860px){.exgrid{grid-template-columns:minmax(0,1fr)}}
+.ex{border-left-color:var(--cc)}
+.ex.reussi{background:#f6fcf8}
+.ex-tete .etat{font:700 .88rem var(--f-text);color:var(--ok);white-space:nowrap}
+.ex-tete h3 .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;background:var(--amber-text);color:#fff;border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.ex .sch{display:block;width:100%;max-width:370px;height:auto;margin:6px auto}
+.ex .don{margin:6px 0}
+.champs{margin:8px 0 0;display:flex;flex-direction:column;gap:7px}
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 1.1rem var(--f-num)}
+.champ input{font:700 1.15rem var(--f-num);width:5.4em;min-height:42px;padding:4px 8px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);text-align:center}
+.champ input:focus{outline:3px solid var(--amber)}
+.champ.ok input{border-color:var(--ok);background:var(--ok-bg)}.champ.ko input{border-color:var(--ko);background:var(--ko-bg)}
+.choixq{border:0;padding:0;margin:0;min-width:0}.choixq legend{padding:0;font-weight:600;margin-bottom:4px}
+.choixq .ops{display:flex;flex-wrap:wrap;gap:6px 8px}
+.opt{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:700 1.08rem var(--f-num)}
+.opt input{width:20px;height:20px;margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-bg)}
+.choixq.ok .opt:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}.choixq.ko .opt:has(input:checked){border-color:var(--ko);background:var(--ko-bg)}
+.retour{margin-top:8px}.retour:empty{display:none}
+.retour div{border-radius:6px;padding:7px 10px;border-left:4px solid var(--ok);background:var(--ok-bg)}.retour .non{border-color:var(--ko);background:var(--ko-bg)}
+.retour p{margin:2px 0}
+.tools{flex-wrap:wrap;align-items:center}.tools small{color:var(--muted);font-size:.85rem}
+.ast p{margin:3px 0}.ast .btn{min-height:34px;padding:3px 10px;font-size:.88rem;margin-top:4px}
+.ex>.sol{padding-bottom:8px}
+.sol p{margin:3px 0}
+.bas{margin:12px 0 0;color:var(--muted);font-size:.9rem}.bas .btn{min-height:34px;padding:3px 10px;font-size:.85rem;margin-left:6px}
+.outils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+@media (max-width:700px){.outils{grid-template-columns:minmax(0,1fr)}}
+.outils .theo{margin:0;text-align:center}.outils .theo.py{border-color:var(--blue);background:var(--blue-bg)}.outils .theo.py h3{color:var(--blue)}
+.outils svg{display:block;width:100%;max-width:230px;height:auto;margin:4px auto}
+.goutte{animation:goutte 1.1s linear infinite}
+@keyframes goutte{0%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(105px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.goutte{animation:none}}
+</style>
+<div class="wrap" id="seance">
+
+<header class="banniere"><span class="chap">Chapitre 8 · Thalès</span><div class="bulle" id="bulle">Quelle ceinture vas-tu décrocher aujourd'hui&nbsp;?</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="miso"><ellipse cx="60" cy="146" rx="36" ry="4" fill="rgba(0,0,0,.18)"/><g id="masc" transform="translate(60 145) scale(1.2)"></g></svg>
+  <h1>Séance 5 · <span>Les ceintures de Thalès</span></h1>
+  <p class="sub">Cinq ceintures, vingt exercices. Choisis ton niveau, puis grimpe.</p>
+</header>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span>Flash <span class="pill">sans calculatrice</span></h2>
+  <div class="flash">
+    <div><i>a)</i>−5 − 8 + 4<span class="rep" hidden>−9<small>−5 − 8 = −13, puis −13 + 4 = −9</small></span></div>
+    <div><i>b)</i>−2 × (−3) × (−5)<span class="rep" hidden>−30<small>trois facteurs négatifs : le produit est négatif</small></span></div>
+    <div class="txt"><i>c)</i>Développe et réduis <span class="num">3(2<var>x</var> + 1) − 4<var>x</var></span><span class="rep" hidden>2<var>x</var> + 3<small>6<var>x</var> + 3 − 4<var>x</var></small></span></div>
+    <div><i>d)</i>13² − 5²<span class="rep" hidden>144<small>169 − 25</small></span></div>
+    <div class="txt"><i>e)</i>Complète : <span class="num"><span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>?</span><span>25</span></span></span><span class="rep" hidden>10<small>4 × 25 ÷ 10</small></span></div>
+    <div class="txt"><i>f)</i>Simplifie <span class="num"><span class="fr"><span>AM</span><span>AB</span></span></span><svg class="seg" viewBox="0 0 230 62" role="img" aria-label="Segment AB. AM = 4 cm, MB = 6 cm."><path d="M15 36H215M15 28v16M95 28v16M215 28v16" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><g font-family="'Source Sans 3',sans-serif" font-weight="700" font-size="19" fill="#1b2a5e" text-anchor="middle"><text x="15" y="61">A</text><text x="95" y="61">M</text><text x="215" y="61">B</text><text x="55" y="24" fill="#56608a">4 cm</text><text x="155" y="24" fill="#56608a">6 cm</text></g></svg><span class="rep" hidden><span class="fr"><span>2</span><span>5</span></span><small>AB = 4 + 6 = 10 cm</small></span></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="flash-btn">Réponses</button></div>
+</section>
+
+<section class="panel" id="act1">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité · Le toit du dojo</h2>
+  <div class="duo">
+    <div class="scene anim"><svg class="tyro" id="a1-svg" viewBox="0 0 560 400" role="img" aria-label="Le toit du dojo. Triangle ABC rectangle en C, AC = 4 m, BC = 3 m, AM = 2 m, (MN) et (BC) verticales."></svg>
+      <div class="legende"><p class="cap" id="a1-cap" aria-live="polite">AC = 4 m, BC = 3 m et AM = 2 m. Combien mesurent AB et MN&nbsp;?</p></div></div>
+    <div><div class="cahier" id="a1-cahier"></div><div class="verif" id="a1-verif" hidden></div></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="a1-next">Étape suivante ▶</button><button class="btn" id="a1-prec">◀ Précédente</button><button class="btn" id="a1-rejoue">Rejouer l'étape ↻</button><span class="compteur" id="a1-compteur"></span></div>
+</section>
+
+<section id="ceintures">
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">calculatrice autorisée</span></h2>
+  <ol class="regles">
+    <li>Choisis ta ceinture de départ. Trop facile&nbsp;? Monte. Trop dur&nbsp;? Descends.</li>
+    <li>Cherche et rédige <b>dans ton cahier</b>. Ici, tape seulement tes résultats.</li>
+    <li>Quatre exercices réussis&nbsp;: <b>la ceinture est à toi</b>.</li>
+  </ol>
+  <noscript><p><b>Cette partie a besoin de JavaScript.</b></p></noscript>
+  <div class="ct" id="ct" role="tablist" aria-label="Les cinq ceintures"></div>
+  <p class="resume" id="resume" role="status" aria-live="polite"></p>
+  <div id="cps"></div>
+  <p class="bas">Ta progression reste sur cet appareil. <button type="button" class="btn" id="efface">Effacer ma progression</button></p>
+</section>
+
+<section class="bilan" id="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <div class="outils">
+    <div class="theo py"><h3>Pythagore</h3><svg viewBox="0 0 230 120" aria-hidden="true"><path d="M40 105V20L195 105Z" fill="#fff" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M40 91h14v14" fill="none" stroke="#d62839" stroke-width="3.500"/></svg><p><b>Un</b> triangle <b>rectangle</b>.<br>Je connais deux côtés, je cherche le troisième.</p></div>
+    <div class="theo"><h3>Thalès</h3><svg viewBox="0 0 230 120" aria-hidden="true"><path d="M90 15L25 105H205Z" fill="#fff4b8"/><path d="M90 15L57 60H148Z" fill="#bcd0ff"/><path d="M90 15L25 105H205Z" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M57 60H148M25 105H205" stroke="#17703f" stroke-width="5" stroke-linecap="round"/></svg><p><b>Deux</b> triangles emboîtés, avec deux droites <b>parallèles</b>.<br>Je passe de l'un à l'autre.</p></div>
+  </div>
+  <ul><li>Deux droites <b>verticales</b> sont parallèles. Deux droites perpendiculaires à une même droite aussi.</li><li>Il manque une longueur pour utiliser Thalès&nbsp;? <b>Pythagore</b> peut la donner. Et l'inverse&nbsp;!</li><li>Attention au <span class="pb">petit bout</span>&nbsp;: AB = AM + MB.</li></ul>
+</section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", Q = "#1b2a5e", BLEU = "#1f56d6", ROUGE = "#c22432", VERT = "#17703f", JA = "#fff4b8", CIEL = "#bcd0ff";
+  var $ = function(i){ return document.getElementById(i); };
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CX = 280, CY = 205, R = 156;
+  function el(tag, at, parent, html){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+  function fr(a, b){ return '<span class="fr"><span>' + a + "</span><span>" + b + "</span></span>"; }
+  var C3 = ["cb", "cr", "cv"];
+  function egalite(q, combien){ return '<span class="eqs">' + q.slice(0, combien).map(function(f, i){ return '<span class="' + C3[i] + '">' + fr(f[0], f[1]) + "</span>"; }).join(" = ") + "</span>"; }
+
+  /* ---------- la figure : a = place des trois sommets sur un cercle (degrés), n = noms (sommet commun, B, C, M, N), k = petit ÷ grand ---------- */
+  function points(o, tour){
+    var P = {}, r = Math.PI / 180, n = o.n;
+    [0, 1, 2].forEach(function(i){ var t = (o.a[i] + (tour || 0)) * r; P[n[i]] = [CX + R * Math.cos(t), CY + R * Math.sin(t)]; });
+    function sur(b, k){ var A = P[n[0]], B = P[n[b]]; return [A[0] + k * (B[0] - A[0]), A[1] + k * (B[1] - A[1])]; }
+    P[n[3]] = sur(1, o.k); P[n[4]] = sur(2, o.k);
+    if (o.k2) { P[o.n2[0]] = sur(1, o.k2); P[o.n2[1]] = sur(2, o.k2); }
+    return P;
+  }
+  function chemin(P, l, f){ return "M" + l.split("").map(function(c){ return P[c][0].toFixed(1) + " " + P[c][1].toFixed(1); }).join("L") + (f ? "Z" : ""); }
+  function dehors(P, a, b, c){ /* direction perpendiculaire à (ab), du côté opposé à c */
+    var x = P[b][1] - P[a][1], y = P[a][0] - P[b][0], l = Math.hypot(x, y); x /= l; y /= l;
+    if ((P[c][0] - P[a][0]) * x + (P[c][1] - P[a][1]) * y > 0) { x = -x; y = -y; } return [x, y];
+  }
+  function mot(g, x, y, t, c, taille){ return el("text", { x: x.toFixed(1), y: (y + (taille || 30) * .34).toFixed(1), "text-anchor": "middle", "font-size": taille || 30, "font-weight": 700, "font-family": "'Source Sans 3',sans-serif", fill: c || Q, stroke: "#fff", "stroke-width": 5, "paint-order": "stroke", "stroke-linejoin": "round" }, g, t); }
+  function dessine(g, o, v){
+    v = v || {}; g.innerHTML = "";
+    var P = points(o, v.tour), n = o.n, S = n[0], B = n[1], C = n[2], M = n[3], N = n[4];
+    
+    el("path", { d: chemin(P, S + B + C, 1), fill: v.grand || o.coul || v.acro ? JA : "#fff", stroke: "none" }, g);
+    if (v.petit || o.coul || v.acro) el("path", { d: chemin(P, S + M + N, 1), fill: CIEL }, g);
+    
+    var c = o.coul || v.coul ? [BLEU, ROUGE, VERT] : [Q, Q, Q], w = o.coul || v.coul ? 6 : 4;
+    if (!v.acro) { trait(g, P, S + B, c[0], w); trait(g, P, S + C, c[1], w); trait(g, P, B + C, c[2], w); trait(g, P, M + N, c[2], w); if (o.k2) trait(g, P, o.n2[0] + o.n2[1], c[2], w); }
+    else { el("path", { d: chemin(P, S + B + C, 1), fill: "none", stroke: Q, "stroke-width": 4, "stroke-linejoin": "round" }, g); }
+    if (o.bout) trait(g, P, M + B, "#d9620b", 11);
+    (v.plus || []).forEach(function(q){ trace(g, P, q); });
+    [S, B, C].forEach(function(l){ var x = P[l][0] - CX, y = P[l][1] - CY, e = v.acro && l !== S ? 1.36 : 1.17; mot(g, CX + x * e, CY + y * (v.acro && l !== S ? 1.1 : e), l, v.vise === l ? "#d62839" : Q, v.vise === l ? 40 : 30); });
+    var u = dehors(P, S, B, C), z = dehors(P, S, C, B);
+    [[M, u], [N, z]].concat(o.k2 ? [[o.n2[0], u], [o.n2[1], z]] : []).forEach(function(q){ mot(g, P[q[0]][0] + q[1][0] * 25, P[q[0]][1] + q[1][1] * 25, q[0]); });
+    if (v.long) { /* longueurs écrites au milieu des segments */
+      v.long.forEach(function(q){ var a = P[q[0][0]], b = P[q[0][1]], d = q[0][0] === M && q[0][1] === N ? dehors(P, M, N, S) : q[0] === B + C ? dehors(P, B, C, S) : q[2] ? z : u; mot(g, (a[0] + b[0]) / 2 + d[0] * 19, (a[1] + b[1]) / 2 + d[1] * 19, q[1], "#56608a", 25); });
+    }
+    if (v.vise) { var e = el("circle", { cx: P[S][0], cy: P[S][1], r: 9, fill: "#d62839", stroke: "#fff", "stroke-width": 3, "class": v.anime ? "pulse" : "" }, g); void e; }
+  }
+  function trait(g, P, l, c, w){ return el("path", { d: chemin(P, l), stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none" }, g); }
+  function trace(g, P, q){ /* q : { l, c, w, d (délai), f (fermé), a (animé) } */
+    var p = el("path", { d: chemin(P, q.l, q.f), stroke: q.c, "stroke-width": q.w, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g);
+    if (q.a && !calme) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + (L + 40); p.style.strokeDashoffset = L; p.style.opacity = 0; p.animate([{ strokeDashoffset: L, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: q.f ? 1500 : 800, delay: (q.d || 0) * 1000, fill: "forwards", easing: "ease-in-out" }); }
+  }
+
+
+  var dg = function(x){ return '<span class="dg">' + x + "</span>"; }, dv = function(x){ return '<span class="dv">' + x + "</span>"; };
+  function e2(a, b){ return '<p class="gros"><span class="eqs"><span class="cb">' + a + '</span> = <span class="cv">' + b + "</span></span></p>"; }
+  function joue(p, S, scn){ /* moteur commun : p préfixe, S étapes, scn(k, anime) dessine ; renvoie de quoi changer d'étapes */
+    var k = 0, next = $(p + "-next"), prec = $(p + "-prec");
+    function rendu(A){ var s = S[k]; scn(k, A && !calme); $(p + "-cap").innerHTML = s.cap; $(p + "-cahier").innerHTML = s.cah; var v = $(p + "-verif"); v.hidden = !s.ver; v.innerHTML = s.ver || ""; v.classList.toggle("non", !!s.non); next.disabled = k === S.length - 1; prec.disabled = !k; $(p + "-compteur").textContent = "Étape " + (k + 1) + " sur " + S.length; }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } }; prec.onclick = function(){ if (k) { k--; rendu(false); } };
+    $(p + "-rejoue").onclick = function(){ rendu(true); };
+    return function(S2, scn2){ S = S2; scn = scn2; k = 0; rendu(false); };
+  }
+  function choix(p, noms, prend){ var z = $(p + "-choix"); noms.forEach(function(t, i){ var b = document.createElement("button"); b.className = "chip"; b.innerHTML = t; b.onclick = function(){ [].forEach.call(z.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); prend(i); }; z.appendChild(b); }); z.firstChild.click(); }
+  function film(etat, duree, dessin){ var t0 = null, moi = etat.n = (etat.n || 0) + 1; (function pas(t){ if (moi !== etat.n) return; if (t0 === null && t) t0 = t; var u = t0 === null ? 0 : Math.min(1, (t - t0) / duree); dessin(u); if (u < 1) requestAnimationFrame(pas); })(); }
+  function stop(etat){ etat.n = (etat.n || 0) + 1; }
+  var part = function(u, a, b){ return Math.max(0, Math.min(1, (u - a) / (b - a))); };
+
+
+  var vide = '<p class="t">Au cahier</p><p>&nbsp;</p><p>&nbsp;</p>';
+
+  var OR = "#d9620b", RG = "#d62839";
+  /* ---------- Miso, le chat judoka (pieds en 0,0) ; c : couleur de la ceinture ---------- */
+  function miso(c, joie){
+    var br = joie ? '<path d="M-18-46Q-32-54-31-70M18-46Q32-54 31-70" stroke="#1b2a5e" stroke-width="13"/><path d="M-18-46Q-32-54-31-68M18-46Q32-54 31-68" stroke="#fff" stroke-width="8"/>' : '<path d="M-17-46Q-31-38-24-26M17-46Q31-38 24-26" stroke="#1b2a5e" stroke-width="13"/><path d="M-17-46Q-31-38-24-28M17-46Q31-38 24-28" stroke="#fff" stroke-width="8"/>';
+    return '<path d="M16-12Q38-10 34-34" fill="none" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M16-12Q38-10 34-34" fill="none" stroke="#f2a14a" stroke-width="5" stroke-linecap="round"/>' +
+      '<g stroke="#1b2a5e" stroke-width="2.600" stroke-linejoin="round"><ellipse cx="-10" cy="-4" rx="9" ry="5" fill="#f2a14a"/><ellipse cx="10" cy="-4" rx="9" ry="5" fill="#f2a14a"/><path d="M-19-52H19L21-20 20-7H2L0-15-2-7H-20L-21-20Z" fill="#fff"/></g><g fill="none" stroke-linecap="round">' + br + "</g>" +
+      '<path d="M-10-52L3-28M10-52L-4-38" stroke="#1b2a5e" stroke-width="2.200" fill="none"/>' +
+      '<g class="obi" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round" fill="' + c + '"><path d="M-21-30H21V-22H-21Z"/><path d="M-2-24L-10-9-5-7 2-21ZM2-24L10-9 5-7-2-21Z"/><rect x="-5" y="-31" width="10" height="10" rx="2"/></g>' +
+      '<g stroke="#1b2a5e" stroke-width="2.800" stroke-linejoin="round" fill="#f2a14a"><path d="M-23-78L-24-104-7-92ZM23-78L24-104 7-92Z"/><path d="M0-97C18-97 27-86 27-74S15-51 0-51-27-62-27-74-18-97 0-97Z"/></g><path d="M-5-96l2 9M5-96l-2 9M0-97v11" stroke="#c4681c" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-63" rx="13" ry="9" fill="#fff"/>' + (joie ? '<path d="M-17-76q5-7 10 0M7-76q5-7 10 0" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><path d="M-6-62Q0-52 6-62Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="1.800"/>' : '<circle cx="-11" cy="-76" r="4" fill="#1b2a5e"/><circle cx="11" cy="-76" r="4" fill="#1b2a5e"/><circle cx="-9.500" cy="-77.500" r="1.300" fill="#fff"/><circle cx="12.500" cy="-77.500" r="1.300" fill="#fff"/><path d="M-6-62Q-3-58 0-62 3-58 6-62" fill="none" stroke="#1b2a5e" stroke-width="2" stroke-linecap="round"/>') +
+      '<path d="M-3.500-68h7L0-64.500Z" fill="#e0402f"/><path d="M-18-66l-12-2M-18-62l-11 3M18-66l12-2M18-62l11 3" stroke="#1b2a5e" stroke-width="1.600" stroke-linecap="round"/>';
+  }
+
+  $("flash-btn").onclick = function(){ var o = this.getAttribute("aria-pressed") !== "true"; document.querySelectorAll(".flash .rep").forEach(function(r){ r.hidden = !o; }); this.setAttribute("aria-pressed", String(o)); };
+  function cah(l){ return '<p class="t">Au cahier</p>' + l.map(function(x, j){ return j === l.length - 1 ? '<div class="neuf">' + x + "</div>" : x; }).join(""); }
+
+  /* ---------- activité : le toit du dojo, 95 px pour 1 m ---------- */
+  (function(){
+    var g = $("a1-svg"), P = { A: [62, 326], B: [442, 41], C: [442, 326], M: [214, 212], N: [214, 326] }, E = {};
+    function toit(o){
+      var h = '<rect width="560" height="400" fill="' + (o.beau ? "#bfe6fb" : "#c9d3e6") + '"/>';
+      if (o.beau) h += '<circle cx="80" cy="66" r="32" fill="#ffe45e"/>'; else h += '<path d="M40 66q6-30 38-24 16-26 44-8 30-4 30 20 14 14-8 14H50q-14 0-10-2z" fill="#8f9bbb"/><path d="M60 82l-8 22M92 82l-8 22M124 82l-8 22M76 112l-8 22M108 112l-8 22" stroke="#1f56d6" stroke-width="3" stroke-linecap="round"/>';
+      h += '<path d="M62 326L442 41L560 129V326Z" fill="#f6e6d2"/><path d="M26 344L442 32L560 120V104L442 14L14 335Z" fill="#c22432" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M62 326H560V400H62Z" fill="#fff7ea"/><path d="M62 326V400M250 336V400M372 336V400M250 368H372M311 336V400" stroke="#a8661d" stroke-width="5"/><path d="M62 330H560" stroke="#a8661d" stroke-width="12"/>';
+      h += '<path d="M442 326V45" stroke="#a8661d" stroke-width="14"/><path d="M62 326L442 41" stroke="' + (o.beau ? "#ffc61a" : "#7a5230") + '" stroke-width="13" stroke-linecap="round"/><path d="M214 326V212" stroke="' + (o.beau ? "#ffc61a" : "#7a5230") + '" stroke-width="12"/>';
+      if (!o.beau) h += '<path d="M150 252l12 10 4-14 12 8M330 118l12 10 4-14 12 8" stroke="#1b2a5e" stroke-width="3" fill="none"/><g fill="#1f56d6"><path class="goutte" d="M330 176q-7 11 0 14 7-3 0-14z"/><path class="goutte" style="animation-delay:.5s" d="M290 206q-7 11 0 14 7-3 0-14z"/></g><g transform="translate(330 322) scale(.95)">' + miso("#fff") + "</g>";
+      else h += '<g transform="translate(330 322) scale(.95)">' + miso("#1b2a5e", 1) + "</g>";
+      g.innerHTML = h;
+      if (!o.beau) { mot(g, 40, 320, "A"); mot(g, 470, 62, "B"); mot(g, 466, 312, "C"); mot(g, 184, 204, "M"); mot(g, 190, 312, "N"); }
+    }
+    var P1 = P, P2 = { A: [70, 340], B: [422, 76], C: [422, 340], M: [210.8, 234.4], N: [210.8, 340] };
+    function geo(o){ P = P2; try { geo2(o); } finally { P = P1; } }
+    function geo2(o){
+      g.innerHTML = '<rect width="560" height="400" fill="#fff"/>'; var c = o.quoi;
+      el("path", { d: chemin(P, "ABC", 1), fill: c === "py" ? CIEL : JA }, g); if (c !== "py") el("path", { d: chemin(P, "AMN", 1), fill: CIEL }, g);
+      trait(g, P, "AB", c === "th" ? BLEU : Q, 5); trait(g, P, "AC", c === "th" ? ROUGE : Q, 5); trait(g, P, "BC", c === "th" ? VERT : Q, c === "th" ? 7 : 5); trait(g, P, "MN", c === "th" ? VERT : Q, c === "th" ? 7 : 5).setAttribute("opacity", c === "py" ? .2 : 1);
+      [["C"], ["N"]].forEach(function(q){ if (q[0] === "N" && c === "py") return; var p = P[q[0]]; el("path", { d: "M" + (p[0] - 18) + " " + p[1] + "v-18h18", fill: "none", stroke: RG, "stroke-width": 3.5, "class": c === "py" && o.anime ? "pulse2" : "" }, g); });
+      if (c === "py") trait(g, P, "AB", OR, 8);
+      mot(g, 44, 344, "A"); mot(g, 446, 70, "B"); mot(g, 448, 346, "C"); if (c !== "py") { mot(g, 192, 214, "M"); mot(g, 211, 366, "N"); }
+      mot(g, c === "py" ? 246 : 318, 368, "4 m", "#56608a", 27); mot(g, 456, 208, "3 m", "#56608a", 27);
+      if (c !== "py") mot(g, 124, 268, "2 m", "#56608a", 27);
+      if (o.ab) { if (c === "py") mot(g, 222, 182, o.ab, OR, o.ab === "?" ? 40 : 32); else { ligneCote(o.ab); } }
+      if (c !== "py") mot(g, o.mn === "?" ? 236 : 256, 296, o.mn, c === "th" ? VERT : OR, o.mn === "?" ? 36 : 28);
+    }
+    function ligneCote(t){ var x = -33, y = -44, a = [70 + x, 340 + y], b = [422 + x, 76 + y]; el("path", { d: "M" + a + "L" + b + "M" + (a[0] - 5) + " " + (a[1] - 7) + "l10 14M" + (b[0] - 5) + " " + (b[1] - 7) + "l10 14", stroke: BLEU, "stroke-width": 3, "stroke-linecap": "round" }, g); mot(g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, t, BLEU, t === "?" ? 36 : 28); }
+    var PY = "<p>ABC est un triangle rectangle en C.</p><p>D'après le théorème de Pythagore :</p><p>AC² + BC² = AB²</p><p>4² + 3² = 25, donc <b>AB = 5 m</b>.</p>";
+    var TH = "<p>M est sur [AB], N est sur [AC].</p><p>(MN) et (BC) sont verticales, donc parallèles.</p><p>D'après le théorème de Thalès :</p>" + '<p class="gros">' + egalite([["AM", "AB"], ["AN", "AC"], ["MN", "BC"]], 3) + "</p>";
+    var S = [
+      { cap: "Le toit du dojo de Miso fuit&nbsp;! Il faut changer la <b>poutre [AB]</b> et le <b>poteau [MN]</b> qui la soutient.", cah: '<p class="t">Miso a mesuré</p><p>AC = 4 m &nbsp; BC = 3 m &nbsp; AM = 2 m</p>' },
+      { cap: "[MN] et [BC] sont verticaux, [AC] est horizontal. On cherche <b>AB</b> et <b>MN</b>.", cah: vide, ver: "<p>Pour AB&nbsp;: Pythagore ou Thalès&nbsp;? Et pour MN&nbsp;? On vote.</p>" },
+      { cap: "<b>Pour AB&nbsp;: Pythagore.</b> Un seul triangle, un angle droit, deux côtés connus.", cah: cah([PY]), ver: "<p>Et Thalès&nbsp;? Impossible pour l'instant&nbsp;: aucun des trois quotients n'est connu en entier.</p>" },
+      { cap: "<b>Pour MN&nbsp;: Thalès.</b> Deux triangles emboîtés, deux droites parallèles.", cah: cah([TH]), ver: "<p>On a besoin de AB… et Pythagore vient de nous le donner&nbsp;!</p>" },
+      { cap: "<b>Je remplace et je calcule.</b>", cah: cah([TH, e2(fr(dv("2"), dg("5")), fr("MN", dg("3"))) + '<p class="rep">donc MN = ' + fr("2 × 3", "5") + " = 1,2 m.</p>"]), ver: "<p>Je vérifie&nbsp;: 1,2 &lt; 3. C'est possible.</p>" },
+      { cap: "Une poutre de <b>5 m</b>, un poteau de <b>1,2 m</b>&nbsp;: le toit est réparé. Le secret de la <b>ceinture noire</b>&nbsp;: enchaîner les deux théorèmes.", cah: '<p class="t">Quel outil&nbsp;?</p><p><b>Un</b> triangle rectangle → <b>Pythagore</b>.</p><p><b>Deux</b> triangles emboîtés, avec des parallèles → <b>Thalès</b>.</p>' }
+    ];
+    joue("a1", S, function(k, A){ if (k === 0) toit({}); else if (k === 1) geo({ ab: "?", mn: "?" }); else if (k === 2) geo({ quoi: "py", ab: "5 m", anime: A }); else if (k === 3) geo({ quoi: "th", ab: "5 m", mn: "?" }); else if (k === 4) geo({ quoi: "th", ab: "5 m", mn: "1,2 m" }); else toit({ beau: 1 }); })(S, function(k, A){ if (k === 0) toit({}); else if (k === 1) geo({ ab: "?", mn: "?" }); else if (k === 2) geo({ quoi: "py", ab: "5 m", anime: A }); else if (k === 3) geo({ quoi: "th", ab: "5 m", mn: "?" }); else if (k === 4) geo({ quoi: "th", ab: "5 m", mn: "1,2 m" }); else toit({ beau: 1 }); });
+  })();
+
+  /* ================= figures des exercices ================= */
+  var GR = "#56608a";
+  function tx(x, y, t, c, s){ return '<text x="' + x.toFixed(1) + '" y="' + (y + (s || 18) * .34).toFixed(1) + '" text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="700" font-size="' + (s || 18) + '" fill="' + (c || Q) + '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + t + "</text>"; }
+  function sg(a, b, c, w, plus){ return '<path d="M' + a[0].toFixed(1) + " " + a[1].toFixed(1) + "L" + b[0].toFixed(1) + " " + b[1].toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" fill="none" ' + (plus || "") + "/>"; }
+  /* o : n (sommet, B, C, M, N), p (trois points), k, lab [[segment, texte, inconnue]], cot [[segment, texte, écart]], ang (sommets à angle droit), fond, dessus, box, alt */
+  function fig(o){
+    var n = o.n, P = {}, i, h = "", xs = [], ys = [], A = o.p[0], B = o.p[1], C = o.p[2];
+    P[n[0]] = A; P[n[1]] = B; P[n[2]] = C;
+    if (o.k) { P[n[3]] = [A[0] + o.k * (B[0] - A[0]), A[1] + o.k * (B[1] - A[1])]; P[n[4]] = [A[0] + o.k * (C[0] - A[0]), A[1] + o.k * (C[1] - A[1])]; }
+    var G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+    function T(x, y, t, c, s){ var w = String(t).replace(/&\w+;/g, " ").length * (s || 18) * .27 + 4; xs.push(x - w, x + w); ys.push(y - 12, y + 12); h += tx(x, y, t, c, s); }
+    function hors(a, b, c){ var x = b[1] - a[1], y = a[0] - b[0], l = Math.hypot(x, y); x /= l; y /= l; if ((c[0] - a[0]) * x + (c[1] - a[1]) * y > 0) { x = -x; y = -y; } return [x, y]; }
+    h += o.fond || ""; var d = function(l){ return "M" + l.map(function(p){ return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + "Z"; };
+    if (!o.nu) h += '<path d="' + d([A, B, C]) + '" fill="#fff4b8"' + (o.fond ? ' fill-opacity=".8"' : "") + "/>" + (o.k ? '<path d="' + d([A, P[n[3]], P[n[4]]]) + '" fill="#bcd0ff"' + (o.fond ? ' fill-opacity=".85"' : "") + "/>" : "");
+    h += sg(A, B, Q, 3.5) + sg(A, C, Q, 3.5) + sg(B, C, o.k ? VERT : Q, o.k ? 4.5 : 3.5) + (o.k ? sg(P[n[3]], P[n[4]], VERT, 4.5) : "");
+    (o.ang || []).forEach(function(q){ var v = P[q[0]], a = P[q[1]], b = P[q[2]], f = function(p){ var x = p[0] - v[0], y = p[1] - v[1], l = Math.hypot(x, y); return [x / l * 12, y / l * 12]; }, a1 = f(a), b1 = f(b); h += '<path d="M' + (v[0] + a1[0]).toFixed(1) + " " + (v[1] + a1[1]).toFixed(1) + "l" + b1[0].toFixed(1) + " " + b1[1].toFixed(1) + "l" + (-a1[0]).toFixed(1) + " " + (-a1[1]).toFixed(1) + '" fill="none" stroke="#d62839" stroke-width="2.500"/>'; });
+    h += o.dessus || "";
+    (o.cot || []).forEach(function(q){ var a = P[q[0][0]], b = P[q[0][1]], t = [A, B, C].filter(function(z){ return z !== a && z !== b; })[0], u = hors(a, b, t), e = q[2] || 38, a2 = [a[0] + u[0] * e, a[1] + u[1] * e], b2 = [b[0] + u[0] * e, b[1] + u[1] * e]; xs.push(a2[0] - 6, a2[0] + 6, b2[0] - 6, b2[0] + 6); ys.push(a2[1] - 6, a2[1] + 6, b2[1] - 6, b2[1] + 6); h += sg(a2, b2, GR, 2) + sg([a2[0] - u[0] * 5, a2[1] - u[1] * 5], [a2[0] + u[0] * 5, a2[1] + u[1] * 5], GR, 2) + sg([b2[0] - u[0] * 5, b2[1] - u[1] * 5], [b2[0] + u[0] * 5, b2[1] + u[1] * 5], GR, 2); T((a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, q[1], q[1] === "?" ? OR : GR, q[1] === "?" ? 24 : 18); });
+    (o.lab || []).forEach(function(q){ var a = P[q[0][0]], b = P[q[0][1]], t = q[0] === n[3] + n[4] ? A : (function(){ var s = q[0]; return s.indexOf(n[3]) >= 0 || (s.indexOf(n[1]) >= 0 && s.indexOf(n[0]) >= 0) ? C : s.indexOf(n[4]) >= 0 || (s.indexOf(n[2]) >= 0 && s.indexOf(n[0]) >= 0) ? B : A; })(), u = hors(a, b, t), e = 13 + Math.abs(u[0]) * String(q[1]).length * 4.8; T((a[0] + b[0]) / 2 + u[0] * e, (a[1] + b[1]) / 2 + u[1] * (e > 16 ? 16 : e), q[1], q[1] === "?" ? OR : GR, q[1] === "?" ? 24 : 18); });
+    if (!o.muet) { [n[0], n[1], n[2]].forEach(function(l){ var x = P[l][0] - G[0], y = P[l][1] - G[1], r = Math.hypot(x, y); T(P[l][0] + x / r * 17, P[l][1] + y / r * 17, l, Q, 21); });
+      if (o.k) [[n[3], B, C], [n[4], C, B]].forEach(function(q){ var u = hors(A, q[1], q[2]), p = P[q[0]]; T(p[0] + u[0] * 17, p[1] + u[1] * 17, q[0], Q, 21); }); }
+    [A, B, C].forEach(function(p){ xs.push(p[0] - 6, p[0] + 6); ys.push(p[1] - 6, p[1] + 6); });
+    var b = o.box || [Math.min.apply(0, xs) - 4, Math.min.apply(0, ys) - 4, Math.max.apply(0, xs) - Math.min.apply(0, xs) + 8, Math.max.apply(0, ys) - Math.min.apply(0, ys) + 8];
+    return '<svg class="sch" style="max-width:' + Math.min(400, Math.round(b[2] * 1.15)) + 'px" viewBox="' + b.map(Math.round).join(" ") + '" role="img" aria-label="' + o.alt + '">' + h + "</svg>";
+  }
+  function trois(l, alt){ return '<svg class="sch" viewBox="0 0 390 150" role="img" aria-label="' + alt + '">' + l.map(function(q, i){ return '<g transform="translate(' + i * 130 + ' 0)">' + q[0] + tx(65, 138, q[1], Q, 17) + "</g>"; }).join("") + "</svg>"; }
+  var em = function(y1, y2){ return '<path d="M60 12L15 98H118Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>' + sg([60 - 45 * y1, 12 + 86 * y1], [60 + 58 * y2, 12 + 86 * y2], VERT, 4) + sg([15, 98], [118, 98], VERT, 4); };
+  var re = '<path d="M20 98V20L112 98Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M20 87h11v11" fill="none" stroke="#d62839" stroke-width="2.500"/>';
+  var ql = '<path d="M46 16L12 98H118Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/>';
+
+  function eg(l){ return '<span class="eqs">' + l.map(function(q){ return fr(q[0], q[1]); }).join(" = ") + "</span>"; }
+  function th(n, par){ var A = n[0], B = n[1], C = n[2], M = n[3], N = n[4]; return "<p>" + M + " est sur [" + A + B + "], " + N + " est sur [" + A + C + "]. " + (par || "(" + M + N + ") et (" + B + C + ") sont parallèles.") + "</p><p>D'après le théorème de Thalès : " + egalite([[A + M, A + B], [A + N, A + C], [M + N, B + C]], 3) + "</p>"; }
+
+  var CE = [
+    { nom: "Blanche", col: "#ffffff", titre: "Je repère", but: "Tu sais reconnaître la bonne égalité et le bon théorème." },
+    { nom: "Orange", col: "#f28c28", titre: "Je calcule", but: "Tu sais calculer une longueur avec le théorème de Thalès." },
+    { nom: "Verte", col: "#3fa766", titre: "J'évite le petit bout", but: "Tu sais trouver la longueur dont l'égalité a besoin." },
+    { nom: "Marron", col: "#8b5a2b", titre: "J'analyse un problème", but: "Tu sais trier les données et trouver les deux triangles." },
+    { nom: "Noire", col: "#1b2a5e", titre: "J'enchaîne Thalès et Pythagore", but: "Tu choisis toi-même tes outils, et dans quel ordre." }
+  ];
+  var INV = "Tu as inversé la multiplication et la division. Un côté du petit triangle doit être plus court que celui du grand.";
+  var OUT = function(v, m){ return ["Pythagore", "Thalès", "Aucun des deux"].map(function(t, i){ return i === v ? { t: t, ok: 1 } : { t: t, m: m }; }); };
+  var EX = [
+    /* ---------- blanche ---------- */
+    { id: "B1", c: 0, titre: "La bonne égalité", txt: "<p>(RS) et (FG) sont parallèles. Quelle est la bonne égalité&nbsp;?</p>",
+      fig: fig({ n: "EFGRS", p: [[190, 20], [20, 150], [300, 175]], k: .55, alt: "Triangle EFG. R est sur [EF], S est sur [EG]." }),
+      ch: [{ q: "Je choisis :", o: [{ t: eg([["ER", "RF"], ["ES", "SG"], ["RS", "FG"]]), m: "RF et SG sont des petits bouts. Ce ne sont pas des côtés du grand triangle." }, { t: eg([["ER", "EF"], ["ES", "EG"], ["RS", "FG"]]), ok: 1 }, { t: eg([["ER", "EF"], ["EG", "ES"], ["RS", "FG"]]), m: "Regarde le deuxième quotient : le grand côté est passé en haut." }] }],
+      ast: ["Repasse le petit triangle ERS, puis le grand triangle EFG.", "Petit côté en haut, grand côté en bas. Trois fois."],
+      sol: "<p>Le sommet commun est E. Petit triangle : ERS. Grand triangle : EFG.</p><p>" + eg([["ER", "EF"], ["ES", "EG"], ["RS", "FG"]]) + "</p>" },
+    { id: "B2", c: 0, titre: "Une seule figure", txt: "<p>Dans quelle figure peut-on utiliser le théorème de Thalès&nbsp;?</p>",
+      fig: trois([[em(.6, .32), "Figure 1"], [re, "Figure 2"], [em(.55, .55) + '<path d="M58 53l9 6-9 6M60 92l9 6-9 6" fill="none" stroke="#17703f" stroke-width="3"/>', "Figure 3"]], "Figure 1 : un triangle coupé de travers. Figure 2 : un triangle rectangle seul. Figure 3 : un triangle coupé par une parallèle à un côté.") + '<p class="consigne-cahier" style="text-align:center">Les flèches vertes signalent deux droites parallèles.</p>',
+      ch: [{ q: "Je choisis :", o: [{ t: "Figure 1", m: "Il y a bien deux triangles, mais les deux droites vertes ne sont pas parallèles." }, { t: "Figure 2", m: "Il n'y a qu'un seul triangle." }, { t: "Figure 3", ok: 1 }] }],
+      ast: ["Il faut deux choses : deux triangles emboîtés <b>et</b> deux droites parallèles."],
+      sol: "<p><b>Figure 3.</b> Dans la figure 1, il n'y a pas de parallèles. Dans la figure 2, il n'y a qu'un triangle.</p>" },
+    { id: "B3", c: 0, titre: "Du petit au grand", txt: "<p>(MN) et (BC) sont parallèles.</p>",
+      fig: fig({ n: "ABCMN", p: [[121, 20], [20, 169], [290, 169]], k: 1 / 3, lab: [["AM", "4 cm"], ["AN", "5 cm"], ["MN", "6 cm"]], cot: [["AB", "12 cm", 46]], alt: "Triangle ABC. AM = 4 cm, AN = 5 cm, MN = 6 cm, AB = 12 cm." }),
+      ch: [{ nom: "a)", pre: "a) Du petit au grand, on multiplie par", ans: 3, p: [[8, "8 = 12 − 4. On ne cherche pas ce qu'on ajoute, mais par combien on <b>multiplie</b>."]] }, { nom: "b)", pre: "b) AC =", post: "cm", ans: 15, p: [[13, "Tu as ajouté 8. Il faut multiplier."]] }, { nom: "c)", pre: "c) BC =", post: "cm", ans: 18, p: [[14, "Tu as ajouté 8. Il faut multiplier."]] }],
+      ast: ["Compare AM et AB : 4 × … = 12.", "On multiplie les trois côtés par le <b>même</b> nombre."],
+      sol: "<p><b>a)</b> 4 × 3 = 12 : on multiplie par <b>3</b>.</p><p><b>b)</b> AC = 5 × 3 = <b>15 cm</b>.</p><p><b>c)</b> BC = 6 × 3 = <b>18 cm</b>.</p>" },
+    { id: "B4", c: 0, d: 1, titre: "Quel outil ?", txt: "<p>On cherche la longueur marquée «&nbsp;?&nbsp;». Quel théorème peut la donner&nbsp;?</p>",
+      fig: trois([[ql + tx(18, 48, "5", GR) + tx(94, 48, "7", GR) + tx(65, 112, "?", OR, 22), "Figure 1"], [em(.5, .5) + tx(36, 27, "3", GR) + tx(63, 68, "?", OR, 22) + tx(66, 113, "8", GR) + tx(14, 72, "3", GR) + '<path d="M80 49l9 6-9 6M82 92l9 6-9 6" fill="none" stroke="#17703f" stroke-width="3"/>', "Figure 2"], [re + tx(8, 60, "5", GR) + tx(66, 113, "12", GR) + tx(76, 48, "?", OR, 22), "Figure 3"]], "Figure 1 : triangle quelconque, deux côtés connus. Figure 2 : deux triangles emboîtés avec des parallèles. Figure 3 : triangle rectangle, deux côtés connus."),
+      ch: [{ nom: "Figure 1", q: "Figure 1 :", o: OUT(2, "Cherche un angle droit, ou des parallèles. Il n'y en a pas !") }, { nom: "Figure 2", q: "Figure 2 :", o: OUT(1, "Il y a deux triangles emboîtés et des parallèles.") }, { nom: "Figure 3", q: "Figure 3 :", o: OUT(0, "Il y a un seul triangle, avec un angle droit.") }],
+      ast: ["Pythagore a besoin d'un angle droit. Thalès a besoin de deux parallèles.", "Sans angle droit ni parallèles, on ne peut rien conclure."],
+      sol: "<p><b>Figure 1 : aucun des deux.</b> Ni angle droit, ni parallèles.</p><p><b>Figure 2 : Thalès.</b> Deux triangles emboîtés, deux parallèles.</p><p><b>Figure 3 : Pythagore.</b> Un triangle rectangle, deux côtés connus.</p>" },
+
+    /* ---------- orange ---------- */
+    { id: "O1", c: 1, titre: "Pour s'échauffer", txt: "<p>(UV) et (ST) sont parallèles. Calcule UV.</p>",
+      fig: fig({ n: "RSTUV", p: [[20, 110], [255, 20], [290, 190]], k: .4, lab: [["RU", "6 cm"], ["ST", "20 cm"], ["UV", "?"]], cot: [["RS", "15 cm", 42]], alt: "Triangle RST. U est sur [RS], V est sur [RT]. RU = 6 cm, RS = 15 cm, ST = 20 cm." }),
+      ch: [{ pre: "UV =", post: "cm", ans: 8, p: [[50, INV], [11, "Tu as soustrait 9. Avec Thalès, on multiplie et on divise."]] }],
+      ast: ["Écris l'égalité avec les lettres. Le sommet commun est R.", "Garde les deux quotients utiles : " + fr("6", "15") + " et " + fr("UV", "20") + "."],
+      sol: th("RSTUV") + "<p>" + eg([["6", "15"], ["UV", "20"]]) + ", donc UV = " + fr("6 × 20", "15") + " = <b>8 cm</b>.</p>" },
+    { id: "O2", c: 1, titre: "Le sapin en planches", txt: "<p>Nino fabrique un sapin de Noël avec des planches horizontales. La planche du bas, [BC], mesure 90&nbsp;cm.</p><p>Quelle longueur doit-il couper pour la planche [MN]&nbsp;?</p>",
+      fig: fig({ n: "ABCMN", p: [[125, 30], [55, 252], [195, 252]], k: 1 / 3, fond: '<path d="M116 252h18v24h-18z" fill="#a8661d" stroke="#1b2a5e" stroke-width="2"/><path d="M125 30L55 252H195Z" fill="#d6f0dc"/>' + [.5, .67, .83].map(function(k){ return sg([125 - 70 * k, 30 + 222 * k], [125 + 70 * k, 30 + 222 * k], "#b98a50", 7); }).join(""), nu: 1, dessus: '<path d="M125 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/>', muet: 1, lab: [["AM", "50 cm"]], cot: [["AB", "150 cm", 62]], box: [-40, 0, 300, 305], alt: "Un sapin en planches, triangle ABC. M est sur [AB], N est sur [AC]. AM = 50 cm, AB = 150 cm, BC = 90 cm." }).replace("</svg>", tx(155, 24, "A", Q, 21) + tx(38, 262, "B", Q, 21) + tx(212, 262, "C", Q, 21) + tx(88, 114, "M", Q, 21) + tx(166, 104, "N", Q, 21) + tx(125, 122, "?", OR, 24) + tx(125, 288, "90 cm", GR, 18) + "</svg>"),
+      ch: [{ pre: "MN =", post: "cm", ans: 30, p: [[270, INV], [45, "On ne divise pas par 2. Compare AM et AB."]] }],
+      ast: ["Les planches sont horizontales : (MN) et (BC) sont parallèles.", "50 cm, c'est quelle fraction de 150 cm ?"],
+      sol: th("ABCMN", "Les planches sont horizontales, donc (MN) et (BC) sont parallèles.") + "<p>" + eg([["50", "150"], ["MN", "90"]]) + ", donc MN = " + fr("50 × 90", "150") + " = <b>30 cm</b>.</p>" },
+    { id: "O3", c: 1, titre: "Le drone", txt: "<p>Un drone filme le sol, juste en dessous de lui. À <b>20&nbsp;m</b> de haut, il voit jusqu'à <b>12&nbsp;m</b> sur le côté.</p><p>Jusqu'à quelle distance BC voit-il s'il monte à <b>50&nbsp;m</b>&nbsp;?</p><p>On dessine les deux sols sur le même schéma&nbsp;: (MN) et (BC) sont horizontales.</p>",
+      fig: fig({ n: "ABCMN", p: [[100, 30], [100, 210], [208, 210]], k: .4, ang: ["BAC", "MAN"], lab: [["AM", "20 m"], ["BC", "?"]], cot: [["AB", "50 m", 62]], muet: 1, dessus: '<g stroke="#1b2a5e" stroke-width="2.500" stroke-linecap="round"><path d="M72 14h20M108 14h20M82 14v9M118 14v9"/><rect x="80" y="20" width="40" height="13" rx="5" fill="#ffc61a"/></g><circle cx="100" cy="34" r="5" fill="#1f56d6" stroke="#1b2a5e" stroke-width="2"/>', box: [0, 0, 270, 252], alt: "Le drone est en A. AM = 20 m, AB = 50 m, MN = 12 m. (MN) et (BC) sont horizontales." }).replace("</svg>", tx(138, 40, "A", Q, 21) + tx(86, 118, "M", Q, 21) + tx(160, 98, "N", Q, 21) + tx(86, 226, "B", Q, 21) + tx(226, 218, "C", Q, 21) + tx(124, 118, "12 m", GR, 18) + "</svg>"),
+      ch: [{ pre: "BC =", post: "m", ans: 30, p: [[4.8, "BC est dans le grand triangle : il doit dépasser 12 m."], [42, "Tu as ajouté 30. Avec Thalès, on multiplie et on divise."]] }],
+      ast: ["Petit triangle : AMN. Grand triangle : ABC. BC est en bas de son quotient.", eg([["20", "50"], ["12", "BC"]])],
+      sol: th("ABCMN", "(MN) et (BC) sont horizontales, donc parallèles.") + "<p>" + eg([["20", "50"], ["12", "BC"]]) + ", donc BC = " + fr("50 × 12", "20") + " = <b>30 m</b>.</p>" },
+    { id: "O4", c: 1, d: 1, titre: "Deux calculs", txt: "<p>(MN) et (BC) sont parallèles. On donne BC = 12,5&nbsp;cm.</p>",
+      fig: fig({ n: "ABCMN", p: [[61, 20], [40, 189], [252, 189]], k: .4, lab: [["AM", "4 cm"], ["AN", "6 cm"], ["BC", "12,5 cm"]], cot: [["AB", "10 cm", 54]], alt: "Triangle ABC. AM = 4 cm, AB = 10 cm, AN = 6 cm, BC = 12,5 cm." }),
+      ch: [{ nom: "AC", pre: "a) AC =", post: "cm", ans: 15, p: [[2.4, "AC est dans le grand triangle : il doit dépasser 6 cm."], [12, "Tu as ajouté 6. Avec Thalès, on multiplie et on divise."]] }, { nom: "MN", pre: "b) MN =", post: "cm", ans: 5, p: [[31.25, INV]] }, { nom: "Périmètre", pre: "c) Périmètre du quadrilatère MNCB =", post: "cm", ans: 32.5, p: [[37.5, "37,5 cm, c'est le périmètre du grand triangle ABC."], [42.5, "Les côtés du quadrilatère sont [MN], [NC], [CB] et [BM]. Pas [AB] ni [AC] !"]] }],
+      ast: ["Le quotient connu en entier est " + fr("4", "10") + ". Il sert deux fois.", "c) Les côtés de MNCB sont [MN], [NC], [CB] et [BM]. Calcule d'abord NC et BM."],
+      sol: th("ABCMN") + "<p><b>a)</b> " + eg([["4", "10"], ["6", "AC"]]) + ", donc AC = " + fr("10 × 6", "4") + " = <b>15 cm</b>.</p><p><b>b)</b> " + eg([["4", "10"], ["MN", "12,5"]]) + ", donc MN = " + fr("4 × 12,5", "10") + " = <b>5 cm</b>.</p><p><b>c)</b> BM = 10 − 4 = 6 cm et NC = 15 − 6 = 9 cm.</p><p>5 + 9 + 12,5 + 6 = <b>32,5 cm</b>.</p>" },
+
+    /* ---------- verte ---------- */
+    { id: "V1", c: 2, titre: "Je recolle", txt: "<p>(KL) et (IJ) sont parallèles.</p>",
+      fig: fig({ n: "HIJKL", p: [[270, 25], [30, 60], [170, 200]], k: .625, lab: [["HK", "5 cm"], ["KI", "3 cm"], ["IJ", "12 cm"], ["KL", "?"]], alt: "Triangle HIJ. K est sur [HI], L est sur [HJ]. HK = 5 cm, KI = 3 cm, IJ = 12 cm." }),
+      ch: [{ nom: "HI", pre: "a) HI =", post: "cm", ans: 8 }, { nom: "KL", pre: "b) KL =", post: "cm", ans: 7.5, p: [[20, "Tu as utilisé " + fr("5", "3") + ". KI est un petit bout : il n'est pas dans l'égalité."], [19.2, INV]] }],
+      ast: ["Écris l'égalité avec les lettres. Quelle longueur te manque ?", "[HI] est formé de [HK] et de [KI]."],
+      sol: "<p><b>a)</b> HI = 5 + 3 = <b>8 cm</b>.</p>" + "<p><b>b)</b></p>" + th("HIJKL") + "<p>" + eg([["5", "8"], ["KL", "12"]]) + ", donc KL = " + fr("5 × 12", "8") + " = <b>7,5 cm</b>.</p>" },
+    { id: "V2", c: 2, titre: "Le col à vélo", txt: "<p>Lola grimpe vers un col. La pente est la même tout le long. Après <b>3&nbsp;km</b> de route, elle est déjà montée de <b>180&nbsp;m</b>. Le col est <b>420&nbsp;m</b> plus haut que le départ.</p><p>Combien de kilomètres lui reste-t-il&nbsp;?</p>",
+      fig: fig({ n: "ABCMN", p: [[40, 180], [330, 62], [330, 180]], k: 3 / 7, ang: ["CAB", "NAM"], fond: '<path d="M0 0H390V215H0Z" fill="#eaf5ff"/><path d="M0 180L70 96 120 130 210 34 268 84 316 26 390 92V180Z" fill="#d3def0"/><path d="M210 34l-20 21 14-3 8 9 8-10 13 4zM316 26l-20 22 14-3 8 9 8-10 14 4z" fill="#fff"/><path d="M0 180H390V215H0Z" fill="#a9d99a"/>', lab: [["AM", "3 km"], ["MB", "?"]], muet: 1, box: [0, 0, 390, 215], alt: "La route [AB] monte. AM = 3 km, MN = 180 m, BC = 420 m. (MN) et (BC) sont verticales." }).replace("</svg>", tx(24, 180, "A", Q, 21) + tx(330, 44, "B", Q, 21) + tx(348, 192, "C", Q, 21) + tx(158, 111, "M", Q, 21) + tx(164, 197, "N", Q, 21) + tx(196, 158, "180 m", GR) + tx(357, 124, "420 m", GR) + "</svg>"),
+      ch: [{ nom: "AB", pre: "a) Route en entier : AB =", post: "km", ans: 7, p: [[1.29, "La route entière doit dépasser 3 km.", .01]] }, { nom: "Reste", pre: "b) Il lui reste", post: "km", ans: 4, p: [[7, "7 km, c'est toute la route. Elle en a déjà fait une partie !"]] }],
+      ast: ["(MN) et (BC) sont verticales. Écris l'égalité avec les lettres.", "On cherche le petit bout [MB]. Calcule d'abord [AB] en entier."],
+      sol: th("ABCMN", "(MN) et (BC) sont verticales, donc parallèles.") + "<p><b>a)</b> " + eg([["3", "AB"], ["180", "420"]]) + ", donc AB = " + fr("3 × 420", "180") + " = <b>7 km</b>.</p><p>Chaque quotient garde sa propre unité : des km d'un côté, des m de l'autre.</p><p><b>b)</b> MB = 7 − 3 = <b>4 km</b>.</p>" },
+    { id: "V3", c: 2, titre: "Le cornet de glace", txt: "<p>Un cornet mesure 12&nbsp;cm de haut. Son ouverture a un rayon BC de 3&nbsp;cm. La glace fond&nbsp;: elle s'arrête à <b>4&nbsp;cm du bord</b>.</p><p>Quel est le rayon MN de la surface de la glace&nbsp;?</p>",
+      fig: fig({ n: "ABCMN", p: [[110, 226], [110, 34], [166, 34]], k: 2 / 3, ang: ["BAC", "MAN"], fond: '<path d="M110 226L54 34H166Z" fill="#f3cf9a" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/><path d="M73 98H147L110 226Z" fill="#ff9fc0"/><ellipse cx="110" cy="98" rx="37" ry="7" fill="#ffc4d9" stroke="#1b2a5e" stroke-width="2"/><ellipse cx="110" cy="34" rx="56" ry="9" fill="none" stroke="#1b2a5e" stroke-width="2.500"/>', nu: 1, muet: 1, cot: [["AB", "12 cm", 84]], box: [-16, 6, 250, 240], alt: "Un cornet vu de côté. A est la pointe, AB = 12 cm, BC = 3 cm. La glace arrive en M, avec MB = 4 cm." }).replace("</svg>", tx(128, 232, "A", Q, 21) + tx(100, 18, "B", Q, 21) + tx(184, 34, "C", Q, 21) + tx(96, 114, "M", Q, 21) + tx(166, 104, "N", Q, 21) + tx(86, 66, "4 cm", GR, 17) + tx(140, 17, "3 cm", GR, 17) + tx(128, 116, "?", OR, 22) + "</svg>"),
+      ch: [{ nom: "AM", pre: "a) AM =", post: "cm", ans: 8, p: [[4, "4 cm, c'est MB : la partie vide."]] }, { nom: "MN", pre: "b) MN =", post: "cm", ans: 2, p: [[1, "Tu as utilisé 4 cm. C'est MB, le petit bout vide."], [4.5, INV]] }],
+      ast: ["Le sommet commun, c'est la pointe A. La glace remplit [AM].", "Le vide mesure 4 cm. Combien reste-t-il pour la glace, sur 12 cm ?"],
+      sol: "<p><b>a)</b> AM = 12 − 4 = <b>8 cm</b>.</p><p><b>b)</b></p>" + th("ABCMN", "(MN) et (BC) sont horizontales, donc parallèles.") + "<p>" + eg([["8", "12"], ["MN", "3"]]) + ", donc MN = " + fr("8 × 3", "12") + " = <b>2 cm</b>.</p>" },
+    { id: "V4", c: 2, d: 1, titre: "La copie d'Inès", txt: '<p>(MN) et (BC) sont parallèles. AM = 4 cm, MB = 6 cm et MN = 5 cm. Inès calcule BC&nbsp;:</p><div class="copie"><p><b>1.</b> ' + eg([["AM", "AB"], ["AN", "AC"], ["MN", "BC"]]) + "</p><p><b>2.</b> " + eg([["4", "6"], ["5", "BC"]]) + "</p><p><b>3.</b> BC = " + fr("6 × 5", "4") + " = 7,5 cm</p></div><p>Elle dit&nbsp;: «&nbsp;7,5 &gt; 5, donc c'est juste&nbsp;!&nbsp;»</p>",
+      ch: [{ nom: "L'erreur", q: "a) À quelle ligne est l'erreur ?", o: [{ t: "Ligne 1", m: "L'égalité avec les lettres est juste." }, { t: "Ligne 2", ok: 1 }, { t: "Ligne 3", m: "Le calcul suit bien la ligne 2. L'erreur est arrivée avant." }] }, { nom: "BC", pre: "b) La bonne réponse : BC =", post: "cm", ans: 12.5, p: [[7.5, "C'est la réponse fausse d'Inès."], [2, "BC est dans le grand triangle : il doit dépasser 5 cm."]] }, { nom: "BC", pre: "c) Avec MB = 10 cm au lieu de 6 cm, on aurait BC =", post: "cm", ans: 17.5, p: [[12.5, "MB vaut 10 cm. Attention, ce n'est pas AB !"]] }],
+      ast: ["Inès a écrit 6 à la place de AB. Que vaut AB ?", "c) Recommence avec AB = 4 + 10."],
+      sol: "<p><b>a)</b> <b>Ligne 2.</b> 6 cm, c'est MB, le petit bout. AB = 4 + 6 = 10 cm.</p><p><b>b)</b> " + eg([["4", "10"], ["5", "BC"]]) + ", donc BC = " + fr("10 × 5", "4") + " = <b>12,5 cm</b>.</p><p><b>c)</b> AB = 4 + 10 = 14 cm. BC = " + fr("14 × 5", "4") + " = <b>17,5 cm</b>.</p><p>La vérification d'Inès est utile, mais elle ne repère pas toutes les erreurs.</p>" },
+
+    /* ---------- marron ---------- */
+    { id: "M1", c: 3, titre: "Le pont à haubans", txt: "<p>Des câbles parallèles retiennent le tablier du pont. Voici sa fiche&nbsp;:</p><p class=\"don\">Ouverture : 2004 &nbsp;·&nbsp; Largeur : 20 m<br>Grand câble [BC] : 125 m<br>Du pylône à B : 100 m<br>Du pylône à M : 40 m</p>",
+      fig: fig({ n: "ABCMN", p: [[170, 160], [330, 160], [170, 40]], k: .4, fond: '<path d="M0 0H345V210H0Z" fill="#eaf5ff"/><path d="M0 182Q40 174 80 182T160 182T240 182T345 182V210H0Z" fill="#9fd3f2"/><path d="M170 160V200" stroke="#7a86ad" stroke-width="14"/><path d="M170 40L10 160M170 88L74 160M170 112L106 160M170 64L42 160" stroke="#7a86ad" stroke-width="2.500"/><path d="M170 64L298 160M170 112L234 160" stroke="#7a86ad" stroke-width="2"/>', nu: 1, dessus: '<path d="M0 162H345" stroke="#1b2a5e" stroke-width="7"/><path d="M170 164V30" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/>', muet: 1, box: [0, 0, 345, 210], alt: "Un pont à haubans. A est au pied du pylône, M et B sont sur le tablier, N et C sont sur le pylône. (MN) et (BC) sont parallèles." }).replace("</svg>", tx(156, 178, "A", Q, 21) + tx(328, 180, "B", Q, 21) + tx(190, 28, "C", Q, 21) + tx(234, 180, "M", Q, 21) + tx(154, 110, "N", Q, 21) + "</svg>"),
+      ch: [{ nom: "a)", pre: "a) Petit câble : MN =", post: "m", ans: 50, p: [[312.5, INV]] }, { nom: "b)", pre: "b) Ces deux câbles sont aussi de l'autre côté du pylône. Longueur totale des quatre :", post: "m", ans: 350, p: [[175, "175 m, c'est pour un seul côté."]] }],
+      ast: ["Deux données de la fiche ne servent à rien !", "Le sommet commun est A, au pied du pylône."],
+      sol: th("ABCMN") + "<p><b>a)</b> " + eg([["40", "100"], ["MN", "125"]]) + ", donc MN = " + fr("40 × 125", "100") + " = <b>50 m</b>.</p><p><b>b)</b> 2 × (50 + 125) = <b>350 m</b>.</p>" },
+    { id: "M2", c: 3, titre: "Le tour du quartier", txt: "<p>Deux avenues partent de la place A. Les rues [MN] et [BC] sont parallèles.</p>",
+      fig: fig({ n: "ABCMN", p: [[200, 24], [20, 183], [308, 183]], k: .4, fond: '<path d="M-60 0H360V230H-60Z" fill="#eef3e6"/><g fill="#d9dfce"><path d="M-50 10H60V60L0 116H-50ZM250 10H350V120L312 150L236 50Z"/></g>', lab: [["AM", "300 m"], ["MB", "450 m"], ["AN", "240 m"], ["MN", "360 m"]], alt: "Triangle ABC. AM = 300 m, MB = 450 m, AN = 240 m, MN = 360 m." }),
+      ch: [{ nom: "BC", pre: "a) BC =", post: "m", ans: 900, p: [[540, "Tu as utilisé 450 m. C'est MB, le petit bout."], [144, INV]] }, { nom: "NC", pre: "b) NC =", post: "m", ans: 360, p: [[600, "600 m, c'est AC. Il faut encore enlever AN."]] }, { nom: "Tour", pre: "c) Zoé fait le tour du quartier MBCN. Elle parcourt", post: "m", ans: 2070, p: [[2250, "Zoé ne passe pas par A : c'est le tour de MBCN, pas de ABC."]] }],
+      ast: ["Il te faut AB. Et pour NC, il te faut d'abord AC.", "Le tour de MBCN : MB + BC + CN + NM."],
+      sol: th("ABCMN") + "<p><b>a)</b> AB = 300 + 450 = 750 m. " + eg([["300", "750"], ["360", "BC"]]) + ", donc BC = " + fr("750 × 360", "300") + " = <b>900 m</b>.</p><p><b>b)</b> " + eg([["300", "750"], ["240", "AC"]]) + ", donc AC = " + fr("750 × 240", "300") + " = 600 m. NC = 600 − 240 = <b>360 m</b>.</p><p><b>c)</b> 450 + 900 + 360 + 360 = <b>2&nbsp;070 m</b>.</p>" },
+    { id: "M3", c: 3, titre: "La machine à agrandir", txt: "<p>Un pantographe agrandit les dessins. Le point A est fixe. Quand la pointe va de M à N, le crayon va de B à C. (MN) et (BC) sont parallèles.</p><p class=\"don\">AM = 24 cm &nbsp;·&nbsp; MB = 36 cm</p>",
+      fig: fig({ n: "ABCMN", p: [[30, 170], [270, 130], [235, 25]], k: .4, fond: '<path d="M8 8H312V200H8Z" fill="#fff" stroke="#c3d1ec" stroke-width="2"/>', lab: [["AM", "24 cm"], ["MB", "36 cm"]], dessus: '<circle cx="30" cy="170" r="8" fill="#d62839" stroke="#1b2a5e" stroke-width="2.500"/><circle cx="126" cy="154" r="6" fill="#fff" stroke="#1b2a5e" stroke-width="2.500"/><g transform="translate(270 130) rotate(35)"><path d="M0 0L-5-12V-38H5V-12Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/></g>', box: [4, 4, 312, 200], alt: "Un pantographe. A est fixe, M est la pointe, B est le crayon. AM = 24 cm, MB = 36 cm." }),
+      ch: [{ nom: "a)", pre: "a) Sur le modèle, MN = 5 cm. Le crayon trace BC =", post: "cm", ans: 12.5, p: [[7.5, "Tu as utilisé 36 cm. C'est MB, le petit bout."], [2, INV]] }, { nom: "b)", pre: "b) Pour un dessin 4 fois plus grand que le modèle, avec AM = 24 cm, il faut MB =", post: "cm", ans: 72, p: [[96, "96 cm, c'est AB. On demande MB."], [144, "Tu as multiplié MB par 4. C'est AB qui doit valoir 4 fois AM."]] }],
+      ast: ["Le grand triangle est ABC. Il te faut AB.", "b) 4 fois plus grand : AB = 4 × AM. Puis pense au petit bout."],
+      sol: th("ABCMN") + "<p><b>a)</b> AB = 24 + 36 = 60 cm. " + eg([["24", "60"], ["5", "BC"]]) + ", donc BC = " + fr("60 × 5", "24") + " = <b>12,5 cm</b>.</p><p><b>b)</b> On veut AB = 4 × 24 = 96 cm. MB = 96 − 24 = <b>72 cm</b>.</p>" },
+    { id: "M4", c: 3, d: 1, titre: "La plongeuse", txt: "<p>Une bouée B flotte sur la mer. Une corde de <b>40&nbsp;m</b>, bien tendue, la relie à une ancre A posée sur le fond. Le fond est plat, à <b>24&nbsp;m</b> de profondeur.</p><p>Jade part de l'ancre et remonte le long de la corde. Elle s'arrête après <b>25&nbsp;m</b> de corde.</p><p><b>À quelle profondeur est-elle&nbsp;?</b> Fais un schéma.</p>",
+      ch: [{ nom: "Profondeur", pre: "Jade est à", post: "m de profondeur", ans: 9, p: [[15, "15 m, c'est sa hauteur au-dessus du fond. La profondeur se compte depuis la surface."], [38.4, "C'est plus que la profondeur de la mer !"]] }],
+      ast: ["Place le point C sur le fond, juste sous la bouée. Place Jade en M sur la corde, et N sur le fond, juste sous elle.", "Avec Thalès, tu trouves MN, sa hauteur au-dessus du <b>fond</b>. Relis la question."],
+      sol: fig({ n: "ABCMN", p: [[30, 190], [286, 38], [286, 190]], k: .625, ang: ["CAB", "NAM"], fond: '<path d="M0 38H330V222H0Z" fill="#cfeafa"/><path d="M0 190H330V222H0Z" fill="#ecd9ae"/><path d="M0 38q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#1f56d6" stroke-width="3"/>', lab: [["AM", "25 m"], ["BC", "24 m"], ["MN", "?"]], box: [0, 6, 340, 216], alt: "Le schéma : A est l'ancre, B la bouée, C sous B, M Jade, N sous M." }) + th("ABCMN", "(MN) et (BC) sont verticales, donc parallèles.") + "<p>" + eg([["25", "40"], ["MN", "24"]]) + ", donc MN = " + fr("25 × 24", "40") + " = 15 m.</p><p>Jade est à 15 m au-dessus du fond. Profondeur : 24 − 15 = <b>9 m</b>.</p>" },
+
+    /* ---------- noire ---------- */
+    { id: "N1", c: 4, titre: "Le funiculaire", txt: "<p>La voie [AB] d'un funiculaire monte tout droit. Après <b>100&nbsp;m</b> de voie, la cabine est montée de <b>28&nbsp;m</b>. L'arrivée B est <b>70&nbsp;m</b> plus haut que le départ A.</p>",
+      fig: fig({ n: "ABCMN", p: [[36, 170], [326, 85], [326, 170]], k: .4, ang: ["CAB", "NAM"], fond: '<path d="M0 0H392V206H0Z" fill="#eaf5ff"/><path d="M0 170L36 170 326 85 392 78V206H0Z" fill="#cfe6c4"/><path d="M318 85V52L343 34 368 52V82Z" fill="#fff" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/><path d="M336 80V62H350V80" fill="#a8661d"/>', dessus: '<g transform="translate(152 136) rotate(-16.300)"><path d="M-24-4L-20-26H22L26-4Z" fill="#e0402f" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/><path d="M-15-21h9v9h-10zM-2-21h9v9h-9zM11-21h8l1 9h-9z" fill="#fff"/></g>', lab: [["BC", "70 m"]], muet: 1, box: [0, 20, 392, 186], alt: "Le funiculaire. AM = 100 m, MN = 28 m, BC = 70 m, l'angle en C est droit." }).replace("</svg>", tx(20, 172, "A", Q, 21) + tx(308, 74, "B", Q, 21) + tx(342, 184, "C", Q, 21) + tx(178, 150, "28 m", GR, 17) + tx(80, 136, "100 m", GR, 17) + tx(152, 186, "N", Q, 21) + tx(186, 112, "M", Q, 21) + "</svg>"),
+      ch: [{ nom: "a)", pre: "a) Longueur de la voie : AB =", post: "m", ans: 250, p: [[40, "La voie entière doit dépasser 100 m."]] }, { nom: "b)", pre: "b) Distance à plat : AC =", post: "m", ans: 240, p: [[259.6, "Tu as additionné les carrés. AB est l'hypoténuse : c'est le plus long côté.", .1], [57600, "57 600, c'est AC². Il reste la racine carrée."], [180, "Tu as soustrait les longueurs. Il faut soustraire les carrés."]] }, { nom: "c)", pre: "c) La cabine roule à 5 m/s. Durée du trajet :", post: "s", ans: 50, p: [[1250, "Durée = distance ÷ vitesse."], [48, "La cabine roule sur la voie [AB], pas sur [AC]."]] }],
+      ast: ["a) Deux triangles emboîtés : quel théorème ?", "b) Le triangle ABC est rectangle en C. Son hypoténuse est [AB]."],
+      sol: th("ABCMN", "(MN) et (BC) sont verticales, donc parallèles.") + "<p><b>a)</b> " + eg([["100", "AB"], ["28", "70"]]) + ", donc AB = " + fr("100 × 70", "28") + " = <b>250 m</b>.</p><p><b>b)</b> ABC est rectangle en C. D'après le théorème de Pythagore : AC² + 70² = 250², donc AC² = 62&nbsp;500 − 4&nbsp;900 = 57&nbsp;600 et AC = <b>240 m</b>.</p><p><b>c)</b> 250 ÷ 5 = <b>50 s</b>.</p>" },
+    { id: "N2", c: 4, titre: "Le potager partagé", txt: "<p>Un potager ABC est rectangle en A. Une allée [MN], parallèle à [BC], le coupe en deux.</p><p>Les tomates poussent dans le triangle AMN, les courges dans MBCN.</p>",
+      fig: fig({ n: "ABCMN", p: [[50, 200], [290, 200], [50, 20]], k: .6, ang: ["ABC"], lab: [["AM", "24 m"]], cot: [["AB", "40 m", 44], ["AC", "30 m", 40]], fond: "", dessus: [[80, 170], [110, 180], [78, 130], [140, 178]].map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#e0402f" stroke="#1b2a5e" stroke-width="1.500"/>'; }).join("") + [[78, 60], [160, 122], [224, 176], [122, 92]].map(function(p){ return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="9" ry="7" fill="#ff9d2e" stroke="#1b2a5e" stroke-width="1.500"/>'; }).join(""), alt: "Triangle ABC rectangle en A. AB = 40 m, AC = 30 m, AM = 24 m, (MN) parallèle à (BC)." }),
+      ch: [{ nom: "a)", pre: "a) Longueur de l'allée : MN =", post: "m", ans: 30, p: [[50, "50 m, c'est BC. Continue avec Thalès."], [18, "18 m, c'est AN."]] }, { nom: "b)", pre: "b) Clôture tout autour des courges (MBCN) :", post: "m", ans: 108, p: [[120, "120 m, c'est le tour de tout le potager."]] }, { nom: "c)", pre: "c) Aire du champ de courges :", post: "m²", ans: 384, p: [[600, "600 m², c'est l'aire de tout le potager."], [216, "216 m², c'est l'aire des tomates."], [768, "N'oublie pas de diviser par 2 : ce sont des triangles."]] }],
+      ast: ["a) Pour utiliser Thalès, il te faut BC. Quel théorème peut te le donner ?", "b) Il te faut MB, NC, BC et MN.", "c) Aire des courges = aire de tout le potager − aire des tomates."],
+      sol: "<p><b>a)</b> ABC est rectangle en A. D'après le théorème de Pythagore : BC² = 40² + 30² = 2&nbsp;500, donc BC = 50 m.</p>" + th("ABCMN") + "<p>" + eg([["24", "40"], ["MN", "50"]]) + ", donc MN = " + fr("24 × 50", "40") + " = <b>30 m</b>.</p><p><b>b)</b> " + eg([["24", "40"], ["AN", "30"]]) + ", donc AN = 18 m. MB = 40 − 24 = 16 m et NC = 30 − 18 = 12 m.</p><p>16 + 50 + 12 + 30 = <b>108 m</b>.</p><p><b>c)</b> 40 × 30 ÷ 2 − 24 × 18 ÷ 2 = 600 − 216 = <b>384 m²</b>.</p>" },
+    { id: "N3", c: 4, titre: "La guirlande", txt: "<p>Une guirlande lumineuse, bien tendue, relie les toits de deux immeubles. L'un mesure <b>10&nbsp;m</b>, l'autre <b>22&nbsp;m</b>. Ils sont séparés de <b>16&nbsp;m</b>.</p><p>Une étoile est accrochée à la guirlande, à <b>5&nbsp;m</b> du petit toit.</p>",
+      fig: (function(){ var h = '<rect width="330" height="286" fill="#26305f"/><g fill="#fff"><circle cx="60" cy="40" r="1.500"/><circle cx="120" cy="24" r="1.500"/><circle cx="24" cy="84" r="1.500"/><circle cx="190" cy="16" r="1.500"/><circle cx="150" cy="70" r="1.500"/></g><path d="M0 256H330V286H0Z" fill="#8fd07c"/><path d="M14 146H74V256H14Z" fill="#f6e6d2" stroke="#1b2a5e" stroke-width="2.500"/><path d="M250 14H316V256H250Z" fill="#ffd9a8" stroke="#1b2a5e" stroke-width="2.500"/><g fill="#ffe45e" stroke="#1b2a5e" stroke-width="1.500">'; [[24, 158], [50, 158], [24, 196], [50, 196]].forEach(function(p){ h += '<rect x="' + p[0] + '" y="' + p[1] + '" width="14" height="18"/>'; }); [28, 72, 116, 160, 204].forEach(function(y){ h += '<rect x="262" y="' + y + '" width="14" height="20"/><rect x="290" y="' + y + '" width="14" height="20"/>'; }); h += '</g><path d="M74 146L250 14" stroke="#ffc61a" stroke-width="3"/>'; for (var i = 1; i < 10; i++) if (i !== 3 && i !== 2) h += '<circle cx="' + (74 + 17.6 * i) + '" cy="' + (146 - 13.2 * i) + '" r="4" fill="' + ["#e0402f", "#4f86f7", "#3fa766"][i % 3] + '"/>'; h += '<path d="M118 99l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" fill="#ffe45e" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/>'; return '<svg class="sch" style="max-width:380px" viewBox="0 0 330 286" role="img" aria-label="Deux immeubles de 10 m et 22 m, séparés de 16 m. Une guirlande tendue relie leurs toits. Une étoile est à 5 m du petit toit.">' + h + tx(44, 240, "10 m", Q) + tx(283, 243, "22 m", Q) + '<path d="M76 270H248M76 264v12M248 264v12" stroke="#1b2a5e" stroke-width="2"/>' + tx(162, 270, "16 m", Q) + tx(78, 112, "5 m", Q) + "</svg>"; })(),
+      ch: [{ nom: "a)", pre: "a) Longueur de la guirlande :", post: "m", ans: 20, p: [[27.2, "Le côté vertical du triangle n'est pas 22 m. Trace une horizontale depuis le petit toit.", .05], [28, "Tu as additionné les longueurs. Il faut additionner les carrés."], [400, "400, c'est le carré de la longueur."]] }, { nom: "b)", pre: "b) Hauteur de l'étoile au-dessus du sol :", post: "m", ans: 13, p: [[3, "3 m, c'est la hauteur au-dessus du petit toit. On compte depuis le sol."], [5.5, "La guirlande part du petit toit, pas du sol."]] }, { nom: "c)", pre: "c) Distance de l'étoile au petit immeuble, à l'horizontale :", post: "m", ans: 4, p: [[5, "5 m, c'est le long de la guirlande."]] }],
+      ast: ["Trace l'horizontale qui part du petit toit A. Elle coupe le grand immeuble en C.", "Le triangle ABC est rectangle en C. BC = 22 − 10.", "Place l'étoile en M, et N juste en dessous, sur [AC]."],
+      sol: fig({ n: "ABCMN", p: [[40, 170], [216, 38], [216, 170]], k: .25, ang: ["CAB", "NAM"], lab: [["AC", "16 m"], ["BC", "12 m"], ["AM", "5 m"]], alt: "Le schéma : A sur le petit toit, B sur le grand toit, C à l'horizontale de A. AC = 16 m, BC = 12 m, AM = 5 m." }) + "<p><b>a)</b> BC = 22 − 10 = 12 m et AC = 16 m. ABC est rectangle en C. D'après le théorème de Pythagore : AB² = 16² + 12² = 400, donc AB = <b>20 m</b>.</p><p><b>b)</b></p>" + th("ABCMN", "(MN) et (BC) sont verticales, donc parallèles.") + "<p>" + eg([["5", "20"], ["MN", "12"]]) + ", donc MN = 3 m. L'étoile est à 10 + 3 = <b>13 m</b> du sol.</p><p><b>c)</b> " + eg([["5", "20"], ["AN", "16"]]) + ", donc AN = <b>4 m</b>.</p>" },
+    { id: "N4", c: 4, d: 1, titre: "Le vieux puits", txt: "<p>Quelle est la profondeur d'un puits où l'on ne peut pas descendre&nbsp;? Sami se recule jusqu'à ce que le bord N cache <b>juste</b> le coin C du fond.</p><p class=\"don\">Hauteur de ses yeux : AM = 1,60 m<br>Distance au bord : MN = 1,20 m<br>Largeur du puits : 1,50 m</p>",
+      fig: fig({ n: "ABCMN", p: [[70, 30], [70, 246], [232, 246]], k: 4 / 9, fond: '<path d="M0 0H300V126H0Z" fill="#eaf5ff"/><path d="M0 126H300V280H0Z" fill="#d9b98a"/><path d="M142 126H232V246H142Z" fill="#5c6a94"/><path d="M142 226H232V246H142Z" fill="#7cc3ee"/><path d="M0 126H142V134H0ZM232 126H300V134H232Z" fill="#8fd07c"/>', nu: 1, dessus: '<path d="M142 122V246M232 122V246M142 246H232" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/><g stroke="#1b2a5e" stroke-linecap="round"><path d="M46 122L52 92M62 122L58 92" stroke-width="6"/><path d="M44 56H64L62 94H48Z" fill="#1f56d6" stroke-width="2.500" stroke-linejoin="round"/><circle cx="55" cy="34" r="16" fill="#f3c9a2" stroke-width="2.500"/><path d="M39 32Q40 14 56 16 72 18 70 26 54 24 39 32Z" fill="#5a3a22" stroke-width="2"/></g><circle cx="68" cy="31" r="2.600" fill="#1b2a5e"/>', muet: 1, box: [0, 0, 300, 280], alt: "Sami regarde dans le puits. A est à la hauteur de ses yeux, M à ses pieds, N est le bord du puits, C le coin du fond, B est sous M à la hauteur du fond." }).replace("</svg>", tx(92, 24, "A", Q, 21) + tx(82, 142, "M", Q, 21) + tx(158, 114, "N", Q, 21) + tx(54, 256, "B", Q, 21) + tx(248, 256, "C", Q, 21) + tx(187, 146, "1,50 m", Q, 16) + "</svg>"),
+      ch: [{ nom: "BC", pre: "a) BC =", post: "m", ans: 2.7, p: [[1.5, "1,50 m, c'est seulement la largeur du puits. [BC] part de sous les pieds de Sami."]] }, { nom: "Profondeur", pre: "b) Profondeur du puits =", post: "m", ans: 2, p: [[3.6, "3,60 m, c'est AB, depuis ses yeux. Le puits commence au sol !"], [.4, "Regarde bien quelle longueur va dans l'égalité : c'est BC, pas 1,50 m."]] }, { nom: "Échelle", pre: "c) On pose une échelle du coin C jusqu'au bord N. Elle mesure au moins", post: "m", ans: 2.5, p: [[4.5, "4,50 m, c'est AC, depuis les yeux de Sami."], [6.25, "6,25, c'est NC². Il reste la racine carrée."]] }],
+      ast: ["a) B est juste sous les pieds de Sami, à la hauteur du fond. BC = 1,20 + …", "b) Thalès donne AB, depuis ses yeux jusqu'au fond. La profondeur, c'est MB.", "c) Dans le puits, il y a un triangle rectangle dont [NC] est l'hypoténuse."],
+      sol: "<p><b>a)</b> BC = 1,20 + 1,50 = <b>2,70 m</b>.</p><p><b>b)</b></p>" + th("ABCMN", "(MN) et (BC) sont horizontales, donc parallèles.") + "<p>" + eg([["1,6", "AB"], ["1,2", "2,7"]]) + ", donc AB = " + fr("1,6 × 2,7", "1,2") + " = 3,6 m.</p><p>Profondeur : MB = 3,6 − 1,6 = <b>2 m</b>.</p><p><b>c)</b> Les bords du puits sont verticaux, le fond est horizontal. Le triangle est rectangle, avec des côtés de 1,5 m et 2 m. D'après le théorème de Pythagore : NC² = 1,5² + 2² = 6,25, donc NC = <b>2,5 m</b>.</p>" }
+  ];
+
+  /* ================= les ceintures ================= */
+  var CLE = "thales-s5-ceintures-v1", etat = {}, dernier = -1;
+  try { etat = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { etat = {}; }
+  function garde(){ try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+  function et(id){ return etat[id] || (etat[id] = { ok: false, sa: false, a: false, n: 0 }); }
+  var par = CE.map(function(c, i){ return EX.filter(function(e){ return e.c === i; }); });
+  function champ(e, f, i){
+    var id = e.id + "-" + i;
+    if (!f.o) return '<label class="champ" data-f="' + i + '"><span>' + f.pre + '</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false">' + (f.post ? "<span>" + f.post + "</span>" : "") + "</label>";
+    return '<fieldset class="choixq" data-f="' + i + '"><legend>' + f.q + '</legend><div class="ops">' + f.o.map(function(o, j){ return '<label class="opt"><input type="radio" name="r-' + id + '" value="' + j + '"><span>' + o.t + "</span></label>"; }).join("") + "</div></fieldset>";
+  }
+  function carte(e, k){
+    return '<article class="ex" style="--cc:' + (e.c ? CE[e.c].col : "#b8c2dc") + '" id="ex-' + e.id + '" data-id="' + e.id + '"><div class="ex-tete"><h3>' + (k + 1) + " · " + e.titre.replace(" ?", "&nbsp;?") + (e.d ? '<span class="tag">Défi</span>' : "") + '</h3><span class="etat"></span></div>' + e.txt + (e.fig || "") +
+      '<form class="champs" novalidate>' + e.ch.map(function(f, i){ return champ(e, f, i); }).join("") + '<div class="row"><button class="btn main" type="submit">Vérifier</button></div></form><div class="retour" role="status" aria-live="polite"></div>' +
+      '<div class="tools"><button type="button" class="btn" data-act="ast">Astuce</button><button type="button" class="btn" data-act="sol" disabled>Solution</button><small data-note>La solution s\'ouvre après un essai.</small></div><div class="ast" hidden></div><div class="sol" hidden></div></article>';
+  }
+  CE.forEach(function(c, i){
+    var b = document.createElement("button"); b.type = "button"; b.className = "cbt"; b.id = "tab-" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "cp-" + i); b.style.setProperty("--cc", c.col);
+    b.innerHTML = '<span class="rub"></span>' + c.nom + '<span class="nbx"></span>'; b.onclick = function(){ va(i); };
+    b.onkeydown = function(ev){ var d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0; if (d) { ev.preventDefault(); var j = (i + d + 5) % 5; va(j); $("tab-" + j).focus(); } };
+    $("ct").appendChild(b);
+    var s = document.createElement("section"); s.id = "cp-" + i; s.setAttribute("role", "tabpanel"); s.setAttribute("aria-labelledby", "tab-" + i); s.hidden = true;
+    s.innerHTML = '<div class="gagnee" hidden></div><div class="cp-tete" style="--cc:' + (i ? c.col : "#dfe5f3") + '"><h3>Ceinture ' + c.nom.toLowerCase() + " · " + c.titre + "</h3><p>" + c.but + '</p></div><div class="exgrid">' + par[i].map(carte).join("") + "</div>";
+    $("cps").appendChild(s);
+  });
+  function va(i){ CE.forEach(function(c, j){ var t = $("tab-" + j); t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; $("cp-" + j).hidden = i !== j; }); }
+  function maj(fete){
+    var haut = -1, total = 0;
+    CE.forEach(function(c, i){
+      var ok = 0; par[i].forEach(function(e){ var s = etat[e.id], r = !!(s && s.ok), a = $("ex-" + e.id); if (r) ok++; a.classList.toggle("reussi", r); a.querySelector(".etat").textContent = r ? (s.sa ? "✔ sans aide" : "✔ réussi") : ""; });
+      total += ok; var f = ok === par[i].length, t = $("tab-" + i), z = $("cp-" + i).querySelector(".gagnee"); t.classList.toggle("fait", f); t.querySelector(".nbx").textContent = (f ? "✔ " : "") + ok + "/" + par[i].length; if (f) haut = i;
+      if (f && z.hidden) { z.hidden = false; z.innerHTML = '<svg viewBox="-46 -122 92 128" aria-hidden="true"><g class="saut">' + miso(c.col, 1) + "</g></svg><div><b>Ceinture " + c.nom.toLowerCase() + " gagnée&nbsp;!</b><br>" + (i < 4 ? "Miso l'a nouée. À toi la suivante&nbsp;?" : "Thalès et Pythagore n'ont plus de secret pour toi.") + "</div>" + (i < 4 ? '<button type="button" class="btn main" data-suite="' + (i + 1) + '">Ceinture ' + CE[i + 1].nom.toLowerCase() + " ▶</button>" : ""); if (fete) z.scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "center" }); }
+      if (!f) z.hidden = true;
+    });
+    $("masc").innerHTML = miso(haut < 0 ? "#ffffff" : CE[haut].col, 1);
+    $("resume").innerHTML = haut < 0 ? (total ? "<b>Bien lancé&nbsp;!</b> Exercices réussis&nbsp;: " + total + ". Finis une ceinture pour la gagner." : "<b>Où commencer&nbsp;?</b> À la blanche si tu hésites, à l'orange si tu sais écrire l'égalité, à la verte si tu connais le piège du petit bout.") : "<b>Ta ceinture&nbsp;: " + CE[haut].nom.toLowerCase() + ".</b> " + total + " exercices réussis sur " + EX.length + ".";
+  }
+  function nombre(t){ var s = String(t).replace(/[\s\u00a0\u202f]/g, "").replace(",", ".").replace(/[a-zA-Z²]+$/, ""); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; }
+  function trouve(id){ return EX.filter(function(e){ return e.id === id; })[0]; }
+  $("cps").addEventListener("submit", function(ev){
+    ev.preventDefault(); var a = ev.target.closest(".ex"), e = trouve(a.dataset.id), s = et(e.id), non = [], vides = 0;
+    e.ch.forEach(function(f, i){
+      var b = a.querySelector('[data-f="' + i + '"]'), ok = false, m = "", vd = false;
+      if (f.o) { var c = b.querySelector("input:checked"); if (!c) { vd = true; m = "choisis une réponse."; } else { ok = !!f.o[c.value].ok; m = f.o[c.value].m; } }
+      else { var r = b.querySelector("input").value, v = nombre(r); if (!r.trim()) { vd = true; m = "écris ta réponse."; } else if (v === null) m = "écris seulement un nombre."; else { ok = Math.abs(v - f.ans) < .0011; m = "Pas encore. Reprends ton calcul, ou ouvre l'astuce."; (f.p || []).some(function(q){ if (Math.abs(v - q[0]) <= (q[2] || .0011)) { m = q[1]; return true; } }); } }
+      b.classList.toggle("ok", ok); b.classList.toggle("ko", !ok && !vd); if (vd) vides++; if (!ok) non.push("<p>" + (e.ch.length > 1 && f.nom ? "<b>" + f.nom + "</b> " : "") + m + "</p>");
+    });
+    if (vides < e.ch.length) { s.n++; a.querySelector('[data-act="sol"]').disabled = false; a.querySelector("[data-note]").textContent = ""; }
+    var z = a.querySelector(".retour");
+    if (!non.length) { var neuf = !s.ok; if (neuf) { s.ok = true; s.sa = !s.a; } z.innerHTML = "<div><b>Bravo&nbsp;!</b> Ouvre la solution pour comparer avec ta rédaction.</div>"; garde(); maj(neuf); }
+    else { z.innerHTML = '<div class="non">' + non.join("") + "</div>"; garde(); }
+  });
+  function indice(a, e, k){ var z = a.querySelector(".ast"); z.innerHTML = e.ast.slice(0, k).map(function(t){ return "<p>" + t + "</p>"; }).join("") + (k < e.ast.length ? '<button type="button" class="btn" data-k="' + (k + 1) + '">Encore une astuce</button>' : ""); }
+  $("cps").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.suite) { va(+b.dataset.suite); $("ceintures").scrollIntoView({ behavior: calme ? "auto" : "smooth" }); return; }
+    var a = b.closest(".ex"); if (!a) return; var e = trouve(a.dataset.id), s = et(e.id);
+    if (b.dataset.k) { indice(a, e, +b.dataset.k); return; }
+    if (!b.dataset.act) return; var z = a.querySelector("." + b.dataset.act);
+    if (!z.innerHTML) { if (b.dataset.act === "ast") indice(a, e, 1); else z.innerHTML = e.sol; }
+    z.hidden = !z.hidden; b.setAttribute("aria-pressed", String(!z.hidden)); if (!s.ok) { s.a = true; garde(); }
+  });
+  var ef = $("efface"), sur = 0; ef.onclick = function(){ if (!sur) { sur = setTimeout(function(){ sur = 0; ef.textContent = "Effacer ma progression"; }, 4000); ef.textContent = "Sûr ? Clique encore"; return; } clearTimeout(sur); try { localStorage.removeItem(CLE); } catch (e) {} location.reload(); };
+  Object.keys(etat).forEach(function(id){ var a = $("ex-" + id); if (a && etat[id].n) { a.querySelector('[data-act="sol"]').disabled = false; a.querySelector("[data-note]").textContent = ""; } });
+  maj(); var dep = 0; while (dep < 4 && par[dep].every(function(e){ return etat[e.id] && etat[e.id].ok; })) dep++; va(dep);
+})();
+</script>
+<script>
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>

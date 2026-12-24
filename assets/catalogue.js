@@ -1904,6 +1904,24 @@ window.SITE = {
               ],
               exemple: "AM = 3 cm, MB = 6 cm, BC = 12 cm : AB = 9 cm, puis 3/9 = MN/12, donc MN = 4 cm.",
               savoir: "repérer le petit bout, et trouver la longueur dont l'égalité a besoin."
+            },
+            {
+              titre: "Les ceintures de Thalès", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, développer et réduire, des carrés, des quotients égaux.",
+                "Activité : le toit du dojo. Une poutre et un poteau à changer : Pythagore ou Thalès ? On enchaîne les deux théorèmes.",
+                "Vingt exercices en autonomie, rangés en cinq ceintures. Chacun choisit son niveau, rédige dans son cahier et tape ses résultats.",
+                "Blanche : je repère. Orange : je calcule. Verte : j'évite le petit bout. Marron : j'analyse un problème. Noire : j'enchaîne Thalès et Pythagore."
+              ],
+              ressources: ["4e-ch8-s5"],
+              retenir: [
+                "**Pythagore :** un triangle rectangle, je connais deux côtés.",
+                "**Thalès :** deux triangles emboîtés, avec deux droites parallèles.",
+                "Il manque une longueur pour utiliser l'un ? L'autre peut la donner.",
+                "Deux droites verticales sont parallèles."
+              ],
+              exemple: "ABC est rectangle en C, AC = 4 m et BC = 3 m : AB = 5 m avec Pythagore. Si AM = 2 m, alors 2/5 = MN/3, donc MN = 1,2 m avec Thalès.",
+              savoir: "choisir entre Pythagore et Thalès, et résoudre un problème en plusieurs étapes."
             }
           ],
           ressources: [
@@ -1912,7 +1930,8 @@ window.SITE = {
             { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" },
             { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" },
             { id: "4e-ch8-s3", type: "exos", titre: "Séance 3 — Calculer une longueur", resume: "La rédaction complète, ligne par ligne, puis le tremplin de Gaston, le bouledogue en skate. Ensuite des exercices avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
-            { id: "4e-ch8-s4", type: "exos", titre: "Séance 4 — Le piège du petit bout", resume: "Une longueur de l'énoncé n'entre pas dans l'égalité : apprends à la repérer. Puis la soirée ciné du collège avec Pop, le télésiège et la rivière. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" }
+            { id: "4e-ch8-s4", type: "exos", titre: "Séance 4 — Le piège du petit bout", resume: "Une longueur de l'énoncé n'entre pas dans l'égalité : apprends à la repérer. Puis la soirée ciné du collège avec Pop, le télésiège et la rivière. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
+            { id: "4e-ch8-s5", type: "exos", titre: "Séance 5 — Les ceintures de Thalès", resume: "Répare le toit du dojo avec Miso, le chat judoka. Puis vingt exercices en autonomie, de la ceinture blanche à la ceinture noire, où Thalès et Pythagore se mélangent.", ajout: "2026-12-24" }
           ]
         }
       ]
