@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leçon — Le théorème de Thalès (4e)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --froid:#1f56d6; --chaud:#e0402f; --froid-bg:#e8f0ff; --chaud-bg:#ffece8;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 90px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.1rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.3rem,4vw,1.75rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+h3{font:800 1.15rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 4px}
+p{margin:6px 0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:inherit}
+.gl{cursor:help}
+
+/* bandeau */
+header.banniere{background:#6a3fa3;color:#fff;border-radius:12px;padding:18px 150px 16px 20px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden;min-height:150px}
+header.banniere h1 span{color:var(--fill)}
+header.banniere .sub{color:#f3ecff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte .bras{transform-origin:74px 74px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+
+.imprimer{align-self:flex-start;display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 .95rem var(--f-text);text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.imprimer:hover{background:var(--fill-2)}
+
+/* cartes */
+.panel{background:var(--panel);border:2px solid var(--ink);border-top-width:6px;border-radius:8px;padding:14px 16px 16px}
+.panel.c-or{border-top-color:var(--amber)}.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:var(--amber);color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* énoncés encadrés */
+.cadre{position:relative;background:#fff8d6;border:3px solid #c79a00;border-radius:12px;padding:18px 16px 12px;margin:16px 0 10px}
+.cadre .tag{position:absolute;top:-15px;left:14px;background:var(--ink);color:var(--fill);font:800 1.05rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;padding:2px 14px;border-radius:12px}
+.cadre p{font-size:1.08rem;margin:4px 0}
+.cadre .big{font:700 1.5rem/1.3 var(--f-num);text-align:center;background:#fff;border:2px solid #c79a00;border-radius:10px;padding:4px 10px;margin:8px 0}
+.plus{color:#17703f}.moins{color:var(--chaud)}
+
+/* saisies */
+.saisie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0;font-size:1rem}
+.saisie label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.saisie input,.saisie select{font:700 1.3rem/1.2 var(--f-num);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:3px 6px;background:#fff;width:4.6em}
+.saisie select{width:auto}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.num{font-size:1.1rem}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* rédaction type */
+.lignes{background:#fffef8;border:2px solid var(--line);border-radius:8px;padding:2px 12px;margin:8px 0}
+.lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0 7px 36px;position:relative;border-bottom:1px solid var(--grid)}
+.lg:last-child{border-bottom:none}
+.lg .n{position:absolute;left:0;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--fill);font:700 .85rem var(--f-num);display:flex;align-items:center;justify-content:center;line-height:1}
+.lg .txt{font:600 1.4rem/1.3 var(--f-num)}
+.lg .note{font-size:.88rem;line-height:1.35;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.lg.fin .txt{font-weight:700}
+.lg.fin .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+@media (max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}.lg .note{border-left:none;padding-left:0}}
+.b1{background:var(--blue-bg);box-shadow:0 0 0 2px var(--blue);border-radius:4px;padding:0 3px}
+.b2{background:var(--magenta-bg);box-shadow:0 0 0 2px var(--magenta);border-radius:4px;padding:0 3px}
+.res{font-weight:600;margin:6px 0}
+.res:empty{display:none}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+.controle{margin:8px 0 0;font-size:.95rem;background:#fff;border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:6px 12px}
+.aide{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+
+/* à retenir */
+.retenir{border:3px solid var(--ink);border-radius:8px;background:#fffbe6;box-shadow:0 5px 0 var(--amber);padding:12px 16px 10px}
+.retenir h2{display:flex;align-items:center;gap:8px}
+.retenir ul{margin:6px 0 0;padding-left:20px}
+.retenir li{margin:6px 0}
+footer{font-size:.8rem;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:8px}
+/* ===== chapitre 8 ===== */
+.insec{display:inline-block;white-space:nowrap;margin:0 .6em}
+header.banniere{padding-right:20px;min-height:0}
+@media (min-width:861px){header.banniere{padding-right:410px;min-height:165px}}
+.troupe{position:absolute;right:12px;bottom:-2px;display:flex;align-items:flex-end}
+.troupe .mascotte{position:static;display:block;width:78px;height:auto}
+@media (max-width:860px){.troupe{position:static;margin:0 0 8px}.troupe .mascotte{width:52px}}
+.mascotte .bras{transform-origin:62px 70px}
+.ph2 .mascotte{position:static;display:block;width:50px;height:62px;margin:-6px 0 -4px auto;flex:none}.ph2 .bras{animation:none}
+@media (prefers-reduced-motion:reduce){.panel,.mascotte .bras{animation:none}}
+.p-violet{background:#6a3fa3;color:#fff}.panel.c-violet{border-top-color:#6a3fa3}
+.cb{color:#1f56d6}.cr{color:#c22432}.cv{color:#17703f}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:.1em solid currentColor}
+.eqs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-num);font-weight:700}
+.cadre .big{font-size:1.7rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.scene svg{display:block;width:100%;max-width:500px;margin:0 auto;height:auto}
+.scene .cap{margin:0;padding:4px 14px 10px;text-align:center;font-weight:600}
+.duo .lignes{margin:0}.duo .lg{grid-template-columns:minmax(0,1fr);gap:2px}.duo .lg .note{border-left:none;padding-left:0}
+.lg .txt{font-size:1.2rem}.lg .txt .eqs{font-size:1.15em}
+.lg .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+.dg{background:var(--fill);border-radius:4px;padding:0 5px;display:inline-block;margin:2px 0;line-height:1.1}
+.cache{opacity:.06}.lg{transition:opacity .4s}
+.quot{border:2px solid var(--line);border-radius:8px;background:#fff;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.quot .q{display:grid;grid-template-columns:3.2em 1em 4.2em 1em minmax(0,1fr);align-items:center;font:700 1.45rem/1.1 var(--f-num);text-align:center}
+.quot .q b{justify-self:start;background:var(--fill-2);border-radius:6px;padding:2px 10px;color:var(--ink)}
+@media (max-width:480px){.quot{padding:8px 10px}.quot .q{font-size:1.3rem;grid-template-columns:2.7em 1em 2.9em 1em minmax(0,1fr)}}
+.quot.faux .q b{background:var(--ko-bg)}
+.verdict{margin:0;font-weight:700;font-size:1.05rem}
+.curseur{flex:1 1 240px;max-width:420px}.curseur input{flex:1;width:auto;min-width:0;accent-color:#6a3fa3;height:32px;padding:0;border:none}
+.gestes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:620px){.gestes{grid-template-columns:minmax(0,1fr);gap:6px}}
+.geste{display:flex;align-items:center;gap:10px;text-align:left;font:600 1rem/1.3 var(--f-text);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.geste .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--fill);font:700 1.05rem/30px var(--f-num);text-align:center}
+.geste[aria-pressed="true"]{border-color:var(--ink);background:var(--fill-2);box-shadow:0 3px 0 var(--ink)}
+.resu{min-height:4.6rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding:4px 8px}
+.resu p{font-size:1.05rem;font-weight:600;margin:0;text-align:center}
+.piege{border-left:5px solid var(--chaud);background:var(--chaud-bg);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 0}
+.it{transition:transform 1.1s cubic-bezier(.45,0,.25,1),opacity .6s}.sans .it{transition:none!important}
+.outils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:640px){.outils{grid-template-columns:minmax(0,1fr)}}
+.outil{border:3px solid;border-radius:12px;padding:10px 14px;background:#fff}
+.outil.py{border-color:#c79a00;background:#fff8d6}.outil.th{border-color:#6a3fa3;background:#f5efff}
+.outil b.t{display:block;font:800 1.35rem var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.outil svg{display:block;width:100%;max-width:230px;margin:0 auto}
+.outil p{margin:4px 0}
+.quiz{border:2px dashed var(--line);border-radius:10px;padding:10px 14px;background:#fff}
+.quiz .duo{align-items:center}.quiz .enonce{font-size:1.12rem;font-weight:600}
+.quiz svg{display:block;width:100%;max-width:330px;margin:0 auto}
+.btn.bon{background:var(--ok-bg);border-color:var(--ok)}.btn.mauvais{background:var(--ko-bg);border-color:var(--ko)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 8 · Thalès</span>
+<div class="troupe" aria-hidden="true"><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="thales"><ellipse cx="58" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><path d="M42 136V143H34M70 136V143H78" stroke="#8a4b16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M40 76Q58 68 76 76L86 138H30Z" fill="#fff" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M42 77L82 116L85 134L33 92Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M47 112V134M60 120V134" stroke="#c3d1ec" stroke-width="3" stroke-linecap="round"/><path d="M41 82L26 104" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="46" r="24" fill="#f3c79b" stroke="#1b2a5e" stroke-width="4"/><path d="M34 50Q36 84 58 88Q80 84 82 50Q76 60 68 58Q58 54 48 58Q40 60 34 50Z" fill="#e8e8ee" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"/><path d="M50 66Q58 72 66 66" stroke="#b3261e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="49" cy="46" r="3.500" fill="#1b2a5e"/><circle cx="67" cy="46" r="3.500" fill="#1b2a5e"/><path d="M43 38Q49 34 54 38M62 38Q67 34 73 38" stroke="#8b8b98" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 42Q28 22 44 22Q48 12 60 17Q74 12 77 24Q89 26 83 42Q76 30 66 31Q58 26 50 31Q40 30 33 42Z" fill="#e8e8ee" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"/><g class="canne"><path d="M76 84L99 92" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><path d="M101 30V144" stroke="#1b2a5e" stroke-width="11" stroke-linecap="round"/><path d="M101 30V144" stroke="#c98b3a" stroke-width="5" stroke-linecap="round"/><circle cx="101" cy="93" r="6" fill="#f3c79b" stroke="#1b2a5e" stroke-width="3"/></g></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="acro"><ellipse cx="60" cy="146" rx="42" ry="4" fill="rgba(0,0,0,.18)"/><g class="bras"><path d="M44 92Q24 84 20 60" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="20" cy="58" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/></g><path d="M76 92Q92 98 104 84" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="105" cy="82" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/><path d="M60 12L100 134H20Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M60 12L80 74H40Z" fill="#bcd0ff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M39 76H81" stroke="#1b2a5e" stroke-width="15" stroke-linecap="round"/><path d="M39 76H81M76 78L88 96" stroke="#20a35a" stroke-width="9" stroke-linecap="round"/><circle cx="54" cy="50" r="3.500" fill="#1b2a5e"/><circle cx="66" cy="50" r="3.500" fill="#1b2a5e"/><path d="M53 60Q60 66 67 60" stroke="#b3261e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 144Q12 132 26 132H36V144ZM108 144Q108 132 94 132H84V144Z" fill="#fff" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"/></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="gaston"><ellipse cx="60" cy="146" rx="48" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(53 143) scale(1.1)"><path d="M-44-17Q-38-11-30-11H30Q38-11 45-18" fill="none" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><path d="M-44-17Q-38-11-30-11H30Q38-11 45-18" fill="none" stroke="#e0402f" stroke-width="4.500" stroke-linecap="round"/><circle cx="-24" cy="-5" r="5.500" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/><circle cx="24" cy="-5" r="5.500" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/><path d="M-22-34V-19M-12-32V-19M8-32V-19M18-34V-19" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M-22-34V-19M-12-32V-19M8-32V-19M18-34V-19" stroke="#d8a670" stroke-width="5.500" stroke-linecap="round"/><path d="M-29-44q-9-3-8-10" fill="none" stroke="#1b2a5e" stroke-width="6" stroke-linecap="round"/><path d="M-32-42Q-32-58-10-58H14Q28-54 26-38Q20-26-6-27Q-32-27-32-42Z" fill="#d8a670" stroke="#1b2a5e" stroke-width="3"/><path d="M8-29Q24-28 26-42Q18-38 8-29Z" fill="#fff"/><path d="M10-50Q18-42 30-42" fill="none" stroke="#1f56d6" stroke-width="6" stroke-linecap="round"/><ellipse cx="27" cy="-60" rx="19" ry="17" fill="#d8a670" stroke="#1b2a5e" stroke-width="3"/><path d="M34-46Q42-34 46-47Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="2"/><path d="M26-53Q28-44 38-45Q50-46 48-55Q46-62 37-61Q27-61 26-53Z" fill="#fff" stroke="#1b2a5e" stroke-width="2.500"/><ellipse cx="43" cy="-59" rx="5" ry="3.500" fill="#1b2a5e"/><circle cx="29" cy="-65" r="3.200" fill="#1b2a5e"/><circle cx="30" cy="-66" r="1" fill="#fff"/><path d="M9-66Q7-83 27-83Q43-83 44-70H58Q58-66 50-66Z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M12-64Q4-62 8-50Q16-52 18-62Z" fill="#a9713c" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/></g></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="pop"><ellipse cx="60" cy="146" rx="40" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(60 144) scale(1.35)"><path d="M-9-12V-2h-6M9-12V-2h6" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20-40Q-32-48-31-60M20-40Q32-48 31-60" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><g fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.500"><circle cx="-15" cy="-62" r="9"/><circle cx="15" cy="-62" r="9"/><circle cx="-7" cy="-72" r="10"/><circle cx="9" cy="-73" r="9.500"/><circle cx="1" cy="-63" r="10"/></g><path d="M-23-58H23L16-11H-16Z" fill="#fff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M-21-56.500h8l3 44h-5zM-4-56.500h8l-1.500 44h-5zM13-56.500h8l-6 44h-5z" fill="#e0402f"/><path d="M-23-58H23L16-11H-16Z" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><rect x="-16" y="-48" width="32" height="25" rx="11" fill="#fff" stroke="#1b2a5e" stroke-width="2"/><circle cx="-6.500" cy="-39" r="3" fill="#1b2a5e"/><circle cx="6.500" cy="-39" r="3" fill="#1b2a5e"/><circle cx="-5.500" cy="-40" r="1" fill="#fff"/><circle cx="7.500" cy="-40" r="1" fill="#fff"/><path d="M-6-33Q0-24 6-33Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="1.800" stroke-linejoin="round"/></g></svg><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="miso"><ellipse cx="60" cy="146" rx="36" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(60 145) scale(1.2)"><path d="M16-12Q38-10 34-34" fill="none" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M16-12Q38-10 34-34" fill="none" stroke="#f2a14a" stroke-width="5" stroke-linecap="round"/><g stroke="#1b2a5e" stroke-width="2.600" stroke-linejoin="round"><ellipse cx="-10" cy="-4" rx="9" ry="5" fill="#f2a14a"/><ellipse cx="10" cy="-4" rx="9" ry="5" fill="#f2a14a"/><path d="M-19-52H19L21-20 20-7H2L0-15-2-7H-20L-21-20Z" fill="#fff"/></g><g fill="none" stroke-linecap="round"><path d="M-18-46Q-32-54-31-70M18-46Q32-54 31-70" stroke="#1b2a5e" stroke-width="13"/><path d="M-18-46Q-32-54-31-68M18-46Q32-54 31-68" stroke="#fff" stroke-width="8"/></g><path d="M-10-52L3-28M10-52L-4-38" stroke="#1b2a5e" stroke-width="2.200" fill="none"/><g class="obi" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round" fill="#1b2a5e"><path d="M-21-30H21V-22H-21Z"/><path d="M-2-24L-10-9-5-7 2-21ZM2-24L10-9 5-7-2-21Z"/><rect x="-5" y="-31" width="10" height="10" rx="2"/></g><g stroke="#1b2a5e" stroke-width="2.800" stroke-linejoin="round" fill="#f2a14a"><path d="M-23-78L-24-104-7-92ZM23-78L24-104 7-92Z"/><path d="M0-97C18-97 27-86 27-74S15-51 0-51-27-62-27-74-18-97 0-97Z"/></g><path d="M-5-96l2 9M5-96l-2 9M0-97v11" stroke="#c4681c" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-63" rx="13" ry="9" fill="#fff"/><path d="M-17-76q5-7 10 0M7-76q5-7 10 0" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><path d="M-6-62Q0-52 6-62Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="1.800"/><path d="M-3.500-68h7L0-64.500Z" fill="#e0402f"/><path d="M-18-66l-12-2M-18-62l-11 3M18-66l12-2M18-62l11 3" stroke="#1b2a5e" stroke-width="1.600" stroke-linecap="round"/></g></svg></div>
+  <h1>Leçon · <span>Le théorème de Thalès</span></h1>
+  <p class="sub">Change les valeurs : tout se met à jour.</p>
+</header>
+
+<a class="imprimer" href="../../fiches/4e/4e-ch8-lecon-thales.pdf" target="_blank" rel="noopener">🖨 Version imprimable (PDF, 1 page)</a>
+
+<!-- ============ 1. Le théorème ============ -->
+<section class="panel c-or" id="s1">
+  <h2 class="ph2"><span class="picto p-or"><b>1</b></span><span>Le théorème</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="thales"><ellipse cx="58" cy="146" rx="34" ry="4" fill="rgba(0,0,0,.18)"/><path d="M42 136V143H34M70 136V143H78" stroke="#8a4b16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M40 76Q58 68 76 76L86 138H30Z" fill="#fff" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M42 77L82 116L85 134L33 92Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M47 112V134M60 120V134" stroke="#c3d1ec" stroke-width="3" stroke-linecap="round"/><path d="M41 82L26 104" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="46" r="24" fill="#f3c79b" stroke="#1b2a5e" stroke-width="4"/><path d="M34 50Q36 84 58 88Q80 84 82 50Q76 60 68 58Q58 54 48 58Q40 60 34 50Z" fill="#e8e8ee" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"/><path d="M50 66Q58 72 66 66" stroke="#b3261e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="49" cy="46" r="3.500" fill="#1b2a5e"/><circle cx="67" cy="46" r="3.500" fill="#1b2a5e"/><path d="M43 38Q49 34 54 38M62 38Q67 34 73 38" stroke="#8b8b98" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 42Q28 22 44 22Q48 12 60 17Q74 12 77 24Q89 26 83 42Q76 30 66 31Q58 26 50 31Q40 30 33 42Z" fill="#e8e8ee" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"/><g class="canne"><path d="M76 84L99 92" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round"/><path d="M101 30V144" stroke="#1b2a5e" stroke-width="11" stroke-linecap="round"/><path d="M101 30V144" stroke="#c98b3a" stroke-width="5" stroke-linecap="round"/><circle cx="101" cy="93" r="6" fill="#f3c79b" stroke="#1b2a5e" stroke-width="3"/></g></svg></h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="theoreme-thales">Théorème de Thalès</span></div>
+    <p>Les points <span class="cb"><b>A, M, B</b></span> et <span class="cr"><b>A, N, C</b></span> sont alignés dans le même ordre.</p>
+    <p>Si les droites <b>(MN) et (BC) sont parallèles</b>, alors :</p>
+    <div class="big"><span class="eqs"><span class="cb"><span class="fr"><span>AM</span><span>AB</span></span></span><span>=</span><span class="cr"><span class="fr"><span>AN</span><span>AC</span></span></span><span>=</span><span class="cv"><span class="fr"><span>MN</span><span>BC</span></span></span></span></div>
+    <p>En haut : le <b>petit</b> triangle AMN. En bas : le <b>grand</b> triangle ABC.</p>
+  </div>
+  <div class="saisie">
+    <label class="curseur">Déplace M <input type="range" id="t-k" min="2" max="8" value="4" step="1" aria-label="Position du point M"></label>
+    <button class="btn" id="t-tri" type="button">🎲 Autre triangle</button>
+    <button class="btn main" id="t-pen" type="button" aria-pressed="false">Pencher (MN)</button>
+  </div>
+  <div class="duo">
+    <div class="scene"><svg id="t-svg" viewBox="0 0 460 330" role="img" aria-label="Le triangle ABC, coupé par la droite (MN)"></svg></div>
+    <div class="quot" id="t-q" aria-live="polite"></div>
+  </div>
+  <p class="piege" id="t-pg"></p>
+</section>
+
+<!-- ============ 2. Écrire l'égalité ============ -->
+<section class="panel c-bleu" id="s2">
+  <h2 class="ph2"><span class="picto p-bleu"><b>2</b></span><span>Écrire l'égalité</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="acro"><ellipse cx="60" cy="146" rx="42" ry="4" fill="rgba(0,0,0,.18)"/><g class="bras"><path d="M44 92Q24 84 20 60" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="20" cy="58" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/></g><path d="M76 92Q92 98 104 84" stroke="#1b2a5e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="105" cy="82" r="6" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/><path d="M60 12L100 134H20Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M60 12L80 74H40Z" fill="#bcd0ff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M39 76H81" stroke="#1b2a5e" stroke-width="15" stroke-linecap="round"/><path d="M39 76H81M76 78L88 96" stroke="#20a35a" stroke-width="9" stroke-linecap="round"/><circle cx="54" cy="50" r="3.500" fill="#1b2a5e"/><circle cx="66" cy="50" r="3.500" fill="#1b2a5e"/><path d="M53 60Q60 66 67 60" stroke="#b3261e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 144Q12 132 26 132H36V144ZM108 144Q108 132 94 132H84V144Z" fill="#fff" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"/></svg></h2>
+  <p>Les lettres changent, la figure tourne : les <b>trois gestes</b> restent les mêmes.</p>
+  <div class="gestes" role="group" aria-label="Les trois gestes">
+    <button class="geste" type="button"><span class="n">1</span><span>Je repère le <b>sommet commun</b>.</span></button>
+    <button class="geste" type="button"><span class="n">2</span><span>Je repasse le <b>petit</b>, puis le <b>grand</b> triangle.</span></button>
+    <button class="geste" type="button"><span class="n">3</span><span>J'écris : <b>petit côté sur grand côté</b>.</span></button>
+  </div>
+  <div class="onglets">
+    <button class="btn main" id="e-go" type="button">Rejouer ▶</button>
+    <button class="btn" id="e-fig" type="button">Changer de figure</button>
+  </div>
+  <div class="scene"><svg id="e-svg" viewBox="0 0 460 320" role="img" aria-label="Deux triangles emboîtés"></svg>
+    <div class="resu" id="e-r" aria-live="polite"></div></div>
+  <p class="piege"><b>Piège.</b> Un seul quotient à l'envers, et tout est faux. Le petit va en haut <b>partout</b>.</p>
+</section>
+
+<!-- ============ 3. Calculer ============ -->
+<section class="panel c-rouge" id="s3">
+  <h2 class="ph2"><span class="picto p-rouge"><b>3</b></span><span>Calculer une longueur</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="gaston"><ellipse cx="60" cy="146" rx="48" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(53 143) scale(1.1)"><path d="M-44-17Q-38-11-30-11H30Q38-11 45-18" fill="none" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><path d="M-44-17Q-38-11-30-11H30Q38-11 45-18" fill="none" stroke="#e0402f" stroke-width="4.500" stroke-linecap="round"/><circle cx="-24" cy="-5" r="5.500" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/><circle cx="24" cy="-5" r="5.500" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/><path d="M-22-34V-19M-12-32V-19M8-32V-19M18-34V-19" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M-22-34V-19M-12-32V-19M8-32V-19M18-34V-19" stroke="#d8a670" stroke-width="5.500" stroke-linecap="round"/><path d="M-29-44q-9-3-8-10" fill="none" stroke="#1b2a5e" stroke-width="6" stroke-linecap="round"/><path d="M-32-42Q-32-58-10-58H14Q28-54 26-38Q20-26-6-27Q-32-27-32-42Z" fill="#d8a670" stroke="#1b2a5e" stroke-width="3"/><path d="M8-29Q24-28 26-42Q18-38 8-29Z" fill="#fff"/><path d="M10-50Q18-42 30-42" fill="none" stroke="#1f56d6" stroke-width="6" stroke-linecap="round"/><ellipse cx="27" cy="-60" rx="19" ry="17" fill="#d8a670" stroke="#1b2a5e" stroke-width="3"/><path d="M34-46Q42-34 46-47Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="2"/><path d="M26-53Q28-44 38-45Q50-46 48-55Q46-62 37-61Q27-61 26-53Z" fill="#fff" stroke="#1b2a5e" stroke-width="2.500"/><ellipse cx="43" cy="-59" rx="5" ry="3.500" fill="#1b2a5e"/><circle cx="29" cy="-65" r="3.200" fill="#1b2a5e"/><circle cx="30" cy="-66" r="1" fill="#fff"/><path d="M9-66Q7-83 27-83Q43-83 44-70H58Q58-66 50-66Z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M12-64Q4-62 8-50Q16-52 18-62Z" fill="#a9713c" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/></g></svg></h2>
+  <p>La rédaction complète, à apprendre. (MN) et (BC) sont parallèles.</p>
+  <div class="onglets" role="group" aria-label="Longueur cherchée">
+    <button class="btn" id="c-0" type="button" aria-pressed="true">Je cherche MN</button>
+    <button class="btn" id="c-1" type="button" aria-pressed="false">Je cherche BC</button>
+  </div>
+  <div class="saisie">
+    <label>AM = <select id="c-am"></select> cm</label>
+    <label>AB = <select id="c-ab"></select> cm</label>
+    <label><span id="c-nom">BC</span> = <select id="c-x"></select> cm</label>
+    <button class="btn main" id="c-go" type="button">Ligne par ligne ▶</button>
+  </div>
+  <div class="duo">
+    <div class="scene"><svg id="c-svg" viewBox="0 0 460 330" role="img" aria-label="La figure, avec les longueurs connues"></svg></div>
+    <div class="lignes" id="c-l"></div>
+  </div>
+  <p class="controle" id="c-ctl"></p>
+</section>
+
+<!-- ============ 4. Le petit bout ============ -->
+<section class="panel c-vert" id="s4">
+  <h2 class="ph2"><span class="picto p-vert"><b>4</b></span><span>Le piège du petit bout</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="pop"><ellipse cx="60" cy="146" rx="40" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(60 144) scale(1.35)"><path d="M-9-12V-2h-6M9-12V-2h6" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20-40Q-32-48-31-60M20-40Q32-48 31-60" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/><g fill="#fff4b8" stroke="#1b2a5e" stroke-width="2.500"><circle cx="-15" cy="-62" r="9"/><circle cx="15" cy="-62" r="9"/><circle cx="-7" cy="-72" r="10"/><circle cx="9" cy="-73" r="9.500"/><circle cx="1" cy="-63" r="10"/></g><path d="M-23-58H23L16-11H-16Z" fill="#fff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M-21-56.500h8l3 44h-5zM-4-56.500h8l-1.500 44h-5zM13-56.500h8l-6 44h-5z" fill="#e0402f"/><path d="M-23-58H23L16-11H-16Z" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><rect x="-16" y="-48" width="32" height="25" rx="11" fill="#fff" stroke="#1b2a5e" stroke-width="2"/><circle cx="-6.500" cy="-39" r="3" fill="#1b2a5e"/><circle cx="6.500" cy="-39" r="3" fill="#1b2a5e"/><circle cx="-5.500" cy="-40" r="1" fill="#fff"/><circle cx="7.500" cy="-40" r="1" fill="#fff"/><path d="M-6-33Q0-24 6-33Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="1.800" stroke-linejoin="round"/></g></svg></h2>
+  <div class="cadre">
+    <div class="tag">Le petit bout</div>
+    <p><b>[MB] n'est un côté d'aucun des deux triangles.</b> MB n'entre pas dans l'égalité.</p>
+    <div class="big"><span class="insec">AB = AM + MB</span> <span class="insec">MB = AB − AM</span></div>
+  </div>
+  <div class="onglets" role="group" aria-label="Choisir le cas">
+    <button class="btn" id="b-0" type="button" aria-pressed="true">On me donne MB</button>
+    <button class="btn" id="b-1" type="button" aria-pressed="false">On me demande MB</button>
+    <button class="btn" id="b-alea" type="button">🎲 Autres nombres</button>
+    <button class="btn main" id="b-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="duo">
+    <div class="scene"><svg id="b-svg" viewBox="0 0 460 420" role="img" aria-label="Le segment [AB], coupé en [AM] et [MB]"></svg></div>
+    <div class="lignes" id="b-l"></div>
+  </div>
+  <p class="aide">On écrit d'abord les deux premières phrases de la carte 3 : les points, puis les parallèles.</p>
+  <p class="piege" id="b-pg"></p>
+</section>
+
+<!-- ============ 5. Quel théorème ? ============ -->
+<section class="panel c-violet" id="s5">
+  <h2 class="ph2"><span class="picto p-violet"><b>5</b></span><span>Pythagore ou Thalès ?</span><svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="miso"><ellipse cx="60" cy="146" rx="36" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(60 145) scale(1.2)"><path d="M16-12Q38-10 34-34" fill="none" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M16-12Q38-10 34-34" fill="none" stroke="#f2a14a" stroke-width="5" stroke-linecap="round"/><g stroke="#1b2a5e" stroke-width="2.600" stroke-linejoin="round"><ellipse cx="-10" cy="-4" rx="9" ry="5" fill="#f2a14a"/><ellipse cx="10" cy="-4" rx="9" ry="5" fill="#f2a14a"/><path d="M-19-52H19L21-20 20-7H2L0-15-2-7H-20L-21-20Z" fill="#fff"/></g><g fill="none" stroke-linecap="round"><path d="M-18-46Q-32-54-31-70M18-46Q32-54 31-70" stroke="#1b2a5e" stroke-width="13"/><path d="M-18-46Q-32-54-31-68M18-46Q32-54 31-68" stroke="#fff" stroke-width="8"/></g><path d="M-10-52L3-28M10-52L-4-38" stroke="#1b2a5e" stroke-width="2.200" fill="none"/><g class="obi" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round" fill="#1b2a5e"><path d="M-21-30H21V-22H-21Z"/><path d="M-2-24L-10-9-5-7 2-21ZM2-24L10-9 5-7-2-21Z"/><rect x="-5" y="-31" width="10" height="10" rx="2"/></g><g stroke="#1b2a5e" stroke-width="2.800" stroke-linejoin="round" fill="#f2a14a"><path d="M-23-78L-24-104-7-92ZM23-78L24-104 7-92Z"/><path d="M0-97C18-97 27-86 27-74S15-51 0-51-27-62-27-74-18-97 0-97Z"/></g><path d="M-5-96l2 9M5-96l-2 9M0-97v11" stroke="#c4681c" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-63" rx="13" ry="9" fill="#fff"/><path d="M-17-76q5-7 10 0M7-76q5-7 10 0" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><path d="M-6-62Q0-52 6-62Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="1.800"/><path d="M-3.500-68h7L0-64.500Z" fill="#e0402f"/><path d="M-18-66l-12-2M-18-62l-11 3M18-66l12-2M18-62l11 3" stroke="#1b2a5e" stroke-width="1.600" stroke-linecap="round"/></g></svg></h2>
+  <div class="outils">
+    <div class="outil py"><b class="t"><span class="gl" data-t="pythagore">Pythagore</span></b>
+      <svg id="o-py" viewBox="0 0 230 150" role="img" aria-label="Un triangle rectangle"></svg>
+      <p><b>Un</b> triangle rectangle.</p><p>Je connais deux côtés, je cherche le troisième.</p></div>
+    <div class="outil th"><b class="t">Thalès</b>
+      <svg id="o-th" viewBox="0 0 230 150" role="img" aria-label="Deux triangles emboîtés"></svg>
+      <p><b>Deux</b> triangles emboîtés, <b>deux parallèles</b>.</p><p>Je passe de l'un à l'autre.</p></div>
+  </div>
+  <p><b>Des parallèles bien cachées :</b> deux droites verticales, deux droites horizontales, deux droites perpendiculaires à une même droite.</p>
+  <h3>Teste-toi : de quoi as-tu besoin ?</h3>
+  <div class="quiz">
+    <div class="duo">
+      <svg id="q-svg" viewBox="0 0 330 250" role="img" aria-label="La figure de la question"></svg>
+      <div><p class="aide" id="q-n"></p><p class="enonce" id="q-t"></p>
+        <div class="onglets" id="q-b"></div></div>
+    </div>
+    <p class="res" id="q-r" aria-live="polite"></p>
+    <button class="btn main" id="q-s" type="button">Question suivante ▶</button>
+  </div>
+</section>
+
+<section class="retenir">
+  <h2>À retenir</h2>
+  <ul>
+    <li>Thalès marche seulement avec <b>deux droites parallèles</b>.</li>
+    <li>L'égalité : <b>petit côté sur grand côté</b>, trois fois.</li>
+    <li>Je remplace, je garde <b>deux quotients</b>. Je multiplie en diagonale, je divise par le troisième.</li>
+    <li>Le petit bout MB <b>n'entre pas</b> dans l'égalité : AB = AM + MB.</li>
+    <li>Il manque une longueur pour Thalès ? <b>Pythagore</b> peut la donner. Et l'inverse !</li>
+  </ul>
+</section>
+<footer>Cahier de leçons — Chapitre 8 — Thalès. Change les valeurs pour t'entraîner.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var INK = "#1b2a5e", BLEU = "#1f56d6", ROUGE = "#c22432", VERT = "#17703f", JAUNE = "#ffe45e", ORANGE = "#e0402f";
+  function fmt(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
+  function fr(a, b) { return '<span class="fr"><span>' + a + "</span><span>" + b + "</span></span>"; }
+  function eg3(Q) { return '<span class="eqs">' + Q.map(function (q, i) { return '<span class="' + ["cb", "cr", "cv"][i] + '">' + fr(q[0], q[1]) + "</span>"; }).join("<span>=</span>") + "</span>"; }
+  /* ---------- figures : S sommet commun, B et C le grand côté, k et k2 les quotients SM/SB et SN/SC ---------- */
+  function pts(S, B, C, k, k2) {
+    if (k2 === undefined) k2 = k;
+    return { S: S, B: B, C: C, M: [S[0] + k * (B[0] - S[0]), S[1] + k * (B[1] - S[1])], N: [S[0] + k2 * (C[0] - S[0]), S[1] + k2 * (C[1] - S[1])] };
+  }
+  function cadrer(T, W, H, m) { /* met les points S, B, C (y vers le haut) dans W × H, marges [haut, droite, bas, gauche] */
+    var X = T.map(function (p) { return p[0]; }), Y = T.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, X), y1 = Math.max.apply(0, Y), w = Math.max.apply(0, X) - x0, h = y1 - Math.min.apply(0, Y);
+    var s = Math.min((W - m[1] - m[3]) / w, (H - m[0] - m[2]) / h), dx = m[3] + (W - m[1] - m[3] - s * w) / 2, dy = m[0] + (H - m[0] - m[2] - s * h) / 2;
+    return T.map(function (p) { return [dx + s * (p[0] - x0), dy + s * (y1 - p[1])]; });
+  }
+  function norm(a, b, c) { /* direction perpendiculaire à (ab), du côté opposé à c */
+    var x = b[1] - a[1], y = a[0] - b[0], l = Math.sqrt(x * x + y * y); x /= l; y /= l;
+    return (c[0] - a[0]) * x + (c[1] - a[1]) * y > 0 ? [-x, -y] : [x, y];
+  }
+  function txt(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x.toFixed(1) + '" y="' + (y + (o.s || 26) * .34).toFixed(1) + '" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="' + (o.s || 26) + '" fill="' + (o.c || INK) + '" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">' + s + "</text>";
+  }
+  function seg(a, b, c, w, o) { return '<path d="M' + a[0].toFixed(1) + " " + a[1].toFixed(1) + "L" + b[0].toFixed(1) + " " + b[1].toFixed(1) + '" stroke="' + c + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" fill="none"' + (o ? " " + o : "") + "/>"; }
+  function poly(L, f, c, w) { return '<path d="M' + L.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + 'Z" fill="' + f + '" stroke="' + (c || "none") + '" stroke-width="' + (w || 0) + '" stroke-linejoin="round"/>'; }
+  function noms(P, l, t, e) { /* l : lettres de S, M, N, B, C */
+    var d = (t || 28) * .86, g = [(P.S[0] + P.B[0] + P.C[0]) / 3, (P.S[1] + P.B[1] + P.C[1]) / 3];
+    function loin(p, s) { var x = p[0] - g[0], y = p[1] - g[1], q = Math.sqrt(x * x + y * y); return txt(p[0] + x / q * d, p[1] + y / q * d + (e && p !== P.S ? e : 0), s, { s: t }); }
+    var a = norm(P.S, P.B, P.C), b = norm(P.S, P.C, P.B);
+    return loin(P.S, l[0]) + loin(P.B, l[3]) + loin(P.C, l[4]) + txt(P.M[0] + a[0] * d, P.M[1] + a[1] * d - (e || 0), l[1], { s: t }) + txt(P.N[0] + b[0] * d, P.N[1] + b[1] * d - (e || 0), l[2], { s: t });
+  }
+  function cote(a, b, c, d, s, o) { /* cote fléchée, à la distance d du segment, du côté opposé à c */
+    var n = norm(a, b, c), p = [a[0] + n[0] * d, a[1] + n[1] * d], q = [b[0] + n[0] * d, b[1] + n[1] * d];
+    function bout(z) { return seg([z[0] - n[0] * 6, z[1] - n[1] * 6], [z[0] + n[0] * 6, z[1] + n[1] * 6], o.c, 2.5); }
+    var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, w = s.length * o.s * .5 + 10;
+    return seg(p, q, o.c, 2.5) + bout(p) + bout(q) + '<rect x="' + (mx - w / 2).toFixed(1) + '" y="' + (my - o.s * .55).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (o.s * 1.1).toFixed(1) + '" fill="#fff"/>' + txt((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, s, o);
+  }
+  function milieu(a, b, c, d, s, o) { var n = norm(a, b, c); return txt((a[0] + b[0]) / 2 + n[0] * d, (a[1] + b[1]) / 2 + n[1] * d, s, o); }
+  function couleurs(P) { /* trois couleurs, trois quotients : le grand en large et pâle, le petit en vif */
+    return seg(P.S, P.B, "#b9cdfb", 15) + seg(P.S, P.C, "#f5bfc4", 15) + seg(P.B, P.C, "#b5dcc5", 15) + seg(P.S, P.M, BLEU, 6) + seg(P.S, P.N, ROUGE, 6) + seg(P.M, P.N, VERT, 6);
+  }
+  function base(P, o) { o = o || {}; return poly([P.S, P.B, P.C], "#fff", INK, 4) + (o.plein ? poly([P.S, P.M, P.N], o.plein, INK, 4) : "") + seg(P.M, P.N, VERT, 5) + seg(P.B, P.C, VERT, 5); }
+  function figCalcul(am, ab, mn, bc, q, l) { /* la figure de la rédaction, à l'échelle */
+    var t = 1.08, T = cadrer([[ab * Math.cos(t), ab * Math.sin(t)], [0, 0], [bc, 0]], 460, 330, [36, 44, 74, 110]), P = pts(T[0], T[1], T[2], am / ab), r = { s: 24, c: ORANGE }, g = { s: 24, c: INK };
+    return base(P, { plein: "#fff4b8" }) + noms(P, l || "AMNBC", 28) +
+      milieu(P.S, P.M, P.C, 24, fmt(am), g) + cote(P.S, P.B, P.C, 66, fmt(ab), g) +
+      milieu(P.M, P.N, P.S, 19, mn === null ? "?" : fmt(mn), mn === null ? r : g) + milieu(P.B, P.C, P.S, 32, bc === null || q ? "?" : fmt(bc), q ? r : g);
+  }
+  function rediger(L) {
+    return L.map(function (l, i) { return '<div class="lg' + (l[2] ? " fin" : "") + '"><span class="n">' + (i + 1) + '</span><div class="txt">' + l[0] + '</div><div class="note">' + l[1] + "</div></div>"; }).join("");
+  }
+  function hl(s) { return '<span class="dg">' + s + "</span>"; }
+  var ABC3 = [["AM", "AB"], ["AN", "AC"], ["MN", "BC"]];
+  function redac3(am, ab, x, cas) { /* cas 0 : on cherche MN (x = BC) ; cas 1 : on cherche BC (x = MN) */
+    var res = cas ? ab * x / am : am * x / ab, nom = cas ? "BC" : "MN";
+    var fin = cas ? fr(fmt(x), "BC") : fr("MN", fmt(x)), haut = cas ? fmt(ab) + " × " + fmt(x) : fmt(am) + " × " + fmt(x);
+    var deb = cas ? fr(fmt(am), hl(fmt(ab))) : fr(hl(fmt(am)), fmt(ab)); fin = cas ? fr(hl(fmt(x)), "BC") : fr("MN", hl(fmt(x)));
+    return [
+      ["Les points A, M, B et A, N, C sont alignés dans le même ordre.", "Les points."],
+      ["Les droites (MN) et (BC) sont parallèles.", "Sans parallèles, pas de Thalès."],
+      ["D'après le théorème de Thalès :<br>" + eg3(ABC3), "L'égalité, avec les lettres."],
+      ['<span class="eqs"><span class="cb">' + deb + '</span><span>=</span><span class="cv">' + fin + "</span></span>", "Je remplace et je garde deux quotients."],
+      ['<span class="eqs"><span>' + nom + " =</span>" + fr(haut, cas ? fmt(am) : fmt(ab)) + "</span>", "Je multiplie en diagonale, je divise par le troisième."],
+      ['<span class="r">' + nom + " = " + fmt(res) + " cm</span>", cas ? "Je vérifie : " + fmt(res) + " &gt; " + fmt(x) + ". BC est le grand côté." : "Je vérifie : " + fmt(res) + " &lt; " + fmt(x) + ". MN est le petit côté.", 1]
+    ];
+  }
+
+  var CALME = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function remplir(sel, L, v) { sel.innerHTML = ""; L.forEach(function (x) { sel.add(new Option(fmt(x), x)); }); sel.value = L.indexOf(v) < 0 ? L[Math.floor(L.length / 2)] : v; }
+  function presse(b, o) { b.setAttribute("aria-pressed", String(o)); }
+  function vu(id, f) { /* lance l'animation quand on arrive dessus */
+    if (CALME || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (E) { if (E[0].isIntersecting) { io.disconnect(); f(); } }, { threshold: .5 }); io.observe($(id));
+  }
+
+  /* ================= 1. Le théorème ================= */
+  var TRI = [[10, 12, 14], [15, 13, 14], [10, 15, 16], [12, 10, 15]], iT = 0, penche = false; /* AB, AC, BC */
+  function majT() {
+    var t = TRI[iT], k = +$("t-k").value / 10, k2 = penche ? (k > .5 ? k - .2 : k + .2) : k;
+    k2 = Math.round(k2 * 10) / 10;
+    var x = (t[0] * t[0] + t[2] * t[2] - t[1] * t[1]) / (2 * t[2]), h = Math.sqrt(t[0] * t[0] - x * x);
+    var T = cadrer([[x, h], [0, 0], [t[2], 0]], 460, 330, [44, 50, 46, 50]), P = pts(T[0], T[1], T[2], k, k2);
+    var am = k * t[0], an = k2 * t[1], c = (t[0] * t[0] + t[1] * t[1] - t[2] * t[2]) / (2 * t[0] * t[1]), mn = Math.sqrt(am * am + an * an - 2 * am * an * c), q3 = mn / t[2];
+    function droite(a, b, c) { var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy); dx *= 34 / l; dy *= 34 / l; return seg([a[0] - dx, a[1] - dy], [b[0] + dx, b[1] + dy], c, 2.5, 'stroke-dasharray="3 7"'); }
+    $("t-svg").innerHTML = poly([P.S, P.B, P.C], "#fff", INK, 2) + droite(P.M, P.N, penche ? ORANGE : VERT) + droite(P.B, P.C, VERT) + couleurs(P) + noms(P, "AMNBC", 28, 13);
+    function L(c, a, b, u, v, q) { return '<div class="q ' + c + '">' + fr(a, b) + "<span>=</span>" + fr(fmt(u), fmt(v)) + "<span>" + (Math.abs(Math.round(q * 100) - q * 100) < 1e-9 && Math.abs(Math.round(u * 100) - u * 100) < 1e-6 ? "=" : "≈") + "</span><b>" + fmt(q) + "</b></div>"; }
+    $("t-q").className = "quot" + (penche ? " faux" : "");
+    $("t-q").innerHTML = L("cb", "AM", "AB", am, t[0], k) + L("cr", "AN", "AC", an, t[1], k2) + L("cv", "MN", "BC", mn, t[2], q3) +
+      '<p class="verdict ' + (penche ? 'ko">(MN) et (BC) ne sont plus parallèles : l\'égalité est fausse.' : 'ok">Trois fois le même nombre.') + "</p>";
+    $("t-pen").textContent = penche ? "Redresser (MN)" : "Pencher (MN)"; presse($("t-pen"), penche);
+    $("t-pg").innerHTML = "<b>Piège.</b> " + (penche ? "Pas de parallèles, pas de Thalès !" : "Du petit au grand, on <b>multiplie</b> les trois côtés par le même nombre. On n'ajoute pas !");
+  }
+  $("t-k").addEventListener("input", majT);
+  $("t-tri").addEventListener("click", function () { iT = (iT + 1) % TRI.length; majT(); });
+  $("t-pen").addEventListener("click", function () { penche = !penche; majT(); });
+  majT();
+
+  /* ================= 2. Écrire l'égalité ================= */
+  var FIGS = [
+    { l: "RUVST", T: [[4, 0], [9, 7], [-1, 8]], k: .5 },
+    { l: "AMNBC", T: [[4, 8], [0, 0], [11, 0]], k: .45 },
+    { l: "KEFGH", T: [[0, 5], [12, 9], [11, 0]], k: .55 },
+    { l: "CPQAB", T: [[12, 3], [3, 8], [0, 0]], k: .6 },
+    { l: "DUVJK", T: [[2, 9], [0, 1], [11, 0]], k: .4 }
+  ], iE = 0, tE = [], GE = document.querySelectorAll(".geste");
+  function etape(n) {
+    var f = FIGS[iE], l = f.l, T = cadrer(f.T, 460, 320, [44, 50, 44, 50]), P = pts(T[0], T[1], T[2], f.k), h;
+    if (n === 3) h = poly([P.S, P.B, P.C], "#fff") + couleurs(P);
+    else h = poly([P.S, P.B, P.C], n === 2 ? "#e6eeff" : "#fff", INK, n === 2 ? 7 : 4) + poly([P.S, P.M, P.N], n === 2 ? JAUNE : "none", INK, 4) + (n === 1 ? '<circle cx="' + P.S[0] + '" cy="' + P.S[1] + '" r="15" fill="' + JAUNE + '" stroke="' + ORANGE + '" stroke-width="5"/>' : "");
+    $("e-svg").innerHTML = h + noms(P, l, 30);
+    var p = l[0] + l[1] + l[2], g = l[0] + l[3] + l[4];
+    $("e-r").innerHTML = n === 1 ? "<p>(" + l[1] + l[2] + ") et (" + l[3] + l[4] + ") sont parallèles. Le sommet commun est <b>" + l[0] + "</b>.</p>"
+      : n === 2 ? "<p>Petit triangle : <b>" + p + "</b>. Grand triangle : <b>" + g + "</b>.</p>"
+      : eg3([[l[0] + l[1], l[0] + l[3]], [l[0] + l[2], l[0] + l[4]], [l[1] + l[2], l[3] + l[4]]]);
+    GE.forEach(function (b, i) { presse(b, i === n - 1); });
+  }
+  function joueE() { tE.forEach(clearTimeout); etape(1); tE = [setTimeout(function () { etape(2); }, 2200), setTimeout(function () { etape(3); }, 4600)]; }
+  GE.forEach(function (b, i) { b.addEventListener("click", function () { tE.forEach(clearTimeout); etape(i + 1); }); });
+  $("e-go").addEventListener("click", joueE);
+  $("e-fig").addEventListener("click", function () { iE = (iE + 1) % FIGS.length; joueE(); });
+  etape(3); vu("e-svg", joueE);
+
+  /* ================= 3. Calculer ================= */
+  var cas = 0, tC = [];
+  function propre(x) { return Math.abs(x * 10 - Math.round(x * 10)) < 1e-9; }
+  function suite(a, b) { var L = []; for (; a <= b; a++) L.push(a); return L; }
+  function valeursX(c, am, ab) { /* des résultats au dixième, et une figure qui a une bonne tête */
+    return suite(2, 24).filter(function (x) { var bc = c ? ab * x / am : x, mn = c ? x : am * x / ab; return propre(bc) && propre(mn) && bc >= .7 * ab && bc <= 2 * ab; });
+  }
+  function valeursAB(c, am) { return suite(am + 1, 15).filter(function (ab) { return ab >= 5 && am / ab >= .25 && am / ab <= .8 && valeursX(c, am, ab).length; }); }
+  function valeursAM(c) { return suite(2, 9).filter(function (am) { return valeursAB(c, am).length; }); }
+  function majC(e) {
+    var am = +$("c-am").value, ab = +$("c-ab").value, x = +$("c-x").value;
+    if (!e || e === 1) { am = 4; ab = 10; x = cas ? 6 : 15; }
+    remplir($("c-am"), valeursAM(cas), am); am = +$("c-am").value;
+    remplir($("c-ab"), valeursAB(cas, am), ab); ab = +$("c-ab").value;
+    remplir($("c-x"), valeursX(cas, am, ab), x); x = +$("c-x").value;
+    var mn = cas ? x : am * x / ab, bc = cas ? ab * x / am : x;
+    $("c-nom").textContent = cas ? "MN" : "BC"; presse($("c-0"), !cas); presse($("c-1"), !!cas);
+    $("c-svg").innerHTML = figCalcul(am, ab, cas ? mn : null, bc, cas);
+    tC.forEach(clearTimeout); $("c-l").innerHTML = rediger(redac3(am, ab, x, cas));
+    $("c-ctl").innerHTML = "Contrôle : " + fmt(am) + " ÷ " + fmt(ab) + " = " + fmt(mn) + " ÷ " + fmt(bc) + ". " + (Math.abs(am / ab * 100 - Math.round(am / ab * 100)) < 1e-9 ? "On trouve <b>" + fmt(am / ab) + "</b> les deux fois." : "On trouve environ <b>" + fmt(am / ab) + "</b> les deux fois.");
+  }
+  function joueC() {
+    var L = Array.prototype.slice.call($("c-l").children); tC.forEach(clearTimeout);
+    if (CALME) return;
+    L.forEach(function (l) { l.classList.add("cache"); });
+    tC = L.map(function (l, i) { return setTimeout(function () { l.classList.remove("cache"); }, 300 + i * 1500); });
+  }
+  ["c-am", "c-ab", "c-x"].forEach(function (i) { $(i).addEventListener("change", majC); });
+  $("c-0").addEventListener("click", function () { cas = 0; majC(1); }); $("c-1").addEventListener("click", function () { cas = 1; majC(1); });
+  $("c-go").addEventListener("click", joueC); majC();
+
+  /* ================= 4. Le petit bout ================= */
+  var DON = [[4, 2, 9], [3, 6, 12], [6, 4, 15], [5, 3, 16], [2, 6, 10]], /* AM, MB, BC */
+      DEM = [[4, 3, 9], [6, 4, 10], [5, 4, 12], [3, 6, 14], [4, 5, 15]], /* AM, MN, BC */
+      cB = 0, iB = [0, 0], tB = null;
+  function majB() {
+    var d = (cB ? DEM : DON)[iB[cB]], am = d[0], bc = d[2], mn, ab, mb;
+    if (cB) { mn = d[1]; ab = am * bc / mn; mb = ab - am; } else { mb = d[1]; ab = am + mb; mn = am * bc / ab; }
+    var t = 1.08, T = cadrer([[ab * Math.cos(t), ab * Math.sin(t)], [0, 0], [bc, 0]], 460, 290, [36, 44, 60, 74]), P = pts(T[0], T[1], T[2], am / ab), n = { s: 24 }, q = { s: 24, c: ORANGE };
+    var fig = base(P) + seg(P.S, P.M, BLEU, 8) + seg(P.M, P.B, ORANGE, 8) + noms(P, "AMNBC", 26) + milieu(P.S, P.M, P.C, 24, fmt(am), { s: 24, c: BLEU }) + milieu(P.M, P.B, P.C, 24, cB ? "?" : fmt(mb), q) + milieu(P.M, P.N, P.S, 18, cB ? fmt(mn) : "?", cB ? n : q) + milieu(P.B, P.C, P.S, 28, fmt(bc), n);
+    /* les deux morceaux, recollés ou détachés */
+    var W = 330, w1 = W * am / ab, w2 = W - w1, x0 = 65, y = 352, svg = $("b-svg");
+    function barre(x, w, c, s) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="4" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' + txt(x + w / 2, y + 42, s, { s: 22, c: c }); }
+    svg.innerHTML = fig + '<g class="it g1">' + barre(x0, w1, BLEU, "AM = " + fmt(am)) + '</g><g class="it g2">' + barre(x0 + w1, w2, ORANGE, "MB = " + (cB ? fmt(ab) + " − " + fmt(am) + " = " : "") + fmt(mb)) + '</g><g class="it g3">' +
+      cote([x0, y], [x0 + W, y], [x0, y + 50], 18, "AB = " + (cB ? "" : fmt(am) + " + " + fmt(mb) + " = ") + fmt(ab), { s: 22, c: INK }) + "</g>";
+    var g = "abc".split("").map(function (_, i) { return svg.querySelector(".g" + (i + 1)); });
+    function pose(ec, a, b) { g[0].style.transform = "translateX(" + -ec + "px)"; g[1].style.transform = "translateX(" + ec + "px)"; g[2].style.opacity = a; g[1].style.opacity = b; }
+    svg._j = function () { /* donné : on recolle ; demandé : AB d'abord, puis on détache MB */
+      clearTimeout(tB); if (CALME) return pose(cB ? 22 : 0, 1, 1);
+      svg.classList.add("sans"); if (cB) pose(0, 1, .15); else pose(28, 0, 1); void svg.getBoundingClientRect(); svg.classList.remove("sans");
+      tB = setTimeout(function () { if (cB) pose(22, 1, 1); else pose(0, 1, 1); }, 1100);
+    };
+    clearTimeout(tB); pose(cB ? 22 : 0, 1, 1); 
+    var E = '<span class="eqs"><span class="cb">', M = '</span><span>=</span><span class="cv">', F = "</span></span>";
+    $("b-l").innerHTML = rediger(cB ? [
+      ["D'après le théorème de Thalès :<br>" + eg3(ABC3), "Les lettres d'abord. MB n'y est pas !"],
+      [E + fr(hl(fmt(am)), "AB") + M + fr(fmt(mn), hl(fmt(bc))) + F, "Je calcule AB."],
+      ['<span class="eqs"><span>AB =</span>' + fr(fmt(am) + " × " + fmt(bc), fmt(mn)) + "<span>= " + fmt(ab) + " cm</span></span>", "Ce n'est pas fini : on cherche MB."],
+      ['MB = ' + fmt(ab) + " − " + fmt(am) + ' = <span class="r">' + fmt(mb) + " cm</span>", "J'enlève AM.", 1]
+    ] : [
+      ["D'après le théorème de Thalès :<br>" + eg3(ABC3), "Les lettres d'abord. MB n'y est pas !"],
+      ["AB = " + fmt(am) + " + " + fmt(mb) + " = " + fmt(ab) + " cm", "Il me faut AB : je recolle."],
+      [E + fr(hl(fmt(am)), fmt(ab)) + M + fr("MN", hl(fmt(bc))) + F, "Je remplace."],
+      ['<span class="eqs"><span>MN =</span>' + fr(fmt(am) + " × " + fmt(bc), fmt(ab)) + '<span>= <span class="r">' + fmt(mn) + " cm</span></span></span>", "Je vérifie : " + fmt(mn) + " &lt; " + fmt(bc) + ".", 1]
+    ]);
+    $("b-pg").innerHTML = "<b>Piège.</b> " + (cB ? "Trouver AB = " + fmt(ab) + " cm et s'arrêter là. Relis la question : on demande <b>MB</b>." : "Écrire " + fr(fmt(am), fmt(mb)) + " au lieu de " + fr(fmt(am), fmt(ab)) + ". Dans l'égalité, il faut <b>AB</b>, pas MB.");
+    presse($("b-0"), !cB); presse($("b-1"), !!cB);
+  }
+  function joueB() { $("b-svg")._j(); }
+  $("b-0").addEventListener("click", function () { cB = 0; majB(); joueB(); }); $("b-1").addEventListener("click", function () { cB = 1; majB(); joueB(); });
+  $("b-alea").addEventListener("click", function () { iB[cB] = (iB[cB] + 1) % (cB ? DEM : DON).length; majB(); joueB(); });
+  $("b-go").addEventListener("click", joueB); majB(); vu("b-svg", joueB);
+
+  /* ================= 5. Pythagore ou Thalès ? ================= */
+  function droit(p, a, b, t) { function u(q) { var x = q[0] - p[0], y = q[1] - p[1], l = Math.sqrt(x * x + y * y); return [x / l * t, y / l * t]; } var m = u(a), n = u(b); return '<path d="M' + (p[0] + m[0]) + " " + (p[1] + m[1]) + "l" + n[0] + " " + n[1] + "L" + (p[0] + n[0]) + " " + (p[1] + n[1]) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>'; }
+  $("o-py").innerHTML = poly([[45, 128], [185, 128], [45, 22]], "#fff", INK, 4) + droit([45, 128], [185, 128], [45, 22], 16);
+  (function () { var P = pts([100, 16], [30, 130], [205, 130], .5); $("o-th").innerHTML = base(P, { plein: JAUNE }); })();
+
+  var g = { s: 21 }, q = { s: 24, c: ORANGE };
+  function emb(S, B, C, k, m) { var T = cadrer([S, B, C], 330, 250, m || [32, 46, 44, 46]), P = pts(T[0], T[1], T[2], k); P.h = base(P) + noms(P, "AMNBC", 22); return P; }
+  var QZ = [
+    { r: 0, t: "Une échelle de 5 m est posée contre un mur vertical. Son pied est à 3 m du mur, sur un sol horizontal. À quelle hauteur touche-t-elle le mur ?",
+      f: function () { return '<path d="M70 205H270M240 205V15" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' + seg([120, 205], [240, 45], "#c9803a", 9) + droit([240, 205], [120, 205], [240, 45], 15) + txt(158, 112, "5 m", g) + txt(180, 220, "3 m", g) + txt(268, 125, "?", q); },
+      e: "Un seul triangle, rectangle, et deux côtés connus. 5² − 3² = 16 : elle touche le mur à 4 m." },
+    { r: 1, t: "Un panneau de 2 m et un lampadaire sont verticaux. Leurs ombres finissent au même point A. Quelle est la hauteur du lampadaire ?",
+      f: function () { var P = pts([25, 195], [285, 195], [285, 40], .25); return poly([P.S, P.B, P.C], "#fff8d6", "#c79a00", 2) + seg([10, 195], [320, 195], INK, 4) + seg(P.M, P.N, VERT, 8) + seg(P.B, P.C, VERT, 8) + '<circle cx="285" cy="36" r="11" fill="' + JAUNE + '" stroke="' + INK + '" stroke-width="3"/>' + txt(25, 172, "A", g) + txt(118, 172, "2 m", g) + cote([25, 195], [90, 195], [90, 0], 14, "3 m", { s: 17, c: INK }) + cote([25, 195], [285, 195], [100, 0], 40, "12 m", { s: 20, c: INK }) + txt(310, 118, "?", q); },
+      e: "Deux verticales : elles sont parallèles, et les triangles sont emboîtés. De 3 à 12, on multiplie par 4 : le lampadaire mesure 2 × 4 = 8 m." },
+    { r: 1, t: "(MN) et (BC) sont parallèles. AM = 3 cm, AB = 9 cm et BC = 12 cm. Combien mesure MN ?",
+      f: function () { var P = emb([4, 7.5], [0, 0], [12, 0], 1 / 3, [32, 40, 44, 100]); return P.h + milieu(P.S, P.M, P.C, 16, "3", g) + cote(P.S, P.B, P.C, 52, "9", { s: 21, c: INK }) + milieu(P.M, P.N, P.S, 17, "?", q) + milieu(P.B, P.C, P.S, 24, "12", g); },
+      e: "Deux triangles emboîtés, deux parallèles. MN = 3 × 12 ÷ 9 = 4 cm." },
+    { r: 0, t: "Un écran rectangulaire mesure 80 cm sur 60 cm. Quelle est la longueur de sa diagonale ?",
+      f: function () { return '<rect x="55" y="25" width="220" height="165" rx="4" fill="#e6eeff" stroke="' + INK + '" stroke-width="6"/>' + seg([57, 188], [273, 27], ORANGE, 5) + droit([275, 190], [55, 190], [275, 25], 18) + txt(165, 211, "80", g) + txt(301, 110, "60", g) + txt(140, 96, "?", q); },
+      e: "La diagonale coupe l'écran en triangles rectangles. 80² + 60² = 10 000 : elle mesure 100 cm." },
+    { r: 2, t: "ABC est rectangle en C. (MN) et (BC) sont parallèles. AC = 8 cm, BC = 6 cm et AM = 5 cm. Combien mesure MN ?",
+      f: function () { var P = emb([0, 0], [8, 6], [8, 0], .5, [32, 46, 66, 40]); return P.h + droit(P.C, P.S, P.B, 14) + milieu(P.S, P.M, P.C, 18, "5", g) + cote(P.S, P.C, P.B, 48, "8", { s: 21, c: INK }) + milieu(P.B, P.C, P.S, 20, "6", g) + txt(P.M[0] - 18, (P.M[1] + P.N[1]) / 2, "?", q); },
+      e: "Il manque AB. Pythagore donne AB = 10 cm. Puis Thalès : MN = 5 × 6 ÷ 10 = 3 cm." },
+    { r: 1, t: "ABC est rectangle en A. (MN) et (BC) sont parallèles. AM = 6 cm, AB = 9 cm et BC = 15 cm. Combien mesure MN ?",
+      f: function () { var P = emb([0, 0], [0, 9], [12, 0], 2 / 3, [36, 40, 40, 90]); return P.h + milieu(P.S, P.M, P.C, 16, "6", g) + cote(P.S, P.B, P.C, 52, "9", { s: 21, c: INK }) + droit(P.S, P.B, P.C, 14) + milieu(P.B, P.C, P.S, 18, "15", g) + txt((P.M[0] + P.N[0]) / 2 - 14, (P.M[1] + P.N[1]) / 2 + 14, "?", q); },
+      e: "L'angle droit est un piège : Thalès suffit. MN = 6 × 15 ÷ 9 = 10 cm." },
+    { r: 2, t: "(MN) et (BC) sont perpendiculaires à (AC). AN = 4 m, MN = 3 m et BC = 9 m. Combien mesure AB ?",
+      f: function () { var P = emb([0, 0], [12, 9], [12, 0], 1 / 3, [36, 46, 48, 60]); return P.h + droit(P.C, P.S, P.B, 12) + droit(P.N, P.S, P.M, 9) + milieu(P.S, P.N, P.B, 17, "4", g) + txt(P.M[0] + 13, (P.M[1] + P.N[1]) / 2 + 2, "3", g) + milieu(P.B, P.C, P.S, 20, "9", g) + cote(P.S, P.B, P.C, 44, "?", { s: 24, c: ORANGE }); },
+      e: "Pythagore dans AMN donne AM = 5 m. Puis Thalès : AB = 5 × 9 ÷ 3 = 15 m." }
+  ], iQ = 0;
+  var bQ = ["Pythagore", "Thalès", "Les deux"].map(function (n, i) { var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = n; b.addEventListener("click", function () { repond(i); }); $("q-b").appendChild(b); return b; });
+  function majQ() { var z = QZ[iQ]; $("q-n").textContent = "Question " + (iQ + 1) + " sur " + QZ.length; $("q-t").textContent = z.t; $("q-svg").innerHTML = z.f(); $("q-r").innerHTML = ""; bQ.forEach(function (b) { b.className = "btn"; b.disabled = false; }); }
+  function repond(i) {
+    var z = QZ[iQ], ok = i === z.r; bQ[i].className = "btn " + (ok ? "bon" : "mauvais");
+    if (ok) { bQ.forEach(function (b) { b.disabled = true; }); $("q-r").innerHTML = '<span class="ok">Oui !</span> ' + z.e; }
+    else { bQ[i].disabled = true; $("q-r").innerHTML = '<span class="ko">Pas tout à fait.</span> ' + (z.r === 2 ? "Essaie de faire le calcul : il manque une longueur." : z.r === 0 ? "Vois-tu deux droites parallèles, avec un petit et un grand triangle ?" : i === 2 ? "Un seul théorème suffit." : "Cherche deux droites parallèles."); }
+  }
+  $("q-s").addEventListener("click", function () { iQ = (iQ + 1) % QZ.length; majQ(); });
+  majQ();
+})();
+
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>

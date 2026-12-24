@@ -1840,7 +1840,7 @@ window.SITE = {
               ],
               ressources: ["4e-ch8-s1-classe", "4e-ch8-s1"],
               retenir: [
-                "**Théorème de Thalès :** M est sur [AB], N est sur [AC]. Si **(MN) et (BC) sont parallèles**, alors AM/AB = AN/AC = MN/BC.",
+                "**Théorème de Thalès :** Les points A, M, B et A, N, C sont alignés dans le même ordre. Si **(MN) et (BC) sont parallèles**, alors AM/AB = AN/AC = MN/BC.",
                 "En haut : les côtés du petit triangle AMN. En bas : les côtés du grand triangle ABC.",
                 "On passe du petit au grand en **multipliant** les trois côtés par le même nombre. On n'ajoute pas !",
                 "Si (MN) et (BC) ne sont **pas** parallèles, l'égalité est fausse."
@@ -1864,7 +1864,7 @@ window.SITE = {
                 "**Geste 3 :** j'écris les trois quotients, **petit côté sur grand côté**.",
                 "**Piège :** le morceau entre les deux parallèles n'entre pas. Ce n'est un côté d'aucun des deux triangles."
               ],
-              exemple: "E est sur [RS], F est sur [RT], (EF) et (ST) sont parallèles : RE/RS = RF/RT = EF/ST.",
+              exemple: "Les points R, E, S et R, F, T sont alignés dans le même ordre, (EF) et (ST) sont parallèles : RE/RS = RF/RT = EF/ST.",
               savoir: "écrire seul l'égalité des quotients, quelles que soient les lettres et la position de la figure."
             },
             {
@@ -1931,7 +1931,8 @@ window.SITE = {
             { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" },
             { id: "4e-ch8-s3", type: "exos", titre: "Séance 3 — Calculer une longueur", resume: "La rédaction complète, ligne par ligne, puis le tremplin de Gaston, le bouledogue en skate. Ensuite des exercices avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
             { id: "4e-ch8-s4", type: "exos", titre: "Séance 4 — Le piège du petit bout", resume: "Une longueur de l'énoncé n'entre pas dans l'égalité : apprends à la repérer. Puis la soirée ciné du collège avec Pop, le télésiège et la rivière. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
-            { id: "4e-ch8-s5", type: "exos", titre: "Séance 5 — Les ceintures de Thalès", resume: "Répare le toit du dojo avec Miso, le chat judoka. Puis vingt exercices en autonomie, de la ceinture blanche à la ceinture noire, où Thalès et Pythagore se mélangent.", ajout: "2026-12-24" }
+            { id: "4e-ch8-s5", type: "exos", titre: "Séance 5 — Les ceintures de Thalès", resume: "Répare le toit du dojo avec Miso, le chat judoka. Puis vingt exercices en autonomie, de la ceinture blanche à la ceinture noire, où Thalès et Pythagore se mélangent.", ajout: "2026-12-24" },
+            { id: "4e-ch8-lecon", type: "lecon", titre: "Leçon — Le théorème de Thalès", resume: "L'énoncé encadré, l'égalité des trois quotients en trois gestes, la rédaction complète ligne par ligne, le piège du petit bout, et Pythagore ou Thalès ? Des figures à bouger et des valeurs à changer pour s'entraîner.", ajout: "2026-12-24" }
           ]
         }
       ]

@@ -148,7 +148,7 @@
       long: ["On le vérifie avec une équerre."] },
     { id: "triangle-rectangle", nom: "triangle rectangle", chap: "4e · Théorème de Pythagore", court: "Triangle qui a un angle droit.",
       long: ["Ex : ABC est rectangle en A signifie que l'angle en A est droit."] },
-    { id: "theoreme-thales", nom: "théorème de Thalès", chap: "4e · Thalès", court: "M est sur [AB], N est sur [AC]. Si (MN) et (BC) sont parallèles, alors AM/AB = AN/AC = MN/BC.",
+    { id: "theoreme-thales", nom: "théorème de Thalès", chap: "4e · Thalès", court: "Les points A, M, B et A, N, C sont alignés dans le même ordre. Si (MN) et (BC) sont parallèles, alors AM/AB = AN/AC = MN/BC.",
       long: ["En haut, les côtés du petit triangle AMN. En bas, les côtés du grand triangle ABC.", "Ex : si AM = 4, AB = 12 et AN = 6, on multiplie par 3 : AC = 18."] },
     { id: "hypotenuse", nom: "hypoténuse", chap: "4e · Théorème de Pythagore", court: "Dans un triangle rectangle, le côté opposé à l'angle droit. C'est toujours le plus long côté.",
       long: ["Si ABC est rectangle en A, l'hypoténuse est [BC]."] },
