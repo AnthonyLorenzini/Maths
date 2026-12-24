@@ -312,3 +312,36 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 #z-qr p{margin:0;text-align:center}
 .sauv .code{font-size:1.05rem;letter-spacing:.06em;max-height:8.5em;overflow:auto}
 .g-bonus{margin:0;align-self:center;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--fill);font:700 1.15rem var(--f-num)}
+
+/* ---------- défi de la semaine : l'avatar monte un escalier, une marche par ceinture ---------- */
+.defi{--h:26px;position:relative;background:radial-gradient(circle 1.5px at 62% 14%,#fff 98%,transparent),radial-gradient(circle 2px at 48% 34%,#ffe45e 98%,transparent),radial-gradient(circle 1.5px at 74% 27%,#fff 98%,transparent),radial-gradient(circle 1px at 55% 22%,#fff 98%,transparent),radial-gradient(circle 1.5px at 8% 48%,#fff 98%,transparent),radial-gradient(circle 1px at 29% 45%,#fff 98%,transparent),radial-gradient(circle 1px at 90% 8%,#fff 98%,transparent),linear-gradient(#2b1a78,#6E4FE0 75%,#a07cf0);color:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;scroll-margin-top:12px}
+.d-tete{position:absolute;left:14px;top:12px;width:min(52%,300px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.d-tete h2{margin:0;color:#ffe45e}
+.d-reste{flex:none;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700;font-size:.92rem}
+.d-scene{position:relative;width:100%;max-width:560px;align-self:center;padding-left:16.6667%;padding-top:112px}
+.d-marches{display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.d-m{position:relative;padding:0;border:2px solid var(--ink);border-radius:8px 8px 0 0;margin-left:-2px;background:linear-gradient(var(--bc) 0 12px,var(--ink) 12px 14px,#efeaff 14px);color:var(--ink);font:800 1.3rem var(--f-num);cursor:pointer}
+.d-m span{position:absolute;left:0;right:0;bottom:4px;line-height:1.35}
+.d-m:nth-child(1){height:calc(22px + var(--h))}.d-m:nth-child(2){height:calc(22px + 2*var(--h))}.d-m:nth-child(3){height:calc(22px + 3*var(--h))}.d-m:nth-child(4){height:calc(22px + 4*var(--h))}.d-m:nth-child(5){height:calc(22px + 5*var(--h))}
+.d-m.faite{background:linear-gradient(var(--bc) 0 12px,var(--ink) 12px 14px,#bff0cf 14px);color:var(--ok)}
+.d-m.ici{background:linear-gradient(var(--bc) 0 12px,var(--ink) 12px 14px,var(--fill) 14px);color:var(--ink)}
+.d-m:hover span{transform:translateY(-3px)}
+.d-ava{--p:-1;position:absolute;z-index:1;left:0;bottom:0;width:16.6667%;pointer-events:none;transform:translate(calc((var(--p) + 1)*100%),calc(-1*min(1,var(--p) + 1)*22px - (var(--p) + 1)*var(--h)));transition:transform .55s cubic-bezier(.4,0,.3,1)}
+.d-ava .ava{display:block;height:106px;width:66px;margin-left:calc(50% - 33px)!important;margin:0 auto;border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.d-ava.saute .ava{animation:d-saut .55s ease-out}
+@keyframes d-saut{40%{transform:translateY(-26px)}}
+.d-pied{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.d-pied p{margin:0;line-height:1.35}
+.d-pied button{flex:none;min-height:48px;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;font-weight:700}
+.d-go{background:var(--fill);color:var(--ink);box-shadow:0 3px 0 var(--ink)}.d-go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.d-sortir{background:#fff;color:var(--ink)}
+.badge.d-ch{background:#e4dcff;color:#4527a8}
+/* la récompense attend sur la dernière marche */
+.d-prix{position:absolute;right:0;width:16.6667%;bottom:calc(30px + 5*var(--h));text-align:center;font:800 1.15rem var(--f-num);color:#ffe45e;animation:d-prix 1.8s ease-in-out infinite alternate}
+.d-prix::before{content:"★";display:block;font-size:2rem;line-height:.9}
+@keyframes d-prix{to{transform:translateY(-6px)}}
+.msg:has(.d-suiv){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.msg .d-suiv{margin-left:auto;min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--fill);color:var(--ink);font-weight:700}
+.d-danse{position:relative;width:170px}.d-danse>.ava{display:block;width:170px;height:340px}
+@media (prefers-reduced-motion:reduce){.d-ava{transition:none}.d-ava.saute .ava,.d-prix{animation:none}}
+@media (max-height:640px){.d-danse{width:130px}.d-danse>.ava{width:130px;height:260px}}

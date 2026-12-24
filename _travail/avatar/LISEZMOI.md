@@ -2,6 +2,20 @@
 
 **L'avatar est EN LIGNE depuis le 24/12/2026 (v37), avec l'accord d'Antho. Partir désormais des fichiers du site (assets/avatar.js, avatar.css, exercices.js, ascension.js…), plus des zips.** Pas en ligne : la galerie (fichiers dans la v36).
 
+## État (24/12/2026, v38) : défi de la semaine EN LIGNE, validé par Antho
+Pas de zip : la v38 est dans les fichiers du site eux-mêmes. Aucun n° d'objet utilisé (prochain : 271, max 304), tables et prix inchangés.
+- **Défi de la semaine** (page Exercices 4e). 5 exercices, un par ceinture, pris dans les anciens chapitres : tous ceux qui sont ouverts, sauf le dernier (il faut 3 anciens chapitres au moins). Les mêmes pour toute la classe, nombres différents d'un élève à l'autre, nouveaux chaque lundi ; semaine 0 = lundi 21/12/2026, comme la vitrine. L'avatar monte un escalier, une marche par exercice, dans l'ordre que l'élève veut ; à la fin, il danse.
+  - Code : exercices.js (tirage, preparerDefi, rendreDefi, gagnerMarche, feterDefi), ascension.js (maths-defi, semaineDefi, pointsDefi), avatar.js (gagnes() ajoute pointsDefi), exercices.css (fin du fichier).
+  - Tirage sans hasard : tout se décale d'un chapitre par semaine. Seulement des exercices avec gen et sans cahier (6 au moins par ceinture et par chapitre). Vérifié : 28 semaines, 140 exercices, aucun répété (6 ou 7 chapitres ouverts). La liste est figée sur l'appareil pour la semaine : ouvrir un chapitre en cours de semaine ne la change que chez ceux qui n'ont pas encore ouvert la page.
+  - Points : 10 par marche, + 25 si les cinq sont réussies, donc 75 par semaine. Un exercice jamais réussi rapporte en plus ses points habituels et compte pour sa ceinture. Correction ouverte : ne compte pas, 🎲 pour recommencer.
+  - Code de sauvegarde : un bloc de plus À LA FIN de la version 2, écrit seulement s'il y a un défi (codes sans défi identiques à l'octet près ; la page d'avant relit les nouveaux codes en ignorant les défis). 5 bits par semaine, 127 semaines au plus. Prévu pour un seul niveau par élève.
+  - Limite : la semaine vient de la date de l'appareil.
+- **Barème : inchangé.** Progression 4e 2024/2025 d'Antho (Drive, « Progression 4eme ») : 18 chapitres. Cette année plusieurs sont regroupés (ch. 7 = distributivité + factorisation, ch. 8 = Thalès + réciproque) : 16 ou 17 au plus, estimation. 3 ceintures à 5 exercices × 17 chapitres = 5 100, + 28 défis = 2 100, soit 7 200 points : juste le « full légendaire » (7 170). Baisser VAL retirerait des points à des élèves.
+- ⚠ Le code de sauvegarde ne garde que les chapitres 1 à 16 d'un niveau (4 bits). À régler avant d'ouvrir un ch. 17.
+- **Galerie** : PAS en ligne, aucun fichier dans le site (ils sont dans la v36). Demandes d'Antho du 24/12/2026, en cours, aperçu à valider : plus aucun numéro sur les avatars ; code de salle = 6 chiffres. Ensuite : compte Cloudflare d'Antho, outils-apercu.zip → galerie/INSTALLER.md.
+- Outils v38/ : `node tp38.js <site>` (parcours complet, créer t/), `node code38.js <site en ligne> <site nouveau>`, `node tirage38.js <site>`, `python3 apercu38.py <site> sortie.html`, `node csp38.js <aperçus>`.
+- Reste : exercices du ch. 8 Thalès (séances S4 à S7 pas encore faites), essai de la danse et de la carte photo sur un vrai iPhone.
+
 ⚠ Des élèves ont maintenant des avatars : ne jamais changer un n° d'objet, ni l'ordre des tables écrites dans le code de sauvegarde ; un changement de prix ou de barème modifie aussitôt leur solde.
 
 Dossier ignoré par GitHub Pages (nom commençant par « _ ») : rien ici n'est en ligne sur le site.
@@ -119,7 +133,7 @@ La page pages/4e-exercices/ et les fichiers d'exercices du site ont évolué dep
 
 ## État (24/12/2026, v37 en ligne)
 Publié avec l'accord d'Antho : avatar, vestiaire, page Exercices en trois temps, barème, code de sauvegarde complet, QR code. Prochain n° : 271 (max 304).
-À faire : nombre de chapitres de 4e de l'année à confirmer (12 supposés pour le barème) ; danse et enregistrement de la photo à essayer sur un vrai iPhone ; exercices du ch. 8 Thalès ; défi de la semaine sur les anciens chapitres (idée, à décider) ; galerie à la rentrée.
+À faire (liste à jour en haut du fichier, v38) : danse et enregistrement de la photo à essayer sur un vrai iPhone ; exercices du ch. 8 Thalès ; défi de la semaine sur les anciens chapitres (idée, à décider) ; galerie à la rentrée.
 
 ## État (24/12/2026, v36)
 Partir de la **v36** : **8 danses validées** (100 pts gagnés au plus) ; carte photo : demander confirmation à Antho. Toutes les étapes prévues du vestiaire sont construites. Ensuite : retouches éventuelles, essai sur iPhone, puis mise en ligne avec Antho (voir plus haut « À la mise en ligne finale ») et galerie. Prochain n° : 271 (max 304). Rien n'est publié.

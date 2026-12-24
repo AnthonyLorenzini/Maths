@@ -343,7 +343,10 @@
   function chapitre(id, def) { CH[id] = def; }
 
   /* ---------------- la page ---------------- */
-  var CFG, VISIBLES = [], BIENTOT = [], LISTE = [], ROOT, F_ETAT = { ch: "", b: -1, n: 4, hasard: null };
+  /* DÉFI DE LA SEMAINE : 5 exercices des anciens chapitres (tous ceux qui sont ouverts, sauf le dernier), un par ceinture,
+     les mêmes pour toute la classe (les nombres changent d'un élève à l'autre), nouveaux chaque lundi. Mémoire et points : ascension.js.
+     Seulement des exercices à valeurs au hasard et vérifiés ici : un exercice déjà réussi redevient un vrai exercice. */
+  var CFG, VISIBLES = [], BIENTOT = [], LISTE = [], ROOT, F_ETAT = { ch: "", b: -1, n: 4, hasard: null, defi: -1 };
   var CARTES = {};   // cartes affichées : clé → état de la carte
   var DERNIER = {};  // dernier nombre de réussis affiché par chapitre:ceinture (pour animer la case qui se remplit)
 
@@ -363,10 +366,10 @@
     (cfg.chapitres || []).forEach(function (c) {
       var cat = niv ? niv.chapitres.filter(function (x) { return x.id === c.id; })[0] : null;
       if (ouverts && ouverts.indexOf(c.id) === -1) return;           // chapitre réservé (mot de passe) : absent de la page
-      var info = { id: c.id, num: cat ? cat.num : c.num, titre: cat ? cat.titre.replace(/ \(réservé\)$/, "") : c.titre, court: c.court, pret: !!c.pret };
+      var info = { id: c.id, num: cat ? cat.num : c.num, titre: cat ? cat.titre.replace(/ \(réservé\)$/, "") : c.titre, court: c.court, pret: !!c.pret, prive: !!(cat && cat.prive) };
       if (info.pret) { VISIBLES.push(info); aCharger.push(c.id); } else BIENTOT.push(info);
     });
-    try { var f = JSON.parse(sessionStorage.getItem("exos-filtres-" + cfg.niveau) || "null"); if (f) { F_ETAT.ch = f.ch || ""; F_ETAT.b = typeof f.b === "number" ? f.b : -1; } } catch (e) {}
+    try { var f = JSON.parse(sessionStorage.getItem("exos-filtres-" + cfg.niveau) || "null"); if (f) { F_ETAT.ch = f.ch || ""; F_ETAT.b = typeof f.b === "number" ? f.b : -1; F_ETAT.defi = f.d >= 0 && f.d < 5 ? f.d : -1; } } catch (e) {}
     var i = 0;
     (function suivant() {
       if (i >= aCharger.length) { pret(); return; }
@@ -388,22 +391,126 @@
     if (F_ETAT.b >= CEIN.length) F_ETAT.b = -1;
     ROOT.innerHTML =
       (window.AVA ? '<section class="profil" id="profil" aria-label="Mon avatar"></section>' : "") +
+      '<section class="defi" id="defi" aria-label="Défi de la semaine"></section>' +
       '<section class="panneau" id="choix" aria-label="Choisir les exercices"></section>' +
       '<div class="liste" id="liste" aria-live="polite"></div>' +
       '<details class="sauv" id="sauv"></details>';
     if (window.AVA) window.AVA.rendreBarre(document.getElementById("profil"));
-    rendreTableau(); rendreListe(); rendreSauvegarde(); codeScanne();
+    preparerDefi(); rendreTableau(); rendreListe(); rendreSauvegarde(); codeScanne();
   }
-  function sauverFiltres() { try { sessionStorage.setItem("exos-filtres-" + CFG.niveau, JSON.stringify({ ch: F_ETAT.ch, b: F_ETAT.b })); } catch (e) {} }
+  function sauverFiltres() { try { sessionStorage.setItem("exos-filtres-" + CFG.niveau, JSON.stringify({ ch: F_ETAT.ch, b: F_ETAT.b, d: F_ETAT.defi })); } catch (e) {} }
   function choisir(ch, b) {
     if (ch !== F_ETAT.ch) { F_ETAT.ch = ch; F_ETAT.b = -1; }
     if (b != null) F_ETAT.b = b;
-    F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreTableau(); rendreListe();
+    F_ETAT.n = 4; F_ETAT.hasard = null; F_ETAT.defi = -1; sauverFiltres(); rendreTableau(); rendreListe();
+  }
+
+  /* --- le défi de la semaine --- */
+  var DEFI = null;                                     // { s: semaine, ex: [5 clés « chapitre:exercice »] } ou null
+  function exoDe(cle) {
+    var q = String(cle).split(":"), c = Ch(q[0]), x = null;
+    if (c) CH[c.id].exos.forEach(function (e, i) { if (e.id === q[1]) x = { ch: c.id, e: e, i: i, num: c.num }; });
+    return x;
+  }
+  function tirage(s) {
+    /* un chapitre sous code ne compte pas, même quand le professeur l'a ouvert pour lui */
+    var L = VISIBLES.filter(function (c) { return !c.prive; }).slice(0, -1), n = L.length;
+    if (n < 3) return null;
+    var ex = CEIN.map(function (b, k) {
+      /* chaque semaine, tout se décale d'un chapitre ; un même chapitre ne retrouve la même ceinture que n semaines plus tard, avec l'exercice suivant */
+      var c = L[(s + k) % n], t = CH[c.id].exos.filter(function (e) { return e.c === k && e.gen && !e.cahier; });
+      return t.length ? c.id + ":" + t[(Math.floor(s / Math.min(n, 5)) + 2 * c.num + 3 * k) % t.length].id : "";
+    });
+    return ex.every(Boolean) ? ex : null;
+  }
+  function preparerDefi() {
+    DEFI = null;
+    if (!A || !A.lireDefi) return;
+    var o = A.lireDefi(), s = A.semaineDefi();
+    /* la liste de la semaine est figée sur l'appareil : elle ne change pas si un chapitre ouvre en cours de semaine */
+    if (o.s !== s || o.ex.length !== 5 || !o.ex.every(exoDe)) {
+      var ex = tirage(s);
+      if (!ex) { F_ETAT.defi = -1; return; }
+      o.s = s; o.ex = ex; A.ecrireDefi(o);
+    }
+    DEFI = { s: s, ex: o.ex };
+  }
+  function masqueDefi() { return DEFI ? A.lireDefi().m[DEFI.s] | 0 : 0; }
+  function marcheFaite(k) { return !!(masqueDefi() & (1 << k)); }
+  function marcheLibre(k) { for (var i = 1; i <= 5; i++) if (!marcheFaite((k + i) % 5)) return (k + i) % 5; return -1; }
+  function allerMarche(k) {
+    F_ETAT.defi = k; F_ETAT.hasard = null; sauverFiltres(); rendreTableau(); rendreListe();
+    document.getElementById("defi").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function resteDefi() {
+    var j = new Date().getDay(); j = j ? 8 - j : 1;    // 7 le lundi, 1 le dimanche
+    return j === 1 ? "Dernier jour !" : "Encore " + j + " jours";
+  }
+  var AVA_DEFI = "";                                    // apparence dessinée dans l'escalier (redessinée seulement si elle change)
+  function rendreDefi() {
+    var z = document.getElementById("defi"); if (!z) return;
+    /* visible à l'arrivée et pendant le défi ; caché dès qu'un chapitre est choisi */
+    z.hidden = !DEFI || (F_ETAT.defi < 0 && !!F_ETAT.ch);
+    if (z.hidden) return;
+    var k0 = F_ETAT.defi, m = masqueDefi(), fini = m === 31, ouvert = k0 >= 0, n = 0, i;
+    for (i = 0; i < 5; i++) if (m & (1 << i)) n++;
+    z.classList.toggle("ouvert", ouvert);
+    if (!z.firstChild) {
+      z.innerHTML = '<div class="d-tete"><h2>Défi de la semaine</h2><span class="d-reste"></span></div><div class="d-scene"><span class="d-prix" aria-hidden="true">+25</span><div class="d-ava" aria-hidden="true"></div><div class="d-marches"></div></div><div class="d-pied"><p></p><button type="button"></button></div>';
+      z.querySelector(".d-marches").innerHTML = CEIN.map(function (b, k) { return '<button type="button" class="d-m" data-k="' + k + '" style="--bc:' + b.c + ";--bf:" + b.f + '"><span></span></button>'; }).join("");
+      Array.prototype.forEach.call(z.querySelectorAll(".d-m"), function (bt) { bt.addEventListener("click", function () { allerMarche(+bt.getAttribute("data-k")); }); });
+      z.querySelector(".d-pied button").addEventListener("click", function () { if (F_ETAT.defi >= 0) choisir(""); else allerMarche(marcheLibre(4) < 0 ? 0 : marcheLibre(4)); });
+    }
+    z.querySelector(".d-reste").textContent = fini ? "Réussi ✓" : resteDefi();
+    Array.prototype.forEach.call(z.querySelectorAll(".d-m"), function (bt, k) {
+      var f = marcheFaite(k), x = exoDe(DEFI.ex[k]);
+      bt.classList.toggle("faite", f); bt.classList.toggle("ici", k === k0);
+      bt.firstChild.textContent = f ? "✓" : k + 1;
+      bt.setAttribute("aria-label", "Marche " + (k + 1) + ", chapitre " + x.num + (f ? ", réussie" : ""));
+      if (k === k0) bt.setAttribute("aria-current", "step"); else bt.removeAttribute("aria-current");
+    });
+    /* l'avatar : au pied de l'escalier au départ, sur la marche choisie pendant le défi, en haut quand tout est réussi */
+    var av = z.querySelector(".d-ava"), pos = ouvert ? k0 : fini ? 4 : n ? marcheLibre(4) - 1 : -1;
+    z.querySelector(".d-prix").hidden = fini || pos === 4;
+    if (window.AVA) {
+      var c = window.AVA.cfgDe(window.AVA.lire()), cle; c.cadre = c.effet = c.socle = ""; if (fini) c.pose = "victoire";
+      cle = JSON.stringify(c);
+      if (cle !== AVA_DEFI) { AVA_DEFI = cle; av.innerHTML = window.AVA.dessiner(c, { cls: "ava", sansFond: true, vb: [-30, 0, 300, 480] }); }
+    }
+    if (av.style.getPropertyValue("--p") !== String(pos)) {
+      var avant = av.style.getPropertyValue("--p"); av.style.setProperty("--p", pos);
+      if (avant !== "") { av.classList.remove("saute"); void av.offsetWidth; av.classList.add("saute"); }
+    }
+    z.querySelector(".d-pied p").innerHTML = fini ? "<b>Bravo !</b> Nouveau défi lundi."
+      : ouvert || n ? "<b>" + n + "/5</b> réussi" + (n > 1 ? "s" : "") : "5 exercices des anciens chapitres.<br><b>10 points</b> chacun, <b>+25</b> si tu réussis les cinq.";
+    var bt = z.querySelector(".d-pied button");
+    bt.textContent = ouvert ? "← Les chapitres" : fini ? "Revoir" : n ? "Continuer" : "Relever le défi";
+    bt.className = ouvert || fini ? "d-sortir" : "d-go";
+  }
+  /* défi terminé : l'avatar danse */
+  function feterDefi(pts) {
+    var v = el('<div class="voile-cein" role="dialog" aria-modal="true" aria-labelledby="df-t"><div class="gagne d-fin">' +
+      '<h2 id="df-t">Défi réussi !</h2><div class="d-danse"></div>' +
+      '<p class="g-bonus">' + pts + " points avec ce défi</p><p>Prochain défi : lundi.</p>" +
+      '<div class="actions"><button type="button" class="b-verif">Trop bien !</button></div></div></div>');
+    document.body.appendChild(v);
+    function fin() { v.remove(); document.removeEventListener("keydown", touche); var x = document.querySelector("#defi .d-pied button"); if (x) x.focus({ preventScroll: true }); }
+    function touche(ev) { if (ev.key === "Escape") fin(); }
+    document.addEventListener("keydown", touche);
+    v.querySelector("button").addEventListener("click", fin);
+    v.addEventListener("click", function (ev) { if (ev.target === v) fin(); });
+    if (window.AVA) {
+      var c = window.AVA.cfgDe(window.AVA.lire()), d = v.querySelector(".d-danse");
+      d.innerHTML = window.AVA.dessiner(c, { cls: "ava geant" });
+      setTimeout(function () { if (d.isConnected) window.AVA.danser(d, c, window.AVA.danseChoisie(), 4); }, 350);
+    }
+    setTimeout(function () { var b = v.querySelector("button"); if (b) b.focus({ preventScroll: true }); }, 50);
   }
 
   /* --- le panneau de choix : chapitre, puis ceintures (qui montrent aussi la progression) --- */
   function rendreTableau() {
     var t = document.getElementById("choix"); if (!t) return;
+    rendreDefi(); t.hidden = F_ETAT.defi >= 0;
     var ch = F_ETAT.ch, h = "", bCh;
     t.classList.remove("p-noire"); t.style.removeProperty("--bc"); t.style.removeProperty("--teinte");
     /* étape 1 : les chapitres, chacun avec sa couleur et son dessin */
@@ -483,6 +590,11 @@
     var L = document.getElementById("liste"), l = filtrer();
     LISTE = l; CARTES = {};
     L.innerHTML = "";
+    if (F_ETAT.defi >= 0 && DEFI) {
+      var xd = exoDe(DEFI.ex[F_ETAT.defi]); xd.defi = F_ETAT.defi;
+      L.appendChild(carte(xd)); lierGlossaire(L);
+      return;
+    }
     if (F_ETAT.hasard) {
       var c = Ch(F_ETAT.ch), x = null;
       if (c) CH[c.id].exos.forEach(function (e, i) { if (c.id + ":" + e.id === F_ETAT.hasard) x = { ch: c.id, e: e, i: i, num: c.num, hasard: true }; });
@@ -533,6 +645,7 @@
 
   function etiquette(st) {
     var e = st.x.e, ch = st.x.ch;
+    if (st.x.defi != null) return '<span class="badge ' + (marcheFaite(st.x.defi) ? 'ok">✓ Réussi' : 'd-ch">Chapitre ' + st.x.num) + "</span>";
     if (estReussi(ch, e.id)) return '<span class="badge ok">✓ Réussi</span>';
     if (e.cahier) return '<span class="badge cahier">✏️ Cahier</span>';
     return "";
@@ -541,7 +654,7 @@
   function remplir(st) {
     var e = st.x.e, ch = st.x.ch, c = Ch(ch), b = CEIN[e.c], d = st.d, node = st.node;
     st.vu = !e.gen && estVu(ch, e.id);
-    var h = '<header class="exo-h">' + (st.x.hasard ? ceinture(e.c, "ceint mini") : "") + '<h3>' + U.nb(e.titre) + "</h3>" + etiquette(st) +
+    var h = '<header class="exo-h">' + (st.x.hasard || st.x.defi != null ? ceinture(e.c, "ceint mini") : "") + '<h3>' + U.nb(e.titre) + "</h3>" + etiquette(st) +
       (e.gen ? '<button type="button" class="b-new" title="Le même exercice avec d\'autres nombres" aria-label="Autres nombres">🎲</button>' : "") + "</header>";
     h += '<div class="exo-corps' + (d.fig ? " a-fig" : "") + '"><div class="exo-texte">' + U.nb(d.enonce || "") + "</div>" + (d.fig ? '<figure class="exo-fig">' + d.fig + "</figure>" : "") + "</div>";
     if (d.champs) {
@@ -572,7 +685,7 @@
     if (d.indice) h += '<div class="indice" hidden><b>Indice</b> ' + U.nb(d.indice) + "</div>";
     h += '<div class="correction" hidden><div class="cor-t">Correction</div>' + U.nb(d.correction || "") + "</div>";
     node.innerHTML = h;
-    node.classList.toggle("reussi", estReussi(ch, e.id));
+    node.classList.toggle("reussi", st.x.defi != null ? marcheFaite(st.x.defi) : estReussi(ch, e.id));
 
     Array.prototype.forEach.call(node.querySelectorAll(".champ.choix"), function (cz) {
       Array.prototype.forEach.call(cz.querySelectorAll(".opt"), function (o) {
@@ -610,7 +723,7 @@
       if (p.hidden && d.champs && !estReussiInst(st) && !st.vu) {
         st.vu = true;
         if (!e.gen) marquer(ch, e.id, "vu");
-        msg(st, e.gen ? "Cette fois, il ne compte pas pour la ceinture. 🎲 pour le refaire avec d'autres nombres."
+        msg(st, e.gen ? "Cette fois, il ne compte pas pour " + (st.x.defi != null ? "le défi" : "la ceinture") + ". 🎲 pour le refaire avec d'autres nombres."
           : "Il ne compte plus pour la ceinture.", "info");
       }
       p.hidden = !p.hidden; bc.textContent = p.hidden ? "Correction" : "Cacher";
@@ -666,6 +779,7 @@
     if (st.vu) { msg(st, "Juste ! Mais la correction était ouverte : " + (e.gen ? "🎲 pour qu'il compte." : "il ne compte pas."), "info"); return; }
     var deja = estReussi(ch, e.id);
     marquer(ch, e.id, "ok");
+    if (st.x.defi != null) { gagnerMarche(st, deja); return; }
     var n = Math.min(POUR, nbReussis(ch, e.c)), b = CEIN[e.c];
     var pts = !deja && window.AVA ? window.AVA.gain(e.c) : 0, plus = pts ? ' <span class="m-pts">+' + pts + " pt" + (pts > 1 ? "s" : "") + "</span>" : "";
     st.node.classList.add("reussi");
@@ -675,6 +789,22 @@
     else if (n >= POUR) { msg(st, "Bravo, c'est juste !" + plus, "ok"); gagner(ch, e.c); }
     else msg(st, "Et de " + n + " ! " + (POUR - n === 1 ? "<b>Plus qu'un</b> pour la ceinture " + b.nom + " !" : "Plus que <b>" + (POUR - n) + "</b> pour la ceinture " + b.nom + ".") + plus, "ok");
     rendreTableau(); rendreSauvegarde();
+  }
+
+  /* --- une marche du défi réussie : ses points, ceux de l'exercice s'il est nouveau, puis la marche suivante --- */
+  function gagnerMarche(st, deja) {
+    var k = st.x.defi, e = st.x.e, ch = st.x.ch, neuve = !marcheFaite(k), o = A.lireDefi(), pts = 0;
+    if (neuve) { o.m[DEFI.s] = (o.m[DEFI.s] | 0) | (1 << k); A.ecrireDefi(o); }
+    if (window.AVA && (neuve || !deja)) pts = window.AVA.gain(e.c);
+    var suiv = marcheLibre(k), fini = suiv < 0;
+    st.node.classList.add("reussi");
+    var badge = st.node.querySelector(".badge"); if (badge) { badge.className = "badge ok"; badge.textContent = "✓ Réussi"; }
+    if (!st.node.querySelector(".tampon")) st.node.querySelector(".exo-h").insertAdjacentHTML("beforeend", '<span class="tampon" aria-hidden="true">Réussi !</span>');
+    msg(st, "Bien joué !" + (pts ? ' <span class="m-pts">+' + pts + " pts</span>" : "") + (fini ? "" : ' <button type="button" class="d-suiv">Marche suivante →</button>'), "ok");
+    var bs = st.node.querySelector(".d-suiv"); if (bs) { bs.addEventListener("click", function () { allerMarche(suiv); }); bs.focus({ preventScroll: true }); }
+    rendreTableau(); rendreSauvegarde();
+    if (!aCeinture(ch, e.c) && nbReussis(ch, e.c) >= POUR) gagner(ch, e.c);
+    if (fini && neuve) feterDefi(A.valeurDefi(31));
   }
 
   /* --- ceinture gagnée --- */
@@ -693,7 +823,7 @@
     document.body.appendChild(v);
     function fermer(aller) {
       v.remove();
-      if (aller) { F_ETAT.ch = ch; F_ETAT.b = suiv; F_ETAT.n = 4; F_ETAT.hasard = null; sauverFiltres(); rendreFiltres(); rendreListe(); document.getElementById("choix").scrollIntoView({ behavior: "smooth" }); }
+      if (aller) { F_ETAT.ch = ch; F_ETAT.b = suiv; F_ETAT.n = 4; F_ETAT.hasard = null; F_ETAT.defi = -1; sauverFiltres(); rendreFiltres(); rendreListe(); document.getElementById("choix").scrollIntoView({ behavior: "smooth" }); }
     }
     Array.prototype.forEach.call(v.querySelectorAll("button"), function (bt) { bt.addEventListener("click", function () { fermer(bt.getAttribute("data-s") === "1"); }); });
     v.addEventListener("click", function (ev) { if (ev.target === v) fermer(false); });
@@ -750,7 +880,7 @@
       rendreTableau(); rendreListe(); rendreSauvegarde();
       if (window.AVA) window.AVA.rendreBarre();
       var L = [], dit = function (n, a, b) { if (n) L.push(n + " " + (n > 1 ? b : a)); };
-      dit(r.exos, "exercice réussi", "exercices réussis"); dit(r.ceintures, "ceinture", "ceintures"); dit(r.objets, "objet", "objets");
+      dit(r.exos, "exercice réussi", "exercices réussis"); dit(r.ceintures, "ceinture", "ceintures"); dit(r.objets, "objet", "objets"); dit(r.defis, "défi de la semaine", "défis de la semaine");
       document.getElementById("etat-code").textContent = L.length ? "C'est retrouvé : " + L.join(", ") + "." : "Code lu : ton altitude est à jour.";
     });
   }

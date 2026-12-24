@@ -235,6 +235,23 @@
     o.own = o.own.filter(function (n) { return n === (n | 0) && n > 0 && n < 305; });
     return o;
   }
+  /* ---------- Défi de la semaine (page « Exercices ») ----------
+     Gardé dans  maths-defi  : { v: 1, s: semaine, ex: ["4e-ch3:B2", …] (les 5 marches, figées pour la semaine), m: { semaine: masque des marches réussies } }
+     Semaine 0 = lundi 21/12/2026 (même calendrier que la vitrine). Points : 10 par marche, + 25 si les cinq sont réussies. */
+  var CLE_DEFI = "maths-defi", DEFI_0 = "2026-12-21", DEFI_MAX = 126;
+  function semaineDefi(d) { return Math.max(0, Math.min(DEFI_MAX, Math.floor((jourNum(d || new Date()) - jourNum(parse(DEFI_0))) / 7))); }
+  function lireDefi() {
+    var o = null, m = {}, k;
+    try { o = JSON.parse(localStorage.getItem(CLE_DEFI) || "null"); } catch (e) {}
+    if (!o || typeof o !== "object" || o.v !== 1) o = { v: 1, s: -1, ex: [] };
+    if (!Array.isArray(o.ex)) o.ex = [];
+    for (k in o.m || {}) if (/^\d+$/.test(k) && +k <= DEFI_MAX && (o.m[k] & 31)) m[k] = o.m[k] & 31;
+    o.m = m; return o;
+  }
+  function ecrireDefi(o) { try { localStorage.setItem(CLE_DEFI, JSON.stringify(o)); } catch (e) {} }
+  function valeurDefi(m) { var n = compte(m & 31); return 10 * n + (n === 5 ? 25 : 0); }
+  function pointsDefi() { var m = lireDefi().m, t = 0; for (var k in m) t += valeurDefi(m[k]); return t; }
+
   /* ---------- Version 2 : suite de bits, 5 par signe ----------
        format (5 bits, = 1)
        exercices : pour chaque niveau 6e, 5e, 4e, 3e : 1 bit « présent », puis 1er chapitre − 1 (4), nombre de chapitres − 1 (4),
@@ -242,7 +259,9 @@
            0 = rien · 10 + 8 bits = exercices n° 1 à 8 réussis · 110 = les 8 · 1110 = ceinture gagnée, exercices inconnus · 1111 + 8 bits = ceinture gagnée + ces exercices
        objets : 1 bit, puis le plus court des deux : 0 + nombre (7) + n° sur 9 bits, ou 1 + longueur (9) + masque des n° ; puis 1 bit + un bit par objet « payé en vitrine », un bit par objet « porté »
        allure : 1 bit, puis genre 2, peau 3, coupe 4, cheveux 3, yeux 3, position 3, expression 4, danse 4 (rangs, écrits par avatar.js dans o.cp)
-       reventes : 1 bit, puis points perdus (12) et nombre de reventes (6). */
+       reventes : 1 bit, puis points perdus (12) et nombre de reventes (6)
+       défis : 1 bit, puis nombre de semaines (7) et 5 bits par semaine depuis la semaine 0 (marches réussies). Ajouté après la mise en ligne :
+         écrit seulement s'il y en a, donc les codes sans défi n'ont pas changé ; un code plus ancien s'arrête avant (= aucun défi). */
   var LET = "BJVCN";
   function masque(ok, L) { var m = 0; for (var i = 1; i <= 8; i++) if (ok && ok[L + i]) m |= 1 << (i - 1); return m; }
   function compte(m) { var n = 0; while (m) { n += m & 1; m >>= 1; } return n; }
@@ -281,6 +300,8 @@
     if (Array.isArray(cp) && cp.length === ALLURE.length && cp[0]) { vide = false; w(1, 1); cp.forEach(function (v, i) { w(v, ALLURE[i]); }); } else w(0, 1);
     var pe = Math.min(4095, Math.round(av.perte) || 0), nv2 = Math.min(63, av.nv | 0);
     if (pe || nv2) { w(1, 1); w(pe, 12); w(nv2, 6); } else w(0, 1);
+    var df = lireDefi().m, sem = Object.keys(df).map(Number), der = Math.max.apply(null, sem.concat(-1));
+    if (der >= 0) { vide = false; w(1, 1); w(der + 1, 7); for (var y = 0; y <= der; y++) w(df[y] | 0, 5); }
     if (vide) return [];
     var out = []; while (B.length % 5) B += "0";
     for (var q = 0; q < B.length; q += 5) out.push(parseInt(B.substr(q, 5), 2));
@@ -289,7 +310,7 @@
   var ALLURE = [2, 3, 4, 3, 3, 3, 4, 4];
   /* renvoie null si la suite de bits est incomplète ou d'un format inconnu */
   function lireBloc2(ext) {
-    var B = ext.map(function (v) { return ("00000" + v.toString(2)).slice(-5); }).join(""), p = 0, R = { cein: {}, ok: {}, own: [], promo: [], porte: [], cp: null, perte: 0, nv: 0 };
+    var B = ext.map(function (v) { return ("00000" + v.toString(2)).slice(-5); }).join(""), p = 0, R = { cein: {}, ok: {}, own: [], promo: [], porte: [], cp: null, perte: 0, nv: 0, defi: {} };
     function r(n) { if (p + n > B.length) throw 0; var v = parseInt(B.substr(p, n), 2); p += n; return v; }
     try {
       if (r(5) !== 1) return null;
@@ -316,6 +337,7 @@
       }
       if (r(1)) R.cp = ALLURE.map(function (n) { return r(n); });
       if (r(1)) { R.perte = r(12); R.nv = r(6); }
+      if (p < B.length && r(1)) for (var j = 0, nj = r(7); j < nj; j++) { var mj = r(5); if (mj) R.defi[j] = mj; }
       return R;
     } catch (e) { return null; }
   }
@@ -349,7 +371,7 @@
     }
     var chk = v % 1048576, d = Math.floor(v / 1048576);
     if (chk !== controle20(d)) return { ok: false, raison: "controle" };
-    var ver = Math.floor(d / 262144), cein = {}, X = { ok: {}, own: [], promo: [], porte: [], cp: null, perte: 0, nv: 0 };
+    var ver = Math.floor(d / 262144), cein = {}, X = { ok: {}, own: [], promo: [], porte: [], cp: null, perte: 0, nv: 0, defi: {} };
     if (ver === 0 && xs.length) return { ok: false, raison: "forme" };
     if (ver > 2) return { ok: false, raison: "version" };
     if (ver >= 1) {
@@ -398,6 +420,9 @@
     var nEx = 0;
     for (var e in l.x.ok) { if (!o.ok[e] || typeof o.ok[e] !== "object") o.ok[e] = {}; for (var y in l.x.ok[e]) { o.ok[e][y] = 1; nEx++; } }
     ecrireCein(o);
+    var nDefi = 0, od = lireDefi();
+    for (var s in l.x.defi) { od.m[s] = (od.m[s] | 0) | l.x.defi[s]; nDefi++; }
+    if (nDefi) ecrireDefi(od);
     var nObj = 0, x = l.x;
     if (x.own.length || x.cp || x.perte || x.nv) {
       var av = lireAva(), neuf = !av.own.length && !(av.perso && av.perso.genre);
@@ -408,7 +433,7 @@
       if (neuf && x.cp) av.aPorter = { cp: x.cp, n: x.porte };
       try { localStorage.setItem(CLE_AVA, JSON.stringify(av)); } catch (e2) {}
     }
-    return { ok: true, niveaux: liste, ceintures: nbC, nouvellesCeintures: nouv, objets: x.own.length, nouveauxObjets: nObj, exos: nEx };
+    return { ok: true, niveaux: liste, ceintures: nbC, nouvellesCeintures: nouv, objets: x.own.length, nouveauxObjets: nObj, exos: nEx, defis: nDefi };
   }
 
   /* ---------- Outils pour écrire des questions ---------- */
@@ -561,6 +586,7 @@
     alt: alt, stats: stats, dejaAujourdhui: dejaAujourdhui, reinitialiser: reinitialiser, resume: resume, enregistrer: enregistrer,
     coder: coder, lireCode: lireCode, restaurer: restaurer, aDuProgres: aDuProgres,
     ceintures: ceintures, gagnerCeinture: gagnerCeinture, lireCeintures: lireCein, ecrireCeintures: ecrireCein,
+    semaineDefi: semaineDefi, lireDefi: lireDefi, ecrireDefi: ecrireDefi, valeurDefi: valeurDefi, pointsDefi: pointsDefi,
     rng: rng, entier: entier, parmi: parmi, melanger: melanger, nb: nb, euro: euro, pct: pct, qcm: qcm,
     inscrire: inscrire, aTest: aTest, testables: testables, couverts: couverts, tirer: tirer
   };

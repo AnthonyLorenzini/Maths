@@ -6,6 +6,7 @@
      Un exercice vérifié, réussi sans avoir ouvert la correction, rapporte une seule fois :
        blanche 5 · jaune 10 · verte 15 · bleue 20 · noire 25 (24/12/2026 : ×5, sinon presque rien n'était achetable)
      Chaque ceinture gagnée ajoute un bonus : 25 · 50 · 75 · 100 · 125 (fonction bonus).
+     Le défi de la semaine ajoute 10 points par marche, + 25 si les cinq sont réussies (pointsDefi, dans ascension.js).
      Objectif d'Antho : un élève sérieux toute l'année finit « full légendaire » (une légendaire dans chacun des
      18 rayons qui en ont : 7 170 points au moins). Repère : 4 ceintures et tous leurs exercices = 650 points par chapitre,
      soit 7 800 en 12 chapitres. Si le nombre de chapitres est très différent, ajuster VAL, pas les prix.
@@ -569,7 +570,7 @@
         tot += n[b] * VAL[b];
       }
     }
-    return tot;
+    return tot + (window.ASC && window.ASC.pointsDefi ? window.ASC.pointsDefi() : 0);
   }
   /* =========================================================
      VITRINE DE LA SEMAINE (v35) : 6 objets à −20 %, les mêmes pour tous les élèves, renouvelés chaque lundi
@@ -6343,7 +6344,7 @@
   window.AVA = {
     VAL: VAL, TITRES: TITRES, OBJETS: OBJETS, RARETES: RARETES,
     lire: lire, ecrire: ecrire, gagnes: gagnes, depenses: depenses, solde: solde, enVente: enVente,
-    dessiner: dessiner, cfgDe: cfgDe, zone: function (z, g) { return zone(z, morpho(g)); }, RAYON: RAYON, rendreBarre: rendreBarre, gain: gain, bonus: bonus, ouvrir: ouvrir,
+    dessiner: dessiner, cfgDe: cfgDe, zone: function (z, g) { return zone(z, morpho(g)); }, RAYON: RAYON, rendreBarre: rendreBarre, gain: gain, danseChoisie: function () { var d = lire().perso.danse; return danseOuverte(d) ? d : DANSES[0].id; }, bonus: bonus, ouvrir: ouvrir,
     coder: coder, decoder: decoder, COLLECS: COLLECS, COLORIS: COLORIS, DANSES: DANSES, FINIS: FINIS, danser: danser, atlasDe: atlasDe, pantin: pantin, photoAvatar: photoAvatar, dessinCarte: dessinCarte, vitrine: vitrine, resteVit: resteVit, prix: prix, cfgColl: cfgColl, vign: vign, image: img6
   };
 })();
