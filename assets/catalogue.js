@@ -1885,6 +1885,25 @@ window.SITE = {
               ],
               exemple: "RE = 4 cm, RS = 10 cm, ST = 15 cm : 4/10 = EF/15, donc EF = 4 × 15 ÷ 10 = 6 cm.",
               savoir: "calculer une longueur avec le théorème de Thalès, en rédigeant tout seul."
+            },
+            {
+              titre: "Le piège du petit bout", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, réduire, développer, et deux longueurs à recoller ou à enlever sur un segment.",
+                "Activité 1 : où est le piège ? AM et MB sont donnés, et le réflexe mène à un résultat impossible. On sort le petit triangle : [MB] n'est un côté d'aucun des deux. On recolle AB = AM + MB, puis on calcule. Ensuite, le cas où c'est MB que l'on cherche.",
+                "Exercice 1 : une rédaction à trous, puis seulement les débuts de phrases.",
+                "Activité 2 : la soirée ciné du collège. On recule l'écran : quelle hauteur d'écran commander ? Et de combien reculer pour remplir un écran prêté ?",
+                "Exercice 2, sans aide : le télésiège et l'erreur de Tom. Pour aller plus loin : la largeur d'une rivière, sans figure. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch8-s4"],
+              retenir: [
+                "J'écris l'égalité avec les **lettres** d'abord, avant de regarder les nombres.",
+                "**Piège :** le petit bout MB n'est pas dans l'égalité.",
+                "On me **donne** MB : je recolle, **AB = AM + MB**.",
+                "On me **demande** MB : je calcule AB, puis j'enlève, **MB = AB − AM**."
+              ],
+              exemple: "AM = 3 cm, MB = 6 cm, BC = 12 cm : AB = 9 cm, puis 3/9 = MN/12, donc MN = 4 cm.",
+              savoir: "repérer le petit bout, et trouver la longueur dont l'égalité a besoin."
             }
           ],
           ressources: [
@@ -1892,7 +1911,8 @@ window.SITE = {
             { id: "4e-ch8-s1-classe", type: "classe", lieu: "classe", titre: "Séance 1 en classe — L'ombre de la pyramide", resume: "Cinq activités à valider l'une après l'autre, puis les exercices, avec des astuces mais sans solution.", ajout: "2026-12-23" },
             { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" },
             { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" },
-            { id: "4e-ch8-s3", type: "exos", titre: "Séance 3 — Calculer une longueur", resume: "La rédaction complète, ligne par ligne, puis le tremplin de Gaston, le bouledogue en skate. Ensuite des exercices avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" }
+            { id: "4e-ch8-s3", type: "exos", titre: "Séance 3 — Calculer une longueur", resume: "La rédaction complète, ligne par ligne, puis le tremplin de Gaston, le bouledogue en skate. Ensuite des exercices avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" },
+            { id: "4e-ch8-s4", type: "exos", titre: "Séance 4 — Le piège du petit bout", resume: "Une longueur de l'énoncé n'entre pas dans l'égalité : apprends à la repérer. Puis la soirée ciné du collège avec Pop, le télésiège et la rivière. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" }
           ]
         }
       ]

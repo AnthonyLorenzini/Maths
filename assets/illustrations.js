@@ -648,6 +648,12 @@
       '<path class="s-i" d="M21 39H51" fill="none" stroke-width="6" stroke-linecap="round"/>' +
       '<circle class="f-i" cx="32" cy="48" r="1.8"/><circle class="f-i" cx="40" cy="48" r="1.8"/>' +
       '<path class="f-b s-i" d="M6 13V6H20V13ZM52 13V6H66V13Z" stroke-width="2.600" stroke-linejoin="round"/>'),
+    "4e-ch8-s4": svg( // le piège du petit bout : le projecteur, l'écran qui recule et le morceau en plus
+      '<path class="f-s s-i" d="M12 50H62V16Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-c s-i" d="M12 50H40V31Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="s-i" d="M40 50V31M62 54V12" fill="none" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect class="f-b s-i" x="3" y="42" width="13" height="13" rx="3" stroke-width="3"/>' +
+      '<path d="M41 62H61M41 58v8M61 58v8" fill="none" stroke="#d9620b" stroke-width="4" stroke-linecap="round"/>'),
     "4e-ch8-s3": svg( // calculer une longueur : le tremplin, ses deux poteaux et un skate qui monte
       '<path class="f-s s-i" d="M6 60H62V34Z" stroke-width="3" stroke-linejoin="round"/>' +
       '<path class="f-c s-i" d="M6 60H38V45Z" stroke-width="3" stroke-linejoin="round"/>' +
