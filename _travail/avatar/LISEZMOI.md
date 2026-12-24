@@ -12,7 +12,11 @@ Pas de zip : la v38 est dans les fichiers du site eux-mêmes. Aucun n° d'objet 
   - Limite : la semaine vient de la date de l'appareil.
 - **Barème : inchangé.** Progression 4e 2024/2025 d'Antho (Drive, « Progression 4eme ») : 18 chapitres. Cette année plusieurs sont regroupés (ch. 7 = distributivité + factorisation, ch. 8 = Thalès + réciproque) : 16 ou 17 au plus, estimation. 3 ceintures à 5 exercices × 17 chapitres = 5 100, + 28 défis = 2 100, soit 7 200 points : juste le « full légendaire » (7 170). Baisser VAL retirerait des points à des élèves.
 - ⚠ Le code de sauvegarde ne garde que les chapitres 1 à 16 d'un niveau (4 bits). À régler avant d'ouvrir un ch. 17.
-- **Galerie** : PAS en ligne, aucun fichier dans le site (ils sont dans la v36). Demandes d'Antho du 24/12/2026, en cours, aperçu à valider : plus aucun numéro sur les avatars ; code de salle = 6 chiffres. Ensuite : compte Cloudflare d'Antho, outils-apercu.zip → galerie/INSTALLER.md.
+- **Galerie** : version à jour VALIDÉE par Antho (24/12/2026) et déposée sur le site, mais INVISIBLE tant que `ADRESSE` est vide en haut de assets/galerie.js. Fichiers : assets/galerie.js, galerie-prof.js, avatar/cour.jpg et cour-p.jpg, pages/galerie-prof/, fin de avatar.css. Ces fichiers remplacent ceux de la v36.
+  - Plus aucun numéro visible (élève ni professeur) : seulement « Moi » sur son avatar. Le `num` reste dans la base, comme identifiant technique. Plus de recherche par numéro. Ce qui est écrit plus bas sur « un numéro par avatar » est dépassé.
+  - Code de salle : 6 chiffres exactement (tiré au hasard si la case est vide). Mot de passe du professeur : inchangé, 12 caractères au moins.
+  - outils-apercu.zip → galerie/ : worker.js et test-worker.mjs à jour (33 contrôles), page25.py et essai25.js (démonstration, code 470312, prof demo).
+  - Reste : compte Cloudflare créé par Antho, puis galerie/INSTALLER.md ; Antho décide à la rentrée du message à sa direction.
 - Outils v38/ : `node tp38.js <site>` (parcours complet, créer t/), `node code38.js <site en ligne> <site nouveau>`, `node tirage38.js <site>`, `python3 apercu38.py <site> sortie.html`, `node csp38.js <aperçus>`.
 - Reste : exercices du ch. 8 Thalès (séances S4 à S7 pas encore faites), essai de la danse et de la carte photo sur un vrai iPhone.
 

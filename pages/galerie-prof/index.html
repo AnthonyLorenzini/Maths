@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Galerie des avatars : gestion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/exercices.css?v=20261224f">
+<link rel="stylesheet" href="../../assets/avatar.css?v=20261224f">
+<style>
+:root{--accent:#6E4FE0}
+/*PROF*/
+.gp{max-width:860px;margin:auto;padding:16px}.gp h1{margin:0 0 14px}
+.gp h2{margin:0;font:800 1.4rem/1.1 var(--f-title);text-transform:uppercase}
+.gp-salle,.gp-neuf{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;margin-bottom:14px}
+.gp-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.gp-code{font:700 1.15rem var(--f-num);letter-spacing:.06em;background:var(--fill);padding:1px 10px;border-radius:8px}
+.gp-b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.gp-b button,.gp-sur button,.gp-suppr{min-height:40px;padding:6px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+.gp-sur{display:block;padding:10px;margin:8px 0;border-radius:10px;background:var(--ko-bg)}
+.gp-suppr{padding:4px;color:var(--ko)}.gp-suppr.sur{background:var(--ko);border-color:var(--ko);color:#fff}
+.gp .v-items{margin-top:12px}
+.gp-neuf{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.gp-neuf h2,.gp-neuf p{flex-basis:100%;text-align:left}
+.gp-neuf label{font-weight:700;display:grid;gap:4px;flex:1 1 150px}.gp-neuf input{font:600 1.05rem var(--f-num);padding:9px 11px;border:2px solid var(--ink);border-radius:10px;width:100%;box-sizing:border-box}
+/*FIN*/
+</style>
+</head>
+<body>
+<main class="gp"><h1>Galerie des avatars</h1><div id="gp"></div></main>
+<script src="../../assets/avatar.js?v=20261224f"></script>
+<script src="../../assets/galerie.js?v=20261224f"></script>
+<script src="../../assets/galerie-prof.js?v=20261224f"></script>
+<script>GALERIE_PROF(document.getElementById("gp"));</script>
+</body>
+</html>
