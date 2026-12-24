@@ -1866,13 +1866,33 @@ window.SITE = {
               ],
               exemple: "E est sur [RS], F est sur [RT], (EF) et (ST) sont parallèles : RE/RS = RF/RT = EF/ST.",
               savoir: "écrire seul l'égalité des quotients, quelles que soient les lettres et la position de la figure."
+            },
+            {
+              titre: "Calculer une longueur", duree: "50 min",
+              contenu: [
+                "Petit test sur la séance 2 : l'égalité des quotients (12 min).",
+                "Activité 1 : la rédaction, pas à pas. Le cahier se remplit ligne par ligne à côté de la figure : les points, les parallèles, l'égalité, les longueurs, le calcul, la vérification. Trois triangles au choix.",
+                "Exercice 1 : une rédaction à trous, puis seulement les débuts de phrases.",
+                "Activité 2 : le tremplin de Gaston, le bouledogue en skate. La planche plie : à quelle hauteur couper le poteau qui la soutient ?",
+                "Exercice 2, sans aide : la mezzanine de la cabane et l'erreur de Lina. Pour aller plus loin : le théâtre d'ombres, sans figure. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch8-s3"],
+              retenir: [
+                "Je rédige : les points, les parallèles, puis l'**égalité des trois quotients**.",
+                "Je **remplace** par les longueurs connues et je **garde deux quotients** : celui que je cherche, et celui où je connais tout.",
+                "Je multiplie les deux nombres **en diagonale**, je divise par **le troisième**.",
+                "Je **vérifie** : un côté du petit triangle est plus court que celui du grand."
+              ],
+              exemple: "RE = 4 cm, RS = 10 cm, ST = 15 cm : 4/10 = EF/15, donc EF = 4 × 15 ÷ 10 = 6 cm.",
+              savoir: "calculer une longueur avec le théorème de Thalès, en rédigeant tout seul."
             }
           ],
           ressources: [
             // lieu : « classe » ou « maison » → deux cartes bien distinctes dans la séance (voir lien() dans index.html)
             { id: "4e-ch8-s1-classe", type: "classe", lieu: "classe", titre: "Séance 1 en classe — L'ombre de la pyramide", resume: "Cinq activités à valider l'une après l'autre, puis les exercices, avec des astuces mais sans solution.", ajout: "2026-12-23" },
             { id: "4e-ch8-s1", type: "exos", lieu: "maison", titre: "Séance 1 à la maison — L'ombre de la pyramide", resume: "Toute la séance à refaire à son rythme, avec les solutions de toutes les activités et des exercices.", ajout: "2026-12-23" },
-            { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" }
+            { id: "4e-ch8-s2", type: "exos", titre: "Séance 2 — Écrire l'égalité des quotients", resume: "Acro, le triangle danseur, se met sur la tête : son égalité ne change pas. La méthode en trois gestes, le jeu « juste ou piège ? », puis des figures tournées avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-23" },
+            { id: "4e-ch8-s3", type: "exos", titre: "Séance 3 — Calculer une longueur", resume: "La rédaction complète, ligne par ligne, puis le tremplin de Gaston, le bouledogue en skate. Ensuite des exercices avec de moins en moins d'aide. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-24" }
           ]
         }
       ]

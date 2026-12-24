@@ -648,6 +648,11 @@
       '<path class="s-i" d="M21 39H51" fill="none" stroke-width="6" stroke-linecap="round"/>' +
       '<circle class="f-i" cx="32" cy="48" r="1.8"/><circle class="f-i" cx="40" cy="48" r="1.8"/>' +
       '<path class="f-b s-i" d="M6 13V6H20V13ZM52 13V6H66V13Z" stroke-width="2.600" stroke-linejoin="round"/>'),
+    "4e-ch8-s3": svg( // calculer une longueur : le tremplin, ses deux poteaux et un skate qui monte
+      '<path class="f-s s-i" d="M6 60H62V34Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-c s-i" d="M6 60H38V45Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="s-i" d="M38 60V45M62 60V34" fill="none" stroke-width="5" stroke-linecap="round"/>' +
+      '<g transform="translate(35 37) rotate(-25)"><path class="s-i" d="M-16-7Q-13-4-10-4H10Q13-4 16-7" fill="none" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle class="f-b s-i" cx="-8" cy="1" r="3.200" stroke-width="2.400"/><circle class="f-b s-i" cx="8" cy="1" r="3.200" stroke-width="2.400"/></g>'),
     "4e-ch7-s5": svg( // démontrer : un chapeau de magicien d'où sort une carte « x »
       '<rect class="f-b s-i" x="24" y="5" width="24" height="32" rx="3" stroke-width="3"/>' +
       '<text class="tx f-i" x="36" y="21" text-anchor="middle" dominant-baseline="central" font-size="18" font-style="italic">x</text>' +

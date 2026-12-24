@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 3 — Calculer une longueur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.calc span.c{font:700 1.25rem/1.3 var(--f-num)}
+.trous{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;font:700 1.25rem/1.3 var(--f-num)}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink);white-space:normal}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+/* animations */
+.anim svg{display:block;width:100%;max-width:780px;margin:0 auto;height:auto}
+.anim .it{transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .35s}
+.anim .marche{transition:transform 2.6s linear}
+.anim .sans{transition:none!important}
+.anim .pas{animation:pas .32s ease-in-out 8}
+@keyframes pas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .maison{transition:opacity .4s}
+.anim .secoue{transform-box:fill-box;transform-origin:50% 100%;animation:secoue3 .5s ease 2}
+@keyframes secoue3{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.anim .trace{stroke-dasharray:700;stroke-dashoffset:700;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .tard{opacity:0;animation:apparait .45s ease forwards}
+.anim .part{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.anim .it,.anim .marche,.anim .part{transition:none}.anim .pas,.anim .neuf,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .tard{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.plans svg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+</style>
+
+<style>
+/* ===== Chapitre 8 · Thalès ===== */
+header.banniere{background:#6a3fa3}
+header.banniere .sub{color:#f4ecff}
+/* deux versions, deux couleurs : violet en classe, vert à la maison */
+[data-mode="maison"] header.banniere{background:#0f6b4a}[data-mode="maison"] header.banniere .sub{color:#e3f7ec}
+.lieu{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#5a3392;border-radius:20px;padding:3px 13px 3px 9px;margin:0 0 8px 8px;font:700 1rem var(--f-text);vertical-align:middle}
+[data-mode="maison"] .lieu{color:#0f6b4a}
+.lieu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+/* ===== Séance 1 : l'ombre de la pyramide ===== */
+.bulle{right:142px}
+@media (max-width:1100px){.bulle{display:none}}
+.anim svg{max-width:560px;overflow:visible;position:relative}
+.legende{position:relative;background:#fff;z-index:1}
+.anim .pulse{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.anim .pulse{animation:none}}
+.figx{display:block;width:100%;max-width:380px;height:auto;margin:6px auto}
+/* parcours */
+.parcours{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.parcours li{flex:1 1 130px;background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;font:600 .92rem var(--f-text);color:var(--muted)}
+.parcours li.la{border-color:var(--ink);color:var(--ink);background:var(--fill-2)}
+.parcours li.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.parcours li.ok::after{content:" ✓"}
+.cadenas{display:none;margin:0;color:var(--muted)}
+.ferme>*:not(h2):not(.cadenas){display:none!important}
+.ferme>.cadenas{display:block}
+.ferme{opacity:.75}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .scene{margin-top:0}
+.pas{margin:0 0 10px;padding:8px 12px;border-left:5px solid var(--line);background:#f7f9ff;border-radius:0 8px 8px 0}
+.anim .pas{all:unset}
+.pas.la{border-left-color:var(--amber);background:var(--fill-2)}
+.pas.fait{border-left-color:var(--ok);background:var(--ok-bg)}
+.pas p{margin:2px 0}
+.pas .row{margin-top:6px}
+.msg{min-height:1.5em;margin:6px 0 0!important;font-weight:600}
+.msg.non{color:var(--ko)}.msg.oui{color:var(--ok)}
+.gagne{margin-top:12px;border:3px solid var(--ok);background:var(--ok-bg);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.gagne>b{color:var(--ok);font:800 1.3rem var(--f-title);text-transform:uppercase}
+.gagne .btn{margin-left:auto}
+.outils-act{margin-top:10px}
+input.chp{font:700 1.15rem var(--f-num);width:4.6em;border:2px solid var(--ink);border-radius:6px;padding:3px 6px;text-align:center;background:#fff;color:var(--ink)}
+input.chp:focus{outline:3px solid var(--amber)}
+input.chp.oui{border-color:var(--ok);background:var(--ok-bg)}input.chp.non{border-color:var(--ko);background:var(--ko-bg)}
+.reps{display:inline-block;margin:3px 10px 3px 0}
+/* figure à déformer */
+.fig{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.fig .pt{cursor:grab;touch-action:none}
+.fig .pt:focus{outline:none}.fig .pt:focus-visible circle:last-of-type{stroke:var(--amber);stroke-width:5}
+table.mes{border-collapse:collapse;width:100%}
+table.mes td{padding:5px 6px;border-bottom:2px solid var(--line);font:600 1.02rem var(--f-num);white-space:nowrap}
+table.mes td b{font-size:1.2em}
+table.mes .bl td{color:#1f56d6}table.mes .ro td{color:#c22432}table.mes .ve td{color:#17703f}
+.barre{display:block;height:7px;border-radius:4px;background:#e6ebf7;margin-top:3px;overflow:hidden}
+.barre u{display:block;height:100%;background:currentColor;width:0}
+@media (max-width:520px){table.mes td{padding:5px 3px;font-size:.92rem}input.chp{width:3.9em;padding:3px}.nq{display:block}}
+table.rel{border-collapse:collapse;margin:6px 0}
+table.rel th,table.rel td{border:2px solid var(--line);padding:2px 10px;text-align:center;font:700 1.1rem var(--f-num);min-width:4.2em}
+table.rel th{background:var(--blue-bg);font-size:.95rem}
+/* puzzle */
+.pz{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.pz .pile{cursor:grab;touch-action:none}
+.pz .pile:focus{outline:none}.pz .pile:focus-visible polygon{stroke:#c98a00;stroke-width:5}
+.fracs{display:flex;flex-wrap:wrap;gap:12px 20px;margin:8px 0;font:700 1.25rem var(--f-num);align-items:center}
+.fracs .fr input{width:2.7em;margin:3px 0}
+table.t5{margin:10px auto 0}table.t5 th{font-family:var(--f-text);font-size:.92rem}table.t5 td{font-size:1.3rem}
+table.t5 .fois th,table.t5 .fois td{border-color:transparent;background:none;color:var(--amber-text)}
+@media (max-width:520px){table.t5{width:100%}table.t5 th,table.t5 td{padding:2px 5px;min-width:0}}
+.egx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:700 1.25rem var(--f-num);margin:6px 0}
+.egx input.chp,.exp input.chp{width:3.6em;margin:3px 0}
+@media (max-width:520px){.egx{gap:6px;font-size:1.1rem}.egx input.chp{width:3em;padding:2px}}
+.pg{font-size:.95rem;margin:0 0 6px!important}
+/* activité 5 : une question réussie se résume en une phrase */
+.exp{display:none}.pas.resume .exp{display:block}.pas.resume>:not(.exp){display:none}
+.repere{margin:0;padding-left:1.1em}.repere li{margin:2px 0}
+.egx .fr{display:inline-grid;justify-items:stretch;text-align:center}.egx .fr>span{display:block;width:auto}
+.ex>.tampon{top:auto;bottom:12px}
+/* une couleur, un quotient : [AB] bleu, [AC] rouge, [MN] et [BC] verts */
+.cb,.trois .fr:nth-child(1){color:#1f56d6}.cr,.trois .fr:nth-child(2){color:#c22432}.cv,.trois .fr:nth-child(3){color:#17703f}
+.trois .fr:nth-child(1) input{border-color:#1f56d6}.trois .fr:nth-child(2) input{border-color:#c22432}.trois .fr:nth-child(3) input{border-color:#17703f}
+.trois input.chp.oui{border-color:var(--ok)}.trois input.chp.non{border-color:var(--ko)}
+/* blocs */
+.banque{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bloc{font:700 1.25rem var(--f-num);border:2.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:5px 13px;min-height:42px;cursor:pointer}
+.bloc:disabled{opacity:.25}
+.case{font:700 1.25rem var(--f-num);width:64px;height:42px;border:2.5px dashed var(--muted);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;display:block;margin:4px 0}
+.case.la{border-color:var(--blue);background:var(--blue-bg)}.case.plein{border-style:solid;border-color:var(--ink)}
+.egal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:700 1.6rem var(--f-num);margin:8px 0}
+.theo{border:3px solid #6a3fa3;border-radius:8px;background:#f7f1ff;padding:10px 16px;margin-top:12px}
+.theo h3{color:#6a3fa3;margin-bottom:4px}
+.theo p{margin:3px 0}.theo .gros{font:700 1.7rem/1.5 var(--f-num);text-align:center;margin:8px 0}
+.lig{margin-top:12px;border:2px solid var(--line);border-left:5px solid #f3a0a8;border-radius:8px;padding:8px 14px;background:repeating-linear-gradient(#fff 0 27px,#dbe5f6 27px 28px);line-height:28px}
+.lig p{margin:0;line-height:28px}
+</style>
+
+<style>
+/* ===== Séance 2 : Acro, le triangle danseur ===== */
+.bulle{top:auto;bottom:14px;max-width:210px}
+.flash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash .num{font-size:1.35rem}
+.eqs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-num);font-weight:700}
+.duo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.anim svg{max-width:530px}
+.gestes{margin-top:10px}
+.gestes li{font-size:1.02rem}
+/* le cahier qui se remplit */
+.cahier{border:2px solid var(--line);border-left:6px solid #f3a0a8;border-radius:8px;padding:6px 14px 10px;background:repeating-linear-gradient(#fff 0 35px,#dbe5f6 35px 36px)}
+.cahier p{margin:0;font-size:1.15rem;line-height:36px}
+.cahier .t{font:700 .85rem/36px var(--f-text);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cahier .gros{font-size:1.75rem;line-height:1.2;padding:14px 0 8px}
+.verif{margin-top:10px;border-left:5px solid var(--ok);background:var(--ok-bg);border-radius:0 8px 8px 0;padding:8px 12px;font-size:1.05rem}
+.verif p{margin:2px 0}
+/* cases vides */
+.tr{display:inline-block;width:2.300em;height:1.350em;border:2.5px dashed currentColor;border-radius:6px;background:#fff;margin:3px 0}
+.fr>span:has(.tr){line-height:1}
+.trous2{font-size:1.45rem;margin:4px 0 6px}
+.figt{display:block;width:100%;max-width:330px;height:auto;max-height:225px;margin:6px auto}
+.trous2 .fr{align-items:stretch;text-align:center}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;align-items:start}
+.trio .defi{margin-top:0!important}
+@media (max-width:900px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio>:last-child{grid-column:1/-1}}
+@media (max-width:620px){.trio{grid-template-columns:minmax(0,1fr)}}
+.trio .c{text-align:center}
+.paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+@media (max-width:420px){.paire{grid-template-columns:minmax(0,1fr)}}
+.ex>.sol{padding-bottom:46px}
+.sol .eqs{margin:3px 0;font-size:1.15rem}
+/* activité 2 */
+.cand{display:flex;align-items:center;justify-content:center;gap:18px;border:2.5px solid var(--ink);border-radius:10px;padding:10px;min-height:112px;background:#fff;font:700 2.500rem var(--f-num)}
+.cand.oui{border-color:var(--ok);background:var(--ok-bg)}.cand.non{border-color:var(--ko);background:var(--ko-bg)}
+.cand small{font:800 1.400rem var(--f-title);text-transform:uppercase}
+.cand.oui small{color:var(--ok)}.cand.non small{color:var(--ko)}
+.verdict{margin:8px 0;min-height:5.200em;font-size:1.1rem}
+.verdict p{margin:2px 0}
+.garde{border-top:2px dashed var(--line);padding-top:8px;font-size:1.5rem;min-height:3.200em}
+.garde>small{display:block;font:600 .92rem var(--f-text);color:var(--muted)}
+.bil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:6px 18px;align-items:center}
+@media (max-width:760px){.bil{grid-template-columns:minmax(0,1fr)}}
+.bilan ol{margin:6px 0 0;padding-left:22px}
+</style>
+
+<style>
+/* ===== Séance 3 : le tremplin de Gaston ===== */
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+@media (max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
+.test ul{margin:4px 0 0;padding-left:20px}.test li{margin:2px 0;font-size:1.1rem}
+.chrono{font:700 clamp(3rem,10vw,5.2rem)/1 var(--f-num);text-align:center;border:3px solid var(--ink);border-radius:10px;padding:10px 22px;background:#fff;min-width:250px;font-variant-numeric:tabular-nums}
+.chrono.fin{background:var(--ko-bg);color:var(--ko);border-color:var(--ko)}
+.anim svg.tyro{max-width:none}
+.duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.cahier .gros{font-size:1.55rem;padding:9px 0 5px}
+.cahier .rep{font-size:1.4rem;line-height:1.2;padding:8px 0}
+.cahier.petit p{font-size:1.05rem}.cahier.petit .gros,.cahier.petit .rep{font-size:1.3rem}
+.cahier .pale{opacity:.3}
+.dg{background:var(--fill);border-radius:5px;box-shadow:0 0 0 2px #c98a00}
+.dv{border-radius:5px;box-shadow:0 0 0 2.5px var(--ink);background:#fff}
+.fr .dg,.fr .dv{display:inline-block;line-height:1;padding:1px 6px;margin:5px 3px}
+.tr{vertical-align:middle}.cahier.petit p .tr{margin:0 2px;height:1.2em}
+.ex1g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-items:start}
+@media (max-width:900px){.ex1g{grid-template-columns:minmax(0,1fr)}}
+.verif .dg,.verif .dv,.ast .dg,.ast .dv{padding:0 5px}
+.don{background:var(--blue-bg);border-radius:6px;padding:4px 10px!important;font:700 1.12rem/1.5 var(--f-num)}
+.aide{font:600 .88rem var(--f-text);color:#6a3fa3}
+.sol .eqs{font-size:1.1rem}
+.deux{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.deux .figt{max-width:230px}.deux .don{text-align:center}
+@media (max-width:520px){.deux{grid-template-columns:minmax(0,1fr)}}
+.copie .eqs{font-size:1.2rem}.copie{border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:#fff;margin:6px 0}
+.cab{display:block;width:100%;max-width:330px;height:auto;margin:4px auto}
+.scene .coul{animation:apparait .5s ease both}
+.cahier .neuf{position:relative;animation:apparait .6s ease both}.cahier .neuf::before{content:'';position:absolute;left:-11px;top:5px;bottom:5px;width:5px;border-radius:3px;background:var(--amber)}
+.donnees{font:700 1.12em/1.5 var(--f-num)}.chip{font-size:1.05rem}
+.nb,.dg,.dv{white-space:nowrap}.verif .dg,.verif .dv,.ast .dg,.ast .dv,.bilan li .dg,.bilan li .dv{padding:0 5px;margin:0 4px}
+.fr>span>.tr{margin:4px 2px}
+</style>
+<div class="wrap" id="seance">
+
+<header class="banniere"><span class="chap">Chapitre 8 · Thalès</span><div class="bulle">Un tremplin bien calculé, et je m'envole&nbsp;!</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true" data-perso="gaston"><ellipse cx="60" cy="146" rx="48" ry="4" fill="rgba(0,0,0,.18)"/><g id="masc" transform="translate(53 143) scale(1.1)"></g></svg>
+  <h1>Séance 3 · <span>Calculer une longueur</span></h1>
+  <p class="sub">Trouver une longueur sans la mesurer, avec le théorème de Thalès.</p>
+</header>
+
+<!-- ======================= Petit test ======================= -->
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test · L'égalité des quotients <span class="pill">12 min</span></h2>
+  <div class="test"><ul><li>Réponds sur ta fiche.</li><li>Bloqué&nbsp;? Passe à la question suivante.</li></ul>
+    <div class="chrono" id="chrono">12:00</div></div>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="chrono-go">Lancer le chrono ▶</button><button class="btn" id="chrono-raz">Remettre à 12:00</button></div>
+</section>
+
+<!-- ======================= Activité 1 ======================= -->
+<section class="panel" id="act1">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · La rédaction, pas à pas</h2>
+  <div class="chips" id="a1-choix" role="group" aria-label="Choisir un triangle"></div>
+  <div class="duo">
+    <div class="scene anim"><svg id="a1-svg" viewBox="0 0 560 410" role="img" aria-label="Un triangle coupé par une droite parallèle à un côté"></svg>
+      <div class="legende"><p class="cap" id="a1-cap" aria-live="polite">On rédige ligne par ligne : les points, les parallèles, l'égalité, les longueurs, le calcul, la vérification.</p></div></div>
+    <div><div class="cahier" id="a1-cahier"></div><div class="verif" id="a1-verif" hidden></div></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="a1-next">Étape suivante ▶</button><button class="btn" id="a1-prec">◀ Précédente</button><button class="btn" id="a1-rejoue">Rejouer l'étape ↻</button><span class="compteur" id="a1-compteur"></span></div>
+</section>
+
+<!-- ======================= Exercice 1 ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">calculatrice autorisée</span></h2>
+  <p class="consigne-cahier">Dans ton cahier : le numéro de l'exercice, puis la rédaction. Pas besoin de recopier les figures.</p>
+  <article class="ex" style="margin-top:10px">
+    <div class="ex-tete"><h3>Exercice 1 · L'aide s'efface</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+    <div class="ex1g" id="ex1">
+      <div><p><b>a)</b> (EF) et (ST) sont parallèles. Recopie et complète pour calculer <b>EF</b>.</p><div class="deux"><div>
+        <svg class="figt" viewBox="0 0 560 410" role="img" aria-label="Triangle RST. E est sur [RS], F est sur [RT]." data-fig='{"n":"RSTEF","a":[-95,155,25],"k":0.4}'></svg>
+        <p class="don">RE = 6 cm<br>RS = 15 cm<br>ST = 20 cm</p></div>
+        <div class="cahier petit"><p>E est sur [RS], F est sur [<span class="tr"></span>].</p><p>Les droites (EF) et (<span class="tr"></span>) sont parallèles.</p><p>D'après le théorème de Thalès :</p>
+          <p class="gros"><span class="eqs"><span class="fr"><span>RE</span><span><span class="tr"></span></span></span> = <span class="fr"><span>RF</span><span>RT</span></span> = <span class="fr"><span><span class="tr"></span></span><span>ST</span></span></span></p><p class="gros"><span class="eqs"><span class="fr"><span><span class="tr"></span></span><span>15</span></span> = <span class="fr"><span>EF</span><span><span class="tr"></span></span></span></span></p><p class="rep">donc EF = <span class="fr"><span>6 × <span class="tr"></span></span><span><span class="tr"></span></span></span> = <span class="tr"></span> cm.</p></div></div></div>
+      <div><p><b>b)</b> (UV) et (HK) sont parallèles. Calcule <b>GK</b>.</p><div class="deux"><div>
+        <svg class="figt" viewBox="0 0 560 410" role="img" aria-label="Triangle GHK, le sommet G est à gauche. U est sur [GH], V est sur [GK]." data-fig='{"n":"GHKUV","a":[163.74,270,16.26],"k":0.6667}'></svg>
+        <p class="don">GU = 6 cm<br>GH = 9 cm<br>GV = 8 cm</p></div>
+        <div class="cahier petit"><p>U est sur …</p><p>Les droites …</p><p>D'après …</p><p>donc GK = …</p></div></div>
+      <div class="defi"><p><span class="tag">Défi ★★★</span><b>c)</b> On reprend la figure b).</p>
+        <p>Le petit triangle GUV a un périmètre de <span class="num">24 cm</span>.</p><p>Calcule le périmètre du grand triangle GHK.</p><p>Compare ensuite les deux périmètres. Que remarques-tu&nbsp;?</p></div></div>
+    </div>
+    <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+    <div class="ast" hidden><p>Garde deux quotients : celui de la longueur cherchée, et celui où tu connais tout.</p><p>Puis multiplie les deux nombres <span class="dg">en diagonale</span> et divise par <span class="dv">le troisième</span>.</p><p>Défi : commence par trouver UV, puis HK.</p></div>
+    <div class="sol" hidden><p><b>a)</b> E est sur [RS], F est sur [RT]. Les droites (EF) et (ST) sont parallèles. D'après le théorème de Thalès : <span class="eqs"><span class="cb"><span class="fr"><span>RE</span><span>RS</span></span></span> = <span class="cr"><span class="fr"><span>RF</span><span>RT</span></span></span> = <span class="cv"><span class="fr"><span>EF</span><span>ST</span></span></span></span></p><p><span class="eqs"><span class="fr"><span>6</span><span>15</span></span> = <span class="fr"><span>EF</span><span>20</span></span></span>, donc EF = <span class="fr"><span>6 × 20</span><span>15</span></span> = <b>8 cm</b>. On vérifie : 8 &lt; 20.</p>
+      <p><b>b)</b> U est sur [GH], V est sur [GK]. Les droites (UV) et (HK) sont parallèles. D'après le théorème de Thalès : <span class="eqs"><span class="cb"><span class="fr"><span>GU</span><span>GH</span></span></span> = <span class="cr"><span class="fr"><span>GV</span><span>GK</span></span></span> = <span class="cv"><span class="fr"><span>UV</span><span>HK</span></span></span></span></p><p><span class="eqs"><span class="fr"><span>6</span><span>9</span></span> = <span class="fr"><span>8</span><span>GK</span></span></span>, donc GK = <span class="fr"><span>9 × 8</span><span>6</span></span> = <b>12 cm</b>. On vérifie : 12 &gt; 8.</p>
+      <p><b>c)</b> UV = 24 − 6 − 8 = 10 cm. <span class="eqs"><span class="fr"><span>6</span><span>9</span></span> = <span class="fr"><span>10</span><span>HK</span></span></span>, donc HK = <span class="fr"><span>9 × 10</span><span>6</span></span> = 15 cm.</p><p>Périmètre de GHK : 9 + 12 + 15 = <b>36 cm</b>.</p><p>On remarque que <span class="eqs"><span class="fr"><span>24</span><span>36</span></span> = <span class="fr"><span>6</span><span>9</span></span> = <span class="fr"><span>2</span><span>3</span></span></span> : les périmètres ont le même quotient que les côtés.</p></div>
+  </article>
+</section>
+
+<!-- ======================= Activité 2 ======================= -->
+<section class="panel" id="act2">
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · Le tremplin de Gaston</h2>
+  <div class="chips" id="a2-choix" role="group" aria-label="Choisir la question"></div>
+  <div class="duo">
+    <div class="scene anim"><svg class="tyro" id="a2-svg" viewBox="0 0 664 392" role="img" aria-label="Un tremplin vu de côté. La planche va de A à C. Le poteau [BC] mesure 60 cm, à 200 cm de A. On cherche la hauteur MN d'un poteau placé à 120 cm de A."></svg>
+      <div class="legende"><p class="cap" id="a2-cap" aria-live="polite">AM = 120 cm, AB = 200 cm, BC = 60 cm. Les deux poteaux sont verticaux. Quelle est la hauteur MN&nbsp;?</p></div></div>
+    <div><div class="cahier" id="a2-cahier"></div><div class="verif" id="a2-verif" hidden></div></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="a2-next">Étape suivante ▶</button><button class="btn" id="a2-prec">◀ Précédente</button><button class="btn" id="a2-rejoue">Rejouer l'étape ↻</button><span class="compteur" id="a2-compteur"></span></div>
+</section>
+
+<!-- ======================= Exercice 2 et plus loin ======================= -->
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer, sans aide</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col"><article class="ex">
+      <div class="ex-tete"><h3>Exercice 2 · La cabane</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+      <svg class="cab" viewBox="0 0 330 232" role="img" aria-label="Une cabane triangulaire ABC. Le sol est [BC]. La mezzanine [MN] est horizontale, M est sur [AB], N est sur [AC].">
+        <path d="M0 200H330V232H0Z" fill="#d9f0dc"/><path d="M165 20L300 200H30Z" fill="#fff4b8"/><path d="M165 20L237 116H93Z" fill="#bcd0ff"/>
+        <path d="M196 200V150H226V200" fill="#c9803a" stroke="#1b2a5e" stroke-width="2.5"/><circle cx="220" cy="176" r="2" fill="#1b2a5e"/>
+        <path d="M120 113v-12h42q8 0 8 8v4z" fill="#ffb3b0" stroke="#1b2a5e" stroke-width="2"/><rect x="122" y="96" width="14" height="8" rx="3" fill="#fff" stroke="#1b2a5e" stroke-width="2"/>
+        <path d="M104 200L122 118M118 200L136 118M108 184h13M111 168h13M115 152h13M119 135h12" stroke="#a8661d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M93 116H237" stroke="#8a4b16" stroke-width="6" stroke-linecap="round"/><path d="M30 200L165 20L300 200Z" fill="none" stroke="#1b2a5e" stroke-width="5" stroke-linejoin="round"/>
+        <g font-family="'Source Sans 3',sans-serif" font-weight="700" font-size="21" fill="#1b2a5e" text-anchor="middle"><text x="165" y="15">A</text><text x="17" y="207">B</text><text x="314" y="207">C</text><text x="78" y="114">M</text><text x="252" y="114">N</text></g></svg>
+      <p>La mezzanine [MN] et le sol [BC] sont horizontaux.</p>
+      <p class="don">AM = 4 m, AB = 7,5 m, MN = 4,8 m</p>
+      <p><b>a)</b> Quelles droites sont parallèles&nbsp;?</p>
+      <p><b>b)</b> Montre que la cabane mesure <b>9 m</b> de large au sol. Rédige tout.</p>
+      <p><b>c)</b> Lina trouve 2,56 m. Sans calculer, pourquoi est-ce impossible&nbsp;?</p>
+      <div class="copie"><span class="aide">La copie de Lina</span><br><span class="eqs"><span class="fr"><span>4</span><span>7,5</span></span> = <span class="fr"><span>BC</span><span>4,8</span></span></span> &nbsp; <span class="eqs nb">donc BC = <span class="fr"><span>4 × 4,8</span><span>7,5</span></span> = 2,56 m</span></div>
+      <p>Trouve ensuite son erreur.</p>
+      <div class="defi"><p><span class="tag">Défi ★★★</span><b>d)</b> La cabane est symétrique : AB = AC. À quelle hauteur du sol se trouve la mezzanine&nbsp;?</p></div>
+      <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+      <div class="ast" hidden><p>b) Écris l'égalité des trois quotients. BC est en bas : c'est un côté du grand triangle.</p><p>c) Regarde la cabane. Quel est le plus long, [MN] ou [BC]&nbsp;?</p><p>Défi : trace la hauteur [AH]. H est le milieu de [BC]. Un théorème pour AH, un autre pour la partie au-dessus de la mezzanine.</p></div>
+      <div class="sol" hidden><p><b>a)</b> (MN) et (BC), car elles sont toutes les deux horizontales.</p>
+        <p><b>b)</b> M est sur [AB], N est sur [AC]. Les droites (MN) et (BC) sont parallèles. D'après le théorème de Thalès : <span class="eqs"><span class="cb"><span class="fr"><span>AM</span><span>AB</span></span></span> = <span class="cr"><span class="fr"><span>AN</span><span>AC</span></span></span> = <span class="cv"><span class="fr"><span>MN</span><span>BC</span></span></span></span></p><p><span class="eqs"><span class="fr"><span>4</span><span>7,5</span></span> = <span class="fr"><span>4,8</span><span>BC</span></span></span>, donc BC = <span class="fr"><span>7,5 × 4,8</span><span>4</span></span> = <b>9 m</b>.</p>
+        <p><b>c)</b> [BC] est un côté du grand triangle : BC est plus grand que MN, donc plus de 4,8 m.</p><p>Piège classique : Lina a écrit le dernier quotient <b>à l'envers</b>. MN va en haut, BC va en bas.</p>
+        <p><b>d)</b> H est le milieu de [BC] : BH = 4,5 m. Le triangle ABH est rectangle en H.</p><p>D'après le théorème de Pythagore : AH² = 7,5² − 4,5² = 56,25 − 20,25 = 36, donc AH = 6 m.</p>
+        <p>(AH) coupe [MN] en K. (MK) et (BH) sont parallèles. D'après le théorème de Thalès dans le triangle ABH : <span class="eqs"><span class="fr"><span>AM</span><span>AB</span></span> = <span class="fr"><span>AK</span><span>AH</span></span></span>, donc <span class="eqs"><span class="fr"><span>4</span><span>7,5</span></span> = <span class="fr"><span>AK</span><span>6</span></span></span> et AK = <span class="fr"><span>4 × 6</span><span>7,5</span></span> = 3,2 m.</p><p>6 − 3,2 = 2,8. La mezzanine est à <b>2,8 m</b> du sol.</p></div>
+    </article></div>
+    <div class="col"><article class="ex plus">
+      <div class="ex-tete"><h3>Pour aller plus loin · Le théâtre d'ombres</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+      <p>Une lampe est posée au sol, au point L. Un mur vertical est à 3&nbsp;m de la lampe.</p>
+      <p>Entre les deux, une figurine [PQ] tient debout. Elle mesure 20&nbsp;cm. Ses pieds P sont à 40&nbsp;cm de la lampe.</p>
+      <p>Sur le mur, son ombre [RT] part du sol, en R.</p>
+      <p><b>a)</b> Fais un schéma avec toutes les lettres et les longueurs.</p>
+      <p><b>b)</b> Calcule la hauteur RT de l'ombre.</p>
+      <p><b>c)</b> On veut un géant de 2&nbsp;m. À quelle distance de la lampe place-t-on la figurine&nbsp;?</p>
+      <div class="defi"><p><span class="tag">Défi ★★★</span><b>d)</b> La figurine est à <var>d</var> cm de la lampe. Exprime la hauteur de l'ombre avec <var>d</var>.</p><p>On divise <var>d</var> par 2. Que devient l'ombre&nbsp;? Prouve-le.</p></div>
+      <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+      <div class="ast" hidden><p>a) Le sol est la droite (LR). L, Q et T sont alignés : c'est le rayon de lumière.</p><p>b) Attention aux unités&nbsp;! Mets tout en cm.</p><p>Défi : refais le calcul du b) en gardant la lettre <var>d</var>.</p></div>
+      <div class="sol" hidden><p><b>a)</b></p>
+        <svg class="cab" viewBox="0 0 330 200" role="img" aria-label="Triangle LRT. P est sur [LR] et Q est sur [LT]. LP = 40 cm, LR = 300 cm, PQ = 20 cm. Schéma, pas à l'échelle."><path d="M30 160L290 30V160Z" fill="#fff4b8"/><path d="M30 160L110 120V160Z" fill="#bcd0ff"/><path d="M30 160L290 30" stroke="#c98a00" stroke-width="4"/><path d="M15 160H310" stroke="#1b2a5e" stroke-width="4"/><path d="M290 160V30M110 160V120" stroke="#17703f" stroke-width="6" stroke-linecap="round"/><g font-family="'Source Sans 3',sans-serif" font-weight="700" font-size="20" fill="#1b2a5e" text-anchor="middle"><text x="18" y="150">L</text><text x="110" y="180">P</text><text x="104" y="110">Q</text><text x="290" y="180">R</text><text x="290" y="22">T</text></g><g font-family="'Source Sans 3',sans-serif" font-weight="700" font-size="16" fill="#56608a"><text x="118" y="146">20 cm</text><text x="44" y="180">40 cm</text><text x="150" y="196">LR = 300 cm</text></g></svg>
+        <p>Le schéma n'est pas à l'échelle.</p>
+        <p><b>b)</b> P est sur [LR], Q est sur [LT]. La figurine et le mur sont verticaux, donc (PQ) et (RT) sont parallèles. D'après le théorème de Thalès : <span class="eqs"><span class="cb"><span class="fr"><span>LP</span><span>LR</span></span></span> = <span class="cr"><span class="fr"><span>LQ</span><span>LT</span></span></span> = <span class="cv"><span class="fr"><span>PQ</span><span>RT</span></span></span></span></p><p><span class="eqs"><span class="fr"><span>40</span><span>300</span></span> = <span class="fr"><span>20</span><span>RT</span></span></span>, donc RT = <span class="fr"><span>300 × 20</span><span>40</span></span> = <b>150 cm</b>, soit 1,5 m.</p>
+        <p><b>c)</b> <span class="eqs"><span class="fr"><span>LP</span><span>300</span></span> = <span class="fr"><span>20</span><span>200</span></span></span>, donc LP = <span class="fr"><span>300 × 20</span><span>200</span></span> = <b>30 cm</b>.</p>
+        <p><b>d)</b> <span class="eqs"><span class="fr"><span><var>d</var></span><span>300</span></span> = <span class="fr"><span>20</span><span>RT</span></span></span>, donc RT = <span class="fr"><span>300 × 20</span><span><var>d</var></span></span> = <span class="fr"><span>6&nbsp;000</span><span><var>d</var></span></span>.</p><p>Notons <var>e</var> la moitié de <var>d</var> : <var>d</var> = 2<var>e</var>. Avant, RT = <span class="fr"><span>6&nbsp;000</span><span>2<var>e</var></span></span> = <span class="fr"><span>3&nbsp;000</span><span><var>e</var></span></span>. Après, RT = <span class="fr"><span>6&nbsp;000</span><span><var>e</var></span></span>. L'ombre est <b>deux fois plus grande</b>.</p></div>
+    </article></div>
+  </div>
+</section>
+
+<!-- ======================= Bilan ======================= -->
+<section class="bilan" id="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <div class="bil"><div>
+    <p style="margin:4px 0">Pour calculer une longueur, ici <span class="num">EF</span> :</p>
+    <ol><li>Je rédige et j'écris l'<b>égalité des trois quotients</b>.</li><li>Je <b>remplace</b> par les longueurs connues.</li><li>Je <b>garde deux quotients</b> : celui de EF, et celui où je connais tout.</li><li>Je multiplie les deux nombres <span class="dg">en diagonale</span>, je divise par <span class="dv">le troisième</span>. En haut ou en bas, c'est le même geste.</li><li>Je <b>vérifie</b> : un côté du petit triangle est plus court que celui du grand.</li></ol></div>
+    <svg class="figt" viewBox="0 0 560 410" role="img" aria-label="Triangle RST. E est sur [RS], F est sur [RT]." data-fig='{"n":"RSTEF","a":[180,55,-60],"k":0.4,"coul":1}'></svg></div>
+  <div class="cahier" style="margin-top:8px"><p>E est sur [RS], F est sur [RT]. RE = 4 cm, RS = 10 cm, ST = 15 cm.</p><p>Les droites (EF) et (ST) sont parallèles.</p><p>D'après le théorème de Thalès : <span class="eqs"><span class="cb"><span class="fr"><span>RE</span><span>RS</span></span></span> = <span class="cr"><span class="fr"><span>RF</span><span>RT</span></span></span> = <span class="cv"><span class="fr"><span>EF</span><span>ST</span></span></span></span></p>
+    <p class="gros"><span class="eqs"><span class="fr"><span><span class="dg">4</span></span><span><span class="dv">10</span></span></span> = <span class="fr"><span>EF</span><span><span class="dg">15</span></span></span></span></p><p class="rep">donc EF = <span class="fr"><span>4 × 15</span><span>10</span></span> = 6 cm.</p></div>
+</section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", Q = "#1b2a5e", BLEU = "#1f56d6", ROUGE = "#c22432", VERT = "#17703f", JA = "#fff4b8", CIEL = "#bcd0ff";
+  var $ = function(i){ return document.getElementById(i); };
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CX = 280, CY = 205, R = 156;
+  function el(tag, at, parent, html){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+  function fr(a, b){ return '<span class="fr"><span>' + a + "</span><span>" + b + "</span></span>"; }
+  var C3 = ["cb", "cr", "cv"];
+  function egalite(q, combien){ return '<span class="eqs">' + q.slice(0, combien).map(function(f, i){ return '<span class="' + C3[i] + '">' + fr(f[0], f[1]) + "</span>"; }).join(" = ") + "</span>"; }
+
+  /* ---------- la figure : a = place des trois sommets sur un cercle (degrés), n = noms (sommet commun, B, C, M, N), k = petit ÷ grand ---------- */
+  function points(o, tour){
+    var P = {}, r = Math.PI / 180, n = o.n;
+    [0, 1, 2].forEach(function(i){ var t = (o.a[i] + (tour || 0)) * r; P[n[i]] = [CX + R * Math.cos(t), CY + R * Math.sin(t)]; });
+    function sur(b, k){ var A = P[n[0]], B = P[n[b]]; return [A[0] + k * (B[0] - A[0]), A[1] + k * (B[1] - A[1])]; }
+    P[n[3]] = sur(1, o.k); P[n[4]] = sur(2, o.k);
+    if (o.k2) { P[o.n2[0]] = sur(1, o.k2); P[o.n2[1]] = sur(2, o.k2); }
+    return P;
+  }
+  function chemin(P, l, f){ return "M" + l.split("").map(function(c){ return P[c][0].toFixed(1) + " " + P[c][1].toFixed(1); }).join("L") + (f ? "Z" : ""); }
+  function dehors(P, a, b, c){ /* direction perpendiculaire à (ab), du côté opposé à c */
+    var x = P[b][1] - P[a][1], y = P[a][0] - P[b][0], l = Math.hypot(x, y); x /= l; y /= l;
+    if ((P[c][0] - P[a][0]) * x + (P[c][1] - P[a][1]) * y > 0) { x = -x; y = -y; } return [x, y];
+  }
+  function mot(g, x, y, t, c, taille){ return el("text", { x: x.toFixed(1), y: (y + (taille || 30) * .34).toFixed(1), "text-anchor": "middle", "font-size": taille || 30, "font-weight": 700, "font-family": "'Source Sans 3',sans-serif", fill: c || Q, stroke: "#fff", "stroke-width": 5, "paint-order": "stroke", "stroke-linejoin": "round" }, g, t); }
+  function dessine(g, o, v){
+    v = v || {}; g.innerHTML = "";
+    var P = points(o, v.tour), n = o.n, S = n[0], B = n[1], C = n[2], M = n[3], N = n[4];
+    
+    el("path", { d: chemin(P, S + B + C, 1), fill: v.grand || o.coul || v.acro ? JA : "#fff", stroke: "none" }, g);
+    if (v.petit || o.coul || v.acro) el("path", { d: chemin(P, S + M + N, 1), fill: CIEL }, g);
+    
+    var c = o.coul || v.coul ? [BLEU, ROUGE, VERT] : [Q, Q, Q], w = o.coul || v.coul ? 6 : 4;
+    if (!v.acro) { trait(g, P, S + B, c[0], w); trait(g, P, S + C, c[1], w); trait(g, P, B + C, c[2], w); trait(g, P, M + N, c[2], w); if (o.k2) trait(g, P, o.n2[0] + o.n2[1], c[2], w); }
+    else { el("path", { d: chemin(P, S + B + C, 1), fill: "none", stroke: Q, "stroke-width": 4, "stroke-linejoin": "round" }, g); }
+    (v.plus || []).forEach(function(q){ trace(g, P, q); });
+    [S, B, C].forEach(function(l){ var x = P[l][0] - CX, y = P[l][1] - CY, e = v.acro && l !== S ? 1.36 : 1.17; mot(g, CX + x * e, CY + y * (v.acro && l !== S ? 1.1 : e), l, v.vise === l ? "#d62839" : Q, v.vise === l ? 40 : 30); });
+    var u = dehors(P, S, B, C), z = dehors(P, S, C, B);
+    [[M, u], [N, z]].concat(o.k2 ? [[o.n2[0], u], [o.n2[1], z]] : []).forEach(function(q){ mot(g, P[q[0]][0] + q[1][0] * 25, P[q[0]][1] + q[1][1] * 25, q[0]); });
+    if (v.long) { /* longueurs écrites au milieu des segments */
+      v.long.forEach(function(q){ var a = P[q[0][0]], b = P[q[0][1]], d = q[0][0] === M && q[0][1] === N ? dehors(P, M, N, S) : q[0] === B + C ? dehors(P, B, C, S) : q[2] ? z : u; mot(g, (a[0] + b[0]) / 2 + d[0] * 19, (a[1] + b[1]) / 2 + d[1] * 19, q[1], "#56608a", 25); });
+    }
+    if (v.vise) { var e = el("circle", { cx: P[S][0], cy: P[S][1], r: 9, fill: "#d62839", stroke: "#fff", "stroke-width": 3, "class": v.anime ? "pulse" : "" }, g); void e; }
+  }
+  function trait(g, P, l, c, w){ return el("path", { d: chemin(P, l), stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none" }, g); }
+  function trace(g, P, q){ /* q : { l, c, w, d (délai), f (fermé), a (animé) } */
+    var p = el("path", { d: chemin(P, q.l, q.f), stroke: q.c, "stroke-width": q.w, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g);
+    if (q.a && !calme) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + (L + 40); p.style.strokeDashoffset = L; p.style.opacity = 0; p.animate([{ strokeDashoffset: L, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: q.f ? 1500 : 800, delay: (q.d || 0) * 1000, fill: "forwards", easing: "ease-in-out" }); }
+  }
+
+
+  /* ---------- Gaston, le bouledogue en skate (roues posées en 0,0) ---------- */
+  function gaston(joie){ return '<path d="M-44-17Q-38-11-30-11H30Q38-11 45-18" fill="none" stroke="#1b2a5e" stroke-width="9" stroke-linecap="round"/><path d="M-44-17Q-38-11-30-11H30Q38-11 45-18" fill="none" stroke="#e0402f" stroke-width="4.500" stroke-linecap="round"/><circle cx="-24" cy="-5" r="5.500" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/><circle cx="24" cy="-5" r="5.500" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.500"/>' +
+    '<path d="M-22-34V-19M-12-32V-19M8-32V-19M18-34V-19" stroke="#1b2a5e" stroke-width="10" stroke-linecap="round"/><path d="M-22-34V-19M-12-32V-19M8-32V-19M18-34V-19" stroke="#d8a670" stroke-width="5.500" stroke-linecap="round"/><path d="M-29-44q-9-3-8-10" fill="none" stroke="#1b2a5e" stroke-width="6" stroke-linecap="round"/><path d="M-32-42Q-32-58-10-58H14Q28-54 26-38Q20-26-6-27Q-32-27-32-42Z" fill="#d8a670" stroke="#1b2a5e" stroke-width="3"/><path d="M8-29Q24-28 26-42Q18-38 8-29Z" fill="#fff"/><path d="M10-50Q18-42 30-42" fill="none" stroke="#1f56d6" stroke-width="6" stroke-linecap="round"/>' +
+    '<ellipse cx="27" cy="-60" rx="19" ry="17" fill="#d8a670" stroke="#1b2a5e" stroke-width="3"/>' + (joie ? '<path d="M34-46Q42-34 46-47Z" fill="#ff8f8a" stroke="#1b2a5e" stroke-width="2"/>' : "") + '<path d="M26-53Q28-44 38-45Q50-46 48-55Q46-62 37-61Q27-61 26-53Z" fill="#fff" stroke="#1b2a5e" stroke-width="2.500"/><ellipse cx="43" cy="-59" rx="5" ry="3.500" fill="#1b2a5e"/><circle cx="29" cy="-65" r="3.200" fill="#1b2a5e"/><circle cx="30" cy="-66" r="1" fill="#fff"/><path d="M9-66Q7-83 27-83Q43-83 44-70H58Q58-66 50-66Z" fill="#1f56d6" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M12-64Q4-62 8-50Q16-52 18-62Z" fill="#a9713c" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/>'; }
+  $("masc").innerHTML = gaston(1);
+
+  /* ---------- le tremplin vu de côté, à l'échelle : o.s pixels pour 1 cm ---------- */
+  var AX = 122, SOL = 285;
+  function tremplin(g, o){ /* o : s, m, b (distances de A), h (hauteur en b), pli, geo, poteau (0 à 1), petit, t (place de Gaston : <0 au sol, 0 à 1 sur la planche, >1 en l'air), bout (longueur de planche), étiquettes */
+    var s = o.s, X = function(d){ return AX + d * s; }, Y = function(d){ return SOL - d * o.h / o.b * s; }, bout = o.bout || o.b, h = "";
+    var P = { A: [AX, SOL], B: [X(o.b), SOL], C: [X(o.b), Y(o.b)], M: [X(o.m), SOL], N: [X(o.m), Y(o.m)] };
+    h += '<rect width="664" height="392" fill="#fff"/><rect width="664" height="' + SOL + '" fill="#eaf5ff"/><circle cx="60" cy="50" r="21" fill="#ffd84a"/><g fill="#d3def0"><path d="M0 285V190H70V165H130V210H200V150H262V285ZM330 285V200H390V176H452V285ZM500 285V160H560V205H664V285Z"/></g><g fill="#eaf5ff"><path d="M18 206h12v14H18zM42 206h12v14H42zM88 182h10v14H88zM110 182h10v14h-10zM214 168h12v14h-12zM238 168h12v14h-12zM214 196h12v14h-12zM404 192h12v14h-12zM428 192h12v14h-12zM514 178h12v14h-12zM538 178h12v14h-12z"/></g><rect y="' + SOL + '" width="664" height="8" fill="#8d97b5"/>';
+    if (o.geo) h += '<path class="coul" d="' + chemin(P, "ABC", 1) + '" fill="#fff4b8"/><path class="coul" d="' + chemin(P, "AMN", 1) + '" fill="#bcd0ff"/>';
+    g.innerHTML = h;
+    function poteau(d, haut, vert){ var x = X(d), y = SOL - haut * s; if (haut <= 0) return; el("path", { d: "M" + x + " " + SOL + "V" + y, stroke: Q, "stroke-width": vert ? 0 : 15 }, g); el("path", { d: "M" + x + " " + SOL + "V" + y, stroke: vert ? VERT : "#d99a55", "stroke-width": vert ? 8 : 9 }, g); }
+    if (o.petit) poteau(o.petit, o.petit * o.h / o.b, 0);
+    if (!o.sansBC) poteau(o.b, o.h, o.geo);
+    if (o.geo || o.poteau) poteau(o.m, o.m * o.h / o.b * (o.geo ? 1 : o.poteau), o.geo);
+    /* la planche, droite ou pliée */
+    var L = [X(bout), Y(bout)], pli = o.pli || 0, ctl = [(AX + L[0]) / 2, (SOL + L[1]) / 2 + pli], d = "M" + AX + " " + SOL + "Q" + ctl + " " + L;
+    el("path", { d: d, stroke: Q, "stroke-width": o.geo ? 5 : 13, fill: "none", "stroke-linecap": "round" }, g); if (!o.geo) el("path", { d: d, stroke: "#c9803a", "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, g);
+    (o.plus || []).forEach(function(q){ trace(g, P, q); });
+    if (o.t != null) {
+      var x, y, a, t = o.t, pente = Math.atan2(L[1] - SOL, L[0] - AX), sol = o.geo ? 0 : 6;
+      if (t < 0) { x = AX + t * 250; y = SOL; a = 0; sol = 0; }
+      else if (t <= 1) { x = (1 - t) * (1 - t) * AX + 2 * t * (1 - t) * ctl[0] + t * t * L[0]; y = (1 - t) * (1 - t) * SOL + 2 * t * (1 - t) * ctl[1] + t * t * L[1]; a = Math.atan2((1 - t) * (ctl[1] - SOL) + t * (L[1] - ctl[1]), (1 - t) * (ctl[0] - AX) + t * (L[0] - ctl[0])); }
+      else { var z = (t - 1) * 100; x = L[0] + z; y = L[1] + Math.tan(pente) * z * 1.5 + z * z * .0022; a = pente * .8; }
+      el("g", { transform: "translate(" + x.toFixed(1) + " " + (y - sol).toFixed(1) + ") rotate(" + (a * 57.3).toFixed(1) + ") scale(" + s * .43 + ")" }, g, gaston(o.joie));
+    }
+    if (o.geo) [["A", 0, 24], ["B", 0, 24], ["C", -4, -22], ["M", 0, 24], ["N", -8, -22]].forEach(function(q){ var p = P[q[0]]; el("circle", { cx: p[0], cy: p[1], r: 6, fill: Q, stroke: "#fff", "stroke-width": 2 }, g); mot(g, p[0] + q[1], p[1] + q[2], q[0], Q, 28); });
+    function cote(b, y, t){ var x1 = AX, x2 = X(b), m = (x1 + x2) / 2; el("path", { d: "M" + x1 + " " + y + "H" + (m - 46) + "M" + (m + 46) + " " + y + "H" + x2 + "M" + x1 + " " + (y - 7) + "v14M" + x2 + " " + (y - 7) + "v14", stroke: BLEU, "stroke-width": 3, fill: "none" }, g); mot(g, m, y, t, BLEU, 25); }
+    if (o.am) cote(o.m, 337, o.am); if (o.ab) cote(o.b, 369, o.ab);
+    if (o.bc) mot(g, P.B[0] + (o.bc === "?" ? 24 : 47), (P.C[1] + SOL) / 2, o.bc, VERT, o.bc === "?" ? 42 : 27);
+    if (o.mn) mot(g, P.M[0] + (o.mn === "?" ? 22 : 43), (P.N[1] + SOL) / 2 + 2, o.mn, VERT, o.mn === "?" ? 38 : 26);
+    if (o.cri) mot(g, o.cri[0], o.cri[1], o.cri[2], "#d62839", 33);
+  }
+  var LIG = function(){ return '<p class="t">Au cahier</p><p>M est sur [AB], N est sur [AC].</p><p>Les droites (MN) et (BC) sont parallèles.</p>'; };
+  var EG = [["AM", "AB"], ["AN", "AC"], ["MN", "BC"]];
+  var dg = function(x){ return '<span class="dg">' + x + "</span>"; }, dv = function(x){ return '<span class="dv">' + x + "</span>"; };
+  function e2(a, b){ return '<p class="gros"><span class="eqs"><span class="cb">' + a + '</span> = <span class="cv">' + b + "</span></span></p>"; }
+  function e3(a, b, c){ return '<p class="gros"><span class="eqs"><span class="cb">' + a + '</span> = <span class="cr">' + b + '</span> = <span class="cv">' + c + "</span></span></p>"; }
+  function joue(p, S, scn){ /* moteur commun : p préfixe, S étapes, scn(k, anime) dessine ; renvoie de quoi changer d'étapes */
+    var k = 0, next = $(p + "-next"), prec = $(p + "-prec");
+    function rendu(A){ var s = S[k]; scn(k, A && !calme); $(p + "-cap").innerHTML = s.cap; $(p + "-cahier").innerHTML = s.cah; var v = $(p + "-verif"); v.hidden = !s.ver; v.innerHTML = s.ver || ""; next.disabled = k === S.length - 1; prec.disabled = !k; $(p + "-compteur").textContent = "Étape " + (k + 1) + " sur " + S.length; }
+    next.onclick = function(){ if (k < S.length - 1) { k++; rendu(true); } }; prec.onclick = function(){ if (k) { k--; rendu(false); } };
+    $(p + "-rejoue").onclick = function(){ rendu(true); };
+    return function(S2, scn2){ S = S2; scn = scn2; k = 0; rendu(false); };
+  }
+  function choix(p, noms, prend){ var z = $(p + "-choix"); noms.forEach(function(t, i){ var b = document.createElement("button"); b.className = "chip"; b.innerHTML = t; b.onclick = function(){ [].forEach.call(z.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); prend(i); }; z.appendChild(b); }); z.firstChild.click(); }
+  function film(etat, duree, dessin){ var t0 = null, moi = etat.n = (etat.n || 0) + 1; (function pas(t){ if (moi !== etat.n) return; if (t0 === null && t) t0 = t; var u = t0 === null ? 0 : Math.min(1, (t - t0) / duree); dessin(u); if (u < 1) requestAnimationFrame(pas); })(); }
+  function stop(etat){ etat.n = (etat.n || 0) + 1; }
+  var part = function(u, a, b){ return Math.max(0, Math.min(1, (u - a) / (b - a))); };
+
+  var TH = "<p>D'après le théorème de Thalès :</p>" + '<p class="gros">' + egalite(EG, 3) + "</p>", vide = '<p class="t">Au cahier</p><p>&nbsp;</p><p>&nbsp;</p>';
+  function lueur(A, sauf){ return [["AM", BLEU], ["AB", BLEU], ["MN", VERT], ["BC", VERT]].filter(function(q){ return q[0] !== sauf; }).map(function(q, i){ return { l: q[0], c: q[1], w: 14, a: A, d: .2 + i * .9 }; }); }
+  var REGLE = "<p>On multiplie " + dg("en diagonale") + ", on divise par " + dv("le troisième") + ".</p>";
+
+  function lueur(A, l){ return l.map(function(q, i){ return { l: q[0], c: q[1], w: 14, a: A, d: .2 + i * .9 }; }); }
+  var vide = '<p class="t">Au cahier</p><p>&nbsp;</p><p>&nbsp;</p>';
+  var REGLE = "<p>Je multiplie les deux nombres " + dg("en diagonale") + ", je divise par " + dv("le troisième") + ".</p>";
+
+  /* ---------- activité 1 : la rédaction sur un triangle ---------- */
+  (function(){
+    var g = $("a1-svg"), COUL = [BLEU, ROUGE, VERT];
+    /* n : sommet commun, B, C, M, N ; p : petit et grand côté connus (quotient 0) ; i : quotient de l'inconnue ; bas : l'inconnue est en bas ; x : longueur connue ; res */
+    var FIG = [
+      { n: "ABCMN", a: [252.4, 170.3, 9.7], k: .6, p: [6, 10], i: 2, x: 15, res: "9" },
+      { n: "DEFGH", a: [199.1, 51.1, 318.9], k: .4, p: [8, 20], i: 2, bas: 1, x: 6, res: "15" },
+      { n: "KLPRS", a: [54.6, 331.8, 220.2], k: .625, p: [5, 8], i: 1, x: 12, res: "7,5" }
+    ];
+    function etapes(o){
+      var n = o.n, S = n[0], B = n[1], C = n[2], M = n[3], N = n[4], q = [[S + M, S + B], [S + N, S + C], [M + N, B + C]], u = q[o.i], inc = u[o.bas ? 1 : 0], con = u[o.bas ? 0 : 1], c = C3[o.i];
+      var don = '<span class="donnees">' + q[0][0] + " = " + o.p[0] + " cm, " + q[0][1] + " = " + o.p[1] + " cm, " + con + " = " + o.x + " cm</span>";
+      var L = ["<p>" + M + " est sur [" + S + B + "], " + N + " est sur [" + S + C + "].</p>", "<p>Les droites (" + M + N + ") et (" + B + C + ") sont parallèles.</p>", "<p>D'après le théorème de Thalès :</p>" + '<p class="gros">' + egalite(q, 3) + "</p>"];
+      function lig(j){ return j === 0 ? fr(o.p[0], o.p[1]) : j === o.i ? (o.bas ? fr(o.x, inc) : fr(inc, o.x)) : '<span class="pale">' + fr(q[j][0], q[j][1]) + "</span>"; }
+      var trois = '<p class="gros"><span class="eqs">' + [0, 1, 2].map(function(j){ return '<span class="' + C3[j] + '">' + lig(j) + "</span>"; }).join(" = ") + "</span></p>";
+      function deux(h){ var d = h ? dg : String, v = h ? dv : String; return '<p class="gros"><span class="eqs"><span class="cb">' + (o.bas ? fr(v(o.p[0]), d(o.p[1])) : fr(d(o.p[0]), v(o.p[1]))) + '</span> = <span class="' + c + '">' + (o.bas ? fr(d(o.x), inc) : fr(inc, d(o.x))) + "</span></span></p>"; }
+      var calc = '<p class="rep">donc ' + inc + " = " + (o.bas ? fr(o.p[1] + " × " + o.x, o.p[0]) : fr(o.p[0] + " × " + o.x, o.p[1])) + " = " + o.res + "&nbsp;cm.</p>";
+      function cah(l){ return '<p class="t">Au cahier</p>' + l.map(function(x, j){ return j === l.length - 1 ? '<div class="neuf">' + x + "</div>" : x; }).join(""); }
+      return [
+        { cap: "(" + M + N + ") et (" + B + C + ") sont parallèles. " + don + ". On cherche <b>" + inc + "</b>.", cah: vide },
+        { cap: "<b>1. Je place les points</b> du petit triangle sur les côtés du grand.", cah: cah(L.slice(0, 1)) },
+        { cap: "<b>2. Je dis que les droites sont parallèles.</b> Sans cette phrase, pas de Thalès&nbsp;!", cah: cah(L.slice(0, 2)) },
+        { cap: "<b>3. J'écris l'égalité.</b> Petit triangle en haut, grand triangle en bas.", cah: cah(L) },
+        { cap: "<b>4. Je remplace</b> par les longueurs connues.<br>" + don, cah: cah(L.concat(trois)), ver: "<p>Je garde <b>deux quotients</b> : celui de " + inc + ", et celui où je connais tout.</p>" },
+        { cap: "<b>5. Je calcule.</b> C'est le produit en croix.", cah: cah(L.concat(deux(1), calc)), ver: REGLE },
+        { cap: "<b>6. Je vérifie.</b> Le résultat est-il possible&nbsp;?", cah: cah(L.concat(deux(0) + calc)), ver: "<p>" + inc + (o.bas ? " est un côté du <b>grand</b> triangle : " + o.res + " &gt; " + o.x : " est un côté du <b>petit</b> triangle : " + o.res + " &lt; " + o.x) + ". C'est possible.</p>" }
+      ];
+    }
+    var pose = joue("a1", [], null);
+    choix("a1", ["Triangle 1", "Triangle 2", "Triangle 3"], function(j){
+      var o = FIG[j], n = o.n, q = [[n[0] + n[3], n[0] + n[1]], [n[0] + n[4], n[0] + n[2]], [n[3] + n[4], n[1] + n[2]]];
+      pose(etapes(o), function(k, A){
+        var v = { plus: [] };
+        if (k === 1) v.plus = lueur(A, [[q[0][1], BLEU], [q[1][1], ROUGE]]);
+        if (k === 2) v.plus = lueur(A, [[q[2][0], VERT], [q[2][1], VERT]]);
+        if (k >= 3) v.coul = v.petit = v.grand = 1;
+        if (k === 4) v.plus = lueur(A, [[q[0][0], BLEU], [q[0][1], BLEU], [q[o.i][0], COUL[o.i]], [q[o.i][1], COUL[o.i]]]);
+        if (k === 6) v.plus = lueur(A, [[q[o.i][0], COUL[o.i]], [q[o.i][1], COUL[o.i]]]);
+        dessine(g, o, v);
+        var X = [], Y = [], P = points(o); g.querySelectorAll("text").forEach(function(e){ X.push(+e.getAttribute("x")); Y.push(+e.getAttribute("y") - 10); }); for (var c in P) { X.push(P[c][0]); Y.push(P[c][1]); }
+        var x0 = Math.min.apply(0, X) - 26, x1 = Math.max.apply(0, X) + 26, y0 = Math.min.apply(0, Y) - 24, y1 = Math.max.apply(0, Y) + 24, H = Math.max(y1 - y0, (x1 - x0) / 1.6), W = H * 1.6; /* figure centrée, même cadre pour les trois triangles */
+        g.setAttribute("viewBox", [(x0 + x1 - W) / 2, (y0 + y1 - H) / 2, W, H].map(Math.round).join(" "));
+      });
+    });
+  })();
+
+  /* ---------- activité 2 : Gaston ---------- */
+  (function(){
+    var g = $("a2-svg"), E = {}, TH = "<p>D'après le théorème de Thalès :</p>" + '<p class="gros">' + egalite(EG, 3) + "</p>";
+    var ATOI = '<p class="t">Au cahier</p><p><b>À toi&nbsp;!</b> Rédige tout,</p><p>comme dans l\'activité 1.</p>';
+    var M1 = { s: 2.1, m: 120, b: 200, h: 60, ab: "200 cm", bc: "60 cm" }, M2 = { s: 1.42, m: 200, b: 300, h: 90, am: "200 cm", ab: "300 cm", mn: "60 cm", bc: "?" };
+    function copie(o){ var c = {}; for (var x in o) c[x] = o[x]; return c; }
+    var S1 = [
+      { cap: "<b>Gaston</b> fait du skate. On lui construit un tremplin : une planche, et un poteau de 60 cm au bout. Ça va tenir&nbsp;?", cah: vide },
+      { cap: "Aïe, la planche <b>plie</b>&nbsp;! Il faut un deuxième poteau dessous, à 120 cm du départ. <b>À quelle hauteur le couper&nbsp;?</b>", cah: vide, ver: "<p><b>Pourquoi ne pas mesurer sous la planche&nbsp;?</b></p>" },
+      { cap: "La planche plie, donc la mesure serait fausse. On dessine une planche <b>bien droite</b>. On cherche <b>MN</b>.", cah: ATOI, ver: "<p>Les deux poteaux sont verticaux. Que peut-on dire de (MN) et (BC)&nbsp;?</p>" },
+      { cap: "On compare avec ton cahier.", cah: LIG() + TH + e2(fr(dg("120"), dv("200")), fr("MN", dg("60"))) + '<p class="rep">donc MN = ' + fr("120 × 60", "200") + " = 36 cm.</p>", ver: "<p>Je vérifie : 36 &lt; 60. C'est possible.</p>" },
+      { cap: "On coupe le poteau à <b>36 cm</b>. La planche reste droite, et Gaston s'envole&nbsp;!", cah: LIG() + TH + e2(fr("120", "200"), fr("MN", "60")) + '<p class="rep">donc MN = ' + fr("120 × 60", "200") + " = 36 cm.</p><p>On coupe le poteau à 36 cm.</p>" }
+    ];
+    function V1(k, A){
+      stop(E); var b = copie(M1);
+      if (k === 0) { b.t = -.26; tremplin(g, b); }
+      else if (k === 1) { b.am = "120 cm"; var plie = function(t){ b.t = t; b.pli = 88 * Math.pow(part(t, 0, .6), .8); b.cri = t > .5 ? [300, 80, "Aïe !"] : null; tremplin(g, b); }; if (A) film(E, 2600, function(u){ plie(-.26 + .86 * (1 - (1 - u) * (1 - u))); }); else plie(.6); }
+      else if (k < 4) { b.geo = 1; b.am = "120 cm"; b.mn = k === 3 ? "36 cm" : "?"; tremplin(g, b); }
+      else { b.am = "120 cm"; b.joie = 1; var va = function(u){ b.poteau = part(u, 0, .25); b.t = u < .3 ? -.26 : -.26 + 1.96 * Math.pow(part(u, .3, 1), 1.25); b.bc = b.t > 1 ? "" : "60 cm"; b.cri = u > .93 ? [330, 60, "Wouaf !"] : null; tremplin(g, b); }; if (A) film(E, 4200, va); else va(1); }
+    }
+    var S2 = [
+      { cap: "On <b>prolonge</b> la planche tout droit, jusqu'à 300 cm du départ. <b>Quelle hauteur pour le nouveau poteau du bout&nbsp;?</b>", cah: ATOI },
+      { cap: "L'ancien poteau de 60 cm s'appelle maintenant [MN]. Le nouveau, c'est [BC].", cah: ATOI, ver: "<p>AM = 200 cm, AB = 300 cm, MN = 60 cm.</p>" },
+      { cap: "Cette fois, l'inconnue <b>BC</b> est en bas. Le geste est le même.", cah: LIG() + TH + e2(fr(dv("200"), dg("300")), fr(dg("60"), "BC")) + '<p class="rep">donc BC = ' + fr("300 × 60", "200") + " = 90 cm.</p>", ver: "<p>Je vérifie : 90 &gt; 60. C'est possible.</p>" },
+      { cap: "Un poteau de <b>90 cm</b> au bout, et c'est parti&nbsp;!", cah: LIG() + TH + e2(fr("200", "300"), fr("60", "BC")) + '<p class="rep">donc BC = ' + fr("300 × 60", "200") + " = 90 cm.</p><p>Le nouveau poteau mesure 90 cm.</p>" }
+    ];
+    function V2(k, A){
+      stop(E); var b = copie(M2);
+      if (k === 0) { b.petit = 120; b.poteau = 1; b.sansBC = 1; b.t = -.26; var al = function(u){ b.bout = 200 + 100 * part(u, .15, .9); b.bc = u > .9 ? "?" : ""; tremplin(g, b); }; if (A) film(E, 1800, al); else al(1); }
+      else if (k < 3) { b.geo = 1; if (k === 2) b.bc = "90 cm"; tremplin(g, b); }
+      else { b.petit = 120; b.poteau = 1; b.joie = 1; var va = function(u){ b.t = -.26 + 1.91 * Math.pow(u, 1.25); b.bc = b.t > 1 ? "" : "90 cm"; b.cri = u > .93 ? [330, 50, "Wouaf !"] : null; tremplin(g, b); }; if (A) film(E, 3400, va); else va(1); }
+    }
+    var pose = joue("a2", [], null);
+    choix("a2", ["Le poteau du milieu", "Plus haut&nbsp;!"], function(j){ if (j) pose(S2, V2); else pose(S1, V1); });
+  })();
+
+  /* ---------- chrono du petit test ---------- */
+  (function(){
+    var D = 12 * 60, reste = D, fin = 0, t = null, z = $("chrono"), go = $("chrono-go");
+    function aff(){ z.textContent = Math.floor(reste / 60) + ":" + ("0" + reste % 60).slice(-2); z.classList.toggle("fin", reste === 0); }
+    function stop(){ clearInterval(t); t = null; go.textContent = reste && reste < D ? "Reprendre ▶" : "Lancer le chrono ▶"; go.disabled = !reste; }
+    go.onclick = function(){ if (t) { stop(); return; } fin = Date.now() + reste * 1000; go.textContent = "Pause ❚❚"; t = setInterval(function(){ reste = Math.max(0, Math.round((fin - Date.now()) / 1000)); aff(); if (!reste) stop(); }, 250); };
+    $("chrono-raz").onclick = function(){ reste = D; stop(); aff(); };
+  })();
+
+  /* ---------- figures des exercices, astuces, solutions ---------- */
+  document.querySelectorAll("[data-fig]").forEach(function(s){
+    var o = JSON.parse(s.dataset.fig), P = points(o), X = [], Y = []; dessine(s, o);
+    s.querySelectorAll("text").forEach(function(e){ X.push(+e.getAttribute("x")); Y.push(+e.getAttribute("y") - 10); });
+    for (var c in P) { X.push(P[c][0]); Y.push(P[c][1]); }
+    var a = Math.min.apply(0, X) - 20, b = Math.min.apply(0, Y) - 20, w = Math.max.apply(0, X) + 20 - a, h = Math.max.apply(0, Y) + 20 - b;
+    s.setAttribute("viewBox", [a, b, w, h].map(Math.round).join(" ")); /* on enlève le blanc autour de la figure */
+  });
+  document.querySelectorAll("[data-ouvre]").forEach(function(b){ b.addEventListener("click", function(){ var z = b.closest(".ex").querySelector("." + b.dataset.ouvre); z.hidden = !z.hidden; b.setAttribute("aria-pressed", String(!z.hidden)); }); });
+})();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>
