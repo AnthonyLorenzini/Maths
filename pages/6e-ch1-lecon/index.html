@@ -5,79 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leçon — Numération entière et décimale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --orange-b:#F0B25B; --orange-bg:#FEF2E3; --orange-t:#B5680A;
-  --ink:#22303F;
-}
-* { box-sizing: border-box; }
-body { margin:0; font-family:'Work Sans',Arial,sans-serif; color:var(--ink); background:#EFEAE0; padding:20px 12px 60px; }
-.page { max-width: 860px; margin: 0 auto; background:#fff; border-radius:18px; padding:26px 30px 24px; box-shadow:0 10px 30px rgba(34,48,63,0.10); }
-header { display:flex; align-items:center; gap:18px; border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:16px; }
-.badge { flex:0 0 auto; width:64px; height:64px; border-radius:16px; background:var(--ink); color:#FFD75E; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:24px; display:flex; align-items:center; justify-content:center; transform:rotate(-4deg); }
-h1 { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:26px; margin:0; line-height:1.15; }
-.subtitle { font-size:13.5px; color:#6B7A8A; margin-top:4px; font-weight:500; }
-.objectifs { background:#F4F1EA; border-left:6px solid var(--ink); border-radius:10px; padding:10px 16px; margin-bottom:16px; font-size:13px; }
-.automatisme { background:#EAF1FB; border-left:6px solid #2B6CB0; border-radius:10px; padding:12px 16px; margin-bottom:14px; }
-.automatisme h2 { font-family:'Baloo 2',sans-serif; font-size:15px; color:#2B6CB0; margin:0 0 8px 0; }
-.automatisme ol { margin:0; padding-left:20px; font-size:13px; }
-.automatisme li { margin-bottom:2px; }
-.reveal-panel { display:none; margin-top:8px; font-size:12.5px; font-style:italic; color:#3B4C5E; border-top:1px dashed #B7CBE3; padding-top:6px; }
-.reveal-panel.show { display:block; }
-.toggle-btn { font-family:'Baloo 2',sans-serif; font-size:12px; padding:5px 12px; border-radius:16px; border:2px solid #2B6CB0; background:#fff; color:#2B6CB0; cursor:pointer; margin-top:6px; }
-.toggle-btn.astuce { border-color:#D8934C; color:#B5680A; }
-.toggle-btn.solution { border-color:#4CAF7D; color:#1E7A4C; }
-.toggle-btn:hover { filter:brightness(0.97); }
-.methode { background:#FFF9EC; border:2px dashed #D8B24C; border-radius:10px; padding:10px 16px; margin-bottom:18px; font-size:12.5px; }
-.methode b.tag { font-family:'Baloo 2',sans-serif; color:#9C7A17; display:block; margin-bottom:3px; font-size:13px; }
-.section-title { font-family:'Baloo 2',sans-serif; font-size:18px; margin:4px 0 12px 0; }
-.advanced-title { font-family:'Baloo 2',sans-serif; font-size:15px; color:var(--orange-t); margin:18px 0 10px 0; padding-top:12px; border-top:2px dashed var(--orange-b); }
-.exo { border:2px solid var(--orange-b); background:var(--orange-bg); border-radius:12px; padding:14px 18px; margin-bottom:14px; }
-.exo-title { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:14px; color:var(--orange-t); margin-bottom:6px; }
-.exo p { font-size:13px; margin:4px 0; line-height:1.5; }
-.exo p.q { margin:6px 0 2px 4px; }
-.schema { background:#fff; border-radius:8px; padding:8px; margin:8px 0; text-align:center; }
-.schema svg { max-width:100%; height:auto; }
-.btn-row { display:flex; gap:10px; margin-top:8px; }
-.panel { display:none; margin-top:8px; background:#fff; border-radius:8px; padding:10px 12px; font-size:12.5px; }
-.panel.show { display:block; }
-.panel.astuce-panel { border:1.5px dashed #D8934C; color:#7A5210; }
-.panel.solution-panel { border:1.5px dashed #4CAF7D; }
-.panel .label { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:12px; display:block; margin-bottom:4px; }
-.astuce-panel .label { color:#B5680A; }
-.solution-panel .label { color:#1E7A4C; }
-footer { margin-top:16px; font-size:11.5px; color:#8894A0; border-top:1.5px dashed #D8DEE4; padding-top:10px; }
-
-
-.rappel { background:#F4F1EA; border-left:6px solid var(--ink); border-radius:10px; padding:12px 16px; margin-bottom:18px; font-size:13.5px; line-height:1.5; }
-.card { border:2px solid #D8DEE4; border-radius:14px; padding:14px 18px; margin-bottom:16px; background:#fff; }
-.card h2 { font-family:'Baloo 2',sans-serif; font-size:18px; margin:0 0 6px 0; }
-.card p { font-size:13.5px; line-height:1.5; margin:6px 0; }
-.formula { background:#EAF1FB; border:2px solid #B7CBE3; border-radius:10px; padding:8px 12px; font-family:'Baloo 2',sans-serif; font-size:15px; margin:8px 0; }
-.outil { background:#FEF2E3; border:2px dashed #F0B25B; border-radius:12px; padding:10px 14px; margin-top:10px; }
-.outil .titre { font-family:'Baloo 2',sans-serif; font-weight:700; color:#B5680A; font-size:14px; margin-bottom:6px; }
-.outil label { font-size:13px; font-weight:600; }
-.outil input[type=text], .outil select { font-family:inherit; font-size:15px; padding:6px 10px; border:2px solid #D8B24C; border-radius:8px; background:#fff; color:var(--ink); }
-.outil input[type=text] { width:230px; max-width:100%; }
-.outil .res { margin-top:10px; font-size:14px; line-height:1.55; }
-.outil .err { color:#B3261E; font-weight:600; }
-.tabwrap { overflow-x:auto; margin-top:8px; }
-table.num { border-collapse:collapse; margin:0 auto; font-size:14px; }
-table.num th { background:#22303F; color:#fff; padding:5px 8px; font-weight:600; font-size:12px; border:1px solid #fff; }
-table.num th.cl { background:#2B6CB0; font-size:13px; }
-table.num th.dec { background:#B5680A; }
-table.num td { border:1px solid #B7CBE3; min-width:34px; height:38px; text-align:center; font-family:'Baloo 2',sans-serif; font-size:20px; background:#fff; }
-table.num td.virg { border:none; background:none; font-size:26px; min-width:22px; color:#B5680A; }
-table.num td.dec { background:#FFF9EC; border-color:#F0B25B; }
-table.num td.surl { background:#FFD75E; }
-.retenir { background:#E7F6EE; border-left:6px solid #4CAF7D; border-radius:10px; padding:10px 16px; font-size:13.5px; line-height:1.6; }
-.retenir ul { margin:4px 0 0 0; padding-left:20px; }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/cahier.css">
+<style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}</style>
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
 </head>
-<body>
+<body class="n6">
 <div class="page">
   <header>
     <div class="badge">C1</div>
@@ -88,7 +21,7 @@ table.num td.surl { background:#FFD75E; }
   </header>
 
   <div class="rappel">
-    <b>Notre système de numération est un système de position.</b> Un même <span class="gl" data-t="chiffre">chiffre</span> n'a pas la même valeur selon l'endroit où il est écrit : dans 505, le premier 5 vaut 500 et le second vaut 5. La position d'un <span class="gl" data-t="chiffre">chiffre</span> s'appelle son <b><span class="gl" data-t="rang">rang</span></b>.
+    <b>Notre système de numération est un système de position.</b> Un même <span class="gl" data-t="chiffre">chiffre</span> n'a pas la même valeur selon l'endroit où il est écrit : dans 505, le premier 5 vaut 500 et le second vaut 5. La position d'un <span class="gl" data-t="chiffre">chiffre</span> s'appelle son <b><span class="gl" data-t="rang">rang</span></b>.
   </div>
 
   <div class="card">
@@ -96,7 +29,7 @@ table.num td.surl { background:#FFD75E; }
     <p>On range les <span class="gl" data-t="chiffre">chiffres</span> dans un tableau. À gauche de la virgule, ils sont regroupés par <b><span class="gl" data-t="classe-nombre">classes</span></b> de trois <span class="gl" data-t="chiffre">chiffres</span> (<span class="gl" data-t="unite">unités</span>, <span class="gl" data-t="millier">milliers</span>, <span class="gl" data-t="million">millions</span>, <span class="gl" data-t="milliard">milliards</span>). À droite de la virgule, il y a les <span class="gl" data-t="dixieme">dixièmes</span>, les <span class="gl" data-t="centieme">centièmes</span>, les <span class="gl" data-t="millieme">millièmes</span>…</p>
     <div class="outil">
       <div class="titre">Essaie toi-même</div>
-      <label for="in-tab">Écris un nombre : </label>
+      <label for="in-tab">Écris un nombre : </label>
       <input type="text" id="in-tab" value="4725,306" inputmode="decimal" autocomplete="off">
       <button class="toggle-btn" onclick="tableau()">Placer dans le tableau</button>
       <div class="res" id="res-tab"></div>
@@ -106,10 +39,10 @@ table.num td.surl { background:#FFD75E; }
   <div class="card">
     <h2>Lire un nombre</h2>
     <p>On coupe la <span class="gl" data-t="partie-entiere">partie entière</span> en groupes de trois <span class="gl" data-t="chiffre">chiffres</span>, en partant de la droite, puis on lit chaque groupe suivi du nom de sa <span class="gl" data-t="classe-nombre">classe</span>. Pour la <span class="gl" data-t="partie-decimale">partie décimale</span>, on dit combien il y a de <span class="gl" data-t="dixieme">dixièmes</span>, de <span class="gl" data-t="centieme">centièmes</span> ou de <span class="gl" data-t="millieme">millièmes</span>.</p>
-    <div class="formula">47 305 210 → quarante-sept <span class="gl" data-t="million">millions</span> trois cent cinq mille deux cent dix</div>
+    <div class="formula">47 305 210 → quarante-sept <span class="gl" data-t="million">millions</span> trois cent cinq mille deux cent dix</div>
     <div class="outil">
       <div class="titre">Essaie toi-même</div>
-      <label for="in-lire">Écris un nombre : </label>
+      <label for="in-lire">Écris un nombre : </label>
       <input type="text" id="in-lire" value="3040007" inputmode="decimal" autocomplete="off">
       <button class="toggle-btn" onclick="lireNombre()">Lire le nombre</button>
       <div class="res" id="res-lire"></div>
@@ -117,16 +50,16 @@ table.num td.surl { background:#FFD75E; }
   </div>
 
   <div class="card">
-    <h2>« Chiffre des… » ou « nombre de… » ?</h2>
-    <p>Il ne faut pas confondre :</p>
-    <p>• le <b><span class="gl" data-t="chiffre">chiffre</span> des <span class="gl" data-t="centaine">centaines</span></b> : un seul <span class="gl" data-t="chiffre">chiffre</span>, celui qui est écrit au <span class="gl" data-t="rang">rang</span> des <span class="gl" data-t="centaine">centaines</span> ;<br>
-       • le <b>nombre de <span class="gl" data-t="centaine">centaines</span></b> : on compte toutes les <span class="gl" data-t="centaine">centaines</span> que contient le nombre, donc on garde tous les <span class="gl" data-t="chiffre">chiffres</span> jusqu'à ce <span class="gl" data-t="rang">rang</span>.</p>
-    <div class="formula">Dans 4 725,306 : <span class="gl" data-t="chiffre">chiffre</span> des <span class="gl" data-t="centaine">centaines</span> = 7 ; nombre de <span class="gl" data-t="centaine">centaines</span> = 47</div>
+    <h2>« Chiffre des… » ou « nombre de… » ?</h2>
+    <p>Il ne faut pas confondre :</p>
+    <p>• le <b><span class="gl" data-t="chiffre">chiffre</span> des <span class="gl" data-t="centaine">centaines</span></b> : un seul <span class="gl" data-t="chiffre">chiffre</span>, celui qui est écrit au <span class="gl" data-t="rang">rang</span> des <span class="gl" data-t="centaine">centaines</span> ;<br>
+       • le <b>nombre de <span class="gl" data-t="centaine">centaines</span></b> : on compte toutes les <span class="gl" data-t="centaine">centaines</span> que contient le nombre, donc on garde tous les <span class="gl" data-t="chiffre">chiffres</span> jusqu'à ce <span class="gl" data-t="rang">rang</span>.</p>
+    <div class="formula">Dans 4 725,306 : <span class="gl" data-t="chiffre">chiffre</span> des <span class="gl" data-t="centaine">centaines</span> = 7 ; nombre de <span class="gl" data-t="centaine">centaines</span> = 47</div>
     <div class="outil">
       <div class="titre">Essaie toi-même</div>
-      <label for="in-rang">Nombre : </label>
+      <label for="in-rang">Nombre : </label>
       <input type="text" id="in-rang" value="4725,306" inputmode="decimal" autocomplete="off">
-      <label for="sel-rang"> Rang : </label>
+      <label for="sel-rang"> Rang : </label>
       <select id="sel-rang"></select>
       <button class="toggle-btn" onclick="chiffreNombre()">Voir</button>
       <div class="res" id="res-rang"></div>
@@ -136,15 +69,15 @@ table.num td.surl { background:#FFD75E; }
   <div class="card">
     <h2>Les zéros inutiles</h2>
     <p>Un zéro est <b>inutile</b> si on peut le supprimer sans changer le <span class="gl" data-t="rang">rang</span> des autres <span class="gl" data-t="chiffre">chiffres</span>. Ce sont les zéros écrits tout à gauche de la <span class="gl" data-t="partie-entiere">partie entière</span> et tout à droite de la <span class="gl" data-t="partie-decimale">partie décimale</span>. Un zéro placé <i>entre</i> deux <span class="gl" data-t="chiffre">chiffres</span> est toujours utile.</p>
-    <div class="formula">00 209,700 = 209,7 &nbsp;&nbsp; mais &nbsp;&nbsp; 209,07 ≠ 209,7</div>
+    <div class="formula">00 209,700 = 209,7 &nbsp;&nbsp; mais &nbsp;&nbsp; 209,07 ≠ 209,7</div>
   </div>
 
   <div class="retenir">
     <b>À retenir</b>
     <ul>
-      <li>Les <span class="gl" data-t="chiffre">chiffres</span> d'un grand nombre se lisent par groupes de trois : <span class="gl" data-t="milliard">milliards</span>, <span class="gl" data-t="million">millions</span>, <span class="gl" data-t="millier">milliers</span>, <span class="gl" data-t="unite">unités</span>.</li>
+      <li>Les <span class="gl" data-t="chiffre">chiffres</span> d'un grand nombre se lisent par groupes de trois : <span class="gl" data-t="milliard">milliards</span>, <span class="gl" data-t="million">millions</span>, <span class="gl" data-t="millier">milliers</span>, <span class="gl" data-t="unite">unités</span>.</li>
       <li>Le <span class="gl" data-t="chiffre">chiffre</span> des <span class="gl" data-t="dixieme">dixièmes</span> est le premier <span class="gl" data-t="chiffre">chiffre</span> après la virgule, puis viennent les <span class="gl" data-t="centieme">centièmes</span> et les <span class="gl" data-t="millieme">millièmes</span>.</li>
-      <li>« <span class="gl" data-t="chiffre">Chiffre</span> des… » : un seul <span class="gl" data-t="chiffre">chiffre</span>. « Nombre de… » : tout ce qu'il y a jusqu'à ce <span class="gl" data-t="rang">rang</span>.</li>
+      <li>« <span class="gl" data-t="chiffre">Chiffre</span> des… » : un seul <span class="gl" data-t="chiffre">chiffre</span>. « Nombre de… » : tout ce qu'il y a jusqu'à ce <span class="gl" data-t="rang">rang</span>.</li>
       <li>On peut supprimer les <span class="gl" data-t="zero-inutile">zéros inutiles</span> sans changer la valeur du nombre.</li>
     </ul>
   </div>
@@ -263,6 +196,5 @@ document.getElementById("in-rang").addEventListener("keydown", function(e){ if(e
 
 
 
-<style id="nuance-chapitre">/* Nuance du cahier : ch1 */body{background-color:#fffdf2!important;background-image:linear-gradient(#f0e4b4 1px,transparent 1px),linear-gradient(90deg,#f0e4b4 1px,transparent 1px)!important;background-size:24px 24px!important;}.page{background:transparent!important;box-shadow:none!important}</style>
 </body>
 </html>

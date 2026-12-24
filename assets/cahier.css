@@ -1,0 +1,90 @@
+/* Cahier à carreaux des séances « Automatisme / Méthode / Exercices » (6e ch.1, 4e ch.1 à 3).
+   La nuance du chapitre se règle dans la page : --bg et --grid. body.n4 = 4e, body.n6 = 6e. */
+:root{color-scheme:light;--bg:#fffef8;--grid:#dbe5f6;--line:#c3d1ec;--ink:#1b2a5e;--muted:#56608a;
+ --amber:#ffc61a;--fill-2:#fff4b8;--red:#d62839;--ok:#17703f;--ok-bg:#dff5e6;--blue:#1f56d6;--blue-bg:#e6eeff;
+ --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 16px 84px;color:var(--ink);font:17px/1.55 var(--f-text);background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.page{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.page>*{margin:0}
+/* titre */
+header{display:flex;align-items:center;gap:14px}
+.badge{flex:none;width:58px;height:58px;border-radius:10px;background:var(--amber);color:var(--ink);display:grid;place-items:center;font:800 1.7rem/1 var(--f-title)}
+h1{margin:0;font:800 clamp(1.9rem,6.5vw,3.1rem)/.98 var(--f-title);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.subtitle{margin-top:6px;font-size:.95rem;line-height:1.4;color:var(--muted)}
+.n4 header{background:var(--blue);color:#fff;border:2px solid var(--ink);border-bottom-width:6px;border-radius:10px;padding:16px}
+.n4 h1,.n4 .subtitle{color:#fff}
+/* blocs */
+.objectifs{background:#fff;border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px}
+.automatisme,.exo{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.automatisme{border-top:6px solid var(--amber)}
+.automatisme h2,.section-title,.advanced-title{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.automatisme ol{list-style:none;counter-reset:n;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.automatisme li{counter-increment:n;border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:600;font-size:1.05rem;line-height:1.35}
+.automatisme li::before{content:counter(n) ".";color:var(--muted);font-size:.9rem;margin-right:6px}
+.methode{background:var(--fill-2);border:2px solid var(--amber);border-radius:8px;padding:12px 16px}
+.methode b.tag{display:block;font:800 1.3rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.section-title,.advanced-title{margin-top:8px}
+.advanced-title{color:var(--red)}
+.advanced-title~.exo{border-style:dashed;border-color:var(--red)}
+.exo-title{font:800 1.3rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.stars{color:#a86f00;font:1rem/1 var(--f-text);letter-spacing:1px;margin-right:4px}
+.exo p{margin:4px 0}
+.exo .q{display:inline-block;margin-top:6px}
+.schema{background:#fff;border-radius:8px;padding:8px;margin:8px 0;text-align:center}
+.schema svg{max-width:100%;height:auto}
+/* boutons et réponses */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.toggle-btn{font:600 1rem/1.2 var(--f-text);min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.toggle-btn:hover{border-color:var(--amber)}
+.toggle-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.automatisme .toggle-btn{margin-top:12px}
+.reveal-panel,.panel{display:none;margin-top:10px;border-radius:0 8px 8px 0;padding:10px 14px}
+.reveal-panel.show,.panel.show{display:block}
+.reveal-panel,.solution-panel{background:var(--ok-bg);border-left:5px solid var(--ok)}
+.astuce-panel{background:var(--blue-bg);border-left:5px solid var(--blue)}
+.panel .label{display:block;font-weight:700}
+.solution-panel .label{color:var(--ok)}.astuce-panel .label{color:var(--blue)}
+footer{color:var(--muted);font-size:.95rem}
+/* PC : exercices sur deux colonnes */
+@media(min-width:900px){body{padding:24px 24px 84px}.page{grid-template-columns:repeat(2,minmax(0,1fr))}.page>:not(.exo){grid-column:1/-1}
+ .automatisme ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .badge{width:70px;height:70px;font-size:2.1rem}.n4 header{padding:20px 22px}}
+@media print{body{background:#fff;padding:0}.exo,.automatisme,.methode{break-inside:avoid}}
+/* corrigé replié (4e ch.1) */
+.corrige-box{margin-top:12px}
+.corrige{margin:10px 0 0}
+.corrige-box .label{display:block;font-weight:700;color:var(--ok)}
+.challenge-title{grid-column:1/-1;margin-top:8px;color:var(--red);font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+/* leçons */
+.rappel,.note-groupe{background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px}
+.rappel .methods{margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card,.gcell{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--ink));border-radius:8px;padding:14px 16px;min-width:0}
+.card h2,.gh{margin:0 0 6px;font:800 1.5rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.card p,.gcell p{margin:6px 0}
+.pourcent,.quotient1,.c1{--cc:#ffc61a}.appliquer,.quotient2,.c2{--cc:#17703f}.reciproque,.produit,.c3{--cc:#6a3fc4}.evolution,.convertir,.c4{--cc:#d62839}
+.formula{display:block;width:fit-content;max-width:100%;background:var(--fill-2);border:2px solid var(--amber);border-radius:8px;padding:6px 12px;margin:8px 0;font-weight:700}
+.example,.obj{color:var(--muted);font-size:.95rem}
+.calc,.outil{background:var(--blue-bg);border-radius:8px;padding:10px 14px;margin-top:12px}
+.calc-title,.outil .titre{font-weight:700;color:var(--blue);margin-bottom:6px}
+.calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.calc input,.calc select,.outil input,.outil select{font:600 1rem var(--f-text);min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.calc input{width:6em}.outil input{width:11em}
+.calc-btn{font:600 1rem/1.2 var(--f-text);min-height:44px;padding:8px 16px;border:2px solid var(--amber);border-radius:8px;background:var(--amber);color:var(--ink);cursor:pointer}
+.calc-result,.outil .res{font-weight:700;margin-top:6px}
+.outil .err{color:#b3261e}
+.tabwrap{overflow-x:auto;margin-top:8px}
+table.num{border-collapse:collapse;margin:0 auto;font-weight:400}
+table.num th{background:var(--ink);color:#fff;border:1px solid #fff;padding:6px 8px;font-size:.9rem}
+table.num th.cl{background:var(--blue)}table.num th.dec{background:#a03a12}
+table.num td{border:1px solid var(--line);min-width:36px;height:42px;text-align:center;font-weight:700;font-size:1.25rem;background:#fff}
+table.num td.virg{border:0;background:none;color:var(--red)}table.num td.dec{background:var(--fill-2)}table.num td.surl{background:var(--amber)}
+.retenir{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:12px 16px}.retenir ul{margin:6px 0 0;padding-left:20px}
+/* fiche de groupe (4e ch.3 S5) */
+.grille{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.gh u{text-decoration:none;color:var(--red);margin-right:6px}
+.gcell .ill{float:right;margin:0 0 4px 12px}.gcell .ill svg{width:92px;height:auto}.gcell .btn-row{clear:both}
+table.tem{border-collapse:collapse;margin:8px 0}table.tem td{padding:4px 12px 4px 0;vertical-align:top}
+@media(min-width:900px){.grid,.grille{grid-template-columns:repeat(2,minmax(0,1fr))}.gcell.bonus{grid-column:1/-1}}
