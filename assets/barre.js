@@ -95,7 +95,9 @@
     ".ml-barre{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;" +
     "display:flex;gap:6px;align-items:center;font:700 13px/1.2 'Atkinson Hyperlegible','Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;" +
     "background:#FFFFFF;color:#1B2333;border:2px solid #1B2333;border-radius:999px;padding:5px;" +
-    "box-shadow:0 6px 20px rgba(34,48,63,.22);max-width:calc(100vw - 24px)}" +
+    "box-shadow:0 6px 20px rgba(34,48,63,.22);max-width:calc(100vw - 24px);transition:transform .25s ease,visibility 0s}" +
+    ".ml-barre.ml-cachee{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}" +
+    "@media (prefers-reduced-motion:reduce){.ml-barre,.ml-barre.ml-cachee{transition:none}}" +
     ".ml-barre a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;white-space:nowrap}" +
     ".ml-barre a:hover,.ml-barre a:focus-visible{background:#EEF2FA;outline:none}" +
     ".ml-barre .ml-retour{font-weight:700}" +
@@ -139,4 +141,22 @@
     var mini = bar.classList.toggle("ml-mini");
     x.textContent = mini ? "≡" : "×";
   });
+
+  /* La barre se cache quand on descend (elle ne couvre plus l'exercice) et
+     revient dès qu'on remonte un peu, tout en haut et en fin de page. */
+  var page = document.scrollingElement || document.documentElement;
+  var limite = function () { return Math.max(0, page.scrollHeight - window.innerHeight); };
+  var position = function () { return Math.min(Math.max(window.pageYOffset, 0), limite()); };
+  var avant = position(), hauteur = page.scrollHeight, cumul = 0;
+  window.addEventListener("scroll", function () {
+    var y = position(), d = y - avant, h = page.scrollHeight;
+    avant = y;
+    if (y < 40 || limite() - y < 40) { cumul = 0; bar.classList.remove("ml-cachee"); return; }
+    /* une correction qui s'ouvre ou se ferme décale la page : ce n'est pas l'élève qui défile */
+    if (h !== hauteur) { hauteur = h; cumul = 0; return; }
+    if (d * cumul < 0) cumul = 0;
+    cumul += d;
+    if (cumul > 12) bar.classList.add("ml-cachee");
+    else if (cumul < -24) bar.classList.remove("ml-cachee");
+  }, { passive: true });
 })();
