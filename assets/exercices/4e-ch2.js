@@ -143,6 +143,7 @@
       gen: function () {
         var v = U.pick([15, 20, 60, 80]), t = U.pick([2, 3, 4]), P = U.pick([2, 3]), h = U.pick([4, 5]), rho = U.pick([2.7, 7.9]), V = U.pick([10, 20]), a = U.pick([5, 6]), b = U.pick([3, 4]);
         return {
+          champs: [U.n("a.", v), U.q("Unité du a.", "km/h", ["km", "h/km"]), U.n("b.", P * h), U.q("Unité du b.", "kWh", ["kW/h", "kW"]), U.n("c.", rho), U.q("Unité du c.", "g/cm³", ["cm³/g", "g"]), U.n("d.", a * b), U.q("Unité du d.", "m²", ["m", "m³"])],
           enonce: "<p>Dans ton cahier, écris pour chaque situation le calcul à faire, le résultat et son unité.</p><ul>" +
             "<li><b>a.</b> Un scooter fait " + u(v * t, "km") + " en " + fr(t) + "&nbsp;h. Sa vitesse ?</li>" +
             "<li><b>b.</b> Un four de " + u(P, "kW") + " chauffe pendant " + fr(h) + "&nbsp;h. L'énergie ?</li>" +
@@ -261,6 +262,7 @@
       gen: function () {
         var k = U.pick([1, 2, 3, 4, 5, 6]), V = 18 * k, ms = 5 * k;
         return {
+          champs: [U.n("En 1 h, il parcourt", V * 1000, "m"), U.n("Sa vitesse est", ms, "m/s")],
           enonce: "<p>Un scooter roule à " + u(V, "km/h") + ".</p><p>Dans ton cahier, convertis cette vitesse en m/s <b>en expliquant chaque étape</b> (sans utiliser directement « ÷ 3,6 »).</p>",
           indice: "En 1 heure, combien de mètres ? Et combien de secondes dans 1 heure ?",
           correction: U.redac([
@@ -398,6 +400,7 @@
       gen: function () {
         var k = U.pick([2, 3, 4, 5]), V = 18 * k, faux = U.r(V * 3.6, 6);
         return {
+          champs: [U.n(fr(V) + " km/h =", 5 * k, "m/s"), U.q("L'erreur de Léo :", "Il a multiplié au lieu de diviser", ["Il s'est trompé de virgule", "Il fallait multiplier par 1 000"])],
           enonce: "<p>Pour convertir " + u(V, "km/h") + " en m/s, Léo écrit :</p><p style=\"text-align:center\"><b>" + fr(V) + " × 3,6 = " + fr(faux) + " m/s</b></p><p>Dans ton cahier : explique pourquoi son résultat ne peut pas être juste (sans refaire le calcul), puis corrige-le.</p>",
           indice: "Une voiture qui roule à " + fr(V) + " km/h fait-elle " + fr(faux) + " mètres en une seule seconde ?",
           correction: U.redac([
@@ -521,12 +524,13 @@
           function (x) { return propre(x.d1 / x.v1 * 60, 0) && propre(x.d2 / x.v2 * 60, 0); });
         var m1 = x.d1 / x.v1 * 60, m2 = x.d2 / x.v2 * 60, arr = x.dep + m1 + x.p + m2, lim = 17 * 60 + 30;
         return {
+          champs: [U.n("Durée totale :", m1 + x.p + m2, "min"), U.q("La classe sera-t-elle à l'heure ?", arr <= lim ? "Oui" : "Non", [arr <= lim ? "Non" : "Oui"], 1)],
           enonce: "<p>Une classe part en randonnée à " + heure(x.dep) + ". Le programme :</p><ul><li>montée de " + u(x.d1, "km") + " à " + u(x.v1, "km/h") + " ;</li><li>pique-nique de " + hm(x.p) + " ;</li><li>descente de " + u(x.d2, "km") + " à " + u(x.v2, "km/h") + " (on descend plus lentement, ça glisse).</li></ul><p>Le car repart à " + heure(lim) + ". La classe sera-t-elle à l'heure ? Rédige ta réponse dans ton cahier.</p>",
           indice: "Calcule la durée de la montée, puis celle de la descente (t = d ÷ v), puis additionne tout.",
           correction: U.redac([
             "Montée : t = " + fr(x.d1) + " ÷ " + fr(x.v1) + " = " + fr(U.r(x.d1 / x.v1, 6)) + " h = " + hm(m1) + ".",
             "Descente : t = " + fr(x.d2) + " ÷ " + fr(x.v2) + " = " + fr(U.r(x.d2 / x.v2, 6)) + " h = " + hm(m2) + ".",
-            "Durée totale : " + hm(m1) + " + " + hm(x.p) + " + " + hm(m2) + " = " + hm(m1 + x.p + m2) + ".",
+            "Durée totale : " + hm(m1) + " + " + hm(x.p) + " + " + hm(m2) + " = " + hm(m1 + x.p + m2) + ", soit " + fr(m1 + x.p + m2) + " min.",
             "Arrivée : " + heure(x.dep) + " + " + hm(m1 + x.p + m2) + " = " + heure(arr) + ".",
             arr <= lim ? "La classe arrive avant " + heure(lim) + " : elle sera à l'heure." : "La classe arrive après " + heure(lim) + " : elle sera en retard."])
         };
@@ -623,7 +627,8 @@
       } },
 
     { id: "N7", c: 4, cahier: true, titre: "La moyenne impossible",
-      enonce: "<p>Sami fait un trajet. Sur la première moitié de la distance, il roule à 30 km/h.</p><p>À quelle vitesse doit-il rouler sur la seconde moitié pour avoir une " + MOY + " de 60 km/h sur tout le trajet ? Réponds dans ton cahier et justifie.</p>",
+      champs: [U.q("Sur la seconde moitié, il doit rouler à :", "Aucune vitesse ne convient", ["90 km/h", "120 km/h", "60 km/h"])],
+          enonce: "<p>Sami fait un trajet. Sur la première moitié de la distance, il roule à 30 km/h.</p><p>À quelle vitesse doit-il rouler sur la seconde moitié pour avoir une " + MOY + " de 60 km/h sur tout le trajet ? Réponds dans ton cahier et justifie.</p>",
       indice: "Choisis une distance, par exemple 60 km en tout. Combien de temps a-t-il déjà mis pour la première moitié ? Et combien de temps a-t-il au total pour être à 60 km/h de moyenne ?",
       correction: U.redac([
         "Prenons un trajet de 60 km : chaque moitié fait 30 km.",

@@ -191,7 +191,8 @@
       } },
 
     { id: "B8", c: 0, cahier: true, titre: "Les erreurs de Tom",
-      enonce: "<p>Tom s'est trompé dans chaque calcul, à chaque fois d'une façon différente.</p><p>Dans ton cahier, explique chaque erreur en une phrase, puis donne le bon résultat.</p>" +
+      champs: [U.n("a)", -18), U.n("b)", -14), U.n("c)", -3), U.n("d)", 0), U.n("e)", 5)],
+          enonce: "<p>Tom s'est trompé dans chaque calcul, à chaque fois d'une façon différente.</p><p>Dans ton cahier, explique chaque erreur en une phrase, puis donne le bon résultat.</p>" +
         "<ul><li><b>a)</b> 3 × " + P(-6) + " = " + fr(18) + "</li><li><b>b)</b> 7 × " + P(-2) + " = " + fr(5) + "</li><li><b>c)</b> " + P(-0.5) + " × 6 = " + fr(-30) + "</li><li><b>d)</b> 0 × " + P(-5) + " = " + fr(-5) + "</li><li><b>e)</b> " + P(-20) + " ÷ " + P(-4) + " = " + fr(-5) + "</li></ul>",
       indice: "Pour chaque calcul, vérifie trois choses : le signe, l'opération faite (multiplier ou additionner ?) et la virgule.",
       correction: "<p><b>a)</b> Il a oublié le signe : un seul facteur négatif, donc 3 × " + P(-6) + " = <b>" + fr(-18) + "</b>.</p>" +
@@ -364,6 +365,7 @@
         var h = -U.rnd(2, 5), g = h * U.rnd(2, 6) * -1, i = U.rnd(2, 5), j = -U.rnd(2, 5);
         var A = a + b * c, B = d - e * f, C = g / h - i * j;
         return {
+          champs: [U.n("A =", A), U.n("B =", B), U.n("C =", C)],
           enonce: "<p>Calcule en écrivant une ligne par étape. Encadre d'abord les blocs × et ÷.</p>" +
             "<p>A = " + fr(a) + " + " + fr(b) + " × " + P(c) + "<br>B = " + fr(d) + " − " + fr(e) + " × " + P(f) + "<br>C = " + P(g) + " ÷ " + P(h) + " − " + fr(i) + " × " + P(j) + "</p>",
           correction: U.redac(["A = " + fr(a) + " + " + fr(b) + " × " + P(c), "A = " + fr(a) + " + " + P(b * c), "A = <b>" + fr(A) + "</b>"]) +
@@ -517,7 +519,8 @@
       } },
 
     { id: "V8", c: 2, cahier: true, titre: "Les erreurs de Noah",
-      enonce: "<p>Les quatre calculs de Noah sont faux. Dans ton cahier, écris le bon calcul, puis son erreur en quelques mots.</p>" +
+      champs: [U.n("a)", 11), U.n("b)", -9), U.n("c)", -8), U.n("d)", -10)],
+          enonce: "<p>Les quatre calculs de Noah sont faux. Dans ton cahier, écris le bon calcul, puis son erreur en quelques mots.</p>" +
         "<ul><li><b>a)</b> 5 − 2 × " + P(-3) + " = 3 × " + P(-3) + " = " + fr(-9) + "</li><li><b>b)</b> −3² = " + fr(9) + "</li><li><b>c)</b> 12 ÷ " + P(-3) + " × 2 = 12 ÷ " + P(-6) + " = " + fr(-2) + "</li><li><b>d)</b> " + fr(-8) + " − 5 + 3 = " + fr(-8) + " − 8 = " + fr(-16) + "</li></ul>",
       indice: "Pour chaque calcul, demande-toi : quelle opération Noah a-t-il faite en premier ? Était-ce la bonne ?",
       correction: U.redac(["<b>a)</b> 5 − 2 × " + P(-3) + " = 5 − " + P(-6) + " = 5 + 6 = <b>11</b>"]) + '<p class="cor-note">Noah a fait la soustraction avant la multiplication.</p>' +
@@ -620,6 +623,7 @@
       gen: function () {
         var S0 = -U.rnd(2, 9) * 5, k1 = U.rnd(2, 4), p1 = U.pick([12, 15, 8, 20, 14]), k2 = U.rnd(2, 4), p2 = U.pick([25, 20, 30, 35]), S = S0 + k1 * -p1 + k2 * p2;
         return {
+          champs: [U.n("Nouveau solde :", S, "€")],
           enonce: "<p>Le compte de Mme Diallo est à " + fr(S0) + " € (elle est à découvert).</p><p>Elle paie " + k1 + " fois " + p1 + " € de cantine, puis reçoit " + k2 + " virements de " + p2 + " €.</p><p>Dans ton cahier, écris le nouveau solde en <b>une seule expression</b>, puis calcule-le ligne par ligne.</p>",
           indice: "Payer " + p1 + " €, c'est ajouter " + U.t(-p1) + ". L'expression commence par " + U.t(S0) + " + " + k1 + " × (" + U.t(-p1) + ") …",
           correction: U.redac([fr(S0) + " + " + k1 + " × " + P(-p1) + " + " + k2 + " × " + fr(p2), "= " + fr(S0) + " + " + P(-k1 * p1) + " + " + fr(k2 * p2), "= " + fr(S0 - k1 * p1) + " + " + fr(k2 * p2), "= <b>" + fr(S) + "</b>"]) +
@@ -774,6 +778,7 @@
       gen: function () {
         var a = U.rnd(2, 9), b = U.rnd(2, 9);
         return {
+          champs: [U.n("Façon 1 : B =", 0), U.n("Façon 2 : " + P(-a) + " × " + fr(b) + " =", -a * b), U.q("Conclusion : " + P(-a) + " × " + P(-b) + " est", "l'opposé de " + fr(-a * b), ["égal à " + fr(-a * b), "égal à 0"])],
           enonce: "<p>On veut prouver que " + P(-a) + " × " + P(-b) + " = " + fr(a * b) + ", sans utiliser la règle des signes.</p><p>Calcule B = " + P(-a) + " × [" + fr(b) + " + " + P(-b) + "] de deux façons, puis conclus. Rédige dans ton cahier.</p>",
           indice: "Façon 1 : calcule d'abord le crochet. Façon 2 : distribue " + P(-a) + " sur chaque nombre du crochet. Les deux résultats sont égaux.",
           correction: "<p><b>Façon 1</b> : d'abord le crochet.</p>" + U.redac(["B = " + P(-a) + " × [" + fr(b) + " + " + P(-b) + "]", "B = " + P(-a) + " × 0", "B = 0"]) +

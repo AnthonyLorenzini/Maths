@@ -160,6 +160,7 @@
           return "<p><b>" + nom + "</b></p>" + U.redac(["Je calcule les quotients : " + q.join(" ; "), T[2] ? "Ils sont tous égaux, donc c'est un tableau de proportionnalité, de coefficient " + dec(T[3]) + "." : "Ils ne sont pas tous égaux, donc ce n'est pas un tableau de proportionnalité."]);
         }
         return {
+          champs: [U.q("Tableau 1 : proportionnel ?", A[2] ? "Oui" : "Non", [A[2] ? "Non" : "Oui"], 1), U.q("Tableau 2 : proportionnel ?", B[2] ? "Oui" : "Non", [B[2] ? "Non" : "Oui"], 1), U.n("Coefficient du tableau proportionnel =", k1)],
           enonce: "<p>Ces tableaux sont-ils des " + G("tableau-proportionnalite", "tableaux de proportionnalité") + " ? Justifie chaque réponse dans ton cahier.</p><p><b>Tableau 1</b></p>" + tab("Durée (h)", A[0], "Prix (€)", A[1]) + "<p><b>Tableau 2</b></p>" + tab("Nombre de places", B[0], "Prix (€)", B[1]),
           correction: cor(A, "Tableau 1") + cor(B, "Tableau 2") + '<p class="cor-note">Un seul quotient différent suffit pour dire « non ». Pour dire « oui », il faut les vérifier tous.</p>'
         };
@@ -272,6 +273,7 @@
           function (x) { return propre(x.P * (1 - x.t / 100), 2) && propre(x.Q * (1 + x.s / 100), 2); });
         var a = r2(x.P * (1 - x.t / 100)), b = r2(x.Q * (1 + x.s / 100));
         return {
+          champs: [U.n("a. Le jean coûte", a, "€"), U.n("b. L'abonnement coûte", b, "€")],
           enonce: "<p>Rédige chaque calcul en une ligne avec le coefficient, puis fais une phrase réponse.</p><ul><li><b>a.</b> Un jean à " + eur(x.P) + " est soldé à −" + pc(x.t) + ". Quel est son nouveau prix ?</li><li><b>b.</b> Un abonnement à " + eur(x.Q) + " par mois augmente de " + pc(x.s) + ". Quel est son nouveau prix ?</li></ul>",
           correction: "<p><b>a.</b></p>" + U.redac(["Baisser de " + pc(x.t) + ", c'est multiplier par 1 − " + dec(x.t / 100) + " = " + dec(1 - x.t / 100) + ".", fr(x.P) + " × " + dec(1 - x.t / 100) + " = " + fr(a), "Le jean soldé coûte " + eur(a) + "."]) +
             "<p><b>b.</b></p>" + U.redac(["Augmenter de " + pc(x.s) + ", c'est multiplier par 1 + " + dec(x.s / 100) + " = " + dec(1 + x.s / 100) + ".", fr(x.Q) + " × " + dec(1 + x.s / 100) + " = " + fr(b), "L'abonnement coûte maintenant " + eur(b) + " par mois."]) +
@@ -390,10 +392,11 @@
         var t = U.pick([10, 20, 25, 40, 50]), P = U.pick([100, 200, 50, 80]);
         var p1 = U.r(P * (1 - t / 100), 6), p2 = U.r(p1 * (1 + t / 100), 6);
         return {
+          champs: [U.n("Un article à 100 € coûte à la fin", U.r(100 * (1 - t / 100) * (1 + t / 100), 6), "€"), U.q("Le vendeur a-t-il raison ?", "Non", ["Oui"], 1)],
           enonce: "<p>Un vendeur baisse ses prix de " + pc(t) + ". La semaine suivante, il les augmente de " + pc(t) + ".</p><p>Il affirme : « Mes prix sont revenus à leur valeur de départ. »</p><p>A-t-il raison ? Justifie avec un exemple chiffré, puis explique avec tes mots.</p>",
           indice: "Choisis un prix de départ simple, par exemple " + eur(P) + ", et fais les deux calculs.",
           correction: U.redac(["Exemple : un article à " + fr(P) + " €.", "Après la baisse : " + fr(P) + " × " + dec(1 - t / 100) + " = " + fr(p1) + " €.", "Après la hausse : " + fr(p1) + " × " + dec(1 + t / 100) + " = " + fr(p2) + " €.", fr(p2) + " € ≠ " + fr(P) + " € : il a tort.", "La hausse de " + pc(t) + " porte sur un prix plus petit, elle ajoute moins que ce que la baisse avait retiré."]) +
-            '<p class="cor-note">Un seul exemple chiffré suffit pour montrer qu\'une affirmation est fausse : c\'est un contre-exemple.</p>'
+            '<p class="cor-note">Un seul exemple chiffré suffit pour montrer qu\'une affirmation est fausse : c\'est un contre-exemple. Avec un article à 100 €, on trouve ' + fr(U.r(100 * (1 - t / 100) * (1 + t / 100), 6)) + ' € à la fin.</p>'
         };
       } },
 
@@ -504,6 +507,7 @@
           function (x) { var r = x.C * (1 - x.a / 100) - x.F; return r > 0 && propre(x.C * x.a / 100, 0) && propre(r / x.n, 2); });
         var aide = x.C * x.a / 100, reste = x.C - aide - x.F, part = r2(reste / x.n);
         return {
+          champs: [U.n("Chaque élève paie", part, "€"), U.n("Part des familles (au dixième) :", U.r(reste / x.C * 100, 1), "%", { arr: 1, exact: reste / x.C * 100, tol: 0.001 })],
           enonce: "<p>Un voyage scolaire coûte " + eur(x.C) + " en tout. La région en paie " + pc(x.a) + ". Le collège donne " + eur(x.F) + ". Le reste est partagé entre les " + x.n + " élèves.</p><p>Combien chaque élève paie-t-il ? Quel pourcentage du coût total les familles paient-elles ? Rédige ta réponse.</p>",
           indice: "Trois étapes : la part de la région, ce qui reste après les deux aides, puis le partage.",
           correction: U.redac(["Région : " + dec(x.a / 100) + " × " + fr(x.C) + " = " + fr(aide) + " €.", "Reste : " + fr(x.C) + " − " + fr(aide) + " − " + fr(x.F) + " = " + fr(reste) + " €.", "Par élève : " + fr(reste) + " ÷ " + x.n + " = " + eur(part) + ".", "Familles : " + fr(reste) + " ÷ " + fr(x.C) + " × 100 ≈ " + fr(U.r(reste / x.C * 100, 1)) + " %.", "Chaque élève paie " + eur(part) + ", soit environ " + pc(U.r(reste / x.C * 100, 1), 1) + " du coût total pour les familles."])
@@ -585,10 +589,11 @@
       } },
 
     { id: "N7", c: 4, cahier: true, titre: "Toujours perdant",
-      enonce: "<p>Montre que si on augmente un prix d'un pourcentage, puis qu'on le baisse du même pourcentage, on obtient toujours un prix plus petit que le prix de départ.</p><p>Ta preuve doit marcher pour n'importe quel prix et n'importe quel pourcentage (pas seulement un exemple). Rédige-la dans ton cahier.</p>",
+      champs: [U.n("Hausse de 10 %, puis baisse de 10 % : le prix est multiplié par", 0.99), U.q("Pourquoi le prix final est-il toujours plus petit ?", "La baisse porte sur un prix plus grand", ["Le pourcentage de la baisse est plus grand", "Je l'ai vérifié sur un exemple"])],
+          enonce: "<p>Montre que si on augmente un prix d'un pourcentage, puis qu'on le baisse du même pourcentage, on obtient toujours un prix plus petit que le prix de départ.</p><p>Ta preuve doit marcher pour n'importe quel prix et n'importe quel pourcentage (pas seulement un exemple). Rédige-la dans ton cahier.</p>",
       indice: "Compare ce que la hausse ajoute et ce que la baisse retire. Sur quel prix porte chacune ?",
       correction: U.redac(["Appelons P le prix de départ et t le pourcentage.", "La hausse ajoute t % de P.", "Après la hausse, le prix est plus grand que P.", "La baisse retire t % de ce nouveau prix, plus grand que P.", "Donc elle retire plus que ce que la hausse a ajouté.", "Le prix final est donc toujours plus petit que P."]) +
-        '<p class="cor-note">Avec les coefficients : 1,2 × 0,8 = 0,96 ; 1,5 × 0,5 = 0,75… Le produit est toujours plus petit que 1. Un exemple ne suffit pas pour prouver, mais il aide à comprendre.</p>' }
+        '<p class="cor-note">Avec les coefficients : 1,1 × 0,9 = 0,99 ; 1,2 × 0,8 = 0,96 ; 1,5 × 0,5 = 0,75… Le produit est toujours plus petit que 1. Un exemple ne suffit pas pour prouver, mais il aide à comprendre.</p>' }
   ];
 
   EXO.chapitre("4e-ch1", { exos: exos });

@@ -185,6 +185,7 @@
         var T1 = triangle(), T2 = triangle(), T3 = triangle(), tr = U.pick(TRIP);
         while (T2.nom === T1.nom) T2 = triangle();
         return {
+          champs: [T1, T2, T3].map(function (T, i) { return U.q("abc"[i] + ". " + T.nom + " :", T.RP + "² + " + T.RQ + "² = " + T.PQ + "²", [T.RP + "² + " + T.PQ + "² = " + T.RQ + "²", T.RQ + "² + " + T.PQ + "² = " + T.RP + "²"]); }),
           enonce: "<p>Pour chaque triangle, écris l'égalité du " + PY + " dans ton cahier.</p><ul><li><b>a.</b> Le triangle " + T1.nom + " de la figure.</li><li><b>b.</b> Le triangle " + T2.nom + " est rectangle en " + T2.R + ".</li><li><b>c.</b> Le triangle " + T3.nom + " est rectangle en " + T3.R + ".</li></ul>",
           fig: fig(T1, tr[0], tr[1]),
           indice: "Pour chacun : trouve l'angle droit, puis l'hypoténuse (le côté en face). L'hypoténuse est seule d'un côté du signe =.",
@@ -285,6 +286,7 @@
       gen: function () {
         var T = triangle(), tr = U.pick(TRIP.slice(0, 10));
         return {
+          champs: [U.n(T.PQ + " =", tr[2], "cm")],
           enonce: "<p>" + T.nom + " est un " + TR + " en " + T.R + ", avec " + T.RP + " = " + fr(tr[0]) + " cm et " + T.RQ + " = " + fr(tr[1]) + " cm.</p><p>Rédige le calcul de " + T.PQ + " comme en classe, ligne par ligne.</p>",
           fig: fig(T, tr[0], tr[1], { RP: tr[0] + " cm", RQ: tr[1] + " cm", PQ: "?" }),
           indice: "Cinq lignes : je nomme le triangle rectangle, j'écris l'égalité, je remplace, je calcule, je conclus avec l'unité.",
@@ -297,6 +299,7 @@
         var T = triangle(), tr = U.pick([[7, 24, 25], [5, 12, 13], [8, 15, 17], [20, 21, 29], [12, 16, 20], [9, 40, 41]]), d = U.pick([1, 10]);
         var a = tr[0] / d, c = tr[2] / d, u = d === 10 ? "m" : "cm";
         return {
+          champs: [U.n(T.RQ + " =", tr[1] / d, u)],
           enonce: "<p>" + T.nom + " est un " + TR + " en " + T.R + ", avec " + T.PQ + " = " + fr(c) + " " + u + " et " + T.RP + " = " + fr(a) + " " + u + ".</p><p>Rédige le calcul de " + T.RQ + " comme en classe.</p>",
           fig: fig(T, a, tr[1] / d, { RP: t(a) + " " + u, RQ: "?", PQ: t(c) + " " + u }),
           indice: "L'égalité s'écrit toujours de la même façon, avec l'hypoténuse seule. C'est seulement au calcul que l'on soustrait.",
@@ -429,6 +432,7 @@
         o += F.P([A, B, C, D], "#f3f7fe") + F.L(A, C, "#9aa6b2", 2, 'stroke-dasharray="5 4"') + F.L(B, D, "#9aa6b2", 2, 'stroke-dasharray="5 4"') + F.D([cx, cy], C, B, 10);
         o += F.T(A[0] - 12, A[1], "A", { s: 18, c: "fx fx-pt" }) + F.T(B[0], B[1] - 13, "B", { s: 18, c: "fx fx-pt" }) + F.T(C[0] + 12, C[1], "C", { s: 18, c: "fx fx-pt" }) + F.T(D[0], D[1] + 13, "D", { s: 18, c: "fx fx-pt" }) + F.T(cx + 11, cy + 12, "O", { s: 16, c: "fx fx-pt" });
         return {
+          champs: [U.n("AB =", c, "cm"), U.n("Périmètre =", 4 * c, "cm")],
           enonce: "<p>ABCD est un " + G("losange", "losange") + " de centre O. Ses diagonales mesurent AC = " + fr(2 * b) + " cm et BD = " + fr(2 * a) + " cm.</p><p>Calcule le " + PERI + " du losange. Rédige dans ton cahier.</p>",
           fig: F.svg(300, 240, "Losange ABCD de centre O avec ses deux diagonales", o),
           indice: "Les diagonales d'un losange se coupent en leur milieu, et à angle droit. Regarde le triangle AOB.",
@@ -564,6 +568,7 @@
         o += F.T(140, 122, t(h) + " m", { a: "end" }) + F.T(172, 204, t(p) + " m") + F.T(50, 172, "vue de côté", { s: 13, c: "fx fx-d", a: "start" });
         o += '<path d="M60 150q20 -40 70 -40" fill="none" stroke="' + INK + '" stroke-width="2" stroke-dasharray="4 4"/><path d="M126 104l8 6-9 4" fill="none" stroke="' + INK + '" stroke-width="2"/>';
         return {
+          champs: [U.n("Diagonale (au millième) ≈", U.r(dg, 3), "m", { tol: 0.0011 }), U.q("Peut-il la redresser ?", passe ? "Oui" : "Non", [passe ? "Non" : "Oui"], 1)],
           enonce: "<p>Paul a monté son armoire couchée sur le sol. Il veut maintenant la redresser.</p><p>L'armoire mesure " + fr(h) + " m de haut et " + fr(p) + " m de profondeur. Le plafond est à " + fr(pl) + " m du sol.</p><p>Peut-il la redresser sans toucher le plafond ? Justifie dans ton cahier.</p>",
           fig: F.svg(300, 212, "Une armoire vue de côté, avec sa diagonale, sous un plafond", o),
           indice: "En pivotant, l'armoire passe par une position où sa diagonale est verticale. Compare la diagonale avec la hauteur du plafond.",
@@ -574,7 +579,8 @@
       } },
 
     { id: "C8", c: 3, cahier: true, titre: "Le toboggan",
-      enonce: "<p>L'échelle d'un toboggan est verticale et mesure 2,4 m. Le bas de la glissière est à 1,8 m du pied de l'échelle.</p><p>Calcule la longueur de la glissière. Rédige dans ton cahier, avec une phrase-réponse.</p>",
+      champs: [U.n("La glissière mesure", 3, "m")],
+          enonce: "<p>L'échelle d'un toboggan est verticale et mesure 2,4 m. Le bas de la glissière est à 1,8 m du pied de l'échelle.</p><p>Calcule la longueur de la glissière. Rédige dans ton cahier, avec une phrase-réponse.</p>",
       fig: function () {
         var P = [70, 168], H = [70, 48], B = [160, 168], o = "";
         o += '<rect x="10" y="168" width="280" height="14" fill="#ddefc9"/>' + F.L([10, 168], [290, 168], INK, 3);
@@ -724,6 +730,7 @@
         o += F.L(A, C, "#1f56d6", 2.2, 'stroke-dasharray="6 4"') + F.L(A, up(C), "#c2571a", 3);
         o += F.T(A[0] - 10, A[1] + 10, "A", { s: 16, c: "fx fx-pt" }) + F.T(C[0] + 12, C[1] + 6, "C", { s: 16, c: "fx fx-pt" }) + F.T(up(C)[0] + 12, up(C)[1] - 6, "G", { s: 16, c: "fx fx-pt" }) + F.T(120, 214, t(a) + " cm", { s: 13 });
         return {
+          champs: [U.n("AG (au dixième) ≈", U.r(racine(3 * a * a), 1), "cm", { arr: 1, exact: racine(3 * a * a), tol: 0.001 })],
           enonce: "<p>Un cube a des arêtes de " + fr(a) + " cm. Sa grande diagonale [AG] traverse le cube d'un coin au coin opposé (en rouge).</p><p>Calcule AG au dixième. Rédige les deux étapes dans ton cahier.</p>",
           fig: F.svg(300, 225, "Un cube avec la diagonale AC de la face du bas en bleu et la grande diagonale AG en rouge", o),
           indice: "Étape 1 : la diagonale [AC] de la face du bas. Étape 2 : le triangle ACG, rectangle en C, car l'arête [CG] est verticale.",

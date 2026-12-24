@@ -230,6 +230,7 @@
         while (T.length < 3) { var x = triangle(); if (!noms[x.nom]) { noms[x.nom] = 1; T.push(x); } }
         var o = U.melange([true, false, pile()]), L = o.map(function (oui, i) { return longueurs([TRIP.slice(0, 2), TRIP.slice(2, 5), TRIP.slice(5, 7)][i], oui, 1); });
         return {
+          champs: T.map(function (x, i) { return U.q("abc"[i] + ". " + x.nom + " :", o[i] ? "rectangle en " + x.R : "pas rectangle", o[i] ? ["rectangle en " + x.P, "pas rectangle"] : ["rectangle en " + x.R, "rectangle en " + x.P]); }),
           enonce: "<p>Pour chaque triangle, écris les deux calculs dans ton cahier. Puis conclus : rectangle ou pas ?</p><ul>" + T.map(function (x, i) { return "<li><b>" + "abc"[i] + ".</b> " + txtCotes(x, L[i], "cm") + "</li>"; }).join("") + "</ul>",
           indice: "Souligne d'abord le plus grand côté de chaque triangle : il n'est pas toujours écrit en premier.",
           correction: T.map(function (x, i) {
@@ -360,6 +361,7 @@
       gen: function () {
         var T = triangle(), L = longueurs([[2.4, 1.8, 3], [3.5, 1.2, 3.7], [4.5, 2.8, 5.3], [6.3, 1.6, 6.5], [5.6, 3.3, 6.5], [7.2, 5.4, 9]], pile(), 0.1);
         return {
+          champs: [U.n(T.PQ + "² =", U.r(q2(L[2]), 6)), U.n(T.RP + "² + " + T.RQ + "² =", U.r(q2(L[0]) + q2(L[1]), 6)), U.q(T.nom + " est-il rectangle ?", Math.abs(q2(L[2]) - q2(L[0]) - q2(L[1])) < 1e-6 ? "Oui" : "Non", [Math.abs(q2(L[2]) - q2(L[0]) - q2(L[1])) < 1e-6 ? "Non" : "Oui"], 1)],
           enonce: "<p>" + txtCotes(T, L, "cm") + ".</p><p>Le triangle " + T.nom + " est-il rectangle ? Rédige ta réponse dans ton cahier. Si c'est « non », écris les deux conclusions.</p>",
           indice: "Cinq lignes : le plus grand côté, d'une part, d'autre part, on constate que, la conclusion.",
           correction: red(T, L) + '<p class="cor-note">Vérifie dans ta copie : les deux calculs sont séparés, et le signe = ou ≠ arrive seulement à la quatrième ligne.</p>'
@@ -509,6 +511,7 @@
         var cs = (ac * ac + cd * cd - ad * ad) / (2 * ac * cd), base = Math.atan2(-ab, -bc), an = base + Math.acos(cs), Cc = [bc, 0];
         var f = F.cadrer([[0, -ab], [0, 0], Cc, [bc + cd * Math.cos(an), cd * Math.sin(an)]], 300, 230, 30), A = f([0, -ab]), B = f([0, 0]), C = f(Cc), D = f([bc + cd * Math.cos(an), cd * Math.sin(an)]);
         return {
+          champs: [U.n("AC =", ac, "cm"), U.q("ACD est-il rectangle ?", oui ? "Oui, en C" : "Non", [oui ? "Non" : "Oui, en C", "Oui, en A"])],
           enonce: "<p>ABC est rectangle en B. AB = " + ab + " cm ; BC = " + bc + " cm ; CD = " + cd + " cm ; AD = " + ad + " cm.</p><p>Le triangle ACD est-il rectangle ? Rédige les deux étapes dans ton cahier.</p>",
           fig: F.svg(300, 230, "Deux triangles ABC et ACD collés le long de [AC] ; ABC est rectangle en B", F.P([A, B, C], "#eaf4ff") + F.P([A, C, D], "#fff6d6") + F.D(B, A, C) + pt(A, "A", -12, -8) + pt(B, "B", -12, 10) + pt(C, "C", 5, 16) + pt(D, "D", 13, 0)),
           indice: "Il manque une longueur dans ACD. Calcule-la d'abord dans ABC, où l'angle droit est donné.",
@@ -627,6 +630,7 @@
         [[210, 40], [224, 64], [208, 88], [222, 112], [210, 138], [224, 160]].forEach(function (p, i) { o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" fill="' + ["#e4553f", "#ffd23f", "#2fa35b", "#1f6fd6"][i % 4] + '" stroke="' + INK + '" stroke-width="1.5"/>'; });
         o += F.L([196, 26], [104, 184], OR, 3) + '<circle cx="196" cy="26" r="4.5" fill="' + INK + '"/><circle cx="104" cy="184" r="4.5" fill="' + INK + '"/>' + pt([196, 26], "R", -14, -8) + pt([104, 184], "S", -12, -12) + pt([196, 184], "P", -14, -12) + F.T(138, 98, "corde", { a: "end", s: 14, c: "fx fx-d" });
         return {
+          champs: [U.n("RS² =", U.r(q2(L[2]), 6)), U.n("PR² + PS² =", U.r(q2(L[0]) + q2(L[1]), 6)), U.q("Le mur est-il vertical ?", oui ? "Oui" : "Non", [oui ? "Non" : "Oui"], 1)],
           enonce: "<p>Une corde bien tendue relie le haut R d'un mur d'escalade à un point S du sol. P est le pied du mur. Le sol est horizontal.</p><p>PR = " + fr(L[0]) + " m, PS = " + fr(L[1]) + " m et la corde mesure RS = " + fr(L[2]) + " m.</p><p>Le mur est-il vertical ? Rédige dans ton cahier, avec une phrase-réponse.</p>",
           fig: F.svg(300, 200, "Un mur d'escalade de pied P et de sommet R ; une corde tendue relie R au point S du sol", o),
           indice: "Le mur est vertical si le triangle PRS a un angle droit au pied du mur.",
@@ -730,7 +734,8 @@
       } },
 
     { id: "N7", c: 4, cahier: true, titre: "Toute une famille",
-      enonce: "<p>Le triangle 3 ; 4 ; 5 est rectangle. On multiplie ses trois longueurs par un même nombre positif, que l'on appelle k. On obtient un triangle de côtés 3k ; 4k ; 5k.</p><ul><li><b>a.</b> Teste avec k = 7.</li><li><b>b.</b> Pourquoi (3k)² est-il égal à 9k² ?</li><li><b>c.</b> Prouve que le triangle 3k ; 4k ; 5k est <b>toujours</b> rectangle.</li></ul><p>Rédige dans ton cahier.</p>",
+      champs: [U.n("a. Avec k = 7, le plus grand côté mesure", 35), U.e("c. (3k)² + (4k)² =", "25k²", "reduit", "k"), U.e("(5k)² =", "25k²", "reduit", "k")],
+          enonce: "<p>Le triangle 3 ; 4 ; 5 est rectangle. On multiplie ses trois longueurs par un même nombre positif, que l'on appelle k. On obtient un triangle de côtés 3k ; 4k ; 5k.</p><ul><li><b>a.</b> Teste avec k = 7.</li><li><b>b.</b> Pourquoi (3k)² est-il égal à 9k² ?</li><li><b>c.</b> Prouve que le triangle 3k ; 4k ; 5k est <b>toujours</b> rectangle.</li></ul><p>Rédige dans ton cahier.</p>",
       indice: "Pour b, écris (3k)² = 3 × k × 3 × k, puis change l'ordre des facteurs. Pour c, fais les deux calculs habituels, mais avec la lettre k.",
       correction: "<p><b>a.</b> Avec k = 7, les côtés sont 21, 28 et 35. 35² = " + fr(1225) + " et 21² + 28² = 441 + 784 = " + fr(1225) + " : il est rectangle.</p><p><b>b.</b> (3k)² = 3 × k × 3 × k = 3 × 3 × k × k = 9 × k² = <b>9k²</b>.</p><p><b>c.</b> Le plus grand côté mesure 5k.</p>" +
         U.redac(["D'une part, (5k)² = <b>25k²</b>.", "D'autre part, (3k)² + (4k)² = 9k² + 16k² = <b>25k²</b>.", "On constate que les deux résultats sont égaux.", "D'après la " + REC + " du théorème de Pythagore, le triangle est rectangle."]) +

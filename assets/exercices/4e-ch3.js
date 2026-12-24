@@ -154,6 +154,7 @@
         var L = U.melange([a, b, c]);
         function just(n) { return premier(n) ? n + " n'est divisible ni par 2, ni par 3, ni par 5, ni par 7 : il est premier." : n + " = " + ppd(n) + " × " + n / ppd(n) + " : il a au moins trois diviseurs (1, " + ppd(n) + ", " + n + "), il n'est pas premier."; }
         return {
+          champs: L.map(function (n) { return U.q(n + " est :", premier(n) ? "premier" : "pas premier", [premier(n) ? "pas premier" : "premier"], 1); }),
           enonce: "<p>Pour chaque nombre, dis s'il est premier. <b>Justifie</b> ta réponse dans ton cahier.</p><p style=\"text-align:center;font-size:1.2em\"><b>" + L.join(" ; ") + "</b></p>",
           indice: "Pour dire « non », un seul diviseur suffit (autre que 1 et le nombre). Pour dire « oui », il faut avoir testé 2, 3, 5 et 7.",
           correction: U.redac(L.map(just))
@@ -264,6 +265,7 @@
       gen: function () {
         var n = U.pick([180, 210, 252, 300, 330, 378, 420, 450, 504, 588, 630, 700]);
         return {
+          champs: [2, 3, 5, 7].map(function (p) { var e = 0, m = n; while (m % p === 0) { m /= p; e++; } return U.n("Nombre de facteurs " + p + " :", e); }),
           enonce: "<p>Dans ton cahier, décompose " + fr(n) + " en produit de " + FP + " : écris chaque division, puis le résultat avec des puissances.</p>",
           indice: "Commence par 2, recommence avec le résultat, et n'avance au nombre premier suivant que quand ça ne marche plus.",
           correction: U.redac(cascade(n).concat([fr(n) + " = " + ecr(n, true) + " = " + ecr(n) + "."])) +
@@ -389,6 +391,7 @@
         var x = tirer(function () { return { g: U.pick([12, 15, 18, 21, 24, 30]), p: U.rnd(2, 7), q: U.rnd(2, 7) }; }, function (x) { return pgcd(x.p, x.q) === 1 && x.p !== x.q; });
         var a = x.g * x.p, b = x.g * x.q;
         return {
+          champs: [U.n("Nombre de caisses :", x.g), U.n("Romans par caisse :", x.p), U.n("BD par caisse :", x.q)],
           enonce: "<p>Une bibliothécaire a " + fr(a) + " romans et " + fr(b) + " BD. Elle veut faire le plus grand nombre possible de caisses identiques, avec tous les livres.</p><p>Rédige ta réponse dans ton cahier, étape par étape.</p>",
           indice: "Trois étapes : je décompose, je repère les facteurs communs, je conclus (nombre de caisses et contenu).",
           correction: U.redac([
@@ -507,6 +510,7 @@
         var x = tirer(function () { return { g: U.pick([12, 18, 24, 30]), p: U.rnd(2, 7), q: U.rnd(2, 7) }; }, function (x) { return pgcd(x.p, x.q) === 1 && x.p !== x.q; });
         var a = x.g * x.p, b = x.g * x.q, k = tirer(function () { return U.rnd(4, x.g - 1); }, function (k) { return x.g % k !== 0 && (a % k !== 0 || b % k !== 0); });
         return {
+          champs: [U.q("a. " + k + " bouquets ?", "Non", ["Oui"], 1), U.n("b. Bouquets au maximum :", x.g), U.n("Roses dans chacun :", x.p), U.n("Lys dans chacun :", x.q), U.n("c. Roses dans chacun :", a / (x.g / ppd(x.g))), U.n("Lys dans chacun :", b / (x.g / ppd(x.g)))],
           enonce: "<p>Un fleuriste a " + fr(a) + " roses et " + fr(b) + " lys. Il veut faire des bouquets identiques avec toutes ses fleurs.</p><ul><li><b>a.</b> Peut-il faire " + k + " bouquets ? Justifie.</li><li><b>b.</b> Quel est le plus grand nombre de bouquets possible ? Que contient chaque bouquet ?</li><li><b>c.</b> Peut-il faire " + x.g / ppd(x.g) + " bouquets ? Que contiendrait alors chacun ?</li></ul><p>Rédige dans ton cahier.</p>",
           indice: "a. " + k + " doit diviser les deux nombres. c. Un diviseur du maximum marche aussi.",
           correction: U.redac([
@@ -603,7 +607,8 @@
       } },
 
     { id: "N7", c: 4, cahier: true, titre: "Toujours pair",
-      enonce: "<p>Montre que le produit de deux nombres entiers qui se suivent (comme 7 × 8 ou 12 × 13) est toujours un nombre pair.</p><p>Ta preuve doit marcher pour tous les nombres, pas seulement pour des exemples. Rédige-la dans ton cahier.</p>",
+      champs: [U.q("L'argument qui prouve tout :", "L'un des deux nombres est pair", ["Ça marche pour 7 × 8 et 12 × 13", "Leur somme est impaire", "Les deux nombres sont pairs"])],
+          enonce: "<p>Montre que le produit de deux nombres entiers qui se suivent (comme 7 × 8 ou 12 × 13) est toujours un nombre pair.</p><p>Ta preuve doit marcher pour tous les nombres, pas seulement pour des exemples. Rédige-la dans ton cahier.</p>",
       indice: "Parmi deux nombres qui se suivent, l'un est forcément… ? Et que se passe-t-il quand on multiplie un nombre par un nombre pair ?",
       correction: U.redac([
         "Prenons deux nombres entiers qui se suivent.",

@@ -180,6 +180,8 @@
 
   /* ---------- Code de sauvegarde : changer d'appareil sans rien envoyer ----------
      Le code ne contient QUE l'étape (donc l'altitude) de chaque classe : jamais de pseudo ni de nom.
+     (version 1 : + les ceintures des pages Exercices, codes d'avant le 24/12/2026, toujours lus ;
+     version 2 : + les exercices réussis, donc tous les points, et l'avatar complet ; version 3 : libre)
      Il se lit MONT-XXXX-XXXX : 8 signes (alphabet de 32 signes sans I, L, O, U) =
        2 bits de version + 3 × 6 bits (étape 6e, 5e, 4e) + 20 bits de contrôle contre les fautes de frappe.
      Restaurer ne fait jamais redescendre : on garde la plus haute des deux altitudes. */
@@ -215,23 +217,6 @@
     o.cein[chap] = m | b; ecrireCein(o); return true;
   }
   function decouperChap(id) { var m = /^(6e|5e|4e|3e)-ch(\d+)$/.exec(id); return m ? { L: CEIN_NIVEAUX.indexOf(m[1]), n: +m[2] } : null; }
-  // Valeurs de 5 bits : par niveau, un bloc [en-tête sur 2 caractères : niveau, 1er chapitre, nombre] + un masque par chapitre.
-  function blocsCein(cein) {
-    var parNiv = [[], [], [], []], vals = [];
-    for (var id in cein) {
-      if (!has(cein, id)) continue;
-      var c = decouperChap(id), m = cein[id] & 31;
-      if (c && m && c.n >= 1 && c.n <= 16) parNiv[c.L][c.n] = m;
-    }
-    parNiv.forEach(function (t, L) {
-      var nums = []; for (var n = 1; n <= 16; n++) if (t[n]) nums.push(n);
-      if (!nums.length) return;
-      var a = nums[0], b = nums[nums.length - 1], h = L * 256 + (a - 1) * 16 + (b - a);
-      vals.push(h >> 5, h & 31);
-      for (var k = a; k <= b; k++) vals.push(t[k] || 0);
-    });
-    return vals;
-  }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function controle10(d, vals) {
     var h = d % 1048576;
@@ -239,10 +224,106 @@
     return controle20(h ^ vals.length) & 1023;
   }
 
+  /* ---------- Objets achetés pour l'avatar (assets/avatar.js) : ils voyagent aussi dans le code ----------
+     Gardés dans  maths-avatar  : { v: 1, own: [numéros des objets], … }. Dans le code : voir « Version 2 ». */
+  var CLE_AVA = "maths-avatar";
+  function lireAva() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(CLE_AVA) || "null"); } catch (e) {}
+    if (!o || typeof o !== "object" || o.v !== 1) o = { v: 1 };
+    if (!Array.isArray(o.own)) o.own = [];
+    o.own = o.own.filter(function (n) { return n === (n | 0) && n > 0 && n < 305; });
+    return o;
+  }
+  /* ---------- Version 2 : suite de bits, 5 par signe ----------
+       format (5 bits, = 1)
+       exercices : pour chaque niveau 6e, 5e, 4e, 3e : 1 bit « présent », puis 1er chapitre − 1 (4), nombre de chapitres − 1 (4),
+         et pour chaque chapitre 1 bit « commencé » puis ses 5 ceintures :
+           0 = rien · 10 + 8 bits = exercices n° 1 à 8 réussis · 110 = les 8 · 1110 = ceinture gagnée, exercices inconnus · 1111 + 8 bits = ceinture gagnée + ces exercices
+       objets : 1 bit, puis le plus court des deux : 0 + nombre (7) + n° sur 9 bits, ou 1 + longueur (9) + masque des n° ; puis 1 bit + un bit par objet « payé en vitrine », un bit par objet « porté »
+       allure : 1 bit, puis genre 2, peau 3, coupe 4, cheveux 3, yeux 3, position 3, expression 4, danse 4 (rangs, écrits par avatar.js dans o.cp)
+       reventes : 1 bit, puis points perdus (12) et nombre de reventes (6). */
+  var LET = "BJVCN";
+  function masque(ok, L) { var m = 0; for (var i = 1; i <= 8; i++) if (ok && ok[L + i]) m |= 1 << (i - 1); return m; }
+  function compte(m) { var n = 0; while (m) { n += m & 1; m >>= 1; } return n; }
+  function bloc2() {
+    var B = "", ce = lireCein(), av = lireAva(), vide = true;
+    function w(v, n) { for (var i = n - 1; i >= 0; i--) B += (v >> i) & 1; }
+    w(1, 5);
+    CEIN_NIVEAUX.forEach(function (nv) {
+      var ids = [], n;
+      for (n = 1; n <= 16; n++) { var id = nv + "-ch" + n; if ((ce.cein[id] & 31) || LET.split("").some(function (L) { return masque(ce.ok[id], L); })) ids.push(n); }
+      if (!ids.length) { w(0, 1); return; }
+      vide = false; w(1, 1); w(ids[0] - 1, 4); w(ids[ids.length - 1] - ids[0], 4);
+      for (n = ids[0]; n <= ids[ids.length - 1]; n++) {
+        if (ids.indexOf(n) < 0) { w(0, 1); continue; }
+        w(1, 1);
+        for (var k = 0; k < 5; k++) {
+          var c = nv + "-ch" + n, m = masque(ce.ok[c], LET.charAt(k)), g = (ce.cein[c] >> k) & 1;
+          if (g && !m) w(14, 4);
+          else if (g && compte(m) < 5) { w(15, 4); w(m, 8); }
+          else if (m === 255) w(6, 3);
+          else if (m) { w(2, 2); w(m, 8); }
+          else w(0, 1);
+        }
+      }
+    });
+    var own = av.own.slice().sort(function (a, b) { return a - b; }).filter(function (n, i, t) { return !i || t[i - 1] !== n; });
+    var pr = Array.isArray(av.promo) ? av.promo : [], z = av.aPorter || av, po = Array.isArray(z.po || z.n) ? z.po || z.n : [], cp = z.cp;
+    if (own.length) {
+      vide = false; w(1, 1);
+      if (7 + 9 * own.length < 9 + own[own.length - 1] && own.length < 128) { w(0, 1); w(own.length, 7); own.forEach(function (n) { w(n, 9); }); }
+      else { w(1, 1); w(own[own.length - 1], 9); for (var i = 1; i <= own[own.length - 1]; i++) w(own.indexOf(i) >= 0 ? 1 : 0, 1); }
+      var aPr = own.some(function (n) { return pr.indexOf(n) >= 0; });
+      w(aPr ? 1 : 0, 1); if (aPr) own.forEach(function (n) { w(pr.indexOf(n) >= 0 ? 1 : 0, 1); });
+      own.forEach(function (n) { w(po.indexOf(n) >= 0 ? 1 : 0, 1); });
+    } else w(0, 1);
+    if (Array.isArray(cp) && cp.length === ALLURE.length && cp[0]) { vide = false; w(1, 1); cp.forEach(function (v, i) { w(v, ALLURE[i]); }); } else w(0, 1);
+    var pe = Math.min(4095, Math.round(av.perte) || 0), nv2 = Math.min(63, av.nv | 0);
+    if (pe || nv2) { w(1, 1); w(pe, 12); w(nv2, 6); } else w(0, 1);
+    if (vide) return [];
+    var out = []; while (B.length % 5) B += "0";
+    for (var q = 0; q < B.length; q += 5) out.push(parseInt(B.substr(q, 5), 2));
+    return out;
+  }
+  var ALLURE = [2, 3, 4, 3, 3, 3, 4, 4];
+  /* renvoie null si la suite de bits est incomplète ou d'un format inconnu */
+  function lireBloc2(ext) {
+    var B = ext.map(function (v) { return ("00000" + v.toString(2)).slice(-5); }).join(""), p = 0, R = { cein: {}, ok: {}, own: [], promo: [], porte: [], cp: null, perte: 0, nv: 0 };
+    function r(n) { if (p + n > B.length) throw 0; var v = parseInt(B.substr(p, n), 2); p += n; return v; }
+    try {
+      if (r(5) !== 1) return null;
+      CEIN_NIVEAUX.forEach(function (nv) {
+        if (!r(1)) return;
+        var a = r(4) + 1, b = a + r(4);
+        for (var n = a; n <= b; n++) {
+          if (!r(1)) continue;
+          for (var k = 0; k < 5; k++) {
+            if (!r(1)) continue;
+            var m = 0, g = 0, id = nv + "-ch" + n;
+            if (!r(1)) m = r(8); else if (!r(1)) m = 255; else { g = 1; if (r(1)) m = r(8); }
+            if (g || compte(m) >= 5) R.cein[id] = (R.cein[id] | 0) | (1 << k);
+            for (var i = 0; i < 8; i++) if (m & (1 << i)) { R.ok[id] = R.ok[id] || {}; R.ok[id][LET.charAt(k) + (i + 1)] = 1; }
+          }
+        }
+      });
+      if (r(1)) {
+        var masq = r(1), L = r(masq ? 9 : 7), q;
+        if (masq) { for (q = 1; q <= L; q++) if (r(1)) R.own.push(q); } else for (q = 0; q < L; q++) R.own.push(r(9));
+        if (!R.own.length || R.own.some(function (n) { return n < 1 || n > 304; })) return null;
+        if (r(1)) R.promo = R.own.filter(function () { return r(1); });
+        R.porte = R.own.filter(function () { return r(1); });
+      }
+      if (r(1)) R.cp = ALLURE.map(function (n) { return r(n); });
+      if (r(1)) { R.perte = r(12); R.nv = r(6); }
+      return R;
+    } catch (e) { return null; }
+  }
+
   function coder() {
-    var d = 0, ext = blocsCein(ceintures());
+    var d = 0, ext = bloc2();
     CODE_NIVEAUX.forEach(function (id) { d = d * 64 + Math.min(NET, ne(id).et); });
-    if (ext.length) d += 262144;            // version 1 : des ceintures suivent
+    if (ext.length) d += 2 * 262144;        // version 2 : exercices réussis, ceintures et avatar suivent
     var v = d * 1048576 + controle20(d), c = "";
     for (var i = 0; i < 8; i++) { c = CODE_ALPHA.charAt(v % 32) + c; v = Math.floor(v / 32); }
     if (ext.length) {
@@ -253,7 +334,7 @@
     for (var j = 0; j < c.length; j += 4) g.push(c.slice(j, j + 4));
     return "MONT-" + g.join("-");
   }
-  function aDuProgres() { return CODE_NIVEAUX.some(function (id) { return ne(id).et > 0; }) || blocsCein(ceintures()).length > 0; }
+  function aDuProgres() { return CODE_NIVEAUX.some(function (id) { return ne(id).et > 0; }) || bloc2().length > 0; }
   // Lit un code saisi : tolère minuscules, espaces, tirets manquants et confusions O/0, I/L/1.
   function lireCode(txt) {
     var t = String(txt == null ? "" : txt).toUpperCase().replace(/[^0-9A-Z]/g, "");
@@ -268,14 +349,19 @@
     }
     var chk = v % 1048576, d = Math.floor(v / 1048576);
     if (chk !== controle20(d)) return { ok: false, raison: "controle" };
-    var ver = Math.floor(d / 262144), cein = {};
+    var ver = Math.floor(d / 262144), cein = {}, X = { ok: {}, own: [], promo: [], porte: [], cp: null, perte: 0, nv: 0 };
     if (ver === 0 && xs.length) return { ok: false, raison: "forme" };
-    if (ver > 1) return { ok: false, raison: "version" };
-    if (ver === 1) {
-      if (xs.length < 5) return { ok: false, raison: "forme" };
+    if (ver > 2) return { ok: false, raison: "version" };
+    if (ver >= 1) {
+      if (xs.length < (ver === 2 ? 4 : 5)) return { ok: false, raison: "forme" };
       var ext = xs.slice(0, -2), c10 = xs[xs.length - 2] * 32 + xs[xs.length - 1];
       if (c10 !== controle10(d, ext)) return { ok: false, raison: "controle" };
       var p = 0;
+      if (ver === 2) {
+        X = lireBloc2(ext);
+        if (!X) return { ok: false, raison: "forme" };
+        cein = X.cein; p = ext.length;
+      }
       while (p < ext.length) {
         if (p + 2 > ext.length) return { ok: false, raison: "forme" };
         var h = ext[p] * 32 + ext[p + 1], L = h >> 8, a = ((h >> 4) & 15) + 1, nb = (h & 15) + 1;
@@ -288,7 +374,7 @@
     var et = {}, r = d % 262144;
     for (var j = CODE_NIVEAUX.length - 1; j >= 0; j--) { et[CODE_NIVEAUX[j]] = r % 64; r = Math.floor(r / 64); }
     for (var id in et) if (et[id] > NET) return { ok: false, raison: "forme" };
-    return { ok: true, et: et, cein: cein };
+    return { ok: true, et: et, cein: cein, x: X };
   }
   // Applique un code : monte chaque classe jusqu'à l'étape du code, sans jamais redescendre ;
   // ajoute les ceintures du code à celles de l'appareil (on n'en perd jamais).
@@ -309,8 +395,20 @@
       for (var b = 0; b < 5; b++) { if (l.cein[c] & (1 << b)) nbC++; if ((apres & ~avantC) & (1 << b)) nouv++; }
       o.cein[c] = apres;
     }
+    var nEx = 0;
+    for (var e in l.x.ok) { if (!o.ok[e] || typeof o.ok[e] !== "object") o.ok[e] = {}; for (var y in l.x.ok[e]) { o.ok[e][y] = 1; nEx++; } }
     ecrireCein(o);
-    return { ok: true, niveaux: liste, ceintures: nbC, nouvellesCeintures: nouv };
+    var nObj = 0, x = l.x;
+    if (x.own.length || x.cp || x.perte || x.nv) {
+      var av = lireAva(), neuf = !av.own.length && !(av.perso && av.perso.genre);
+      if (!Array.isArray(av.promo)) av.promo = [];
+      x.own.forEach(function (n) { if (av.own.indexOf(n) < 0) { av.own.push(n); nObj++; if (x.promo.indexOf(n) >= 0) av.promo.push(n); } });
+      av.perte = Math.max(+av.perte || 0, x.perte); av.nv = Math.max(av.nv | 0, x.nv);
+      /* avatar pas encore créé sur cet appareil : il reprend l'allure du code (avatar.js s'en charge à sa prochaine lecture) ; sinon on n'y touche pas */
+      if (neuf && x.cp) av.aPorter = { cp: x.cp, n: x.porte };
+      try { localStorage.setItem(CLE_AVA, JSON.stringify(av)); } catch (e2) {}
+    }
+    return { ok: true, niveaux: liste, ceintures: nbC, nouvellesCeintures: nouv, objets: x.own.length, nouveauxObjets: nObj, exos: nEx };
   }
 
   /* ---------- Outils pour écrire des questions ---------- */

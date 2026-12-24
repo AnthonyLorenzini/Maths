@@ -188,6 +188,7 @@
         var fig = F.svg(300, 150, "Un rectangle de hauteur " + k + " coupé en deux morceaux, de longueurs x et " + a,
           rect(50, 35, 140, 90, VERT) + rect(190, 35, 80, 90, JAUNE) + T(120, 80, k + "x", { s: 20 }) + T(230, 80, String(k * a), { s: 20 }) + T(120, 20, "x") + T(230, 20, String(a)) + T(32, 80, String(k)));
         return {
+          champs: [U.e(fr(k) + "(" + X + " + " + fr(a) + ") =", k + "x+" + k * a, "reduit", "x")],
           enonce: "<p>Voici une expression : " + fr(k) + "(" + X + " + " + fr(a) + ").</p><ol><li>Dessine un rectangle qui a cette aire. Écris ses dimensions.</li><li>Coupe-le en deux rectangles. Écris l'aire de chaque morceau.</li><li>Écris l'égalité que montre ton dessin.</li></ol>",
           indice: "Un produit, c'est l'" + AIRE + " d'un rectangle : une dimension est " + k + ", l'autre est " + X + " + " + a + ".",
           correction: '<div class="exo-fig">' + fig + "</div>" + lignes([
@@ -327,6 +328,7 @@
           { e: H([[1, "x²"], [b, "x"]]), f: X + "(" + X + " + " + fr(b) + ")", m: X + " × " + X + " + " + X + " × " + fr(b) },
           { e: H([[c, "x²"], [c * d, "x"]]), f: H([[c, "x"]]) + "(" + X + " + " + fr(d) + ")", m: H([[c, "x"]]) + " × " + X + " + " + H([[c, "x"]]) + " × " + fr(d) }];
         return {
+          champs: [U.e("a)", k + "(x-" + a + ")", "facto", "x"), U.e("b)", "x(x+" + b + ")", "facto", "x"), U.e("c)", c + "x(x+" + d + ")", "facto", "x")],
           enonce: "<p>Factorise chaque expression. Écris une ligne avec tous les ×.</p><p>Puis développe ta réponse pour vérifier.</p><ul>" + t.map(function (z, i) { return "<li>" + ab(i) + z.e + "</li>"; }).join("") + "</ul>",
           indice: "Au c), il y a deux facteurs communs : un nombre et une lettre. Sors les deux.",
           correction: t.map(function (z, i) { return "<p>" + ab(i) + z.e + " = " + z.m + " = <b>" + z.f + "</b><br><span class=\"cor-note\">Vérification : " + z.f + " = " + z.m + " = " + z.e + " ✓</span></p>"; }).join("")
@@ -474,6 +476,7 @@
             T(90, 13, "x") + T(32, 95, String(h)) + T(200, 101, String(a)) + T(284, 140, String(b));
         }
         return {
+          champs: [U.e("Aire réduite =", h + "x+" + a * b, "reduit", "x")],
           enonce: "<p>Cette pièce en L a ses dimensions en mètres.</p><ol><li>Coupe-la en deux rectangles. Écris son aire, puis réduis.</li><li>Recommence avec un autre découpage.</li><li>Que remarques-tu ?</li></ol>",
           fig: F.svg(300, 180, "Pièce en forme de L : hauteur totale " + h + ", largeur x en haut, avancée de " + a + " sur " + b + " en bas à droite", L(0)),
           indice: "Un trait vertical, puis un trait horizontal. Dans le deuxième cas, calcule d'abord la hauteur du rectangle du haut.",
@@ -602,6 +605,7 @@
       gen: function () {
         var m = U.pick([1, 2]), v = U.rnd(4, 6), p = U.pick([20, 25, 30]), A = [[6 * m, "x"], [4 * m * m, ""]], av = 6 * m * v + 4 * m * m;
         return {
+          champs: [U.n("Aire pour " + X + " = " + fr(v) + " :", av, "m²"), U.n("Prix :", av * p, "€")],
           enonce: "<p>Une piscine rectangulaire mesure 2" + X + " m sur " + X + " m. On pose des dalles tout autour, sur une largeur de " + fr(m) + " m.</p><ol><li>Coupe la bordure en rectangles. Fais un schéma avec leurs dimensions.</li><li>Montre que l'aire de la bordure est " + H(A) + " (en m²).</li><li>Les dalles coûtent " + fr(p) + " € le m². Quel est le prix pour " + X + " = " + fr(v) + " ?</li></ol>",
           fig: F.svg(300, 180, "Une piscine de 2x sur x entourée d'une bordure de largeur " + m, rect(30, 20, 240, 140, "#eadfcb") + rect(60, 50, 180, 80, "#bfe3f7") + T(150, 63, "2x", { s: 16 }) + T(228, 90, "x", { s: 16 }) + T(45, 90, String(m), { s: 15 }) + T(150, 35, String(m), { s: 15 })),
           indice: "Deux longues bandes en haut et en bas, coins compris. Puis deux petites bandes sur les côtés.",
@@ -713,11 +717,12 @@
       } },
 
     { id: "N7", c: 4, cahier: true, titre: "Deux carrés voisins",
-      enonce: "<p>5 et 4 se suivent. 5² − 4² = 25 − 16 = 9.</p><ol><li>Calcule 8² − 7², puis 11² − 10².</li><li>Compare chaque résultat aux deux nombres de départ. Quelle règle vois-tu ?</li><li>Prouve ta règle avec " + N + " et " + N + " + 1. Aide-toi du dessin.</li><li>Calcule de tête 1 000² − 999².</li></ol>",
+      champs: [U.n("8² − 7² =", 15), U.n("11² − 10² =", 21), U.e("(" + N + " + 1)² − " + N + "² =", "2n+1", "reduit", "n"), U.n("1 000² − 999² =", 1999)],
+          enonce: "<p>5 et 4 se suivent. 5² − 4² = 25 − 16 = 9.</p><ol><li>Calcule 8² − 7², puis 11² − 10².</li><li>Compare chaque résultat aux deux nombres de départ. Quelle règle vois-tu ?</li><li>Prouve ta règle avec " + N + " et " + N + " + 1. Aide-toi du dessin.</li><li>Calcule de tête 1 000² − 999².</li></ol>",
       fig: function () { return F.svg(260, 200, "Grand carré de côté n + 1 qui contient un carré de côté n ; il reste une bande à droite, une bande en bas et un petit carré de côté 1", rect(60, 32, 120, 120, VERT) + rect(180, 32, 26, 120, JAUNE) + rect(60, 152, 120, 26, JAUNE) + rect(180, 152, 26, 26, ROSE) + T(120, 17, "n", { s: 17 }) + T(193, 17, "1", { s: 17 }) + T(44, 92, "n", { s: 17 }) + T(44, 165, "1", { s: 17 }) + T(120, 92, "n²", { s: 20 })); },
       indice: "Le grand carré moins le carré vert : il reste trois morceaux. Écris leurs aires.",
       correction: "<p><b>1.</b> 8² − 7² = 64 − 49 = 15 et 11² − 10² = 121 − 100 = 21.</p><p><b>2.</b> 9 = 5 + 4 ; 15 = 8 + 7 ; 21 = 11 + 10. On dirait que le résultat est la <b>somme des deux nombres</b>.</p>" +
-        "<p><b>3.</b> Je nomme : les deux entiers sont " + N + " et " + N + " + 1.<br>Je calcule : quand on enlève le carré vert, il reste deux bandes d'aire " + N + " et un petit carré d'aire 1. Donc (" + N + " + 1)² − " + N + "² = " + N + " + " + N + " + 1.<br>Je transforme : " + N + " + " + N + " + 1 = " + N + " + (" + N + " + 1).<br>Je conclus : c'est bien la somme des deux nombres, pour tous les entiers " + N + ".</p>" +
+        "<p><b>3.</b> Je nomme : les deux entiers sont " + N + " et " + N + " + 1.<br>Je calcule : quand on enlève le carré vert, il reste deux bandes d'aire " + N + " et un petit carré d'aire 1. Donc (" + N + " + 1)² − " + N + "² = " + N + " + " + N + " + 1 = 2" + N + " + 1.<br>Je transforme : " + N + " + " + N + " + 1 = " + N + " + (" + N + " + 1).<br>Je conclus : c'est bien la somme des deux nombres, pour tous les entiers " + N + ".</p>" +
         "<p><b>4.</b> 1 000² − 999² = 1 000 + 999 = <b>1 999</b>.</p>" + note("Sans dessin : (" + N + " + 1)(" + N + " + 1) = (" + N + " + 1) × " + N + " + (" + N + " + 1) × 1 = " + N + "² + " + N + " + " + N + " + 1.") }
   ];
 

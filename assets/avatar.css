@@ -1,0 +1,627 @@
+/* =========================================================
+   AVATAR, POINTS ET VESTIAIRE — assets/avatar.js
+   (s'appuie sur les variables de assets/exercices.css)
+   ========================================================= */
+.ava{display:block;width:100%;height:auto}
+
+/* ---------- la carte en haut de la page ---------- */
+.profil{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);padding:10px 14px}
+.pr-ava{flex:none;width:88px;height:88px;padding:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s}
+.pr-ava:hover{transform:rotate(-3deg) scale(1.04)}
+.pr-ava .ava{width:100%;height:100%}
+.pr-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pr-titre{font:800 1.35rem/1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;color:var(--accent)}
+.pr-pts{position:relative;align-self:flex-start;font-weight:600}
+.pr-pts b{font:800 1.5rem/1.1 var(--f-num)}
+.pr-pts.boing{animation:boing .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes boing{40%{transform:scale(1.25)}}
+.pr-plus{position:absolute;left:100%;top:-2px;margin-left:6px;font:800 1.2rem var(--f-num);color:var(--ok);white-space:nowrap;animation:monte 1.4s ease-out both;pointer-events:none}
+@keyframes monte{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.pr-aide{font-size:.85rem;color:var(--muted)}
+.pr-aide.vif{color:#7a5210;font-weight:700}
+.pr-btn{flex:none;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--fill);font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.pr-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+@media (max-width:480px){.profil{gap:10px;padding:8px 10px}.pr-ava{width:70px;height:70px}.pr-titre{font-size:1.1rem}.pr-btn{padding:8px 10px;font-size:.9rem;max-width:96px;line-height:1.15}.pr-aide{font-size:.78rem}}
+
+.pr-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:toast .35s cubic-bezier(.3,1.5,.5,1) both;max-width:calc(100% - 32px);text-align:center}
+.pr-toast b{color:#ffe45e}
+.pr-toast.part{transition:opacity .5s;opacity:0}
+@keyframes toast{from{transform:translate(-50%,30px);opacity:0}}
+
+/* ---------- le vestiaire ---------- */
+html.vest-ouvert{overflow:hidden}
+.vest{position:fixed;inset:0;z-index:2147483100;background:rgba(27,42,94,.55);display:grid;place-items:center;padding:12px;animation:fond .25s both}
+.vest-boite{background:var(--bg,#fffef8);background-image:linear-gradient(var(--grid,#dbe5f6) 1px,transparent 1px),linear-gradient(90deg,var(--grid,#dbe5f6) 1px,transparent 1px);background-size:24px 24px;border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);width:100%;max-width:940px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;overflow:hidden}
+.vest-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--accent);color:#fff;border-bottom:3px solid var(--ink)}
+.vest-h h2{margin:0;flex:1;color:#fff}
+.vest-solde{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:600}
+.vest-solde b{font:800 1.2rem var(--f-num)}
+.vest-x{width:40px;height:40px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;font-size:1.05rem}
+.vest-corps{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;padding:14px 16px;overflow:auto;min-height:0}
+.vest-g{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;align-self:start}
+.vest-ava{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.vest-ava .ava.geant{width:100%}
+.vest-titre{margin:0;padding:6px 10px 8px;text-align:center;font:800 1.3rem var(--f-title);text-transform:uppercase;letter-spacing:.03em;color:var(--accent);border-top:2px solid var(--ink)}
+.vest-act{display:flex;flex-direction:column;gap:6px}
+.v-astuce{margin:0;font-size:.92rem;color:var(--muted);text-align:center}
+.v-go{padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.v-go.achat{background:var(--fill);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.v-dbl{display:flex;gap:6px}
+.v-dbl .v-go{flex:1}
+.v-non{padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:600}
+.vest-d{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vest-onglets{display:flex;flex-wrap:wrap;gap:6px}
+.vest-onglets .puce{min-height:38px;padding:5px 11px}
+
+.v-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.v-items.petits{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));flex:1}
+.v-item{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:5px 5px 7px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:center;transition:transform .12s}
+.v-item:hover{border-color:var(--ink);transform:translateY(-2px)}
+.v-item.on{border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:var(--fill-2)}
+.v-vign{display:block;border-radius:8px;overflow:hidden;background:#f6f8fe;aspect-ratio:1/1}
+.v-nom{font-size:.82rem;font-weight:600;line-height:1.2}
+.v-prix{align-self:center;font:700 .85rem var(--f-num);padding:1px 9px;border-radius:999px;background:var(--fill);border:1.5px solid var(--ink)}
+.v-prix.cher{background:#fff;color:var(--muted);border-color:var(--line)}
+.v-prix.a{background:var(--info-bg);border-color:transparent;color:#1f3f99;font-family:var(--f-text)}
+.v-prix.porte{background:var(--ok-bg);border-color:transparent;color:var(--ok);font-family:var(--f-text)}
+
+.v-ligne{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.v-ligne:first-child{border-top:0;padding-top:0}
+.v-eti{flex:none;width:76px;padding-top:6px;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em}
+.v-pastilles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1}
+.v-past{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);padding:0;display:grid;place-items:center;font-size:.9rem}
+.v-past.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.v-past.cein{border-radius:10px;width:46px;height:30px}
+.v-past.ferme{opacity:.35;cursor:not-allowed}
+.v-note{flex-basis:100%;font-size:.82rem;color:var(--muted)}
+.v-intro{margin:0;font-size:.92rem;color:var(--muted)}
+.v-titres{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.v-tit{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.v-tit-n{font:800 1.15rem var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.v-tit-p{font-size:.85rem;font-weight:600;color:var(--muted)}
+.v-tit.on{border:3px solid var(--ink);background:var(--fill-2);box-shadow:0 3px 0 var(--ink)}
+.v-tit.on .v-tit-p{color:var(--ok)}
+.v-tit.ferme{background:#f4f5f9;cursor:default}
+.v-tit.ferme .v-tit-n{color:#9aa3bd}
+.v-barre{display:block;width:100%;height:8px;border-radius:4px;background:#e3e7f2;overflow:hidden;margin-top:4px}
+.v-barre span{display:block;height:100%;background:var(--accent)}
+
+@media (max-width:700px){
+  .vest{padding:0}
+  .vest-boite{max-height:100vh;max-height:100dvh;height:100%;border-radius:0;border-width:0}
+  .vest-corps{grid-template-columns:1fr;padding:10px 12px}
+  .vest-g{position:static;flex-direction:row;align-items:center}
+  .vest-ava{width:120px;flex:none}
+  .vest-titre{font-size:.95rem;padding:4px}
+  .vest-act{flex:1}
+  .v-items{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.pr-pts.boing,.pr-plus,.pr-toast{animation:none}}
+.msg .m-pts{display:inline-block;margin-left:6px;padding:0 9px;border-radius:999px;background:#fff;border:1.5px solid var(--ok);font:800 .95rem var(--f-num)}
+.vest-x{color:var(--ink)}
+
+/* ---------- raretés ---------- */
+.vest-coll{font-size:.85rem;font-weight:700;color:#fff;opacity:.9}
+@media (max-width:560px){.vest-coll{display:none}}
+.v-item{position:relative}
+.v-item.a{opacity:1}
+.v-ruban{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:1;padding:1px 8px;border-radius:999px;font:800 .66rem/1.5 var(--f-text);letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap;border:1.5px solid var(--ink)}
+.v-item.rar-r{border-color:#3b82f6}
+.v-item.rar-r .v-ruban,.v-rar.rar-r{background:#2f6fd8}
+.v-item.rar-e{border-color:#9b5de5;box-shadow:0 0 0 2px rgba(155,93,229,.25),0 0 14px rgba(155,93,229,.35)}
+.v-item.rar-e .v-ruban,.v-rar.rar-e{background:#8e44ec}
+.v-item.rar-l{border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#ffcf3a,#ff8a3a,#fff3b0,#ffcf3a,#e0a400) border-box;background-size:auto,300% 300%;animation:or-bord 3s linear infinite;box-shadow:0 0 16px rgba(255,190,40,.55)}
+.v-item.rar-l .v-ruban,.v-rar.rar-l{background:linear-gradient(90deg,#e0a400,#ff8a3a);color:#fff}
+.v-item.rar-l .v-vign{position:relative}
+.v-item.rar-l .v-vign::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);background-size:250% 100%;animation:brille 2.6s ease-in-out infinite;pointer-events:none}
+.v-item.rar-l.on{background:linear-gradient(#fff7d6,#fff7d6) padding-box,linear-gradient(120deg,#ffcf3a,#ff8a3a,#fff3b0,#ffcf3a,#e0a400) border-box;background-size:auto,300% 300%}
+.v-item.rar-l .v-prix:not(.a):not(.porte):not(.cher){background:linear-gradient(90deg,#ffe27a,#ffb347)}
+.v-item.rar-e .v-prix:not(.a):not(.porte):not(.cher){background:#e9dcff;border-color:#8e44ec}
+.v-rar{display:inline-block;padding:0 8px;border-radius:999px;font:800 .7rem/1.6 var(--f-text);letter-spacing:.05em;text-transform:uppercase;color:#fff;vertical-align:1px}
+.v-lim{align-self:center;font-size:.72rem;font-weight:700;color:#b63a27}
+@keyframes or-bord{to{background-position:0 0,300% 0}}
+@keyframes brille{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.v-rar-t{display:flex;align-items:baseline;gap:8px;margin:16px 0 10px;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.06em}
+.v-rar-t small{font:600 .8rem var(--f-text);color:var(--muted);letter-spacing:0;text-transform:none}
+.v-rar-t span{padding:2px 10px;border-radius:8px;color:#fff;background:#8a94ad}
+.v-rar-t.rar-r span{background:#2f6fd8}
+.v-rar-t.rar-e span{background:#8e44ec}
+.v-rar-t.rar-l span{background:linear-gradient(90deg,#e0a400,#ff8a3a)}
+.vest-grille>.v-items:first-child{margin-bottom:4px}
+
+/* ---------- célébration (épique / légendaire) ---------- */
+.cele{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:center;background:rgba(10,8,40,.86);overflow:hidden;animation:fond .3s both}
+.cele-rayons{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(from 0deg,rgba(255,215,80,.14) 0 10deg,transparent 10deg 20deg);animation:tourne 18s linear infinite}
+.cele-e .cele-rayons{background:repeating-conic-gradient(from 0deg,rgba(170,110,255,.16) 0 10deg,transparent 10deg 20deg)}
+.cele-boite{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 24px;animation:surgit .6s cubic-bezier(.3,1.6,.5,1) both}
+.cele-rar{margin:0;font:800 2.2rem/1 var(--f-title);text-transform:uppercase;letter-spacing:.06em;color:#ffd23f;text-shadow:0 3px 0 #8a5a00,0 0 24px rgba(255,210,63,.8)}
+.cele-e .cele-rar{color:#d9b8ff;text-shadow:0 3px 0 #4a1f8a,0 0 24px rgba(170,110,255,.8)}
+.cele-ava{width:min(240px,62vw);border-radius:18px;overflow:hidden;border:4px solid #ffd23f;box-shadow:0 0 40px rgba(255,210,63,.6)}
+.cele-e .cele-ava{border-color:#b98cff;box-shadow:0 0 40px rgba(170,110,255,.6)}
+.cele-nom{margin:0;color:#fff;font:800 1.4rem var(--f-title);letter-spacing:.02em}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes surgit{from{transform:scale(.3);opacity:0}}
+
+/* ---------- animations des objets rares (dans le SVG) ---------- */
+.ava .av-scint{transform-box:fill-box;transform-origin:center;animation:scint 1.8s ease-in-out infinite}
+.ava .av-pulse{animation:pulse 1.6s ease-in-out infinite}
+.ava .av-pulse-lent{animation:pulse 3s ease-in-out infinite}
+.ava .av-flotte{animation:flotte 2.4s ease-in-out infinite}
+.ava .av-tourne{transform-origin:100px 100px;animation:tourne 24s linear infinite}
+.ava .av-tourne-lent{transform-origin:100px 92px;animation:tourne 14s linear infinite}
+.ava .av-teinte{animation:teinte 6s linear infinite}
+.ava .av-ondule{animation:flotte 4s ease-in-out infinite}
+.ava .av-reflet{animation:reflet 3.2s ease-in-out infinite}
+.ava .av-scan{animation:scan 1.8s ease-in-out infinite alternate}
+.ava .av-aile{transform-box:fill-box;transform-origin:0 100%;animation:aile .5s ease-in-out infinite alternate}
+.ava .av-flamme{transform-box:fill-box;transform-origin:center;animation:flamme .35s ease-in-out infinite alternate}
+.ava .av-filante{opacity:0;animation:filante 4s ease-in infinite}
+.ava .av-filante7{opacity:0;animation:filante7 5s ease-in infinite}
+@keyframes filante7{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}13%{opacity:1}20%,100%{opacity:0;transform:translate(78px,0)}}
+.ava-arc .av-cheveux{animation:teinte 5s linear infinite}
+/* lot 5b : compagnons */
+.ava .av-cligne{transform-box:fill-box;transform-origin:center;animation:cligne 4.6s infinite}
+.ava .av-queue{transform-box:fill-box;animation:queue 2.6s ease-in-out infinite}
+.ava .av-gelee{transform-box:fill-box;transform-origin:50% 100%;animation:gelee 2.2s ease-in-out infinite}
+.ava .av-aile2{transform-box:fill-box;transform-origin:100% 100%;animation:aile2 .5s ease-in-out infinite alternate}
+.ava .av-rayons{transform-box:fill-box;transform-origin:center;animation:tourne 22s linear infinite}
+.ava .av-braise{animation:braise 2.6s ease-out infinite;opacity:0}
+.ava .av-battement{transform-box:fill-box;transform-origin:0 100%;animation:battement 1.1s ease-in-out infinite alternate}
+.ava .av-battement2{transform-box:fill-box;transform-origin:100% 100%;animation:battement2 1.1s ease-in-out infinite alternate}
+@keyframes battement{to{transform:rotate(-7deg)}}
+@keyframes battement2{to{transform:rotate(7deg)}}
+@keyframes aile2{to{transform:rotate(12deg)}}
+@keyframes braise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-24px);opacity:0}}
+@keyframes cligne{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes queue{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes gelee{0%,100%{transform:scale(1,1)}25%{transform:scale(1.05,.95)}50%{transform:scale(.97,1.03)}75%{transform:scale(1.015,.985)}}
+@keyframes scint{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.15);opacity:1}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes teinte{to{filter:hue-rotate(360deg)}}
+@keyframes reflet{0%{transform:skewX(-20deg) translateX(0)}70%,100%{transform:skewX(-20deg) translateX(320px)}}
+@keyframes scan{to{transform:translateX(46px)}}
+@keyframes aile{to{transform:rotate(-14deg)}}
+@keyframes flamme{to{transform:scale(1.08,.94)}}
+@keyframes filante{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}30%{opacity:0;transform:translate(70px,38px)}100%{opacity:0;transform:translate(70px,38px)}}
+@media (prefers-reduced-motion:reduce){.ava *,.v-item.rar-l,.v-item.rar-l .v-vign::after,.cele-rayons,.cele-boite{animation:none!important}}
+
+/* ---------- avatar en pied ---------- */
+.vest-ava{position:relative;display:flex;flex-direction:column;align-items:stretch}
+.vest-ava .ava.geant{display:block;height:min(430px,54vh);width:auto;margin:0 auto}
+.vest-loupe{position:absolute;right:8px;bottom:52px;width:92px;height:92px;border-radius:50%;overflow:hidden;border:3px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink)}
+.vest-loupe .ava{width:100%;height:100%}
+.cele-ava{width:auto;border-radius:18px}
+.cele-ava .ava{height:min(360px,48vh);width:auto}
+.cele-loupe{position:absolute;right:6px;top:40%;width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #ffd23f;background:#fff}
+.cele-e .cele-loupe{border-color:#b98cff}
+.v-vign .ava{width:100%;height:100%}
+@media (max-width:700px){.vest-ava .ava.geant{height:230px}.vest-loupe{width:62px;height:62px;right:-6px;bottom:30px}}
+.ava .av-vent{animation:vent 1.8s ease-in-out infinite}
+.ava .av-balance{transform-box:fill-box;transform-origin:50% 0;animation:balance 2.4s ease-in-out infinite}
+@keyframes vent{0%{transform:translateX(30px);opacity:0}40%{opacity:.8}100%{transform:translateX(-60px);opacity:0}}
+@keyframes balance{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* ---------- navigation du vestiaire : 7 familles, puis les rayons de la famille ---------- */
+.vest-corps{overflow:hidden}
+.vest-d{overflow-y:auto;overscroll-behavior:contain;max-height:100%;gap:10px;padding-bottom:12px}
+.vest-nav{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:8px;padding-bottom:8px;background:var(--bg,#fffef8);border-bottom:2px solid var(--line)}
+.vest-fam{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px}
+.v-fam{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-weight:700;font-size:.8rem;line-height:1.1;cursor:pointer;min-width:0}
+.v-fam:hover{background:var(--fill-2,#f1f4fb)}
+.v-fam.on{background:var(--ink);color:#fff}
+.v-fam-ico{position:relative;font-size:1.45rem;line-height:1.15}
+.v-fam-nom{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-fam .court{display:none}
+.v-point{position:absolute;top:-1px;right:-7px;width:10px;height:10px;border-radius:50%;background:#ff5a3c;border:2px solid #fff}
+.vest-sous{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px}
+.vest-sous::-webkit-scrollbar{display:none}
+.vest-sous[hidden]{display:none}
+.v-sous{position:relative;flex:none;display:inline-flex;align-items:baseline;gap:5px;min-height:36px;padding:6px 13px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:.92rem;cursor:pointer}
+.v-sous small{font-weight:600;font-size:.74rem;color:var(--muted)}
+.v-sous.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.v-sous.on small{color:#fff;opacity:.85}
+.v-sous .v-point{top:-3px;right:-3px}
+.v-filtres{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border:2px solid var(--line);border-radius:999px;background:#fff;margin-bottom:2px}
+.v-filtre{border:0;border-radius:999px;padding:4px 11px;background:transparent;color:var(--muted);font-weight:700;font-size:.82rem;cursor:pointer}
+.v-filtre.on{background:var(--fill,#ffe45e);color:var(--ink)}
+.v-vide{margin:14px 4px;color:var(--muted);font-size:.95rem}
+.vest-grille{display:flex;flex-direction:column}
+.vest-grille .v-rar-t:first-of-type{margin-top:10px}
+.v-intro{margin:4px 0 12px;font-size:.92rem;color:var(--muted)}
+@media (max-width:860px){.v-fam .long{display:none}.v-fam .court{display:inline}}
+@media (max-width:700px){
+  .vest-corps{display:flex;flex-direction:column;gap:8px;padding:8px 10px 0;overflow:hidden;flex:1}
+  .vest-g{flex:none;position:static;flex-direction:row;align-items:center;gap:10px}
+  .vest-ava{width:auto;flex:none;flex-direction:row;align-items:stretch}
+  .vest-ava .ava.geant{height:168px}
+  .vest-titre{display:none}
+  .vest-loupe{width:58px;height:58px;right:-14px;bottom:4px}
+  .vest-act{flex:1;min-width:0;padding-left:6px}
+  .vest-d{flex:1;min-height:0}
+  .v-fam{font-size:.68rem;padding:5px 0 4px}
+  .v-fam-ico{font-size:1.25rem}
+  .vest-fam{border-radius:12px;padding:3px;gap:2px}
+  .v-items{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+  .v-filtre{padding:4px 9px;font-size:.78rem}
+}
+.v-outils{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 10px}
+.v-outils .v-filtres{margin:0}
+.v-rien{border:2px dashed var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:.82rem;padding:5px 12px;cursor:pointer}
+.v-rien.on{border-style:solid;border-color:var(--ink);background:var(--fill-2,#fff7d6)}
+.v-items{padding-top:6px}
+
+/* =========================================================
+   MISE EN SCÈNE DE L'AVATAR (déc. 2026)
+   L'avatar est la vedette du vestiaire : une scène éclairée, une carte à son nom,
+   et sur téléphone une scène pleine largeur qui se replie quand on fait défiler la grille.
+   ========================================================= */
+.vest-g{--scene:linear-gradient(180deg,#2a1d6e 0%,#4a35b8 55%,#6E4FE0 100%)}
+.vest-g{position:relative;isolation:isolate;align-items:center;padding:18px 14px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--scene);box-shadow:0 4px 0 var(--ink);overflow:hidden}
+/* faisceaux de projecteur et halo derrière l'avatar */
+.vest-g::before{content:"";position:absolute;z-index:-1;left:50%;top:-40%;width:180%;aspect-ratio:1;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg);animation:tourne 40s linear infinite}
+.vest-g::after{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:120%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,236,170,.55),rgba(255,236,170,0));pointer-events:none}
+.vest-ava{position:relative;background:transparent;border:0;border-radius:0;overflow:visible;align-items:center;padding-bottom:18px}
+.vest-ava .ava.geant{height:min(460px,58vh);width:auto;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 6px 0 var(--ink),0 0 0 6px rgba(255,255,255,.18),0 18px 40px rgba(10,6,40,.45);transition:height .28s cubic-bezier(.3,1.2,.5,1)}
+/* le titre : une plaque qui chevauche le bas de la carte */
+.vest-titre{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);margin:0;padding:5px 16px 6px;border:2.5px solid var(--ink);border-radius:999px;background:#ffe45e;color:var(--ink);font:800 1.05rem/1 var(--f-title);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 0 var(--ink);border-top-width:2.5px}
+.vest-titre::before{content:"🏅 "}
+.vest-loupe{right:-12px;bottom:auto;top:44%;width:96px;height:96px;border:3px solid #fff;box-shadow:0 0 0 3px var(--ink),0 6px 18px rgba(0,0,0,.35)}
+.vest-act{width:100%;margin-top:4px}
+.vest-act .v-astuce{color:#e9e4ff}
+.vest-act .v-astuce b{color:#fff}
+.vest-act .v-go{box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.vest-act .v-go:not(.achat){background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.vest-act .v-non{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.vest-act .v-rar{border:1.5px solid rgba(255,255,255,.7)}
+
+/* ---------- revente ---------- */
+.v-vendre{align-self:center;padding:6px 14px;border:2px dashed rgba(255,255,255,.75);border-radius:999px;background:transparent;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer}
+.v-vendre:hover{background:rgba(255,255,255,.12)}
+.v-vente,.v-bilan{display:flex;flex-direction:column;gap:7px;padding:12px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink);text-align:center;animation:surgit .35s cubic-bezier(.3,1.5,.5,1) both}
+.v-v-t,.v-b-t{margin:0;font:800 1.1rem var(--f-title);letter-spacing:.02em}
+.v-v-bar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.v-v-bar span{padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:600}
+.v-v-bar .ok{background:var(--ok-bg,#dff5e6);color:var(--ok,#1c7a3e)}
+.v-v-bar .ko{background:#fff0e0;color:#9a4a00}
+.v-v-av{margin:0;font-size:.8rem;font-weight:700;color:#b63a27}
+.v-q{margin:2px 0;padding:10px 12px;border-radius:10px;background:var(--fill-2,#f1f4fb);font-size:1.05rem;font-weight:700;line-height:1.35}
+.v-rep{display:flex;gap:6px;margin:0}
+.v-rep .v-go{flex:1;min-width:0}
+.v-rep input{flex:1.3;min-width:0;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;font:700 1.15rem var(--f-num,inherit);text-align:center;background:#fff;color:var(--ink)}
+.v-rep input:focus{outline:3px solid #ffe45e;outline-offset:1px}
+.v-rep input.secoue{animation:secoue .35s}
+@keyframes secoue{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.v-v-aide{margin:0;font-size:.76rem;color:var(--muted)}
+.v-vente .v-non{color:var(--ink);background:#fff;border-color:var(--line)}
+.v-bilan.ok{border-color:#1c7a3e;box-shadow:0 4px 0 #1c7a3e}
+.v-bilan.ok .v-b-t{color:#1c7a3e}
+.v-bilan.ko .v-b-t{color:#b63a27}
+.v-b-c,.v-b-p{margin:0;font-size:.95rem}
+.v-bilan .v-go{background:var(--ink)!important;color:#fff!important}
+
+/* ---------- grand écran ---------- */
+@media (min-width:701px){
+  .vest-corps{grid-template-columns:340px minmax(0,1fr)}
+  .vest-g{top:0}
+}
+
+/* ---------- téléphone : scène pleine largeur, repliable ---------- */
+@media (max-width:700px){
+  .vest-corps{padding:0;gap:0}
+  .vest-g{flex:none;align-self:stretch;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 10px;border:0;border-bottom:3px solid var(--ink);border-radius:0;box-shadow:none}
+  .vest-ava{width:auto;flex-direction:column;padding-bottom:16px}
+  .vest-ava .ava.geant{height:min(34vh,300px);border-radius:16px}
+  .vest-titre{display:block;font-size:.85rem;padding:4px 12px 5px}
+  .vest-loupe{width:84px;height:84px;right:auto;left:calc(100% + 14px);top:38%}
+  .vest-act{flex:none;width:100%;max-width:440px;padding:0;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+  .vest-act .v-go{flex:1 1 60%}
+  .vest-act .v-astuce{flex-basis:100%}
+  .vest-act .v-dbl{flex:1 1 100%}
+  .vest-d{padding:0 10px}
+  .vest-nav{padding-top:8px}
+  /* repliée : l'avatar passe à gauche, en plus petit, les boutons à droite */
+  .vest-corps.compact .vest-g{flex-direction:row;padding:8px 12px;gap:12px}
+  .vest-corps.compact .vest-ava{padding-bottom:0}
+  .vest-corps.compact .vest-ava .ava.geant{height:132px;border-radius:12px;border-width:2.5px;box-shadow:0 3px 0 var(--ink)}
+  .vest-corps.compact .vest-titre,.vest-corps.compact .vest-g::before{display:none}
+  .vest-corps.compact .vest-loupe{width:54px;height:54px;left:auto;right:-20px;top:auto;bottom:-4px;border-width:2px}
+  .vest-corps.compact .vest-act{flex:1;justify-content:flex-start}
+  .vest-corps.compact .v-vente,.vest-corps.compact .v-bilan{padding:8px}
+  .vest-corps.compact .v-v-aide{display:none}
+}
+@media (max-width:700px) and (max-height:620px){.vest-ava .ava.geant{height:min(34vh,240px)}}
+@media (prefers-reduced-motion:reduce){.vest-g::before,.v-vente,.v-bilan,.v-rep input.secoue{animation:none}.vest-ava .ava.geant{transition:none}}
+
+/* ---------- la carte en haut de la page : l'avatar plus présent ---------- */
+.pr-ava{width:104px;height:104px;border-width:2.5px;box-shadow:0 3px 0 var(--ink);background:linear-gradient(180deg,#2a1d6e,#6E4FE0)}
+@media (max-width:480px){.pr-ava{width:88px;height:88px}}
+.vest-act .v-rep .v-go,.v-rep .v-go{flex:0 0 auto;padding:10px 18px}
+.v-rep input{flex:1 1 auto}
+
+/* lot 5b : plusieurs compagnons / sacs portés ensemble */
+.v-empl{margin:.2rem 0 .6rem;font-size:.82rem;color:var(--muted);line-height:1.35}
+.v-ou{display:block;font-size:.7rem;color:var(--muted);margin-top:1px}
+
+/* =========================================================
+   v13 — AVATAR VIVANT (seulement le grand avatar du vestiaire : .vivant)
+   respiration du haut du corps, tête qui bouge un peu, clignement des yeux,
+   petit saut quand on essaie quelque chose
+   ========================================================= */
+.ava.vivant .av-souffle{animation:souffle 3.8s ease-in-out infinite}
+.ava.vivant .av-tete{transform-origin:120px 124px;animation:hoche 7s ease-in-out infinite}
+.ava.vivant .av-paupiere{animation:paupiere 4.8s linear infinite}
+.ava.vivant .av-regard{animation:regard 2.4s ease-in-out infinite}
+@keyframes regard{0%,100%{opacity:1}50%{opacity:.55}}
+.ava.vivant.saut .av-corps{transform-origin:120px 468px;animation:saut .62s cubic-bezier(.3,.7,.4,1)}
+@keyframes souffle{0%,100%{transform:translateY(0)}45%{transform:translateY(-1.3px)}}
+@keyframes hoche{0%,100%{transform:rotate(0)}22%{transform:rotate(1.8deg)}48%{transform:rotate(.4deg)}70%{transform:rotate(-1.5deg)}}
+@keyframes paupiere{0%,94.5%,98.5%,100%{opacity:0}95.5%,97.5%{opacity:1}}
+@keyframes saut{0%{transform:translateY(0) scale(1,1)}14%{transform:translateY(0) scale(1.04,.95)}42%{transform:translateY(-22px) scale(.98,1.03)}68%{transform:translateY(0) scale(1.03,.97)}84%{transform:translateY(-3px) scale(1,1)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.ava.vivant .av-souffle,.ava.vivant .av-tete,.ava.vivant.saut .av-corps{animation:none}.ava.vivant .av-paupiere{animation:none;opacity:0}.ava.vivant .av-regard{animation:none}}
+.vest-ava{cursor:pointer}
+
+/* =========================================================
+   v13 — TÉLÉPHONE : l'avatar en grand à gauche, la boutique à droite
+   (remplace la scène repliable de la v12)
+   ========================================================= */
+@media (max-width:700px){
+  .vest-corps{display:grid;grid-template-columns:minmax(132px,40%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;padding:0;flex:1;min-height:0;overflow:hidden}
+  .vest-g{grid-column:1;align-self:stretch;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:10px 8px 10px;border:0;border-right:3px solid var(--ink);border-radius:0;box-shadow:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0}
+  .vest-g::before{display:block}
+  .vest-ava{flex:none;width:100%;flex-direction:column;align-items:center;padding-bottom:14px}
+  .vest-ava .ava.geant{width:100%;height:auto;max-height:calc(100dvh - 210px);border-radius:14px;border-width:2.5px;box-shadow:0 4px 0 var(--ink),0 0 0 4px rgba(255,255,255,.16)}
+  .vest-titre{display:block;bottom:0;max-width:96%;overflow:hidden;text-overflow:ellipsis;font-size:.72rem;padding:3px 9px 4px;border-width:2px}
+  .vest-titre::before{content:""}
+  .vest-loupe{width:66px;height:66px;left:auto;right:-4px;top:auto;bottom:22px;border-width:2px}
+  .vest-act{flex:none;width:100%;max-width:none;padding:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px}
+  .vest-act .v-astuce,.vest-act .v-dbl{flex:none}
+  .vest-act .v-go,.vest-act .v-non{flex:none;width:100%;padding:9px 8px;font-size:.88rem}
+  .vest-act .v-astuce{font-size:.8rem;line-height:1.3}
+  .vest-act .v-dbl{flex-direction:column}
+  .vest-act .v-vendre{font-size:.76rem;padding:5px 8px}
+  .v-vente,.v-bilan{padding:8px;gap:5px}
+  .v-q{font-size:.9rem;padding:7px 8px}
+  .v-rep{flex-direction:column}
+  .v-v-bar span{font-size:.72rem;padding:1px 7px}
+  .vest-d{grid-column:2;padding:0 8px 10px;min-height:0;overflow-y:auto}
+  .vest-nav{padding-top:8px}
+  .vest-fam{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .v-fam{font-size:.62rem;padding:4px 0 3px}
+  .v-fam-ico{font-size:1.15rem}
+  .v-sous{min-height:32px;padding:4px 10px;font-size:.82rem}
+  .v-items{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+  .v-items.petits{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+  .v-nom{font-size:.74rem}
+  .v-ligne{flex-direction:column;gap:6px}
+  .v-eti{width:auto;padding-top:0}
+  .v-past{width:36px;height:36px}
+  .v-outils{gap:6px}
+  .v-filtre{padding:3px 7px;font-size:.72rem}
+  .v-titres{grid-template-columns:1fr}
+}
+
+/* v13 : ailes de lumière (battement), sabre lumineux (pulsation) */
+.ava .av-bat-d{animation:bat-d 1s ease-in-out infinite alternate}
+.ava .av-bat-g{animation:bat-g 1s ease-in-out infinite alternate}
+.ava .av-sabre{transform-box:fill-box;transform-origin:center;animation:sabre .9s ease-in-out infinite alternate}
+@keyframes bat-d{from{transform:rotate(4deg)}to{transform:rotate(-12deg) scale(1.02,1)}}
+@keyframes bat-g{from{transform:rotate(-4deg)}to{transform:rotate(12deg) scale(1.02,1)}}
+@keyframes sabre{from{opacity:.65;transform:scaleX(.82)}to{opacity:1;transform:scaleX(1.18)}}
+
+/* lot 5c : décor (fonds, effets, cadres) */
+.ava .av-tombe{transform-box:fill-box;transform-origin:center;animation:av-tombe 8s linear infinite}
+.ava .av-bulle{animation:av-bulle 8s linear infinite}
+.ava .av-algue{transform-box:fill-box;transform-origin:50% 100%;animation:av-algue 4s ease-in-out infinite}
+.ava .av-zap{opacity:0;animation:av-zap 2.4s linear infinite}
+.ava .av-file{animation:av-file 1.4s linear infinite}
+.ava .av-defile{animation:av-defile 4s linear infinite}
+.ava .av-comete{animation:av-comete 6s linear infinite}
+.ava .av-flotte2{animation:av-flotte2 5s ease-in-out infinite}
+.ava .av-papillon{transform-box:fill-box;transform-origin:center;animation:av-papillon .35s ease-in-out infinite alternate}
+.ava .av-vire{transform-box:fill-box;transform-origin:center;animation:av-papillon .8s ease-in-out infinite alternate}
+.ava .av-note{animation:av-note 4s ease-in-out infinite}
+.ava .av-feu{transform-box:fill-box;transform-origin:50% 100%;animation:av-feu 1.1s ease-in infinite}
+.ava .av-glisse{animation:av-glisse 26s linear infinite}
+@keyframes av-tombe{from{transform:translate(0,var(--a)) rotate(0deg)}to{transform:translate(var(--dx),var(--b)) rotate(var(--r))}}
+@keyframes av-bulle{0%{transform:translate(0,var(--a));opacity:0}8%{opacity:1}50%{transform:translate(calc(var(--dx) * -1),calc((var(--a) + var(--b)) / 2))}92%{opacity:1}100%{transform:translate(var(--dx),var(--b));opacity:0}}
+@keyframes av-algue{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes av-zap{0%,100%{opacity:0}2%{opacity:1}5%{opacity:.15}8%{opacity:1}14%{opacity:0}}
+@keyframes av-file{to{transform:translateY(var(--d))}}
+@keyframes av-defile{to{stroke-dashoffset:-100}}
+@keyframes av-comete{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes av-flotte2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes av-papillon{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes av-feu{0%{transform:translate(0,4px) scale(.7,.6);opacity:0}12%{opacity:1}55%{opacity:.9}100%{transform:translate(var(--dx),var(--b)) scale(.25,.9);opacity:0}}
+@keyframes av-glisse{to{transform:translateX(-480px)}}
+@keyframes av-note{0%{transform:translate(0,14px);opacity:0}20%{opacity:1}50%{transform:translate(-5px,-6px)}80%{opacity:1}100%{transform:translate(5px,-30px);opacity:0}}
+
+/* v23 — décors en scènes 3D : enseigne qui grésille (ville) */
+.ava .av-gresille{opacity:0;animation:av-gresille 7s linear infinite}
+@keyframes av-gresille{0%,60%,100%{opacity:0}61%{opacity:.62}62%{opacity:.1}64%{opacity:.7}65%,71%{opacity:0}72%{opacity:.55}73%{opacity:0}}
+
+/* v25 — galerie des avatars (onglet du vestiaire et page du professeur) */
+@media (min-width:701px){.vest-fam{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}}
+.gal-entree{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:8px 0}
+.gal-entree h3,.gal-tete h3{margin:0;font:800 1.45rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.gal-entree p{margin:0;font-size:.95rem}
+.gal-entree label{font-weight:700;margin-top:6px}
+.gal-entree input,.gal-cherche input{font:700 1.2rem var(--f-num);padding:9px 11px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);min-width:0;width:100%;box-sizing:border-box;text-transform:uppercase}
+.gal-err{margin:0;color:var(--ko,#b3261e);font-weight:600;font-size:.9rem}
+.gal-err:empty{display:none}
+.gal-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:4px 0 10px}
+.gal-tete span{color:var(--muted);font-weight:600;font-size:.9rem}
+.gal-autre{margin-left:auto;padding:6px 0;border:0;background:none;color:var(--ink);font-weight:600;font-size:.86rem;text-decoration:underline;cursor:pointer}
+.gal-cherche{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.gal-cherche label{font-weight:700;font-size:.92rem}
+.gal-cherche input{width:68px;padding:6px 9px}
+.gal-cherche .v-non{padding:8px 14px}
+.gal-cherche .gal-err{flex-basis:100%}
+.gal-carte{cursor:pointer}
+.gal-carte .v-nom{font:700 1.02rem var(--f-num);padding:2px 0}
+.gal-carte.moi{border:3px solid var(--ink);background:var(--fill-2)}
+.gal-moi{margin:0;text-align:center;font-weight:600;line-height:1.25}
+.gal-moi b{display:block;font:800 1.7rem/1.1 var(--f-num)}
+.gal-vue{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:center;padding:12px;background:rgba(14,16,48,.86);animation:fond .2s both}
+.gal-boite{display:flex;flex-direction:column;align-items:center;gap:10px}
+.gal-n{margin:0;color:#fff;font:600 1.25rem var(--f-text)}
+.gal-n b{font:800 1.6rem var(--f-num)}
+.gal-g{border:4px solid #fff;border-radius:18px;overflow:hidden;line-height:0}
+.gal-g .ava{display:block;height:min(620px,72vh,172vw);width:auto}
+.gal-nav{display:flex;gap:10px;align-items:center}
+.gal-nav button{min-width:52px;height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;cursor:pointer}
+.gal-nav [data-p]{font-size:1.7rem;line-height:1}
+.gal-nav [hidden]{display:none}
+.vest-act .gal-moi{color:#fff}
+.vest-act .gal-err{color:#fff;background:#8f1f2b;border-radius:8px;padding:6px 8px;text-align:center}
+.gal-cherche{gap:6px}.gal-cherche label{flex:none}.gal-cherche input{width:52px;padding:6px 7px;text-align:center}.gal-cherche .v-non{padding:8px 10px}
+.v-fam .long{display:none}.v-fam .court{display:inline}
+
+/* v26 — la salle devient une photo de classe */
+.gal-photo{position:relative;width:100%;aspect-ratio:3/2;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#9fc3ee center/cover;user-select:none;-webkit-user-select:none}
+.gal-photo.etroit{aspect-ratio:360/470;background-size:100% auto;background-position:center bottom}
+.gal-el{position:absolute;pointer-events:none}
+.gal-el canvas,.gal-el svg{display:block;width:100%;height:100%;animation:gal-arrive .35s cubic-bezier(.3,1.5,.5,1) both}
+.gal-el.r1{filter:brightness(.965)}.gal-el.r2{filter:brightness(.93)}.gal-el.r3{filter:brightness(.9)}.gal-el.r4{filter:brightness(.87)}
+@keyframes gal-arrive{0%{opacity:0;transform:translateY(14%)}100%{opacity:1;transform:none}}
+.gal-banc{position:absolute;border-radius:3px 3px 0 0;background:linear-gradient(transparent 43%,rgba(60,32,12,.4) 43% 45%,transparent 45% 71%,rgba(60,32,12,.4) 71% 73%,transparent 73%),linear-gradient(#d9a566,#e3b377 16%,#a8703a 17%,#7a4c24);box-shadow:0 2px 6px rgba(20,12,4,.35)}
+.gal-t{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gal-t b{position:absolute;left:50%;transform:translate(-50%,-50%);padding:0 6px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .74rem/1.45 var(--f-num);white-space:nowrap}
+.gal-t.moi b{background:var(--fill)}
+.gal-photo.sans .gal-t:not(.moi) b{display:none}
+.gal-t:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:10px}
+.gal-t:hover b{background:var(--fill)}
+.gal-attend{position:absolute;left:8%;right:8%;top:56%;margin:0;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;text-align:center;font-weight:600}
+.gal-outils{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0}.gal-outils .gal-cherche{margin:0}
+@media (max-width:700px){
+  .vest-corps.photo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .vest-corps.photo .vest-d{grid-column:1;grid-row:1}
+  .vest-corps.photo .vest-ava{display:none}
+  .vest-corps.photo .vest-g{grid-column:1;grid-row:2;border-right:0;border-top:3px solid var(--ink);padding:9px 12px;overflow:hidden}
+  .vest-corps.photo .vest-act:empty{display:none}.vest-corps.photo .vest-g:has(.vest-act:empty){display:none}
+  .vest-corps.photo .v-fam-ico{font-size:1.05rem}
+  .gal-moi b{display:inline;font-size:1.25rem}
+  .photo .gal-tete{margin:0 0 6px;gap:4px 8px}.photo .gal-tete h3{font-size:1.2rem}.photo .gal-tete span,.photo .gal-autre{font-size:.82rem}
+  .vest-corps.photo .vest-act{gap:4px}.vest-corps.photo .v-vendre{align-self:center}
+}
+@media (prefers-reduced-motion:reduce){.gal-el canvas,.gal-el svg{animation:none}}
+@media (max-width:700px){.vest-corps.photo .vest-act:has(.gal-moi){flex-flow:row wrap;justify-content:space-between;align-items:center}.vest-corps.photo .vest-act:has(.gal-moi)>.v-go{width:100%;order:3}.vest-corps.photo .vest-act:has(.v-vendre)>.v-astuce{display:none}}
+
+/* v27 : la boutique a sa propre couche d'affichage ; les animations du grand avatar ne la font plus redessiner */
+.vest-grille{will-change:transform}
+
+/* =========================================================
+   v34 — TENUES ENREGISTRÉES, COLLECTIONS ET SOCLES
+   ========================================================= */
+/* les socles ne s'animent que sur le grand avatar (vestiaire, célébration, galerie) : vignettes fixes */
+.ava.vivant .av-socle{animation:tourne 30s linear infinite}
+.ava.vivant .av-orb{animation:tourne 14s linear infinite}
+.ava.vivant .av-orb.inv{animation-direction:reverse}
+.ava.vivant .av-onde{transform-origin:0 0;animation:av-onde 4.5s linear infinite}
+.ava.vivant .av-barre{transform-box:fill-box;transform-origin:50% 100%;animation:av-barre .8s ease-in-out infinite alternate}
+@keyframes av-onde{from{transform:scale(.35);opacity:0}25%{opacity:.9}to{transform:scale(1.12);opacity:0}}
+@keyframes av-barre{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.ava.vivant .av-socle,.ava.vivant .av-orb,.ava.vivant .av-onde,.ava.vivant .av-barre{animation:none}}
+
+.v-vide-look{align-items:center;justify-content:center;gap:8px;border-style:dashed;border-color:var(--ink);background:var(--fill-2,#fff7d6);min-height:150px;cursor:pointer}
+.v-plus{font:800 2.6rem/1 var(--f-num);color:var(--ink)}
+.v-pips{display:flex;justify-content:center;gap:4px;padding:2px 0 3px}
+.v-pips i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.v-pips i.ok{background:#ffd23f}
+.v-item .v-ruban.fini{background:var(--ok,#1c7a3e)!important}
+.v-retour{align-self:flex-start;padding:6px 12px 6px 0;min-height:36px;border:0;background:none;color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer}
+.v-col-t{margin:0 0 8px;font:800 1.35rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.v-col-l{display:flex;flex-direction:column;gap:6px}
+.v-col-o{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:10px;align-items:center;padding:5px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.v-col-o .v-vign{grid-row:1/3;width:58px;height:58px;aspect-ratio:1!important}
+.v-col-o .v-vign .ava{height:58px;width:58px}
+.v-col-o .v-nom{align-self:end;font-size:.86rem}
+.v-col-o .v-prix{justify-self:start;align-self:start}
+.v-col-o.a{border-color:var(--ok,#1c7a3e)}
+.v-bonus{margin-top:12px;padding:10px 12px;border:2px dashed var(--ink);border-radius:12px;background:#fff}
+.v-bonus p{margin:0;font-size:.88rem;line-height:1.4}
+.v-bonus p:first-child{font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em}
+.v-bonus.ok{border-style:solid;border-color:var(--ok,#1c7a3e);background:var(--ok-bg,#dff5e6)}
+.v-lien-col{align-self:stretch;padding:6px 8px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:.8rem;line-height:1.25;cursor:pointer}
+.v-lien-col b{text-decoration:underline}
+.v-tit-h{margin:14px 0 8px;font:800 1.05rem var(--f-title);text-transform:uppercase;letter-spacing:.04em}
+.cele-col .cele-rar{font-size:1.7rem;text-align:center}
+.cele-gain{margin:0;color:#fff;font-weight:600;line-height:1.45;text-align:center}
+.cele-b{display:flex;gap:8px}
+/* un socle est porté ou à l'essai : la plaque du titre descend pour ne pas le cacher */
+.vest-ava.a-socle{padding-bottom:36px}
+@media (max-width:700px){.vest-ava.a-socle{padding-bottom:28px}}
+/* vignettes immobiles, sauf au rayon Effets : seul le grand avatar est animé (boutique fluide) */
+.vest-grille.fige .v-vign .ava,.vest-grille.fige .v-vign .ava *{animation:none!important}
+/* ce qui tombe ou monte est réparti sur toute la hauteur, au lieu de rester entassé au point de départ */
+.vest-grille.fige .v-vign .av-tombe,.vest-grille.fige .v-vign .av-bulle{transform:translateY(calc(var(--a) + (var(--b) - var(--a)) * var(--rep,.5)))}
+.vest-grille.fige .v-vign :is(.av-tombe,.av-bulle):nth-child(5n+1){--rep:.12}
+.vest-grille.fige .v-vign :is(.av-tombe,.av-bulle):nth-child(5n+2){--rep:.62}
+.vest-grille.fige .v-vign :is(.av-tombe,.av-bulle):nth-child(5n+3){--rep:.34}
+.vest-grille.fige .v-vign :is(.av-tombe,.av-bulle):nth-child(5n+4){--rep:.86}
+
+/* =========================================================
+   v35 — VITRINE DE LA SEMAINE ET COLORIS
+   ========================================================= */
+.vest-fam:has(>:nth-child(9)){grid-template-columns:repeat(5,minmax(0,1fr))}
+.v-vit{margin:2px 0 12px;padding:9px 12px 10px;border:2px solid var(--ink);border-radius:12px;background:#c8323a;color:#fff}
+.v-vit h3{margin:0 0 5px;color:#fff;font:800 1.3rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.v-vit p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:600;font-size:.92rem}
+.v-pc{padding:1px 8px;border-radius:999px;background:#ffe27a;color:#1d2a4d;font:800 .95rem var(--f-num);white-space:nowrap}
+.v-item.promo .v-vign{position:relative}
+.v-item.promo .v-vign::before{content:"−20 %";position:absolute;z-index:1;right:4px;bottom:4px;padding:1px 6px;border-radius:7px;background:#c8323a;color:#fff;font:800 .78rem/1.35 var(--f-num)}
+.v-px{white-space:nowrap}
+.v-prix s{font-weight:600;opacity:.72;margin-right:2px}
+.v-go s{font-weight:600;opacity:.75}
+/* vitrine : toutes les vignettes à la même taille, quel que soit le rayon */
+.v-items.vit .v-vign{aspect-ratio:4/5!important}
+.v-items.vit .v-vign .ava{width:100%;height:100%}
+.v-nuances{display:flex;justify-content:center;gap:4px;padding:1px 0 2px}
+.v-nuances i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
+.v-nuancier{padding:6px 7px 8px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff}
+.v-nuancier p{margin:0 0 5px;text-align:center;font-weight:700;font-size:.86rem}
+.v-nuancier div{display:flex;justify-content:center;gap:7px}
+.v-nuancier .v-past{flex:1 1 0;min-width:0;max-width:40px;width:auto;height:36px;border:2px solid #fff;border-radius:10px}
+.v-nuancier .v-past.on{outline:3px solid #ffe27a;outline-offset:1px}
+@media (max-width:700px){.vest-fam:has(>:nth-child(9)) .v-fam{font-size:.54rem}}
+
+/* =========================================================
+   v36 — DANSES ET CARTE PHOTO
+   ========================================================= */
+.ava.en-danse .av-corps,.ava.en-danse .av-dev{display:none}
+.av-scene{position:absolute;z-index:1;overflow:hidden;border-radius:12px;pointer-events:none}
+.av-scene canvas,.av-scene .ava{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+.vest-ava .vest-titre,.vest-ava .vest-loupe{z-index:2}
+.v-item .v-danse{position:relative;display:block;overflow:hidden}
+.v-item .v-danse .ava,.v-danse canvas{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:1/2}
+.v-photo{position:absolute;z-index:3;right:-4px;top:-4px;width:44px;height:44px;padding:0;border:2.5px solid var(--ink);border-radius:50%;background:#ffe45e;color:var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;cursor:pointer}
+.v-photo svg{width:24px;height:24px}
+.v-photo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.carte{position:fixed;inset:0;z-index:2147483200;display:grid;place-items:center;padding:10px;background:rgba(16,12,52,.93);overflow:auto;animation:fond .2s both}
+.carte-b{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(400px,100%);color:#fff}
+.carte header{display:flex;align-items:center;justify-content:space-between;width:100%}
+.carte h2{margin:0;color:#fff}
+.carte .vest-x{flex:none}
+.carte-i{height:min(1160px,calc(100dvh - 268px));min-height:260px;aspect-ratio:1080/2240;border-radius:14px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:opacity .15s}
+.carte-i.attend{opacity:.45}
+.carte-i img{display:block;width:100%;height:100%}
+.carte-f,.carte-p{display:flex;justify-content:center;gap:6px;width:100%}
+.carte-f button{flex:1;min-height:58px;padding:5px 2px 4px;border:2px solid transparent;border-radius:12px;background:none;color:#fff;font-weight:600;font-size:.84rem;cursor:pointer}
+.carte-f i{display:grid;place-items:center;width:38px;height:28px;margin:0 auto 3px;border-radius:7px;border:2px solid #fff;font-style:normal;font-size:.9rem}
+.carte-f [aria-pressed=true],.carte-p [aria-pressed=true]{border-color:#ffe45e;background:rgba(255,255,255,.14)}
+.carte-p button{flex:1;min-height:42px;padding:6px 8px;border:2px solid rgba(255,255,255,.35);border-radius:999px;background:none;color:#fff;font-weight:600;font-size:.9rem;cursor:pointer}
+.carte-a{width:100%;min-height:48px;display:flex;flex-direction:column;gap:6px;justify-content:center;text-align:center}
+.carte-a p{margin:0}
+.carte-a .v-go{width:100%;min-height:48px}
+.carte-a .v-go[disabled]{opacity:.6;cursor:default}
+@media (prefers-reduced-motion:reduce){.carte{animation:none}}
+
+/* ---------- barre de l'avatar, version claire ---------- */
+.profil{padding:10px 14px;background:#e4dcff}
+.pr-ava,.pr-ava:hover{width:72px;height:72px}
+.pr-info{gap:3px}
+.pr-pts b{font-size:1.75rem;line-height:1}
+.pr-titre{font:600 1rem/1.2 var(--f-text);text-transform:none;letter-spacing:0;color:#4527a8}
+.pr-btn{position:relative;min-height:48px;font-size:1rem}
+.pr-btn.vif::after{content:"";position:absolute;right:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#e0352b;border:2px solid #fff}
+@media (max-width:480px){.pr-ava,.pr-ava:hover{width:64px;height:64px}.pr-titre{font-size:.95rem}.pr-btn{max-width:112px;font-size:.95rem}}

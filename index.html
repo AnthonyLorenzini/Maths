@@ -616,7 +616,7 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="assets/catalogue.js?v=20261130a"></script>
 <script src="assets/illustrations.js?v=20261130a"></script>
-<script src="assets/ascension.js?v=20261222a"></script>
+<script src="assets/ascension.js?v=20261224d"></script>
 <script src="assets/questions.js?v=20261223a"></script>
 <script src="assets/enigmes.js?v=20261024c"></script>
 <script>
@@ -986,7 +986,7 @@ function blocSauvegarde(){
   ${code?`<div class="code" id="code-sauv">${esc(code)}</div>
    <div class="rang"><button class="btn mini" type="button" onclick="copierCode()">Copier mon code</button></div>
    <p class="etat" id="etat-copie" role="status"></p>
-   <p class="note" style="text-align:left">Ce code ne contient que ton altitude et tes ceintures d’exercices, jamais ton nom ni ton pseudo. Il change quand tu montes : recopie-le de temps en temps.</p>`
+   <p class="note" style="text-align:left">Ce code ne contient que ton altitude, tes exercices réussis, tes ceintures et ton avatar, jamais ton nom ni ton pseudo. Il change quand tu montes : recopie-le de temps en temps.</p>`
   :`<p class="doux">Ton code apparaîtra ici dès que ta montgolfière aura décollé.</p>`}
   <hr>
   <form onsubmit="return retrouverCode(event)">
@@ -1004,11 +1004,12 @@ function copierCode(){
 function retrouverCode(e){
  e.preventDefault();
  const m=document.getElementById('etat-code'),r=AS.restaurer(document.getElementById('saisie-code').value);
- if(!r.ok){m.textContent=r.raison==='controle'?'Ce code ne marche pas : vérifie chaque signe, il y a peut-être une faute de frappe.':'Ce code n’a pas la bonne forme. Il ressemble à MONT-7K2P-9QXA (parfois avec des signes en plus, pour tes ceintures).';return false}
+ if(!r.ok){m.textContent=r.raison==='controle'?'Ce code ne marche pas : vérifie chaque signe, il y a peut-être une faute de frappe.':'Ce code n’a pas la bonne forme. Il ressemble à MONT-7K2P-9QXA (parfois avec des signes en plus, pour tes ceintures et ton avatar).';return false}
  const ce=r.ceintures?' Ceintures d’exercices : '+r.ceintures+(r.nouvellesCeintures?' (dont '+r.nouvellesCeintures+' retrouvée'+(r.nouvellesCeintures>1?'s':'')+')':'')+'.':'';
- if(!r.niveaux.length&&!r.ceintures){m.textContent='Ce code est celui d’une montgolfière encore au sol : rien à retrouver.';return false}
+ const ob=(r.exos?' Exercices réussis : '+r.exos+'.':'')+(r.objets?' Objets d’avatar : '+r.objets+'.':'');
+ if(!r.niveaux.length&&!r.ceintures&&!r.objets&&!r.exos){m.textContent='Ce code est celui d’une montgolfière encore au sol : rien à retrouver.';return false}
  const liste=r.niveaux.map(n=>niveauDe(n.id).nom+' : '+fr(n.alt)+' m').join(' · ');
- msgSauv=(r.niveaux.length?(r.niveaux.some(n=>n.monte)?'Montgolfière retrouvée ! ':'Rien ne change : ta montgolfière ne redescend jamais. ')+liste+'.':'')+ce;
+ msgSauv=(r.niveaux.length?(r.niveaux.some(n=>n.monte)?'Montgolfière retrouvée ! ':'Rien ne change : ta montgolfière ne redescend jamais. ')+liste+'.':'')+ce+ob;
  if(!AS.actif()&&r.niveaux.length){const h=r.niveaux.reduce((a,b)=>b.alt>a.alt?b:a);AS.memoriserActif(h.id)}
  const y=scrollY;router();scrollTo(0,y);
  return false;
