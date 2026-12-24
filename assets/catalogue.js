@@ -1260,14 +1260,14 @@ window.SITE = {
             {
               titre: "Découverte des nombres premiers", duree: "50 min",
               contenu: [
-                "Automatisme sur les critères de divisibilité, puis le crible d'Ératosthène sur une grille de 1 à 100.",
-                "On cherche les diviseurs de plusieurs nombres, on teste des nombres et on cherche des intrus."
+                "Le secret des cigales : pourquoi sortent-elles de terre tous les 13 ou 17 ans ? On compare 12 et 13, puis on fait passer le crible d'Ératosthène sur une grille de 1 à 100.",
+                "On compte des diviseurs, on teste des nombres impairs et on range les chaises d'un concert."
               ],
               ressources: ["4e-ch3-s1"],
               retenir: [
                 "Un **nombre premier** a exactement **deux diviseurs** : 1 et lui-même (2, 3, 5, 7, 11, 13…).",
                 "**1 n'est pas premier** ; **2 est le seul nombre premier pair**.",
-                "Pour tester un nombre inférieur à 100 : est-il divisible par 2, 3, 5 ou 7 ? Si non, il est premier."
+                "Pour tester un nombre entre 10 et 100 : est-il divisible par 2, 3, 5 ou 7 ? Si non, il est premier."
               ],
               exemple: "17 a deux diviseurs (1 et 17) : il est premier. 12 en a six : il ne l'est pas.",
               savoir: "dire si un nombre inférieur à 100 est premier et le justifier."
