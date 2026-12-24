@@ -1275,12 +1275,12 @@ window.SITE = {
             {
               titre: "Décomposition en facteurs premiers", duree: "50 min",
               contenu: [
-                "Automatisme, puis on décompose des nombres en produit de facteurs premiers.",
-                "On fait aussi l'inverse : à partir d'une décomposition, on retrouve le nombre."
+                "On décompose 12, puis 60 de plusieurs façons, jusqu'à n'avoir que des nombres premiers. Puis on apprend une méthode sûre : les divisions successives.",
+                "On corrige des copies, on repère des diviseurs et des carrés parfaits."
               ],
               ressources: ["4e-ch3-s2"],
               retenir: [
-                "Tout nombre entier supérieur à 1 est un **produit de nombres premiers**.",
+                "Tout entier strictement supérieur à 1 est **premier** ou s'écrit comme un **produit de nombres premiers**. Cette écriture est **unique**, à l'ordre près.",
                 "Méthode : on divise par le plus petit nombre premier possible, jusqu'à obtenir 1.",
                 "On écrit le résultat avec des puissances : 60 = 2 × 2 × 3 × 5 = **2² × 3 × 5**."
               ],

@@ -3,146 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Séance 2 — Décomposition en produit de facteurs premiers</title>
+<title>Séance 2 — Décomposition en facteurs premiers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
 <style id="nuance-chapitre">:root{--bg:#fff8f4;--grid:#f2d8cc}</style>
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style>
+/* Séance « Décomposer » : ce qui est propre à cette page */
+:root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;--p2:#c2570c;--p3:#1f56d6;--p4:#5d6785;--p5:#17703f;--p6:#0f7c80;--p7:#7a35c0}
+[hidden]{display:none!important}
+header{position:relative}
+.n4 header{padding-right:150px}
+.masc{position:absolute;right:18px;bottom:0;width:104px;height:104px;animation:none}
+@keyframes ecoute{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-width:560px){.n4 header{padding-right:84px}.masc{width:66px;height:66px;right:10px}.badge{width:46px;height:46px;font-size:1.4rem}}
+.act{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--amber));border-radius:8px;padding:14px 16px;min-width:0}
+.act h2{margin:0 0 4px;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.act h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.act p{margin:4px 0}
+.scene{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:#fff}
+.scene svg{overflow:visible;display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.scene text{font-family:var(--f-num);font-weight:700}
+.cap{font-size:1.2rem;font-weight:600;line-height:1.4;min-height:2.8em;padding:10px 0 0}
+.cap .q{color:var(--red)}
+.cap b,.num{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prin{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.prin:disabled,.toggle-btn:disabled{opacity:.4;cursor:default}
+.toggle-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpt{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+/* animations */
+.ap{animation:ap .45s ease both}@keyframes ap{from{opacity:0}to{opacity:1}}
+.cap{overflow-wrap:break-word}
+.bl{transition:transform .8s cubic-bezier(.4,0,.3,1),opacity .35s}
+.bl rect{transition:fill .3s}
+.li{transition:opacity .4s}
+.scene svg.pt{max-width:680px}
+/* divisions successives */
+.meth{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;margin-top:10px;align-items:center}
+.feuille{border:2px solid var(--line);border-radius:8px;background:#fff repeating-linear-gradient(#fff 0 47px,#c3d1ec 47px 48px);padding:0 8px;min-height:290px}
+.dv{display:grid;grid-template-columns:86px 86px;width:172px;margin:0 auto;font:700 2.1rem/48px var(--f-num)}
+.dv span{height:48px;padding:0 14px}.dv span:nth-child(odd){text-align:right;border-right:4px solid var(--ink)}
+.dv .d{color:var(--red)}.dv.fin .d:not(:empty){background:var(--amber);color:var(--ink)}
+.res{text-align:center;font:700 clamp(1.2rem,5vw,1.7rem)/48px var(--f-num)}
+@media(min-width:900px){.meth{grid-template-columns:minmax(0,420px) minmax(0,1fr)}.meth .cap{font-size:1.4rem;min-height:7em}.exo.plus{grid-column:1/-1}}
+/* copies et message */
+.copies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.copie{border:2px solid var(--line);border-radius:8px;padding:8px 10px;font:700 1.12rem/1.6 var(--f-num);background:#fff}
+.copie b{display:block;font:700 1rem/1.3 var(--f-text);color:var(--blue)}
+.copie .dv{font-size:1.12rem;line-height:26px;grid-template-columns:48px 40px;width:88px;margin:2px 0 4px}.copie .dv span{height:26px;padding:0 8px}.copie .dv span:nth-child(odd){border-right-width:2px}
+/* bilan et exercices */
+.retenir h2{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase}
+.retenir{box-shadow:0 5px 0 var(--amber)}
+.retenir li{margin:5px 0}
+.concl{margin-top:10px;background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;font-size:1.12rem}
+.nbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nbs span{font:700 1.35rem/1 var(--f-num);border:2px solid var(--ink);border-radius:8px;padding:8px 13px;background:var(--fill-2)}
+.defi{margin-top:12px;border:2px dashed var(--red);border-radius:8px;padding:8px 12px;background:#fff7e0}
+.defi b:first-child{color:var(--red)}
+.exo.plus{border-style:dashed;border-color:var(--red)}
+.sol-l{margin:4px 0;padding-left:20px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.panel p{margin:6px 0 0}
+.imp{color:var(--blue);font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.cmd,.btn-row{display:none}}
+@media(max-width:560px){.n4 header{padding-right:14px}.n4 .masc{display:none}.n4 h1{font-size:1.55rem}.n4 header>div{min-width:0}}
+</style>
 </head>
 <body class="n4">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mar" viewBox="0 0 60 60"><path d="M30 12L15 32M30 12L45 32M45 32L35 51M45 32L54 51" stroke="#fff" stroke-width="3"/><g stroke="#1b2a5e" stroke-width="2"><circle cx="30" cy="11" r="9" fill="#fff"/><circle cx="15" cy="32" r="8" fill="#ffc61a"/><circle cx="45" cy="32" r="8" fill="#fff"/><circle cx="35" cy="51" r="7.500" fill="#ffc61a"/><circle cx="53" cy="51" r="6.500" fill="#ffc61a"/></g></symbol></svg>
 <div class="page">
   <header>
     <div class="badge">S2</div>
     <div>
-      <h1>Décomposition en produit de facteurs premiers</h1>
-      <div class="subtitle">Chapitre 3 — Divisibilité et nombres premiers — 4e — Séance 2</div>
+      <h1>Décomposition en facteurs premiers</h1>
+      <div class="subtitle">Chapitre 3 · Séance 2 · Divisibilité et nombres premiers</div>
     </div>
+    <svg class="masc" aria-hidden="true"><use href="#mar"/></svg>
   </header>
-  <div class="objectifs"><b>Objectifs :</b> décomposer un <span class="gl" data-t="entier">nombre entier</span> en <span class="gl" data-t="produit">produit</span> de <span class="gl" data-t="facteur-premier">facteurs premiers</span>.</div>
-  <div class="automatisme">
-    <h2>Automatisme</h2>
-    <ol><li>2 × 2 × 3 =</li><li>45 = 9 × …</li><li>100 ÷ 4 =</li><li>Cite les <span class="gl" data-t="nombre-premier">nombres premiers</span> <span class="gl" data-t="inferieur">inférieurs</span> à 10.</li><li>3² =</li><li>60 ÷ 5 =</li></ol>
-    <button class="toggle-btn solution" onclick="toggle('auto-corrige')">✅ Voir les réponses</button>
-    <div class="reveal-panel" id="auto-corrige">Corrigé : 12 ; 5 ; 25 ; 2, 3, 5, 7 ; 9 ; 12</div>
-  </div>
-  <div class="methode"><b class="tag">Méthode</b>On divise successivement le nombre par le plus petit <span class="gl" data-t="nombre-premier">nombre premier</span> possible, jusqu'à obtenir 1. Exemple pour 60 :<div class="schema"><svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" style="max-width:340px">
-  <line x1="70" y1="35" x2="35" y2="75" stroke="#4CAF7D" stroke-width="1.5"/>
-  <line x1="70" y1="35" x2="150" y2="75" stroke="#4CAF7D" stroke-width="1.5"/>
-  <line x1="150" y1="101" x2="150" y2="140" stroke="#4CAF7D" stroke-width="1.5"/>
-  <line x1="150" y1="101" x2="265" y2="140" stroke="#4CAF7D" stroke-width="1.5"/>
-  <line x1="265" y1="166" x2="265" y2="205" stroke="#4CAF7D" stroke-width="1.5"/>
-  <line x1="265" y1="166" x2="345" y2="205" stroke="#4CAF7D" stroke-width="1.5"/>
-  <rect x="45" y="12" width="50" height="26" rx="6" fill="#E9F7EF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="70" y="30" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">60</text>
-  <rect x="10" y="75" width="50" height="26" rx="6" fill="#FFFFFF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="35" y="93" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">2</text>
-  <rect x="125" y="75" width="50" height="26" rx="6" fill="#E9F7EF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="150" y="93" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">30</text>
-  <rect x="125" y="140" width="50" height="26" rx="6" fill="#FFFFFF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="150" y="158" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">2</text>
-  <rect x="240" y="140" width="50" height="26" rx="6" fill="#E9F7EF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="265" y="158" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">15</text>
-  <rect x="240" y="205" width="50" height="26" rx="6" fill="#FFFFFF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="265" y="223" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">3</text>
-  <rect x="320" y="205" width="50" height="26" rx="6" fill="#FFFFFF" stroke="#1E7A4C" stroke-width="1.5"/>
-  <text x="345" y="223" font-size="14" fill="#1E7A4C" text-anchor="middle" font-family="Baloo 2, sans-serif">5</text>
-</svg></div></div>
+
+  <section class="act" style="--cc:#e0402f">
+    <h2>Décomposer un nombre</h2>
+    <p><b>Décomposer</b> un nombre, c'est l'écrire comme un <span class="gl" data-t="produit">produit</span> d'entiers plus grands que 1.</p>
+    <div class="scene"><svg class="pt" id="h-svg" viewBox="0 92 560 208" role="img" aria-label="Le nombre 12 est décomposé, étape par étape, en produit de nombres premiers"></svg></div>
+    <div class="cap" id="h-cap" aria-live="polite">12 = 3 × 4 = 3 × 2 × 2. Les nombres 2 et 3 sont premiers : la décomposition est terminée.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="h-next">C'est parti ▶</button><button class="toggle-btn" id="h-prev">◀ Revenir</button><button class="toggle-btn" id="h-re">Rejouer ↻</button><span class="cpt" id="h-cpt"></span></div>
+  </section>
+
+  <section class="act" style="--cc:#1f56d6">
+    <h2>Activité 1 · Décomposer 60</h2>
+    <p><b>Dans ton cahier :</b> écris 60 comme un produit de deux entiers plus grands que 1. Puis décompose chaque facteur, tant que c'est possible.</p>
+    <div class="scene"><svg id="t-svg" viewBox="0 0 760 392" role="img" aria-label="Trois façons de décomposer 60"></svg></div>
+    <div class="cap" id="t-cap" aria-live="polite">Quelle que soit la façon de commencer, on trouve 60 = 2 × 2 × 3 × 5.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="t-next">C'est parti ▶</button><button class="toggle-btn" id="t-prev">◀ Revenir</button><button class="toggle-btn" id="t-re">Rejouer ↻</button><span class="cpt" id="t-cpt"></span><button class="toggle-btn" id="t-cb" onclick="toggle2('t-concl',this)" aria-expanded="false">Ce qu'on découvre</button></div>
+    <div class="concl" id="t-concl" hidden>À la fin, tous les facteurs sont des <span class="gl" data-t="nombre-premier">nombres premiers</span>. Ce sont les <b><span class="gl" data-t="facteur-premier">facteurs premiers</span></b> de 60.<br><b class="num">60 = 2 × 2 × 3 × 5 = 2² × 3 × 5</b> : c'est la <b><span class="gl" data-t="decomposition">décomposition en facteurs premiers</span></b> de 60. Il n'y en a qu'une, à l'ordre près.</div>
+  </section>
+
+  <section class="act" style="--cc:#17703f">
+    <h2>Activité 2 · Une méthode sûre</h2>
+    <p>À chaque étape, on divise par le <b>plus petit nombre premier</b> qui convient.</p>
+    <div class="meth">
+      <div class="feuille"><div class="dv" id="d-tab"><span>84</span><span class="d">2</span><span>42</span><span class="d">2</span><span>21</span><span class="d">3</span><span>7</span><span class="d">7</span><span>1</span><span class="d"></span></div><div class="res" id="d-res">84 = 2² × 3 × 7</div></div>
+      <div>
+        <div class="cap" id="d-cap" aria-live="polite">On divise par 2, par 2, par 3, puis par 7. On s'arrête à 1.</div>
+        <div class="cmd"><button class="toggle-btn prin" id="d-next">C'est parti ▶</button><button class="toggle-btn" id="d-prev">◀ Revenir</button><button class="toggle-btn" id="d-re">Rejouer ↻</button><span class="cpt" id="d-cpt"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="retenir">
+    <h2>À retenir</h2>
+    <ul>
+      <li>Tout entier strictement supérieur à 1 est <b>premier</b> ou s'écrit comme un <b><span class="gl" data-t="produit">produit</span> de <span class="gl" data-t="nombre-premier">nombres premiers</span></b>. Cette écriture est <b>unique</b>, à l'ordre près.</li>
+      <li>Méthode : on divise par le <b>plus petit nombre premier possible</b>, jusqu'à obtenir 1.</li>
+      <li>On écrit le résultat avec des <span class="gl" data-t="puissance">puissances</span> : 60 = 2 × 2 × 3 × 5 = <b>2² × 3 × 5</b>.</li>
+    </ul>
+    <p class="note" style="margin:8px 0 0">Exemple : 60 ÷ 2 = 30 ; 30 ÷ 2 = 15 ; 15 ÷ 3 = 5 ; 5 ÷ 5 = 1, donc 60 = 2² × 3 × 5.</p>
+  </section>
+
   <div class="section-title">Exercices</div>
 
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 1</div>
-      <p>Décompose chacun de ces nombres en <span class="gl" data-t="produit">produit</span> de <span class="gl" data-t="facteur-premier">facteurs premiers</span> :<br><span class='q'>a) 12</span><br><span class='q'>b) 45</span><br><span class='q'>c) 28</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-0')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-0')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-0"><span class="label">Astuce</span>Divise par le plus petit <span class="gl" data-t="nombre-premier">nombre premier</span> possible (2, puis 3, puis 5...), puis recommence avec le résultat jusqu'à arriver à 1.</div>
-      <div class="panel solution-panel" id="solution-0"><span class="label">Solution</span>a) 12 = 2 × 2 × 3 = <b>2² × 3</b>. b) 45 = 3 × 3 × 5 = <b>3² × 5</b> (45 n'est pas <span class="gl" data-t="divisible">divisible</span> par 2). c) 28 = 2 × 2 × 7 = <b>2² × 7</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 2</div>
-      <p>Complète chaque <span class="gl" data-t="decomposition">décomposition en facteurs premiers</span> :<br><span class='q'>a) 56 = 2 × 2 × 2 × …</span><br><span class='q'>b) 99 = 3 × 3 × …</span><br><span class='q'>c) 75 = 3 × … × …</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-1')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-1')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-1"><span class="label">Astuce</span>Effectue la <span class="gl" data-t="division">division</span> pour trouver le nombre manquant, puis vérifie sur ta grille du <span class="gl" data-t="crible">crible</span> que ce nombre est bien premier.</div>
-      <div class="panel solution-panel" id="solution-1"><span class="label">Solution</span>a) 2 × 2 × 2 = 8 et 56 ÷ 8 = 7 : 56 = 2 × 2 × 2 × <b>7</b> = 2³ × 7. b) 3 × 3 = 9 et 99 ÷ 9 = 11 : 99 = 3 × 3 × <b>11</b> = 3² × 11. c) 75 ÷ 3 = 25 = 5 × 5 : 75 = 3 × <b>5</b> × <b>5</b> = 3 × 5².</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 3</div>
-      <p>Dans l'autre sens : calcule la valeur de chaque nombre donné par sa décomposition.<br><span class='q'>a) 2² × 3 × 5</span><br><span class='q'>b) 3² × 7</span><br><span class='q'>c) 2³ × 3²</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-2')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-2')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-2"><span class="label">Astuce</span>2³ veut dire 2 × 2 × 2. Calcule d'abord les <span class="gl" data-t="puissance">puissances</span>, puis multiplie.</div>
-      <div class="panel solution-panel" id="solution-2"><span class="label">Solution</span>a) 4 × 3 × 5 = <b>60</b>. b) 9 × 7 = <b>63</b>. c) 8 × 9 = <b>72</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 4</div>
-      <p>Décompose ces nombres en <span class="gl" data-t="produit">produit</span> de <span class="gl" data-t="facteur-premier">facteurs premiers</span> :<br><span class='q'>a) 84</span><br><span class='q'>b) 150</span><br><span class='q'>c) 360</span><br><span class='q'>d) 97</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-3')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-3')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-3"><span class="label">Astuce</span>Pour 150, pense à ce qui se passe quand un nombre finit par 0. Pour 97, regarde ta grille du <span class="gl" data-t="crible">crible</span> : est-il barré ?</div>
-      <div class="panel solution-panel" id="solution-3"><span class="label">Solution</span>a) 84 = 2 × 2 × 3 × 7 = <b>2² × 3 × 7</b>. b) 150 = 2 × 3 × 5 × 5 = <b>2 × 3 × 5²</b>. c) 360 = 2 × 2 × 2 × 3 × 3 × 5 = <b>2³ × 3² × 5</b>. d) 97 est un <span class="gl" data-t="nombre-premier">nombre premier</span> (il n'est pas barré sur la grille) : on ne peut pas le décomposer, <b>97 = 97</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 5</div>
-      <p>Pour décomposer 72, Léa commence par 72 = 8 × 9 et Hugo par 72 = 6 × 12.<br><span class='q'>a) Termine la décomposition de Léa, puis celle de Hugo, jusqu'à n'avoir que des <span class="gl" data-t="nombre-premier">nombres premiers</span>.</span><br><span class='q'>b) Écris chaque résultat avec des <span class="gl" data-t="exposant">exposants</span>. Que remarques-tu ?</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-4')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-4')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-4"><span class="label">Astuce</span>Décompose chaque facteur : 8 et 9 d'un côté, 6 et 12 de l'autre.</div>
-      <div class="panel solution-panel" id="solution-4"><span class="label">Solution</span>a) Léa : 72 = 8 × 9 = 2 × 2 × 2 × 3 × 3. Hugo : 72 = 6 × 12 = (2 × 3) × (2 × 2 × 3) = 2 × 2 × 2 × 3 × 3. b) Les deux trouvent <b>2³ × 3²</b>. Quelle que soit la façon de commencer, la <span class="gl" data-t="decomposition">décomposition en facteurs premiers</span> d'un nombre est toujours la même (à l'ordre près).</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 6</div>
-      <p>On sait que 210 = 2 × 3 × 5 × 7. Sans poser de <span class="gl" data-t="division">division</span>, dis si 210 est <span class="gl" data-t="divisible">divisible</span> par :<br><span class='q'>a) 5</span><br><span class='q'>b) 14</span><br><span class='q'>c) 4</span><br><span class='q'>d) 15</span><br><span class='q'>e) 11</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-5')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-5')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-5"><span class="label">Astuce</span>Un nombre est <span class="gl" data-t="divisible">divisible</span> par un autre si tous les <span class="gl" data-t="facteur-premier">facteurs premiers</span> du second se trouvent dans la décomposition du premier, avec au moins le même <span class="gl" data-t="exposant">exposant</span>.</div>
-      <div class="panel solution-panel" id="solution-5"><span class="label">Solution</span>a) <b>Oui</b> : 5 est un facteur de 210. b) <b>Oui</b> : 14 = 2 × 7, et 2 et 7 sont dans la décomposition. c) <b>Non</b> : 4 = 2 × 2, mais 210 ne contient qu'un seul facteur 2. d) <b>Oui</b> : 15 = 3 × 5. e) <b>Non</b> : 11 n'apparaît pas dans la décomposition.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 7 (question ouverte)</div>
-      <p>Trois élèves décomposent 60 :<br><span class='q'>Léa : 60 = 6 × 10</span><br><span class='q'>Hugo : 60 = 2 × 2 × 15</span><br><span class='q'>Inès : 60 = 2² × 3 × 5</span><br>Qui a écrit une décomposition <b>en <span class="gl" data-t="facteur-premier">facteurs premiers</span></b> ? Pour les autres, explique ce qui ne va pas et termine la décomposition.</p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-6')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-6')">✅ Piste de correction</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-6"><span class="label">Astuce</span>Pour chaque facteur écrit, demande-toi s'il est premier. Si non, la décomposition n'est pas terminée.</div>
-      <div class="panel solution-panel" id="solution-6"><span class="label">Piste de correction</span>Seule Inès a une <span class="gl" data-t="decomposition">décomposition en facteurs premiers</span>. Chez Léa, 6 et 10 ne sont pas premiers (6 = 2 × 3 et 10 = 2 × 5). Chez Hugo, 15 n'est pas premier (15 = 3 × 5). Dans les deux cas, on termine avec 60 = 2 × 2 × 3 × 5 = <b>2² × 3 × 5</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 8</div>
-      <p>Un nombre est un <span class="gl" data-t="carre-parfait">carré parfait</span> quand il s'écrit n × n (comme 36 = 6 × 6). Décompose chacun de ces nombres en <span class="gl" data-t="facteur-premier">facteurs premiers</span> et regarde les <span class="gl" data-t="exposant">exposants</span> : lesquels sont des <span class="gl" data-t="carre-parfait">carrés parfaits</span> ?<br><span class='q'>36 ; 72 ; 100 ; 180 ; 225</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-7')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-7')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-7"><span class="label">Astuce</span>Un <span class="gl" data-t="carre-parfait">carré parfait</span> n × n contient chaque <span class="gl" data-t="facteur-premier">facteur premier</span> un <span class="gl" data-t="pair">nombre pair</span> de fois. Regarde les <span class="gl" data-t="exposant">exposants</span> de chaque décomposition.</div>
-      <div class="panel solution-panel" id="solution-7"><span class="label">Solution</span>36 = 2² × 3² (<span class="gl" data-t="carre">carré</span> : 6 × 6). 72 = 2³ × 3² (<span class="gl" data-t="exposant">exposant</span> 3 <span class="gl" data-t="impair">impair</span> : pas un <span class="gl" data-t="carre">carré</span>). 100 = 2² × 5² (<span class="gl" data-t="carre">carré</span> : 10 × 10). 180 = 2² × 3² × 5 (<span class="gl" data-t="exposant">exposant</span> 1 : pas un <span class="gl" data-t="carre">carré</span>). 225 = 3² × 5² (<span class="gl" data-t="carre">carré</span> : 15 × 15). Les <span class="gl" data-t="carre-parfait">carrés parfaits</span> sont <b>36, 100 et 225</b> : tous leurs <span class="gl" data-t="exposant">exposants</span> sont <span class="gl" data-t="pair">pairs</span>.</div>
-    </div><div class="advanced-title">Pour aller plus loin</div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★★</span> Exercice 9</div>
-      <p>Tu as déjà décomposé 12 = 2² × 3 et 84 = 2² × 3 × 7 dans les exercices précédents. Sans repartir de zéro, utilise directement ces deux décompositions pour donner celle de 12 × 84.</p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-8')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-8')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-8"><span class="label">Astuce</span>Tu n'as pas besoin de tout redécomposer depuis le début : combine simplement les deux décompositions déjà connues en additionnant les <span class="gl" data-t="exposant">exposants</span> des facteurs communs.</div>
-      <div class="panel solution-panel" id="solution-8"><span class="label">Solution</span>12 × 84 = (2² × 3) × (2² × 3 × 7) = <b>2⁴ × 3² × 7</b> (vérification : 12 × 84 = 1008, et 2⁴ × 3² × 7 = 16 × 9 × 7 = 1008 ✓).</div>
-    </div>
-  <footer>Cherche seul(e) d'abord. Utilise l'astuce si tu bloques, puis vérifie avec la solution.</footer>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★</span> Exercice 1 · Décomposer des nombres</div>
+    <div class="nbs"><span>28</span><span>45</span><span>150</span><span>97</span></div>
+    <p><span class="q">a) Écris la <span class="gl" data-t="decomposition">décomposition en facteurs premiers</span> de chaque nombre.</span><br><span class="q">b) Utilise des <span class="gl" data-t="exposant">exposants</span> quand c'est possible.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Parmi les entiers de 2 à 100, lesquels ont <b>le plus de facteurs premiers</b> dans leur décomposition ? Il y en a deux. On compte les répétitions : 60 = 2 × 2 × 3 × 5 en a 4.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>Divise par 2 tant que tu peux, puis par 3, puis par 5… Pour 97, reprends ta grille de la séance 1.<p><b>Défi :</b> pour avoir beaucoup de facteurs sans dépasser 100, il faut des facteurs très petits.</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>28 = 2 × 2 × 7 = <b>2² × 7</b><br>45 = 3 × 3 × 5 = <b>3² × 5</b><br>150 = 2 × 3 × 5 × 5 = <b>2 × 3 × 5²</b><br>97 est <b>premier</b> : il n'est divisible ni par 2, ni par 3, ni par 5, ni par 7. Sa décomposition est <b>97</b>.
+<p><b>Défi : 64 et 96</b>, avec 6 facteurs premiers chacun.<br>64 = 2 × 2 × 2 × 2 × 2 × 2 et 96 = 2 × 2 × 2 × 2 × 2 × 3.<br>Avec 7 facteurs premiers, le plus petit nombre possible est 2⁷ = 128 : il dépasse 100.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 2 · Trois copies, trois erreurs</div>
+    <p>Il fallait décomposer <b class="num">120</b> en produit de <span class="gl" data-t="facteur-premier">facteurs premiers</span>.</p>
+    <div class="copies"><div class="copie"><b>Léa</b>120 = 10 × 12<br>C'est fini.</div><div class="copie"><b>Hugo</b><div class="dv"><span>120</span><span>6</span><span>20</span><span>2</span><span>10</span><span>2</span><span>5</span><span>5</span><span>1</span><span></span></div>120 = 6 × 2 × 2 × 5</div><div class="copie"><b>Inès</b>120 = 2 × 2 × 2 × 3 × 5<br>120 = 3² × 3 × 5</div></div>
+    <p><span class="q">a) Explique l'erreur de chaque élève en une phrase.</span><br><span class="q">b) Écris la bonne décomposition de 120.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Décompose 10, puis 100, puis 1 000. Déduis-en la décomposition de <b class="num">1 000 000</b>, sans faire de division.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span>Léa et Hugo : regarde si chaque facteur est premier.<br>Inès : calcule 3² × 3 × 5.<p><b>Défi :</b> 100 = 10 × 10. Remplace chaque 10 par sa décomposition.</p></div>
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) <b>Léa</b> s'arrête trop tôt : 10 et 12 ne sont pas premiers.<br><b>Hugo</b> divise par 6, qui n'est pas premier. Il devait diviser par 2, puis par 3.<br><b>Inès</b> échange le nombre et l'exposant : 2 × 2 × 2 s'écrit 2³, pas 3². D'ailleurs 3² × 3 × 5 = 135, pas 120.
+<p>b) 120 = 2 × 2 × 2 × 3 × 5 = <b>2³ × 3 × 5</b>.</p>
+<p><b>Défi :</b> 10 = 2 × 5 ; 100 = 2² × 5² ; 1 000 = 2³ × 5³.<br>1 000 000, c'est six fois le facteur 10. Donc 1 000 000 = <b>2⁶ × 5⁶</b>.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 3 · Sans poser de division</div>
+    <p>On sait que <b class="num">360 = 2³ × 3² × 5</b>.</p>
+    <p><span class="q">360 est-il <span class="gl" data-t="divisible">divisible</span> par ces nombres ? Justifie avec les décompositions.</span></p><div class="nbs"><span>10</span><span>8</span><span>14</span><span>45</span><span>16</span></div>
+    <div class="defi"><b>Défi ★★★</b> Trouve tous les <span class="gl" data-t="diviseur">diviseurs</span> <b>impairs</b> de 360, toujours sans poser de division.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a3',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s3',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a3"><span class="label">Astuce</span>Décompose le nombre. Tous ses facteurs premiers sont-ils dans la décomposition de 360, assez de fois ?<p><b>Défi :</b> un diviseur impair n'a pas de facteur 2. Quels facteurs premiers restent ?</p></div>
+    <div class="panel solution-panel" id="s3"><span class="label">Solution</span>Un nombre divise 360 si tous ses facteurs premiers sont dans la décomposition de 360, avec un exposant qui ne dépasse pas celui de 360.<br>10 = 2 × 5 : <b>oui</b>, 2 et 5 sont des facteurs de 360.<br>8 = 2³ : <b>oui</b>, 360 a aussi 2³.<br>14 = 2 × 7 : <b>non</b>, 7 n'est pas un facteur de 360.<br>45 = 3² × 5 : <b>oui</b>, 360 a aussi 3² et 5.<br>16 = 2⁴ : <b>non</b>, 360 n'a que 2³.
+<p><b>Défi : 1, 3, 5, 9, 15 et 45.</b> Sans le facteur 2, il reste 3² × 5. On obtient 1 ; 3 ; 5 ; 3² = 9 ; 3 × 5 = 15 et 3² × 5 = 45.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 4 · Dans l'autre sens</div>
+    <div class="nbs"><span>A = 2³ × 3²</span><span>B = 2² × 5²</span><span>C = 3² × 5²</span><span>D = 2² × 3² × 5</span></div>
+    <p>Un <span class="gl" data-t="carre-parfait">carré parfait</span> s'écrit n × n, avec n entier. Exemple : 36 = 6 × 6.</p>
+    <p><span class="q">a) Calcule A, B, C et D.</span><br><span class="q">b) Lesquels sont des carrés parfaits ?</span><br><span class="q">c) Regarde leurs exposants. Que remarques-tu ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Par quel <b>plus petit nombre entier</b> faut-il multiplier 180 pour obtenir un carré parfait ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a4',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s4',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a4"><span class="label">Astuce</span>Calcule d'abord les puissances : 2³ = 2 × 2 × 2 = 8.<p><b>Défi :</b> 180, c'est D. Quel exposant pose problème ?</p></div>
+    <div class="panel solution-panel" id="s4"><span class="label">Solution</span>a) A = 8 × 9 = <b>72</b> ; B = 4 × 25 = <b>100</b> ; C = 9 × 25 = <b>225</b> ; D = 4 × 9 × 5 = <b>180</b>.
+<p>b) <b>B = 10 × 10</b> et <b>C = 15 × 15</b>.<br>72 est entre 8 × 8 = 64 et 9 × 9 = 81. 180 est entre 13 × 13 = 169 et 14 × 14 = 196.</p>
+<p>c) Dans un carré parfait, <b>tous les exposants sont pairs</b>. On peut alors former deux groupes de facteurs identiques : 100 = (2 × 5) × (2 × 5).</p>
+<p><b>Défi : par 5.</b> 180 = 2² × 3² × 5. L'exposant de 5 est impair : il manque un facteur 5. 180 × 5 = 2² × 3² × 5² = 900 = 30 × 30.</p></div>
+  </div>
+  <div class="exo plus">
+    <div class="exo-title"><span class="stars">★★★</span> Pour aller plus loin · Sans tout recommencer</div>
+    <p>On sait que <b class="num">84 = 2² × 3 × 7</b> et <b class="num">90 = 2 × 3² × 5</b>.</p>
+    <p><span class="q">a) Donne la décomposition de 84 × 90, sans calculer ce produit.</span><br><span class="q">b) Donne celle de 84².</span></p>
+    <div class="defi"><b>Défi ★★★</b> On multiplie tous les entiers de 1 à 20 : 1 × 2 × 3 × … × 20. Par <b>combien de zéros</b> se termine le résultat ? Trouve sans le calculer.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a5',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s5',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a5"><span class="label">Astuce</span>a) Écris le produit des deux décompositions, puis regroupe les facteurs égaux.<br>b) 84² = 84 × 84.<p><b>Défi :</b> chaque zéro final vient d'un facteur 10 = 2 × 5. Quels nombres de 1 à 20 ont un facteur 5 ?</p></div>
+    <div class="panel solution-panel" id="s5"><span class="label">Solution</span>a) 84 × 90 = (2 × 2 × 3 × 7) × (2 × 3 × 3 × 5) = <b>2³ × 3³ × 5 × 7</b>.<br>Vérification : 8 × 27 × 5 × 7 = 7 560 et 84 × 90 = 7 560.
+<p>b) 84² = (2 × 2 × 3 × 7) × (2 × 2 × 3 × 7) = <b>2⁴ × 3² × 7²</b>.</p>
+<p><b>Défi : 4 zéros.</b> Chaque zéro final vient d'un facteur 10 = 2 × 5. Seuls 5, 10, 15 et 20 ont un facteur 5, une fois chacun : l'exposant de 5 est 4. L'exposant de 2 est plus grand, car il y a dix nombres pairs. On forme donc exactement quatre facteurs 10.</p></div>
+  </div>
+  <footer>Cherche d'abord seul. Prends l'astuce si tu bloques, puis vérifie avec la solution.</footer>
 </div>
-<script>function toggle(id){document.getElementById(id).classList.toggle('show');}</script>
+<script>
+function toggle(id,b){var o=document.getElementById(id).classList.toggle('show');if(b)b.setAttribute('aria-expanded',o);}
+function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden);}
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var att=function(ms){return new Promise(function(r){setTimeout(r,calme?0:ms);});};
+  var typo=function(s){return s.replace(/ ([:?!;])/g,'\u00a0$1');};
+  /* Pilote commun : une étape = une idée. etapes[k] = [texte final, texte pendant l'animation].
+     dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  function pilote(id,E,dessine){
+    var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
+    async function va(j){
+      k=j;var t=++tour,viv=function(){return t===tour;};
+      cap.innerHTML=typo(E[k][1]||E[k][0]);
+      nx.disabled=k===E.length-1;pv.disabled=k===0;re.disabled=k===0;
+      nx.textContent=k===0?"C'est parti ▶":'Étape suivante ▶';
+      $(id+'-cpt').textContent=k?k+' / '+(E.length-1):'';
+      await dessine(k,viv);
+      if(viv())cap.innerHTML=typo(E[k][0]);
+    }
+    nx.onclick=function(){va(k+1);};pv.onclick=function(){va(k-1);};re.onclick=function(){va(k);};
+    va(0);
+  }
+
+  /* ---------- Décomposer 12 ---------- */
+  /* chaque bloc : valeur, et sa place selon l'étape (null = caché) ; né : place de départ */
+  var BL=[{v:12,p:[280,null,null,null,null,null],n:280},{v:3,p:[null,170,170,110,110,450],n:280,o:2},{v:4,p:[null,390,390,null,null,null],n:280},
+    {v:2,p:[null,null,null,280,280,110],n:390,o:4},{v:2,p:[null,null,null,450,450,280],n:390,o:4}];
+  var FOIS=[[280,1,2],[195,3,5],[365,3,5]],EQ=['12','12 = 3 × 4','12 = 3 × 4','12 = 3 × 2 × 2','12 = 3 × 2 × 2','12 = 2 × 2 × 3 = 2² × 3'];
+  $('h-svg').innerHTML='<path d="M-300 221H860" stroke="#8a93ad" stroke-width="4"/>'+
+    FOIS.map(function(f,i){return '<text class="li" id="hx'+i+'" x="'+f[0]+'" y="186" text-anchor="middle" font-size="50" fill="#d62839">×</text>';}).join('')+
+    BL.map(function(b,i){return '<g class="bl" id="hb'+i+'"><g><rect x="-48" y="-48" width="96" height="96" rx="14" stroke="#1b2a5e" stroke-width="4"/><text y="19" text-anchor="middle" font-size="56" fill="#1b2a5e">'+b.v+'</text></g></g>';}).join('')+
+    '<text id="h-eq" x="280" y="276" text-anchor="middle" font-size="40" fill="#1b2a5e"></text>';
+  function blocs(k){
+    BL.forEach(function(b,i){var x=b.p[k],g=$('hb'+i),avant=b.p.slice(0,k).some(function(q){return q!==null;});
+      g.style.opacity=x===null?0:1;if(x!==null||!avant)g.style.transform='translate('+(x===null?b.n:x)+'px,170px)';
+      g.querySelector('rect').setAttribute('fill',b.o&&k>=b.o?'#ffc61a':'#fff');});
+    FOIS.forEach(function(f,i){$('hx'+i).style.opacity=k>=f[1]&&k<=f[2]?1:0;});
+    $('h-eq').textContent=EQ[k];
+  }
+  pilote('h',[
+    ['<span class="q">Comment écrire 12 comme un produit de deux entiers plus grands que 1 ?</span>'],
+    ['<b>12 = 3 × 4</b>. On pouvait aussi écrire 12 = 2 × 6.<br><span class="q">Peut-on décomposer 3 ?</span>','On décompose 12…'],
+    ['Non : <b>3</b> a exactement deux diviseurs, 1 et 3. C\'est un <b>nombre premier</b>.<br><span class="q">Peut-on décomposer 4 ?</span>','On cherche les diviseurs de 3…'],
+    ['Oui : <b>4 = 2 × 2</b>.<br><span class="q">Peut-on décomposer 2 ?</span>','On décompose 4…'],
+    ['Non : <b>2</b> est premier. Tous les facteurs sont premiers : la décomposition est terminée.','On cherche les diviseurs de 2…'],
+    ['On range les facteurs dans l\'ordre croissant : <b>12 = 2 × 2 × 3 = 2² × 3</b>.','On range les facteurs dans l\'ordre croissant…']
+  ],async function(k,viv){
+    var s=$('h-svg'),L=s.querySelectorAll('.bl');
+    L.forEach(function(g){g.style.transition='none';});
+    blocs(Math.max(0,k-1));s.getBoundingClientRect();
+    L.forEach(function(g){g.style.transition='';});
+    if(!k)return;
+    await att(1000);if(!viv())return;
+    blocs(k);await att(900);
+  });
+
+  /* ---------- Activité 1 : trois façons de décomposer 60 ---------- */
+  /* [valeur, x, y, étape d'apparition, parent, étape où il est décomposé, place finale] */
+  var N=[];
+  function arbre(cx,l){var d=N.length;l.forEach(function(q){N.push({v:q[0],x:cx+q[1],y:q[2],e:q[3],p:q[4]===null?null:d+q[4],c:q[5]||0,f:q[6]===undefined?null:cx-84+56*q[6]});});}
+  arbre(130,[[60,0,32,0,null,1],[6,-56,106,1,0,2],[10,56,106,1,0,2],[2,-84,180,2,1,0,0],[3,-28,180,2,1,0,2],[2,28,180,2,2,0,1],[5,84,180,2,2,0,3]]);
+  arbre(380,[[60,0,32,0,null,1],[4,-56,106,1,0,2],[15,56,106,1,0,2],[2,-84,180,2,1,0,0],[2,-28,180,2,1,0,1],[3,28,180,2,2,0,2],[5,84,180,2,2,0,3]]);
+  arbre(630,[[60,0,32,0,null,1],[2,-56,106,1,0,0,0],[30,56,106,1,0,2],[2,14,180,2,2,0,1],[15,84,180,2,2,3],[3,44,254,3,4,0,2],[5,102,254,3,4,0,3]]);
+  var prem=function(v){return v===2||v===3||v===5;};
+  $('t-svg').innerHTML='<rect x="4" y="292" width="752" height="58" rx="10" fill="#fff4b8" class="li" id="t-bas" opacity="0"/>'+
+    N.map(function(q,i){return q.p===null?'':'<path class="li" id="l'+i+'" d="M'+N[q.p].x+' '+N[q.p].y+'L'+q.x+' '+q.y+'" stroke="#8a93ad" stroke-width="3"/>';}).join('')+
+    N.map(function(q,i){return '<g class="bl" id="b'+i+'"><g><rect x="-25" y="-25" width="50" height="50" rx="10" stroke="#1b2a5e" stroke-width="3"/><text y="11" text-anchor="middle" font-size="32" fill="#1b2a5e">'+q.v+'</text></g></g>';}).join('')+[130,380,630].map(function(x,i){return '<text id="te'+i+'" x="'+x+'" y="382" text-anchor="middle" font-size="32" fill="#1b2a5e"></text>';}).join('');
+  var FIN='60 = 2 × 2 × 3 × 5',EG=[['','',''],['60 = 6 × 10','60 = 4 × 15','60 = 2 × 30'],['60 = 2 × 3 × 2 × 5',FIN,'60 = 2 × 2 × 15'],['60 = 2 × 3 × 2 × 5',FIN,FIN],[FIN,FIN,FIN]];
+  function etat(k){
+    EG[k].forEach(function(e,i){$('te'+i).textContent=e;});
+    $('t-bas').setAttribute('opacity',k>=4?1:0);
+    N.forEach(function(q,i){
+      var g=$('b'+i),vu=k>=q.e,o=vu||q.p===null?q:N[q.p],x=o.x,y=o.y,casse=q.c&&k>=q.c,r=g.querySelector('rect');
+      if(k>=4&&q.f!==null){x=q.f;y=321;}
+      g.style.transform='translate('+x+'px,'+y+'px)';g.style.opacity=vu?1:0;r.setAttribute('stroke',casse?'#8a93ad':'#1b2a5e');g.querySelector('text').setAttribute('fill',casse?'#8a93ad':'#1b2a5e');
+      r.setAttribute('fill',prem(q.v)?'#ffc61a':'#fff');r.setAttribute('stroke-dasharray',casse?'6 5':'none');
+      if(q.p!==null)$('l'+i).style.opacity=vu?(k>=4?.35:1):0;
+    });
+  }
+  pilote('t',[
+    ['Plusieurs réponses sont possibles pour la première étape. <span class="q">Quand faut-il s\'arrêter ?</span>'],
+    ['Trois façons de commencer : <b>6 × 10</b>, <b>4 × 15</b> ou <b>2 × 30</b>. <span class="q">Quels facteurs peut-on encore décomposer ?</span>','On décompose 60…'],
+    ['En jaune, les nombres premiers : on ne les décompose plus. <span class="q">Reste-t-il un facteur à décomposer ?</span>','On décompose chaque facteur…'],
+    ['15 = 3 × 5. Tous les facteurs sont premiers : <b>c\'est terminé</b>. <span class="q">Compare les trois résultats.</span>','On décompose 15…'],
+    ['On trouve toujours les mêmes facteurs premiers : <b>2, 2, 3 et 5</b>. Seul l\'ordre peut changer.','On range les facteurs dans l\'ordre croissant…']
+  ],async function(k,viv){
+    var s=$('t-svg');s.classList.add('fige');
+    $('t-concl').hidden=true;$('t-cb').setAttribute('aria-expanded',false);
+    s.querySelectorAll('.bl').forEach(function(g){g.style.transition='none';});
+    etat(Math.max(0,k-1));s.getBoundingClientRect();
+    s.querySelectorAll('.bl').forEach(function(g){g.style.transition='';});
+    if(!k)return;
+    await att(k<4?650:200);if(!viv())return;
+    etat(k);await att(950);
+  });
+
+  /* ---------- Activité 2 : divisions successives de 84 ---------- */
+  var cel=[].slice.call($('d-tab').children),txt=cel.map(function(c){return c.textContent;});
+  function table(nb){cel.forEach(function(c,i){c.textContent=i<nb?txt[i]:'';});$('d-tab').classList.remove('fin');$('d-res').textContent='';}
+  var Q=function(n){return '<span class="q">Quel est le plus petit nombre premier qui divise '+n+' ?</span>';};
+  pilote('d',[
+    ['À gauche de la barre, le nombre à décomposer. À droite, un nombre premier qui le divise.<br>'+Q(84)],
+    ['84 est pair : on divise par <b>2</b>. 84 ÷ 2 = <b>42</b>.<br>'+Q(42),Q(84)],
+    ['42 est pair : encore <b>2</b>. 42 ÷ 2 = <b>21</b>.<br>'+Q(21),Q(42)],
+    ['21 est impair : il n\'est pas divisible par 2. La somme de ses chiffres est 3, donc il est divisible par <b>3</b>. 21 ÷ 3 = <b>7</b>.<br>'+Q(7),Q(21)],
+    ['7 est premier : on divise par <b>7</b>. 7 ÷ 7 = <b>1</b> : c\'est terminé.<br><span class="q">Quelle est la décomposition de 84 ?</span>',Q(7)],
+    ['On lit les nombres à droite. On vérifie : 4 × 3 × 7 = 84.<br>À droite de la barre, il n\'y a <b>que des nombres premiers</b> : jamais 4, 6 ou 10.','On lit les nombres à droite…']
+  ],async function(k,viv){
+    if(k===0)return table(1);
+    if(k<5){table(2*k-1);await att(1400);if(!viv())return;table(2*k);cel[2*k-1].classList.remove('ap');void cel[2*k-1].offsetWidth;cel[2*k-1].classList.add('ap');await att(900);if(!viv())return;table(2*k+1);await att(400);return;}
+    table(9);await att(300);if(!viv())return;$('d-tab').classList.add('fin');await att(700);
+    var r='84 = 2 × 2 × 3 × 7';if(!viv())return;$('d-res').textContent=r;await att(1100);if(!viv())return;$('d-res').textContent=r+' = 2² × 3 × 7';
+  });
+
+})();
+</script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
 <script src="../../assets/glossaire.js"></script>
