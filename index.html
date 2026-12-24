@@ -550,6 +550,21 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 .verrous input{flex:1;min-width:0;padding:8px 10px;border:2px solid var(--trait);border-radius:10px;font:inherit;background:var(--carte);color:inherit}
 .verrous button{padding:8px 14px;border:0;border-radius:10px;background:var(--c);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .verrous .err{color:#c0392b;font-size:.9rem}
+/* PC : page de niveau élargie, chapitres sur 2 colonnes (le téléphone ne change pas) */
+@media (min-width:900px){
+ .page:has(.onglets){max-width:980px;gap:20px}
+ .page:has(.onglets) .vue{gap:16px}
+ .onglets a,.onglets.trois a,.onglets.quatre a,.onglets.cinq a{flex-direction:row;gap:8px;font-size:.92rem;padding:11px 8px}
+ .chapitres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+ .chapitres:has(.mini){gap:12px}
+ .chapitres > .encours,.chapitres > .autres,.chapitres > .enigme{grid-column:1/-1}
+ .chapitres > .autres{margin:6px 0 -2px}
+ .chapitres > .verrous{grid-column:1;align-self:start}
+ .chapitres > .verrous:last-child{grid-column:1/-1}
+ .bandeau.compact{min-height:96px;padding:12px 22px}
+ .bandeau.compact .fracta{height:92px}
+ .page:has(.onglets) .vol{width:100%;max-width:600px;margin-inline:auto}
+}
 </style>
 <script src="assets/stats.js?v=20261116a"></script>
 </head>
