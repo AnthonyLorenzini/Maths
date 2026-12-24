@@ -573,6 +573,40 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
  .bandeau.compact .fracta{height:92px}
  .page:has(.onglets) .vol{width:100%;max-width:600px;margin-inline:auto}
 }
+/* PC : page d'un chapitre élargie — les séances à gauche, le contenu de la séance choisie à droite (le téléphone ne change pas) */
+.volet{display:none}
+@media (min-width:900px){
+ .page:has(.v-chap){max-width:980px;gap:20px}
+ .v-chap{gap:16px}
+ .v-chap .bandeau{min-height:96px;padding:16px 22px}
+ .v-chap .bandeau .deco{width:120px;height:120px;right:14px;bottom:-12px}
+ .v-chap .outils{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+ .v-chap .outils .choix{display:flex;gap:12px}
+ .v-chap .outils .choix .btn{width:auto;min-width:180px}
+ .v-chap .outils .fiche-ligne{margin-left:auto;flex-direction:row-reverse}
+ .v-chap .outils .fiche-ligne:first-child{margin-left:0;flex-direction:row}
+ .v-chap .seances{display:grid;grid-template-columns:335px minmax(0,1fr);gap:18px;align-items:start}
+ .v-chap .liste-s{gap:8px}
+ .v-chap .liste-s .seance{border:2px solid var(--trait);border-radius:16px;transition:border-color .15s}
+ .v-chap .liste-s .tete{padding:9px 12px;background:var(--carte)}
+ .v-chap .liste-s .pic,.v-chap .liste-s .num{width:46px;height:46px}
+ .v-chap .liste-s .pic{background:var(--cc)}
+ .v-chap .liste-s h3{font-size:1.02rem}
+ .v-chap .liste-s .chev{transform:rotate(-90deg)}
+ .v-chap .liste-s .seance:hover{border-color:var(--c)}
+ .v-chap .liste-s .seance.choisie{border-color:var(--c)}
+ .v-chap .liste-s .choisie .tete{background:var(--cc)}
+ .v-chap .liste-s .choisie .pic{background:#fff}
+ .volet{display:block;position:sticky;top:16px;border-radius:20px;background:var(--carte);border:2px solid var(--c);overflow:hidden}
+ .volet .v-tete{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--cc)}
+ .volet .v-tete .eti{color:var(--ct,var(--c))}
+ .volet .v-tete h3{font-size:1.35rem;font-weight:800}
+ .volet .v-tete .pic{width:64px;height:64px}
+ .volet .v-tete .num{background:var(--c);color:var(--blanc)}
+ .volet .corps{padding:18px 20px 20px;display:flex;flex-direction:column;gap:18px}
+ .v-chap .blocjeux .jeux{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .v-chap .liens.large{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
 </style>
 <script src="assets/stats.js?v=20261116a"></script>
 </head>
@@ -1409,18 +1443,39 @@ function chapitre(n,c){
     ${(s.contenu||[]).length?`<details class="deroule"><summary>Ce qu’on fait en classe</summary><ul>${s.contenu.map(t=>`<li>${gras(t)}</li>`).join('')}</ul></details>`:''}
    </div></details>`}).join('');
  const restant=R.filter(r=>!['jeu','lecon','plus'].includes(r.type)&&!utilises.has(r.id));
- ouvrir(`<div class="vue c-${n.couleur}">
+ iSeance=0;ouvrir(`<div class="vue v-chap c-${n.couleur}">
   <button class="retour a-haut" data-parent="#${n.id}">${ICO.gauche} ${esc(n.nom)}</button>
   <section class="bandeau a-pop" ${d(0,.05)}><span class="eti">${esc(n.nom)}${c.num?' · Chapitre '+c.num:''}</span><h2 style="font-size:1.8rem">${esc(c.titre)}</h2>${c.resume?`<span class="doux">${esc(c.resume)}</span>`:''}${frac(n.id).replace('<svg','<svg class="deco"')}</section>
   ${c.bientot?'<div class="enigme"><p class="q">Ce chapitre arrive bientôt.</p><p class="doux">Les pages seront mises en ligne au fil des séances.</p></div>':`
-  ${choix}
-  ${fiche}
-  ${seances.length?`<h2>Les séances</h2>${blocSeances}`:''}
-  ${restant.length?`<section class="vue" style="gap:12px"><h2>${seances.length?'Autres ressources du chapitre':'Exercices et activités'}</h2><div class="liens">${restant.map(lien).join('')}</div></section>`:''}
+  ${choix||fiche?`<div class="outils vue">${choix}${fiche}</div>`:''}
+  ${seances.length?`<h2>Les séances</h2><div class="seances"><div class="liste-s vue">${blocSeances}</div><section class="volet a-monte" id="volet" aria-label="Séance choisie" ${d(0,.3)}></section></div>`:''}
+  ${restant.length?`<section class="vue" style="gap:12px"><h2>${seances.length?'Autres ressources du chapitre':'Exercices et activités'}</h2><div class="liens large">${restant.map(lien).join('')}</div></section>`:''}
   ${jeux.length?`<details class="blocjeux" id="jeux"><summary class="tete"><span class="rond">${ICO.jeu}</span><div><h2>Tous les mini-jeux du chapitre</h2><span class="doux">${jeux.length} mini-jeu${jeux.length>1?'x':''}</span></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="corps"><div class="jeux">${jeux.map(carteJeu).join('')}</div></div></details>`:''}
-  ${plus.length?`<section class="vue" style="gap:12px"><h2>Pour s’entraîner encore</h2><div class="liens">${plus.map(lien).join('')}</div></section>`:''}`}
- </div>`,null,{pied:piedAscension(n.id)});
+  ${plus.length?`<section class="vue" style="gap:12px"><h2>Pour s’entraîner encore</h2><div class="liens large">${plus.map(lien).join('')}</div></section>`:''}`}
+ </div>`,poserVolet,{pied:piedAscension(n.id)});
 }
+
+/* PC : la séance choisie s'affiche dans le volet de droite ; sur téléphone, chaque séance se déplie sur place comme avant */
+const PC=matchMedia('(min-width:900px)');
+let iSeance=0;
+function rangerVolet(){const v=document.getElementById('volet');if(!v)return;
+ const c=v.querySelector('.corps'),s=v._s;if(c&&s)s.appendChild(c);
+ v._s=null;v.innerHTML='';
+ document.querySelectorAll('.liste-s .seance').forEach(x=>{x.classList.remove('choisie');x.firstElementChild.removeAttribute('aria-current')})}
+function montrerSeance(i){const v=document.getElementById('volet'),L=document.querySelectorAll('.liste-s .seance');if(!v||!L.length)return;
+ rangerVolet();iSeance=Math.min(i,L.length-1);
+ const s=L[iSeance],t=s.firstElementChild;s.open=false;s.classList.add('choisie');t.setAttribute('aria-current','true');
+ v.innerHTML='<div class="v-tete">'+t.children[0].outerHTML+t.children[1].outerHTML+'</div>';
+ v.appendChild(s.querySelector('.corps'));v._s=s}
+function poserVolet(){if(!document.getElementById('volet'))return;
+ if(PC.matches){const o=[...document.querySelectorAll('.liste-s .seance')].findIndex(s=>s.open);
+  document.querySelectorAll('.liste-s .seance').forEach(s=>s.open=false);montrerSeance(o<0?iSeance:o)}
+ else rangerVolet()}
+PC.addEventListener('change',poserVolet);
+document.addEventListener('click',e=>{const t=PC.matches&&e.target.closest('.liste-s > .seance > .tete');if(!t)return;
+ e.preventDefault();montrerSeance([...document.querySelectorAll('.liste-s .seance')].indexOf(t.parentNode));
+ /* choix fait en bas d'une longue liste : le haut du volet doit rester visible */
+ const v=document.getElementById('volet');if(v.getBoundingClientRect().top<0)v.parentNode.scrollIntoView({block:'start',behavior:REDUIT?'auto':'smooth'})});
 
 /* ---------- navigation par ancre (#6e, #6e-ch3) ---------- */
 const pile=[location.hash];
