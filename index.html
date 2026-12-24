@@ -512,6 +512,44 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 .a-revoir{border-radius:18px;padding:14px 16px;background:var(--carte);border:2px solid var(--trait)}
 .a-revoir ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .a-revoir a{font-weight:700;color:var(--ct,var(--c))}
+/* ---- Page de niveau allégée ---- */
+.bandeau.compact{min-height:112px;padding:16px 18px;justify-content:center}
+.bandeau.compact .gros{font-size:2.6rem}
+.bandeau.compact .acc{max-width:calc(100% - 140px);font-size:.95rem;line-height:1.35}
+.bandeau.compact .fracta{position:absolute;right:8px;top:0;bottom:0;margin:auto 0;width:136px;height:104px;max-width:none;padding:0;border:0;background:none;cursor:pointer;border-radius:14px}
+.fracta canvas{display:block;width:100%;height:100%}
+.fracta:focus-visible{outline:3px solid var(--c)}
+.bandeau.compact.grand .acc{max-width:100%}
+.bandeau.compact.grand .fracta{position:relative;right:auto;width:100%;height:230px;margin:4px 0 0}
+.onglets,.onglets.trois,.onglets.quatre,.onglets.cinq{display:flex;gap:2px;padding:4px}
+.onglets a,.onglets.trois a,.onglets.quatre a,.onglets.cinq a{flex:1 1 auto;flex-direction:column;gap:3px;padding:9px 3px;font-size:.74rem;white-space:nowrap}
+.onglets{overflow-x:auto;scrollbar-width:none}
+@media (max-width:385px){.onglets:has(a:nth-child(6)) a{font-size:.64rem;padding:9px 1px}}
+.chap.encours{background:var(--cc);border-color:var(--c)}
+.chap.encours .vig{background:#fff}
+.chap.encours .eti{color:var(--ct,var(--c))}
+.chap.exos-niv{padding:8px 12px;gap:12px;border-radius:16px;background:var(--carte);border-color:var(--trait)}
+.chap.exos-niv .vig{width:36px;height:36px;border-radius:10px;background:var(--cc)}
+.chap.exos-niv .eti,.chap.exos-niv .eti+br,.chap.exos-niv .s,.chap.exos-niv .ceint-mini{display:none}
+.chap.exos-niv .t{font-size:.95rem}
+.chap.exos-niv .fl{font-size:1.2rem}
+.chap.mini{padding:10px 12px;gap:0;border-radius:16px;position:relative}
+.chap.mini .haut{gap:12px;padding-bottom:18px}
+.chap.mini .vig,.chap.mini .num{width:52px;height:52px;flex:none;margin-bottom:-18px}
+.chap.mini .vig svg{width:100%;height:100%}
+.chap.mini .eti{font-size:.7rem}
+.chap.mini .t{font-size:1.02rem}
+.chap.mini .infos,.chap.mini .s{display:block;margin:-16px 0 0 64px;font-size:.84rem;line-height:1.3;color:var(--encre-2)}
+.chap.mini .infos b{color:var(--ct,var(--c))}
+.chapitres:has(.mini){gap:9px}
+.chapitres .autres{margin:10px 0 0;font-size:1.1rem}
+.verrous{border:2px dashed var(--trait);border-radius:16px;color:var(--encre-2)}
+.verrous summary{padding:12px 16px;cursor:pointer;font-weight:700;font-size:.92rem}
+.verrous .dedans{padding:0 16px 14px}
+.verrous form{display:flex;gap:8px}
+.verrous input{flex:1;min-width:0;padding:8px 10px;border:2px solid var(--trait);border-radius:10px;font:inherit;background:var(--carte);color:inherit}
+.verrous button{padding:8px 14px;border:0;border-radius:10px;background:var(--c);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.verrous .err{color:#c0392b;font-size:.9rem}
 </style>
 <script src="assets/stats.js?v=20261116a"></script>
 </head>
@@ -1286,17 +1324,32 @@ function carteExercices(n){
   <span class="ceint-mini" aria-hidden="true">${CEINT.map((c,b)=>`<i class="${m&(1<<b)?'oui':''}" style="background:${c[1]}"></i>`).join('')}</span></span>
   <span class="fl" aria-hidden="true">›</span></a>`;
 }
+/* Dernier chapitre numéroté ouvert à tous : mis en avant en haut de la page */
+function chapitreEnCours(n){const L=n.chapitres.filter(c=>c.num&&!c.liste&&!c.bientot&&!c.prive);return L[L.length-1]||null}
+function carteEnCours(n,c){
+ if(!c)return '';
+ const le=c.ressources.some(r=>r.type==='lecon'),ns=(c.seances||[]).length,nj=nbJeux(c);
+ return `<a class="chap mini encours a-monte" ${d(0,.12)} href="#${c.id}"><span class="haut">${window.ILLU&&ILLU[c.id]?`<span class="vig">${ILLU[c.id]}</span>`:`<span class="num">${c.num}</span>`}<span><span class="eti">En ce moment · Chapitre ${c.num}</span><br><span class="t">${esc(c.titre)}</span></span></span>
+  <span class="infos">${[le?'Leçon':'',ns?`${ns} séance${ns>1?'s':''}`:'',nj?`<b>${nj} mini-jeu${nj>1?'x':''}</b>`:''].filter(Boolean).join(' · ')}</span></a>`;
+}
+function blocVerrous(n){
+ const k=(n.verrous||[]).length;if(!k)return '';
+ return `<details class="verrous"><summary>🔒 ${k>1?k+' chapitres':'1 chapitre'} à venir</summary>
+  <div class="dedans"><form onsubmit="return ouvrirVerrou(event)"><input type="password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="off"><button type="submit">Entrer</button></form><span class="err" aria-live="polite"></span></div></details>`;
+}
+function basculerFractale(b){const g=b.parentNode.classList.toggle('grand');b.setAttribute('aria-expanded',g);b.setAttribute('aria-label',g?'Réduire la fractale':'Agrandir la fractale');if(g)rejouerFn&&rejouerFn();else redessiner&&redessiner()}
 function niveau(n){
+ const cours=chapitreEnCours(n);
  ouvrir(`<div class="vue c-${n.couleur}">
   <button class="retour a-haut" data-parent="#">${ICO.gauche} Accueil</button>
-  <section class="bandeau a-pop" ${d(0,.05)}><span class="gros">${esc(n.nom)}</span><span>${esc(n.accroche)}</span><canvas id="fractale" aria-hidden="true"></canvas><button class="rejouer" onclick="rejouerFn&&rejouerFn()">↻ Rejouer</button></section>
+  <section class="bandeau compact a-pop" ${d(0,.05)}><span class="gros">${esc(n.nom)}</span><span class="acc">${esc(n.accroche)}</span><button class="fracta" onclick="basculerFractale(this)" aria-expanded="false" aria-label="Agrandir la fractale"><canvas id="fractale" aria-hidden="true"></canvas></button></section>
   ${onglets(n,'chap')}
   <div class="chapitres">
-   ${carteExercices(n)}
-   ${n.bientot&&!n.chapitres.length||!n.chapitres.some(c=>!c.liste)?`<div class="enigme a-monte"><p class="q">Les chapitres de ${esc(n.nom)} arrivent bientôt.</p><p class="doux">Les pages seront mises en ligne au fil du temps.</p></div>`:''}${verrousApres(n,null)}${n.chapitres.map((c,i)=>{if(c.liste)return '';const ns=(c.seances||[]).length,nj=nbJeux(c),le=c.ressources.some(r=>r.type==='lecon');
+   ${carteEnCours(n,cours)}${cours&&n.chapitres.length>1?'<h2 class="autres">Les autres chapitres</h2>':''}
+   ${n.bientot&&!n.chapitres.length||!n.chapitres.some(c=>!c.liste)?`<div class="enigme a-monte"><p class="q">Les chapitres de ${esc(n.nom)} arrivent bientôt.</p><p class="doux">Les pages seront mises en ligne au fil du temps.</p></div>`:''}${n.chapitres.map((c,i)=>{if(c.liste||c===cours)return '';const ns=(c.seances||[]).length,nj=nbJeux(c),le=c.ressources.some(r=>r.type==='lecon');
     const dedans=`<span class="haut">${window.ILLU&&ILLU[c.id]?`<span class="vig">${ILLU[c.id]}</span>`:`<span class="num">${c.num??'★'}</span>`}<span><span class="eti" style="color:var(--ct,var(--c))">${c.num?'Chapitre '+c.num:'Entraînement'}</span><br><span class="t">${esc(c.titre)}</span></span></span>
-     ${c.bientot?'<span class="s">Bientôt en ligne</span>':`<span class="puces">${le?`<span class="puce">${ICO.lecon} Leçon</span>`:''}${ns?`<span class="puce">${ICO.exos} ${ns} séance${ns>1?'s':''}</span>`:''}${nj?`<span class="puce jeu">${ICO.jeu} ${nj} mini-jeu${nj>1?'x':''}</span>`:''}</span>`}`;
-    return (c.bientot?`<div class="chap a-monte" ${d(i,.2,.07)} aria-disabled="true">${dedans}</div>`:`<a class="chap a-monte" ${d(i,.2,.07)} href="#${c.id}">${dedans}</a>`)+verrousApres(n,c.id)}).join('')}
+     ${c.bientot?'<span class="s">Bientôt en ligne</span>':`<span class="infos">${[le?"Leçon":"",ns?`${ns} séance${ns>1?"s":""}`:"",nj?`<b>${nj} mini-jeu${nj>1?"x":""}</b>`:""].filter(Boolean).join(" · ")}</span>`}`;
+    return (c.bientot?`<div class="chap mini a-monte" ${d(i,.2,.07)} aria-disabled="true">${dedans}</div>`:`<a class="chap mini a-monte" ${d(i,.2,.07)} href="#${c.id}">${dedans}</a>`)}).join('')}${blocVerrous(n)}${carteExercices(n)}
   </div>
  </div>`,()=>{const F=FRACTALES[n.id]||FRACTALES['6e'];lancer('fractale',F[0],F[1])},{pied:piedAscension(n.id)});
 }
