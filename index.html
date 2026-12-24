@@ -550,6 +550,14 @@ svg .pastille{fill:var(--orange)} svg .pastille-t{fill:#fff;font-family:var(--f-
 .verrous input{flex:1;min-width:0;padding:8px 10px;border:2px solid var(--trait);border-radius:10px;font:inherit;background:var(--carte);color:inherit}
 .verrous button{padding:8px 14px;border:0;border-radius:10px;background:var(--c);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .verrous .err{color:#c0392b;font-size:.9rem}
+/* Accueil allégé : énigme du jour repliée, code de la montgolfière derrière un lien */
+.eni.pliee{flex-direction:row;align-items:center;gap:12px}
+.eni.pliee .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.eni.pliee .btn{flex:none}
+.sauv-pli{margin-top:-6px}
+.sauv-pli summary{font-size:.85rem;color:var(--encre-2);list-style:none;cursor:pointer;text-align:center;width:fit-content;margin:0 auto;padding:6px 10px}
+.sauv-pli summary::-webkit-details-marker{display:none}
+.sauv-pli .sauv{margin-top:10px}
 /* PC : page de niveau élargie, chapitres sur 2 colonnes (le téléphone ne change pas) */
 @media (min-width:900px){
  .page:has(.onglets){max-width:980px;gap:20px}
@@ -737,6 +745,18 @@ function carteEnigme(e,o){
   <div class="indice" id="eni-ind" hidden><strong>Indice : </strong>${esc(e.indice)}</div>
   <div class="sol" id="eni-sol" hidden aria-live="polite"><p class="rep">${gras(e.rep)}</p><p class="expl">${gras(e.expl).replace(/\n/g,'<br>')}</p></div>
  </article>`}
+/* Accueil : l'énigme du jour est repliée (titre et difficulté) ; « Je joue » l'ouvre sur place. */
+function enigmePliee(e){
+ return `<article class="eni pliee" id="eni-jour" aria-labelledby="eni-t">
+  <div class="tx"><span class="eti" style="color:var(--orange-texte)">Énigme du jour</span><h3 id="eni-t">${esc(e.titre)}</h3>
+   <div class="meta"><span class="etoiles" aria-hidden="true">${etoiles(e.niv)}</span><span>${NIV_ENIGME[e.niv]}</span></div></div>
+  <button class="btn mini violet" type="button" onclick="ouvrirEnigme()">Je joue</button></article>`}
+function ouvrirEnigme(){
+ const c=document.getElementById('eni-jour');if(!c)return;
+ c.outerHTML=carteEnigme(enigmeDuJour());
+ const t=document.getElementById('eni-t');t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true});
+ try{t.closest('.eni').scrollIntoView({block:'start',behavior:REDUIT?'auto':'smooth'})}catch(_){}
+}
 function enigmeIndice(){const p=document.getElementById('eni-ind'),b=document.getElementById('eni-b-ind');if(!p||!b)return;p.hidden=!p.hidden;b.textContent=p.hidden?'Un indice':'Cacher l’indice'}
 function enigmeReponse(){
  const e=eCourante,f=document.getElementById('eni-fig'),sol=document.getElementById('eni-sol'),b=document.getElementById('eni-b-rep');
@@ -927,8 +947,8 @@ function imprimerFiche(nid,cid){
 let msgSauv='';
 function blocSauvegarde(){
  const code=AS.aDuProgres()?AS.coder():'';
- return `<section class="sauv a-monte" ${d(0,.9)} aria-labelledby="sauv-t">
-  <h2 id="sauv-t" class="eti doux">Ma montgolfière · changer d’appareil</h2>
+ return `<details class="sauv-pli"${msgSauv?' open':''}><summary><span class="lien-app">🎈 ${code?'Mon code de montgolfière':'J’ai un code de montgolfière'}</span></summary>
+ <section class="sauv" aria-label="Ma montgolfière : changer d’appareil">
   ${code?`<div class="code" id="code-sauv">${esc(code)}</div>
    <div class="rang"><button class="btn mini" type="button" onclick="copierCode()">Copier mon code</button></div>
    <p class="etat" id="etat-copie" role="status"></p>
@@ -940,7 +960,7 @@ function blocSauvegarde(){
    <div class="rang" style="margin-top:8px"><input id="saisie-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONT-XXXX-XXXX…"><button class="btn clair mini" type="submit">Retrouver</button></div>
   </form>
   <p class="etat" id="etat-code" role="status"></p>
- </section>`;
+ </section></details>`;
 }
 function copierCode(){
  const el=document.getElementById('code-sauv'),m=document.getElementById('etat-copie');if(!el||!m)return;
@@ -1257,11 +1277,11 @@ function accueil(){
    <div id="resultats" class="liens" aria-live="polite"></div>
   </section>
   <section class="vue a-monte" ${d(0,.7)} style="gap:12px">
-   ${carteEnigme(enigmeDuJour())}
-   <a class="btn mini clair" href="#enigmes" style="align-self:flex-start">Toutes les énigmes ${ICO.fleche}</a>
+   ${enigmePliee(enigmeDuJour())}
+   <a class="lien-app" href="#enigmes" style="align-self:center;font-size:.95rem">Toutes les énigmes</a>
   </section>
-  ${blocSauvegarde()}
   <p class="note"><a class="lien-app" href="pages/installer-app/">📱 Mettre le site sur ton écran d’accueil</a></p>
+  ${blocSauvegarde()}
  </div>`,()=>{
   if(msgSauv){const m=document.getElementById('etat-code');if(m)m.textContent=msgSauv;msgSauv=''}
   lancer('mandel',9500,trMandel);
