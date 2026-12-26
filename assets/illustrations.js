@@ -496,7 +496,11 @@
       '<rect class="f-c s-i" x="27" y="29" width="18" height="18" rx="3" stroke-width="2.6"/><text class="tx f-b" x="36" y="38.5" text-anchor="middle" dominant-baseline="central" font-size="12">6</text>' +
       '<rect class="f-c s-i" x="48" y="29" width="18" height="18" rx="3" stroke-width="2.6"/><text class="tx f-b" x="57" y="38.5" text-anchor="middle" dominant-baseline="central" font-size="10.5">12</text>' +
       '<rect class="f-s s-i" x="22" y="52" width="28" height="14" rx="7" stroke-width="2.4"/>' + lab(36, 59.5, '×3', 11)),
-    "4e-ch1-s2": svg( // calculer et appliquer un pourcentage : une étiquette de prix −30 %
+    "4e-ch1-s2": svg( // trouver un pourcentage : une partie du disque
+      '<circle class="f-b s-i" cx="36" cy="36" r="28" stroke-width="3.2"/>' +
+      '<path class="f-c s-i" d="M36 36V8A28 28 0 1 1 8 36Z" stroke-width="3.2"/>' +
+      '<text class="tx f-b" x="44" y="46" text-anchor="middle" dominant-baseline="central" font-size="20">%</text>'),
+    "4e-ch1-s3-quantite": svg( // calculer un pourcentage d'une quantité : une étiquette de prix −30 %
       '<path class="f-c s-i" d="M4 13H41L68 36L41 59H4Z" stroke-width="3.2"/>' +
       '<circle class="f-b s-i" cx="13" cy="36" r="3.4" stroke-width="2"/>' +
       '<text class="tx f-b" x="35" y="36.5" text-anchor="middle" dominant-baseline="central" font-size="15">−30%</text>'),

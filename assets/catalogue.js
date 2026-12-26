@@ -1128,18 +1128,34 @@ window.SITE = {
               savoir: "justifier qu'un tableau est de proportionnalité et calculer une valeur manquante."
             },
             {
-              titre: "Calculer et appliquer un pourcentage", duree: "50 min",
+              titre: "Trouver un pourcentage", duree: "50 min",
               contenu: [
-                "Automatisme, puis des exercices pour calculer un pourcentage d'une quantité, trouver quel pourcentage représente une partie, et appliquer une réduction ou la TVA."
+                "Qui est la plus adroite ? On compare 17 lancers réussis sur 20 et 20 sur 25 en ramenant les deux séries à 100.",
+                "On calcule le pourcentage que représente une partie, même quand le total ne divise pas 100. On choisit le bon total pour une réduction, puis on arrondit."
               ],
               ressources: ["4e-ch1-s2"],
               retenir: [
-                "**t %** veut dire **t/100**. t % de N = **(t ÷ 100) × N**.",
-                "Pourcentage que représente une partie : **(partie ÷ total) × 100**.",
-                "Réduction : on retire le pourcentage du prix. TVA : on l'ajoute (TTC = HT + 20 % de HT)."
+                "Un **pourcentage** est une proportion ramenée à 100 : **t %** veut dire **t/100**.",
+                "Pourcentage que représente une partie : **partie ÷ total × 100**. La partie et le total sont dans la **même unité**.",
+                "Pour une **réduction**, le total est le **prix de départ** : réduction ÷ prix de départ × 100."
               ],
-              exemple: "Skin à 2 000 V-bucks à − 30 % : réduction = 2 000 × 0,30 = 600 ; nouveau prix = 1 400.",
-              savoir: "calculer un pourcentage d'une quantité et le pourcentage que représente une partie."
+              exemple: "9 buts marqués sur 12 tirs : 9 ÷ 12 × 100 = 75, donc 75 % des tirs sont marqués.",
+              savoir: "calculer le pourcentage que représente une partie d'un total."
+            },
+            {
+              titre: "Calculer un pourcentage d'une quantité", duree: "50 min",
+              contenu: [
+                "Deux téléchargements affichent le même pourcentage : a-t-on téléchargé la même quantité ? On utilise 10 %, 25 % et 50 %, puis on cherche une méthode qui marche avec tous les pourcentages.",
+                "On calcule un prix soldé et un prix TTC en deux étapes : le montant, puis la soustraction ou l'addition."
+              ],
+              ressources: ["4e-ch1-s3-quantite"],
+              retenir: [
+                "Pour calculer t % d'une quantité, on la **multiplie par t/100**.",
+                "**Réduction** de t % : on calcule t % du prix de départ, puis on le **soustrait**.",
+                "**TVA** : on calcule son montant à partir du prix HT, puis on l'**ajoute**. Prix TTC = prix HT + montant de la TVA."
+              ],
+              exemple: "Un livre à 50 € soldé à −20 % : réduction = 50 × 0,20 = 10 € ; prix soldé = 50 − 10 = 40 €.",
+              savoir: "calculer un pourcentage d'une quantité, un prix soldé et un prix TTC."
             },
             {
               titre: "Les évolutions en pourcentage", duree: "50 min",
@@ -1174,9 +1190,10 @@ window.SITE = {
           ressources: [
             { id: "4e-ch1-lecon", type: "lecon", titre: "Leçon — Les pourcentages", resume: "La fiche leçon, avec des calculatrices pour tester tes propres nombres.", ajout: "2026-09-21" },
             { id: "4e-ch1-s1", type: "exos", titre: "Séance 1 — La proportionnalité", resume: "Reconnaître une situation de proportionnalité, 4e proportionnelle.", ajout: "2026-09-21" },
-            { id: "4e-ch1-s2", type: "exos", titre: "Séance 2 — Calculer et appliquer un pourcentage", resume: "Soldes, TVA, part d'un total.", ajout: "2026-09-21" },
-            { id: "4e-ch1-s3", type: "exos", titre: "Séance 3 — Les évolutions en pourcentage", resume: "Hausses et baisses en un seul calcul.", ajout: "2026-09-21" },
-            { id: "4e-ch1-s4", type: "exos", titre: "Séance 4 — Le pourcentage réciproque", resume: "Retrouver le prix ou le total de départ.", ajout: "2026-09-21" }
+            { id: "4e-ch1-s2", type: "exos", titre: "Séance 2 — Trouver un pourcentage", resume: "Quelle part du total ? Comparer, choisir le bon total, arrondir.", ajout: "2026-09-21" },
+            { id: "4e-ch1-s3-quantite", type: "exos", titre: "Séance 3 — Calculer un pourcentage d'une quantité", resume: "Une méthode pour tous les pourcentages, prix soldés et TVA.", ajout: "2026-12-26" },
+            { id: "4e-ch1-s3", type: "exos", titre: "Séance 4 — Les évolutions en pourcentage", resume: "Hausses et baisses en un seul calcul.", ajout: "2026-09-21" },
+            { id: "4e-ch1-s4", type: "exos", titre: "Séance 5 — Le pourcentage réciproque", resume: "Retrouver le prix ou le total de départ.", ajout: "2026-09-21" }
           ]
         },
         {

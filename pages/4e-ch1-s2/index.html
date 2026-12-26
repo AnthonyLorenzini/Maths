@@ -3,99 +3,293 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Séance 2 — Calculer et appliquer un pourcentage</title>
+<title>Séance 2 — Trouver un pourcentage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
 <style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}</style>
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style>
+/* Séance « Trouver un pourcentage » : ce qui est propre à cette page */
+:root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
+[hidden]{display:none!important}
+header{position:relative}
+.n4 header{padding-right:150px}
+.masc{position:absolute;right:18px;bottom:0;width:104px;height:104px;animation:none}
+@media(max-width:560px){.n4 header{padding-right:84px}.masc{width:66px;height:66px;right:10px}.badge{width:46px;height:46px;font-size:1.4rem}}
+.act{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--amber));border-radius:8px;padding:14px 16px;min-width:0}
+.act h2{margin:0 0 4px;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.act h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.act p{margin:4px 0}
+.scene{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:#fff}
+.scene svg{overflow:visible;display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.scene text{font-family:var(--f-num);font-weight:700}
+.cap{font-size:1.2rem;font-weight:600;line-height:1.4;min-height:2.8em;padding:10px 0 0}
+.cap .q{color:var(--red)}
+.cap b,.num{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prin{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.prin:disabled,.toggle-btn:disabled{opacity:.4;cursor:default}
+.toggle-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpt{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+/* animations */
+.ap{animation:ap .45s ease both}@keyframes ap{from{opacity:0}to{opacity:1}}
+.cap{overflow-wrap:break-word}
+.scene svg.pt{max-width:700px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:700 1.12em/1.15 var(--f-num);margin:2px 3px;white-space:nowrap}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tr{transition:opacity .7s,stroke .2s}
+/* cahier */
+.meth{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;margin-top:10px;align-items:start}
+.feuille{border:2px solid var(--line);border-radius:8px;background:#fff repeating-linear-gradient(#fff 0 43px,#c3d1ec 43px 44px);padding:0 12px;min-height:356px;font:700 clamp(1.1rem,4.6vw,1.4rem)/44px var(--f-num)}
+.feuille .lf{height:88px;display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+.feuille .lf .fr{line-height:1.2}
+.feuille .lf{margin:0 -12px;padding:0 12px;background:linear-gradient(#fff,#fff) 0 0/100% 86px no-repeat}
+.feuille .fin{color:var(--ok)}
+.nw{white-space:nowrap}
+@media(min-width:900px){.meth{grid-template-columns:minmax(0,540px) minmax(0,1fr)}.meth .cap{font-size:1.3rem;min-height:7.2em}.exo.plus{grid-column:1/-1}}
+/* bilan et exercices */
+.retenir h2{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase}
+.retenir{box-shadow:0 5px 0 var(--amber)}
+.retenir li{margin:5px 0}
+.concl{margin-top:10px;background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;font-size:1.12rem}
+.nbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nbs>span{font:700 1.35rem/1 var(--f-num);border:2px solid var(--ink);border-radius:8px;padding:8px 13px;background:var(--fill-2)}
+.defi{margin-top:12px;border:2px dashed var(--red);border-radius:8px;padding:8px 12px;background:#fff7e0}
+.defi b:first-child{color:var(--red)}
+.exo.plus{border-style:dashed;border-color:var(--red)}
+.sol-l{margin:4px 0;padding-left:20px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.panel p{margin:6px 0 0}
+.imp{color:var(--blue);font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.cmd,.btn-row{display:none}}
+@media(max-width:560px){.n4 header{padding-right:14px}.n4 .masc{display:none}.n4 h1{font-size:1.55rem}.n4 header>div{min-width:0}}
+/* figures et tableaux */
+.fig{display:block;width:100%;height:auto;margin:8px auto}
+.fig text{font:700 19px var(--f-num);fill:#1b2a5e}
+sup{line-height:0}
+.tp{table-layout:fixed;border-collapse:collapse;margin:8px 0;width:100%;font:700 1.15rem/1.25 var(--f-num);background:#fff}
+.tp caption{text-align:left;font-weight:700;color:var(--blue);padding-bottom:3px}
+.tp th,.tp td{border:2px solid var(--line);padding:6px 5px;text-align:center}
+.tp th{background:var(--fill-2);text-align:left;font-weight:600;font-size:1rem;width:36%}
+.tp td{transition:background .4s,color .4s}
+.tp .vu{background:var(--amber)}.tp .ok{color:var(--ok);background:var(--ok-bg)}.tp .non{color:var(--red);background:#ffe9e6}
+.scene .tp{margin:0}
+.cas{margin:6px 0;padding-left:20px}.cas li{margin:4px 0}
+.feuille{min-height:312px}.feuille .m{color:var(--blue)}
+@media(min-width:900px){.meth.act2{grid-template-columns:minmax(0,1fr) minmax(0,440px)}.meth.act2 .cap{min-height:7em}}
+@media(max-width:560px){.tp{font-size:1.05rem}.tp th{width:31%;font-size:.92rem}.tp th,.tp td{padding:6px 3px}}
+</style>
+
 </head>
 <body class="n4">
-  <div class="page">
-    <header>
-      <div class="badge">S2</div>
-      <div>
-        <h1>Calculer et appliquer un pourcentage</h1>
-        <div class="subtitle">Chapitre 1 — Les pourcentages — 4e — Séance 2</div>
-      </div>
-    </header>
-
-    <div class="objectifs"><b>Objectifs :</b> calculer un <span class="gl" data-t="pourcentage">pourcentage</span> d'une quantité ; trouver le <span class="gl" data-t="pourcentage">pourcentage</span> que représente une partie ; appliquer un <span class="gl" data-t="taux">taux</span> d'<span class="gl" data-t="augmentation">augmentation</span> ou de <span class="gl" data-t="reduction">réduction</span> (TVA, soldes).</div>
-
-    <div class="automatisme">
-      <h2>Automatisme</h2>
-      <ol><li>−12 + 5 =</li>
-<li><span class="gl" data-t="aire">Aire</span> d'un <span class="gl" data-t="rectangle">rectangle</span> de 4 cm sur 3 cm =</li>
-<li>1/4 de 200 =</li>
-<li>250 mL + 0,5 L = … mL</li>
-<li>90 × 1,1 =</li>
-<li>La <span class="gl" data-t="moitie">moitié</span> de 96 =</li></ol>
-      <button class="toggle-btn solution" onclick="toggle('auto-corrige')">✅ Voir les réponses</button>
-      <div class="reveal-panel" id="auto-corrige">Corrigé : −7 ; 12 cm² ; 50 ; 750 mL ; 99 ; 48</div>
+<div class="page">
+  <header>
+    <div class="badge">S2</div>
+    <div>
+      <h1>Trouver un pourcentage</h1>
+      <div class="subtitle">Chapitre 1 · Séance 2 · Les pourcentages</div>
     </div>
+    <svg class="masc" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#1b2a5e" stroke-width="2"><circle cx="30" cy="32" r="21" fill="#f5923e"/><path d="M30 11V53M9 32H51M15 17Q27 32 15 47M45 17Q33 32 45 47"/></g></svg>
+  </header>
 
-    <div class="section-title">Exercices</div>
-    
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★</span> Exercice 1</div>
-          <p>Sur une plateforme de streaming musical, un titre a été écouté 4 500 000 fois la semaine de sa sortie. 18 % de ces écoutes proviennent de France. Combien d'écoutes proviennent de France ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-1')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-1"><span class="label">Corrigé</span>4 500 000 × 0,18 = <b>810 000 écoutes</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 2</div>
-          <p>Un jeu de combat propose 24 personnages jouables, dont 9 sont des personnages secrets à débloquer.<br><span class='q'>a) Quel <span class="gl" data-t="pourcentage">pourcentage</span> de personnages sont secrets ?</span><br><span class='q'>b) Une mise à jour ajoute 6 nouveaux personnages, tous secrets. Quel est le nouveau <span class="gl" data-t="pourcentage">pourcentage</span> de personnages secrets ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-2')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-2"><span class="label">Corrigé</span>a) 9 ÷ 24 × 100 = <b>37,5 %</b>. b) Total = 30 personnages, dont 15 secrets. 15 ÷ 30 × 100 = <b>50 %</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 3</div>
-          <p>Un skin légendaire coûte habituellement 2 000 V-bucks. Pendant un event, il est proposé avec −30 %.<br><span class='q'>a) Quelle est la <span class="gl" data-t="reduction">réduction</span> en V-bucks ?</span><br><span class='q'>b) Quel est le nouveau prix ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-3')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-3"><span class="label">Corrigé</span>a) 2000 × 0,30 = 600 V-bucks. b) 2000 − 600 = <b>1 400 V-bucks</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 4</div>
-          <p>Un abonnement de streaming coûte 5 € HT par mois. La TVA est de 20 %. Calcule le prix TTC payé par l'abonné.</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-4')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-4"><span class="label">Corrigé</span>TVA = 5 × 0,20 = 1 €. TTC = 5 + 1 = <b>6 €</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★</span> Exercice 5</div>
-          <p>Une boutique en ligne fait une offre flash sur une console à 300 € : −20 % le premier jour, puis encore −10 % sur le nouveau prix le deuxième jour.<br><span class='q'>a) Quel est le prix après la première <span class="gl" data-t="reduction">réduction</span> ?</span><br><span class='q'>b) Quel est le prix final après la seconde <span class="gl" data-t="reduction">réduction</span> ?</span><br><span class='q'>c) Un camarade affirme que cumuler −20 % puis −10 % revient au même qu'une <span class="gl" data-t="reduction">réduction</span> unique de −30 %. A-t-il raison ? Justifie par un calcul.</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-5')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-5"><span class="label">Corrigé</span>a) 300 × 0,80 = 240 €. b) 240 × 0,90 = <b>216 €</b>. c) Une <span class="gl" data-t="reduction">réduction</span> unique de 30 % donnerait 300 × 0,70 = 210 € ≠ 216 €. <b>Il a tort</b> : les <span class="gl" data-t="reduction">réductions</span> successives ne s'additionnent pas directement.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★</span> Exercice 6 (question ouverte)</div>
-          <p>Sur sa chaîne gaming, Nina a 8 000 abonnés. Elle affirme : « Si je gagne 25 % d'abonnés en plus ce mois-ci, puis que j'en perds 25 % le mois suivant, je reviendrai exactement à 8 000 abonnés. » A-t-elle raison ? Justifie par un calcul, puis explique avec tes mots pourquoi augmenter puis diminuer du même <span class="gl" data-t="pourcentage">pourcentage</span> ne ramène pas toujours à la valeur de départ.</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-6')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-6"><span class="label">Piste de correction</span>Après +25 % : 8000 × 1,25 = 10 000. Après −25 % : 10 000 × 0,75 = 7 500 ≠ 8 000. <b>Elle a tort.</b> Explication attendue : les 25 % ne portent pas sur le même nombre à chaque fois — la <span class="gl" data-t="diminution">baisse</span> s'applique à 10 000 (donc 2 500 abonnés en moins), alors que la <span class="gl" data-t="augmentation">hausse</span> n'avait ajouté que 2 000 abonnés (25 % de 8 000). C'est pour cela que le solde final est négatif.</div>
-        </div><div class="advanced-title">Pour aller plus loin — exercices difficiles</div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★</span> Exercice 7</div>
-          <p>Dans un restaurant, l'<span class="gl" data-t="addition">addition</span> d'un repas est de 64 € HT. La TVA sur la restauration est de 10 %. Le groupe décide en plus de laisser un pourboire de 8 % calculé sur le montant TTC.<br><span class='q'>a) Calcule le montant TTC de l'<span class="gl" data-t="addition">addition</span>.</span><br><span class='q'>b) Calcule le montant du pourboire.</span><br><span class='q'>c) Quel est le montant total finalement payé (<span class="gl" data-t="addition">addition</span> + pourboire) ?</span><br><span class='q'>d) Si le groupe avait plutôt calculé le pourboire sur le montant HT, quelle <span class="gl" data-t="difference">différence</span> cela aurait-il fait sur le total payé ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-7')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-7"><span class="label">Corrigé</span>a) TVA = 64 × 0,10 = 6,40 €. TTC = <b>70,40 €</b>. b) Pourboire = 70,40 × 0,08 ≈ <b>5,63 €</b>. c) Total = 70,40 + 5,63 = <b>76,03 €</b>. d) Pourboire sur le HT : 64 × 0,08 = 5,12 €, total = 70,40 + 5,12 = 75,52 €. <span class="gl" data-t="difference">Différence</span> ≈ <b>0,51 € de plus</b> en calculant le pourboire sur le TTC.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★</span> Exercice 8</div>
-          <p>Un pack de jeux vidéo contient 3 titres normalement vendus à 12 €, 18 € et 25 € séparément. Le pack est proposé avec une <span class="gl" data-t="reduction">réduction</span> globale de 35 % sur le total.<br><span class='q'>a) Quel est le prix total si les 3 jeux sont achetés séparément ?</span><br><span class='q'>b) Quel est le prix du pack avec la <span class="gl" data-t="reduction">réduction</span> ?</span><br><span class='q'>c) Un joueur n'est intéressé que par les 2 jeux les moins chers. Acheter le pack complet reste-t-il plus avantageux que d'acheter seulement ces 2 jeux séparément (sans <span class="gl" data-t="reduction">réduction</span>) ? Justifie par un calcul.</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-8')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-8"><span class="label">Corrigé</span>a) 12 + 18 + 25 = <b>55 €</b>. b) 55 × 0,65 = <b>35,75 €</b>. c) Les 2 jeux les moins chers séparément : 12 + 18 = 30 €. Le pack coûte 35,75 €, donc <b>plus cher</b> que les 2 jeux seuls malgré la <span class="gl" data-t="reduction">réduction</span> de 35 % : le joueur paierait pour un jeu dont il ne se sert pas.</div>
-        </div>
+  <section class="act" style="--cc:#e0402f">
+    <h2>Qui est la plus adroite ?</h2>
+    <p>À l'entraînement de basket, Lina réussit <b>17</b> lancers francs sur <b>20</b>. Inès en réussit <b>20</b> sur <b>25</b>.</p>
+    <div class="scene"><svg class="pt" id="g-svg" viewBox="0 0 760 372" role="img" aria-label="Les lancers de Lina et d'Inès : un disque vert pour un lancer réussi, une croix rouge pour un lancer raté"></svg></div>
+    <div class="cap" id="g-cap" aria-live="polite"></div>
+    <div class="cmd"><button class="toggle-btn prin" id="g-next">C'est parti ▶</button><button class="toggle-btn" id="g-prev">◀ Revenir</button><button class="toggle-btn" id="g-re">Rejouer ↻</button><span class="cpt" id="g-cpt"></span></div>
+  </section>
 
-    <footer>Aucun exercice nouveau à la maison : reprends ces exercices déjà corrigés en classe. Les exercices « Pour aller plus loin » et « Encore plus loin » sont facultatifs, pour les élèves qui veulent aller plus loin.</footer>
+  <section class="act" style="--cc:#1f56d6">
+    <h2>Activité 1 · Quand le total ne divise pas 100</h2>
+    <p>Un car a <b>40 places</b>. <b>26 places</b> sont occupées.</p><p><b>Dans ton cahier :</b> calcule le pourcentage de places occupées.</p>
+    <div class="meth act2"><div><div class="scene" style="margin-top:0"><svg class="pt" id="b-svg" viewBox="0 0 600 220" role="img" aria-label="Une barre qui représente les 40 places du car ; 26 places sont occupées"></svg></div><div class="cap" id="b-cap" aria-live="polite"></div>
+    <div class="cmd"><button class="toggle-btn prin" id="b-next">C'est parti ▶</button><button class="toggle-btn" id="b-prev">◀ Revenir</button><button class="toggle-btn" id="b-re">Rejouer ↻</button><span class="cpt" id="b-cpt"></span></div></div><div class="feuille" id="b-page"></div></div>
+  </section>
+
+  <section class="act" style="--cc:#17703f">
+    <h2>Activité 2 · Quel est le total ?</h2>
+    <p><b>Dans ton cahier :</b> réponds aux deux questions.</p><ul class="cas"><li>Un casque passe de <b>50 €</b> à <b>40 €</b>. Quel est le pourcentage de réduction ?</li><li>En novembre, il a plu <b>13 jours sur 30</b>. Quel pourcentage des jours cela représente-t-il ?</li></ul>
+    <div class="meth act2"><div><div class="scene" style="margin-top:0"><svg class="pt" id="v-svg" viewBox="0 0 600 226" role="img" aria-label="Le prix du casque, puis les 30 jours du mois de novembre"></svg></div><div class="cap" id="v-cap" aria-live="polite"></div>
+    <div class="cmd"><button class="toggle-btn prin" id="v-next">C'est parti ▶</button><button class="toggle-btn" id="v-prev">◀ Revenir</button><button class="toggle-btn" id="v-re">Rejouer ↻</button><span class="cpt" id="v-cpt"></span></div></div><div class="feuille" id="v-page"></div></div>
+  </section>
+
+
+  <section class="retenir">
+    <h2>À retenir</h2>
+    <ul>
+      <li>Un <b><span class="gl" data-t="pourcentage">pourcentage</span></b> est une proportion ramenée à 100 : <b>t %</b> veut dire <span class="fr"><span>t</span><span class="sr">/</span><span>100</span></span>.</li>
+      <li>Pourcentage que représente une partie : <b>partie ÷ total × 100</b>. Le total correspond à <b>100 %</b>.</li>
+      <li>La partie et le total sont dans la <b>même unité</b>.</li>
+      <li>Pour une <b><span class="gl" data-t="reduction">réduction</span></b>, le total est le <b>prix de départ</b> : réduction ÷ prix de départ × 100.</li>
+    </ul>
+    <p class="note" style="margin:8px 0 0">Exemple : 9 buts marqués sur 12 tirs. 9 ÷ 12 × 100 = 75, donc 75 % des tirs sont marqués.</p>
+  </section>
+
+  <div class="section-title">Exercices</div>
+
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★</span> Exercice 1 · Quel pourcentage ?</div>
+    <p>Un club d'athlétisme compte 18 filles et 27 garçons.</p><p><span class="q">a) Combien d'adhérents le club compte-t-il ?</span><br><span class="q">b) Quel <span class="gl" data-t="pourcentage">pourcentage</span> des adhérents les filles représentent-elles ?</span><br><span class="q">c) Théo calcule 18 ÷ 27 × 100 ≈ 67. Il annonce 67 % de filles. Quelle est son erreur ?</span><br><span class="q">d) Trouve le pourcentage de garçons de deux façons.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Dans le groupe A, 8 élèves sur 20 apprennent l'espagnol. Dans le groupe B, 18 élèves sur 30. Zoé trouve 40 % et 60 %. Elle affirme : « En tout, cela fait 50 % des élèves. » A-t-elle raison ? Avec d'autres effectifs, pourrait-elle avoir raison ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>b) On divise la partie par le <b>total</b>.<br>d) Filles et garçons réunis représentent 100 % du club.<p><b>Défi :</b> réunis les deux groupes : quelle est la partie ? quel est le total ?</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>a) 18 + 27 = <b>45 adhérents</b>.
+<p>b) 18 ÷ 45 × 100 = <b>40 %</b>.</p>
+<p>c) Il a divisé par le nombre de <b>garçons</b>. Il fallait diviser par le nombre total d'adhérents : 45.</p>
+<p>d) 27 ÷ 45 × 100 = <b>60 %</b>. Ou bien : 100 % − 40 % = 60 %.</p><p><b>Défi : non, c'est 52 %.</b> En tout : 8 + 18 = 26 élèves sur 50, et 26 ÷ 50 × 100 = 52.<br>Le groupe B est plus grand : il compte davantage dans le résultat.<br>Zoé aurait raison si les deux groupes avaient le <b>même effectif</b>. Exemple : 8 élèves sur 20 (40 %) et 12 élèves sur 20 (60 %) font 20 élèves sur 40, soit 50 %.</p></div>
   </div>
-<script>function toggle(id){document.getElementById(id).classList.toggle('show');}</script>
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 2 · Le tri des déchets</div>
+    <p>Trois villes ont pesé leurs déchets pendant un an.</p><table class="tp"><tr><th>Ville</th><td>A</td><td>B</td><td>C</td></tr><tr><th>Déchets triés (t)</th><td>240</td><td>180</td><td>330</td></tr><tr><th>Total des déchets (t)</th><td>600</td><td>400</td><td>750</td></tr></table><p><span class="q">a) Quelle ville a trié la plus grande masse de déchets ?</span><br><span class="q">b) Pour chaque ville, calcule le pourcentage de déchets triés.</span><br><span class="q">c) Classe les villes selon ce pourcentage. Est-ce le même classement qu'avec les masses triées ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Une ville D a trié une plus grande masse de déchets que la ville C. Pourtant, son pourcentage est plus petit que celui de la ville A. Donne un exemple de valeurs possibles et justifie.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span>b) Pour chaque ville, le total est écrit dans la dernière ligne.<p><b>Défi :</b> choisis d'abord une masse triée, puis un total très grand.</p></div>
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) La <b>ville C</b>, avec 330 t.
+<p>b) <b>A :</b> 240 ÷ 600 × 100 = <b>40 %</b>.<br><b>B :</b> 180 ÷ 400 × 100 = <b>45 %</b>.<br><b>C :</b> 330 ÷ 750 × 100 = <b>44 %</b>.</p>
+<p>c) Du plus grand au plus petit pourcentage : <b>B, C, A</b>. Avec les masses, l'ordre est C, A, B. Les classements sont différents, car les totaux sont différents.</p><p><b>Défi : par exemple 350 t triées sur 1 000 t.</b> 350 est plus grand que 330, et 350 ÷ 1 000 × 100 = 35 %, plus petit que 40 %.<br>D'autres réponses sont justes. Il faut plus de 330 t triées et un pourcentage inférieur à 40 %.</p></div>
+  </div>
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 3 · La meilleure réduction</div>
+    <table class="tp"><tr><th>Article</th><td>Lampe</td><td>Vélo</td><td>Livre</td></tr><tr><th>Prix de départ</th><td>40 €</td><td>250 €</td><td>12 €</td></tr><tr><th>Prix soldé</th><td>34 €</td><td>200 €</td><td>9 €</td></tr></table><p><span class="q">a) Calcule chaque <span class="gl" data-t="reduction">réduction</span> en euros, puis en pourcentage du prix de départ.</span><br><span class="q">b) Quelle est la plus forte réduction en euros ? Et en pourcentage ?</span><br><span class="q">c) Un jeu passe de 30 € à 19 €. Calcule le pourcentage de réduction, arrondi au dixième.</span></p>
+    <div class="defi"><b>Défi ★★★</b> On achète des tee-shirts identiques. Offre 1 : « 2 achetés, le deuxième à moitié prix ». Offre 2 : « 3 pour le prix de 2 ». Quel pourcentage de réduction obtient-on avec chaque offre ? Dépend-il du prix d'un tee-shirt ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a3',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s3',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a3"><span class="label">Astuce</span>a) Lampe : la réduction est 40 − 34. On la divise ensuite par le prix de départ.<p><b>Défi :</b> commence avec des tee-shirts à 10 €.</p></div>
+    <div class="panel solution-panel" id="s3"><span class="label">Solution</span>a) <b>Lampe :</b> 40 − 34 = 6 € et 6 ÷ 40 × 100 = <b>15 %</b>.<br><b>Vélo :</b> 250 − 200 = 50 € et 50 ÷ 250 × 100 = <b>20 %</b>.<br><b>Livre :</b> 12 − 9 = 3 € et 3 ÷ 12 × 100 = <b>25 %</b>.
+<p>b) En euros, c'est le <b>vélo</b> (50 €). En pourcentage, c'est le <b>livre</b> (25 %).</p>
+<p>c) Réduction : 30 − 19 = 11 €. 11 ÷ 30 × 100 = 36,666… La réduction est d'environ <b>36,7 %</b>.</p><p><b>Défi : 25 % et environ 33,3 %.</b> Avec des tee-shirts à 10 € :<br>Offre 1 : on économise 5 € sur 20 €, et 5 ÷ 20 × 100 = 25.<br>Offre 2 : on économise 10 € sur 30 €, et 10 ÷ 30 × 100 ≈ 33,3.<br>Cela <b>ne dépend pas du prix</b>. Avec l'offre 1, on économise un demi-tee-shirt sur 2, soit le quart. Avec l'offre 2, on économise 1 tee-shirt sur 3, soit le tiers.</p></div>
+  </div>
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 4 · Une journée en pourcentages</div>
+    <p>Un jour d'école, Maya dort 9 h. Elle a 6 h de cours, passe 1 h 30 min à table et fait 45 min de sport.</p><p><span class="q">a) Quel pourcentage de la journée de 24 h Maya passe-t-elle à dormir ? Et en cours ?</span><br><span class="q">b) Même question pour le temps passé à table.</span><br><span class="q">c) Pour le sport, Léo calcule 45 ÷ 24 × 100 = 187,5. Comment voit-on que c'est faux ? Corrige son calcul.</span></p>
+    <div class="defi"><b>Défi ★★★</b> À quelle heure exactement 85 % de la journée sont-ils écoulés ? La journée commence à 0 h.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a4',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s4',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a4"><span class="label">Astuce</span>b) 1 h 30 min = 1,5 h.<br>c) Convertis 24 h en minutes.<p><b>Défi :</b> 24 h correspondent à 100 %. Écris une égalité de quotients. Attention : 0,1 h, ce n'est pas 10 min.</p></div>
+    <div class="panel solution-panel" id="s4"><span class="label">Solution</span>a) Sommeil : 9 ÷ 24 × 100 = <b>37,5 %</b>. Cours : 6 ÷ 24 × 100 = <b>25 %</b>.
+<p>b) 1 h 30 min = 1,5 h. 1,5 ÷ 24 × 100 = <b>6,25 %</b>.</p>
+<p>c) Le sport est une partie de la journée : le résultat ne peut pas dépasser 100 %. Léo a divisé des minutes par des heures.<br>24 h = 24 × 60 = 1 440 min, et 45 ÷ 1 440 × 100 = <b>3,125 %</b>.<br>On pouvait aussi écrire 45 min = 0,75 h : 0,75 ÷ 24 × 100 = 3,125.</p><p><b>Défi : à 20 h 24 min.</b> 24 h correspondent à 100 %. Avec le produit en croix : 85 × 24 ÷ 100 = 20,4 h. Or 0,4 h = 0,4 × 60 = 24 min.<br>Vérification : 20 h 24 min = 1 224 min, et 1 224 ÷ 1 440 × 100 = 85.</p></div>
+  </div>
+  <div class="exo plus">
+    <div class="exo-title"><span class="stars">★★★</span> Pour aller plus loin · Un pourcentage d'un pourcentage</div>
+    <p>Un collège compte 500 élèves. 300 élèves sont demi-pensionnaires. Parmi eux, 75 participent à un club le midi.</p><p><span class="q">a) Quel pourcentage des élèves du collège sont demi-pensionnaires ?</span><br><span class="q">b) Quel pourcentage des demi-pensionnaires participent à un club ? Quel pourcentage de <b>tous</b> les élèves cela représente-t-il ?</span><br><span class="q">c) Écris les trois pourcentages trouvés sous forme décimale. Quelle opération les relie ? Explique avec des fractions.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Le collège garde 60 % de demi-pensionnaires. Il voudrait que ceux qui participent à un club représentent 24 % de tous les élèves. Quel pourcentage des demi-pensionnaires doit s'inscrire à un club ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a5',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s5',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a5"><span class="label">Astuce</span>b) Le total change : d'abord les demi-pensionnaires, puis tous les élèves.<p><b>Défi :</b> imagine un collège de 100 élèves.</p></div>
+    <div class="panel solution-panel" id="s5"><span class="label">Solution</span>a) 300 ÷ 500 × 100 = <b>60 %</b>.
+<p>b) Parmi les demi-pensionnaires : 75 ÷ 300 × 100 = <b>25 %</b>.<br>Parmi tous les élèves : 75 ÷ 500 × 100 = <b>15 %</b>.</p>
+<p>c) 0,60 ; 0,25 et 0,15 : on a <b>0,60 × 0,25 = 0,15</b>.<br>Avec des fractions : <span class="fr"><span>300</span><span class="sr">/</span><span>500</span></span> × <span class="fr"><span>75</span><span class="sr">/</span><span>300</span></span> = <span class="fr"><span>75</span><span class="sr">/</span><span>500</span></span>, car on simplifie par 300. Prendre 25 % de 60 %, c'est donc prendre 15 % du total.</p><p><b>Défi : 40 %.</b> Sur 100 élèves, 60 sont demi-pensionnaires et 24 doivent être inscrits. 24 ÷ 60 × 100 = 40.<br>Vérification : 0,60 × 0,40 = 0,24.</p></div>
+  </div>
+  <footer>Cherche d'abord seul. Prends l'astuce si tu bloques, puis vérifie avec la solution.</footer>
+</div>
+<script>
+function toggle(id,b){var o=document.getElementById(id).classList.toggle('show');if(b)b.setAttribute('aria-expanded',o);}
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var att=function(ms){return new Promise(function(r){setTimeout(r,calme?0:ms);});};
+  var typo=function(s){return s.replace(/ ([:?!;%€])/g,'\u00a0$1').replace(/(\d) (?=(L|Go)(?![\wé']))/g,'$1\u00a0');};
+  var fr=function(a,b){return '<span class="fr"><span>'+a+'</span><span class="sr">/</span><span>'+b+'</span></span>';};
+  var q=function(s){return '<span class="q">'+s+'</span>';};
+  /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
+     dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  function pilote(id,etapes,dessine){
+    var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
+    async function va(j){
+      k=j;var E=etapes(),t=++tour,viv=function(){return t===tour;};
+      cap.innerHTML=typo(E[k][1]||E[k][0]);
+      nx.disabled=k===E.length-1;pv.disabled=k===0;re.disabled=k===0;
+      nx.textContent=k===0?"C'est parti ▶":'Étape suivante ▶';
+      $(id+'-cpt').textContent=k?k+' / '+(E.length-1):'';
+      await dessine(k,viv);
+      if(viv())cap.innerHTML=typo(E[k][0]);
+    }
+    nx.onclick=function(){va(k+1);};pv.onclick=function(){va(k-1);};re.onclick=function(){va(k);};
+    va(0);return va;
+  }
+  var tx=function(x,y,t,f,c,o){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+f+'" fill="'+(c||'#1b2a5e')+'"'+(o||'')+'>'+t+'</text>';};
+  /* fait passer u de 0 à 1 en ms millisecondes */
+  function glisse(ms,viv,f){return new Promise(function(r){
+    if(calme){f(1);r();return;}var d0=performance.now();
+    (function p(n){if(!viv()){r();return;}var u=Math.max(0,Math.min(1,(n-d0)/ms));f(u*(2-u));if(u<1)requestAnimationFrame(p);else r();})(d0);});}
+
+  /* ---------- Ouverture : ramener à 100 lancers ---------- */
+  /* Lina : bloc de 2 colonnes sur 10 lignes, recopié 5 fois. Inès : bloc de 5 sur 5, recopié 4 fois. */
+  var PAS=26,J=[{nom:'Lina',x:42,co:2,li:10,ok:17,n:20,m:5,pos:function(b){return [b*58,0];}},{nom:'Inès',x:434,co:5,li:5,ok:20,n:25,m:4,pos:function(b){return [b%2*136,Math.floor(b/2)*136];}}];
+  $('g-svg').innerHTML=J.map(function(p,a){
+    var o=tx(p.x+142,34,p.nom,32),b,i;
+    for(b=0;b<p.m;b++){
+      var d=p.pos(b);o+='<g class="tr" id="g-'+a+b+'" transform="translate('+(p.x+d[0])+','+(50+d[1])+')"><rect x="-2" y="-2" width="'+(p.co*PAS+2)+'" height="'+(p.li*PAS+2)+'" rx="6" fill="'+(b?'#fff':'#fff4b8')+'" stroke="#1b2a5e" stroke-width="2"/>';
+      for(i=0;i<p.n;i++){var x=i%p.co*PAS+12,y=Math.floor(i/p.co)*PAS+12;
+        o+=i<p.ok?'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#17703f"/>':'<path d="M'+(x-6)+' '+(y-6)+'l12 12m0-12l-12 12" stroke="#d62839" stroke-width="4" stroke-linecap="round"/>';}
+      o+='</g>';}
+    return o+'<text id="g-n'+a+'" x="'+(p.x+142)+'" y="358" text-anchor="middle" font-size="32" fill="#1b2a5e"></text>';
+  }).join('');
+  function blocs(a,n){var p=J[a];for(var b=0;b<p.m;b++)$('g-'+a+b).style.opacity=b<n?1:0;$('g-n'+a).textContent=p.ok*n+' sur '+p.n*n;$('g-n'+a).setAttribute('fill',n===p.m?'#17703f':'#1b2a5e');}
+  pilote('g',function(){return [
+    [q('Laquelle des deux a la meilleure réussite ?')],
+    ['Inès a réussi plus de lancers, mais elle en a aussi tenté plus. Comparer 17 et 20 ne suffit pas : il faut le <b>même total</b>.<br>'+q('Quel total choisir pour comparer facilement ?'),'On compare les deux séries…'],
+    ['On choisit <b>100</b>. Pour Lina, 100 = 20 × 5 : '+fr('17','20')+' = '+fr('17 × 5','20 × 5')+' = '+fr('85','100')+'.<br>'+q('Et pour Inès, par combien multiplie-t-on ?'),'On garde la même proportion et on recopie le bloc de Lina…'],
+    ['100 = 25 × 4 : '+fr('20','25')+' = '+fr('20 × 4','25 × 4')+' = '+fr('80','100')+'.<br>'+q('Quelle est la conclusion ?'),'On recopie le bloc d\'Inès…'],
+    ['Lina réussit <b>85 %</b> de ses lancers et Inès <b>80 %</b>. Sur cette série, <b>Lina</b> a la meilleure réussite.<br>Un <b>pourcentage</b> est une proportion ramenée à 100.<br>'+q('Et si le total ne divise pas 100 ?'),'On conclut…']
+  ];},async function(k,viv){
+    blocs(0,k>2?5:1);blocs(1,k>3?4:1);if(!k)return;
+    await att(600);if(!viv())return;
+    if(k===2||k===3)for(var n=2;n<=J[k-2].m;n++){blocs(k-2,n);await att(700);if(!viv())return;}
+    await att(400);
+  });
+
+  /* ---------- Activité 1 : le car, 26 places sur 40 ---------- */
+  var BX=40,BL=500,pc=function(t){return BX+t*BL/100;};
+  function rep(id,t,h,b,c){return '<g class="tr" id="'+id+'"><path d="M'+pc(t)+' 66V154" stroke="'+(c||'#1b2a5e')+'" stroke-width="3"/>'+tx(pc(t),54,h,30,c)+tx(pc(t),186,b,30,c)+'</g>';}
+  $('b-svg').innerHTML='<rect x="'+BX+'" y="74" width="'+BL+'" height="72" fill="#fff"/><rect x="'+BX+'" y="74" width="'+(BL*.65)+'" height="72" fill="#ffc61a"/><rect x="'+BX+'" y="74" width="'+BL+'" height="72" fill="none" stroke="#1b2a5e" stroke-width="3"/>'+
+    rep('b-0',0,'0','0')+rep('b-26',65,'26','<tspan id="b-x"></tspan>','#17703f')+'<path d="M'+pc(100)+' 66V154" stroke="#1b2a5e" stroke-width="3"/>'+tx(pc(100),54,'40',30)+'<g class="tr" id="b-100">'+tx(pc(100),186,'100 %',30)+'</g>'+
+    '<g class="tr" id="b-50"><path d="M'+pc(50)+' 66V154" stroke="#1f56d6" stroke-width="3" stroke-dasharray="7 6"/>'+tx(pc(50)-8,54,'20',30,'#1f56d6')+tx(pc(50)-14,186,'50 %',30,'#1f56d6')+'</g>';
+  var BP=['','<div>Places occupées : 26 sur 40</div>','<div class="lf">'+fr('26','40')+'&nbsp;=&nbsp;'+fr('<i>x</i>','100')+'</div><div><i>x</i> = 26 × 100 ÷ 40 = 65</div>',
+    '<div class="m">En un seul calcul :</div><div>26 ÷ 40 × 100 = 65</div>','<div class="fin">65 % des places sont occupées.</div>'];
+  function barre(k){$('b-100').style.opacity=k?1:0;$('b-0').style.opacity=1;$('b-x').textContent=k>1?'65 %':k?'x %':'';$('b-50').style.opacity=k===4?1:0;}
+  pilote('b',function(){return [
+    [q('40 ne divise pas 100. Comment faire ?')],
+    ['Le total correspond à <b>100 %</b> : 40 places, c\'est 100 %. On cherche le pourcentage <i>x</i> qui correspond à 26 places.<br>'+q('Quelle égalité de quotients peut-on écrire ?'),'On place les pourcentages sous la barre…'],
+    ['On ramène à 100 : '+fr('26','40')+' = '+fr('<i>x</i>','100')+'. Avec le produit en croix, <i>x</i> = 26 × 100 ÷ 40 = <b>65</b>.<br>'+q('Peut-on aller plus vite ?'),'On écrit l\'égalité des quotients…'],
+    ['26 × 100 ÷ 40 = 26 ÷ 40 × 100. On calcule donc <b>partie ÷ total × 100</b>.<br>À la calculatrice : 26 ÷ 40 = 0,65, et 0,65 = '+fr('65','100')+' = 65 %.<br>'+q('Ce résultat est-il plausible ?'),'On change l\'ordre des calculs…'],
+    ['La moitié du car, c\'est 20 places. Avec 26 places, on dépasse la moitié : <b>65 %</b> est bien plus grand que 50 %.','On compare avec la moitié…']
+  ];},async function(k,viv){
+    var ec=function(m){return BP.slice(0,m+1).join('');};
+    barre(Math.max(0,k-1));$('b-page').innerHTML=ec(Math.max(0,k-1));if(!k)return;
+    await att(700);if(!viv())return;barre(k);await att(600);if(!viv())return;
+    $('b-page').innerHTML=ec(k-1)+'<div class="ap">'+BP[k]+'</div>';await att(700);
+  });
+
+  /* ---------- Activité 2 : choisir le bon total, arrondir ---------- */
+  var VX=40,VL=500;
+  $('v-svg').innerHTML='<g class="tr" id="v-a"><rect x="'+VX+'" y="70" width="'+VL+'" height="72" fill="#dbe6ff" stroke="#1b2a5e" stroke-width="3"/>'+tx(VX+VL/2,50,'Prix de départ : 50 €',30)+tx(VX+VL*.4,116,'Prix soldé : 40 €',30)+
+    '<g class="tr" id="v-r"><rect x="'+(VX+VL*.8)+'" y="70" width="'+VL*.2+'" height="72" fill="#ffd9d3" stroke="#d62839" stroke-width="3" stroke-dasharray="8 6"/>'+tx(VX+VL*.9,116,'10 €',30,'#d62839')+'</g><g class="tr" id="v-t">'+tx(VX+VL*.9,180,'20 %',32,'#d62839')+'</g></g>'+
+    '<g class="tr" id="v-b"></g>';
+  (function(){for(var i=0,o='';i<30;i++){var x=60+i%10*50,y=30+Math.floor(i/10)*50,p=i<13;
+    o+='<rect x="'+x+'" y="'+y+'" width="42" height="42" rx="6" fill="'+(p?'#cfe0ff':'#fff4b8')+'" stroke="#1b2a5e" stroke-width="2"/>'+(p?'<path d="M'+(x+21)+' '+(y+8)+'q11 14 11 19a11 11 0 0 1-22 0q0-5 11-19z" fill="#1f56d6"/>':'<circle cx="'+(x+21)+'" cy="'+(y+21)+'" r="9" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2"/>');}
+    $('v-b').innerHTML=o+tx(310,212,'13 jours de pluie sur 30',28);})();
+  var VP=['','<div class="m">Le casque :</div><div>Réduction : 50 − 40 = 10</div>','<div>10 ÷ 50 × 100 = 20</div>','<div class="fin">La réduction est de 20 %.</div>',
+    '<div class="m">La pluie :</div><div>13 ÷ 30 × 100 = 43,333…</div>','<div class="fin">Il a plu environ 43,3 % des jours.</div>'];
+  function vue(k){var B=k>=4;$('v-a').style.opacity=B?0:1;$('v-b').style.opacity=B?1:0;$('v-r').style.opacity=k>=1&&!B?1:0;$('v-t').style.opacity=k>=2&&!B?1:0;}
+  pilote('v',function(){return [
+    [q('Pour le casque, Nina calcule 10 ÷ 40 × 100 = 25. Elle annonce 25 %. A-t-elle raison ?')],
+    ['La réduction est bien de 50 − 40 = <b>10 €</b>.<br>'+q('Mais de quelle quantité prend-on un pourcentage : 40 € ou 50 € ?'),'On calcule la réduction en euros…'],
+    ['<b>Nina a tort.</b> Une réduction se calcule sur le <b>prix de départ</b>. Le total est 50 €, pas 40 € : 10 ÷ 50 × 100 = <b>20</b>.<br>'+q('Comment vérifier ?'),'On divise par le prix de départ…'],
+    ['20 % = '+fr('20','100')+' = '+fr('1','5')+' : c\'est le cinquième. Le cinquième de 50 €, c\'est bien 10 €.<br>'+q('Et pour les jours de pluie ?'),'On vérifie…'],
+    ['Le total est 30 jours : 13 ÷ 30 × 100 = 43,333…<br>'+q('La division ne se termine pas. Que répondre ?'),'On calcule partie ÷ total × 100…'],
+    ['On donne une valeur <b>arrondie</b> et on écrit « environ » ou ≈. Au dixième : <b>43,3 %</b>.<br>Avant chaque calcul, on se demande : <b>quel est le total ?</b>','On arrondit…']
+  ];},async function(k,viv){
+    var ec=function(m){return VP.slice(m>3?4:0,m+1).join('');};
+    vue(Math.max(0,k-1));$('v-page').innerHTML=ec(Math.max(0,k-1));if(!k)return;
+    await att(700);if(!viv())return;vue(k);await att(600);if(!viv())return;
+    $('v-page').innerHTML=(k===4||k===1?'':ec(k-1))+'<div class="ap">'+VP[k]+'</div>';await att(700);
+  });
+})();
+</script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
 <script src="../../assets/glossaire.js"></script>
