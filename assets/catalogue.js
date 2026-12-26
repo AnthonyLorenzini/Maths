@@ -1115,13 +1115,13 @@ window.SITE = {
             {
               titre: "La proportionnalité", duree: "50 min",
               contenu: [
-                "Automatisme de début de séance (5 min), puis on teste si des tableaux de valeurs traduisent une situation de proportionnalité, avec les quotients et un graphique.",
-                "On calcule une quatrième proportionnelle avec trois méthodes : le coefficient, le produit en croix et la linéarité."
+                "L'éclair et le tonnerre : à quelle distance est l'orage ? On compare ensuite avec la distance de freinage d'une voiture, avec les quotients et un graphique.",
+                "On calcule une quatrième proportionnelle avec trois méthodes : le coefficient, la linéarité et le produit en croix. Puis on teste des tableaux, on lit deux tarifs sur un graphique et on compare des mélanges."
               ],
               ressources: ["4e-ch1-s1"],
               retenir: [
                 "Deux grandeurs sont **proportionnelles** si on passe de l'une à l'autre en multipliant toujours par le même nombre : le **coefficient**.",
-                "Dans un tableau de proportionnalité, **tous les quotients sont égaux**.",
+                "Dans un tableau de proportionnalité, **tous les quotients sont égaux**. Sur un graphique, les points sont **alignés avec l'origine**.",
                 "Valeur manquante : le coefficient, le **produit en croix** (a/b = c/x donc x = b × c ÷ a) ou la **linéarité**."
               ],
               exemple: "Gâteaux : 1, 2, 4 ; œufs : 3, 6, 12. Les quotients valent tous 3 : c'est proportionnel, de coefficient 3.",

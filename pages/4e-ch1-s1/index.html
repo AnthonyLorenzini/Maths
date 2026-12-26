@@ -5,123 +5,327 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Séance 1 — La proportionnalité</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
 <style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}</style>
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style>
+/* Séance « La proportionnalité » : ce qui est propre à cette page */
+:root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
+[hidden]{display:none!important}
+header{position:relative}
+.n4 header{padding-right:150px}
+.masc{position:absolute;right:18px;bottom:0;width:104px;height:104px;animation:none}
+@media(max-width:560px){.n4 header{padding-right:84px}.masc{width:66px;height:66px;right:10px}.badge{width:46px;height:46px;font-size:1.4rem}}
+.act{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--amber));border-radius:8px;padding:14px 16px;min-width:0}
+.act h2{margin:0 0 4px;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.act h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.act p{margin:4px 0}
+.scene{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:#fff}
+.scene svg{overflow:visible;display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.scene text{font-family:var(--f-num);font-weight:700}
+.cap{font-size:1.2rem;font-weight:600;line-height:1.4;min-height:2.8em;padding:10px 0 0}
+.cap .q{color:var(--red)}
+.cap b,.num{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prin{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.prin:disabled,.toggle-btn:disabled{opacity:.4;cursor:default}
+.toggle-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpt{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+/* animations */
+.ap{animation:ap .45s ease both}@keyframes ap{from{opacity:0}to{opacity:1}}
+.cap{overflow-wrap:break-word}
+.scene svg.pt{max-width:700px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:700 1.12em/1.15 var(--f-num);margin:2px 3px;white-space:nowrap}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tr{transition:opacity .7s,stroke .2s}
+/* cahier */
+.meth{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;margin-top:10px;align-items:start}
+.feuille{border:2px solid var(--line);border-radius:8px;background:#fff repeating-linear-gradient(#fff 0 43px,#c3d1ec 43px 44px);padding:0 12px;min-height:356px;font:700 clamp(1.1rem,4.6vw,1.4rem)/44px var(--f-num)}
+.feuille .lf{height:88px;display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+.feuille .lf .fr{line-height:1.2}
+.feuille .lf{margin:0 -12px;padding:0 12px;background:linear-gradient(#fff,#fff) 0 0/100% 86px no-repeat}
+.feuille .fin{color:var(--ok)}
+.nw{white-space:nowrap}
+@media(min-width:900px){.meth{grid-template-columns:minmax(0,540px) minmax(0,1fr)}.meth .cap{font-size:1.3rem;min-height:7.2em}.exo.plus{grid-column:1/-1}}
+/* bilan et exercices */
+.retenir h2{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase}
+.retenir{box-shadow:0 5px 0 var(--amber)}
+.retenir li{margin:5px 0}
+.concl{margin-top:10px;background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;font-size:1.12rem}
+.nbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nbs>span{font:700 1.35rem/1 var(--f-num);border:2px solid var(--ink);border-radius:8px;padding:8px 13px;background:var(--fill-2)}
+.defi{margin-top:12px;border:2px dashed var(--red);border-radius:8px;padding:8px 12px;background:#fff7e0}
+.defi b:first-child{color:var(--red)}
+.exo.plus{border-style:dashed;border-color:var(--red)}
+.sol-l{margin:4px 0;padding-left:20px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.panel p{margin:6px 0 0}
+.imp{color:var(--blue);font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.cmd,.btn-row{display:none}}
+@media(max-width:560px){.n4 header{padding-right:14px}.n4 .masc{display:none}.n4 h1{font-size:1.55rem}.n4 header>div{min-width:0}}
+/* propre à la proportionnalité */
+.fig{display:block;width:100%;height:auto;margin:8px auto}
+.fig text{font:700 19px var(--f-num);fill:#1b2a5e}
+sup{line-height:0}
+.tp{table-layout:fixed;border-collapse:collapse;margin:8px 0;width:100%;font:700 1.15rem/1.25 var(--f-num);background:#fff}
+.tp caption{text-align:left;font-weight:700;color:var(--blue);padding-bottom:3px}
+.tp th,.tp td{border:2px solid var(--line);padding:6px 5px;text-align:center}
+.tp th{background:var(--fill-2);text-align:left;font-weight:600;font-size:1rem;width:36%}
+.tp td{transition:background .4s,color .4s}
+.tp .vu{background:var(--amber)}.tp .ok{color:var(--ok);background:var(--ok-bg)}.tp .non{color:var(--red);background:#ffe9e6}
+.scene .tp{margin:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:10px}
+.duo h3{margin:0 0 4px;font:700 1.15rem var(--f-text)}
+.duo svg{display:block;width:100%;max-width:430px;height:auto;margin:6px auto 0;border:2px solid var(--line);border-radius:8px;background:#fff}
+.duo svg text{font:700 18px var(--f-num);fill:#1b2a5e}
+.cas{margin:6px 0;padding-left:20px}.cas li{margin:4px 0}
+.feuille{min-height:444px}.feuille .m{color:var(--blue)}
+.tabs{display:grid;gap:4px 16px}
+#g-tab{max-width:620px;margin:10px auto 0}
+@media(min-width:760px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(min-width:900px){.meth.act2{grid-template-columns:minmax(0,1fr) minmax(0,440px)}.meth.act2 .cap{min-height:7em}}
+</style>
 </head>
 <body class="n4">
-  <div class="page">
-    <header>
-      <div class="badge">S1</div>
-      <div>
-        <h1>La proportionnalité</h1>
-        <div class="subtitle">Chapitre 1 — Les pourcentages — 4e — Séance 1</div>
-      </div>
-    </header>
-
-    <div class="objectifs"><b>Objectifs :</b> reconnaître une situation de <span class="gl" data-t="proportionnalite">proportionnalité</span> (tableau, <span class="gl" data-t="linearite">linéarité</span>) ; calculer une quatrième <span class="gl" data-t="proportionnalite">proportionnelle</span> par plusieurs méthodes (<span class="gl" data-t="coefficient">coefficient</span>, <span class="gl" data-t="produit-en-croix">produit en croix</span>, <span class="gl" data-t="linearite">linéarité</span>).</div>
-
-    <div class="automatisme">
-      <h2>Automatisme</h2>
-      <ol><li>−8 + 15 =</li>
-<li>0,5 × 18 =</li>
-<li>60 ÷ 5 =</li>
-<li>3/6, sous forme de <span class="gl" data-t="fraction">fraction</span> simplifiée =</li>
-<li>1,5 h = … min</li>
-<li>45 ÷ 9 =</li></ol>
-      <button class="toggle-btn solution" onclick="toggle('auto-corrige')">✅ Voir les réponses</button>
-      <div class="reveal-panel" id="auto-corrige">Corrigé : 7 ; 9 ; 12 ; 1/2 ; 90 min ; 5</div>
+<div class="page">
+  <header>
+    <div class="badge">S1</div>
+    <div>
+      <h1>La proportionnalité</h1>
+      <div class="subtitle">Chapitre 1 · Séance 1 · Les pourcentages</div>
     </div>
+    <svg class="masc" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"><path d="M33 30L20 47H29L25 59L42 41H32L38 30Z" fill="#ffc61a"/><path d="M15 36A10 10 0 0 1 15 17A15 15 0 0 1 43 13A12 12 0 0 1 46 36Z" fill="#fff"/></g></svg>
+  </header>
 
-    <div class="section-title">Exercices</div>
-    
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★</span> Exercice 1</div>
-          <p>Dans Minecraft, un joueur récolte du minerai de fer à un rythme qu'on suppose constant. Voici ses relevés :<br>Temps (min) : 5 &nbsp;—&nbsp; 10 &nbsp;—&nbsp; 20<br>Blocs de fer : 8 &nbsp;—&nbsp; 16 &nbsp;—&nbsp; 30<br>Ce tableau traduit-il vraiment une situation de <span class="gl" data-t="proportionnalite">proportionnalité</span> ? Justifie.</p>
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-1')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-1"><div class="schema"><svg viewBox="0 -16 320 252" xmlns="http://www.w3.org/2000/svg" style="max-width:340px">
-  <line x1="40" y1="200" x2="300" y2="200" stroke="#22303F" stroke-width="1.5"/>
-  <line x1="40" y1="200" x2="40" y2="15" stroke="#22303F" stroke-width="1.5"/>
-  <text x="170" y="232" font-size="13" fill="#22303F" text-anchor="middle">Temps (min)</text>
-  <text x="40" y="0" font-size="13" fill="#22303F" text-anchor="start">Blocs de fer</text>
-  <text x="40" y="215" font-size="13" fill="#6B7A8A" text-anchor="middle">0</text>
-  <text x="90" y="215" font-size="13" fill="#6B7A8A" text-anchor="middle">5</text>
-  <text x="140" y="215" font-size="13" fill="#6B7A8A" text-anchor="middle">10</text>
-  <text x="240" y="215" font-size="13" fill="#6B7A8A" text-anchor="middle">20</text>
-  <text x="33" y="167" font-size="13" fill="#6B7A8A" text-anchor="end">8</text>
-  <text x="33" y="127" font-size="13" fill="#6B7A8A" text-anchor="end">16</text>
-  <text x="33" y="42" font-size="13" fill="#6B7A8A" text-anchor="end">32</text>
-  <text x="33" y="58" font-size="13" fill="#B5680A" text-anchor="end">30</text>
-  <line x1="40" y1="200" x2="240" y2="40" stroke="#B7CBE3" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <circle cx="90" cy="160" r="4" fill="#F0B25B" stroke="#B5680A" stroke-width="1"/>
-  <circle cx="140" cy="120" r="4" fill="#F0B25B" stroke="#B5680A" stroke-width="1"/>
-  <circle cx="240" cy="50" r="4" fill="#E5544F" stroke="#B5322E" stroke-width="1"/>
-  <text x="249" y="55" font-size="13" fill="#B5322E">point réel</text>
-  <text x="238" y="30" font-size="13" fill="#6B7A8A" text-anchor="end">attendu si proportionnel</text>
-</svg></div>
-          <span class="label">Corrigé</span>8/5 = 1,6 ; 16/10 = 1,6 ; mais 30/20 = 1,5. Les <span class="gl" data-t="quotient">quotients</span> ne sont pas tous égaux : <b>ce n'est pas un <span class="gl" data-t="tableau-proportionnalite">tableau de proportionnalité</span></b> (le joueur a dû ralentir — sur le graphique, le 3<sup>e</sup> point n'est pas aligné avec les deux premiers).</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★</span> Exercice 2</div>
-          <p>Un pâtissier utilise toujours les mêmes proportions pour ses gâteaux :<br>Nombre de gâteaux : 1 &nbsp;—&nbsp; 2 &nbsp;—&nbsp; 4<br>Œufs utilisés : 3 &nbsp;—&nbsp; 6 &nbsp;—&nbsp; 12<br>Ce tableau traduit-il une situation de <span class="gl" data-t="proportionnalite">proportionnalité</span> ? Justifie en calculant les <span class="gl" data-t="quotient">quotients</span>.</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-2')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-2"><span class="label">Corrigé</span>3/1 = 3 ; 6/2 = 3 ; 12/4 = 3. Tous les <span class="gl" data-t="quotient">quotients</span> sont égaux : <b>oui, c'est un <span class="gl" data-t="tableau-proportionnalite">tableau de proportionnalité</span></b>, de <span class="gl" data-t="coefficient">coefficient</span> 3.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 3</div>
-          <p>Dans une boutique en ligne, un pack de 4 boosters de cartes à collectionner coûte 14 €. Au même tarif, combien coûteraient 6 boosters ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-3')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-3"><span class="label">Corrigé</span><span class="gl" data-t="coefficient">Coefficient</span> = 14 ÷ 4 = 3,5 €/booster. 6 × 3,5 = <b>21 €</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 4</div>
-          <p>Une recette de cookies pour 12 cookies nécessite 180 g de farine. En gardant les mêmes proportions, quelle quantité de farine faut-il pour préparer 30 cookies ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-4')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-4"><span class="label">Corrigé</span><span class="gl" data-t="coefficient">Coefficient</span> = 180 ÷ 12 = 15 g/cookie. 30 × 15 = <b>450 g</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★</span> Exercice 5</div>
-          <p>Un athlète court le 400 m en 52 secondes, à une vitesse qu'on suppose constante. En utilisant une <span class="gl" data-t="propriete">propriété</span> d'<span class="gl" data-t="addition">addition</span> (<span class="gl" data-t="linearite">linéarité</span>), sans calculer le temps pour 1 mètre, détermine le temps qu'il mettrait pour parcourir 1000 m.</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-5')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-5"><span class="label">Corrigé</span>1000 = 400 × 2 + 200 (la <span class="gl" data-t="moitie">moitié</span> de 400). Temps pour 800 m = 2 × 52 = 104 s. Temps pour 200 m = 52 ÷ 2 = 26 s. Temps pour 1000 m = 104 + 26 = <b>130 s</b> (soit 2 min 10 s).</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★</span> Exercice 6 (question ouverte)</div>
-          <p>Un camarade affirme : « Dans un jeu vidéo, si je double mon temps de jeu, je double forcément mes gains. » Est-ce vrai dans toutes les situations ? Donne un exemple de jeu où cette <span class="gl" data-t="affirmation">affirmation</span> est vraie (situation <span class="gl" data-t="proportionnalite">proportionnelle</span>), puis un exemple où elle serait fausse (situation non <span class="gl" data-t="proportionnalite">proportionnelle</span>), en justifiant à chaque fois.</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-6')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-6"><span class="label">Piste de correction</span>Vrai par exemple si le jeu attribue un gain fixe par minute jouée (ex. 5 pièces par minute) : le gain est alors <span class="gl" data-t="proportionnalite">proportionnel</span> au temps de jeu. Faux par exemple si le jeu propose un bonus après un certain temps (ex. ×2 de gains après 30 minutes), ou si la difficulté augmente et ralentit la progression : dans ce cas, doubler le temps de jeu n'entraîne pas un doublement exact des gains. Un exemple chiffré dans chaque cas est attendu pour illustrer le raisonnement.</div>
-        </div><div class="advanced-title">Pour aller plus loin — exercices difficiles</div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★</span> Exercice 7</div>
-          <p>Pour préparer un cocktail de fruits, on mélange toujours 3 <span class="gl" data-t="volume">volumes</span> de jus d'orange pour 2 <span class="gl" data-t="volume">volumes</span> de jus de mangue. Sofia veut préparer 15 L de ce mélange pour une fête.<br><span class='q'>a) Combien de « parts » au total représente ce mélange (3 parts + 2 parts) ?</span><br><span class='q'>b) Quel <span class="gl" data-t="volume">volume</span> représente une part, si le mélange total fait 15 L ?</span><br><span class='q'>c) Quel <span class="gl" data-t="volume">volume</span> de jus d'orange et quel <span class="gl" data-t="volume">volume</span> de jus de mangue Sofia doit-elle utiliser ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-7')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-7"><span class="label">Corrigé</span>a) 3 + 2 = <b>5 parts</b> au total. b) 15 ÷ 5 = <b>3 L par part</b>. c) Jus d'orange = 3 × 3 = <b>9 L</b>. Jus de mangue = 2 × 3 = <b>6 L</b> (vérification : 9 + 6 = 15 L).</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★</span> Exercice 8</div>
-          <p>Pour un tournoi esport, un traiteur prépare un mélange de fruits secs toujours dans les mêmes proportions : 2 parts de noix de cajou, 3 parts de raisins secs, 5 parts de pépites de chocolat.<br><span class='q'>a) Combien de parts au total dans ce mélange ?</span><br><span class='q'>b) Pour un sachet de 400 g, quelle est la <span class="gl" data-t="masse">masse</span> de chaque ingrédient ?</span><br><span class='q'>c) Pour un très grand sachet, le traiteur a utilisé 150 g de raisins secs. Quelle est la <span class="gl" data-t="masse">masse</span> totale de ce sachet, et quelle <span class="gl" data-t="masse">masse</span> de chocolat a-t-il utilisée ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-8')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-8"><span class="label">Corrigé</span>a) 2 + 3 + 5 = <b>10 parts</b>. b) 1 part = 400 ÷ 10 = 40 g. Cajou = 80 g, raisins secs = 120 g, chocolat = <b>200 g</b>. c) 150 g de raisins secs correspondent à 3 parts, donc 1 part = 150 ÷ 3 = 50 g. <span class="gl" data-t="masse">Masse</span> totale = 10 × 50 = <b>500 g</b>. <span class="gl" data-t="masse">Masse</span> de chocolat = 5 × 50 = <b>250 g</b>.</div>
-        </div><div class="challenge-title">Encore plus loin — pour les meilleurs</div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★★</span> Exercice 9</div>
-          <p>Dans un jeu de gestion, 3 robots identiques minent 90 blocs de minerai en 6 minutes, à un rythme constant et identique pour chaque robot. Combien de blocs mineraient 5 robots identiques, pendant 10 minutes ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-9')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-9"><span class="label">Corrigé</span>Rythme d'un seul robot : 90 blocs pour 3 robots pendant 6 minutes, donc pour 1 robot pendant 1 minute : 90 ÷ 3 ÷ 6 = <b>5 blocs/robot/minute</b>. Pour 5 robots pendant 10 minutes : 5 × 5 × 10 = <b>250 blocs</b>. (Ici, deux <span class="gl" data-t="grandeur">grandeurs</span> — nombre de robots et temps — varient en même temps : il faut ramener le problème à « un seul robot pendant une seule minute » avant de remultiplier.)</div>
-        </div>
+  <section class="act" style="--cc:#e0402f">
+    <h2>L'éclair et le tonnerre</h2>
+    <p>Pendant un orage, on voit l'éclair, puis on entend le tonnerre quelques secondes plus tard.</p>
+    <div class="scene"><svg class="pt" id="g-svg" viewBox="0 0 760 236" role="img" aria-label="Le son du tonnerre part de l'orage et avance d'environ 340 mètres par seconde"></svg></div>
+    <table class="tp" id="g-tab"><tr><th>Durée (s)</th><td>2</td><td>4</td><td>5</td></tr><tr><th>Distance (m)</th><td>680</td><td>1 360</td><td>1 700</td></tr></table>
+    <div class="cap" id="g-cap" aria-live="polite">Le son parcourt environ 340 m par seconde. La distance est proportionnelle à la durée.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="g-next">C'est parti ▶</button><button class="toggle-btn" id="g-prev">◀ Revenir</button><button class="toggle-btn" id="g-re">Rejouer ↻</button><span class="cpt" id="g-cpt"></span></div>
+  </section>
 
-    <footer>Aucun exercice nouveau à la maison : reprends ces exercices déjà corrigés en classe. Les exercices « Pour aller plus loin » et « Encore plus loin » sont facultatifs, pour les élèves qui veulent aller plus loin.</footer>
+  <section class="act" style="--cc:#1f56d6">
+    <h2>Activité 1 · Proportionnel ou pas ?</h2>
+    <p><b>Dans ton cahier :</b> pour chaque tableau, calcule les <span class="gl" data-t="quotient">quotients</span> (2<sup>e</sup> ligne ÷ 1<sup>re</sup> ligne). Que remarques-tu ?</p>
+    <div class="duo">
+      <div><h3>L'orage</h3><table class="tp" id="c-t1"><tr><th>Durée (s)</th><td>2</td><td>4</td><td>5</td></tr><tr><th>Distance (m)</th><td>680</td><td>1 360</td><td>1 700</td></tr><tr class="qt"><th>Quotient</th><td>340</td><td>340</td><td>340</td></tr></table><svg id="c-g1" viewBox="0 0 430 236" role="img" aria-label="Graphique de l'orage : les points sont alignés avec l'origine"></svg></div>
+      <div><h3>Le freinage d'une voiture sur route sèche</h3><table class="tp" id="c-t2"><tr><th>Vitesse (km/h)</th><td>20</td><td>40</td><td>60</td></tr><tr><th>Distance (m)</th><td>2</td><td>8</td><td>18</td></tr><tr class="qt"><th>Quotient</th><td>0,1</td><td>0,2</td><td>0,3</td></tr></table><svg id="c-g2" viewBox="0 0 430 236" role="img" aria-label="Graphique du freinage : les points ne sont pas alignés avec l'origine"></svg></div>
+    </div>
+    <p class="note">Les distances sont des valeurs approchées.</p>
+    <div class="cap" id="c-cap" aria-live="polite">L'orage : tous les quotients sont égaux, les points sont alignés avec l'origine. Le freinage : ce n'est pas le cas.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="c-next">C'est parti ▶</button><button class="toggle-btn" id="c-prev">◀ Revenir</button><button class="toggle-btn" id="c-re">Rejouer ↻</button><span class="cpt" id="c-cpt"></span></div>
+  </section>
+
+  <section class="act" style="--cc:#17703f">
+    <h2>Activité 2 · Une question, trois méthodes</h2>
+    <p>Avec <b>8 L</b> de peinture, on couvre <b>60 m²</b>. La surface est proportionnelle au volume de peinture.</p>
+    <p><b>Dans ton cahier :</b> quelle surface couvre-t-on avec <b>20 L</b> ? Cherche au moins deux méthodes.</p>
+    <div class="meth act2">
+      <div>
+        <div class="scene" style="margin-top:0"><svg class="pt" id="r-svg" viewBox="0 0 600 270" role="img" aria-label="Tableau : 8 litres pour 60 mètres carrés, 20 litres pour une surface à trouver"></svg></div>
+        <div class="cap" id="r-cap" aria-live="polite">Les trois méthodes donnent 150 m².</div>
+        <div class="cmd"><button class="toggle-btn prin" id="r-next">C'est parti ▶</button><button class="toggle-btn" id="r-prev">◀ Revenir</button><button class="toggle-btn" id="r-re">Rejouer ↻</button><span class="cpt" id="r-cpt"></span></div>
+      </div>
+      <div class="feuille" id="r-page"><div>60 ÷ 8 = 7,5 et 7,5 × 20 = 150</div><div>20 = 8 + 8 + 4 et 60 + 60 + 30 = 150</div><div>60 × 20 ÷ 8 = 150</div></div>
+    </div>
+  </section>
+
+  <section class="retenir">
+    <h2>À retenir</h2>
+    <ul>
+      <li>Deux grandeurs sont <b><span class="gl" data-t="proportionnalite">proportionnelles</span></b> si on passe de l'une à l'autre en multipliant toujours par le même nombre : le <b><span class="gl" data-t="coefficient">coefficient</span></b>.</li>
+      <li>Dans un <span class="gl" data-t="tableau-proportionnalite">tableau de proportionnalité</span>, <b>tous les quotients sont égaux</b>. Sur un graphique, les points sont <b>alignés avec l'origine</b>.</li>
+      <li>Pour trouver une valeur manquante, on utilise le <b>coefficient</b>, la <b>linéarité</b> ou le <b><span class="gl" data-t="produit-en-croix">produit en croix</span></b>.</li>
+    </ul>
+    <p class="note" style="margin:8px 0 0">Exemple : 1, 2 et 4 gâteaux contiennent 3, 6 et 12 œufs. Les quotients sont tous égaux à 3 : c'est proportionnel, de coefficient 3.</p>
+  </section>
+
+  <div class="section-title">Exercices</div>
+
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★</span> Exercice 1 · Trois tableaux à tester</div>
+    <div class="tabs"><table class="tp"><caption>Tableau A</caption><tr><th>Cahiers</th><td>2</td><td>5</td><td>8</td></tr><tr><th>Prix (€)</th><td>3</td><td>7,50</td><td>12</td></tr></table><table class="tp"><caption>Tableau B</caption><tr><th>Durée (min)</th><td>5</td><td>10</td><td>20</td></tr><tr><th>Pages imprimées</th><td>40</td><td>80</td><td>150</td></tr></table><table class="tp"><caption>Tableau C</caption><tr><th>Âge (ans)</th><td>2</td><td>5</td><td>10</td></tr><tr><th>Taille (cm)</th><td>86</td><td>108</td><td>138</td></tr></table></div><p><span class="q">a) Pour chaque tableau, calcule les <span class="gl" data-t="quotient">quotients</span> : 2<sup>e</sup> ligne ÷ 1<sup>re</sup> ligne.</span><br><span class="q">b) Quel tableau traduit une situation de <span class="gl" data-t="proportionnalite">proportionnalité</span> ? Donne son <span class="gl" data-t="coefficient">coefficient</span>.</span><br><span class="q">c) Dans le tableau B, change un seul nombre pour obtenir un tableau de proportionnalité.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Dans ce tableau de proportionnalité, le <b>même nombre positif</b> manque deux fois. Trouve-le.<table class="tp"><tr><th>1<sup>re</sup> ligne</th><td>?</td><td>9</td></tr><tr><th>2<sup>e</sup> ligne</th><td>4</td><td>?</td></tr></table></div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>b) Il faut que <b>tous</b> les quotients soient égaux, jusqu'à la dernière colonne.<p><b>Défi :</b> essaie des nombres entre 4 et 9, et compare les deux quotients.</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>a) <b>A :</b> 3 ÷ 2 = 1,5 ; 7,5 ÷ 5 = 1,5 ; 12 ÷ 8 = 1,5.<br><b>B :</b> 40 ÷ 5 = 8 ; 80 ÷ 10 = 8 ; 150 ÷ 20 = 7,5.<br><b>C :</b> 86 ÷ 2 = 43 ; 108 ÷ 5 = 21,6 ; 138 ÷ 10 = 13,8.
+<p>b) Seul le <b>tableau A</b> convient : tous ses quotients sont égaux. Le coefficient est <b>1,5</b> : un cahier coûte 1,50 €.</p>
+<p>c) On remplace <b>150 par 160</b>, car 8 × 20 = 160.<br>On pouvait aussi remplacer 20 par 18,75, car 150 ÷ 8 = 18,75.</p>
+<p><b>Défi : 6.</b> Les quotients sont <span class="fr"><span>4</span><span class="sr">/</span><span>6</span></span> et <span class="fr"><span>6</span><span class="sr">/</span><span>9</span></span>. Ils sont tous les deux égaux à <span class="fr"><span>2</span><span class="sr">/</span><span>3</span></span>.<br>Avec le produit en croix : le nombre cherché, multiplié par lui-même, donne 4 × 9 = 36. C'est donc 6.</p></div>
   </div>
-<script>function toggle(id){document.getElementById(id).classList.toggle('show');}</script>
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 2 · Choisir sa méthode</div>
+    <p>Dans chaque cas, on suppose que les grandeurs sont proportionnelles.</p><ul class="cas"><li><b>Cartes :</b> 4 paquets coûtent 14 €. Combien coûtent 6 paquets ?</li><li><b>Câble :</b> 7 m de câble pèsent 3,5 kg. Combien pèsent 13 m ?</li><li><b>Voiture :</b> avec 9 L d'essence, elle parcourt 150 km. Quelle distance parcourt-elle avec 12 L ?</li></ul><p><span class="q">a) Réponds aux trois questions. Choisis chaque fois la méthode la plus rapide.</span><br><span class="q">b) Pour la voiture, pourquoi le coefficient est-il peu pratique ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> 3 robots identiques assemblent 90 pièces en 6 minutes. À ce rythme, combien de pièces 5 robots assemblent-ils en 10 minutes ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span>a) Cartes : 6 = 4 + 2. Câble : combien pèse 1 m ?<p><b>Défi :</b> cherche d'abord ce que fait <b>un seul</b> robot en <b>une seule</b> minute.</p></div>
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) <b>Cartes : 21 €.</b> 6 = 4 + 2. 2 paquets coûtent 14 ÷ 2 = 7 €, donc 6 paquets coûtent 14 + 7 = 21 €.<br><b>Câble : 6,5 kg.</b> Coefficient : 3,5 ÷ 7 = 0,5. Donc 13 × 0,5 = 6,5 kg.<br><b>Voiture : 200 km.</b> Produit en croix : 150 × 12 ÷ 9 = 1 800 ÷ 9 = 200 km.<br>On trouve les mêmes résultats avec une autre méthode.
+<p>b) 150 ÷ 9 = 16,666… : la division ne se termine pas. Avec une valeur arrondie, le résultat ne serait plus exact.<br>On pouvait aussi passer par 3 L : 150 ÷ 3 = 50 km, puis 50 × 4 = 200 km.</p>
+<p><b>Défi : 250 pièces.</b> En 6 minutes, un robot assemble 90 ÷ 3 = 30 pièces. En 1 minute, il en assemble 30 ÷ 6 = 5.<br>5 robots en 10 minutes : 5 × 5 × 10 = 250.</p></div>
+  </div>
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 3 · Deux tarifs d'escalade</div>
+    <p>Une salle d'escalade propose deux tarifs.</p><svg class="fig" style="max-width:460px" viewBox="0 -16 440 346" role="img" aria-label="Prix de 0 à 7 séances. Tarif A : 0, 8, 16, 24, 32, 40, 48, 56 euros. Tarif B : 20, 24, 28, 32, 36, 40, 44, 48 euros"><g stroke="#dbe1f0" stroke-width="1.5"><path d="M62 258.0H412"/><path d="M62 240.0H412"/><path d="M62 222.0H412"/><path d="M62 204.0H412"/><path d="M62 186.0H412"/><path d="M62 168.0H412"/><path d="M62 150.0H412"/><path d="M62 132.0H412"/><path d="M62 114.0H412"/><path d="M62 96.0H412"/><path d="M62 78.0H412"/><path d="M62 60.0H412"/><path d="M62 42.0H412"/><path d="M62 24.0H412"/><path d="M112 276.0V24.0"/><path d="M162 276.0V24.0"/><path d="M212 276.0V24.0"/><path d="M262 276.0V24.0"/><path d="M312 276.0V24.0"/><path d="M362 276.0V24.0"/><path d="M412 276.0V24.0"/></g><path d="M62 15.0V276.0H426" fill="none" stroke="#1b2a5e" stroke-width="3"/><text x="54" y="282.0" text-anchor="end">0</text><text x="54" y="246.0" text-anchor="end">8</text><text x="54" y="210.0" text-anchor="end">16</text><text x="54" y="174.0" text-anchor="end">24</text><text x="54" y="138.0" text-anchor="end">32</text><text x="54" y="102.0" text-anchor="end">40</text><text x="54" y="66.0" text-anchor="end">48</text><text x="54" y="30.0" text-anchor="end">56</text><text x="112" y="298" text-anchor="middle">1</text><text x="162" y="298" text-anchor="middle">2</text><text x="212" y="298" text-anchor="middle">3</text><text x="262" y="298" text-anchor="middle">4</text><text x="312" y="298" text-anchor="middle">5</text><text x="362" y="298" text-anchor="middle">6</text><text x="412" y="298" text-anchor="middle">7</text><text x="8" y="-1">Prix (€)</text><text x="426" y="321" text-anchor="end">Nombre de séances</text><path d="M62 276.0L412 24.0" stroke="#d62839" stroke-width="2" stroke-dasharray="5 5"/><path d="M62 186.0L412 60.0" stroke="#1f56d6" stroke-width="2" stroke-dasharray="5 5"/><circle cx="62" cy="276.0" r="5.5" fill="#d62839"/><rect x="57" y="181.0" width="10" height="10" fill="#1f56d6"/><circle cx="112" cy="240.0" r="5.5" fill="#d62839"/><rect x="107" y="163.0" width="10" height="10" fill="#1f56d6"/><circle cx="162" cy="204.0" r="5.5" fill="#d62839"/><rect x="157" y="145.0" width="10" height="10" fill="#1f56d6"/><circle cx="212" cy="168.0" r="5.5" fill="#d62839"/><rect x="207" y="127.0" width="10" height="10" fill="#1f56d6"/><circle cx="262" cy="132.0" r="5.5" fill="#d62839"/><rect x="257" y="109.0" width="10" height="10" fill="#1f56d6"/><circle cx="312" cy="96.0" r="5.5" fill="#d62839"/><rect x="307" y="91.0" width="10" height="10" fill="#1f56d6"/><circle cx="362" cy="60.0" r="5.5" fill="#d62839"/><rect x="357" y="73.0" width="10" height="10" fill="#1f56d6"/><circle cx="412" cy="24.0" r="5.5" fill="#d62839"/><rect x="407" y="55.0" width="10" height="10" fill="#1f56d6"/><text x="424" y="31.0" style="fill:#d62839">A</text><text x="424" y="67.0" style="fill:#1f56d6">B</text></svg><p><span class="q">a) Lis le prix de 2 séances avec chaque tarif.</span><br><span class="q">b) Avec quel tarif le prix est-il proportionnel au nombre de séances ? Justifie avec le graphique.</span><br><span class="q">c) À partir de combien de séances le tarif B est-il moins cher que le tarif A ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Le tarif B peut-il coûter exactement la moitié du tarif A ? Justifie.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a3',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s3',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a3"><span class="label">Astuce</span>b) Observe chaque série de points : passe-t-elle par l'origine ?<p><b>Défi :</b> avec chaque tarif, combien paie-t-on au départ ? et pour chaque séance ?</p></div>
+    <div class="panel solution-panel" id="s3"><span class="label">Solution</span>a) Tarif A : <b>16 €</b>. Tarif B : <b>28 €</b>.
+<p>b) <b>Tarif A.</b> Ses points sont alignés avec l'origine.<br>Les points du tarif B sont alignés, mais pas avec l'origine : pour 0 séance, on paie déjà 20 €. Le prix n'est pas proportionnel. Vérification : 24 ÷ 1 = 24, mais 28 ÷ 2 = 14.</p>
+<p>c) Pour 5 séances, les deux tarifs coûtent 40 €. Le tarif B est moins cher <b>à partir de 6 séances</b> : 44 € au lieu de 48 €.</p>
+<p><b>Défi : non.</b> Avec le tarif A, on paie 8 € par séance. La moitié, c'est 4 € par séance.<br>Avec le tarif B, on paie aussi 4 € par séance, mais avec 20 € en plus au départ. Le tarif B coûte donc toujours 20 € de plus que la moitié du tarif A.</p></div>
+  </div>
+  <div class="exo ">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 4 · Le bon vert</div>
+    <p>Pour obtenir un vert clair, on mélange toujours <b>3 volumes de bleu</b> et <b>2 volumes de jaune</b>.</p><p><span class="q">a) On veut 15 L de vert clair. Quel volume de bleu faut-il ? et de jaune ?</span><br><span class="q">b) Quel volume de bleu y a-t-il dans 100 L de vert clair ?</span><br><span class="q">c) Un autre vert contient 14 L de bleu et 11 L de jaune. Pour 100 L de mélange, lequel des deux verts contient le plus de bleu ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> On a préparé les 15 L de vert clair de la question a). Combien de litres de jaune faut-il ajouter pour que le mélange contienne 40 L de bleu pour 100 L ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a4',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s4',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a4"><span class="label">Astuce</span>a) 3 + 2 = 5 : on partage les 15 L en 5 volumes égaux.<br>c) Commence par calculer le volume total de l'autre vert.<p><b>Défi :</b> le volume de bleu ne change pas.</p></div>
+    <div class="panel solution-panel" id="s4"><span class="label">Solution</span>a) 3 + 2 = 5 volumes et 15 ÷ 5 = 3 L par volume.<br>Bleu : 3 × 3 = <b>9 L</b>. Jaune : 2 × 3 = <b>6 L</b>. Vérification : 9 + 6 = 15.
+<p>b) 100 ÷ 5 = 20 L par volume. Bleu : 3 × 20 = <b>60 L</b>.<br>On dit que le mélange contient <b>60 %</b> de bleu : c'est le sujet de la prochaine séance.</p>
+<p>c) 14 + 11 = 25 L, et 100 = 25 × 4. Pour 100 L, il y a 14 × 4 = 56 L de bleu.<br>60 est plus grand que 56 : c'est le <b>vert clair</b> qui contient le plus de bleu.</p>
+<p><b>Défi : 7,5 L.</b> Il y a 9 L de bleu. 40 L de bleu correspondent à 100 L de mélange, donc 9 L de bleu correspondent à 100 × 9 ÷ 40 = 22,5 L de mélange.<br>On a déjà 15 L : il faut ajouter 22,5 − 15 = 7,5 L de jaune.</p></div>
+  </div>
+  <div class="exo plus">
+    <div class="exo-title"><span class="stars">★★★</span> Pour aller plus loin · Agrandir un carré</div>
+    <p>On fait varier le côté d'un carré.</p><table class="tp"><tr><th>Côté (cm)</th><td>2</td><td>3</td><td>5</td><td>10</td></tr><tr><th>Périmètre (cm)</th><td></td><td></td><td></td><td></td></tr><tr><th>Aire (cm²)</th><td></td><td></td><td></td><td></td></tr></table><p><span class="q">a) Recopie et complète le tableau.</span><br><span class="q">b) Le <span class="gl" data-t="perimetre">périmètre</span> est-il proportionnel au côté ? Et l'<span class="gl" data-t="aire">aire</span> ? Justifie.</span><br><span class="q">c) Quand le côté double, par combien l'aire est-elle multipliée ? Explique avec un dessin.</span></p>
+    <div class="defi"><b>Défi ★★★</b> On veut un carré dont l'aire est exactement le double de celle du premier. Par quel nombre faut-il multiplier le côté ? Donne un encadrement de ce nombre au dixième.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a5',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s5',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a5"><span class="label">Astuce</span>b) Calcule les quotients périmètre ÷ côté, puis aire ÷ côté.<p><b>Défi :</b> si on multiplie le côté par 3, l'aire est multipliée par 3 × 3. Essaie des nombres entre 1 et 2.</p></div>
+    <div class="panel solution-panel" id="s5"><span class="label">Solution</span>a) <table class="tp"><tr><th>Côté (cm)</th><td>2</td><td>3</td><td>5</td><td>10</td></tr><tr><th>Périmètre (cm)</th><td>8</td><td>12</td><td>20</td><td>40</td></tr><tr><th>Aire (cm²)</th><td>4</td><td>9</td><td>25</td><td>100</td></tr></table><p>b) <b>Périmètre : oui.</b> Les quotients périmètre ÷ côté sont tous égaux à 4. C'est normal : périmètre = 4 × côté.<br><b>Aire : non.</b> 4 ÷ 2 = 2, mais 9 ÷ 3 = 3.</p>
+<p>c) L'aire est <b>multipliée par 4</b>. Dans le grand carré, on place 4 petits carrés.</p><svg class="fig" style="max-width:240px" viewBox="0 0 240 120" role="img" aria-label="Un carré, puis un carré de côté double formé de quatre petits carrés"><g fill="#fff4b8" stroke="#1b2a5e" stroke-width="3"><rect x="10" y="60" width="50" height="50"/><rect x="120" y="10" width="100" height="100"/><path d="M170 10V110M120 60H220"/></g></svg>
+<p><b>Défi : entre 1,4 et 1,5.</b> Si on multiplie le côté par un nombre, l'aire est multipliée par le carré de ce nombre.<br>1,4 × 1,4 = 1,96 : c'est trop petit. 1,5 × 1,5 = 2,25 : c'est trop grand.</p></div>
+  </div>
+  <footer>Cherche d'abord seul. Prends l'astuce si tu bloques, puis vérifie avec la solution.</footer>
+</div>
+<script>
+function toggle(id,b){var o=document.getElementById(id).classList.toggle('show');if(b)b.setAttribute('aria-expanded',o);}
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var att=function(ms){return new Promise(function(r){setTimeout(r,calme?0:ms);});};
+  var typo=function(s){return s.replace(/ ([:?!;])/g,'\u00a0$1');};
+  var fr=function(a,b){return '<span class="fr"><span>'+a+'</span><span class="sr">/</span><span>'+b+'</span></span>';};
+  var q=function(s){return '<span class="q">'+s+'</span>';};
+  /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
+     dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  function pilote(id,etapes,dessine){
+    var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
+    async function va(j){
+      k=j;var E=etapes(),t=++tour,viv=function(){return t===tour;};
+      cap.innerHTML=typo(E[k][1]||E[k][0]);
+      nx.disabled=k===E.length-1;pv.disabled=k===0;re.disabled=k===0;
+      nx.textContent=k===0?"C'est parti ▶":'Étape suivante ▶';
+      $(id+'-cpt').textContent=k?k+' / '+(E.length-1):'';
+      await dessine(k,viv);
+      if(viv())cap.innerHTML=typo(E[k][0]);
+    }
+    nx.onclick=function(){va(k+1);};pv.onclick=function(){va(k-1);};re.onclick=function(){va(k);};
+    va(0);return va;
+  }
+  var cel=function(id,l,c){return $(id).rows[l].cells[c];};
+  /* ---------- Ouverture : le son avance de 340 m par seconde ---------- */
+  var X0=120,PX=116,s='',i; /* 116 px pour 340 m */
+  s='<rect width="760" height="236" fill="#e9eefb"/><path d="M0 170H760V236H0Z" fill="#dcebd2"/>'+
+    '<g id="g-ec"><path d="M80 78L50 122H74L60 168L108 108H82L98 78Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/></g>'+
+    '<path d="M38 84A25 25 0 0 1 38 36A38 38 0 0 1 108 30A28 28 0 0 1 118 84Z" fill="#8b98c4" stroke="#1b2a5e" stroke-width="3"/>'+
+    '<g id="g-son" fill="none" stroke="#1f56d6" stroke-width="5" stroke-linecap="round"><path d="M0 92Q20 130 0 168"/><path d="M-20 102Q-6 130 -20 158" opacity=".55"/><path d="M-38 111Q-29 130 -38 149" opacity=".3"/></g>'+
+    '<g id="g-ob" class="fl2"><circle cy="112" r="13" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><path d="M0 126V150M-14 134H14M0 150L-10 170M0 150L10 170" stroke="#1b2a5e" stroke-width="4" stroke-linecap="round"/></g>'+
+    '<path d="M'+X0+' 184H'+(X0+5*PX+20)+'" stroke="#1b2a5e" stroke-width="3"/>';
+  for(i=0;i<6;i++)s+='<path d="M'+(X0+i*PX)+' 177V191" stroke="#1b2a5e" stroke-width="3"/><text x="'+(X0+i*PX)+'" y="223" text-anchor="middle" font-size="32" fill="#1b2a5e">'+(i?i+' s':'0')+'</text>';
+  $('g-svg').innerHTML=s+'<text id="g-d" class="tr" y="82" text-anchor="middle" font-size="36" fill="#d62839"></text>';
+  var T=[0,1,2,4,5],DI=['','340 m','680 m','1 360 m','1 700 m'],anim=0;
+  function son(t){$('g-son').style.opacity=t?1:0;$('g-son').setAttribute('transform','translate('+(X0+t*PX-12)+',0)');}
+  function orage(v){for(var c=1;c<4;c++)cel('c-t1',1,c).textContent=v?DI[c+1].replace(' m',''):'?';} /* le tableau de l'activité 1 n'annonce pas les réponses de l'ouverture */
+  function pose(k,fin){ /* observateur, éclair, étiquette, tableau */
+    $('g-ob').setAttribute('transform','translate('+(X0+(k<2?2:T[k])*PX+12)+',0)');$('g-ob').style.opacity=k>=1?1:0;
+    $('g-ec').style.opacity=k?1:0;
+    var d=$('g-d');d.textContent=fin?DI[k]:'';d.setAttribute('x',Math.min(690,X0+T[k]*PX+(k===1?0:12)));
+    for(var c=1;c<4;c++){var v=k>c+1||(k===c+1&&fin);cel('g-tab',0,c).textContent=[2,4,5][c-1];cel('g-tab',1,c).textContent=v?DI[c+1].replace(' m',''):'?';cel('g-tab',1,c).className=v&&k===c+1?'vu':'';}
+    if(k===4&&fin)orage(true);
+  }
+  function avance(t,viv){return new Promise(function(r){
+    if(calme){son(t);r();return;}var d0=performance.now();
+    (function f(n){if(!viv()){r();return;}var u=Math.max(0,Math.min(t,(n-d0)/600));son(u||.01);if(u<t)requestAnimationFrame(f);else r();})(d0);});}
+  pilote('g',function(){return [
+    [q('Pourquoi entend-on le tonnerre après avoir vu l\'éclair ?')],
+    ['La lumière arrive presque tout de suite. Le son est plus lent : il parcourt environ <b>340 m par seconde</b>.<br>'+q('On entend le tonnerre 2 s après l\'éclair. À quelle distance est l\'orage ?'),'L\'éclair brille, le son part…'],
+    ['En 2 s : 340 × 2 = <b>680 m</b>.<br>'+q('Si on attend deux fois plus longtemps, l\'orage est-il deux fois plus loin ?'),'Le son avance pendant 2 s…'],
+    ['<b>Oui.</b> En 4 s : 340 × 4 = <b>1 360 m</b>, et 1 360 = 680 × 2.<br>'+q('Et pour 5 s ?'),'Le son avance pendant 4 s…'],
+    ['En 5 s : 340 × 5 = <b>1 700 m</b>. On multiplie toujours la durée par 340 : la distance est <b>proportionnelle</b> à la durée.<br>'+q('Quand deux grandeurs augmentent ensemble, sont-elles toujours proportionnelles ?'),'Le son avance pendant 5 s…']
+  ];},async function(k,viv){
+    pose(k,false);son(0);if(!k)return;
+    await att(500);if(!viv())return;await avance(T[k],viv);if(!viv())return;
+    pose(k,true);await att(500);
+  });
+
+  /* ---------- Activité 1 : quotients et graphiques ---------- */
+  function repere(id,mx,my,px,py,lx,ly,pts,coul){
+    var X=function(v){return 66+v/mx*320;},Y=function(v){return 192-v/my*156;},o='';
+    px.forEach(function(v){o+='<path d="M'+X(v)+' 36V192" stroke="#dbe1f0" stroke-width="1.5"/><text x="'+X(v)+'" y="211" text-anchor="middle">'+v+'</text>';});
+    py.forEach(function(v){o+='<path d="M66 '+Y(v)+'H400" stroke="#dbe1f0" stroke-width="1.5"/><text x="59" y="'+(Y(v)+6)+'" text-anchor="end">'+String(v).replace(/(\d)(\d{3})$/,'$1 $2')+'</text>';});
+    o+='<path d="M66 26V192H410" fill="none" stroke="#1b2a5e" stroke-width="3"/><text x="59" y="207" text-anchor="end">0</text><text x="8" y="17">'+ly+'</text><text x="412" y="230" text-anchor="end">'+lx+'</text>';
+    var p=pts[0],f=Math.min(mx/p[0],my/p[1]);
+    o+='<path class="tr dr" d="M66 192L'+X(p[0]*f)+' '+Y(p[1]*f)+'" stroke="'+coul+'" stroke-width="3" stroke-dasharray="7 6"/>';
+    pts.forEach(function(a){o+='<circle class="tr pn" cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="7" fill="'+coul+'" stroke="#fff" stroke-width="2"/>';});
+    $(id).innerHTML=o;
+  }
+  repere('c-g1',5.5,1870,[1,2,3,4,5],[680,1360],'Durée (s)','Distance (m)',[[2,680],[4,1360],[5,1700]],'#17703f');
+  repere('c-g2',66,20,[20,40,60],[5,10,15,20],'Vitesse (km/h)','Distance (m)',[[20,2],[40,8],[60,18]],'#d62839');
+  function voir(id,np,dr){var S=$(id);[].forEach.call(S.querySelectorAll('.pn'),function(p,j){p.style.opacity=j<np?1:0;});S.querySelector('.dr').style.opacity=dr?1:0;}
+  function etat(k){
+    [['c-t1',['340','340','340'],'ok'],['c-t2',['0,1','0,2','0,3'],'non']].forEach(function(t){
+      for(var c=1;c<4;c++){var e=cel(t[0],2,c);e.textContent=k>=2?t[1][c-1]:'?';e.className=k>=2?t[2]:'';
+        if(t[0]==='c-t2')[0,1].forEach(function(l){cel('c-t2',l,c).className=k===1&&c<3?'vu':'';});}
+    });
+    voir('c-g1',k>=3?3:0,k>=3);voir('c-g2',k>=4?3:0,k>=4);
+  }
+  orage(false);
+  pilote('c',function(){return [
+    [q('La vitesse passe de 20 à 40 km/h : elle double. La distance de freinage double-t-elle aussi ?')],
+    ['<b>Non.</b> Elle passe de 2 m à 8 m : elle est multipliée par 4.<br>'+q('Comment le voir avec les quotients ?'),'On compare les deux premières colonnes…'],
+    ['<b>Orage :</b> tous les quotients sont égaux. C\'est proportionnel, de coefficient 340.<br><b>Freinage :</b> les quotients sont différents. Ce n\'est <b>pas</b> proportionnel.<br>'+q('Comment seront placés les points sur chaque graphique ?'),'On calcule les quotients…'],
+    ['<b>Orage :</b> les points sont <b>alignés avec l\'origine</b> du repère.<br>'+q('Et pour le freinage ?'),'On place les points de l\'orage…'],
+    ['<b>Freinage :</b> la droite qui passe par l\'origine et le premier point ne passe pas par les autres. Les points ne sont pas alignés avec l\'origine : ce n\'est <b>pas</b> proportionnel.','On place les points du freinage…']
+  ];},async function(k,viv){
+    if(k)orage(true);etat(Math.max(0,k-1));if(!k)return;
+    await att(700);if(!viv())return;
+    if(k>=3)for(var j=1;j<=3;j++){voir('c-g'+(k-2),j,false);await att(550);if(!viv())return;}
+    etat(k);await att(700);
+  });
+
+  /* ---------- Activité 2 : trois méthodes ---------- */
+  var ce=function(x,y,t,id,f){return '<rect x="'+x+'" y="'+y+'" width="110" height="62" fill="'+(f||'#fff')+'" stroke="#1b2a5e" stroke-width="3"/><text x="'+(x+55)+'" y="'+(y+43)+'" text-anchor="middle" font-size="36" fill="#1b2a5e"'+(id?' id="'+id+'"':'')+'>'+t+'</text>';};
+  s='<text x="8" y="53" font-size="29" fill="#1b2a5e">Peinture (L)</text><text x="8" y="115" font-size="29" fill="#1b2a5e">Surface (m²)</text>'+ce(190,12,8)+ce(300,12,20)+ce(190,74,60)+ce(300,74,'?','r-v','#fff4b8')+
+    '<g class="tr" id="r-m1"><path d="M418 44C470 52 470 96 424 106M438 94L422 106L440 114" fill="none" stroke="#1f56d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="472" y="86" font-size="34" fill="#1f56d6">× 7,5</text></g>'+
+    '<g class="tr" id="r-m3"><path d="M268 92L332 58" stroke="#d62839" stroke-width="5" stroke-linecap="round"/><circle cx="245" cy="105" r="28" fill="none" stroke="#d62839" stroke-width="4"/><circle cx="355" cy="43" r="28" fill="none" stroke="#d62839" stroke-width="4"/><text x="428" y="56" font-size="30" fill="#d62839">60 × 20</text><text x="428" y="118" font-size="30" fill="#1b2a5e">puis ÷ 8</text></g>';
+  [[50,200,'8 L','60 m²'],[250,200,'8 L','60 m²'],[450,100,'4 L','30 m²']].forEach(function(b,j){s+='<g class="tr" id="r-b'+j+'"><rect x="'+b[0]+'" y="164" width="'+b[1]+'" height="90" fill="'+(j<2?'#bfe3cb':'#dff5e6')+'" stroke="#1b2a5e" stroke-width="3"/><text x="'+(b[0]+b[1]/2)+'" y="202" text-anchor="middle" font-size="30" fill="#1b2a5e">'+b[2]+'</text><text x="'+(b[0]+b[1]/2)+'" y="239" text-anchor="middle" font-size="30" fill="#17703f">'+b[3]+'</text></g>';});
+  $('r-svg').innerHTML=s;
+  var RD=['','<div class="m">Avec le coefficient :</div><div>60 ÷ 8 = 7,5</div><div>7,5 × 20 = 150</div>',
+    '<div class="m">Avec la linéarité :</div><div>20 = 8 + 8 + 4</div><div>60 + 60 + 30 = 150</div>',
+    '<div class="m">Avec le produit en croix :</div><div class="lf">'+fr('60','8')+'&nbsp;=&nbsp;'+fr('<i>x</i>','20')+'</div><div><i>x</i> = 60 × 20 ÷ 8 = 150</div>',
+    '<div class="fin">Avec 20 L, on couvre 150 m².</div>'];
+  function met(k,b){$('r-m1').style.opacity=k===1?1:0;$('r-m3').style.opacity=k===3?1:0;for(var j=0;j<3;j++)$('r-b'+j).style.opacity=(k===2||k===4)&&j<b?1:0;$('r-v').textContent=k?150:'?';}
+  pilote('r',function(){return [
+    [q('Par quel nombre multiplie-t-on 8 pour obtenir 60 ?')],
+    ['1 L couvre 60 ÷ 8 = 7,5 m². Le <b>coefficient</b> est 7,5, donc 20 L couvrent 7,5 × 20 = 150 m².<br>'+q('Peut-on trouver 20 en partant de 8, sans passer par 1 ?'),'On cherche le coefficient…'],
+    ['20 = 8 + 8 + 4, et 4 est la moitié de 8. On ajoute les surfaces : 60 + 60 + 30 = 150. C\'est la <b>linéarité</b>.<br>'+q('Et avec l\'égalité des quotients ?'),'On décompose 20 L…'],
+    ['Les quotients sont égaux : '+fr('60','8')+' = '+fr('<i>x</i>','20')+'. On multiplie les deux membres par 20 : <i>x</i> = 60 × 20 ÷ 8. C\'est le <b>produit en croix</b>.<br>'+q('Quelle méthode choisir ?'),'On écrit l\'égalité des quotients…'],
+    ['Les trois méthodes donnent <b>150 m²</b>. On choisit la plus rapide selon les nombres.<br>Le produit en croix marche toujours, mais <b>seulement</b> si les grandeurs sont proportionnelles.','On conclut…']
+  ];},async function(k,viv){
+    var ec=function(m){return RD.slice(0,m+1).join('');};
+    met(k>1?k-1:0,3);$('r-page').innerHTML=ec(Math.max(0,k-1));if(!k)return;
+    await att(600);if(!viv())return;
+    if(k===2)for(var j=1;j<=3;j++){met(2,j);await att(650);if(!viv())return;}
+    met(k,3);$('r-page').innerHTML=ec(k-1)+'<div class="ap">'+RD[k]+'</div>';await att(900);
+  });
+})();
+</script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
 <script src="../../assets/glossaire.js"></script>
