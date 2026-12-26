@@ -1388,7 +1388,7 @@ function carteExercices(n){
  let v=null;try{v=JSON.parse(localStorage.getItem('maths-avatar-vu')||'null')}catch(e){}
  const moi=v&&/^data:image\/jpeg;base64,[\w+\/=]+$/.test(v.i||'')?v.i:'',pts=v&&v.p>=0?v.p|0:-1;
  return `<a class="chap ava-niv a-monte" ${d(0,.16)} href="pages/${esc(n.exercices)}/index.html"><span class="tetes">${moi?`<img src="${moi}" alt="">`:'<img src="assets/avatar/tete-1.jpg" alt=""><img src="assets/avatar/tete-2.jpg" alt="">'}</span>
-  <span class="tx"><span class="t">Mon avatar${pts>=0?` <b class="pts">${pts} pt${pts>1?'s':''}</b>`:''}</span><span class="s">Fais des exercices, gagne des points, équipe-le.</span></span>
+  <span class="tx"><span class="t">Mon avatar${pts>=0?` <b class="pts">${pts} pt${pts>1?'s':''}</b>`:''}</span><span class="s">Fais des exercices, gagne des points, <span style="white-space:nowrap">équipe-le.</span></span></span>
   <span class="fl" aria-hidden="true">›</span></a>`;
 }
 /* retour en arrière depuis la page Exercices : la carte reprend les points du moment */
