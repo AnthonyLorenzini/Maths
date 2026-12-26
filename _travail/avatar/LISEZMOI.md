@@ -2,6 +2,14 @@
 
 **L'avatar est EN LIGNE depuis le 24/12/2026 (v37), avec l'accord d'Antho. Partir désormais des fichiers du site (assets/avatar.js, avatar.css, exercices.js, ascension.js…), plus des zips.** Pas en ligne : la galerie (fichiers dans la v36).
 
+## État (26/12/2026, v39) : avatar mis en valeur dans le site, EN LIGNE, validé par Antho
+Aucun objet, prix, barème ni code de sauvegarde changé.
+- Page 4e (index.html, carteExercices) : carte fine « Mon avatar » sous le chapitre en cours, à la place de « Gagne tes ceintures ». Sans avatar : deux portraits d'exemple (assets/avatar/tete-1.jpg, tete-2.jpg).
+- Portrait et points de l'élève : mémoire « maths-avatar-vu » écrite par avatar.js (memoVu) à chaque affichage de la barre, car l'accueil ne charge pas avatar.js. Effacée quand un code est retrouvé depuis l'accueil.
+- Chapitres : bouton « Exercices : gagne des points » si le chapitre a exos: true dans catalogue.js (à ajouter pour chaque nouveau chapitre avec exercices). Lien pages/4e-exercices/index.html#4e-chN, lu par exercices.js.
+- Page Exercices : ligne « 1 exercice réussi = 5 à 25 points » (.pr-regle, valeurs de VAL).
+- Aperçu : outils-apercu.zip, v39/apercu39.py (adapter le chemin de eleve.json).
+
 ## État (24/12/2026, v38) : défi de la semaine EN LIGNE, validé par Antho
 Pas de zip : la v38 est dans les fichiers du site eux-mêmes. Aucun n° d'objet utilisé (prochain : 271, max 304), tables et prix inchangés.
 - **Défi de la semaine** (page Exercices 4e). 5 exercices, un par ceinture, pris dans les anciens chapitres : tous ceux qui sont ouverts, sauf le dernier (il faut 3 anciens chapitres au moins). Les mêmes pour toute la classe, nombres différents d'un élève à l'autre, nouveaux chaque lundi ; semaine 0 = lundi 21/12/2026, comme la vitrine. L'avatar monte un escalier, une marche par exercice, dans l'ordre que l'élève veut ; à la fin, il danse.

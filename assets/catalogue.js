@@ -67,9 +67,10 @@
             blocs: [ { titre: "…", items: ["…", "…"] } ] }      ← encadrés sous le tableau (facultatif)
         ]
    Page « Exercices » d'une classe (tous les chapitres, ceintures blanche → noire) :
-   dans le niveau, ajoute  exercices: "4e-exercices"  → une carte en tête de la liste des chapitres.
+   dans le niveau, ajoute  exercices: "4e-exercices"  → la carte « Mon avatar », sous le chapitre en cours.
    Les exercices d'un chapitre sont dans  assets/exercices/<id du chapitre>.js  (mode d'emploi dans assets/exercices.js)
    et le chapitre est listé dans la page (pages/4e-exercices/index.html, liste CHAPITRES).
+   Ajoute aussi  exos: true  au chapitre ici : le bouton « Exercices : gagne des points » apparaît sur sa page.
    Un chapitre réservé (prive: true) n'apparaît pas dans la page tant que le mot de passe n'a pas été saisi.
    Évaluations (onglet « Évaluations » d'une classe) :
    1. Dépose les PDF dans  evaluations/<niveau>/  (ex. evaluations/4e/4e-ch1-A.pdf, 4e-ch1-A-corrige.pdf).
@@ -1109,7 +1110,7 @@ window.SITE = {
       ],
       chapitres: [
         {
-          id: "4e-ch1", num: 1, titre: "Les pourcentages",
+          id: "4e-ch1", num: 1, exos: true, titre: "Les pourcentages",
           resume: "Proportionnalité, appliquer un pourcentage, évolutions et pourcentage réciproque.",
           seances: [
             {
@@ -1197,7 +1198,7 @@ window.SITE = {
           ]
         },
         {
-          id: "4e-ch2", num: 2, titre: "Grandeurs quotients et produits",
+          id: "4e-ch2", num: 2, exos: true, titre: "Grandeurs quotients et produits",
           resume: "Vitesse, débit, densité, aire, volume et énergie.",
           seances: [
             {
@@ -1271,7 +1272,7 @@ window.SITE = {
           ]
         },
         {
-          id: "4e-ch3", num: 3, titre: "Divisibilité et nombres premiers",
+          id: "4e-ch3", num: 3, exos: true, titre: "Divisibilité et nombres premiers",
           resume: "Nombres premiers, décomposition, fractions irréductibles et répartitions.",
           seances: [
             {
@@ -1362,7 +1363,7 @@ window.SITE = {
           ]
         },
         {
-          id: "4e-ch4", num: 4, titre: "Le théorème de Pythagore",
+          id: "4e-ch4", num: 4, exos: true, titre: "Le théorème de Pythagore",
           resume: "Découvrir le théorème, puis calculer une longueur dans un triangle rectangle.",
           seances: [
             {
@@ -1481,7 +1482,7 @@ window.SITE = {
           ]
         }
         ,{
-          id: "4e-ch5", num: 5, titre: "Nombres relatifs : multiplication et division",
+          id: "4e-ch5", num: 5, exos: true, titre: "Nombres relatifs : multiplication et division",
           resume: "Comprendre la règle des signes, puis multiplier, diviser et enchaîner les calculs avec des relatifs.",
           seances: [
             {
@@ -1630,7 +1631,7 @@ window.SITE = {
           ]
         }
         ,{
-          id: "4e-ch6", num: 6, titre: "Égalité de Pythagore : reconnaître un triangle rectangle",
+          id: "4e-ch6", num: 6, exos: true, titre: "Égalité de Pythagore : reconnaître un triangle rectangle",
           resume: "Prouver qu'un triangle est rectangle, ou qu'il ne l'est pas, à partir des longueurs de ses côtés.",
           seances: [
             {
@@ -1737,7 +1738,7 @@ window.SITE = {
           ]
         }
         ,{
-          id: "4e-ch7", num: 7, prive: true, titre: "Expressions littérales",
+          id: "4e-ch7", num: 7, exos: true, prive: true, titre: "Expressions littérales",
           resume: "Écrire avec une lettre, réduire, développer, factoriser et démontrer avec des expressions simples.",
           seances: [
             {
@@ -1846,7 +1847,7 @@ window.SITE = {
           ]
         }
         ,{
-          id: "4e-ch8", num: 8, prive: true, titre: "Thalès",
+          id: "4e-ch8", num: 8, exos: true, prive: true, titre: "Thalès",
           resume: "Un petit triangle dans un grand, des droites parallèles et des longueurs proportionnelles.",
           seances: [
             {

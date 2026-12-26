@@ -370,6 +370,12 @@
       if (info.pret) { VISIBLES.push(info); aCharger.push(c.id); } else BIENTOT.push(info);
     });
     try { var f = JSON.parse(sessionStorage.getItem("exos-filtres-" + cfg.niveau) || "null"); if (f) { F_ETAT.ch = f.ch || ""; F_ETAT.b = typeof f.b === "number" ? f.b : -1; F_ETAT.defi = f.d >= 0 && f.d < 5 ? f.d : -1; } } catch (e) {}
+    /* lien « Exercices » d'un chapitre du site : …/4e-exercices/index.html#4e-ch4 ouvre directement ce chapitre */
+    var vise = location.hash.slice(1);
+    if (VISIBLES.some(function (c) { return c.id === vise; })) {
+      F_ETAT.ch = vise; F_ETAT.b = -1; F_ETAT.defi = -1; sauverFiltres();
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
     var i = 0;
     (function suivant() {
       if (i >= aCharger.length) { pret(); return; }

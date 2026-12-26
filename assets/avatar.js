@@ -5711,6 +5711,28 @@
     l.forEach(function (e) { VG_OBS.observe(e); });
   }
 
+  /* carte « Mon avatar » de la page de la classe (index.html) : elle ne charge pas ce fichier (700 Ko), elle relit ici
+     maths-avatar-vu = { p: points à dépenser, s: allure, i: portrait en petite image } */
+  var VU = "maths-avatar-vu", VU_T = 0;
+  function memoVu(o, so) {
+    if (!o.perso.genre) { try { localStorage.removeItem(VU); } catch (e) {} if (!so) return; }
+    var v = null, c = cfgDe(o), s = o.perso.genre ? JSON.stringify(c) : "";
+    try { v = JSON.parse(localStorage.getItem(VU) || "null"); } catch (e) {}
+    if (!v || typeof v !== "object") v = {};
+    v.p = so;
+    function garder() { try { localStorage.setItem(VU, JSON.stringify(v)); } catch (e) {} }
+    garder();
+    if (!s || (v.s === s && v.i)) return;
+    clearTimeout(VU_T);
+    VU_T = setTimeout(function () {
+      figer(vue(c, "portrait", { alt: "" })).then(function (g) { return versImage(g, 144, 144); }).then(function (k) {
+        var f = document.createElement("canvas"), x = f.getContext("2d"); f.width = f.height = 144;
+        x.fillStyle = "#fff"; x.fillRect(0, 0, 144, 144); x.drawImage(k, 0, 0);
+        v.i = f.toDataURL("image/jpeg", .86); v.s = s; garder();
+      }).catch(function () {});
+    }, 250);
+  }
+
   function rendreBarre(node) {
     if (node) BARRE = node;
     if (!BARRE) return;
@@ -5722,9 +5744,11 @@
       '<button type="button" class="pr-ava" aria-label="Ouvrir mon vestiaire">' + vue(cfgDe(o), "portrait", { alt: "Mon avatar" }) + "</button>" +
       '<div class="pr-info"><span class="pr-pts"><b>' + so + "</b> pts</span>" +
       '<span class="pr-titre">' + esc(titreAffiche(o, g)) + "</span></div>" +
-      '<button type="button" class="pr-btn' + (abordable && o.perso.genre ? " vif" : "") + '"' + (abordable && o.perso.genre ? ' aria-label="Mon vestiaire : tu peux t\'offrir un objet"' : "") + ">" + (o.perso.genre ? "Mon vestiaire" : "Créer mon avatar") + "</button>";
+      '<button type="button" class="pr-btn' + (abordable && o.perso.genre ? " vif" : "") + '"' + (abordable && o.perso.genre ? ' aria-label="Mon vestiaire : tu peux t\'offrir un objet"' : "") + ">" + (o.perso.genre ? "Mon vestiaire" : "Créer mon avatar") + "</button>" +
+      '<p class="pr-regle"><b>1 exercice réussi = ' + VAL[0] + " à " + VAL[4] + " points</b> à dépenser dans ton vestiaire</p>";
     BARRE.querySelector(".pr-ava").addEventListener("click", ouvrir);
     BARRE.querySelector(".pr-btn").addEventListener("click", ouvrir);
+    memoVu(o, so);
   }
 
   function gain(k) {
