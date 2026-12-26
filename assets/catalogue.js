@@ -1290,15 +1290,16 @@ window.SITE = {
             {
               titre: "Simplifier une fraction", duree: "50 min",
               contenu: [
-                "Automatisme, puis on simplifie des fractions avec la décomposition, y compris des fractions supérieures à 1."
+                "On regroupe les cases d'un rectangle : 60/84 devient 5/7. Puis on y arrive en une seule fois, grâce aux facteurs premiers communs.",
+                "On rédige la méthode, on corrige des copies et on calcule le remplissage d'une salle de concert."
               ],
               ressources: ["4e-ch3-s3"],
               retenir: [
-                "On décompose le numérateur et le dénominateur, puis on simplifie par les **facteurs premiers communs**.",
-                "Une fraction est **irréductible** quand il ne reste aucun facteur commun (35/48 l'est déjà).",
+                "Une fraction est **irréductible** quand son numérateur et son dénominateur n'ont **aucun facteur premier commun**. Leur seul diviseur commun est alors 1. Exemple : 35/48.",
+                "Méthode : on décompose le numérateur et le dénominateur, puis on les **divise tous les deux** par le **produit de leurs facteurs premiers communs**.",
                 "La méthode est la même pour une fraction supérieure à 1 : 126/84 = 3/2."
               ],
-              exemple: "60/84 = (2² × 3 × 5)/(2² × 3 × 7) = 5/7.",
+              exemple: "60 = 2² × 3 × 5 et 84 = 2² × 3 × 7. On divise par 2² × 3 = 12 : 60/84 = 5/7.",
               savoir: "rendre une fraction irréductible avec la décomposition."
             },
             {
