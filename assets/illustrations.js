@@ -500,16 +500,16 @@
       '<circle class="f-b s-i" cx="36" cy="36" r="28" stroke-width="3.2"/>' +
       '<path class="f-c s-i" d="M36 36V8A28 28 0 1 1 8 36Z" stroke-width="3.2"/>' +
       '<text class="tx f-b" x="44" y="46" text-anchor="middle" dominant-baseline="central" font-size="20">%</text>'),
-    "4e-ch1-s3-quantite": svg( // calculer un pourcentage d'une quantité : une étiquette de prix −30 %
+    "4e-ch1-s3": svg( // calculer un pourcentage d'une quantité : une étiquette de prix −30 %
       '<path class="f-c s-i" d="M4 13H41L68 36L41 59H4Z" stroke-width="3.2"/>' +
       '<circle class="f-b s-i" cx="13" cy="36" r="3.4" stroke-width="2"/>' +
       '<text class="tx f-b" x="35" y="36.5" text-anchor="middle" dominant-baseline="central" font-size="15">−30%</text>'),
-    "4e-ch1-s3": svg( // les évolutions : une hausse et une baisse
+    "4e-ch1-s4": svg( // les évolutions : une hausse et une baisse
       '<path class="s-i" d="M23 62V22M11 33L23 19L35 33" fill="none" stroke-width="11"/>' +
       '<path class="s-c" d="M23 62V22M11 33L23 19L35 33" fill="none" stroke-width="5"/>' +
       '<path class="s-i" d="M49 10V50M37 39L49 53L61 39" fill="none" stroke-width="11"/>' +
       '<path class="s-s" d="M49 10V50M37 39L49 53L61 39" fill="none" stroke-width="5"/>'),
-    "4e-ch1-s4": svg( // le pourcentage réciproque : on remonte au prix de départ
+    "4e-ch1-s5": svg( // le pourcentage réciproque : on remonte au prix de départ
       '<path class="s-i" d="M16.9 25A22 22 0 1 1 16.9 47" fill="none" stroke-width="11"/>' +
       '<path class="s-c" d="M16.9 25A22 22 0 1 1 16.9 47" fill="none" stroke-width="5"/>' +
       '<path class="f-c s-i" d="M12.4 39.3L22.9 43.5L10.9 50.5Z" stroke-width="2.4"/>' +
