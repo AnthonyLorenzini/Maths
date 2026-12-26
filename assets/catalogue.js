@@ -1305,15 +1305,17 @@ window.SITE = {
             {
               titre: "Problèmes de répartition et bilan", duree: "50 min",
               contenu: [
-                "Automatisme, puis des problèmes de répartition en lots identiques : bouquets, pochettes de badges et de stickers, carrelage."
+                "On répartit 12 roses et 18 tulipes en bouquets identiques. Puis on fabrique tous les diviseurs communs à 60 et 84 avec leurs facteurs premiers communs, pour trouver le plus grand.",
+                "On rédige un problème de répartition, on carrelle un mur, on forme des groupes et on fait le bilan du chapitre."
               ],
               ressources: ["4e-ch3-s4"],
               retenir: [
-                "Pour répartir en lots identiques sans reste, on cherche le **plus grand nombre qui divise les deux quantités**.",
-                "Méthode : on décompose les deux nombres, puis on multiplie leurs facteurs premiers communs.",
-                "Chaque lot contient ensuite quantité ÷ nombre de lots."
+                "Quand on répartit deux quantités en lots identiques, sans reste, le nombre de lots est un **diviseur commun** à ces deux quantités.",
+                "Le nombre **maximal** de lots est leur **plus grand diviseur commun** : le **produit de leurs facteurs premiers communs**. Un facteur répété compte autant de fois qu'il est commun.",
+                "S'il n'y a **aucun** facteur premier commun, on ne peut faire qu'**un seul lot**.",
+                "Pour trouver le contenu d'un lot, on divise chaque quantité par le nombre de lots."
               ],
-              exemple: "12 roses = 2² × 3 et 18 tulipes = 2 × 3² : 2 × 3 = 6 bouquets, chacun avec 2 roses et 3 tulipes.",
+              exemple: "60 bouteilles et 84 barres : 60 = 2² × 3 × 5 et 84 = 2² × 3 × 7. On peut faire 2² × 3 = 12 lots au maximum, chacun avec 5 bouteilles et 7 barres.",
               savoir: "résoudre un problème de répartition en lots identiques."
             },
             {
@@ -1337,7 +1339,7 @@ window.SITE = {
             { id: "4e-ch3-s1", type: "exos", titre: "Séance 1 — Découverte des nombres premiers", resume: "Le crible d'Ératosthène.", ajout: "2026-10-06" },
             { id: "4e-ch3-s2", type: "exos", titre: "Séance 2 — Décomposition en facteurs premiers", resume: "Écrire un nombre comme un produit de nombres premiers.", ajout: "2026-10-06" },
             { id: "4e-ch3-s3", type: "exos", titre: "Séance 3 — Simplifier une fraction", resume: "Rendre une fraction irréductible avec la décomposition.", ajout: "2026-10-06" },
-            { id: "4e-ch3-s4", type: "exos", titre: "Séance 4 — Problèmes de répartition", resume: "Bouquets, pochettes et carrelage : le plus grand nombre de lots.", ajout: "2026-10-06" },
+            { id: "4e-ch3-s4", type: "exos", titre: "Séance 4 — Problèmes de répartition et bilan", resume: "Le plus grand nombre de lots identiques, grâce au plus grand diviseur commun.", ajout: "2026-10-06" },
             { id: "4e-ch3-s5", type: "exos", titre: "Séance 5 (AP) — Problèmes de répartition en groupe", resume: "Le butin, les trois piles, qui dit vrai et le marchand : la fiche du groupe, avec astuces et solutions.", ajout: "2026-11-03" },
             { id: "4e-ch3-minijeux", type: "jeu", titre: "Mini-jeux — Nombres premiers", resume: "Crible, décompositions et défis, à volonté.", ajout: "2026-10-06" }
           ]

@@ -72,13 +72,14 @@
 
       <div class="card c4">
         <h2>Problèmes de répartition</h2>
-        <p>Pour répartir en lots identiques (sans reste), on cherche le <b>plus grand nombre qui divise les deux quantités</b>.</p>
-        <div class="formula">On décompose les 2 nombres, on multiplie leurs <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs</div>
-        <p class="example">Ex. : 12 roses et 18 tulipes → 12=2²×3, 18=2×3² → facteurs communs 2×3=6 → 6 bouquets max.</p>
+        <p>Quand on répartit deux quantités en lots identiques, sans reste, le nombre de lots est un <b><span class="gl" data-t="diviseur-commun">diviseur commun</span></b> à ces deux quantités. Le nombre <b>maximal</b> de lots est leur <b>plus grand diviseur commun</b>.</p>
+        <div class="formula">Plus grand diviseur commun = <span class="gl" data-t="produit">produit</span> des <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs</div>
+        <p>Un facteur répété compte autant de fois qu'il est commun. S'il n'y a aucun facteur premier commun, on ne peut faire qu'<b>un seul lot</b>.</p>
+        <p class="example">Exemple : 60 = 2² × 3 × 5 et 84 = 2² × 3 × 7. On peut faire 2² × 3 = 12 lots au maximum.</p>
         <div class="calc">
           <div class="calc-title">Calcule le nombre max de lots</div>
           <div class="calc-row">
-            <input type="number" id="r-a" value="12"> et <input type="number" id="r-b" value="18">
+            <input type="number" id="r-a" value="60"> et <input type="number" id="r-b" value="84">
             <button class="calc-btn" onclick="repartition()">Calculer</button>
           </div>
           <div class="calc-result" id="r-r"></div>
@@ -141,9 +142,9 @@ function repartition(){
   const a = parseInt(document.getElementById('r-a').value);
   const b = parseInt(document.getElementById('r-b').value);
   const el = document.getElementById('r-r');
-  if (isNaN(a) || isNaN(b)) { el.textContent = "Entre deux entiers."; return; }
+  if (!(a>0) || !(b>0)) { el.textContent = "Entre deux entiers supérieurs à 0."; return; }
   const g = gcd(a,b);
-  el.innerHTML = `Maximum <b>${g} lots</b>, chacun avec ${a/g} et ${b/g}.`;
+  el.innerHTML = `Maximum : <b>${g} lot${g>1?"s":""}</b>. Contenu d'un lot : ${a/g} et ${b/g}.`;
 }
 testPrime(); decompose(); simplify(); repartition();
 </script>

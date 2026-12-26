@@ -3,115 +3,316 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Séance 4 — Problèmes de répartition et bilan du chapitre</title>
+<title>Séance 4 — Problèmes de répartition et bilan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
 <style id="nuance-chapitre">:root{--bg:#fff8f4;--grid:#f2d8cc}</style>
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style>
+/* Séance « Problèmes de répartition » : ce qui est propre à cette page */
+:root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
+[hidden]{display:none!important}
+header{position:relative}
+.n4 header{padding-right:150px}
+.masc{position:absolute;right:18px;bottom:0;width:104px;height:104px;animation:none}
+@media(max-width:560px){.n4 header{padding-right:84px}.masc{width:66px;height:66px;right:10px}.badge{width:46px;height:46px;font-size:1.4rem}}
+.act{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--amber));border-radius:8px;padding:14px 16px;min-width:0}
+.act h2{margin:0 0 4px;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.act h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.act p{margin:4px 0}
+.scene{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:#fff}
+.scene svg{overflow:visible;display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.scene text{font-family:var(--f-num);font-weight:700}
+.cap{font-size:1.2rem;font-weight:600;line-height:1.4;min-height:2.8em;padding:10px 0 0}
+.cap .q{color:var(--red)}
+.cap b,.num{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prin{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.prin:disabled,.toggle-btn:disabled{opacity:.4;cursor:default}
+.toggle-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpt{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+/* animations */
+.ap{animation:ap .45s ease both}@keyframes ap{from{opacity:0}to{opacity:1}}
+.cap{overflow-wrap:break-word}
+.scene svg.pt{max-width:700px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:700 1.12em/1.15 var(--f-num);margin:2px 3px;white-space:nowrap}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tr{transition:opacity .7s,stroke .2s}
+/* cahier */
+.meth{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;margin-top:10px;align-items:start}
+.feuille{border:2px solid var(--line);border-radius:8px;background:#fff repeating-linear-gradient(#fff 0 43px,#c3d1ec 43px 44px);padding:0 12px;min-height:356px;font:700 clamp(1.1rem,4.6vw,1.4rem)/44px var(--f-num)}
+.feuille .lf{height:88px;display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+.feuille .lf .fr{line-height:1.2}
+.feuille .lf{margin:0 -12px;padding:0 12px;background:linear-gradient(#fff,#fff) 0 0/100% 86px no-repeat}
+.feuille .fin{color:var(--ok)}
+.nw{white-space:nowrap}
+@media(min-width:900px){.meth{grid-template-columns:minmax(0,540px) minmax(0,1fr)}.meth .cap{font-size:1.3rem;min-height:7.2em}.exo.plus{grid-column:1/-1}}
+/* bilan et exercices */
+.retenir h2{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase}
+.retenir{box-shadow:0 5px 0 var(--amber)}
+.retenir li{margin:5px 0}
+.concl{margin-top:10px;background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;font-size:1.12rem}
+.nbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nbs>span{font:700 1.35rem/1 var(--f-num);border:2px solid var(--ink);border-radius:8px;padding:8px 13px;background:var(--fill-2)}
+.defi{margin-top:12px;border:2px dashed var(--red);border-radius:8px;padding:8px 12px;background:#fff7e0}
+.defi b:first-child{color:var(--red)}
+.exo.plus{border-style:dashed;border-color:var(--red)}
+.sol-l{margin:4px 0;padding-left:20px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.panel p{margin:6px 0 0}
+.imp{color:var(--blue);font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.cmd,.btn-row{display:none}}
+@media(max-width:560px){.n4 header{padding-right:14px}.n4 .masc{display:none}.n4 h1{font-size:1.55rem}.n4 header>div{min-width:0}}
+/* propre à la répartition */
+.fl{transition:transform .8s cubic-bezier(.4,0,.3,1)}
+.feuille>div>div,.feuille>div{overflow-wrap:break-word}
+.fig{display:block;width:100%;height:auto;margin:8px auto}
+.fig text{font:700 19px var(--f-num);fill:#1b2a5e}
+.nbs>span b{color:var(--blue);margin-right:6px}
+@media(min-width:900px){.exo.large{grid-column:1/-1}}
+</style>
 </head>
 <body class="n4">
 <div class="page">
   <header>
     <div class="badge">S4</div>
     <div>
-      <h1>Problèmes de répartition et bilan du chapitre</h1>
-      <div class="subtitle">Chapitre 3 — Divisibilité et nombres premiers — 4e — Séance 4</div>
+      <h1>Problèmes de répartition et bilan</h1>
+      <div class="subtitle">Chapitre 3 · Séance 4 · Divisibilité et nombres premiers</div>
     </div>
+    <svg class="masc" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1b2a5e" stroke-width="2"><path d="M18 20L30 42M30 16V42M42 20L30 42" stroke="#fff" stroke-width="3"/><circle cx="17" cy="16" r="7" fill="#e0402f"/><circle cx="43" cy="16" r="7" fill="#e0402f"/><path d="M22 6l4 4 4-6 4 6 4-4v8a8 8 0 0 1-16 0z" fill="#ffc61a"/><path d="M15 32H45L30 57Z" fill="#fff"/></g></svg>
   </header>
-  <div class="objectifs"><b>Objectifs :</b> résoudre un problème de répartition en lots identiques en cherchant le plus grand nombre qui divise deux quantités, avec une autonomie croissante.</div>
-  <div class="automatisme">
-    <h2>Automatisme</h2>
-    <ol><li>Décompose 18 en <span class="gl" data-t="facteur-premier">facteurs premiers</span>.</li><li>Décompose 24 en <span class="gl" data-t="facteur-premier">facteurs premiers</span>.</li><li><span class="gl" data-t="facteur-premier">Facteurs premiers</span> communs à 18 et 24 ?</li><li>7 × 8 =</li><li>Le <span class="gl" data-t="triangle">triangle</span> EFG est <span class="gl" data-t="rectangle">rectangle</span> en E. Quel côté est l'<span class="gl" data-t="hypotenuse">hypoténuse</span> ?</li><li>3² × 2 =</li></ol>
-    <button class="toggle-btn solution" onclick="toggle('auto-corrige')">✅ Voir les réponses</button>
-    <div class="reveal-panel" id="auto-corrige">Corrigé : 2 × 3² ; 2³ × 3 ; 2 et 3 ; 56 ; [FG] (le côté en face de l'<span class="gl" data-t="angle-droit">angle droit</span>, qui ne touche pas E) ; 18</div>
-  </div>
-  <div class="methode"><b class="tag">Méthode</b>Un fleuriste a 12 roses et 18 tulipes, et veut faire des bouquets identiques avec toutes les fleurs. 12=2²×3, 18=2×3². <span class="gl" data-t="facteur-premier">Facteurs premiers</span> communs : 2×3=6. Il peut donc faire <b>6 bouquets</b> <span class="gl" data-t="maximum">maximum</span>, chacun avec 2 roses et 3 tulipes.</div>
+
+  <section class="act" style="--cc:#e0402f">
+    <h2>Des bouquets identiques</h2>
+    <p>Un fleuriste a <b>12 roses</b> et <b>18 tulipes</b>. Il veut faire des bouquets <b>identiques</b> avec <b>toutes</b> les fleurs.</p>
+    <div class="scene"><svg class="pt" id="g-svg" viewBox="0 0 760 250" role="img" aria-label="12 roses et 18 tulipes, réparties en bouquets identiques"></svg></div>
+    <div class="cap" id="g-cap" aria-live="polite">Le nombre de bouquets doit diviser 12 et 18. On peut en faire 6 au maximum : 2 roses et 3 tulipes par bouquet.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="g-next">C'est parti ▶</button><button class="toggle-btn" id="g-prev">◀ Revenir</button><button class="toggle-btn" id="g-re">Rejouer ↻</button><span class="cpt" id="g-cpt"></span></div>
+  </section>
+
+  <section class="act" style="--cc:#1f56d6">
+    <h2>Activité 1 · Le plus grand nombre de lots</h2>
+    <p>Une association prépare des colis identiques avec <b>60 bouteilles d'eau</b> et <b>84 barres de céréales</b>, sans reste.</p>
+    <p><b>Dans ton cahier :</b> trouve tous les nombres de colis possibles. Quel est le plus grand ?</p>
+    <div class="scene"><svg class="pt" id="f-svg" viewBox="0 0 760 372" role="img" aria-label="Les diviseurs communs à 60 et 84 sont fabriqués avec les facteurs premiers communs 2, 2 et 3"></svg></div>
+    <div class="cap" id="f-cap" aria-live="polite">Avec les facteurs communs 2, 2 et 3, on fabrique tous les diviseurs communs. Le plus grand est 2 × 2 × 3 = 12.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="f-next">C'est parti ▶</button><button class="toggle-btn" id="f-prev">◀ Revenir</button><button class="toggle-btn" id="f-re">Rejouer ↻</button><span class="cpt" id="f-cpt"></span><button class="toggle-btn" id="f-cb" onclick="toggle2(&#39;f-concl&#39;,this)" aria-expanded="false">Ce qu&#39;on découvre</button></div>
+    <div class="concl" id="f-concl" hidden>Le nombre de colis est un <b><span class="gl" data-t="diviseur-commun">diviseur commun</span></b> à 60 et 84.<br>Le plus grand diviseur commun est le <b>produit de tous les <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs</b> : 2 × 2 × 3 = <b class="num">12</b>. C'est le nombre par lequel on a divisé pour simplifier <span class="fr"><span>60</span><span class="sr">/</span><span>84</span></span>.</div>
+  </section>
+
+  <section class="act" style="--cc:#17703f">
+    <h2>Activité 2 · Rédiger</h2>
+    <p>Un collège a <b>56 cahiers</b> et <b>140 stylos</b>. Il prépare des kits identiques, sans reste.</p>
+    <p>Combien de kits peut-il faire <b>au maximum</b> ? Que contient alors chaque kit ? Rédige d'abord dans ton cahier, puis compare.</p>
+    <div class="meth">
+      <div class="feuille" id="r-page"><div>56 = 2³ × 7</div><div>140 = 2² × 5 × 7</div><div>2² × 7 = 28</div><div>On peut faire 28 kits au maximum.</div><div>Chaque kit contient 2 cahiers et 5 stylos.</div></div>
+      <div>
+        <div class="cap" id="r-cap" aria-live="polite">28 est le plus grand diviseur commun à 56 et 140.</div>
+        <div class="cmd"><button class="toggle-btn prin" id="r-next">C'est parti ▶</button><button class="toggle-btn" id="r-prev">◀ Revenir</button><button class="toggle-btn" id="r-re">Rejouer ↻</button><span class="cpt" id="r-cpt"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="retenir">
+    <h2>À retenir</h2>
+    <ul>
+      <li>Quand on répartit deux quantités en lots identiques, sans reste, le nombre de lots est un <b><span class="gl" data-t="diviseur-commun">diviseur commun</span></b> à ces deux quantités.</li>
+      <li>Le nombre <b>maximal</b> de lots est leur <b>plus grand diviseur commun</b>. C'est le <b>produit de leurs facteurs premiers communs</b>. Un facteur répété compte autant de fois qu'il est commun.</li>
+      <li>S'il n'y a <b>aucun</b> facteur premier commun, on ne peut faire qu'<b>un seul lot</b>.</li>
+      <li>Pour trouver le contenu d'un lot, on divise chaque quantité par le nombre de lots.</li>
+    </ul>
+    <p class="note" style="margin:8px 0 0">Exemple : 60 = <b>2² × 3</b> × 5 et 84 = <b>2² × 3</b> × 7. Le nombre maximal de lots est 2² × 3 = 12. Chaque lot contient 60 ÷ 12 = 5 bouteilles et 84 ÷ 12 = 7 barres.</p>
+  </section>
+
   <div class="section-title">Exercices</div>
 
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 1</div>
-      <p>Pour le stand de merchandising d'un concert, un organisateur a 48 badges et 36 stickers. Il veut préparer des pochettes identiques en utilisant tous les articles.<br><span class='q'>a) Donne les <span class="gl" data-t="decomposition">décompositions en facteurs premiers</span> de 48 et de 36.</span><br><span class='q'>b) Quels sont leurs <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs ?</span><br><span class='q'>c) Quel est le plus grand nombre de pochettes identiques possible, et que contient chaque pochette ?</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-0')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-0')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-0"><span class="label">Astuce</span>Suis les 3 étapes dans l'ordre : décompose, trouve les facteurs communs, puis multiplie-les pour avoir le nombre de pochettes.</div>
-      <div class="panel solution-panel" id="solution-0"><span class="label">Solution</span>a) 48 = 2⁴ × 3 et 36 = 2² × 3². b) Facteurs communs : 2² × 3. c) 2² × 3 = 12, donc <b>12 pochettes</b> <span class="gl" data-t="maximum">maximum</span>, chacune avec 4 badges et 3 stickers.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 2</div>
-      <p>Dans chaque situation, trouve le plus grand nombre de lots identiques possible en utilisant tout le matériel, et dis ce que contient un lot :<br><span class='q'>a) 36 crayons et 24 gommes</span><br><span class='q'>b) 54 cahiers et 90 stylos</span><br><span class='q'>c) 28 billes rouges et 45 billes bleues</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-1')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-1')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-1"><span class="label">Astuce</span>Même méthode que l'exercice précédent, mais sans les étapes. Pour c), regarde bien les facteurs communs : y en a-t-il ?</div>
-      <div class="panel solution-panel" id="solution-1"><span class="label">Solution</span>a) 36 = 2²×3² et 24 = 2³×3, facteurs communs 2²×3 = 12 : <b>12 lots</b> de 3 crayons et 2 gommes. b) 54 = 2×3³ et 90 = 2×3²×5, facteurs communs 2×3² = 18 : <b>18 lots</b> de 3 cahiers et 5 stylos. c) 28 = 2²×7 et 45 = 3²×5 n'ont aucun facteur commun : on ne peut faire qu'<b>un seul lot</b>, qui contient toutes les billes.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 3</div>
-      <p>Pour une kermesse, des bénévoles ont préparé des sachets identiques en utilisant tous leurs articles. Chaque sachet contient 4 cookies et 7 bonbons, et il y a 9 sachets.<br><span class='q'>a) Combien de cookies et de bonbons les bénévoles avaient-ils au départ ?</span><br><span class='q'>b) Avaient-ils fait le plus grand nombre de sachets possible ? Justifie avec les <span class="gl" data-t="decomposition">décompositions en facteurs premiers</span>.</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-2')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-2')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-2"><span class="label">Astuce</span>Pour a), calcule le contenu total des 9 sachets. Pour b), cherche les <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs aux deux quantités trouvées.</div>
-      <div class="panel solution-panel" id="solution-2"><span class="label">Solution</span>a) 9 × 4 = 36 cookies et 9 × 7 = 63 bonbons. b) 36 = 2²×3² et 63 = 3²×7 : facteurs communs 3² = 9. Le plus grand nombre de sachets possible est <b>9</b> : oui, ils avaient fait le <span class="gl" data-t="maximum">maximum</span>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 4</div>
-      <p>Un fleuriste a 24 roses et 36 tulipes. Pour faire des bouquets identiques avec toutes ses fleurs, Théo propose de faire 6 bouquets, avec 4 roses et 6 tulipes dans chacun.<br><span class='q'>a) Vérifie que le partage proposé par Théo est possible.</span><br><span class='q'>b) Théo a-t-il trouvé le plus grand nombre de bouquets possible ? Justifie avec les <span class="gl" data-t="decomposition">décompositions en facteurs premiers</span>.</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-3')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-3')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-3"><span class="label">Astuce</span>Un partage possible n'est pas forcément le meilleur : cherche le plus grand nombre qui divise à la fois 24 et 36.</div>
-      <div class="panel solution-panel" id="solution-3"><span class="label">Solution</span>a) 24 ÷ 6 = 4 et 36 ÷ 6 = 6 : le partage est possible. b) 24 = 2³×3 et 36 = 2²×3², facteurs communs 2²×3 = 12. On peut faire <b>12 bouquets</b>, chacun avec 2 roses et 3 tulipes. Théo n'a donc pas trouvé le <span class="gl" data-t="maximum">maximum</span> : il a oublié un facteur 2.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 5</div>
-      <p>Un organisateur d'événement doit répartir 360 chaises et 240 tables identiques dans plusieurs salles identiques, en utilisant tout le matériel.<br><span class='q'>a) Quel est le plus grand nombre de salles identiques possible ?</span><br><span class='q'>b) S'il ne dispose finalement que de 90 tables (au lieu de 240) pour les mêmes 360 chaises, ce nombre de salles change-t-il ? Justifie en refaisant le raisonnement avec les nouvelles quantités.</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-4')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-4')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-4"><span class="label">Astuce</span>Pour la question b), refais tout le raisonnement de la question a) mais avec les nouvelles quantités (360 et 90).</div>
-      <div class="panel solution-panel" id="solution-4"><span class="label">Solution</span>a) 360 = 2³×3²×5 et 240 = 2⁴×3×5, facteurs communs 2³×3×5 = 120 → <b>120 salles</b> (3 chaises et 2 tables chacune). b) 90 = 2×3²×5, facteurs communs avec 360 : 2×3²×5 = 90 → le nombre <b>change</b>, il passe à <b>90 salles</b> (4 chaises et 1 table chacune).</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 6</div>
-      <p>On veut carreler un mur rectangulaire de 240 cm sur 180 cm avec des carreaux <span class="gl" data-t="carre">carrés</span> tous identiques, sans aucune découpe, et les plus grands possible.<br><span class='q'>a) Quelle est la <span class="gl" data-t="longueur">longueur</span> du côté d'un carreau ?</span><br><span class='q'>b) Combien de carreaux faut-il ?</span></p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-5')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-5')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-5"><span class="label">Astuce</span>Le côté du carreau doit diviser 240 et 180 : cherche le plus grand nombre qui divise les deux <span class="gl" data-t="longueur">longueurs</span>.</div>
-      <div class="panel solution-panel" id="solution-5"><span class="label">Solution</span>a) 240 = 2⁴×3×5 et 180 = 2²×3²×5, facteurs communs 2²×3×5 = 60 : le côté mesure <b>60 cm</b>. b) 240 ÷ 60 = 4 carreaux dans la <span class="gl" data-t="longueur">longueur</span> et 180 ÷ 60 = 3 dans la hauteur : 4 × 3 = <b>12 carreaux</b>.</div>
-    </div><div class="advanced-title">Pour aller plus loin</div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★★</span> Exercice 7 (question ouverte)</div>
-      <p>Pourquoi la <span class="gl" data-t="decomposition">décomposition en facteurs premiers</span> permet-elle de trouver directement le plus grand nombre de lots identiques possible, plutôt que de tester au hasard plusieurs nombres de lots ? Explique avec tes mots ce que représentent les <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs dans ce type de problème.</p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-6')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-6')">✅ Piste de correction</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-6"><span class="label">Astuce</span>Repense à ce que représente un <span class="gl" data-t="facteur-premier">facteur premier</span> commun : c'est un nombre qui divise à la fois les deux quantités de départ.</div>
-      <div class="panel solution-panel" id="solution-6"><span class="label">Piste de correction</span>Les <span class="gl" data-t="facteur-premier">facteurs premiers</span> communs représentent tous les nombres qui divisent à la fois les deux quantités de départ. En les multipliant tous ensemble, on obtient directement le plus grand nombre qui divise les deux quantités, sans avoir à tester un par un tous les <span class="gl" data-t="diviseur">diviseurs</span> possibles : c'est une méthode systématique, plus sûre qu'un essai au hasard.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★★</span> Exercice 8</div>
-      <p>Un traiteur prépare des plateaux identiques avec toute sa nourriture : 60 sandwichs, 90 boissons et 45 desserts. Quel est le plus grand nombre de plateaux possible, et que contient chaque plateau ?</p>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-7')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-7')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-7"><span class="label">Astuce</span>Décompose les trois nombres et garde les <span class="gl" data-t="facteur-premier">facteurs premiers</span> présents dans les trois décompositions.</div>
-      <div class="panel solution-panel" id="solution-7"><span class="label">Solution</span>60 = 2²×3×5, 90 = 2×3²×5 et 45 = 3²×5. Facteurs communs aux trois : 3 × 5 = 15. On peut faire <b>15 plateaux</b>, chacun avec 4 sandwichs, 6 boissons et 3 desserts.</div>
-    </div>
-  <footer>Cherche seul(e) d'abord. Utilise l'astuce si tu bloques, puis vérifie avec la solution.</footer>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★</span> Exercice 1 · Combien de lots ?</div>
+    <p>On répartit <b>tout</b> le matériel en lots identiques.</p><div class="nbs"><span>36 crayons et 24 gommes</span><span>54 cahiers et 90 stylos</span><span>28 billes rouges et 45 billes bleues</span></div><p><span class="q">a) Décompose les deux nombres en <span class="gl" data-t="facteur-premier">facteurs premiers</span>.</span><br><span class="q">b) Quel est le plus grand nombre de lots possible ?</span><br><span class="q">c) Que contient alors chaque lot ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Les deux quantités sont deux entiers qui se suivent, comme 35 et 36. Quel est le plus grand nombre de lots possible ? Justifie que la réponse est toujours la même.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>Calcule le <span class="gl" data-t="produit">produit</span> des facteurs premiers communs. Pour les billes : y a-t-il un facteur commun ?<p><b>Défi :</b> si un nombre divise les deux quantités, il divise aussi leur différence.</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span><b>Crayons et gommes.</b> 36 = 2² × 3² et 24 = 2³ × 3. Produit des facteurs communs : 2² × 3 = 12.<br><b>12 lots</b> au maximum, avec 3 crayons et 2 gommes chacun.
+<p><b>Cahiers et stylos.</b> 54 = 2 × 3³ et 90 = 2 × 3² × 5. Produit des facteurs communs : 2 × 3² = 18.<br><b>18 lots</b> au maximum, avec 3 cahiers et 5 stylos chacun.</p>
+<p><b>Billes.</b> 28 = 2² × 7 et 45 = 3² × 5 : aucun facteur premier commun.<br><b>Un seul lot</b> est possible. Il contient toutes les billes.</p>
+<p><b>Défi : un seul lot.</b> Le nombre de lots divise les deux quantités, donc il divise leur différence. Cette différence est égale à 1, et 1 est le seul diviseur de 1.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 2 · Le bon produit</div>
+    <p>On prépare des pochettes identiques avec <b class="num">48</b> badges et <b class="num">36</b> stickers, sans reste.</p><p>48 = 2⁴ × 3 et 36 = 2² × 3².</p><div class="nbs"><span><b>A</b>2 × 3</span><span><b>B</b>2² × 3</span><span><b>C</b>2⁴ × 3²</span></div><p><span class="q">a) Quel produit donne le plus grand nombre de pochettes ? Que contient alors chaque pochette ?</span><br><span class="q">b) Calcule les deux autres produits. Explique pourquoi chacun ne convient pas.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Trouve tous les entiers de 1 à 100 dont le plus grand <span class="gl" data-t="diviseur-commun">diviseur commun</span> avec 48 est égal à 12.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span>Combien de facteurs 2 sont communs à 48 et 36 ? Et combien de facteurs 3 ?<p><b>Défi :</b> ces nombres sont des <span class="gl" data-t="multiple">multiples</span> de 12. Lesquels faut-il éliminer ?</p></div>
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) <b>Produit B.</b> Deux facteurs 2 et un facteur 3 sont communs : 2² × 3 = <b>12 pochettes</b>.<br>48 ÷ 12 = 4 et 36 ÷ 12 = 3 : chaque pochette contient <b>4 badges et 3 stickers</b>.
+<p>b) <b>A</b> : 2 × 3 = 6. C'est un diviseur commun, mais pas le plus grand. Il manque un facteur 2 commun.</p>
+<p><b>C</b> : 2⁴ × 3² = 144. C'est impossible : il n'y a que 48 badges. Ce produit utilise des facteurs qui ne sont pas communs.</p>
+<p><b>Défi : 12, 36, 60 et 84.</b> Un tel nombre s'écrit 12 × k. Or 48 = 12 × 4 et 4 = 2². Si k est pair, 24 est aussi un diviseur commun. Il faut donc que k soit impair : k = 1, 3, 5 ou 7. Ensuite, 12 × 9 = 108 dépasse 100.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 3 · Le carrelage</div>
+    <p>On carrelle ce mur avec des carreaux <span class="gl" data-t="carre">carrés</span> identiques, sans aucune découpe. Le côté d'un carreau est un nombre entier de centimètres.</p><svg class="fig" style="max-width:300px" viewBox="0 0 300 206" role="img" aria-label="Mur rectangulaire de 240 cm sur 180 cm"><rect x="8" y="8" width="208" height="156" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3"/><text x="112" y="190" text-anchor="middle">240 cm</text><text x="224" y="92">180 cm</text></svg><p><span class="q">a) Quelle est la plus grande <span class="gl" data-t="longueur">longueur</span> possible pour le côté d'un carreau ?</span><br><span class="q">b) Combien de carreaux faut-il alors ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> On veut utiliser <b>moins de 100 carreaux</b>. Quelles longueurs sont possibles pour le côté ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a3',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s3',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a3"><span class="label">Astuce</span>Le côté doit <span class="gl" data-t="diviseur">diviser</span> 240 et 180.<p><b>Défi :</b> les diviseurs communs à 240 et 180 sont les diviseurs du plus grand d'entre eux.</p></div>
+    <div class="panel solution-panel" id="s3"><span class="label">Solution</span>a) 240 = 2⁴ × 3 × 5 et 180 = 2² × 3² × 5. Produit des facteurs communs : 2² × 3 × 5 = 60.<br>Le côté mesure au maximum <b>60 cm</b>.<p>b) 240 ÷ 60 = 4 et 180 ÷ 60 = 3. Il faut 4 × 3 = <b>12 carreaux</b>.</p><svg class="fig" style="max-width:300px" viewBox="0 0 300 206" role="img" aria-label="Mur rectangulaire de 240 cm sur 180 cm"><rect x="8" y="8" width="208" height="156" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3"/><path d="M60 8V164" stroke="#1b2a5e" stroke-width="2"/><path d="M112 8V164" stroke="#1b2a5e" stroke-width="2"/><path d="M164 8V164" stroke="#1b2a5e" stroke-width="2"/><path d="M8 60H216" stroke="#1b2a5e" stroke-width="2"/><path d="M8 112H216" stroke="#1b2a5e" stroke-width="2"/><text x="112" y="190" text-anchor="middle">240 cm</text><text x="224" y="92">180 cm</text></svg>
+<p><b>Défi : 30 cm et 60 cm.</b> Le côté est un diviseur de 60.<br>60 cm : 12 carreaux. 30 cm : 8 × 6 = 48 carreaux.<br>20 cm : 12 × 9 = 108 carreaux, c'est trop. Avec un côté plus petit, il en faut encore plus.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 4 · La journée sportive</div>
+    <p><b class="num">72</b> élèves de 4e et <b class="num">96</b> élèves de 3e participent. On répartit tous les élèves en groupes identiques : chaque groupe a le même nombre d'élèves de 4e et le même nombre d'élèves de 3e que les autres.</p><p><span class="q">a) Quel est le plus grand nombre de groupes possible ? Donne la composition d'un groupe.</span><br><span class="q">b) Il faut un adulte par groupe, et il n'y a que <b>10 adultes</b>. Combien de groupes peut-on former au maximum ? Donne la composition d'un groupe.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Des élèves de 4e s'ajoutent aux 72. Combien en faut-il au minimum pour que le plus grand nombre de groupes possible soit exactement 48 ? Il y a toujours 96 élèves de 3e.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a4',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s4',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a4"><span class="label">Astuce</span>b) Le nombre de groupes est un diviseur commun à 72 et 96. Écris-les tous.<p><b>Défi :</b> le nouveau nombre d'élèves de 4e est un multiple de 48. Vérifie bien le <b>plus grand</b> diviseur commun.</p></div>
+    <div class="panel solution-panel" id="s4"><span class="label">Solution</span>a) 72 = 2³ × 3² et 96 = 2⁵ × 3. Produit des facteurs communs : 2³ × 3 = 24.<br><b>24 groupes</b> au maximum, avec 3 élèves de 4e et 4 élèves de 3e chacun.
+<p>b) Les diviseurs communs à 72 et 96 sont les diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12 et 24. Le plus grand qui ne dépasse pas 10 est 8.<br><b>8 groupes</b>, avec 9 élèves de 4e et 12 élèves de 3e chacun.</p>
+<p><b>Défi : 72 élèves.</b> Le nombre d'élèves de 4e doit être un multiple de 48 supérieur à 72 : 96, 144…<br>Avec 96 élèves de 4e et 96 de 3e, on pourrait former 96 groupes : 96 ne convient pas.<br>Avec 144 = 2⁴ × 3² et 96 = 2⁵ × 3, le plus grand diviseur commun est 2⁴ × 3 = 48. Il faut donc 144 − 72 = 72 élèves de plus.</p></div>
+  </div>
+  <div class="exo large">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 5 · Bilan du chapitre</div>
+    <p><span class="q">a) 87, 91 et 97 : lequel est un <span class="gl" data-t="nombre-premier">nombre premier</span> ? Justifie pour les trois.</span><br><span class="q">b) Décompose 132 et 156 en facteurs premiers.</span><br><span class="q">c) Écris <span class="fr"><span>132</span><span class="sr">/</span><span>156</span></span> sous forme <span class="gl" data-t="irreductible">irréductible</span>.</span><br><span class="q">d) On répartit 132 romans et 156 bandes dessinées en lots identiques, sans reste. Combien de lots au maximum ? Que contient chaque lot ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> p et q sont deux nombres premiers différents. On pose A = p² × q et B = p × q². Écris <span class="fr"><span>A</span><span class="sr">/</span><span>B</span></span> sous forme irréductible, puis donne le plus grand diviseur commun à A et B.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a5',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s5',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a5"><span class="label">Astuce</span>a) Teste la divisibilité par 2, 3, 5 et 7.<br>c) et d) Le même nombre sert dans les deux questions.<p><b>Défi :</b> p² × q = p × p × q.</p></div>
+    <div class="panel solution-panel" id="s5"><span class="label">Solution</span>a) <b>97</b> est premier : il n'est divisible ni par 2, ni par 3, ni par 5, ni par 7, et il est inférieur à 100.<br>87 = 3 × 29 et 91 = 7 × 13 ne sont pas premiers.
+<p>b) 132 = <b>2² × 3 × 11</b> et 156 = <b>2² × 3 × 13</b>.</p>
+<p>c) On divise par 2² × 3 = 12 : <span class="nw"><span class="fr"><span>132</span><span class="sr">/</span><span>156</span></span> = <b><span class="fr"><span>11</span><span class="sr">/</span><span>13</span></span></b></span></p>
+<p>d) 12 est aussi le plus grand diviseur commun : <b>12 lots</b> au maximum, avec 11 romans et 13 bandes dessinées chacun.</p>
+<p><b>Défi :</b> A = p × p × q et B = p × q × q. Produit des facteurs communs : <b>p × q</b>. C'est le plus grand diviseur commun.<br>On divise A et B par p × q : <span class="nw"><span class="fr"><span>A</span><span class="sr">/</span><span>B</span></span> = <b><span class="fr"><span>p</span><span class="sr">/</span><span>q</span></span></b>.</span></p></div>
+  </div>
+  <div class="exo plus">
+    <div class="exo-title"><span class="stars">★★★</span> Pour aller plus loin · Découper des carrés</div>
+    <p>Dans un rectangle, on découpe le plus grand carré possible. On recommence avec le rectangle qui reste, jusqu'à n'avoir que des carrés. Voici le résultat pour un rectangle de 30 sur 12.</p><svg class="fig" style="max-width:400px" viewBox="0 0 400 186" role="img" aria-label="Un rectangle de 30 sur 12 découpé en deux carrés de côté 12 et deux carrés de côté 6"><g stroke="#1b2a5e" stroke-width="3"><rect x="8" y="8" width="132" height="132" fill="#fff4b8"/><rect x="140" y="8" width="132" height="132" fill="#fff4b8"/><rect x="272" y="8" width="66" height="66" fill="#ffc61a"/><rect x="272" y="74" width="66" height="66" fill="#ffc61a"/></g><g text-anchor="middle"><text x="74" y="81">12</text><text x="206" y="81">12</text><text x="305" y="48">6</text><text x="305" y="114">6</text><text x="173" y="168">30</text></g><text x="348" y="81">12</text></svg><p><span class="q">a) Vérifie que le côté du plus petit carré est le plus grand diviseur commun à 30 et 12.</span><br><span class="q">b) Fais le même découpage avec un rectangle de 56 sur 20. Quel est le côté du plus petit carré ? Vérifie avec les décompositions.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Utilise cette méthode pour trouver le plus grand diviseur commun à <b class="num">299</b> et <b class="num">221</b>, puis simplifie <span class="fr"><span>221</span><span class="sr">/</span><span>299</span></span>.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a6',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s6',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a6"><span class="label">Astuce</span>b) Commence par deux carrés de côté 20. Quelles sont les dimensions du rectangle qui reste ?<p><b>Défi :</b> fais les soustractions sans dessiner. Le premier rectangle qui reste mesure 221 sur 78.</p></div>
+    <div class="panel solution-panel" id="s6"><span class="label">Solution</span>a) 30 = 2 × 3 × 5 et 12 = 2² × 3. Produit des facteurs communs : 2 × 3 = <b>6</b>. C'est bien le côté du plus petit carré.
+<p>b) Deux carrés de côté 20 : il reste 20 sur 16.<br>Un carré de côté 16 : il reste 16 sur 4.<br>Quatre carrés de côté 4 : il ne reste rien. Le plus petit carré a pour côté <b>4</b>.<br>Vérification : 56 = 2³ × 7 et 20 = 2² × 5. Le plus grand diviseur commun est 2² = 4.</p>
+<p><b>Pourquoi ça marche ?</b> À chaque découpe, on soustrait une longueur à l'autre. Un nombre qui divise les deux longueurs divise aussi leur différence : les diviseurs communs restent les mêmes jusqu'au bout.</p>
+<p><b>Défi : 13.</b> 299 − 221 = 78 : il reste 221 sur 78.<br>221 − 2 × 78 = 65 : il reste 78 sur 65.<br>78 − 65 = 13 : il reste 65 sur 13.<br>65 = 5 × 13 : il ne reste rien. Le plus grand diviseur commun est 13.<br>221 = 13 × 17 et 299 = 13 × 23, donc <span class="nw"><span class="fr"><span>221</span><span class="sr">/</span><span>299</span></span> = <b><span class="fr"><span>17</span><span class="sr">/</span><span>23</span></span></b>.</span></p></div>
+  </div>
+  <footer>Cherche d'abord seul. Prends l'astuce si tu bloques, puis vérifie avec la solution.</footer>
 </div>
-<script>function toggle(id){document.getElementById(id).classList.toggle('show');}</script>
+<script>
+function toggle(id,b){var o=document.getElementById(id).classList.toggle('show');if(b)b.setAttribute('aria-expanded',o);}
+function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden);}
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var att=function(ms){return new Promise(function(r){setTimeout(r,calme?0:ms);});};
+  var typo=function(s){return s.replace(/ ([:?!;])/g,'\u00a0$1');};
+  var fr=function(a,b){return '<span class="fr"><span>'+a+'</span><span class="sr">/</span><span>'+b+'</span></span>';};
+  var q=function(s){return '<span class="q">'+s+'</span>';};
+  /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
+     dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  function pilote(id,etapes,dessine){
+    var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
+    async function va(j){
+      k=j;var E=etapes(),t=++tour,viv=function(){return t===tour;};
+      cap.innerHTML=typo(E[k][1]||E[k][0]);
+      nx.disabled=k===E.length-1;pv.disabled=k===0;re.disabled=k===0;
+      nx.textContent=k===0?"C'est parti ▶":'Étape suivante ▶';
+      $(id+'-cpt').textContent=k?k+' / '+(E.length-1):'';
+      await dessine(k,viv);
+      if(viv())cap.innerHTML=typo(E[k][0]);
+    }
+    nx.onclick=function(){va(k+1);};pv.onclick=function(){va(k-1);};re.onclick=function(){va(k);};
+    va(0);return va;
+  }
+  /* ---------- Ouverture : 12 roses et 18 tulipes ---------- */
+  var BQ=[0,2,3,4,6,6],s='',i;
+  var rose='<path d="M0 8V30" stroke="#17703f" stroke-width="4"/><circle r="14" fill="#e0402f" stroke="#1b2a5e" stroke-width="2.5"/><path d="M-6 1a6 6 0 1 1 6 6a3.5 3.5 0 0 1 0-7" fill="none" stroke="#fff" stroke-width="2.5"/>';
+  var tulipe='<path d="M0 8V30" stroke="#17703f" stroke-width="4"/><path d="M-13 -14L-6 -5L0 -15L6 -5L13 -14V0A13 13 0 0 1 -13 0Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round"/>';
+  s='<g id="g-bq"></g>';
+  for(i=0;i<12;i++)s+='<g class="fl" id="gr'+i+'">'+rose+'</g>';
+  for(i=0;i<18;i++)s+='<g class="fl" id="gt'+i+'">'+tulipe+'</g>';
+  $('g-svg').innerHTML=s+'<text id="g-reste" x="694" y="232" text-anchor="middle" font-size="30" fill="#d62839">reste 2</text>';
+  /* place des fleurs pour n bouquets (0 : pas encore réparties) ; l = largeur d'un bouquet */
+  function bouquets(n,cadres){
+    var zone=n===4?620:744,l=n?zone/n:0,b='';
+    [['gr',12,66],['gt',18,150]].forEach(function(f){
+      var par=n?Math.floor(f[1]/n):0;
+      for(var i=0;i<f[1];i++){var x;
+        if(!n)x=380+(i-(f[1]-1)/2)*40;
+        else{var q0=Math.floor(i/par);x=q0<n?8+l*(q0+.5)+(i%par-(par-1)/2)*34:694+(i-par*n-.5)*40;}
+        $(f[0]+i).style.transform='translate('+x+'px,'+f[2]+'px)';}
+    });
+    if(cadres)for(var j=0;j<n;j++)b+='<rect class="ap" x="'+(8+l*j+3)+'" y="24" width="'+(l-6)+'" height="178" rx="12" fill="#fff8f4" stroke="#1b2a5e" stroke-width="3"/>';
+    $('g-bq').innerHTML=b;$('g-reste').style.opacity=cadres&&n===4?1:0;
+  }
+  pilote('g',function(){return [
+    [q('Peut-il faire 2 bouquets identiques, sans reste ?')],
+    ['<b>Oui.</b> 12 ÷ 2 = 6 et 18 ÷ 2 = 9 : chaque bouquet contient 6 roses et 9 tulipes.<br>'+q('Et 3 bouquets ?'),'On répartit les fleurs en 2 bouquets…'],
+    ['<b>Oui.</b> 12 ÷ 3 = 4 et 18 ÷ 3 = 6 : chaque bouquet contient 4 roses et 6 tulipes.<br>'+q('Et 4 bouquets ?'),'On répartit les fleurs en 3 bouquets…'],
+    ['<b>Non.</b> 4 divise 12, mais 4 ne divise pas 18 : 18 = 4 × 4 + 2.<br>'+q('Et 6 bouquets ?'),'On répartit les fleurs en 4 bouquets…'],
+    ['<b>Oui.</b> 12 ÷ 6 = 2 et 18 ÷ 6 = 3 : chaque bouquet contient 2 roses et 3 tulipes.<br>'+q('Peut-il faire plus de 6 bouquets ?'),'On répartit les fleurs en 6 bouquets…'],
+    ['<b>Non.</b> Le nombre de bouquets doit diviser 12 <b>et</b> 18. Après 6, le seul diviseur de 12 est 12, et 12 ne divise pas 18.<br>'+q('Comment trouver ce maximum avec de grands nombres ?')]
+  ];},async function(k,viv){
+    if(k===0||k===5){bouquets(BQ[k],true);return;}
+    bouquets(BQ[k-1],true);
+    await att(500);if(!viv())return;bouquets(BQ[k],false);
+    await att(1000);if(!viv())return;bouquets(BQ[k],true);await att(500);
+  });
+
+  /* ---------- Activité 1 : fabriquer les diviseurs communs de 60 et 84 ---------- */
+  var XT=[250,350,450,550],L1=[2,2,3,5],L2=[2,2,3,7],DIV=[[1],[2,2],[3,3],[4,2,2],[6,2,3],[12,2,2,3]];
+  var tuile=function(x,y,v,l,c){return '<g class="'+c+'"><rect x="'+(x-l/2)+'" y="'+(y-l/2)+'" width="'+l+'" height="'+l+'" rx="9" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><text x="'+x+'" y="'+(y+l*.25)+'" text-anchor="middle" font-size="'+l*.7+'" fill="#1b2a5e">'+v+'</text></g>';};
+  s='';
+  [[60,L1,34],[84,L2,96]].forEach(function(r){
+    s+='<text x="150" y="'+(r[2]+14)+'" text-anchor="end" font-size="42" fill="#1b2a5e">'+r[0]+'</text><g class="tr dec"><text x="182" y="'+(r[2]+13)+'" text-anchor="middle" font-size="38" fill="#1b2a5e">=</text>';
+    r[1].forEach(function(v,i){s+=tuile(XT[i],r[2],v,50,i<3?'com':'res');if(i<3)s+='<text x="'+(XT[i]+50)+'" y="'+(r[2]+11)+'" text-anchor="middle" font-size="32" fill="#d62839">×</text>';});
+    s+='</g>';
+  });
+  DIV.forEach(function(d,j){
+    var x=70+124*j;
+    s+='<g class="tr dv" id="fd'+j+'"><rect class="fond" x="'+(x-50)+'" y="146" width="100" height="220" rx="12" fill="none"/>';
+    d.slice(1).forEach(function(v,i){var y=290-52*i;s+=tuile(x,y,v,40,'jaune');if(i)s+='<path d="M'+(x-5)+' '+(y+21)+'l10 10m0 -10l-10 10" stroke="#d62839" stroke-width="3"/>';});
+    s+='<text x="'+x+'" y="352" text-anchor="middle" font-size="42" fill="#1b2a5e">'+d[0]+'</text></g>';
+  });
+  $('f-svg').innerHTML=s;
+  var tous=function(c,f){[].forEach.call($('f-svg').querySelectorAll(c),f);};
+  tous('.jaune rect',function(r){r.setAttribute('fill','#ffc61a');});
+  function fabrique(k,m){ /* m : nombre de diviseurs déjà affichés */
+    tous('.dec',function(e){e.style.opacity=k>=1?1:0;});
+    tous('.com rect',function(r){r.setAttribute('fill',k>=2?'#ffc61a':'#fff');});
+    tous('.res',function(e){e.style.opacity=k>=2?.35:1;});
+    DIV.forEach(function(d,j){$('fd'+j).style.opacity=j<m?1:0;});
+    var g=$('fd5').querySelector('.fond');g.setAttribute('fill',k>=4?'#fff4b8':'none');g.setAttribute('stroke',k>=4?'#1b2a5e':'none');g.setAttribute('stroke-width',3);
+  }
+  pilote('f',function(){return [
+    [q('Quelles sont les décompositions de 60 et de 84 en facteurs premiers ?')],
+    ['60 = 2 × 2 × 3 × 5 et 84 = 2 × 2 × 3 × 7.<br>'+q('Quels facteurs premiers sont communs ?'),'On décompose 60 et 84…'],
+    ['Deux facteurs <b>2</b> et un facteur <b>3</b>.<br>'+q('Quels nombres peut-on fabriquer en multipliant certains de ces facteurs ?'),'On repère les facteurs communs…'],
+    ['Un diviseur commun n\'a que des facteurs premiers communs. Avec 1, on les a donc tous : <b>1, 2, 3, 4, 6 et 12</b>.<br>'+q('Comment obtient-on le plus grand ?'),'On fabrique les diviseurs communs…'],
+    ['On multiplie <b>tous</b> les facteurs premiers communs : 2 × 2 × 3 = <b>12</b>. On peut faire 12 colis au maximum.<br>'+q('Que contient chaque colis ?'),'On cherche le plus grand…'],
+    ['60 ÷ 12 = 5 et 84 ÷ 12 = 7. Chaque colis contient <b>5 bouteilles et 7 barres</b>.','On calcule le contenu d\'un colis…']
+  ];},async function(k,viv){
+    $('f-concl').hidden=true;$('f-cb').setAttribute('aria-expanded',false);
+    fabrique(Math.max(0,k-1),k>3?6:0);if(!k)return;
+    await att(800);if(!viv())return;
+    if(k===3)for(var j=1;j<=6;j++){fabrique(3,j);await att(750);if(!viv())return;}
+    fabrique(k,k>=3?6:0);await att(700);
+  });
+
+  /* ---------- Activité 2 : la rédaction ---------- */
+  var RD=[
+    ['<div>56 = 2³ × 7</div><div>140 = 2² × 5 × 7</div>','On décompose les deux quantités.<br>'+q('Quels facteurs premiers sont communs ?'),'On décompose les deux quantités…'],
+    ['<div>Facteurs communs : 2, 2 et 7</div><div>2² × 7 = 28</div>','56 a trois facteurs 2, mais 140 n\'en a que deux : <b>deux</b> facteurs 2 sont communs.<br>'+q('Que représente 28 ?'),'On repère les facteurs communs…'],
+    ['<div>28 est le plus grand diviseur commun.</div><div>On peut faire 28 kits au maximum.</div>','On justifie avec le <b>plus grand diviseur commun</b>, puis on répond à la première question.<br>'+q('Que contient chaque kit ?'),'On répond à la première question…'],
+    ['<div>56 ÷ 28 = 2 et 140 ÷ 28 = 5</div><div class="fin">Un kit contient 2 cahiers et 5 stylos.</div>','On divise chaque quantité par le nombre de kits.<br>Vérification : 2 et 5 n\'ont aucun facteur premier commun. On ne peut donc pas faire plus de kits.','On calcule le contenu d\'un kit…']
+  ];
+  pilote('r',function(){return [[q('Par quoi commence-t-on ?')]].concat(RD.map(function(e){return [e[1],e[2]];}));},async function(k,viv){
+    var ec=function(m){return RD.slice(0,m).map(function(e){return e[0];}).join('');};
+    $('r-page').innerHTML=ec(k-1<0?0:k-1);if(!k)return;
+    await att(700);if(!viv())return;
+    $('r-page').innerHTML=ec(k-1)+'<div class="ap">'+RD[k-1][0]+'</div>';await att(900);
+  });
+})();
+</script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
 <script src="../../assets/glossaire.js"></script>
