@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
-<style id="nuance-chapitre">:root{--bg:#fff8f4;--grid:#f2d8cc}</style>
+<style id="nuance-chapitre">:root{--bg:#fff8f4;--grid:#f2d8cc}
+/* lisibilité vidéoprojection (vérif 27/12) */@media(min-width:900px){body{font-size:18.5px}}</style>
 <style>
 /* Séance « Problèmes de répartition » : ce qui est propre à cette page */
 :root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
@@ -74,6 +75,7 @@ header{position:relative}
 .fig text{font:700 19px var(--f-num);fill:#1b2a5e}
 .nbs>span b{color:var(--blue);margin-right:6px}
 @media(min-width:900px){.exo.large{grid-column:1/-1}}
+.bilan2{display:grid;gap:10px;margin:6px 0}.bilan2 .bloc{margin:0;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:#fff}@media(min-width:760px){.bilan2{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body class="n4">
@@ -164,7 +166,7 @@ header{position:relative}
   </div>
   <div class="exo">
     <div class="exo-title"><span class="stars">★★</span> Exercice 4 · La journée sportive</div>
-    <p><b class="num">72</b> élèves de 4e et <b class="num">96</b> élèves de 3e participent. On répartit tous les élèves en groupes identiques : chaque groupe a le même nombre d'élèves de 4e et le même nombre d'élèves de 3e que les autres.</p><p><span class="q">a) Quel est le plus grand nombre de groupes possible ? Donne la composition d'un groupe.</span><br><span class="q">b) Il faut un adulte par groupe, et il n'y a que <b>10 adultes</b>. Combien de groupes peut-on former au maximum ? Donne la composition d'un groupe.</span></p>
+    <p><b class="num">72</b> élèves de 4e et <b class="num">96</b> de 3e. On fait des groupes identiques avec <b>tous</b> les élèves : même nombre de 4e et même nombre de 3e dans chaque groupe.</p><p><span class="q">a) Quel est le plus grand nombre de groupes possible ? Donne la composition d'un groupe.</span><br><span class="q">b) Il faut un adulte par groupe, et il n'y a que <b>10 adultes</b>. Combien de groupes peut-on former au maximum ? Donne la composition d'un groupe.</span></p>
     <div class="defi"><b>Défi ★★★</b> Des élèves de 4e s'ajoutent aux 72. Combien en faut-il au minimum pour que le plus grand nombre de groupes possible soit exactement 48 ? Il y a toujours 96 élèves de 3e.</div>
     <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a4',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s4',this)" aria-expanded="false">✅ Solution</button></div>
     <div class="panel astuce-panel" id="a4"><span class="label">Astuce</span>b) Le nombre de groupes est un diviseur commun à 72 et 96. Écris-les tous.<p><b>Défi :</b> le nouveau nombre d'élèves de 4e est un multiple de 48. Vérifie bien le <b>plus grand</b> diviseur commun.</p></div>
@@ -174,7 +176,7 @@ header{position:relative}
   </div>
   <div class="exo large">
     <div class="exo-title"><span class="stars">★★</span> Exercice 5 · Bilan du chapitre</div>
-    <p><span class="q">a) 87, 91 et 97 : lequel est un <span class="gl" data-t="nombre-premier">nombre premier</span> ? Justifie pour les trois.</span><br><span class="q">b) Décompose 132 et 156 en facteurs premiers.</span><br><span class="q">c) Écris <span class="fr"><span>132</span><span class="sr">/</span><span>156</span></span> sous forme <span class="gl" data-t="irreductible">irréductible</span>.</span><br><span class="q">d) On répartit 132 romans et 156 bandes dessinées en lots identiques, sans reste. Combien de lots au maximum ? Que contient chaque lot ?</span></p>
+    <div class="bilan2"><p class="bloc"><span class="q">a) 87, 91 et 97 : lequel est un <span class="gl" data-t="nombre-premier">nombre premier</span> ? Justifie pour les trois.</span><br><span class="q">b) Décompose 132 et 156 en facteurs premiers.</span></p><p class="bloc"><span class="q">c) Écris <span class="fr"><span>132</span><span class="sr">/</span><span>156</span></span> sous forme <span class="gl" data-t="irreductible">irréductible</span>.</span><br><span class="q">d) On répartit 132 romans et 156 bandes dessinées en lots identiques, sans reste. Combien de lots au maximum ? Que contient chaque lot ?</span></p></div>
     <div class="defi"><b>Défi ★★★</b> p et q sont deux nombres premiers différents. On pose A = p² × q et B = p × q². Écris <span class="fr"><span>A</span><span class="sr">/</span><span>B</span></span> sous forme irréductible, puis donne le plus grand diviseur commun à A et B.</div>
     <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a5',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s5',this)" aria-expanded="false">✅ Solution</button></div>
     <div class="panel astuce-panel" id="a5"><span class="label">Astuce</span>a) Teste la divisibilité par 2, 3, 5 et 7.<br>c) et d) Le même nombre sert dans les deux questions.<p><b>Défi :</b> p² × q = p × p × q.</p></div>

@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
-<style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}</style>
+<style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}
+/* lisibilité vidéoprojection (vérif 27/12) */section .duo svg text{font-size:22px}@media(min-width:600px){.tabs{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}</style>
 <style>
 /* Séance « La proportionnalité » : ce qui est propre à cette page */
 :root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
@@ -285,7 +286,7 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
     });
     voir('c-g1',k>=3?3:0,k>=3);voir('c-g2',k>=4?3:0,k>=4);
   }
-  orage(false);
+  /* distances affichées dès le départ : la consigne demande de calculer les quotients */
   pilote('c',function(){return [
     [q('La vitesse passe de 20 à 40 km/h : elle double. La distance de freinage double-t-elle aussi ?')],
     ['<b>Non.</b> Elle passe de 2 m à 8 m : elle est multipliée par 4.<br>'+q('Comment le voir avec les quotients ?'),'On compare les deux premières colonnes…'],

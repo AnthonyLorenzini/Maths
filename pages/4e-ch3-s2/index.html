@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
-<style id="nuance-chapitre">:root{--bg:#fff8f4;--grid:#f2d8cc}</style>
+<style id="nuance-chapitre">:root{--bg:#fff8f4;--grid:#f2d8cc}
+/* lisibilité vidéoprojection (vérif 27/12) */@media(min-width:900px){body{font-size:18.5px}.scene svg{max-height:min(46vh,330px)}}</style>
 <style>
 /* Séance « Décomposer » : ce qui est propre à cette page */
 :root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;--p2:#c2570c;--p3:#1f56d6;--p4:#5d6785;--p5:#17703f;--p6:#0f7c80;--p7:#7a35c0}
@@ -143,7 +144,7 @@ header{position:relative}
     <div class="defi"><b>Défi ★★★</b> Décompose 10, puis 100, puis 1 000. Déduis-en la décomposition de <b class="num">1 000 000</b>, sans faire de division.</div>
     <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
     <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span>Léa et Hugo : regarde si chaque facteur est premier.<br>Inès : calcule 3² × 3 × 5.<p><b>Défi :</b> 100 = 10 × 10. Remplace chaque 10 par sa décomposition.</p></div>
-    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) <b>Léa</b> s'arrête trop tôt : 10 et 12 ne sont pas premiers.<br><b>Hugo</b> divise par 6, qui n'est pas premier. Il devait diviser par 2, puis par 3.<br><b>Inès</b> échange le nombre et l'exposant : 2 × 2 × 2 s'écrit 2³, pas 3². D'ailleurs 3² × 3 × 5 = 135, pas 120.
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) <b>Léa</b> s'arrête trop tôt : 10 et 12 ne sont pas premiers.<br><b>Hugo</b> divise par 6, qui n'est pas premier. Il fallait diviser par le plus petit nombre premier possible : 2 (120 ÷ 2 = 60), jamais par 6.<br><b>Inès</b> échange le nombre et l'exposant : 2 × 2 × 2 s'écrit 2³, pas 3². D'ailleurs 3² × 3 × 5 = 135, pas 120.
 <p>b) 120 = 2 × 2 × 2 × 3 × 5 = <b>2³ × 3 × 5</b>.</p>
 <p><b>Défi :</b> 10 = 2 × 5 ; 100 = 2² × 5² ; 1 000 = 2³ × 5³.<br>1 000 000, c'est six fois le facteur 10. Donc 1 000 000 = <b>2⁶ × 5⁶</b>.</p></div>
   </div>
@@ -250,6 +251,7 @@ function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.se
   arbre(630,[[60,0,32,0,null,1],[2,-56,106,1,0,0,0],[30,56,106,1,0,2],[2,14,180,2,2,0,1],[15,84,180,2,2,3],[3,44,254,3,4,0,2],[5,102,254,3,4,0,3]]);
   var prem=function(v){return v===2||v===3||v===5;};
   $('t-svg').innerHTML='<rect x="4" y="292" width="752" height="58" rx="10" fill="#fff4b8" class="li" id="t-bas" opacity="0"/>'+
+    N.map(function(q,i){return q.f===null?'':'<g class="gh" id="tg'+i+'" opacity="0" transform="translate('+q.x+','+q.y+')"><rect x="-25" y="-25" width="50" height="50" rx="10" fill="#fffbe6" stroke="#c9b76a" stroke-width="2" stroke-dasharray="5 4"/><text y="11" text-anchor="middle" font-size="32" fill="#b5a45a">'+q.v+'</text></g>';}).join('')+
     N.map(function(q,i){return q.p===null?'':'<path class="li" id="l'+i+'" d="M'+N[q.p].x+' '+N[q.p].y+'L'+q.x+' '+q.y+'" stroke="#8a93ad" stroke-width="3"/>';}).join('')+
     N.map(function(q,i){return '<g class="bl" id="b'+i+'"><g><rect x="-25" y="-25" width="50" height="50" rx="10" stroke="#1b2a5e" stroke-width="3"/><text y="11" text-anchor="middle" font-size="32" fill="#1b2a5e">'+q.v+'</text></g></g>';}).join('')+[130,380,630].map(function(x,i){return '<text id="te'+i+'" x="'+x+'" y="382" text-anchor="middle" font-size="32" fill="#1b2a5e"></text>';}).join('');
   var FIN='60 = 2 × 2 × 3 × 5',EG=[['','',''],['60 = 6 × 10','60 = 4 × 15','60 = 2 × 30'],['60 = 2 × 3 × 2 × 5',FIN,'60 = 2 × 2 × 15'],['60 = 2 × 3 × 2 × 5',FIN,FIN],[FIN,FIN,FIN]];
@@ -262,6 +264,7 @@ function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.se
       g.style.transform='translate('+x+'px,'+y+'px)';g.style.opacity=vu?1:0;r.setAttribute('stroke',casse?'#8a93ad':'#1b2a5e');g.querySelector('text').setAttribute('fill',casse?'#8a93ad':'#1b2a5e');
       r.setAttribute('fill',prem(q.v)?'#ffc61a':'#fff');r.setAttribute('stroke-dasharray',casse?'6 5':'none');
       if(q.p!==null)$('l'+i).style.opacity=vu?(k>=4?.35:1):0;
+      if(q.f!==null)$('tg'+i).setAttribute('opacity',k>=4?1:0); /* copie grise de la feuille : les branches ne pointent plus vers du vide */
     });
   }
   pilote('t',[
