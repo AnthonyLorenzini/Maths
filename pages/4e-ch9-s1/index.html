@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 1 — L'inconnue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+/* ===== Chapitre 7 (styles repris) ===== */
+header.banniere{background:#0f8b8d}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.calc span.c{font:700 1.25rem/1.3 var(--f-num)}
+.trous{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;font:700 1.25rem/1.3 var(--f-num)}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink);white-space:normal}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+/* animations */
+.anim svg{display:block;width:100%;max-width:780px;margin:0 auto;height:auto}
+.anim .it{transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .35s}
+.anim .marche{transition:transform 2.6s linear}
+.anim .sans{transition:none!important}
+.anim .pas{animation:pas .32s ease-in-out 8}
+@keyframes pas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .maison{transition:opacity .4s}
+.anim .secoue{transform-box:fill-box;transform-origin:50% 100%;animation:secoue3 .5s ease 2}
+@keyframes secoue3{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.anim .trace{stroke-dasharray:700;stroke-dashoffset:700;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .tard{opacity:0;animation:apparait .45s ease forwards}
+.anim .part{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.anim .it,.anim .marche,.anim .part{transition:none}.anim .pas,.anim .neuf,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .tard{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.plans svg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+</style>
+<style>
+/* ===== Chapitre 9 · Équations — séance 1 ===== */
+header.banniere{background:#6b3fa0}
+.flash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash .num{font-size:1.4rem}
+.bulle{right:142px}
+.anim .fl{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+.anim .ob{transition:transform .7s ease-in,opacity .6s ease-in}
+.anim .ap{opacity:0;animation:apparait .5s ease forwards}
+@media (prefers-reduced-motion:reduce){.anim .fl,.anim .ob{transition:none}.anim .ap{animation:none;opacity:1}}
+.duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+.duo svg{max-width:none}
+.duo .cah{border-left:2px dashed var(--line)}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo .cah{border-left:0;border-top:2px dashed var(--line)}}
+.cahs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.cahs>div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:4px}
+.cahs>div>b{display:block;padding:0 4px}
+.cahs svg,.modele svg{display:block;width:100%;height:auto}
+@media (max-width:480px){.cahs{grid-template-columns:minmax(0,1fr)}.cahs svg{max-width:280px;margin:0 auto}}
+.modele{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:6px 20px;align-items:center}
+@media (max-width:760px){.modele{grid-template-columns:minmax(0,1fr)}}
+.pel-bras{transform-origin:250px 160px;animation:pelb 2.6s ease-in-out .3s both}
+@keyframes pelb{0%,100%{transform:rotate(0)}40%,55%{transform:rotate(25deg)}}
+.pel-trou{animation:apparait .3s ease 1.5s both}
+.pel-graine{animation:pelg .6s ease-in both}
+@keyframes pelg{from{transform:translateY(-110px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pel-bras,.pel-trou,.pel-graine{animation:none}}
+.anim .tr{stroke-dasharray:130;stroke-dashoffset:130;animation:trc .7s ease forwards}
+@keyframes trc{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.anim .tr{animation:none;stroke-dashoffset:0}}
+</style>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 9 · Équations</span><div class="bulle">Moi, c'est Nour. Un prix a disparu de mes tickets…</div>
+<svg class="mascotte" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="146" rx="32" ry="4" fill="rgba(0,0,0,.18)"/><rect x="24" y="78" width="26" height="42" rx="10" fill="#e0402f" stroke="#1b2a5e" stroke-width="4"/><rect x="45" y="118" width="13" height="27" rx="4" fill="#1b2a5e"/><rect x="65" y="118" width="13" height="27" rx="4" fill="#1b2a5e"/><path d="M34 60Q28 20 61 18Q94 20 88 60L90 78H32Z" fill="#3a2418" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="38" y="76" width="47" height="49" rx="12" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4"/><path d="M46 78V104" stroke="#e0402f" stroke-width="6"/><circle cx="61" cy="52" r="23" fill="#d99a6c" stroke="#1b2a5e" stroke-width="4"/><path d="M39 46Q48 28 62 31Q77 29 83 46Q70 42 61 36Q52 43 39 46Z" fill="#3a2418"/><circle cx="53" cy="54" r="3" fill="#1b2a5e"/><circle cx="70" cy="54" r="3" fill="#1b2a5e"/><path d="M54 63Q61 70 69 63" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><g class="bras" style="transform-origin:82px 90px"><path d="M82 90L104 66" stroke="#1b2a5e" stroke-width="13" stroke-linecap="round"/><path d="M82 90L104 66" stroke="#d99a6c" stroke-width="6" stroke-linecap="round"/></g></svg>
+  <h1>Séance 1 · <span>L'inconnue</span></h1>
+  <p class="sub">Retrouver un nombre caché, avec une méthode qui marche à tous les coups.</p>
+</header>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span>Flash <span class="pill">sans calculatrice</span></h2>
+  <div class="flash">
+    <div><i>a)</i>−7 − 5<span class="rep" hidden>−12<small>on part de −7, on recule de 5</small></span></div>
+    <div><i>b)</i>(−4) × (−9)<span class="rep" hidden>36<small>deux facteurs négatifs&nbsp;: produit positif</small></span></div>
+    <div class="txt"><i>c)</i>Calcule <span class="num">5<var>x</var></span> pour <var>x</var> = 7<span class="rep" hidden>35<small>5<var>x</var>, c'est 5 × <var>x</var></small></span></div>
+    <div><i>d)</i>9,2 − 3,7<span class="rep" hidden>5,5<small>9,2 − 3 = 6,2, puis 6,2 − 0,7</small></span></div>
+    <div class="txt"><i>e)</i><span class="num">2<var>x</var> + 1 = 15</span>&nbsp;: vraie pour <var>x</var> = 6&nbsp;?<span class="rep" hidden>Non<small>2 × 6 + 1 = 13, et pas 15</small></span></div>
+    <div class="txt"><i>f)</i>Combien mesure l'hypoténuse&nbsp;?
+      <svg class="tri" viewBox="0 0 150 80" role="img" aria-label="Triangle rectangle, côtés de l'angle droit 5 et 12"><path d="M24 58V10L139.200 58Z" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M24 48H34V58" fill="none" stroke="#1b2a5e" stroke-width="2"/><g text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-weight="700" font-size="16" fill="#1b2a5e"><text x="13" y="39">5</text><text x="80" y="76">12</text><text x="90" y="28">?</text></g></svg>
+      <span class="rep" hidden>13<small>25 + 144 = 169 = 13²</small></span></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="flash-btn">Réponses</button></div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · Le ticket du snack</h2>
+  <p style="margin:0">Nour achète un tacos et une boisson. Sur le ticket, un prix est effacé. Combien coûte le tacos&nbsp;?</p>
+  <div class="scene anim">
+    <div class="secours" id="a1-secours"><var>x</var> + 3 = 9. On retire 3 de chaque côté&nbsp;: <var>x</var> = 6.</div>
+    <div class="duo"><svg id="a1-svg" viewBox="0 0 640 330" role="img" aria-label="Ticket de caisse, puis balance avec des boîtes et des pièces" hidden></svg><svg class="cah" id="a1-cah" viewBox="0 0 400 300" role="img" aria-label="Rédaction dans le cahier, avec une flèche de chaque côté"></svg></div>
+    <div class="legende"><p class="cap" id="a1-cap" aria-live="polite"></p></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a1-next">Étape suivante ▶</button>
+    <button class="btn" id="a1-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a1-reset">Recommencer</button>
+    <span class="compteur" id="a1-compteur"></span>
+    <button class="btn" id="a1-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a1-concl" hidden>
+    <p>Une <b>équation</b> est une égalité avec un nombre inconnu, noté par une lettre&nbsp;: l'<b>inconnue</b>.</p>
+    <p>Une <b>solution</b> est une valeur de l'inconnue qui rend l'égalité vraie. <b>Résoudre</b>, c'est trouver toutes les solutions.</p>
+    <p>Tester des valeurs peut marcher, mais c'est parfois long ou impossible. Tester sert surtout à <b>vérifier</b>.</p>
+    <p>Le même geste <b>des deux côtés</b> garde l'égalité&nbsp;: une flèche à gauche, la même à droite.</p></div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · Les places de ciné</h2>
+  <p style="margin:0">Nour et ses quatre amis vont au ciné. Les 5 places sont au même prix. Combien coûte une place&nbsp;?</p>
+  <div class="scene anim">
+    <div class="secours" id="a2-secours">5<var>x</var> = 35. On divise par 5 de chaque côté&nbsp;: <var>x</var> = 7.</div>
+    <div class="duo"><svg id="a2-svg" viewBox="0 0 640 330" role="img" aria-label="Ticket de caisse, puis balance avec des boîtes et des pièces" hidden></svg><svg class="cah" id="a2-cah" viewBox="0 0 400 300" role="img" aria-label="Rédaction dans le cahier, avec une flèche de chaque côté"></svg></div>
+    <div class="legende"><p class="cap" id="a2-cap" aria-live="polite"></p></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a2-next">Étape suivante ▶</button>
+    <button class="btn" id="a2-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a2-reset">Recommencer</button>
+    <span class="compteur" id="a2-compteur"></span>
+    <button class="btn" id="a2-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a2-concl" hidden>
+    <p>5<var>x</var>, c'est 5 <b>fois</b> <var>x</var>. Pour garder un seul <var>x</var>, on partage en 5 parts égales&nbsp;: on <b>divise</b> par 5 des deux côtés.</p>
+    <p>Pour défaire + 3, on retire 3. Pour défaire × 5, on divise par 5.</p></div>
+</section>
+
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: le numéro de l'exercice, puis tes équations, une par ligne, avec les deux flèches.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 1 · Complète les flèches</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+        <p>Recopie, puis écris le geste sur chaque flèche.</p><div class="cahs"><div><b>a)</b><svg data-cah='[["x + 8","15"],["x","…","?"]]' role="img" aria-label="x + 8 = 15, puis x =, gestes à compléter"></svg></div><div><b>b)</b><svg data-cah='[["6x","42"],["x","…","?"]]' role="img" aria-label="6x = 42, puis x =, gestes à compléter"></svg></div></div>
+        <p>Résous. Trace toi-même les deux flèches.</p>
+        <div class="calc"><span class="c"><i>c)</i><var>x</var> + 3,7 = 9,2</span><span class="c"><i>d)</i>4<var>x</var> = 10</span><span class="c"><i>e)</i>12 = <var>x</var> + 5</span></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>f)</b> Un même nombre est caché dans <span class="num">▢ × <var>x</var> = 36</span> et dans <span class="num">▢ + <var>x</var> = 13</span>. Les deux équations ont la même solution. Trouve ▢ et <var>x</var>. Y a-t-il plusieurs réponses&nbsp;?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>Que fait-on à <var>x</var>&nbsp;? On ajoute&nbsp;: on retire. On multiplie&nbsp;: on divise. e) <var>x</var> peut rester à droite. Défi&nbsp;: cherche deux nombres dont tu connais le produit et la somme.</div>
+        <div class="sol" hidden><p>a) − 8 des deux côtés&nbsp;: <b><var>x</var> = 7</b></p><p>b) ÷ 6 des deux côtés&nbsp;: <b><var>x</var> = 7</b></p><p>c) − 3,7 des deux côtés&nbsp;: <b><var>x</var> = 5,5</b></p><p>d) ÷ 4 des deux côtés&nbsp;: <b><var>x</var> = 2,5</b></p><p>e) − 5 des deux côtés&nbsp;: 7 = <var>x</var>, donc <b><var>x</var> = 7</b></p><p>f) Le produit des deux nombres est 36, leur somme est 13&nbsp;: ce sont 4 et 9. Il y a <b>deux réponses</b>&nbsp;: ▢ = 4 et <var>x</var> = 9, ou ▢ = 9 et <var>x</var> = 4.</p></div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 2 · Deux copies à corriger</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <div class="cahs"><div><b>Tom</b><svg data-cah='[["5x","30"],["x","25","− 5"]]' role="img" aria-label="Copie de Tom&nbsp;: 5x = 30, flèches moins 5, x = 25"></svg></div><div><b>Léa</b><svg data-cah='[["x + 6","15"],["x","21",["− 6","+ 6"]]]' role="img" aria-label="Copie de Léa&nbsp;: x + 6 = 15, flèche moins 6 à gauche et plus 6 à droite, x = 21"></svg></div></div>
+        <p><b>a)</b> Remplace <var>x</var> par le résultat de chaque élève dans son équation de départ. Que constates-tu&nbsp;?</p>
+        <p><b>b)</b> Explique l'erreur de Tom, puis celle de Léa.</p>
+        <p><b>c)</b> Corrige les deux copies, avec les flèches.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Résous <span class="num"><var>x</var> − 6 = 15</span>. Quel geste écris-tu sur les deux flèches&nbsp;? Compare avec la copie de Léa. Résous ensuite <span class="num">3<var>x</var> − 6 = 15</span>.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Tom&nbsp;: 5<var>x</var>, est-ce une addition ou une multiplication&nbsp;? Léa&nbsp;: compare ses deux flèches. Défi&nbsp;: pour défaire + 6, on retire 6. Et pour défaire − 6&nbsp;?</div>
+        <div class="sol" hidden><p>a) Tom&nbsp;: 5 × 25 = 125, et pas 30. Léa&nbsp;: 21 + 6 = 27, et pas 15. Les deux égalités sont <b>fausses</b>.</p><p>b) Tom retire 5, mais 5<var>x</var> veut dire 5 <b>fois</b> <var>x</var>&nbsp;: 5<var>x</var> − 5 n'est pas égal à <var>x</var>. Il faut diviser par 5. Léa n'a pas fait le <b>même geste</b> des deux côtés.</p><p>c) Tom&nbsp;: ÷ 5 des deux côtés, <b><var>x</var> = 6</b>. Léa&nbsp;: − 6 des deux côtés, <b><var>x</var> = 9</b>.</p><p>d) Pour défaire − 6, on <b>ajoute 6</b> des deux côtés&nbsp;: <var>x</var> = 15 + 6, donc <b><var>x</var> = 21</b>. Vérification&nbsp;: 21 − 6 = 15. C'est le résultat de Léa&nbsp;: son + 6 à droite convenait pour une soustraction, pas pour <var>x</var> + 6 = 15.</p><p>3<var>x</var> − 6 = 15. + 6 des deux côtés&nbsp;: 3<var>x</var> = 21. ÷ 3 des deux côtés&nbsp;: <b><var>x</var> = 7</b>. Vérification&nbsp;: 3 × 7 − 6 = 15.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>3</b></span>Activité 3 · La soirée laser game</h2>
+  <p style="margin:0">Nour fait 5 parties au même prix et prend une boisson à 3&nbsp;€. Elle paie 38&nbsp;€. Combien coûte une partie&nbsp;?</p>
+  <div class="scene anim">
+    <div class="secours" id="a3-secours">5<var>x</var> + 3 = 38. On retire 3&nbsp;: 5<var>x</var> = 35. On divise par 5&nbsp;: <var>x</var> = 7.</div>
+    <div class="duo"><svg id="a3-svg" viewBox="0 0 640 330" role="img" aria-label="Ticket de caisse, puis balance avec des boîtes et des pièces" hidden></svg><svg class="cah" id="a3-cah" viewBox="0 0 400 300" role="img" aria-label="Rédaction dans le cahier, avec une flèche de chaque côté"></svg></div>
+    <div class="legende"><p class="cap" id="a3-cap" aria-live="polite"></p></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a3-next">Étape suivante ▶</button>
+    <button class="btn" id="a3-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a3-reset">Recommencer</button>
+    <span class="compteur" id="a3-compteur"></span>
+    <button class="btn" id="a3-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a3-concl" hidden>
+    <p>Le plus simple&nbsp;: d'abord on retire ce qui est <b>seul</b> (+ 3), ensuite on partage (÷ 5).</p>
+    <p>On écrit une équation par ligne, avec le geste sur les <b>deux flèches</b>.</p>
+    <p>On vérifie dans l'équation de départ, puis on répond à la question.</p></div>
+</section>
+
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: le numéro de l'exercice, puis tes équations, une par ligne, avec les deux flèches.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 3 · Deux gestes</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>a) Recopie et complète.</p><div class="cahs"><div><svg data-cah='[["3x + 4","19"],["3x","…","?"],["x","…","?"]]' role="img" aria-label="3x + 4 = 19, puis 3x =, puis x =, gestes à compléter"></svg></div><div style="border:0"><p>Résous avec les flèches. Vérifie la solution du b).</p>
+        <div class="calc" style="grid-template-columns:minmax(0,1fr)"><span class="c"><i>b)</i>2<var>x</var> + 7 = 25</span><span class="c"><i>c)</i>50 = 8<var>x</var> + 2</span><span class="c"><i>d)</i>4<var>x</var> + 10 = 40</span></div></div></div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>e)</b> Résous <span class="num">3(<var>x</var> + 2) = 27</span> de deux façons&nbsp;: en commençant par diviser, puis en commençant par développer.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>D'abord on retire le nombre seul, ensuite on divise. Défi&nbsp;: si tu divises d'abord par 3, que reste-t-il à gauche&nbsp;?</div>
+        <div class="sol" hidden><p>a) − 4&nbsp;: 3<var>x</var> = 15. ÷ 3&nbsp;: <b><var>x</var> = 5</b></p><p>b) − 7&nbsp;: 2<var>x</var> = 18. ÷ 2&nbsp;: <b><var>x</var> = 9</b>. Vérification&nbsp;: 2 × 9 + 7 = 25.</p><p>c) − 2&nbsp;: 48 = 8<var>x</var>. ÷ 8&nbsp;: 6 = <var>x</var>, donc <b><var>x</var> = 6</b></p><p>d) − 10&nbsp;: 4<var>x</var> = 30. ÷ 4&nbsp;: <b><var>x</var> = 7,5</b></p><p>e) En divisant&nbsp;: ÷ 3 donne <var>x</var> + 2 = 9, puis − 2 donne <b><var>x</var> = 7</b>. En développant&nbsp;: 3<var>x</var> + 6 = 27, puis − 6 donne 3<var>x</var> = 21, puis ÷ 3 donne <b><var>x</var> = 7</b>.</p></div>
+      </article>
+      <article class="ex plus">
+        <div class="ex-tete"><h3>Pour aller plus loin · Les casiers</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+        <p>Au collège, les casiers sont numérotés dans l'ordre. Trois amis ont trois casiers qui se suivent. La somme des trois numéros est 342. On note <var>n</var> le plus petit numéro.</p>
+        <p><b>a)</b> Écris les deux autres numéros avec <var>n</var>.</p>
+        <p><b>b)</b> Écris une équation, réduis-la, puis trouve les trois numéros.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>c)</b> Quatre casiers qui se suivent peuvent-ils avoir pour somme 342&nbsp;? Et 340&nbsp;? Prouve-le avec une équation.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>a) Comme les entiers qui se suivent au chapitre 7. b) Additionne les trois numéros. Défi&nbsp;: un numéro de casier est forcément un nombre entier.</div>
+        <div class="sol" hidden><p>a) <var>n</var> + 1 et <var>n</var> + 2.</p><p>b) <var>n</var> + (<var>n</var> + 1) + (<var>n</var> + 2) = 342, donc 3<var>n</var> + 3 = 342. − 3&nbsp;: 3<var>n</var> = 339. ÷ 3&nbsp;: <var>n</var> = 113. Les casiers sont <b>113, 114 et 115</b>.</p><p>c) La somme de quatre numéros est 4<var>n</var> + 6. Pour 342&nbsp;: 4<var>n</var> = 336, donc <var>n</var> = 84. <b>Oui</b>&nbsp;: 84, 85, 86 et 87.</p><p>Pour 340&nbsp;: 4<var>n</var> = 334, donc <var>n</var> = 83,5. Ce n'est pas un entier&nbsp;: <b>impossible</b>.</p></div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="ex">
+        <div class="ex-tete"><h3>Exercice 4 · Le téléphone de Sami</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+        <p>Sami achète un téléphone reconditionné à 220&nbsp;€. Il paie 60&nbsp;€ tout de suite, puis 8 mensualités égales. On note <var>x</var> le montant d'une mensualité, en euros.</p>
+        <p><b>a)</b> Que représente <span class="num">8<var>x</var></span>&nbsp;?</p>
+        <p><b>b)</b> Écris une équation qui traduit la situation.</p>
+        <p><b>c)</b> Résous-la avec les flèches, puis réponds par une phrase.</p>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> Un autre magasin vend le même téléphone à 220&nbsp;€. Il demande 100&nbsp;€ tout de suite, puis des mensualités de 15&nbsp;€. Combien y a-t-il de mensualités&nbsp;? Que représente <var>x</var> cette fois&nbsp;?</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Ce que Sami paie au début, plus toutes les mensualités, égale le prix du téléphone. Défi&nbsp;: cette fois, le montant est connu et le nombre de mois est inconnu.</div>
+        <div class="sol" hidden><p>a) Le total des 8 mensualités.</p><p>b) <b>8<var>x</var> + 60 = 220</b></p><p>c) − 60&nbsp;: 8<var>x</var> = 160. ÷ 8&nbsp;: <b><var>x</var> = 20</b>. Une mensualité est de <b>20&nbsp;€</b>. Vérification&nbsp;: 8 × 20 + 60 = 220.</p><p>d) <var>x</var> représente le <b>nombre de mensualités</b>&nbsp;: 15<var>x</var> + 100 = 220. − 100&nbsp;: 15<var>x</var> = 120. ÷ 15&nbsp;: <b><var>x</var> = 8</b>. Il y a 8 mensualités.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.900 1-6.1L3.2 9.500l6.1-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <div class="modele"><ul>
+    <li>Une <b>équation</b> est une égalité avec un nombre inconnu. La lettre s'appelle l'<b>inconnue</b>.</li>
+    <li>Une <b>solution</b> est une valeur de l'inconnue qui rend l'égalité vraie. <b>Résoudre</b>, c'est trouver toutes les solutions.</li>
+    <li>On fait le <b>même geste des deux côtés</b>. On l'écrit sur <b>deux flèches</b>, une de chaque côté.</li>
+    <li>Le plus simple&nbsp;: d'abord on retire le nombre seul, ensuite on divise.</li>
+    <li><b>Piège&nbsp;:</b> 5<var>x</var>, c'est 5 × <var>x</var>. On divise par 5, on ne retire pas 5.</li>
+    <li>À la fin, on <b>vérifie</b>&nbsp;: 5 × 7 + 3 = 38.</li>
+  </ul><svg data-cah='[["5x + 3","38"],["5x","35","− 3"],["x","7","÷ 5"]]' role="img" aria-label="5x + 3 = 38, moins 3, 5x = 35, divisé par 5, x = 7"></svg></div>
+</section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg", $=function(i){return document.getElementById(i);};
+  var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var N="#1b2a5e", VX='<var>x</var>';
+  function h(t){return t.replace(/-/g,"−").replace(/x/g,VX);}
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,t,s,c,an){var e=el("text",{x:x,y:y,"font-size":s,fill:c||N,"font-family":"'Source Sans 3',sans-serif","font-weight":700,"text-anchor":an||"middle"},p);
+    e.innerHTML=String(t).replace(/-/g,"−").replace(/(^|[^a-zà-ÿ])x(?![a-zà-ÿ])/g,'$1<tspan font-family="Georgia,serif" font-style="italic">x</tspan>');return e;}
+  function cote(b,u){return (b?(b===1?"":b)+"x":"")+(b&&u?" + ":"")+(u||!b?u:"");}
+  function eq(L,R){return cote(L[0],L[1])+" = "+cote(R[0],R[1]);}
+  function bascule(id){var b=$(id+"-concl-btn"),z=$(id+"-concl");b.onclick=function(){z.hidden=!z.hidden;b.setAttribute("aria-pressed",String(!z.hidden));};}
+
+  /* flash */
+  (function(){var b=$("flash-btn");b.onclick=function(){var o=b.getAttribute("aria-pressed")!=="true";document.querySelectorAll(".flash .rep").forEach(function(r){r.hidden=!o;});b.setAttribute("aria-pressed",String(o));};})();
+
+
+  var ROUGE="#d62839";
+  /* cahier : lignes [gauche, droite, geste] ; geste = "− 3", "?" (à compléter) ou [gauche, droite] */
+  function cahier(svg,L,vis,neuf,fixe){
+    svg.innerHTML="";
+    var P=fixe?86:92,H=fixe?P*L.length+4:300;svg.setAttribute("viewBox","0 0 400 "+H);
+    for(var y=24;y<H;y+=P/4)el("path",{d:"M0 "+y+"H400",stroke:"#dbe5f6","stroke-width":1.5},svg);
+    L.slice(0,vis).forEach(function(q,i){
+      var y=50+i*P,an=neuf&&!calme&&i===vis-1;
+      function ap(e,d){if(an){e.setAttribute("class","ap");e.style.animationDelay=d+"s";}return e;}
+      if(i){var g=q[2] instanceof Array?q[2]:[q[2],q[2]];
+        [[88,52,46,"end",-1],[312,348,354,"start",1]].forEach(function(p,s){
+          var a=y-P+4,b=y-16,t=el("path",{d:"M"+p[0]+" "+a+"C"+p[1]+" "+(a+14)+" "+p[1]+" "+(b-14)+" "+p[0]+" "+b,fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round"},svg);
+          if(an){t.setAttribute("class","tr");}
+          ap(el("path",{d:"M"+(p[0]+p[4]*15)+" "+(b-13)+"L"+p[0]+" "+b+"L"+(p[0]+p[4]*17)+" "+(b+5),fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},svg),.6);
+          if(g[s]==="?")el("rect",{x:s?356:4,y:y-P/2-20,width:40,height:32,rx:6,fill:"#fff",stroke:ROUGE,"stroke-width":2.5,"stroke-dasharray":"5 5"},svg);
+          else ap(txt(svg,p[2],y-P/2+5,g[s],27,ROUGE,p[3]),.5);
+        });}
+      ap(txt(svg,182,y,q[0],34,N,"end"),i?1.3:0);ap(txt(svg,200,y,"=",34),i?1.3:0);ap(txt(svg,218,y,q[1],34,N,"start"),i?1.3:0);
+    });
+  }
+  document.querySelectorAll("[data-cah]").forEach(function(s){var L=JSON.parse(s.dataset.cah);cahier(s,L,L.length,false,true);});
+
+  /* balance : nb boîtes de X pièces et u pièces seules à gauche, toutes les pièces à droite */
+  var PTS=[[0,0],[-1,-1],[1,1],[1,-1],[-1,1],[-1,0],[1,0],[0,-1],[0,1]];
+  function Balance(svg,nb,u,X){
+    var py=276,D=155,yp=py-30,G=[165,475],T=nb*X+u,B={},pl=[],box=[],lg=[],dr=[];
+    el("path",{d:"M320 "+(py+4)+"L288 "+(py+46)+"H352Z",fill:"#6b3fa0",stroke:N,"stroke-width":3.5,"stroke-linejoin":"round"},svg);
+    var fl=el("rect",{x:320-D,y:py-5,width:2*D,height:10,rx:5,fill:N,"class":"fl"},svg);fl.style.transformOrigin="320px "+py+"px";
+    el("circle",{cx:320,cy:py,r:8,fill:"#ffc61a",stroke:N,"stroke-width":3},svg);
+    G.forEach(function(cx){var p=el("g",{"class":"fl"},svg);el("path",{d:"M"+cx+" "+py+"V"+yp,stroke:N,"stroke-width":6},p);
+      el("rect",{x:cx-138,y:yp-5,width:276,height:10,rx:5,fill:"#c3d1ec",stroke:N,"stroke-width":3},p);pl.push(p);});
+    var parts=el("g",{},pl[1]);
+    function obj(p,f){var e=el("g",{"class":"ob"},p);f(e);e.go=function(x,y){e.x=x;e.y=y;};return e;}
+    function piece(p){return obj(p,function(e){e.r=el("circle",{r:9,fill:"#ffc61a",stroke:"#8a5a00","stroke-width":2.5},e);});}
+    var W=nb*50+(u?(nb>1?24:u*22+6):0),x0=G[0]-W/2,i;
+    for(i=0;i<nb;i++)(function(i){box.push(obj(pl[0],function(e){e.r=el("rect",{x:-22,y:-22,width:44,height:44,rx:6,fill:"#fbe3bd",stroke:"#a8661d","stroke-width":3},e);e.t=txt(e,0,10,"x",32,"#7a4510");e.b=el("g",{},e);}));box[i].go(x0+25+i*50,yp-28);})(i);
+    for(i=0;i<u;i++){lg.push(piece(pl[0]));if(nb>1)lg[i].go(x0+nb*50+12,yp-16-i*21);else lg[i].go(x0+nb*50+17+i*22,yp-16);}
+    for(i=0;i<T;i++)dr.push(piece(pl[1]));
+    function mets(e,on,rouge){e.style.opacity=on?1:0;e.style.transform="translate("+e.x+"px,"+(e.y-(on?0:60))+"px)";e.r.setAttribute("stroke",rouge?ROUGE:e.t?"#a8661d":"#8a5a00");e.r.setAttribute("fill",rouge&&!e.t?"#ff9a8f":e.t?"#fbe3bd":"#ffc61a");}
+    /* s : ll/rl pièces seules visibles à gauche/à droite, cache = pièces retirées à droite, g = en parts, un = on garde une part, rouge = ce qui va partir */
+    B.met=function(s){
+      var r=s.rouge||"",par=T>12?10:5;
+      box.forEach(function(e,i){mets(e,!s.un||i===0,r==="part"&&i>0);});
+      lg.forEach(function(e){mets(e,!s.ll0,r==="seul"||r==="gauche");});
+      dr.forEach(function(e,i){var seul=i>=nb*X;
+        if(s.g&&!seul){var q=Math.floor(i/X),k=i%X;e.go(G[1]-nb*25+25+q*50+(k%2?11:-11),yp-16-Math.floor(k/2)*21);}
+        else e.go(G[1]-par*11+11+(i%par)*22,yp-16-Math.floor(i/par)*21);
+        mets(e,!(seul&&s.rl0)&&i<T-(s.cache||0)&&!(s.un&&i>=X),(seul&&r==="seul")||(r==="cinq"&&i>=T-5)||(r==="part"&&i>=X));});
+      parts.innerHTML="";if(s.g)for(var q=0;q<(s.un?1:nb);q++)el("rect",{x:G[1]-nb*25+2+q*50,y:yp-94,width:46,height:88,rx:7,fill:"none",stroke:"#6b3fa0","stroke-width":2.5,"stroke-dasharray":"6 5"},parts);
+      var g=(s.un?X:nb*X)+(s.ll0?0:u),d=(s.un?X:nb*X)+(s.rl0?0:u)-(s.cache||0),a=g===d?0:d>g?5:-5,dy=D*Math.sin(a*Math.PI/180);
+      fl.style.transform="rotate("+a+"deg)";pl[0].style.transform="translateY("+-dy+"px)";pl[1].style.transform="translateY("+dy+"px)";
+    };
+    /* ouvre les boîtes avec v pièces dedans ; la balance penche si le compte n'y est pas */
+    B.ouvre=function(v){v=v||X;box.forEach(function(e){e.t.style.opacity=0;e.r.setAttribute("fill","#fffdf5");e.b.innerHTML="";for(var n=0;n<v;n++){var q=PTS[(v%2?0:1)+n];el("circle",{cx:q[0]*13,cy:q[1]*13,r:5.6,fill:"#ffc61a",stroke:"#8a5a00","stroke-width":1.8},e.b);}});
+      var a=v===X?0:v<X?5:-5,dy=D*Math.sin(a*Math.PI/180);fl.style.transform="rotate("+a+"deg)";pl[0].style.transform="translateY("+-dy+"px)";pl[1].style.transform="translateY("+dy+"px)";};
+    B.met({});return B;
+  }
+
+  function ticket(svg,lignes,total,val){
+    el("path",{d:"M130 20H510V292l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14l-19 14l-19 -14Z",fill:"#fff",stroke:N,"stroke-width":4,"stroke-linejoin":"round"},svg);
+    txt(svg,320,66,"Ticket",34);el("path",{d:"M155 84H485",stroke:N,"stroke-width":2.5,"stroke-dasharray":"8 7"},svg);
+    lignes.forEach(function(l,i){var y=132+i*52;txt(svg,155,y,l[0],30,N,"start");
+      if(l[1]==="?"){el("rect",{x:416,y:y-33,width:44,height:44,rx:6,fill:"#fbe3bd",stroke:"#a8661d","stroke-width":3},svg);txt(svg,438,y,val||"?",32,val?"#17703f":"#7a4510");txt(svg,485,y,"€",30,N,"end");}
+      else txt(svg,485,y,l[1],30,N,"end");});
+    el("path",{d:"M155 214H485",stroke:N,"stroke-width":2.5,"stroke-dasharray":"8 7"},svg);txt(svg,155,258,"Total payé",34,N,"start");txt(svg,485,258,total,34,N,"end");
+  }
+
+  /* étapes communes aux activités 1 et 2 */
+  function pilote(id,C,dessine){
+    var k=0,api={get k(){return k;}};
+    function rendu(anim){dessine(k,anim);$(id+"-next").disabled=k===C.length-1;$(id+"-compteur").textContent="Étape "+(k+1)+" sur "+C.length;if(C[k])api.dire(C[k]);}
+    api.dire=function(t){$(id+"-cap").innerHTML=t.replace(/(^|[^a-zà-ÿ])x(?![a-zà-ÿ])/g,"$1"+VX);};
+    $(id+"-next").onclick=function(){if(k<C.length-1){k++;rendu(true);}};
+    $(id+"-rejoue").onclick=function(){rendu(true);};
+    $(id+"-reset").onclick=function(){k=0;rendu(false);};
+    $(id+"-secours").hidden=true;$(id+"-svg").removeAttribute("hidden");bascule(id);rendu(false);return api;
+  }
+
+  /* une pelleteuse pour deux graines : le bras creuse, puis les graines tombent */
+  function pelleteuse(svg,mouv){
+    var st={stroke:N,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"};
+    function f(t,a,c,p){for(var k in st)if(!(k in a))a[k]=st[k];a.fill=c;return el(t,a,p||svg);}
+    el("rect",{x:0,y:240,width:640,height:90,fill:"#c99a6b"},svg);el("path",{d:"M0 240H640",stroke:"#20a35a","stroke-width":8},svg);
+    el("path",{d:"M400 236Q404 268 424 268Q444 268 448 236Z",fill:"#7a4d24","class":mouv?"pel-trou":""},svg);
+    [[417,0],[431,.25]].forEach(function(g){var e=el("ellipse",{cx:g[0],cy:258,rx:5,ry:7,fill:"#ffe08a",stroke:N,"stroke-width":2,"class":mouv?"pel-graine":""},svg);if(mouv)e.style.animationDelay=2.9+g[1]+"s";});
+    var bras=el("g",{"class":mouv?"pel-bras":""},svg);
+    el("path",{d:"M250 160L352 74L432 142",fill:"none",stroke:N,"stroke-width":25,"stroke-linecap":"round","stroke-linejoin":"round"},bras);
+    el("path",{d:"M250 160L352 74L432 142",fill:"none",stroke:"#ffc61a","stroke-width":17,"stroke-linecap":"round","stroke-linejoin":"round"},bras);
+    f("path",{d:"M416 140H452L456 176L444 170L436 180L427 170L416 176Z"},"#56608a",bras);
+    f("rect",{x:92,y:196,width:200,height:42,rx:21},"#56608a");[116,154,192,230,268].forEach(function(x){f("circle",{cx:x,cy:217,r:10,"stroke-width":3},"#c3d1ec");});
+    f("path",{d:"M86 190V134Q86 124 96 124H190V190Z"},"#ffc61a");f("path",{d:"M182 190V84Q182 74 192 74H244L272 134V190Z"},"#ffc61a");f("path",{d:"M196 134V90H236L256 134Z","stroke-width":3},"#e6eeff");
+    txt(svg,528,206,"2 graines",30,"#17703f");el("path",{d:"M522 216Q500 250 458 256",fill:"none",stroke:"#17703f","stroke-width":4,"stroke-linecap":"round"},svg);
+  }
+  /* tester des valeurs : parfois long (à gauche), parfois impossible avec des décimaux (à droite) */
+  function limites(svg,cah,mouv){
+    function ap(e,d){if(mouv){e.setAttribute("class","ap");e.style.animationDelay=d+"s";}return e;}
+    txt(svg,320,38,"Parfois long",30,"#6b3fa0");txt(svg,320,86,"x + 2,85 = 9,1",38);
+    [["6","8,85"],["7","9,85"],["6,2","9,05"],["6,3","9,15"],["6,25","9,1"]].forEach(function(q,i){var y=134+i*42,ok=i===4,d=.5+i*.9,c=ok?"#17703f":ROUGE;
+      ap(txt(svg,300,y,q[0]+" + 2,85 = "+q[1],30,N,"end"),d).setAttribute("x",380);ap(txt(svg,410,y,ok?"= 9,1":"≠ 9,1",30,c,"start"),d+.4);});
+    txt(cah,200,42,"Parfois impossible",30,"#6b3fa0");txt(cah,200,92,"3x = 1",38);
+    [["0,3","0,9"],["0,33","0,99"],["0,333","0,999"]].forEach(function(q,i){ap(txt(cah,200,142+i*46,"3 × "+q[0]+" = "+q[1],30),5.4+i*.9);});
+    ap(txt(cah,200,280,"… jamais 1 !",30,ROUGE),8.2);
+  }
+
+  /* des mots à l'égalité : ce qu'on dit, puis ce qu'on écrit ; fin = la boîte « ? » devient x */
+  function traduit(svg,mouv,fin){
+    function ap(e,d){if(mouv){e.setAttribute("class","ap");e.style.animationDelay=d+"s";}return e;}
+    var neuf=!fin;
+    [[110,"prix","du tacos"],[320,"prix de","la boisson"],[530,"total","payé"]].forEach(function(q,i){var a=txt(svg,q[0],50,q[1],30,"#6b3fa0"),b=txt(svg,q[0],86,q[2],30,"#6b3fa0");if(neuf){ap(a,i*.8);ap(b,i*.8);}});
+    [[215,"+",.8],[425,"=",1.6]].forEach(function(q){[[68,42],[178,52]].concat(fin?[[288,60]]:[]).forEach(function(r,i){var e=txt(svg,q[0],r[0],q[1],r[1],i===0?"#6b3fa0":N);if(neuf)ap(e,i===0?q[2]:2.6+q[2]*.6);else if(i===2)ap(e,.8);});});
+    var g=el("g",{},svg);el("rect",{x:84,y:134,width:52,height:52,rx:7,fill:"#fbe3bd",stroke:"#a8661d","stroke-width":3.5},g);txt(g,110,173,"?",38,"#7a4510");if(neuf)ap(g,2.6);
+    var t=txt(svg,320,178,"3",52),n=txt(svg,530,178,"9",52);if(neuf){ap(t,3.1);ap(n,3.6);}
+    if(fin){ap(el("path",{d:"M110 196V226M100 216L110 228L120 216",fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},svg),.2);ap(txt(svg,110,288,"x",64,ROUGE),.6);ap(txt(svg,320,288,"3",60),.8);ap(txt(svg,530,288,"9",60),.8);}
+  }
+
+  /* une activité = une suite d'étapes ; chaque étape part de l'état d'avant et montre le geste */
+  function activite(id,o){
+    var svg=$(id+"-svg"),cah=$(id+"-cah"),tm=[];
+    pilote(id,o.e.map(function(e){return e.t;}),function(k,an){
+      tm.forEach(clearTimeout);tm=[];svg.innerHTML="";
+      var e=o.e[k],mouv=an&&!calme,neuf=mouv&&(k===0||o.e[k-1].l!==e.l);
+      cahier(cah,o.L,e.l,neuf&&e.l>1?false:neuf);
+      if(e.a==="ticket"){ticket(svg,o.lignes,o.total);return;}
+      if(e.a==="tete"){ticket(svg,o.lignes,o.total,o.X);var c=txt(cah,200,142,"9 - 3 = 6",46);if(mouv)c.setAttribute("class","ap");return;}
+      if(e.a==="limite"){cahier(cah,o.L,0,false);limites(svg,cah,mouv);return;}
+      if(e.a==="pelle"){pelleteuse(svg,mouv);return;}
+      if(e.a==="mots"||e.a==="nom"){traduit(svg,mouv,e.a==="nom");return;}
+      txt(svg,165,40,"ce qu'elle achète",26,"#6b3fa0");txt(svg,475,40,"ce qu'elle paie",26,"#6b3fa0");
+      var B=Balance(svg,o.nb,o.u,o.X),g=el("g",{},svg);
+      function dit(a,b){g.innerHTML="";if(a)txt(g,165,88,a,36,ROUGE).setAttribute("class",mouv?"ap":"");if(b)txt(g,475,88,b,36,ROUGE).setAttribute("class",mouv?"ap":"");}
+      function va(av,rouge,ap,g1,g2){
+        if(!mouv){B.met(ap);dit(g1,g2);cahier(cah,o.L,e.l,false);return;}
+        cahier(cah,o.L,neuf?e.l-1:e.l,false);
+        B.met(av);svg.getBoundingClientRect();
+        var r={};for(var c in av)r[c]=av[c];r.rouge=rouge;
+        tm.push(setTimeout(function(){B.met(r);dit(g1,g2);if(neuf)cahier(cah,o.L,e.l,true);},600),setTimeout(function(){B.met(ap);},2000));
+      }
+      var S={ll0:1,rl0:1};
+      if(e.a==="gauche")va({},"gauche",{ll0:1},"- 3","");
+      if(e.a==="cinq")va({},"cinq",{cache:5},"","- 5");
+      if(e.a==="seul")va({},"seul",S,"- 3","- 3");
+      if(e.a==="parts"){var P={ll0:1,rl0:1,g:1};if(mouv){B.met(S);svg.getBoundingClientRect();tm.push(setTimeout(function(){B.met(P);},600));}else B.met(P);}
+      if(e.a==="div")va({ll0:1,rl0:1,g:1},"part",{ll0:1,rl0:1,g:1,un:1},"÷ "+o.nb,"÷ "+o.nb);
+      if(e.a==="essai"){
+        var essai=function(v){var T=v+3,ok=T===9;B.ouvre(v);g.innerHTML="";txt(g,165,88,v+" + 3 = "+T,34,ok?"#17703f":ROUGE);txt(g,475,88,"9",34,ok?"#17703f":ROUGE);
+          cahier(cah,o.L,1,false);txt(cah,200,98,"Méthode 1 : on teste",26,"#6b3fa0");txt(cah,200,146,"Si x = "+v,32);txt(cah,200,200,v+" + 3 = "+T,38);txt(cah,200,256,ok?"9 = 9":T+" ≠ 9",42,ok?"#17703f":ROUGE);};
+        if(mouv)tm.push(setTimeout(function(){essai(e.v);},900));else essai(e.v);
+      }
+      if(e.a==="verif"){var f=function(){B.ouvre();g.innerHTML="";txt(g,165,88,o.v[0],34,"#17703f");txt(g,475,88,o.v[1],34,"#17703f");};if(mouv)tm.push(setTimeout(f,900));else f();}
+    });
+  }
+
+  var textes={4:"<b>Résoudre</b> cette équation, c'est trouver la valeur de x qui rend l'égalité vraie. Première méthode : on <b>teste des valeurs</b>. Avec 4 : 4 + 3 = 7, et pas 9. La balance <b>penche à droite</b>.",
+    8:"On teste 8 : 8 + 3 = 11, et pas 9. Cette fois, il y a trop à gauche : la balance <b>penche à gauche</b>. L'égalité est encore fausse.",
+    6:"On teste 6 : 6 + 3 = 9. La balance est <b>droite</b> : l'égalité est vraie. 6 est la <b>solution</b> de l'équation. Tester a bien marché !"};
+  activite("a1",{nb:1,u:3,X:6,lignes:[["1 tacos","?"],["1 boisson","3 €"]],total:"9 €",v:["6 + 3 = 9","9"],L:[["x + 3","9"],["x","6","− 3"]],e:[
+    {a:"ticket",l:0,t:"La boisson coûte 3 €. Nour a payé 9 € en tout. Alors, combien coûte le tacos ?"},
+    {a:"tete",l:0,t:"C'est évident : 9 − 3 = 6. Le tacos coûte <b>6 €</b>. Gardons cette réponse, elle va nous servir."},
+    {a:"mots",l:0,t:"Racontons le ticket dans l'ordre, <b>sans calculer</b> : le prix du tacos, plus celui de la boisson, égale le total payé. Le prix effacé reste dans une boîte."},
+    {a:"nom",l:1,t:"Au lieu de « ? », on écrit une lettre : <b>x</b>. On lit : « quel nombre, plus 3, est égal à 9 ? » Une égalité avec un nombre à trouver s'appelle une <b>équation</b>. Ce nombre, x, est l'<b>inconnue</b>."},
+    {a:"pelle",l:1,t:"Pour trouver 6, c'est trop ! C'est comme sortir une <b>pelleteuse</b> pour planter deux graines. Mais on apprend à la conduire sur un petit trou : elle sera utile quand le calcul de tête ne suffira plus."},
+    {a:"pose",l:1,t:"Comment ça marche ? La boîte cache x pièces de 1 €. À gauche les achats, à droite l'argent payé. Les deux côtés ont la <b>même valeur</b> : la balance est droite. C'est ce que dit le signe =."},
+    {a:"essai",v:4,l:1,t:textes[4]},
+    {a:"essai",v:8,l:1,t:textes[8]},
+    {a:"essai",v:6,l:1,t:textes[6]},
+    {a:"limite",l:1,t:"Mais tester peut être <b>long</b> : ici, 5 essais. Et parfois <b>impossible</b> : pour 3x = 1, avec des nombres décimaux, on s'approche de 1 sans jamais l'atteindre. Il nous faut une méthode sûre."},
+    {a:"gauche",l:1,t:"Deuxième méthode, sans rien deviner : on veut la boîte <b>toute seule</b>. Attention, si on retire les 3 pièces à gauche <b>seulement</b>, la balance penche : l'égalité est perdue."},
+    {a:"seul",l:2,t:"<b>La règle : le même geste des deux côtés.</b> On retire 3 de chaque côté, la balance reste droite. On l'écrit avec une flèche de chaque côté. À droite, 9 − 3 : c'est ton calcul de tête !"},
+    {a:"verif",l:2,t:"Un seul test suffit maintenant, pour <b>vérifier</b> : 6 + 3 = 9. L'égalité est vraie, 6 est bien la solution. Le tacos coûte <b>6 €</b>."}]});
+  activite("a2",{nb:5,u:0,X:7,lignes:[["5 places à","?"]],total:"35 €",v:["5 × 7 = 35","35"],L:[["5x","35"],["x","7","÷ 5"]],e:[
+    {a:"ticket",l:0,t:"Cinq places au même prix, 35 € en tout. Le prix d'une place est effacé. Tu trouves encore de tête ? Tant mieux : tu pourras contrôler la méthode."},
+    {a:"pose",l:1,t:"On appelle <b>x</b> le prix d'une place : 5 boîtes identiques, avec x pièces dans chacune. L'équation est 5x = 35."},
+    {a:"cinq",l:1,t:"Et si on retirait 5 pièces ? À gauche, il n'y a pas de pièce seule à retirer. La balance penche, et on ne connaît toujours pas x. Ce n'est pas le bon geste."},
+    {a:"parts",l:1,t:"5 places, donc on partage les 35 pièces en <b>5 parts égales</b> : une part pour chaque place. Chaque part a 7 pièces."},
+    {a:"div",l:2,t:"On garde une part de chaque côté : 1 boîte et 7 pièces. On a <b>divisé par 5 des deux côtés</b>."},
+    {a:"verif",l:2,t:"On vérifie : 7 pièces dans chaque boîte, et 5 × 7 = 35. Une place coûte <b>7 €</b>."}]});
+  activite("a3",{nb:5,u:3,X:7,lignes:[["5 parties à","?"],["1 boisson","3 €"]],total:"38 €",v:["5 × 7 + 3 = 38","38"],L:[["5x + 3","38"],["5x","35","− 3"],["x","7","÷ 5"]],e:[
+    {a:"ticket",l:0,t:"Cette fois, il y a deux sortes d'achats : les parties et la boisson."},
+    {a:"pose",l:1,t:"On appelle <b>x</b> le prix d'une partie. L'équation est 5x + 3 = 38. Quel geste faire en premier ?"},
+    {a:"seul",l:2,t:"Les 3 € de la boisson ne sont pas dans le prix des parties. On les retire d'abord, des deux côtés. Il reste 5x = 35 : une équation qu'on sait résoudre !"},
+    {a:"parts",l:2,t:"Il ne reste que les parties. On partage les 35 pièces en 5 parts égales."},
+    {a:"div",l:3,t:"On garde une part de chaque côté : x = 7. Deux gestes, donc deux paires de flèches."},
+    {a:"verif",l:3,t:"On vérifie dans l'équation <b>de départ</b> : 5 × 7 + 3 = 38. Une partie coûte <b>7 €</b>."}]});
+
+  document.querySelectorAll("[data-ouvre]").forEach(function(b){b.addEventListener("click",function(){var z=b.closest(".ex").querySelector("."+b.dataset.ouvre);z.hidden=!z.hidden;b.setAttribute("aria-pressed",String(!z.hidden));});});
+})();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

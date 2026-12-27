@@ -1956,6 +1956,35 @@ window.SITE = {
             { id: "4e-ch8-lecon", type: "lecon", titre: "Leçon — Le théorème de Thalès", resume: "L'énoncé encadré, l'égalité des trois quotients en trois gestes, la rédaction complète ligne par ligne, le piège du petit bout, et Pythagore ou Thalès ? Des figures à bouger et des valeurs à changer pour s'entraîner.", ajout: "2026-12-24" }
           ]
         }
+        ,{
+          id: "4e-ch9", num: 9, prive: true, titre: "Équations",
+          resume: "Trouver un nombre inconnu : on fait le même geste des deux côtés du signe égal.",
+          seances: [
+            {
+              titre: "L'inconnue", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, remplacer une lettre, décimaux, tester une égalité et un petit Pythagore.",
+                "Activité 1 : le ticket du snack. Un prix est effacé, on le trouve de tête, puis on traduit le ticket : x + 3 = 9. On teste des valeurs sur la balance, on voit pourquoi ça ne suffit pas toujours, puis la règle : le même geste des deux côtés.",
+                "Activité 2 : les places de ciné, 5x = 35. On partage en cinq parts égales : on divise des deux côtés.",
+                "Exercices 1 et 2 : compléter puis tracer les flèches, corriger les copies de Tom et de Léa.",
+                "Activité 3 : la soirée laser game, 5x + 3 = 38. Deux gestes, deux paires de flèches. Puis les exercices 3 et 4 et, pour aller plus loin, les casiers. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch9-s1"],
+              retenir: [
+                "Une **équation** est une égalité avec un nombre inconnu. La lettre s'appelle l'**inconnue**.",
+                "Une **solution** est une valeur de l'inconnue qui rend l'égalité vraie. **Résoudre**, c'est trouver toutes les solutions.",
+                "On fait le **même geste des deux côtés**. On l'écrit sur deux flèches, une de chaque côté.",
+                "Le plus simple : d'abord on retire le nombre seul, ensuite on divise.",
+                "**Piège :** 5x, c'est 5 × x. On divise par 5, on ne retire pas 5."
+              ],
+              exemple: "5x + 3 = 38. On retire 3 : 5x = 35. On divise par 5 : x = 7. On vérifie : 5 × 7 + 3 = 38.",
+              savoir: "résoudre x + 3 = 9, 5x = 35 et 5x + 3 = 38, avec les flèches, puis vérifier."
+            }
+          ],
+          ressources: [
+            { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" }
+          ]
+        }
       ]
     }
     ,{
