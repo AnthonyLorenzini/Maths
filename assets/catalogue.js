@@ -643,14 +643,14 @@ window.SITE = {
                 "Le calcul est le même, **la réponse dépend de la question** : un nombre de minibus s'**arrondit au-dessus** ; des objets qu'on ne coupe pas donnent un **entier** et un **reste** ; des euros partagés jusqu'au bout donnent un **décimal** (6,25 €) ; des tartes coupées en parts donnent une **fraction** (50/8 de tarte = 6 tartes et 2/8) ; quand on mesure ou qu'on demande « environ », on donne une **valeur approchée**.",
                 "On résout en trois temps : la division, le calcul, puis **une phrase** avec l'unité. On vérifie que la réponse a du sens (pas de « 4,17 minibus » !)."
               ],
-              exemple: "50 élèves, des minibus de 8 places : 50 ÷ 8 = 6, il reste 2. Il faut 7 minibus.",
+              exemple: "50 élèves, des minibus de 8 places : 50 = 8 × 6 + 2. Il faut 7 minibus.",
               savoir: "reconnaître une division dans un problème et choisir la forme de la réponse : entier, décimal, fraction, valeur approchée ou arrondi au-dessus."
             },
             {
               titre: "Un problème, plusieurs étapes", duree: "50 min",
               contenu: [
                 "Questions flash (8 min, projeté, une question à la fois avec un minuteur de 30, 45 ou 60 s) : huit égalités à trou sans calculatrice, de ? × 7 = 56 à 100 ÷ ? = 4 et ? ÷ 6 = 12, pour finir par 5 × ? = 3 et ? × 3 = 2, dont la réponse est une fraction (3/5, 2/3). Bouton « Réponse » à chaque question et récapitulatif pour corriger ; les élèves notent le numéro et leur réponse au cahier.",
-                "L'escalier du problème (12 min, projeté, pas à pas) : des gourdes pour les 102 élèves de 6e, vendues par cartons de 12 à 30 €. Six marches, et à chacune une question posée à la classe avant la réponse : repérer les deux questions, trier les informations (75 cL et 3 jours ne servent à rien), trouver l'ordre des étapes (+, puis ÷, puis ×), calculer (102 ÷ 12 = 8, il reste 6, donc 9 cartons, décidé avant de multiplier : 270 € et pas 240 €), répondre par une phrase, vérifier.",
+                "L'escalier du problème (12 min, projeté, pas à pas) : des gourdes pour les 102 élèves de 6e, vendues par cartons de 12 à 30 €. Six marches, et à chacune une question posée à la classe avant la réponse : repérer les deux questions, trier les informations (75 cL et 3 jours ne servent à rien), trouver l'ordre des étapes (+, puis ÷, puis ×), calculer (102 = 12 × 8 + 6, donc 9 cartons, décidé avant de multiplier : 270 € et pas 240 €), répondre par une phrase, vérifier.",
                 "Les exercices (30 min, cahier) : l'info en trop (chorales sur des gradins, ça tombe juste ; bulbes de tulipes, un entier et un reste) ; le ticket de caisse effacé (prix d'un classeur, total, monnaie rendue) ; le meilleur prix (piles 1,50 € ou 1,40 €, feutres ≈ 0,67 € ou 0,625 €) ; trois marches (aquarium : arrondi au-dessus après une soustraction ; pizzas : 5/7 de pizza). Défi ★ : les tables puis les lots de nappes, deux arrondis au-dessus de suite."
               ],
               ressources: ["6e-ch6-s7"],
@@ -660,7 +660,7 @@ window.SITE = {
                 "Je choisis la forme de la réponse **au moment de la division** (arrondir au-dessus, garder le reste, décimal, fraction), **avant** de continuer les calculs.",
                 "Pour **comparer deux offres**, je calcule le prix d'**un** objet dans chacune."
               ],
-              exemple: "102 élèves, des cartons de 12 gourdes à 30 € : 102 ÷ 12 = 8, il reste 6, donc 9 cartons ; 9 × 30 = 270 €.",
+              exemple: "102 élèves, des cartons de 12 gourdes à 30 € : 102 = 12 × 8 + 6, donc 9 cartons ; 9 × 30 = 270 €.",
               savoir: "résoudre un problème à plusieurs étapes : trier les informations, ordonner les calculs, choisir la forme de la réponse au bon moment et comparer deux offres."
             }
           ],
@@ -1111,7 +1111,7 @@ window.SITE = {
       chapitres: [
         {
           id: "4e-ch1", num: 1, exos: true, titre: "Les pourcentages",
-          resume: "Proportionnalité, appliquer un pourcentage, évolutions et pourcentage réciproque.",
+          resume: "Proportionnalité, appliquer un pourcentage, évolutions successives et valeur de départ.",
           seances: [
             {
               titre: "La proportionnalité", duree: "50 min",
@@ -1174,15 +1174,30 @@ window.SITE = {
               savoir: "associer une évolution à son coefficient multiplicateur et calculer une hausse ou une baisse en un seul calcul."
             },
             {
+              titre: "Les évolutions successives", duree: "50 min",
+              contenu: [
+                "Après −30 %, puis +30 %, un salaire revient-il au départ ? On remplace les deux calculs par un seul, avec le coefficient total.",
+                "Une carte de collection prend 10 % par an : double-t-elle en 10 ans ? On construit ses valeurs année après année, puis on compare des réductions dans des ordres différents."
+              ],
+              ressources: ["4e-ch1-s4"],
+              retenir: [
+                "**Évolutions successives** : on multiplie les coefficients multiplicateurs. On obtient le **coefficient total**.",
+                "On n'additionne **pas** les pourcentages : chaque évolution se calcule sur la valeur précédente.",
+                "L'**ordre** des évolutions ne change pas la valeur d'arrivée."
+              ],
+              exemple: "−30 %, puis +30 % : 0,70 × 1,30 = 0,91, soit une baisse de 9 %.",
+              savoir: "trouver l'évolution totale après plusieurs évolutions."
+            },
+            {
               titre: "Le pourcentage réciproque", duree: "50 min",
               contenu: [
                 "Automatisme, puis des problèmes où l'on connaît le résultat et on cherche le prix ou le total de départ : soldes, serveur, recettes d'un film, commission."
               ],
-              ressources: ["4e-ch1-s4"],
+              ressources: ["4e-ch1-s6"],
               retenir: [
                 "Retrouver un total à partir d'une partie qui représente t % : **total = partie ÷ (t ÷ 100)**.",
                 "Après une baisse de 30 %, on paie **70 %** du prix initial : prix initial = prix payé ÷ 0,70.",
-                "Après plusieurs évolutions, on multiplie les coefficients, puis on divise par le coefficient total."
+                "Après plusieurs évolutions, on multiplie les coefficients, puis on divise la **valeur finale** par le coefficient total."
               ],
               exemple: "Casque à 68 € après − 15 % : 68 ÷ 0,85 = 80 €.",
               savoir: "retrouver le prix ou le total de départ."
@@ -1194,7 +1209,8 @@ window.SITE = {
             { id: "4e-ch1-s2", type: "exos", titre: "Séance 2 — Trouver un pourcentage", resume: "Quelle part du total ? Comparer, choisir le bon total, arrondir.", ajout: "2026-09-21" },
             { id: "4e-ch1-s3-quantite", type: "exos", titre: "Séance 3 — Calculer un pourcentage d'une quantité", resume: "Une méthode pour tous les pourcentages, prix soldés et TVA.", ajout: "2026-12-26" },
             { id: "4e-ch1-s3", type: "exos", titre: "Séance 4 — Les évolutions en pourcentage", resume: "Hausses et baisses en un seul calcul, avec le coefficient multiplicateur.", ajout: "2026-09-21" },
-            { id: "4e-ch1-s4", type: "exos", titre: "Séance 5 — Le pourcentage réciproque", resume: "Retrouver le prix ou le total de départ.", ajout: "2026-09-21" }
+            { id: "4e-ch1-s4", type: "exos", titre: "Séance 5 — Les évolutions successives", resume: "Enchaîner plusieurs hausses et baisses avec le coefficient total.", ajout: "2026-12-28" },
+            { id: "4e-ch1-s6", type: "exos", titre: "Séance 6 — Le pourcentage réciproque", resume: "Retrouver le prix ou le total de départ.", ajout: "2026-09-21" }
           ]
         },
         {
@@ -1224,12 +1240,12 @@ window.SITE = {
               ],
               ressources: ["4e-ch2-s2"],
               retenir: [
-                "**Débit = volume ÷ temps** (L/min, m³/h…). **Densité = masse ÷ volume** (g/cm³…).",
+                "**Débit = volume ÷ temps** (L/min, m³/h…). **Masse volumique = masse ÷ volume** (g/cm³…).",
                 "C'est le même type de calcul qu'une vitesse. De L/min à L/h, on multiplie par 60.",
-                "Un objet moins dense que l'eau (moins de 1 g/cm³) flotte."
+                "Un objet flotte si sa masse volumique est plus petite que celle de l'eau (1 g/cm³)."
               ],
               exemple: "120 L en 4 min : débit = 120 ÷ 4 = 30 L/min.",
-              savoir: "calculer et utiliser un débit ou une densité."
+              savoir: "calculer et utiliser un débit ou une masse volumique."
             },
             {
               titre: "Aire, volume et énergie", duree: "50 min",
@@ -1348,7 +1364,7 @@ window.SITE = {
                 "Avec **trois quantités**, on ne garde que les facteurs présents dans les trois décompositions.",
                 "Un partage **possible** n'est pas forcément **maximal** : pour le prouver, on compare avec le maximum trouvé par la décomposition."
               ],
-              exemple: "126 rubis = 2 × 3² × 7 et 84 saphirs = 2² × 3 × 7 : 2 × 3 × 7 = 42 sacs au maximum, chacun avec 3 rubis et 2 saphirs.",
+              exemple: "126 rubis et 84 saphirs : 126 = 2 × 3² × 7 et 84 = 2² × 3 × 7. On peut faire 2 × 3 × 7 = 42 sacs au maximum, chacun avec 3 rubis et 2 saphirs.",
               savoir: "résoudre un problème de répartition, vérifier un partage et prouver qu'il est maximal."
             }
           ],

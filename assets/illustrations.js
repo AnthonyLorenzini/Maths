@@ -509,7 +509,11 @@
       '<path class="s-c" d="M23 62V22M11 33L23 19L35 33" fill="none" stroke-width="5"/>' +
       '<path class="s-i" d="M49 10V50M37 39L49 53L61 39" fill="none" stroke-width="11"/>' +
       '<path class="s-s" d="M49 10V50M37 39L49 53L61 39" fill="none" stroke-width="5"/>'),
-    "4e-ch1-s5": svg( // le pourcentage réciproque : on remonte au prix de départ
+    "4e-ch1-s5": svg( // les évolutions successives : départ, −30 %, puis +30 %
+      '<rect class="f-c s-i" x="8" y="10" width="16" height="50" rx="2" stroke-width="3.2"/>' +
+      '<rect class="f-b s-i" x="28" y="25" width="16" height="35" rx="2" stroke-width="3.2"/>' +
+      '<rect class="f-c s-i" x="48" y="14.5" width="16" height="45.5" rx="2" stroke-width="3.2"/>'),
+    "4e-ch1-s6": svg( // le pourcentage réciproque : on remonte au prix de départ
       '<path class="s-i" d="M16.9 25A22 22 0 1 1 16.9 47" fill="none" stroke-width="11"/>' +
       '<path class="s-c" d="M16.9 25A22 22 0 1 1 16.9 47" fill="none" stroke-width="5"/>' +
       '<path class="f-c s-i" d="M12.4 39.3L22.9 43.5L10.9 50.5Z" stroke-width="2.4"/>' +

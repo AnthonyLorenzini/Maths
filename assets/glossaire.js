@@ -98,6 +98,8 @@
       long: ["Ex : le prix de 5 objets + le prix de 3 objets = le prix de 8 objets."] },
     { id: "pourcentage", nom: "pourcentage", chap: "4e · Pourcentages", court: "Une fraction de dénominateur 100. t % de A, c'est t ÷ 100 × A.",
       long: ["Ex : 25 % de 80 = 25 ÷ 100 × 80 = 20.", "« 25 % » veut dire « 25 pour 100 »."] },
+    { id: "coefficient-multiplicateur", nom: "coefficient multiplicateur", chap: "4e · Pourcentages", court: "Le nombre par lequel on multiplie une valeur pour l'augmenter ou la baisser de t % : 1 + t/100 pour une hausse, 1 − t/100 pour une baisse.",
+      long: ["Ex : hausse de 5 % → 1,05. Baisse de 30 % → 0,70. Il est plus grand que 1 pour une hausse, plus petit que 1 pour une baisse.", "Pour deux évolutions successives, on multiplie les deux coefficients : 0,70 × 1,30 = 0,91, soit une baisse de 9 %."] },
     { id: "pourcentage-reciproque", nom: "pourcentage réciproque", chap: "4e · Pourcentages", court: "Le pourcentage à appliquer après une augmentation ou une baisse pour retrouver la valeur de départ.",
       long: ["Ce n'est pas le même pourcentage dans l'autre sens : après +50 %, il faut une baisse d'environ 33 % pour revenir au départ, pas de 50 %."] },
 
