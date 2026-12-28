@@ -644,6 +644,11 @@
       '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
       '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
+    "4e-ch9-s4": svg( // Palenque : le temple à degrés, avec x au pied des marches
+      '<circle class="f-s s-i" cx="59" cy="13" r="7" stroke-width="3"/>' +
+      '<path class="f-c s-i" d="M4 66V54H13V42H21V30H51V42H59V54H68V66Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-b s-i" d="M27 30V18H45V30ZM23 18L28 9H44L49 18Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-b s-i" d="M27 66V44H45V66Z" stroke-width="3" stroke-linejoin="round"/>' + lab(36, 60, 'x', 15)),
     "4e-ch9-s3": svg( // Amsterdam : deux maisons au bord du canal et un vélo
       '<path class="f-c s-i" d="M8 40V18H13V12H18V6H25V12H30V18H35V40Z" stroke-width="3" stroke-linejoin="round"/>' +
       '<path class="f-s s-i" d="M37 40V20L50.500 7L64 20V40Z" stroke-width="3" stroke-linejoin="round"/>' +

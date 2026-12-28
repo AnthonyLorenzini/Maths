@@ -2033,12 +2033,30 @@ window.SITE = {
               ],
               exemple: "10x + 3 = 5x + 38. On retire 5x : 5x + 3 = 38. On retire 3 : 5x = 35. On divise par 5 : x = 7. On vérifie : 10 × 7 + 3 = 73 et 5 × 7 + 38 = 73.",
               savoir: "résoudre 5x = 4x + 3 et 10x + 3 = 5x + 38, avec les flèches, puis vérifier chaque membre."
+            },
+            {
+              titre: "Palenque", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, une équation à solution négative, réduire, développer et un petit Pythagore.",
+                "Activité 1 : retrouver x en entier. Une part de x vaut 3 : x ÷ 4 = 3. Sur la balance, on multiplie par 4 à gauche pour refaire x, donc aussi à droite. Puis deux gestes : x ÷ 3 + 2 = 7.",
+                "La montée du temple : 25 équations sur 5 niveaux, du plus simple au plus difficile. On en résout un maximum dans le temps restant. Un défi ★ à la fin de chaque niveau, trois défis au sommet."
+              ],
+              ressources: ["4e-ch9-s4"],
+              retenir: [
+                "x ÷ 4, c'est **un quart de x**. On l'écrit aussi avec une fraction : x au-dessus, 4 en dessous.",
+                "Pour défaire une division par 4, je **multiplie par 4** des deux côtés.",
+                "S'il y a un nombre seul, je le retire d'abord.",
+                "L'ordre : je développe, je mets les x d'un seul côté, je retire le nombre seul, je divise ou je multiplie, je vérifie."
+              ],
+              exemple: "x ÷ 5 + 6 = 10. On retire 6 : x ÷ 5 = 4. On multiplie par 5 : x = 20. On vérifie : 20 ÷ 5 + 6 = 10.",
+              savoir: "résoudre x ÷ 4 = 3 et x ÷ 3 + 2 = 7, et choisir les bons gestes pour toutes sortes d'équations."
             }
           ],
           ressources: [
             { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
             { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Nairobi", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
-            { id: "4e-ch9-s3", type: "exos", titre: "Séance 3 — Amsterdam", resume: "M. Lorenzini loue un vélo, puis éclaire le canal avec des bougies. L'inconnue est maintenant des deux côtés du signe égal : on la garde d'un seul côté, avec les flèches. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" }
+            { id: "4e-ch9-s3", type: "exos", titre: "Séance 3 — Amsterdam", resume: "M. Lorenzini loue un vélo, puis éclaire le canal avec des bougies. L'inconnue est maintenant des deux côtés du signe égal : on la garde d'un seul côté, avec les flèches. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" },
+            { id: "4e-ch9-s4", type: "exos", titre: "Séance 4 — Palenque", resume: "On connaît un quart de x : comment retrouver x en entier ? Sur la balance, on multiplie des deux côtés. Puis la montée du temple : 25 équations de plus en plus difficiles, à résoudre au maximum dans le temps donné. Avec la correction rédigée de chaque équation et des défis.", ajout: "2026-12-28" }
           ]
         }
       ]
