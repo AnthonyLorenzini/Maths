@@ -217,6 +217,8 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   var q=function(s){return '<span class="q">'+s+'</span>';};
   /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
      dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
   function pilote(id,etapes,dessine){
     var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
     async function va(j){
@@ -273,11 +275,11 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   function cahier(k,vif){var l=lignes(),h='';for(var i=0;i<=Math.min(k,5);i++)h+=l[i]?(i===k&&vif?'<div class="ap">'+l[i]+'</div>':l[i]):'';return h;}
   pilote('a',function(){return [
     [q('À ton avis, le salaire revient-il à 3 000 € ? Vote, puis calcule le nouveau salaire.')],
-    ['<b>Non.</b> Le nouveau salaire est <b>2 730 €</b> : il manque 270 € par mois.<br>'+q('−30 %, puis +30 %. Pourquoi ne retrouve-t-on pas 3 000 € ?'),'On calcule 2 100 × 1,30…'],
+    [rap(4,'une hausse de 30 %, c\'est × 1,30.')+'<b>Non.</b> Le nouveau salaire est <b>2 730 €</b> : il manque 270 € par mois.<br>'+q('−30 %, puis +30 %. Pourquoi ne retrouve-t-on pas 3 000 € ?'),'On calcule 2 100 × 1,30…'],
     ['On retire 30 % de <b>3 000 €</b>, puis on ajoute 30 % de <b>2 100 €</b>. Les deux pourcentages ne portent pas sur le même salaire.<br>'+q('Peut-on passer de 3 000 à 2 730 en une seule multiplication ?'),'On compare les deux montants…'],
     ['2 100, c\'est 3 000 × 0,70. On le <b>remplace</b> dans le second calcul.<br>'+q('En tout, par quel nombre a-t-on multiplié 3 000 ?'),'On remplace 2 100 par le premier calcul…'],
     ['0,70 × 1,30 = <b>0,91</b>. Une seule multiplication, et on retrouve 2 730 €.<br>'+q('À quelle évolution correspond le coefficient 0,91 ?'),'On multiplie les deux coefficients…'],
-    ['91 sur 100 : c\'est une <b>baisse de 9 %</b>, et non 0 %.<br>'+q('Et avec un autre salaire ? Et avec d\'autres pourcentages ?'),'On compare 0,91 à 1…'],
+    [rap(4,'un coefficient plus petit que 1 correspond à une baisse.')+'91 sur 100 : c\'est une <b>baisse de 9 %</b>, et non 0 %.<br>'+q('Et avec un autre salaire ? Et avec d\'autres pourcentages ?'),'On compare 0,91 à 1…'],
     [q('Change d\'abord le salaire de départ, puis les pourcentages. Observe le coefficient total.'),'À toi de changer les valeurs…'],
     ['Pour deux évolutions successives, on <b>multiplie les coefficients</b>. On n\'additionne pas les pourcentages.','On écrit la règle…']
   ];},async function(k,viv){

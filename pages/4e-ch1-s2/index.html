@@ -197,6 +197,8 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   var q=function(s){return '<span class="q">'+s+'</span>';};
   /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
      dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
   function pilote(id,etapes,dessine){
     var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
     async function va(j){
@@ -255,7 +257,7 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   pilote('b',function(){return [
     [q('40 ne divise pas 100. Comment faire ?')],
     ['Le total correspond à <b>100 %</b> : 40 places, c\'est 100 %. On cherche le pourcentage <i>x</i> qui correspond à 26 places.<br>'+q('Quelle égalité de quotients peut-on écrire ?'),'On place les pourcentages sous la barre…'],
-    ['On ramène à 100 : '+fr('26','40')+' = '+fr('<i>x</i>','100')+'. Avec le produit en croix, <i>x</i> = 26 × 100 ÷ 40 = <b>65</b>.<br>'+q('Peut-on aller plus vite ?'),'On écrit l\'égalité des quotients…'],
+    [rap(1,'dans un tableau de proportionnalité, tous les quotients sont égaux.')+'On ramène à 100 : '+fr('26','40')+' = '+fr('<i>x</i>','100')+'. Avec le produit en croix, <i>x</i> = 26 × 100 ÷ 40 = <b>65</b>.<br>'+q('Peut-on aller plus vite ?'),'On écrit l\'égalité des quotients…'],
     ['26 × 100 ÷ 40 = 26 ÷ 40 × 100. On calcule donc <b>partie ÷ total × 100</b>.<br>À la calculatrice : 26 ÷ 40 = 0,65, et 0,65 = '+fr('65','100')+' = 65 %.<br>'+q('Ce résultat est-il plausible ?'),'On change l\'ordre des calculs…'],
     ['La moitié du car, c\'est 20 places. Avec 26 places, on dépasse la moitié : <b>65 %</b> est bien plus grand que 50 %.','On compare avec la moitié…']
   ];},async function(k,viv){

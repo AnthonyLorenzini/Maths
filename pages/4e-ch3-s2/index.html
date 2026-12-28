@@ -133,7 +133,7 @@ header{position:relative}
     <p><span class="q">a) Écris la <span class="gl" data-t="decomposition">décomposition en facteurs premiers</span> de chaque nombre.</span><br><span class="q">b) Utilise des <span class="gl" data-t="exposant">exposants</span> quand c'est possible.</span></p>
     <div class="defi"><b>Défi ★★★</b> Parmi les entiers de 2 à 100, lesquels ont <b>le plus de facteurs premiers</b> dans leur décomposition ? Il y en a deux. On compte les répétitions : 60 = 2 × 2 × 3 × 5 en a 4.</div>
     <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
-    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>Divise par 2 tant que tu peux, puis par 3, puis par 5… Pour 97, reprends ta grille de la séance 1.<p><b>Défi :</b> pour avoir beaucoup de facteurs sans dépasser 100, il faut des facteurs très petits.</p></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>Divise par 2 tant que tu peux, puis par 3, puis par 5… <span class="rap"><b>On a vu en S1 :</b> pour tester 97, il suffit d'essayer 2, 3, 5 et 7.</span><p><b>Défi :</b> pour avoir beaucoup de facteurs sans dépasser 100, il faut des facteurs très petits.</p></div>
     <div class="panel solution-panel" id="s1"><span class="label">Solution</span>28 = 2 × 2 × 7 = <b>2² × 7</b><br>45 = 3 × 3 × 5 = <b>3² × 5</b><br>150 = 2 × 3 × 5 × 5 = <b>2 × 3 × 5²</b><br>97 est <b>premier</b> : il n'est divisible ni par 2, ni par 3, ni par 5, ni par 7. Sa décomposition est <b>97</b>.
 <p><b>Défi : 64 et 96</b>, avec 6 facteurs premiers chacun.<br>64 = 2 × 2 × 2 × 2 × 2 × 2 et 96 = 2 × 2 × 2 × 2 × 2 × 3.<br>Avec 7 facteurs premiers, le plus petit nombre possible est 2⁷ = 128 : il dépasse 100.</p><p class="autre"><b>Autre méthode pour 150, avec un arbre :</b> 150 = 10 × 15 = (2 × 5) × (3 × 5) = 2 × 3 × 5².</p></div>
   </div>
@@ -195,6 +195,8 @@ function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.se
   var typo=function(s){return s.replace(/ ([:?!;])/g,'\u00a0$1');};
   /* Pilote commun : une étape = une idée. etapes[k] = [texte final, texte pendant l'animation].
      dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
   function pilote(id,E,dessine){
     var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
     async function va(j){
@@ -229,7 +231,7 @@ function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.se
   pilote('h',[
     ['<span class="q">Comment écrire 12 comme un produit de deux entiers plus grands que 1 ?</span>'],
     ['<b>12 = 3 × 4</b>. On pouvait aussi écrire 12 = 2 × 6.<br><span class="q">Peut-on décomposer 3 ?</span>','On décompose 12…'],
-    ['Non : <b>3</b> a exactement deux diviseurs, 1 et 3. C\'est un <b>nombre premier</b>.<br><span class="q">Peut-on décomposer 4 ?</span>','On cherche les diviseurs de 3…'],
+    [rap(1,'un nombre premier a exactement deux diviseurs, 1 et lui-même.')+'Non : 3 est un <b>nombre premier</b>. Ses diviseurs sont 1 et 3.<br><span class="q">Peut-on décomposer 4 ?</span>','On cherche les diviseurs de 3…'],
     ['Oui : <b>4 = 2 × 2</b>.<br><span class="q">Peut-on décomposer 2 ?</span>','On décompose 4…'],
     ['Non : <b>2</b> est premier. Tous les facteurs sont premiers : la décomposition est terminée.','On cherche les diviseurs de 2…'],
     ['On range les facteurs dans l\'ordre croissant : <b>12 = 2 × 2 × 3 = 2² × 3</b>.','On range les facteurs dans l\'ordre croissant…']

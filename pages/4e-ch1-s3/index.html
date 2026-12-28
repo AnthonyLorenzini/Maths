@@ -139,7 +139,7 @@ sup{line-height:0}
     <div class="defi"><b>Défi ★★★</b> Après une baisse, un jeu coûte 42 €. La réduction est de 18 €. Quel était le prix de départ ? Quel est le coefficient multiplicateur ? Quelle est la baisse, en pourcentage ?</div>
     <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
     <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>a) Deux opérations : la réduction, puis la soustraction. Une seule : prix de départ × (1 − …).<br>b) Pour une hausse, le signe change dans la parenthèse.<p><b>Défi :</b> prix de départ − 18 = 42. Ensuite, prix de départ × … = 42.</p></div>
-    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>a) Deux opérations : 60 × 0,20 = 12, puis 60 − 12 = <b>48 €</b>.<br>Une seule : 60 × (1 − <span class="fr"><span>20</span><span class="sr">/</span><span>100</span></span>) = 60 × 0,80 = <b>48 €</b>. C'est le même prix.<p>b) Deux opérations : 60 × 0,10 = 6, puis 60 + 6 = <b>66 €</b>.<br>Une seule : 60 × (1 + <span class="fr"><span>10</span><span class="sr">/</span><span>100</span></span>) = 60 × 1,10 = <b>66 €</b>.</p><p>c) 40 × (1 − <span class="fr"><span>25</span><span class="sr">/</span><span>100</span></span>) = 40 × 0,75 = <b>30 €</b>.</p><p><b>Défi : 60 €, coefficient 0,70, baisse de 30 %.</b> Prix de départ : 42 + 18 = 60 €.<br>Coefficient : 42 ÷ 60 = 0,70 = 1 − 0,30. La baisse est de 30 %.<br>Vérification : 18 ÷ 60 × 100 = 30.</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>a) Deux opérations : 60 × 0,20 = 12, puis 60 − 12 = <b>48 €</b>.<br>Une seule : 60 × (1 − <span class="fr"><span>20</span><span class="sr">/</span><span>100</span></span>) = 60 × 0,80 = <b>48 €</b>. C'est le même prix.<p>b) Deux opérations : 60 × 0,10 = 6, puis 60 + 6 = <b>66 €</b>.<br>Une seule : 60 × (1 + <span class="fr"><span>10</span><span class="sr">/</span><span>100</span></span>) = 60 × 1,10 = <b>66 €</b>.</p><p>c) 40 × (1 − <span class="fr"><span>25</span><span class="sr">/</span><span>100</span></span>) = 40 × 0,75 = <b>30 €</b>.</p><p><b>Défi : 60 €, coefficient 0,70, baisse de 30 %.</b> Prix de départ : 42 + 18 = 60 €.<br>Coefficient : 42 ÷ 60 = 0,70 = 1 − 0,30. La baisse est de 30 %.<span class="rap"><b>On a vu en S2 :</b> réduction ÷ prix de départ × 100. On vérifie : 18 ÷ 60 × 100 = 30.</span></p></div>
   </div>
 
   <section class="act" style="--cc:#8a5a00">
@@ -200,6 +200,8 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   var q=function(s){return '<span class="q">'+s+'</span>';};
   /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
      dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
   function pilote(id,etapes,dessine){
     var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
     async function va(j){
@@ -250,7 +252,7 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   function cahier(k,vif){var l=lignes(),h='';for(var i=1;i<=Math.min(k,6);i++)h+=i===k&&vif?'<div class="ap">'+l[i]+'</div>':l[i];return h;}
   var REG='<div class="m">Baisse de t % :</div>'+LF(co('k8','départ','')+'&nbsp;× (1 −&nbsp;'+co('kr',fr('t','100'),'')+')')+'<div class="m">Hausse de t % :</div>'+LF(co('k8','départ','')+'&nbsp;× (1 +&nbsp;'+co('kr',fr('t','100'),'')+')'),fa=function(s){return q(s).replace('30/100',fr('30','100'));};
   pilote('a',function(){return [
-    [q('Calcule le prix soldé avec la méthode de la séance 3.')],
+    [rap(3,'on calcule la réduction, puis on la soustrait du prix de départ.')+q('Calcule le prix soldé.')],
     ['<b>Premier calcul :</b> la réduction. 30 % de 80 €, c\'est <b>24 €</b>.<br>'+q('Est-ce le prix soldé ?'),'On calcule la réduction…'],
     ['<b>Second calcul :</b> on retire la réduction. Le prix soldé est <b>56 €</b>.<br>'+q('D\'où vient le 24 du second calcul ?'),'On retire la réduction du prix de départ…'],
     ['24, c\'est 80 × '+fr('30','100')+'. On le <b>remplace</b> : les deux calculs tiennent sur une ligne.<br>'+q('Quel nombre apparaît deux fois ?'),'On remplace 24 par le premier calcul…'],

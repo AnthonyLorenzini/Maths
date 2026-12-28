@@ -212,6 +212,8 @@ function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.se
   var q=function(s){return '<span class="q">'+s+'</span>';};
   /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
      dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
   function pilote(id,etapes,dessine){
     var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
     async function va(j){
@@ -288,7 +290,7 @@ function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.se
   }
   pilote('f',function(){return [
     [q('Quelles sont les décompositions de 60 et de 84 en facteurs premiers ?')],
-    ['60 = 2 × 2 × 3 × 5 et 84 = 2 × 2 × 3 × 7.<br>'+q('Quels facteurs premiers sont communs ?'),'On décompose 60 et 84…'],
+    [rap(2,'on divise par le plus petit nombre premier possible, jusqu\'à obtenir 1.')+'60 = 2 × 2 × 3 × 5 et 84 = 2 × 2 × 3 × 7.<br>'+q('Quels facteurs premiers sont communs ?'),'On décompose 60 et 84…'],
     ['Deux facteurs <b>2</b> et un facteur <b>3</b>.<br>'+q('Quels nombres peut-on fabriquer en multipliant certains de ces facteurs ?'),'On repère les facteurs communs…'],
     ['Un diviseur commun n\'a que des facteurs premiers communs. Avec 1, on les a donc tous : <b>1, 2, 3, 4, 6 et 12</b>.<br>'+q('Comment obtient-on le plus grand ?'),'On fabrique les diviseurs communs…'],
     ['On multiplie <b>tous</b> les facteurs premiers communs : 2 × 2 × 3 = <b>12</b>. On peut faire 12 colis au maximum.<br>'+q('Que contient chaque colis ?'),'On cherche le plus grand…'],

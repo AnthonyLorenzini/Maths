@@ -194,6 +194,8 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
   var q=function(s){return '<span class="q">'+s+'</span>';};
   /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
      dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
   function pilote(id,etapes,dessine){
     var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
     async function va(j){
@@ -249,7 +251,7 @@ function toggle(id,b){var o=document.getElementById(id).classList.toggle('show')
     [q('100 % de la cuve, c\'est 400 L. Combien de litres représente 1 % ?')],
     ['On partage 400 L en 100 parts égales : 1 % de 400 L, c\'est <b>4 L</b>.<br>'+q('Et 37 % ?'),'On cherche 1 % de la cuve…'],
     ['37 %, c\'est 37 fois plus que 1 % : 37 × 4 = <b>148 L</b>.<br>'+q('Peut-on le faire en un seul calcul ?'),'On avance jusqu\'à 37 %…'],
-    ['Diviser par 100, puis multiplier par 37, revient à multiplier par '+fr('37','100')+' = <b>0,37</b>.<br>'+q('Comment vérifier que 148 L est plausible ?'),'On regroupe les deux calculs…'],
+    [rap(2,'37 % veut dire '+fr('37','100')+'.')+'Diviser par 100, puis multiplier par 37, revient à multiplier par '+fr('37','100')+' = <b>0,37</b>.<br>'+q('Comment vérifier que 148 L est plausible ?'),'On regroupe les deux calculs…'],
     ['25 % de 400 L, c\'est le quart : 100 L. 50 %, c\'est la moitié : 200 L. Le résultat, <b>148 L</b>, est bien entre les deux.','On vérifie avec 25 % et 50 %…']
   ];},async function(k,viv){
     var av=[0,0,1,37,37][k],ap=[0,1,37,37,37][k],ec=function(m){return BP.slice(0,m+1).join('');};

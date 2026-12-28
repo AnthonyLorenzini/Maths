@@ -1189,18 +1189,19 @@ window.SITE = {
               savoir: "trouver l'évolution totale après plusieurs évolutions."
             },
             {
-              titre: "Le pourcentage réciproque", duree: "50 min",
+              titre: "Retrouver la valeur de départ", duree: "50 min",
               contenu: [
-                "Automatisme, puis des problèmes où l'on connaît le résultat et on cherche le prix ou le total de départ : soldes, serveur, recettes d'un film, commission."
+                "Des baskets coûtent 56 € après −30 %, et l'ancien prix est effacé. Suffit-il d'ajouter 30 % ? On écrit départ × 0,70 = 56, puis on divise pour revenir au départ.",
+                "On retrouve un total à partir d'une partie : une barre montre la différence entre « 250 de plus » et « 250 en tout ». Pour aller plus loin, on remonte deux évolutions."
               ],
               ressources: ["4e-ch1-s6"],
               retenir: [
-                "Retrouver un total à partir d'une partie qui représente t % : **total = partie ÷ (t ÷ 100)**.",
-                "Après une baisse de 30 %, on paie **70 %** du prix initial : prix initial = prix payé ÷ 0,70.",
-                "Après plusieurs évolutions, on multiplie les coefficients, puis on divise la **valeur finale** par le coefficient total."
+                "**Valeur de départ** : départ × coefficient = arrivée, donc **départ = arrivée ÷ coefficient**.",
+                "Une hausse de 30 % n'annule **pas** une baisse de 30 % : les deux pourcentages ne portent pas sur la même valeur.",
+                "**Total** : si une partie représente t % du total, alors **total = partie ÷ (t/100)**."
               ],
-              exemple: "Casque à 68 € après − 15 % : 68 ÷ 0,85 = 80 €.",
-              savoir: "retrouver le prix ou le total de départ."
+              exemple: "56 € après −30 % : 56 ÷ 0,70 = 80 €. Vérification : 80 × 0,70 = 56.",
+              savoir: "retrouver une valeur avant une évolution, et un total à partir d'une partie."
             }
           ],
           ressources: [
@@ -1210,7 +1211,7 @@ window.SITE = {
             { id: "4e-ch1-s3-quantite", type: "exos", titre: "Séance 3 — Calculer un pourcentage d'une quantité", resume: "Une méthode pour tous les pourcentages, prix soldés et TVA.", ajout: "2026-12-26" },
             { id: "4e-ch1-s3", type: "exos", titre: "Séance 4 — Les évolutions en pourcentage", resume: "Hausses et baisses en un seul calcul, avec le coefficient multiplicateur.", ajout: "2026-09-21" },
             { id: "4e-ch1-s4", type: "exos", titre: "Séance 5 — Les évolutions successives", resume: "Enchaîner plusieurs hausses et baisses avec le coefficient total.", ajout: "2026-12-28" },
-            { id: "4e-ch1-s6", type: "exos", titre: "Séance 6 — Le pourcentage réciproque", resume: "Retrouver le prix ou le total de départ.", ajout: "2026-09-21" }
+            { id: "4e-ch1-s6", type: "exos", titre: "Séance 6 — Retrouver la valeur de départ", resume: "Revenir au prix d'avant une évolution, ou au total à partir d'une partie.", ajout: "2026-12-28" }
           ]
         },
         {

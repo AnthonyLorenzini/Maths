@@ -3,99 +3,403 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Séance 6 — Le pourcentage réciproque</title>
+<title>Séance 6 — Retrouver la valeur de départ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
-<style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}</style>
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style id="nuance-chapitre">:root{--bg:#fffdf2;--grid:#f0e4b4}
+.panel .autre{border-top:2px dashed var(--line);padding-top:6px;margin-top:8px}</style>
+<style>
+/* Séance « Retrouver la valeur de départ » : ce qui est propre à cette page */
+:root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
+[hidden]{display:none!important}
+header{position:relative}
+.n4 header{padding-right:150px}
+.masc{position:absolute;right:18px;bottom:0;width:104px;height:104px;animation:none}
+@media(max-width:560px){.n4 header{padding-right:84px}.masc{width:66px;height:66px;right:10px}.badge{width:46px;height:46px;font-size:1.4rem}}
+.act{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--amber));border-radius:8px;padding:14px 16px;min-width:0}
+.act h2{margin:0 0 4px;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.act h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.act p{margin:4px 0}
+.scene{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:#fff}
+.scene svg{overflow:visible;display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.scene text{font-family:var(--f-num);font-weight:700}
+.cap{font-size:1.2rem;font-weight:600;line-height:1.4;min-height:2.8em;padding:10px 0 0}
+.cap .q{color:var(--red)}
+.cap b,.num{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prin{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.prin:disabled,.toggle-btn:disabled{opacity:.4;cursor:default}
+.toggle-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpt{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+/* animations */
+.ap{animation:ap .45s ease both}@keyframes ap{from{opacity:0}to{opacity:1}}
+.cap{overflow-wrap:break-word}
+.scene svg.pt{max-width:700px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:700 1.12em/1.15 var(--f-num);margin:2px 3px;white-space:nowrap}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tr{transition:opacity .7s,stroke .2s}
+/* cahier */
+.meth{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;margin-top:10px;align-items:start}
+.feuille{border:2px solid var(--line);border-radius:8px;background:#fff repeating-linear-gradient(#fff 0 43px,#c3d1ec 43px 44px);padding:0 12px;min-height:356px;font:700 clamp(1.1rem,4.6vw,1.4rem)/44px var(--f-num)}
+.feuille .lf{height:88px;display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+.feuille .lf .fr{line-height:1.2}
+.feuille .lf{margin:0 -12px;padding:0 12px;background:linear-gradient(#fff,#fff) 0 0/100% 86px no-repeat}
+.feuille .fin{color:var(--ok)}
+.nw{white-space:nowrap}
+@media(min-width:900px){.meth{grid-template-columns:minmax(0,540px) minmax(0,1fr)}.meth .cap{font-size:1.3rem;min-height:7.2em}.exo.plus{grid-column:1/-1}}
+/* bilan et exercices */
+.retenir h2{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase}
+.retenir{box-shadow:0 5px 0 var(--amber)}
+.retenir li{margin:5px 0}
+.concl{margin-top:10px;background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;font-size:1.12rem}
+.nbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nbs>span{font:700 1.35rem/1 var(--f-num);border:2px solid var(--ink);border-radius:8px;padding:8px 13px;background:var(--fill-2)}
+.defi{margin-top:12px;border:2px dashed var(--red);border-radius:8px;padding:8px 12px;background:#fff7e0}
+.defi b:first-child{color:var(--red)}
+.exo.plus{border-style:dashed;border-color:var(--red)}
+.sol-l{margin:4px 0;padding-left:20px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.panel p{margin:6px 0 0}
+.imp{color:var(--blue);font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.cmd,.btn-row{display:none}}
+@media(max-width:560px){.n4 header{padding-right:14px}.n4 .masc{display:none}.n4 h1{font-size:1.55rem}.n4 header>div{min-width:0}}
+/* figures et tableaux */
+.fig{display:block;width:100%;height:auto;margin:8px auto}
+.fig text{font:700 19px var(--f-num);fill:#1b2a5e}
+sup{line-height:0}
+.tp{table-layout:fixed;border-collapse:collapse;margin:8px 0;width:100%;font:700 1.15rem/1.25 var(--f-num);background:#fff}
+.tp caption{text-align:left;font-weight:700;color:var(--blue);padding-bottom:3px}
+.tp th,.tp td{border:2px solid var(--line);padding:6px 5px;text-align:center}
+.tp th{background:var(--fill-2);text-align:left;font-weight:600;font-size:1rem;width:36%}
+.tp td{transition:background .4s,color .4s}
+.tp .vu{background:var(--amber)}.tp .ok{color:var(--ok);background:var(--ok-bg)}.tp .non{color:var(--red);background:#ffe9e6}
+.scene .tp{margin:0}
+.cas{margin:6px 0;padding-left:20px}.cas li{margin:4px 0}
+.feuille{min-height:312px}.feuille .m{color:var(--blue)}
+@media(min-width:900px){.meth.act2{grid-template-columns:minmax(0,1fr) minmax(0,440px)}.meth.act2 .cap{min-height:7em}}
+@media(max-width:560px){.tp{font-size:1.05rem}.tp th{width:31%;font-size:.92rem}.tp th,.tp td{padding:6px 3px}}
+/* propre à la séance 4 */
+.scene svg.pt{max-width:640px}
+.feuille .pl{padding-left:1.2em}
+#c-page{min-height:356px}#a-page{min-height:444px}
+.k8{color:#1f56d6}.kr{color:#d62839}.kv{color:#17703f}
+.kd{background:#ffe0b0;border-radius:6px;padding:2px 5px}
+.lf .kd{display:inline-flex;align-items:center;padding:0 5px}
+.kc{border-bottom:3px solid #d62839;color:#d62839}
+.no{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;margin-right:.45em;border-radius:50%;background:#1b2a5e;color:#fff;font-size:.8em;flex:none}
+.neuf{animation:neuf 1.6s ease-out}
+@keyframes neuf{0%,45%{box-shadow:0 0 0 4px #ffe14d;background:#ffe14d;border-radius:4px}100%{box-shadow:0 0 0 4px transparent}}
+@media(prefers-reduced-motion:reduce){.neuf{animation:none;outline:2px solid #ffc61a}}
+.regl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 0;padding:10px 12px;border:2px solid #1b2a5e;border-radius:10px;background:#fff}
+.regl[hidden]{display:none}
+.rg>label,.rg>span{display:block;font-weight:700;font-size:1rem;margin-bottom:4px}
+.rg>div{display:flex;gap:4px}
+.rg button{min-width:44px;height:44px;border:2px solid currentColor;border-radius:8px;background:#fff;color:inherit;font:700 1.15rem 'Source Sans 3',sans-serif;cursor:pointer;padding:0 10px}
+.rg input{width:4.2em;height:44px;box-sizing:border-box;text-align:center;border:2px solid currentColor;border-radius:8px;color:inherit;background:#fff;font:700 1.35rem 'Source Sans 3',sans-serif}
+.sens button[aria-pressed=true]{background:#1b2a5e;color:#fff}
+.exo.seul{grid-column:1/-1}
+.panel .autre{border-top:2px dashed var(--line);padding-top:6px;margin-top:8px}
+@media(max-width:899px){.meth .cap{min-height:6.6em}}
+@media print{#bilan[hidden]{display:block!important}}
+@media(max-width:560px){.t4{font-size:.98rem}.t4 tr:first-child td{font-size:.84rem;padding:6px 1px}.tp.t4 th{width:27%}.t4 th{hyphens:auto}}
+/* propre à la séance 6 */
+#a-page{min-height:312px}#c-page{min-height:312px}
+.regl:not([hidden])+.cap{min-height:4.4em!important}
+.ko{color:#9a4d00}.kv input{color:#17703f}
+.feuille .m{white-space:nowrap}
+.trous{font:700 1.2rem/1.7 var(--f-num);margin:6px 0 2px;padding:4px 12px;border-left:4px solid var(--line)}
+.sens button[aria-pressed=true]{background:#1b2a5e;border-color:#1b2a5e;color:#fff}
+.sens button{font-size:1rem;padding:0 8px}
+.regl .ligne{align-self:flex-end}
+.exo p .q{display:inline}.exo p{margin:8px 0}
+@media(max-width:560px){.regl{padding:10px 8px}.n4 h1{overflow-wrap:break-word}}
+.tp.t3{max-width:560px}
+</style>
+
 </head>
 <body class="n4">
-  <div class="page">
-    <header>
-      <div class="badge">S6</div>
-      <div>
-        <h1>Le pourcentage réciproque</h1>
-        <div class="subtitle">Chapitre 1 — Les pourcentages — 4e — Séance 6</div>
-      </div>
-    </header>
-
-    <div class="objectifs"><b>Objectifs :</b> retrouver une <span class="gl" data-t="grandeur">grandeur</span> totale connaissant une partie et son <span class="gl" data-t="pourcentage">pourcentage</span>.</div>
-
-    <div class="automatisme">
-      <h2>Automatisme</h2>
-      <ol><li>5 − 9 =</li>
-<li>45 ÷ 3 =</li>
-<li>2 km = … m</li>
-<li>0,25 × 200 =</li>
-<li>12 × 5 =</li>
-<li>60 % = combien de <span class="gl" data-t="dixieme">dixièmes</span> ?</li></ol>
-      <button class="toggle-btn solution" onclick="toggle('auto-corrige')">✅ Voir les réponses</button>
-      <div class="reveal-panel" id="auto-corrige">Corrigé : −4 ; 15 ; 2 000 m ; 50 ; 60 ; 6/10</div>
+<div class="page">
+  <header>
+    <div class="badge">S6</div>
+    <div>
+      <h1>Retrouver la valeur de départ</h1>
+      <div class="subtitle">Chapitre 1 · Séance 6 · Les pourcentages</div>
     </div>
+    <svg class="masc" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16.9 25A22 22 0 1 1 16.9 47" stroke="#1b2a5e" stroke-width="11"/><path d="M16.9 25A22 22 0 1 1 16.9 47" stroke="#ffc61a" stroke-width="5"/><path d="M12.4 39.3L22.9 43.5L10.9 50.5Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="2.4"/></g><text x="37" y="45" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="24" fill="#fff">?</text></svg>
+  </header>
 
-    <div class="section-title">Exercices</div>
-    
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★</span> Exercice 1</div>
-          <p>Léa a payé 35 € un jeu vidéo soldé à −30 % pendant les soldes d'hiver (elle a donc payé 70 % du prix initial). Quel était le prix initial du jeu ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-1')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-1"><span class="label">Corrigé</span>35 ÷ 0,70 = <b>50 €</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★</span> Exercice 2</div>
-          <p>Sur un serveur Discord de gaming, 180 membres sont des joueurs actifs, ce qui représente 60 % du nombre total de membres. Quel est le nombre total de membres du serveur ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-2')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-2"><span class="label">Corrigé</span>180 ÷ 0,60 = <b>300 membres</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 3</div>
-          <p>Un film a rapporté 3,4 <span class="gl" data-t="million">millions</span> d'euros lors de sa première semaine, ce qui correspond à 40 % de ses recettes totales prévues sur toute son exploitation en salles. Quelles sont les recettes totales prévues ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-3')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-3"><span class="label">Corrigé</span>3,4 ÷ 0,40 = <b>8,5 <span class="gl" data-t="million">millions</span> d'euros</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 4</div>
-          <p>Un jeu vidéo indépendant a vu ses ventes progresser de 25 % après une grosse mise à jour, ce qui correspond à 5 000 exemplaires vendus en plus.<br><span class='q'>a) Ces 5 000 exemplaires représentent quel <span class="gl" data-t="pourcentage">pourcentage</span> des ventes initiales ?</span><br><span class='q'>b) Combien d'exemplaires le jeu avait-il vendus avant la mise à jour ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-4')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-4"><span class="label">Corrigé</span>a) 25 % (donné directement par l'énoncé : c'est le <span class="gl" data-t="taux">taux</span> d'<span class="gl" data-t="augmentation">augmentation</span>). b) 5000 correspond à 25 % des ventes initiales. Ventes initiales = 5000 ÷ 0,25 = <b>20 000 exemplaires</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★</span> Exercice 5</div>
-          <p>Après une <span class="gl" data-t="reduction">réduction</span> de 15 % pendant le Black Friday, un casque gaming coûte maintenant 68 €. Quel était son prix avant la <span class="gl" data-t="reduction">réduction</span> ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-5')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-5"><span class="label">Corrigé</span>68 correspond à 85 % du prix initial. 68 ÷ 0,85 = <b>80 €</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★</span> Exercice 6 (question ouverte)</div>
-          <p>Un streamer affirme : « Ce mois-ci, mes dons représentent 12 % de mes revenus totaux, soit 240 €. » Un abonné calcule alors que ses revenus totaux sont de 2 000 €. Explique la démarche à suivre, avec le calcul complet, pour vérifier si son résultat est correct.</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-6')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-6"><span class="label">Piste de correction</span>Méthode : revenus totaux = partie ÷ (<span class="gl" data-t="pourcentage">pourcentage</span> ÷ 100) = 240 ÷ 0,12 = <b>2 000 €</b>. Le résultat de l'abonné est donc correct, et sa méthode aussi : diviser la partie connue par le <span class="gl" data-t="pourcentage">pourcentage</span> exprimé en écriture <span class="gl" data-t="nombre-decimal">décimale</span> permet de « remonter » à 100 % du total.</div>
-        </div><div class="advanced-title">Pour aller plus loin — exercices difficiles</div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★</span> Exercice 7</div>
-          <p>Un influenceur culinaire gagne 15 % de commission sur les ventes générées par son code promo. Le mois dernier, sa commission s'élevait à 1 350 €.<br><span class='q'>a) Quel montant total de ventes son code a-t-il généré ?</span><br><span class='q'>b) Ce mois-ci, les ventes générées par son code ont augmenté de 20 % par rapport au mois dernier. Quel est le nouveau montant des ventes ?</span><br><span class='q'>c) Si sa commission reste de 15 %, quelle commission touchera-t-il ce mois-ci ?</span></p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-7')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-7"><span class="label">Corrigé</span>a) 1350 ÷ 0,15 = <b>9 000 €</b> de ventes. b) 9000 × 1,20 = <b>10 800 €</b>. c) 10800 × 0,15 = <b>1 620 € de commission</b>.</div>
-        </div>
-        <div class="exo">
-          <div class="exo-title"><span class="stars">★★★★</span> Exercice 8</div>
-          <p>Une boutique de mode en ligne applique une <span class="gl" data-t="reduction">réduction</span> de 20 %, suivie d'une <span class="gl" data-t="reduction">réduction</span> supplémentaire de 10 % sur le nouveau prix. Après ces deux <span class="gl" data-t="reduction">réductions</span> successives, un article coûte finalement 43,20 €. Quel était le prix initial de cet article ?</p>
-          
-          <div class="btn-row"><button class="toggle-btn solution" onclick="toggle('solution-8')">✅ Solution</button></div>
-          <div class="panel solution-panel" id="solution-8"><span class="label">Corrigé</span>Après les deux <span class="gl" data-t="reduction">réductions</span>, le prix initial a été multiplié par 0,80 puis par 0,90, soit par 0,80 × 0,90 = 0,72 au total. Prix initial = 43,20 ÷ 0,72 = <b>60 €</b>.</div>
-        </div>
+  <section class="act" style="--cc:#1f56d6">
+    <h2>Activité 1 · L'étiquette effacée</h2>
+    <p>Des baskets sont soldées à <b>−30 %</b>. Elles coûtent maintenant <b>56 €</b>. Sur l'étiquette, l'ancien prix est effacé.</p>
+    <p>Léo affirme : « J'ajoute 30 % à 56 €, et je retrouve l'ancien prix. »</p>
+    <div class="meth act2"><div><div class="scene" style="margin-top:0"><svg class="pt" id="a-svg" viewBox="0 0 600 300" role="img" aria-label="Une barre : le prix de départ, inconnu, et le prix actuel. Dessous, le calcul de Léo, puis deux flèches : multiplier pour avancer, diviser pour revenir"></svg></div>
+    <div class="regl" id="a-regl" hidden>
+      <div class="rg kv"><label for="a-ip">Prix actuel (€)</label><div><button type="button" id="a-mp" aria-label="Baisser le prix de 1">−</button><input id="a-ip" inputmode="decimal" maxlength="7" value="56"><button type="button" id="a-pp" aria-label="Augmenter le prix de 1">+</button></div></div>
+      <div class="rg kr"><label for="a-it">Évolution (%)</label><div class="sens"><button type="button" id="a-ba" aria-pressed="true">Baisse</button><button type="button" id="a-ha" aria-pressed="false">Hausse</button><input id="a-it" inputmode="numeric" maxlength="3" value="30"></div></div>
+      <div class="ligne"><button type="button" class="toggle-btn prin" id="a-vu" aria-pressed="false">Voir la réponse</button><button type="button" class="toggle-btn" id="a-au">Autre exemple</button></div>
+    </div><div class="cap" id="a-cap" aria-live="polite"></div>
+    <div class="cmd"><button class="toggle-btn prin" id="a-next">C'est parti ▶</button><button class="toggle-btn" id="a-prev">◀ Revenir</button><button class="toggle-btn" id="a-re">Rejouer ↻</button><span class="cpt" id="a-cpt"></span></div></div><div class="feuille" id="a-page"></div></div>
+  </section>
 
-    <footer>Aucun exercice nouveau à la maison : reprends ces exercices déjà corrigés en classe. Les exercices « Pour aller plus loin » et « Encore plus loin » sont facultatifs, pour les élèves qui veulent aller plus loin.</footer>
+  <div class="exo seul">
+    <div class="exo-title"><span class="stars">★</span> Exercice 1 · Avant l'évolution</div>
+    <p><span class="q">a) Une enceinte est soldée à −20 %. Elle coûte maintenant 36 €. Quel était son prix avant les soldes ?</span></p>
+    <p><span class="q">b) Le prix d'un abonnement à une salle de sport <span class="gl" data-t="augmentation">augmente</span> de 5 %. Il est maintenant de 42 € par mois. Quel était l'ancien prix ?</span></p>
+    <p><span class="q">c) En un an, le nombre de cigognes d'une région augmente de 12 %. On en compte maintenant 560. Combien y en avait-il un an plus tôt ?</span></p>
+    <p><span class="q">d) Pour l'abonnement, Tom a calculé 42 × 0,95. Vérifie son résultat, puis explique son erreur.</span></p>
+    <div class="defi"><b>Défi ★★★</b> Un prix baisse de 20 %. Quelle hausse, en pourcentage, permet de retrouver le prix de départ ? Même question après une baisse de 50 %.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span><span class="rap"><b>On a vu en S4 :</b> le <span class="gl" data-t="coefficient-multiplicateur">coefficient multiplicateur</span> se trouve de tête, en partant de 100.</span>a) b) c) Trouve le coefficient. Écris ensuite : départ × … = arrivée.<br>d) Prends le résultat de Tom et augmente-le de 5 %.<p><b>Défi :</b> choisis un prix de départ de 100 €.</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>a) départ × 0,80 = 36, donc départ = 36 ÷ 0,80 = <b>45 €</b>.<br>Vérification : 45 × 0,80 = 36.<p>b) départ × 1,05 = 42, donc départ = 42 ÷ 1,05 = <b>40 €</b>.<br>Vérification : 40 × 1,05 = 42.</p><p>c) départ × 1,12 = 560, donc départ = 560 ÷ 1,12 = <b>500 cigognes</b>.<br>Vérification : 500 × 1,12 = 560.</p><p>d) Tom trouve 42 × 0,95 = 39,90 €. Vérification : 39,90 × 1,05 ≈ 41,90 €, et non 42 €. <b>Son résultat est faux.</b><br>Piège classique : Tom retire 5 % de 42 €. Mais la hausse était de 5 % de l'ancien prix, 40 €.</p><p><b>Défi : +25 %, puis +100 %.</b><br>Baisse de 20 % : 100 € devient 80 €. 80 × … = 100, et 100 ÷ 80 = 1,25 : c'est une hausse de <b>25 %</b>.<br>Baisse de 50 % : 100 € devient 50 €. 100 ÷ 50 = 2 : le prix double, c'est une hausse de <b>100 %</b>.<br>On a vu en S5 qu'on multiplie les coefficients. Ici, le coefficient total est 1, donc on revient au départ : 0,80 × 1,25 = 1 et 0,50 × 2 = 1.</p></div>
   </div>
-<script>function toggle(id){document.getElementById(id).classList.toggle('show');}</script>
+
+  <section class="act" style="--cc:#8a5a00">
+    <h2>Activité 2 · « De plus » ou « en tout » ?</h2>
+    <p>Cette année, deux festivals ont eu plus de spectateurs que l'an dernier.</p>
+    <p><b>Festival A :</b> 250 spectateurs <b>de plus</b>. C'est une hausse de 25 %.<br><b>Festival B :</b> 250 spectateurs <b>en tout</b>, après une hausse de 25 %.</p>
+    <div class="meth act2"><div><div class="scene" style="margin-top:0"><svg class="pt" id="c-svg" viewBox="0 0 600 290" role="img" aria-label="Une barre par festival : le nombre de spectateurs de l'an dernier, puis l'augmentation"></svg></div>
+    <div class="regl" id="c-regl" hidden>
+      <div class="rg sens"><span>Le nombre connu est…</span><div><button type="button" id="c-m0" aria-pressed="false">une partie</button><button type="button" id="c-m1" aria-pressed="true">de plus</button><button type="button" id="c-m2" aria-pressed="false">en tout</button></div></div>
+      <div class="rg kv"><label for="c-ip">Nombre connu</label><div><button type="button" id="c-mp" aria-label="Baisser le nombre de 10">−</button><input id="c-ip" inputmode="numeric" maxlength="4" value="250"><button type="button" id="c-pp" aria-label="Augmenter le nombre de 10">+</button></div></div>
+      <div class="rg kr"><label for="c-it">Pourcentage (%)</label><div><button type="button" id="c-mt" aria-label="Baisser le pourcentage de 5">−</button><input id="c-it" inputmode="numeric" maxlength="3" value="25"><button type="button" id="c-pt" aria-label="Augmenter le pourcentage de 5">+</button></div></div>
+      <div class="ligne"><button type="button" class="toggle-btn prin" id="c-vu" aria-pressed="false">Voir la réponse</button><button type="button" class="toggle-btn" id="c-au">Autre exemple</button></div>
+    </div><div class="cap" id="c-cap" aria-live="polite"></div>
+    <div class="cmd"><button class="toggle-btn prin" id="c-next">C'est parti ▶</button><button class="toggle-btn" id="c-prev">◀ Revenir</button><button class="toggle-btn" id="c-re">Rejouer ↻</button><span class="cpt" id="c-cpt"></span></div></div><div class="feuille" id="c-page"></div></div>
+  </section>
+
+  <div class="exo seul">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 2 · Retrouver le total</div>
+    <p><span class="q">a) Sur un serveur de jeu, 180 membres sont actifs. Ils représentent 60 % des membres. Combien le serveur a-t-il de membres en tout ?</span></p>
+    <p><span class="q">b) Un film a rapporté 3,4 <span class="gl" data-t="million">millions</span> d'euros la première semaine. C'est 40 % de ses recettes totales. Combien a-t-il rapporté en tout ?</span></p>
+    <p><span class="q">c) Une médiathèque achète 90 BD de plus. Son nombre de BD augmente ainsi de 15 %. Combien de BD avait-elle avant ? Combien en a-t-elle maintenant ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Jade et Karim sont les deux seuls candidats d'un vote. Tous les votes comptent pour l'un ou pour l'autre. Karim obtient 45 % des voix. Jade a 12 voix de plus que lui. Combien de personnes ont voté ? Combien de voix chacun a-t-il obtenues ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span><span class="rap"><b>On a vu en S3 :</b> pour calculer t % d'une quantité, on la multiplie par <span class="fr"><span>t</span><span class="sr">/</span><span>100</span></span>.</span>a) b) Écris : total × … = partie.<br>c) 90, est-ce le nombre de BD en plus ou le nombre de BD en tout ?<p><b>Défi :</b> quel pourcentage des voix Jade obtient-elle ? À quel pourcentage correspondent les 12 voix d'écart ?</p></div>
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) total × 0,60 = 180, donc total = 180 ÷ 0,60 = <b>300 membres</b>.<br>Vérification : 300 × 0,60 = 180.<p>b) total × 0,40 = 3,4, donc total = 3,4 ÷ 0,40 = <b>8,5 millions d'euros</b>.<br>Vérification : 8,5 × 0,40 = 3,4.</p><p>c) 90 est le nombre de BD <b>en plus</b> : départ × 0,15 = 90, donc départ = 90 ÷ 0,15 = <b>600 BD</b>.<br>Maintenant : 600 + 90 = <b>690 BD</b>.<br>Piège classique : calculer 90 ÷ 1,15. On ferait comme si 90 était le nombre de BD en tout.</p><p><b>Défi : 120 votants, 66 voix pour Jade et 54 pour Karim.</b><br>Jade obtient 100 − 45 = 55 % des voix. L'écart est de 55 − 45 = 10 % des voix.<br>total × 0,10 = 12, donc total = 12 ÷ 0,10 = 120.<br>Karim : 120 × 0,45 = 54. Jade : 120 × 0,55 = 66. Vérification : 66 − 54 = 12.</p></div>
+  </div>
+
+  <section class="retenir">
+    <h2>À retenir</h2>
+    <div class="cmd"><button class="toggle-btn prin" id="b-btn" aria-expanded="false" aria-controls="bilan">Afficher le bilan</button></div>
+    <div id="bilan" hidden>
+    <ul>
+      <li><b>Valeur de départ</b> : départ × <span class="gl" data-t="coefficient-multiplicateur">coefficient</span> = arrivée, donc <b>départ = arrivée ÷ coefficient</b>.</li>
+      <li>Une hausse de 30 % n'annule <b>pas</b> une baisse de 30 % : les deux <span class="gl" data-t="pourcentage">pourcentages</span> ne portent pas sur la même valeur.</li>
+      <li><b>Total</b> : si une partie représente t % du total, alors <b>total = partie ÷ <span class="fr"><span>t</span><span class="sr">/</span><span>100</span></span></b>.</li>
+    </ul>
+    <p class="note" style="margin:8px 0 0">Exemple : 56 € après −30 % : 56 ÷ 0,70 = 80 €. Vérification : 80 × 0,70 = 56.</p>
+    </div>
+  </section>
+
+  <div class="exo plus">
+    <div class="exo-title"><span class="stars">★★★</span> Pour aller plus loin · Remonter deux évolutions</div>
+    <p>Le prix d'un forfait de ski a augmenté de 10 % l'an dernier, puis encore de 10 % cette année. Il est maintenant de 72,60 €.</p>
+    <p><span class="q">a) Calcule le coefficient total, puis le prix du forfait avant les deux hausses.</span></p>
+    <p><span class="q">b) Nina a calculé 72,60 ÷ 1,20. Quelle est son erreur ?</span></p>
+    <p><span class="q">c) Le prix d'une tente baisse de 40 %, puis il augmente de 10 %. Elle coûte maintenant 99 €. Quel était son prix de départ ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Un brocanteur revend deux meubles à 120 € chacun. Il vend le premier 20 % plus cher qu'il ne l'a acheté. Il vend le second 20 % moins cher qu'il ne l'a acheté. En tout, a-t-il gagné ou perdu de l'argent ? Combien ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a4',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s4',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a4"><span class="label">Astuce</span><span class="rap"><b>On a vu en S5 :</b> pour deux évolutions successives, on multiplie les coefficients. On n'additionne pas les pourcentages.</span>a) c) Calcule le coefficient total. Écris ensuite : départ × coefficient total = arrivée.<br>b) À quelle évolution correspond le coefficient 1,20 ?<p><b>Défi :</b> calcule le prix d'achat de chaque meuble.</p></div>
+    <div class="panel solution-panel" id="s4"><span class="label">Solution</span>a) Coefficient total : 1,10 × 1,10 = <b>1,21</b>.<br>départ × 1,21 = 72,60, donc départ = 72,60 ÷ 1,21 = <b>60 €</b>.<br>Vérification : 60 × 1,10 = 66, puis 66 × 1,10 = 72,60.<br>On pouvait aussi remonter une hausse à la fois : 72,60 ÷ 1,10 = 66, puis 66 ÷ 1,10 = 60.<p>b) Elle a <b>additionné les pourcentages</b>. Deux hausses de 10 % donnent une hausse de 21 %, et non de 20 %.</p><p>c) Coefficient total : 0,60 × 1,10 = 0,66.<br>départ × 0,66 = 99, donc départ = 99 ÷ 0,66 = <b>150 €</b>.<br>Vérification : 150 × 0,60 = 90, puis 90 × 1,10 = 99.</p><p><b>Défi : il a perdu 10 €.</b><br>Premier meuble : achat × 1,20 = 120, donc il l'a acheté 120 ÷ 1,20 = 100 €.<br>Second meuble : achat × 0,80 = 120, donc il l'a acheté 120 ÷ 0,80 = 150 €.<br>Il a payé 100 + 150 = 250 € et il a reçu 120 + 120 = 240 €.<br>Les deux pourcentages ne portent pas sur le même prix d'achat : ils ne se compensent pas.</p></div>
+  </div>
+  <footer>Cherche d'abord seul. Prends l'astuce si tu bloques, puis vérifie avec la solution.</footer>
+</div>
+<script>
+function toggle(id,b){var o=document.getElementById(id).classList.toggle('show');if(b)b.setAttribute('aria-expanded',o);}
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var att=function(ms){return new Promise(function(r){setTimeout(r,calme?0:ms);});};
+  var typo=function(s){return s.replace(/([\d…]) (?=[×÷])/g,'$1\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0').replace(/([×÷]) (?=\d)/g,'$1\u00a0').replace(/ ([:?!;%€])/g,'\u00a0$1').replace(/(\d) (?=(g|kWh|entrées)(?![\wé']))/g,'$1\u00a0');};
+  var fr=function(a,b){return '<span class="fr"><span>'+a+'</span><span class="sr">/</span><span>'+b+'</span></span>';};
+  var q=function(s){return '<span class="q">'+s+'</span>';};
+  /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
+     dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  function pilote(id,etapes,dessine){
+    var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
+    async function va(j){
+      k=j;var E=etapes(),t=++tour,viv=function(){return t===tour;};
+      cap.innerHTML=typo(E[k][1]||E[k][0]);
+      nx.disabled=k===E.length-1;pv.disabled=k===0;re.disabled=k===0;
+      nx.textContent=k===0?"C'est parti ▶":'Étape suivante ▶';
+      $(id+'-cpt').textContent=k?k+' / '+(E.length-1):'';
+      await dessine(k,viv);
+      if(viv()&&E[k][0])cap.innerHTML=typo(E[k][0]);
+    }
+    nx.onclick=function(){va(k+1);};pv.onclick=function(){va(k-1);};re.onclick=function(){va(k);};
+    va(0);return va;
+  }
+  var tx=function(x,y,t,f,c,o){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+f+'" fill="'+(c||'#1b2a5e')+'"'+(o||'')+'>'+t+'</text>';};
+  /* fait passer u de 0 à 1 en ms millisecondes */
+  function glisse(ms,viv,f){return new Promise(function(r){
+    if(calme){f(1);r();return;}var d0=performance.now();
+    (function p(n){if(!viv()){r();return;}var u=Math.max(0,Math.min(1,(n-d0)/ms));f(u*(2-u));if(u<1)requestAnimationFrame(p);else r();})(d0);});}
+
+  var op=function(i,v){$(i).style.opacity=v?1:0;};
+  var R1='#d62839',V1='#17703f',N1='#1b2a5e';
+  /* nombre à la française : de d à m décimales */
+  function nb(n,d,m){var s=n.toFixed(m===undefined?2:m),e=s.split('.');if(e[1]){while(e[1].length>(d||0)&&/0$/.test(e[1]))e[1]=e[1].slice(0,-1);}
+    return e[0].replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(e[1]?','+e[1]:'');}
+  /* montant en centimes : 72,80 ou 56 */
+  function eu(c){c=Math.round(c);return nb(c/100,c%100?2:0);}
+  var ec=function(c){return Math.abs(c-Math.round(c))>1e-9?'≈':'=';};
+  var L1=function(a){return '<div>'+a+'</div>';},M=function(a){return '<div class="m">'+a+'</div>';},co=function(c,x){return '<span class="'+c+'">'+x+'</span>';};
+  var LF=function(a){return '<div class="lf">'+a+'</div>';};
+  var sg=function(s,t){return (s<0?'−':'+')+t+' %';};
+
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
+  var N0=/[^0-9,.]/g;
+  /* bouton « Voir la réponse » */
+  function bvu(i,v){$(i).textContent=v?'Cacher la réponse':'Voir la réponse';$(i).setAttribute('aria-pressed',v);}
+  var tire=function(l){return l[Math.floor(Math.random()*l.length)];};
+  function champ(i,f){i.onchange=f;i.onfocus=function(){i.select();};i.onkeydown=function(e){if(e.key==='Enter')i.blur();};}
+
+  /* ---------- Activité 1 : retrouver le prix de départ ----------
+     bleu = départ, rouge = pourcentage, orange = montant retiré ou ajouté, vert = résultat. p en centimes. */
+  var A={};
+  function init(){A={p:5600,t:30,s:-1,vu:false};}
+  init();
+  /* K : coefficient × 100 ; d : départ en centimes ; x : vrai si d tombe juste */
+  function ca(){var K=100+A.s*A.t,d=A.p*100/K;return {K:K,d:d,x:(A.p*100)%K===0,m:Math.abs(d-A.p),k:nb(K/100,2)};}
+  $('a-svg').innerHTML='<text id="a-d" x="30" y="30" font-size="28" fill="#1f56d6"></text><path id="a-h" fill="none" stroke="#1f56d6" stroke-width="4"/><rect id="a-b" x="30" y="58" height="54" fill="#8fbcff" stroke="#1b2a5e" stroke-width="3"/><rect id="a-m" y="58" height="54" fill="#ffd79a" stroke="#1b2a5e" stroke-width="3"/>'+
+    '<path id="a-k" fill="none" stroke="#17703f" stroke-width="4"/><text id="a-kt" x="30" y="160" font-size="26" fill="#17703f"></text><text id="a-mt" x="570" y="160" text-anchor="end" font-size="26" fill="#9a4d00"></text>'+
+    '<g class="tr" id="a-leo"><path d="M570 172V254" stroke="#1f56d6" stroke-width="3" stroke-dasharray="7 7"/><text x="30" y="200" font-size="26" fill="#1b2a5e" stroke="#fff" stroke-width="7" paint-order="stroke">Calcul de Léo<tspan id="a-lt"></tspan></text><rect x="30" y="212" width="378" height="42" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><text x="219" y="242" text-anchor="middle" font-size="26" fill="#17703f">56 €</text><rect id="a-lr" x="408" y="212" height="42" fill="#ffd79a" stroke="#1b2a5e" stroke-width="3"/><text id="a-lm" class="tr" x="521" y="286" text-anchor="end" font-size="26" fill="#9a4d00"><tspan fill="#d62839">30 %</tspan> de 56 € : 16,80 €</text></g>'+
+    '<g class="tr" id="a-fl"><rect x="30" y="204" width="176" height="66" rx="8" fill="#fff" stroke="#1f56d6" stroke-width="4"/><text id="a-f0" x="118" y="246" text-anchor="middle" font-size="28" fill="#1f56d6"></text><rect x="394" y="204" width="176" height="66" rx="8" fill="#fff" stroke="#17703f" stroke-width="4"/><text id="a-f1" x="482" y="246" text-anchor="middle" font-size="28" fill="#17703f"></text>'+
+    '<path id="a-v1" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><text id="a-c1" class="tr" x="300" y="206" text-anchor="middle" font-size="28" fill="#d62839"></text><g class="tr" id="a-g2"><path id="a-v2" fill="none" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><text id="a-c2" x="300" y="292" text-anchor="middle" font-size="28" fill="#d62839"></text></g></g>';
+  /* o : dep = départ affiché ; bas = '', 'leo' ou 'fl' ; lm = montant de Léo ; ret = flèche retour (de 0 à 1) ; cache = coefficient caché */
+  function barre(o){
+    var C=ca(),h=A.s>0,L=540/(h?C.K/100:1),w=L*A.t/100,e=30+(h?L+w:L-w),v=o.dep;
+    $('a-d').textContent='Prix de départ : '+(v?(C.x?'':'≈ ')+eu(C.d)+' €':'?');$('a-h').setAttribute('d','M30 52V42H'+(30+L)+'V52');
+    $('a-b').setAttribute('width',h?L:L-w);var m=$('a-m');m.setAttribute('x',30+(h?L:L-w));m.setAttribute('width',w);m.setAttribute('stroke-dasharray',h?'none':'8 6');
+    $('a-k').setAttribute('d','M30 118V128H'+e+'V118');$('a-kt').textContent='Prix actuel : '+eu(A.p)+' €';
+    $('a-mt').innerHTML='<tspan fill="#d62839">'+sg(A.s,A.t)+'</tspan>'+(v?' : '+(C.x?'':'≈ ')+eu(C.m)+' €':'');
+    op('a-leo',o.bas==='leo');op('a-fl',o.bas==='fl');op('a-lm',o.lm);
+    var u=o.leo===undefined?1:o.leo;$('a-lr').setAttribute('width',113.4*u);$('a-lt').textContent=u<1?'':' : 72,80 €';
+    $('a-f0').textContent=v?eu(C.d)+' €':'départ';$('a-f1').textContent=eu(A.p)+' €';
+    $('a-v1').setAttribute('d','M218 220H380M368 210L382 220L368 230');$('a-c1').textContent=o.cache?'× ?':'× '+C.k;
+    var r=o.ret||0,x=382-164*r;op('a-g2',r>0);$('a-v2').setAttribute('d','M382 254H'+x+'M'+(x+14)+' 244L'+x+' 254L'+(x+14)+' 264');$('a-c2').textContent=o.cache?'÷ ?':'÷ '+C.k;}
+  var DEP=co('k8','départ');
+  function LEO(v){return M('Calcul de Léo :')+L1(co('kv','56')+' × '+co('kc','1,30')+' = 72,80')+M('Je vérifie :')+L1('72,80 × '+co('kc','0,70')+' = '+co('kr','50,96'))+L1(co('kr','50,96 n\'est pas 56.'));}
+  function lg(){var C=ca(),k=co('kc',C.k),p=co('kv',eu(A.p)),d=co('k8',eu(C.d));
+    return [M('Je sais écrire :')+L1(DEP+' × '+k+' = '+p),M('Donc :')+L1(DEP+' = '+p+' ÷ '+k)+L1(DEP+' '+(C.x?'=':'≈')+' '+d+' €'),
+      C.x?M('Je vérifie :')+L1(d+' × '+k+' = '+p):M('Résultat arrondi au centime.')];}
+  /* contenu du cahier à la fin de l'étape k */
+  function cah(k,v){var l=lg(),h='',a=function(s){return v?'<div class="ap">'+s+'</div>':s;};
+    if(k<1)return '';if(k<3)return k===1?a(LEO()):LEO();
+    for(var i=0;i<=Math.min(k,5)-3;i++)h+=i===k-3?a(l[i]):l[i];return h;}
+  var CACHE=function(){return M('Je sais écrire :')+L1(DEP+' × '+co('kc','…')+' = '+co('kv',eu(A.p)))+M('Donc :')+L1(DEP+' = …');};
+  var FA=[{bas:''},{bas:'leo'},{bas:'leo',lm:1},{bas:'fl'},{bas:'fl',dep:1,ret:1},{bas:'fl',dep:1,ret:1},{bas:'fl',cache:1,ret:1},{bas:'fl',dep:1,ret:1}];
+  pilote('a',function(){return [
+    [q('Léo a-t-il raison ? Vote, puis vérifie son calcul.')],
+    [rap(4,'une baisse de 30 %, c\'est × 0,70.')+'Avec le prix de Léo, on obtient <b>50,96 €</b>, et non 56 €. <b>Léo se trompe.</b><br>'+q('Où est son erreur ?'),'On calcule comme Léo, puis on vérifie…'],
+    [rap(5,'après −30 %, puis +30 %, le salaire ne revient pas au départ.')+'Ici aussi : le magasin retire 30 % du <b>prix de départ</b>, Léo ajoute 30 % de <b>56 €</b>.<br>'+q('Quel calcul fait passer du prix de départ à 56 € ?'),'On compare les deux parties orange…'],
+    [rap(4,'départ × coefficient = arrivée.')+'Cette fois, on connaît l\'arrivée et on cherche le départ.<br>'+q('… × 0,70 = 56 : quelle opération donne le nombre qui manque ?'),'On écrit le calcul que l\'on connaît…'],
+    ['Le nombre qui manque est un quotient : on <b>divise</b> 56 par 0,70. Le prix de départ était <b>80 €</b>.<br>'+q('Comment être sûr du résultat ?'),'On revient en arrière…'],
+    ['On retrouve bien 56 €. Le magasin avait retiré <b>24 €</b>. Léo n\'en ajoutait que 16,80.<br>'+q('Et avec un autre prix ? Et après une hausse ?'),'On refait le calcul dans l\'autre sens…'],
+    ['','À toi de chercher…'],
+    ['On écrit d\'abord la <b>multiplication</b> que l\'on connaît. On <b>divise</b> ensuite par le coefficient.','On écrit la règle…']
+  ];},async function(k,viv){
+    init();champs();$('a-regl').hidden=k!==6;
+    barre(k===6||k===7?FA[5]:FA[Math.max(0,k-1)]);$('a-page').innerHTML=k===7?'':cah(k===6?5:k-1);
+    if(!k)return;
+    await att(700);if(!viv())return;
+    if(k===6){autre();return;}
+    if(k===1){barre({bas:'leo',leo:0});await att(600);if(!viv())return;await glisse(1200,viv,function(u){if(u<1)barre({bas:'leo',leo:u});});if(!viv())return;}
+    if(k===4){await glisse(1100,viv,function(u){if(u<1)barre({bas:'fl',ret:u});});if(!viv())return;}
+    barre(FA[k]);await att(300);if(!viv())return;
+    $('a-page').innerHTML=k<6?cah(k,true):'<div class="ap">'+M('Je connais l\'arrivée :')+L1(DEP+' × '+co('kc','coef.')+' = '+co('kv','arrivée'))+M('Je cherche le départ :')+L1(DEP+' = '+co('kv','arrivée')+' ÷ '+co('kc','coef.'))+M('Je vérifie toujours :')+L1('je refais la multiplication.')+'</div>';
+    await att(500);});
+  function champs(){$('a-ip').value=eu(A.p).replace(/\u00a0/g,'');$('a-it').value=A.t;$('a-ba').setAttribute('aria-pressed',A.s<0);$('a-ha').setAttribute('aria-pressed',A.s>0);bvu('a-vu',A.vu);}
+  /* exemple modifiable : la réponse reste cachée jusqu'au clic */
+  function montre(){champs();barre(A.vu?FA[7]:FA[6]);$('a-page').innerHTML=A.vu?lg().join(''):CACHE();
+    var C=ca();$('a-cap').innerHTML=typo('Après une '+(A.s<0?'baisse':'hausse')+' de <b>'+A.t+' %</b>, un prix est de <b>'+eu(A.p)+' €</b>.<br>'+(A.vu?'Le coefficient est <b>'+C.k+'</b>. Le prix de départ était '+(C.x?'':'environ ')+'<b>'+eu(C.d)+' €</b>.':q('Quel était le prix de départ ? Écris les deux lignes dans ton cahier.')));}
+  function change(n,v){
+    if($('a-regl').hidden)return;
+    if(n==='p'){if(typeof v==='string')v=Math.round(parseFloat(v.replace(N0,'').replace(',','.'))*100);if(!isNaN(v))v=Math.max(100,Math.min(999900,v));}
+    else if(n==='t'){v=parseInt(v,10);if(!isNaN(v))v=Math.max(1,Math.min(A.s<0?99:100,v));}
+    if(isNaN(v)||v===A[n]){champs();return;}
+    A[n]=v;if(A.s<0&&A.t>99)A.t=99;A.vu=false;montre();}
+  /* départ, hausse ou baisse : toujours un prix actuel entier */
+  function autre(){var d,t,s,p;do{d=tire([20,30,40,50,60,70,90,100,120,140,150,160,180,200]);t=tire([5,10,15,20,25,30,40,60]);s=tire([-1,1]);p=d*(100+s*t);}while(p%100||(p===A.p&&t===A.t)||t===A.t);
+    A={p:p,t:t,s:s,vu:false};montre();}
+  $('a-mp').onclick=function(){change('p',A.p-100);};$('a-pp').onclick=function(){change('p',A.p+100);};
+  champ($('a-ip'),function(){change('p',this.value);});champ($('a-it'),function(){change('t',this.value);});
+  $('a-ba').onclick=function(){change('s',-1);};$('a-ha').onclick=function(){change('s',1);};
+  $('a-vu').onclick=function(){A.vu=!A.vu;montre();};$('a-au').onclick=autre;
+
+  /* ---------- Activité 2 : la partie, ou le tout ----------
+     m : 0 = une partie du total, 1 = nombre en plus, 2 = nombre en tout après une hausse. */
+  var B={};
+  function ini2(){B={v:250,t:25,m:1,vu:false};}
+  ini2();
+  function cb(b){var K=b.m===2?100+b.t:b.t,d=b.v*100/K;return {K:K,k:nb(K/100,2),d:d,x:(b.v*100)%K===0};}
+  $('c-svg').innerHTML=[0,1].map(function(i){var y=148*i;return '<g class="tr" id="c-g'+i+'"><text id="c-l'+i+'" x="30" y="'+(y+28)+'" font-size="28" fill="#1b2a5e"></text><rect id="c-b'+i+'" x="30" y="'+(y+40)+'" height="52" fill="#8fbcff" stroke="#1b2a5e" stroke-width="3"/><rect id="c-e'+i+'" y="'+(y+40)+'" height="52" stroke="#1b2a5e" stroke-width="3"/><text id="c-d'+i+'" x="46" y="'+(y+75)+'" font-size="26" fill="#163f9e"></text><g class="tr" id="c-r'+i+'"><path id="c-p'+i+'" fill="none" stroke-width="4"/><text id="c-t'+i+'" x="570" y="'+(y+134)+'" text-anchor="end" font-size="26"></text></g></g>';}).join('');
+  /* i : ligne ; b : données ; n : titre ; o.u = longueur de la hausse (0 à 1), o.a = accolade, o.pc = pourcentage affiché, o.dep = départ affiché */
+  function ligne(i,b,n,o){
+    var C=cb(b),y=148*i,L=b.m?540/(1+b.t/100):540,w=L*b.t/100,x=b.m?30+L:30,c=b.m===1?'#9a4d00':V1,g=b.m===2?30:x,f=x+w;
+    var D=(C.x?'':'≈ ')+nb(C.d,0,1);$('c-l'+i).innerHTML=!b.m&&o.u?'<tspan fill="#1f56d6">Total (100 %) : '+D+'</tspan>':n;$('c-b'+i).setAttribute('width',L);
+    var e=$('c-e'+i);e.setAttribute('x',x);e.setAttribute('width',w*o.u);e.setAttribute('fill',b.m?'#ffd79a':'#a9e2bd');e.style.opacity=o.u?1:0;
+    $('c-d'+i).textContent=!b.m&&o.u?'':(b.m?'Départ':'Total')+(b.t>40&&o.u?'':' (100 %)')+' : '+(o.dep?D:'?');
+    op('c-r'+i,o.a);$('c-p'+i).setAttribute('stroke',c);$('c-p'+i).setAttribute('d','M'+g+' '+(y+98)+'V'+(y+108)+'H'+f+'V'+(y+98));
+    var t=$('c-t'+i);t.innerHTML='<tspan fill="'+c+'">'+nb(b.v,0)+['',' de plus',' en tout'][b.m]+'</tspan>'+(o.pc?'<tspan fill="#d62839"> : '+C.K+' % du '+(b.m?'départ':'total')+'</tspan>':'');
+    t.setAttribute('x',b.m?570:30);t.setAttribute('text-anchor',b.m?'end':'start');}
+  var FAB={v:250,t:25,m:1},FBB={v:250,t:25,m:2};
+  /* état de la scène à la fin de l'étape k ; u : avancement de la hausse */
+  function festi(k,u){if(u===undefined)u=1;op('c-g1',true);$('c-svg').setAttribute('viewBox','0 0 600 290');
+    ligne(0,FAB,'Festival A',{u:k>1?1:k===1?u:0,a:k>1||k===1&&u===1,pc:k>0,dep:k>2});
+    ligne(1,FBB,'Festival B',{u:k>4?1:k===4?u:0,a:k>4||k===4&&u===1,pc:k>4,dep:k>4});}
+  function eqs(b,n){var C=cb(b),k=co('kc',C.k),v=co(b.m===1?'ko':'kv',nb(b.v,0)),d=co('k8',n);return [L1(d+' × '+k+' = '+v),L1(d+' = '+v+' ÷ '+k)+L1(d+' '+(C.x?'=':'≈')+' '+co('k8',nb(C.d,0,1)))];}
+  function pf(k,v){var a=function(s,j){return v&&j===k?'<div class="ap">'+s+'</div>':s;},x=eqs(FAB,'départ'),z=eqs(FBB,'départ'),h='';
+    if(k>1)h+=a(M('Festival A :')+x[0],2);if(k>2)h+=a(x[1],3);if(k>4)h+=a(M('Festival B :')+z.join(''),5);return h;}
+  pilote('c',function(){return [
+    ['Chaque barre bleue représente <b>100 %</b> du nombre de départ.<br>'+q('L\'an dernier, les deux festivals avaient-ils le même nombre de spectateurs ? Vote.')],
+    ['Pour le festival A, 250 est la <b>partie ajoutée</b>. Elle représente 25 % du nombre de départ.<br>'+q('Quel calcul donne 25 % d\'un nombre ?'),'On ajoute 25 % au nombre de départ…'],
+    [rap(3,'pour calculer 25 % d\'un nombre, on le multiplie par 0,25.')+q('Quel était le nombre de départ ?'),'On écrit le calcul que l\'on connaît…'],
+    ['Comme dans l\'activité 1, on <b>divise</b>. Le festival A avait <b>1 000</b> spectateurs.'+rap(2,'partie ÷ total × 100. On vérifie : 250 ÷ 1 000 × 100 = 25.')+q('Et pour le festival B ? Où placer 250 sur la barre ?'),'On cherche le nombre de départ…'],
+    ['Pour le festival B, 250 est le nombre <b>en tout</b> : le départ et la hausse ensemble.<br>'+q('Quel pourcentage du nombre de départ représente-t-il ? Calcule ce nombre.'),'On ajoute 25 % au nombre de départ…'],
+    [rap(4,'une hausse de 25 %, c\'est × 1,25.')+'250 représente <b>125 %</b> du départ. Le festival B avait <b>200</b> spectateurs, et non 1 000.<br>'+q('Et avec d\'autres nombres ?'),'On cherche le pourcentage, puis le nombre de départ…'],
+    ['','À toi de chercher…'],
+    ['Avant de calculer, on se demande : <b>quel pourcentage représente le nombre connu ?</b> On divise ensuite par ce pourcentage, écrit en nombre décimal.','On écrit la règle…']
+  ];},async function(k,viv){
+    ini2();champs2();$('c-regl').hidden=k!==6;
+    festi(Math.min(5,Math.max(0,k-1)));$('c-page').innerHTML=k>5?'':pf(k-1);
+    if(!k)return;
+    await att(700);if(!viv())return;
+    if(k===6){autre2();return;}
+    if(k===1||k===4){await glisse(1300,viv,function(u){if(u<1)festi(k,u);});if(!viv())return;}
+    festi(Math.min(5,k));await att(300);if(!viv())return;
+    $('c-page').innerHTML=k<7?pf(k,true):'<div class="ap">'+M('Une partie vaut t % du total :')+LF(co('k8','total')+'&nbsp;×&nbsp;'+co('kr',fr('t','100'))+'&nbsp;=&nbsp;'+co('kv','partie'))+LF(co('k8','total')+'&nbsp;=&nbsp;'+co('kv','partie')+'&nbsp;÷&nbsp;'+co('kr',fr('t','100')))+M('« En tout », après une hausse :')+L1(DEP+' = '+co('kv','arrivée')+' ÷ '+co('kc','coef.'))+'</div>';
+    await att(500);});
+  function champs2(){$('c-ip').value=B.v;$('c-it').value=B.t;[0,1,2].forEach(function(i){$('c-m'+i).setAttribute('aria-pressed',B.m===i);});bvu('c-vu',B.vu);}
+  function montre2(){champs2();op('c-g1',false);$('c-svg').setAttribute('viewBox','0 0 600 146');
+    var C=cb(B),n=B.m?'départ':'total',v=B.vu;
+    ligne(0,B,v?['Une partie du total','Le nombre en plus','Le nombre en tout'][B.m]:'Où placer '+nb(B.v,0)+' ?',{u:v?1:0,a:v,pc:v,dep:v});
+    if(!v)$('c-b0').setAttribute('width',432);
+    var x=eqs(B,n);$('c-page').innerHTML=v?M('Je sais écrire :')+x[0]+M('Donc :')+x[1]+(C.x?M('Je vérifie :')+L1(co('k8',nb(C.d,0,1))+' × '+co('kc',C.k)+' = '+co(B.m===1?'ko':'kv',nb(B.v,0))):M('Résultat arrondi au dixième.')):M('Je sais écrire :')+L1(co('k8',n)+' × '+co('kc','…')+' = '+nb(B.v,0))+M('Donc :')+L1(co('k8',n)+' = …');
+    var N='<b>'+nb(B.v,0)+' spectateurs</b>',P='<b>'+B.t+' %</b>';
+    $('c-cap').innerHTML=typo([N+' ont moins de 18 ans. Ils représentent '+P+' du public.',N+' de plus que l\'an dernier : c\'est une hausse de '+P+'.',N+' en tout, après une hausse de '+P+'.'][B.m]+'<br>'+(v?nb(B.v,0)+' représente <b>'+C.K+' %</b> du '+n+'. '+(B.m?'L\'an dernier':'En tout')+' : '+(C.x?'':'environ ')+'<b>'+nb(C.d,0,1)+'</b> spectateurs.':q(B.m?'Combien de spectateurs l\'an dernier ?':'Combien de spectateurs en tout ?')));}
+  /* nombre entier de 1 à 9 999 ; pourcentage entier de 1 à 100 (99 pour une partie) */
+  function regle(n,v){
+    if($('c-regl').hidden)return;
+    v=parseInt(v,10);if(!isNaN(v)&&n!=='m')v=Math.max(1,Math.min(n==='v'?9999:B.m?100:99,v));
+    if(isNaN(v)||v===B[n]){champs2();return;}
+    B[n]=v;if(!B.m&&B.t>99)B.t=99;B.vu=false;montre2();}
+  function autre2(){var d,t,m,v;do{d=tire([80,100,120,150,160,200,240,300,400,500,600,800]);m=tire([0,1,2]);t=tire(m?[5,10,15,20,25,30,40,50]:[15,20,30,35,40,45,60,65,70,80]);v=d*(m===2?100+t:t)/100;}while(v%1||t===B.t||v===B.v||m===B.m&&B.vu!==null&&Math.random()<.7);
+    B={v:v,t:t,m:m,vu:false};montre2();}
+  [['p','v',10],['t','t',5]].forEach(function(a){$('c-m'+a[0]).onclick=function(){regle(a[1],B[a[1]]-a[2]);};$('c-p'+a[0]).onclick=function(){regle(a[1],B[a[1]]+a[2]);};champ($('c-i'+a[0]),function(){regle(a[1],this.value);});});
+  [0,1,2].forEach(function(i){$('c-m'+i).onclick=function(){regle('m',i);};});
+  $('c-vu').onclick=function(){B.vu=!B.vu;montre2();};$('c-au').onclick=autre2;
+
+  /* ---------- Bilan : affiché seulement au clic ---------- */
+  $('b-btn').onclick=function(){var b=$('bilan');b.hidden=!b.hidden;this.textContent=b.hidden?'Afficher le bilan':'Masquer le bilan';this.setAttribute('aria-expanded',!b.hidden);};
+})();
+</script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
 <script src="../../assets/glossaire.js"></script>
