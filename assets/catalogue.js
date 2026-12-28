@@ -1998,11 +1998,30 @@ window.SITE = {
               ],
               exemple: "5x − 7 = 3. On ajoute 7 : 5x = 10. On divise par 5 : x = 2. On vérifie : 5 × 2 − 7 = 3.",
               savoir: "résoudre 5x + 40 = 240, 5x − 7 = 3 et 4x + 2 = 0, avec une rédaction complète."
+            },
+            {
+              titre: "Amsterdam", duree: "50 min",
+              contenu: [
+                "Petit test sur la séance 2.",
+                "Activité 1 : quel vélo louer ? Deux boutiques, deux tarifs : 5x = 4x + 3. L'inconnue est des deux côtés : on retire 4x de chaque côté. Puis l'exercice 1.",
+                "Activité 2 : les bougies du canal, 10x + 3 = 5x + 38. On garde les x d'un seul côté, puis on retrouve une équation de la séance 1.",
+                "Exercices 2 et 3 : des x partout, puis deux bougies qui brûlent. Pour aller plus loin : quand les °C et les °F affichent le même nombre. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch9-s3"],
+              retenir: [
+                "x peut être dans les **deux membres**. Je retire le même nombre de x des deux côtés.",
+                "L'ordre : les x d'un seul côté, puis je retire le nombre seul, puis je divise.",
+                "Je vérifie en calculant **chaque membre séparément**.",
+                "**Piège :** 3x − 2x = x, et pas 1."
+              ],
+              exemple: "10x + 3 = 5x + 38. On retire 5x : 5x + 3 = 38. On retire 3 : 5x = 35. On divise par 5 : x = 7. On vérifie : 10 × 7 + 3 = 73 et 5 × 7 + 38 = 73.",
+              savoir: "résoudre 5x = 4x + 3 et 10x + 3 = 5x + 38, avec les flèches, puis vérifier chaque membre."
             }
           ],
           ressources: [
             { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
-            { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Nairobi", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" }
+            { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Nairobi", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
+            { id: "4e-ch9-s3", type: "exos", titre: "Séance 3 — Amsterdam", resume: "M. Lorenzini loue un vélo, puis éclaire le canal avec des bougies. L'inconnue est maintenant des deux côtés du signe égal : on la garde d'un seul côté, avec les flèches. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" }
           ]
         }
       ]

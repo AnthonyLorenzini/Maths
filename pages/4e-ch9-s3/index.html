@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 3 — Amsterdam</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.3rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h1 span{color:var(--amber-text)}
+h2{font:800 clamp(1.35rem,4vw,1.9rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+h3{font:800 1.25rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font:700 .8rem var(--f-text);background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* scène */
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;margin-top:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.etapes{margin:0;padding:10px 14px 12px 34px;min-height:3.2em;border-top:2px dashed var(--line)}
+.etapes li{margin:2px 0;font-size:1.02rem}
+.etapes li.der{font-weight:700}
+.etapes .vide{list-style:none;margin-left:-20px;color:var(--muted)}
+.res{display:inline-block;background:var(--fill);border-radius:5px;padding:0 6px}
+.res.m{background:#bcd0ff;color:var(--blue)}
+.res.z{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.concl{margin-top:10px;border-left:5px solid var(--amber);background:var(--fill-2);border-radius:0 8px 8px 0;padding:8px 12px}
+.concl p{margin:2px 0}
+.app{animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app{animation:none}}
+/* écriture fractionnaire */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+/* exercices */
+.consigne-cahier{margin:0;color:var(--muted);font-size:.93rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.ex{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px 12px}
+.ex.plus{border-style:dashed;border-color:var(--amber-text);background:#fffaf0}
+.ex-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.stars{color:#c98a00;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.ex p{margin:4px 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin:6px 0;align-items:center}
+.calc span.c{font:700 1.15rem/1.25 var(--f-num);white-space:nowrap}
+.calc span.c>i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.faux span{font:700 1.17rem/1.25 var(--f-num)}
+.faux span i{font-style:normal;color:var(--muted);margin-right:4px}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font:700 1.15rem/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue)}
+.chaine .op{color:var(--amber-text)}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{min-height:34px;padding:4px 12px;font-size:.88rem}
+.ast,.sol{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:.95rem}
+.ast{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.sol{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.sol p{margin:2px 0}
+/* bilan */
+.bilan{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:12px 16px}
+.bilan ul{margin:6px 0 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.bilan .ex-b{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.gl{cursor:help}
+/* activités : lignes qui apparaissent */
+.preuve{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:6px 14px;align-items:center}
+@media (max-width:760px){.pr-l{grid-template-columns:minmax(0,1fr)}}
+.pr-t{grid-column:1/-1;font:800 1rem var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text);margin-top:4px}
+.pr-e{font:700 clamp(1.26rem,3.68vw,1.95rem)/1.3 var(--f-num)}
+.pr-n{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pr-l.neuf .pr-e{animation:monte .45s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-l.neuf .pr-e{animation:none}}
+.k{border-radius:5px;padding:0 4px;background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+
+/* flash */
+.flash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:900px){.flash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash div.txt{font:500 1rem/1.35 var(--f-text);text-align:left}
+.flash .tri{display:block;width:100%;max-width:170px;height:auto;margin:2px auto 0}
+.flash div.txt .rep{font:700 1.26rem/1.25 var(--f-num);text-align:center}
+.flash div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font:700 1.55rem/1.25 var(--f-num);text-align:center}
+.flash div i{font:600 .9rem var(--f-text);font-style:normal;color:var(--muted);margin-right:6px}
+.flash .rep{display:block;margin-top:4px;font-size:1.1rem;color:var(--ok)}
+.flash .rep small{display:block;font:500 .85rem var(--f-text);color:var(--muted)}
+/* la lettre, et la valeur qui prend sa place */
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:var(--ink)}
+.v{border-radius:5px;padding:0 4px;margin:0 2px;background:var(--fill);box-shadow:0 0 0 2px #c98a00}
+.v.m{background:#bcd0ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.cache{color:var(--amber-text)}
+.faux s{text-decoration:none;border-bottom:2.5px wavy var(--ko)}
+/* droite graduée et balance */
+.mini{display:block;width:100%;max-width:380px;height:auto}
+.bal svg{display:block;width:100%;max-width:250px;height:auto}
+/* programmes de calcul */
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;font:700 clamp(1.15rem,2.99vw,1.55rem)/1.25 var(--f-num)}
+.chaine .bo{border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px;background:#fff}
+.chaine .bo.m{background:#bcd0ff;color:var(--blue);border-color:var(--blue)}
+.chaine .bo.p{background:var(--fill)}
+.chaine .op{color:var(--amber-text);font-size:.85em}
+.chaine .op::before{content:"→ "}
+.prog{margin:4px 0;padding-left:22px}
+.prog li{margin:1px 0}
+/* tableaux à compléter */
+table.t{border-collapse:collapse;margin:6px 0;font-size:.98rem}
+table.t th,table.t td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;min-width:3em}
+table.t th{background:var(--blue-bg)}
+table.t td{font-family:var(--f-num);font-weight:700;font-size:1.15em;line-height:1.3}
+.vf{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+
+/* ===== Habillage joueur du chapitre 5 ===== */
+:root{--froid:#1f56d6;--chaud:#e0402f;--froid-bg:#e8f0ff;--chaud-bg:#ffece8}
+header.banniere{background:var(--froid);color:#fff;border-radius:12px;padding:18px 20px 16px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden}
+header.banniere h1 span{color:#ffe45e}
+header.banniere .sub{color:#eef2ff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto svg{width:20px;height:20px;fill:currentColor;stroke:currentColor}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:#ffc61a;color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}.p-encre{background:var(--ink);color:#fff}
+.panel{border-top-width:6px}
+.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}.panel.c-or{border-top-color:#ffc61a}.panel.c-encre{border-top-color:var(--ink)}
+.regle:first-child{background:var(--froid-bg);border-color:#a9c2f5}.regle:last-child{background:var(--chaud-bg);border-color:#f5b5aa}
+.ex{border-left-width:8px;transition:transform .15s}
+.ex.s1{border-left-color:#20a35a}.ex.s2{border-left-color:#f59e0b}.ex.s3{border-left-color:var(--chaud)}
+.ex:hover{transform:translateY(-2px)}
+.btn.main{box-shadow:0 3px 0 var(--ink);border-color:var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bilan{border-color:var(--ink);background:linear-gradient(#fffbe6,#fff);box-shadow:0 5px 0 #ffc61a}
+
+header.banniere{padding-right:150px;min-height:150px}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+.mascotte .bras{transform-origin:62px 70px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+.ex{position:relative}
+.tampon{position:absolute;right:14px;top:34px;font:800 1.15rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#20a35a;border:3px solid #20a35a;border-radius:6px;padding:1px 8px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+.tampon.go{animation:tamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.tampon.go,.mascotte .bras{animation:none}.tampon.go{opacity:1;transform:rotate(-12deg)}}
+.bilan h2 .carte{font:700 .75rem var(--f-text);background:var(--ink);color:#ffe45e;border-radius:20px;padding:3px 10px;margin-left:auto;letter-spacing:.04em;text-transform:none}
+</style>
+</head>
+<body>
+<style>
+/* ===== Chapitre 7 (styles repris) ===== */
+header.banniere{background:#0f8b8d}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.chips b.lib{font:600 .95rem var(--f-text);color:var(--muted)}
+.chip{font:700 1.3rem/1 var(--f-num);min-width:56px;min-height:44px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 14px}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ferme{background:#fbe3bd;border-color:#a8661d;color:#7a4510}
+.chip.ferme[aria-pressed="true"]{background:#a8661d;color:#fff}
+.defi{margin-top:10px!important;border-left:5px dashed var(--amber-text);background:#fff7e0;border-radius:0 8px 8px 0;padding:6px 10px}
+.defi .tag{display:inline-block;font:800 .8rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;background:var(--amber-text);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+.calc span.c{font:700 1.25rem/1.3 var(--f-num)}
+.trous{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;font:700 1.25rem/1.3 var(--f-num)}
+.legende{padding:8px 14px 10px;border-top:2px dashed var(--line)}
+.legende .cap{margin:0;font-size:1.15rem;min-height:1.6em}
+.legende .val{margin:6px 0 0;font:600 1.08rem var(--f-text);color:var(--muted);min-height:1.5em}
+.legende .val .num{color:var(--ink);white-space:normal}
+.compteur{font:600 .9rem var(--f-text);color:var(--muted)}
+.secours{padding:10px 14px;font:700 1.25rem/1.6 var(--f-num)}
+/* animations */
+.anim svg{display:block;width:100%;max-width:780px;margin:0 auto;height:auto}
+.anim .it{transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .35s}
+.anim .marche{transition:transform 2.6s linear}
+.anim .sans{transition:none!important}
+.anim .pas{animation:pas .32s ease-in-out 8}
+@keyframes pas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.anim .neuf{animation:apparait .5s ease both}
+.anim .maison{transition:opacity .4s}
+.anim .secoue{transform-box:fill-box;transform-origin:50% 100%;animation:secoue3 .5s ease 2}
+@keyframes secoue3{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.anim .trace{stroke-dasharray:700;stroke-dashoffset:700;animation:trace .9s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.anim .tard{opacity:0;animation:apparait .45s ease forwards}
+.anim .part{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.anim .it,.anim .marche,.anim .part{transition:none}.anim .pas,.anim .neuf,.anim .secoue{animation:none}.anim .trace{animation:none;stroke-dashoffset:0}.anim .tard{animation:none;opacity:1}}
+.vote{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.plans svg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+</style>
+<style>
+/* ===== Chapitre 9 · Équations — séance 1 ===== */
+header.banniere{background:#6b3fa0}
+.flash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.flash{grid-template-columns:minmax(0,1fr)}}
+.flash .num{font-size:1.4rem}
+.bulle{right:142px}
+.anim .fl{transition:transform .9s cubic-bezier(.4,0,.3,1)}
+.anim .ob{transition:transform .7s ease-in,opacity .6s ease-in}
+.anim .ap{opacity:0;animation:apparait .5s ease forwards}
+@media (prefers-reduced-motion:reduce){.anim .fl,.anim .ob{transition:none}.anim .ap{animation:none;opacity:1}}
+.duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+.duo svg{max-width:none}
+.duo .cah{border-left:2px dashed var(--line)}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo .cah{border-left:0;border-top:2px dashed var(--line)}}
+.cahs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.cahs>div{border:2px solid var(--line);border-radius:8px;background:#fff;padding:4px}
+.cahs>div>b{display:block;padding:0 4px}
+.cahs svg,.modele svg{display:block;width:100%;height:auto}
+@media (max-width:480px){.cahs{grid-template-columns:minmax(0,1fr)}.cahs svg{max-width:280px;margin:0 auto}}
+.modele{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:6px 20px;align-items:center}
+@media (max-width:760px){.modele{grid-template-columns:minmax(0,1fr)}}
+.pel-bras{transform-origin:250px 160px;animation:pelb 2.6s ease-in-out .3s both}
+@keyframes pelb{0%,100%{transform:rotate(0)}40%,55%{transform:rotate(25deg)}}
+.pel-trou{animation:apparait .3s ease 1.5s both}
+.pel-graine{animation:pelg .6s ease-in both}
+@keyframes pelg{from{transform:translateY(-110px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pel-bras,.pel-trou,.pel-graine{animation:none}}
+.anim .tr{stroke-dasharray:130;stroke-dashoffset:130;animation:trc .7s ease forwards}
+@keyframes trc{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.anim .tr{animation:none;stroke-dashoffset:0}}
+</style>
+<style>
+/* ===== Chapitre 9 · Équations — séances 2 et 3 ===== */
+header.banniere{background:#1d5c96;padding-right:225px}
+.mascotte{width:197px}
+.bulle{right:218px}
+@media (max-width:640px){header.banniere{padding-right:20px}}
+.ex-tete h3{min-width:0}
+.sami{margin-top:10px}
+.gauche{transform-box:view-box}
+.anim .o{transition:transform .8s cubic-bezier(.4,0,.3,1),opacity .55s}
+.roule{animation:roule 2.6s cubic-bezier(.2,.6,.3,1) both}
+@keyframes roule{from{transform:translateX(-430px)}to{transform:none}}
+.roue{transform-box:fill-box;transform-origin:center;animation:roue 2.6s cubic-bezier(.2,.6,.3,1) both}
+@keyframes roue{from{transform:rotate(-900deg)}to{transform:none}}
+.duo .cah{align-self:stretch;height:100%}
+.tete-ex{margin:4px 0;font:700 1.25rem/1.3 var(--f-num)}
+@media (prefers-reduced-motion:reduce){.roule,.roue{animation:none}.anim .o{transition:none}}
+</style>
+<style>
+/* ===== Chapitre 9 · Équations — séance 3 ===== */
+.test{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:8px}
+.test ul{margin:0;padding-left:20px;flex:1 1 260px;font-size:1.1rem}
+.test li{margin:4px 0}
+.chrono{font:700 clamp(2.6rem,9vw,4.4rem)/1 var(--f-num);text-align:center;border:3px solid var(--ink);border-radius:10px;padding:8px 22px;background:#fff;min-width:220px;font-variant-numeric:tabular-nums}
+.chrono.fin{background:var(--ko-bg);color:var(--ko);border-color:var(--ko)}
+.duo .cah.long{max-height:none}
+.sub var{color:inherit}
+@media (max-width:640px){.ph2{flex-wrap:wrap}}
+.boug svg{display:block;width:100%;max-width:430px;height:auto;margin:6px auto}
+.boug .cire{transition:transform .9s linear}
+.boug .flam{transition:transform .9s linear}
+@media (prefers-reduced-motion:reduce){.boug .cire,.boug .flam{transition:none}}
+</style>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 9 · Équations</span><div class="bulle">Hallo&nbsp;! À Amsterdam, je range le van et je loue un vélo. Joost le héron me guide.</div>
+<svg class="mascotte" viewBox="0 0 182 150" aria-hidden="true"><g transform="translate(84 0)"><path d="M46 124V152M60 124V152" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"/><path d="M22 128Q14 92 44 82Q76 76 82 104Q80 128 52 130Q34 134 22 128Z" fill="#9fb4c9" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="4"/><path d="M30 122Q34 98 62 100Q58 124 30 122Z" fill="#6f879f" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="3"/><path d="M62 92Q84 74 62 58Q46 44 56 28" fill="none" stroke="#1b2a5e" stroke-width="19" stroke-linecap="round"/><path d="M62 92Q84 74 62 58Q46 44 56 28" fill="none" stroke="#f4f8fc" stroke-width="11" stroke-linecap="round"/><path d="M66 20L98 30L64 34Z" fill="#ffb020" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="3.5"/><circle cx="56" cy="26" r="14" fill="#f4f8fc" stroke="#1b2a5e" stroke-width="4"/><path d="M62 15Q46 8 24 22Q42 22 52 24Z" fill="#1b2a5e" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="2"/><circle cx="61" cy="26" r="3.4" fill="#1b2a5e"/><path d="M54 74Q66 82 78 78L74 90Q62 92 52 86Z" fill="#ff7a1a" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="3.5"/></g><rect x="34" y="118" width="17" height="34" rx="4" fill="#8a6a3a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="56" y="118" width="17" height="34" rx="4" fill="#8a6a3a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="29" y="74" width="49" height="52" rx="12" fill="#1f7a8c" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M42 75L53 90L64 75" fill="#fff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M38 78L70 122" stroke="#5a3a1c" stroke-width="5"/><rect x="58" y="108" width="19" height="15" rx="3" fill="#a8661d" stroke="#1b2a5e" stroke-width="3"/><circle cx="53" cy="52" r="22" fill="#f0c39c" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 40Q33 14 53 14Q73 14 74 40Z" fill="#d8b06a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M33 34H73" stroke="#8a5a22" stroke-width="6"/><path d="M16 42Q53 30 90 42Q53 50 16 42Z" fill="#d8b06a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="48" width="15" height="11" rx="4" fill="#1b2a5e"/><rect x="55" y="48" width="15" height="11" rx="4" fill="#1b2a5e"/><path d="M50 52H56" stroke="#1b2a5e" stroke-width="3"/><path d="M44 65Q53 72 62 65" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><g class="bras" style="transform-origin:32px 86px"><path d="M32 88L10 66" stroke="#1b2a5e" stroke-width="13" stroke-linecap="round"/><path d="M32 88L10 66" stroke="#f0c39c" stroke-width="6" stroke-linecap="round"/></g></svg>
+  <h1>Séance 3 · <span>Amsterdam</span></h1>
+  <p class="sub">Résoudre une équation quand <var>x</var> est des deux côtés.</p>
+</header>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test <span class="pill">15 min · sans calculatrice</span></h2>
+  <div class="test"><ul><li>L'exercice 2 se complète sur la fiche.</li><li>Les autres se font sur ta copie. Colle la fiche dessus.</li><li>Bloqué&nbsp;? Passe à l'exercice suivant.</li></ul><div class="chrono" id="chrono">15:00</div></div>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="chrono-go">Lancer le chrono ▶</button><button class="btn" id="chrono-raz">Remettre à 15:00</button></div>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-bleu" aria-hidden="true"><b>1</b></span>Activité 1 · Quel vélo louer&nbsp;?</h2>
+  <p style="margin:0">M. Lorenzini veut louer un vélo. Chez <b>Vélo Soleil</b>, une heure coûte 5&nbsp;€. Chez <b>Vélo Tulipe</b>, une heure coûte 4&nbsp;€, mais il faut ajouter 3&nbsp;€ d'assurance. Pour quelle durée paie-t-on le même prix&nbsp;?</p>
+  <div class="scene anim">
+    <div class="secours" id="a1-secours">5<var>x</var> = 4<var>x</var> + 3. On retire 4<var>x</var> de chaque côté&nbsp;: <var>x</var> = 3.</div>
+    <div class="duo"><svg id="a1-svg" viewBox="0 0 640 330" role="img" aria-label="Deux boutiques de vélos à Amsterdam, puis une balance" hidden></svg><svg class="cah" id="a1-cah" viewBox="0 0 400 300" role="img" aria-label="Rédaction dans le cahier, avec une flèche de chaque côté"></svg></div>
+    <div class="legende"><p class="cap" id="a1-cap" aria-live="polite"></p></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a1-next">Étape suivante ▶</button>
+    <button class="btn" id="a1-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a1-reset">Recommencer</button>
+    <span class="compteur" id="a1-compteur"></span>
+    <button class="btn" id="a1-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a1-concl" hidden>
+    <p>L'inconnue peut être dans <b>les deux membres</b>. On retire <b>le même nombre de <var>x</var></b> des deux côtés, pour garder <var>x</var> d'un seul côté.</p><p>Pour vérifier, on calcule <b>chaque membre séparément</b>&nbsp;: on doit trouver le même résultat.</p></div>
+</section>
+
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer <span class="pill">sans calculatrice</span></h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: une équation par ligne, avec les deux flèches à chaque geste.</p>
+  <article class="ex" style="margin-top:10px">
+    <div class="ex-tete"><h3>Exercice 1 · Vide un côté</h3><span class="stars" aria-label="1 étoile">★☆☆</span></div>
+    <div class="cahs"><div><b>a) Recopie et complète.</b><svg data-c='{"L": [["7x", "6x + 4"], ["x", "…", "?"]], "v": ["Vérification : 7 × … = …", "et 6 × … + 4 = …"]}' role="img" aria-label="7x = 6x + 4, puis x =, vérification à compléter" style="max-width:400px;margin:0 auto"></svg></div><div><b>b) La copie de Léa</b><svg data-c='{"L": [["3x", "2x + 7"], ["1", "7", "- 2x"]]}' role="img" aria-label="Copie de Léa : 3x = 2x + 7, flèches moins 2x, puis 1 = 7" style="max-width:400px;margin:0 auto"></svg></div></div>
+    <div class="cols">
+      <div><p><b>b)</b> Que penses-tu de la dernière ligne de Léa&nbsp;? Trouve son erreur, puis corrige.</p>
+        <p style="margin-top:12px">Résous chaque équation. Vérifie la solution du d).</p>
+        <div class="trous"><span><b>c)</b> <span class="num">3<var>x</var> + 9 = 4<var>x</var></span></span><span><b>d)</b> <span class="num">5<var>x</var> = 2<var>x</var> + 12</span></span></div></div>
+      <div>
+        <p class="defi"><span class="tag">Défi ★★★</span><b>e)</b> Une troisième boutique loue ses vélos 23&nbsp;€ pour toute la journée. Au bout de combien d'heures devient-elle la moins chère des trois&nbsp;? Justifie.</p>
+        <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) Léa a retiré 2 boîtes <var>x</var> à un plateau qui en porte 3. Que reste-t-il&nbsp;? c) <var>x</var> peut rester à droite. Défi&nbsp;: après 3 heures, quelle est la boutique la moins chère entre Vélo Soleil et Vélo Tulipe&nbsp;?</div>
+        <div class="sol" hidden><p>a) − 6<var>x</var> des deux côtés&nbsp;: <b><var>x</var> = 4</b>. Vérification&nbsp;: 7 × 4 = 28 et 6 × 4 + 4 = 28.</p><p>b) 1 = 7 est <b>faux</b>&nbsp;: il y a une erreur. 3<var>x</var> − 2<var>x</var>, c'est 3 boîtes moins 2 boîtes. Il reste <b>une boîte <var>x</var></b>, et pas 1. La bonne ligne est <b><var>x</var> = 7</b>. Vérification&nbsp;: 3 × 7 = 21 et 2 × 7 + 7 = 21.</p><p>c) − 3<var>x</var>&nbsp;: 9 = <var>x</var>, donc <b><var>x</var> = 9</b>.</p><p>d) − 2<var>x</var>&nbsp;: 3<var>x</var> = 12. ÷ 3&nbsp;: <b><var>x</var> = 4</b>. Vérification&nbsp;: 5 × 4 = 20 et 2 × 4 + 12 = 20.</p><p>e) Après 3 heures, Vélo Tulipe est moins cher que Vélo Soleil. On compare donc avec Vélo Tulipe&nbsp;: 4<var>x</var> + 3 = 23. − 3&nbsp;: 4<var>x</var> = 20. ÷ 4&nbsp;: <b><var>x</var> = 5</b>. À 5 heures, les deux prix sont égaux (23&nbsp;€), et Vélo Soleil coûte 25&nbsp;€. <b>Au-delà de 5 heures</b>, la troisième boutique est la moins chère.</p></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <h2 class="ph2"><span class="picto p-rouge" aria-hidden="true"><b>2</b></span>Activité 2 · Les bougies du canal</h2>
+  <p style="margin:0">Ce soir, les habitants éclairent le canal avec des bougies. M. Lorenzini apporte <b>le même nombre de bougies</b> sur chaque quai. Quai Nord&nbsp;: 10 boîtes pleines et 3 bougies. Quai Sud&nbsp;: 5 boîtes pleines et 38 bougies. Combien de bougies contient une boîte&nbsp;?</p>
+  <div class="scene anim">
+    <div class="secours" id="a2-secours">10<var>x</var> + 3 = 5<var>x</var> + 38. On retire 5<var>x</var>&nbsp;: 5<var>x</var> + 3 = 38. On retire 3&nbsp;: 5<var>x</var> = 35. On divise par 5&nbsp;: <var>x</var> = 7.</div>
+    <div class="duo"><svg id="a2-svg" viewBox="0 0 640 330" role="img" aria-label="Le canal le soir avec des boîtes de bougies, puis une balance" hidden></svg><svg class="cah" id="a2-cah" viewBox="0 0 400 300" role="img" aria-label="Rédaction dans le cahier, avec une flèche de chaque côté"></svg></div>
+    <div class="legende"><p class="cap" id="a2-cap" aria-live="polite"></p></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn main" id="a2-next">Étape suivante ▶</button>
+    <button class="btn" id="a2-rejoue">Rejouer l'étape ↻</button>
+    <button class="btn" id="a2-reset">Recommencer</button>
+    <span class="compteur" id="a2-compteur"></span>
+    <button class="btn" id="a2-concl-btn" style="margin-left:auto">Ce qu'on retient</button>
+  </div>
+  <div class="concl" id="a2-concl" hidden>
+    <p>Un ordre simple&nbsp;: <b>les <var>x</var> d'un seul côté</b>, puis on retire <b>le nombre seul</b>, puis on <b>divise</b>.</p><p>On retire le plus petit nombre de <var>x</var>&nbsp;: ici 5<var>x</var>, et pas 10<var>x</var>. On garde ainsi un nombre positif de <var>x</var>.</p></div>
+</section>
+
+<section>
+  <h2 class="ph2"><span class="picto p-vert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>À toi de jouer</h2>
+  <p class="consigne-cahier">Dans ton cahier&nbsp;: une équation par ligne, avec les deux flèches à chaque geste.</p>
+  <div class="cols" style="margin-top:10px">
+    <div class="col"><article class="ex">
+      <div class="ex-tete"><h3>Exercice 2 · Des x partout</h3><span class="stars" aria-label="2 étoiles">★★☆</span></div>
+      <p>Sans calculatrice. Résous chaque équation. Vérifie la solution du c).</p>
+      <div class="calc"><span class="c"><i>a)</i>5<var>x</var> + 2 = 3<var>x</var> + 10</span><span class="c"><i>b)</i>7<var>x</var> − 4 = 2<var>x</var> + 26</span><span class="c"><i>c)</i>4<var>x</var> + 3 = 6<var>x</var> − 8</span><span class="c"><i>d)</i>2<var>x</var> + 9 = 5<var>x</var> + 15</span></div>
+      <p class="defi"><span class="tag">Défi ★★★</span><b>e)</b> Essaie de résoudre <span class="num">3<var>x</var> + 7 = 3<var>x</var> + 2</span>, puis <span class="num">2(<var>x</var> + 3) = 2<var>x</var> + 6</span>. Que deviennent les <var>x</var>&nbsp;? Combien de solutions a chaque équation&nbsp;?</p>
+      <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>De quel côté y a-t-il le moins de <var>x</var>&nbsp;? Commence par retirer ceux-là. c) et d) <var>x</var> peut rester à droite. Défi&nbsp;: après ton premier geste, l'égalité est-elle vraie ou fausse&nbsp;?</div>
+        <div class="sol" hidden><p>a) − 3<var>x</var>&nbsp;: 2<var>x</var> + 2 = 10. − 2&nbsp;: 2<var>x</var> = 8. ÷ 2&nbsp;: <b><var>x</var> = 4</b></p><p>b) − 2<var>x</var>&nbsp;: 5<var>x</var> − 4 = 26. + 4&nbsp;: 5<var>x</var> = 30. ÷ 5&nbsp;: <b><var>x</var> = 6</b></p><p>c) − 4<var>x</var>&nbsp;: 3 = 2<var>x</var> − 8. + 8&nbsp;: 11 = 2<var>x</var>. ÷ 2&nbsp;: <b><var>x</var> = 5,5</b>. Vérification&nbsp;: 4 × 5,5 + 3 = 25 et 6 × 5,5 − 8 = 25.</p><p>d) − 2<var>x</var>&nbsp;: 9 = 3<var>x</var> + 15. − 15&nbsp;: −6 = 3<var>x</var>. ÷ 3&nbsp;: <b><var>x</var> = −2</b></p><p>On peut aussi commencer par retirer le nombre seul&nbsp;: la solution est la même.</p><p>e) Première équation, − 3<var>x</var>&nbsp;: 7 = 2. C'est faux, quel que soit <var>x</var>&nbsp;: il n'y a <b>aucune solution</b>.</p><p>Deuxième équation&nbsp;: on développe, 2<var>x</var> + 6 = 2<var>x</var> + 6. − 2<var>x</var>&nbsp;: 6 = 6. C'est toujours vrai&nbsp;: <b>tous les nombres</b> sont solutions.</p></div>
+    </article>
+    <article class="ex plus">
+      <div class="ex-tete"><h3>Pour aller plus loin · Le même nombre</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+      <p>Calculatrice autorisée. Pour passer des&nbsp;°C aux&nbsp;°F&nbsp;: on multiplie par 1,8, puis on ajoute 32. À la séance 2, on a trouvé <b>en testant</b> que −40&nbsp;°C = −40&nbsp;°F. On note <var>x</var> la température en&nbsp;°C.</p>
+      <p><b>a)</b> Explique pourquoi l'équation <span class="num">1,8<var>x</var> + 32 = <var>x</var></span> traduit «&nbsp;les deux thermomètres affichent le même nombre&nbsp;».</p>
+      <p><b>b)</b> Résous-la, sans faire d'essais.</p>
+      <p class="defi"><span class="tag">Défi ★★★</span><b>c)</b> À quelle température le nombre de&nbsp;°F est-il <b>le double</b> du nombre de&nbsp;°C&nbsp;? Où peut-on trouver cette température dans une maison&nbsp;?</p>
+      <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>b) <var>x</var>, c'est 1<var>x</var>. Combien font 1,8<var>x</var> − 1<var>x</var>&nbsp;? Défi&nbsp;: écris le double de <var>x</var>, puis une équation.</div>
+        <div class="sol" hidden><p>a) 1,8<var>x</var> + 32 est la température en&nbsp;°F. <var>x</var> est la température en&nbsp;°C. Le signe = dit que ces deux nombres sont égaux.</p><p>b) − <var>x</var>&nbsp;: 0,8<var>x</var> + 32 = 0. − 32&nbsp;: 0,8<var>x</var> = −32. ÷ 0,8&nbsp;: <b><var>x</var> = −40</b>. Vérification&nbsp;: 1,8 × (−40) + 32 = −72 + 32 = −40.</p><p>c) 1,8<var>x</var> + 32 = 2<var>x</var>. − 1,8<var>x</var>&nbsp;: 32 = 0,2<var>x</var>. ÷ 0,2&nbsp;: <b><var>x</var> = 160</b>. 160&nbsp;°C = 320&nbsp;°F&nbsp;: c'est la température d'un <b>four</b>. Vérification&nbsp;: 1,8 × 160 + 32 = 288 + 32 = 320.</p></div>
+    </article></div>
+    <div class="col"><article class="ex">
+      <div class="ex-tete"><h3>Exercice 3 · Deux bougies brûlent</h3><span class="stars" aria-label="3 étoiles">★★★</span></div>
+      <p>Sur le bateau, M. Lorenzini allume deux bougies en même temps. La rouge mesure 24&nbsp;cm et perd 3&nbsp;cm par heure. La blanche mesure 18&nbsp;cm et perd 1&nbsp;cm par heure.</p>
+      <div class="boug" data-boug="0"><svg viewBox="0 0 430 236" role="img" aria-label="Une bougie rouge de 24 cm et une bougie blanche de 18 cm, sur une table"></svg></div>
+      <p><b>a)</b> Combien mesure chaque bougie après 1 heure&nbsp;? Après 2 heures&nbsp;?</p>
+      <p><b>b)</b> Après <var>x</var> heures, la rouge mesure <span class="num">24 − 3<var>x</var></span>. Et la blanche&nbsp;?</p>
+      <p><b>c)</b> Après combien d'heures ont-elles la même hauteur&nbsp;? Écris une équation et résous-la.</p>
+      <p class="defi"><span class="tag">Défi ★★★</span><b>d)</b> À quel moment la blanche est-elle <b>deux fois plus haute</b> que la rouge&nbsp;?</p>
+      <div class="tools"><button class="btn" data-ouvre="ast">Astuce</button><button class="btn" data-ouvre="sol">Solution</button></div>
+        <div class="ast" hidden>c) Même hauteur&nbsp;: les deux expressions sont égales. Pour défaire − 3<var>x</var>, quelle est l'opération inverse&nbsp;? Défi&nbsp;: la blanche mesure 2 × la hauteur de la rouge. N'oublie pas les parenthèses.</div>
+        <div class="sol" hidden><p>a) Après 1 heure&nbsp;: rouge 21&nbsp;cm, blanche 17&nbsp;cm. Après 2 heures&nbsp;: rouge 18&nbsp;cm, blanche 16&nbsp;cm.</p><p>b) <b>18 − <var>x</var></b></p><p>c) <b>24 − 3<var>x</var> = 18 − <var>x</var></b>. Pour défaire − 3<var>x</var>, on <b>ajoute 3<var>x</var></b>&nbsp;: 24 = 18 + 2<var>x</var>. − 18&nbsp;: 6 = 2<var>x</var>. ÷ 2&nbsp;: <b><var>x</var> = 3</b>. Vérification&nbsp;: 24 − 3 × 3 = 15 et 18 − 3 = 15. Elles ont la même hauteur, 15&nbsp;cm, <b>après 3 heures</b>.</p><p>d) 18 − <var>x</var> = 2(24 − 3<var>x</var>), donc 18 − <var>x</var> = 48 − 6<var>x</var>. + 6<var>x</var>&nbsp;: 18 + 5<var>x</var> = 48. − 18&nbsp;: 5<var>x</var> = 30. ÷ 5&nbsp;: <b><var>x</var> = 6</b>. Après 6 heures&nbsp;: rouge 24 − 18 = 6&nbsp;cm, blanche 18 − 6 = 12&nbsp;cm.</p></div>
+    </article></div>
+  </div>
+</section>
+
+<section class="bilan">
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.900 1-6.1L3.2 9.500l6.1-.9z"/></svg></span>Le bilan à apprendre</h2>
+  <div class="modele"><ul>
+    <li><var>x</var> peut être dans les <b>deux membres</b>. Je retire le même nombre de <var>x</var> des deux côtés.</li>
+    <li>L'ordre&nbsp;: les <var>x</var> d'un seul côté, puis je retire le nombre seul, puis je divise.</li>
+    <li>Je vérifie en calculant <b>chaque membre séparément</b>.</li>
+    <li><b>Piège&nbsp;:</b> 3<var>x</var> − 2<var>x</var> = <var>x</var>, et pas 1.</li>
+  </ul><svg data-c='{"P": 60, "L": [["10x + 3", "5x + 38"], ["5x + 3", "38", "- 5x"], ["5x", "35", "- 3"], ["x", "7", "÷ 5"]], "v": ["Vérification : 10 × 7 + 3 = 73", "et 5 × 7 + 38 = 73"]}' role="img" aria-label="10x + 3 = 5x + 38, moins 5x, 5x + 3 = 38, moins 3, 5x = 35, divisé par 5, x = 7, vérification" style="max-width:360px;margin:0 auto"></svg></div>
+</section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg", $=function(i){return document.getElementById(i);};
+  var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var N="#1b2a5e", VX='<var>x</var>';
+  function h(t){return t.replace(/-/g,"−").replace(/x/g,VX);}
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,t,s,c,an){var e=el("text",{x:x,y:y,"font-size":s,fill:c||N,"font-family":"'Source Sans 3',sans-serif","font-weight":700,"text-anchor":an||"middle"},p);
+    e.innerHTML=String(t).replace(/-/g,"−").replace(/(^|[^a-zà-ÿ])x(?![a-zà-ÿ])/g,'$1<tspan font-family="Georgia,serif" font-style="italic">x</tspan>');return e;}
+  function cote(b,u){return (b?(b===1?"":b)+"x":"")+(b&&u?" + ":"")+(u||!b?u:"");}
+  function eq(L,R){return cote(L[0],L[1])+" = "+cote(R[0],R[1]);}
+  function bascule(id){var b=$(id+"-concl-btn"),z=$(id+"-concl");b.onclick=function(){z.hidden=!z.hidden;b.setAttribute("aria-pressed",String(!z.hidden));};}
+
+  var ROUGE="#d62839";
+  /* étapes communes aux activités 1 et 2 */
+  function pilote(id,C,dessine){
+    var k=0,api={get k(){return k;}};
+    function rendu(anim){dessine(k,anim);$(id+"-next").disabled=k===C.length-1;$(id+"-compteur").textContent="Étape "+(k+1)+" sur "+C.length;if(C[k])api.dire(C[k]);}
+    api.dire=function(t){$(id+"-cap").innerHTML=t.replace(/(^|[^a-zà-ÿ])x(?![a-zà-ÿ])/g,"$1"+VX);};
+    $(id+"-next").onclick=function(){if(k<C.length-1){k++;rendu(true);}};
+    $(id+"-rejoue").onclick=function(){rendu(true);};
+    $(id+"-reset").onclick=function(){k=0;rendu(false);};
+    $(id+"-secours").hidden=true;$(id+"-svg").removeAttribute("hidden");bascule(id);rendu(false);return api;
+  }
+
+
+  /* cahier de la séance : C = {i: phrase d'introduction, P: écart entre deux lignes (74), L: lignes [gauche, droite, geste], v: vérification (une ou deux lignes), p: phrase de réponse}
+     s = {i, l: nb de lignes, q: nb de lignes à trouver ensuite, v, p} ; a = état d'avant (ce qui est nouveau apparaît) */
+  function redac(svg,C,s,a,mouv,ret){
+    svg.innerHTML="";var P=C.P||74,y0=C.i?(P<70?84:92):44,n=C.L.length,W=C.v?[].concat(C.v):[],yv=y0+(n-1)*P+(P<70?46:54),yp=yv+W.length*32+4,H=W.length?(C.p?yp+18:yp-16):y0+(n-1)*P+20,y,i;ret=ret||0;
+    svg.setAttribute("viewBox","-26 0 452 "+H);
+    for(y=18;y<H+200;y+=18.5)el("path",{d:"M-200 "+y+"H700",stroke:"#dbe5f6","stroke-width":1.5},svg);
+    function ap(e,neuf,d){if(mouv&&neuf){e.setAttribute("class","ap");e.style.animationDelay=(ret+d)+"s";}return e;}
+    if(C.i&&s.i)ap(txt(svg,-14,34,C.i,23,"#6b3fa0","start"),!a.i,0);
+    function geste(i,g,neuf){var y=y0+i*P;if(!(g instanceof Array))g=[g,g];
+      [[88,50,46,"end",-1],[312,350,354,"start",1]].forEach(function(p,k){var A=y-P+(P<70?9:6),b=y-15;if(P<70)p=[p[0]+p[4]*12,p[1]+p[4]*12,p[2]+p[4]*12,p[3],p[4]];
+        var t=el("path",{d:"M"+p[0]+" "+A+"C"+p[1]+" "+(A+12)+" "+p[1]+" "+(b-12)+" "+p[0]+" "+b,fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round"},svg);
+        if(mouv&&neuf){t.setAttribute("class","tr");t.style.animationDelay=ret+"s";}
+        ap(el("path",{d:"M"+(p[0]+p[4]*14)+" "+(b-12)+"L"+p[0]+" "+b+"L"+(p[0]+p[4]*16)+" "+(b+5),fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},svg),neuf,.6);
+        if(g[k]==="?")ap(el("rect",{x:k?p[2]+2:p[2]-42,y:y-P/2-20,width:40,height:32,rx:6,fill:"#fff",stroke:ROUGE,"stroke-width":2.5,"stroke-dasharray":"5 5"},svg),neuf,.6);
+        else ap(txt(svg,p[2],y-P/2+5,g[k],27,ROUGE,p[3]),neuf,.5);});}
+    function ligne(i,q,neuf){var y=y0+i*P,d=i?1.3:.4;ap(txt(svg,182,y,q[0],33,N,"end"),neuf,d);ap(txt(svg,200,y,"=",33),neuf,d);ap(txt(svg,218,y,q[1],33,N,"start"),neuf,d);}
+    for(i=0;i<s.l;i++){if(i)geste(i,C.L[i][2],i>=a.l);ligne(i,C.L[i],i>=a.l);}
+    for(i=s.l;i<s.l+(s.q||0);i++){geste(i,"?",true);ligne(i,["…","…"],true);}
+    if(s.v)W.forEach(function(t,k){ap(txt(svg,k?104:-14,yv+k*32,t,23,"#17703f","start"),!a.v,k*.7);});
+    if(s.p)ap(txt(svg,-14,yp,C.p,23,N,"start"),!a.p,s.v&&!a.v?1.2:0);
+  }
+  document.querySelectorAll("[data-c]").forEach(function(s){var C=JSON.parse(s.dataset.c);redac(s,C,{i:1,l:C.L.length,v:C.v,p:C.p},{},false);});
+
+  /* deux plateaux toujours à niveau ; D = objets {id:[type, étiquette, largeur]} ; un état = {id:[x, y, rouge]} */
+  function plateaux(svg,D){
+    var py=290,yp=262,O={};
+    el("path",{d:"M320 "+(py+4)+"L292 326H348Z",fill:"#6b3fa0",stroke:N,"stroke-width":3.5,"stroke-linejoin":"round"},svg);
+    el("rect",{x:150,y:py-5,width:340,height:10,rx:5,fill:N},svg);el("circle",{cx:320,cy:py,r:8,fill:"#ffc61a",stroke:N,"stroke-width":3},svg);
+    [165,475].forEach(function(c){el("path",{d:"M"+c+" "+py+"V"+yp,stroke:N,"stroke-width":6},svg);el("rect",{x:c-148,y:yp-5,width:296,height:10,rx:5,fill:"#c3d1ec",stroke:N,"stroke-width":3},svg);});
+    for(var id in D)(function(d){
+      var g=el("g",{"class":"o"},svg);g.style.opacity=0;O[id]=g;g.k=d[0];
+      if(d[0]==="boite"){g.r=el("rect",{x:-21,y:-21,width:42,height:42,rx:6,stroke:"#a8661d","stroke-width":3},g);g.t=txt(g,0,10,d[1],32,"#7a4510");}
+      if(d[0]==="bloc"){var w=d[2]||42;g.r=el("rect",{x:-w/2,y:-21,width:w,height:42,rx:6,stroke:"#8a5a00","stroke-width":3},g);g.t=txt(g,0,9,d[1],25,N);}
+      if(d[0]==="bout"){el("rect",{x:-8,y:-41,width:16,height:12,rx:3,fill:N},g);g.r=el("path",{d:"M-9 -30H9V-22Q21 -18 21 -8V34Q21 40 15 40H-15Q-21 40 -21 34V-8Q-21 -18 -9 -22Z",stroke:N,"stroke-width":3,"stroke-linejoin":"round"},g);g.t=txt(g,0,20,d[1],32,N);}
+      if(d[0]==="lot"){var q=d[2]||42;for(var c=-1;c<2;c++){el("rect",{x:c*12-4,y:-38,width:8,height:20,rx:2,fill:"#fff",stroke:N,"stroke-width":2},g);el("path",{d:"M"+c*12+" -52q5 6 0 11q-5 -5 0 -11Z",fill:"#ff9d1a"},g);}g.r=el("rect",{x:-q/2,y:-21,width:q,height:42,rx:6,stroke:"#8a5a00","stroke-width":3},g);g.t=txt(g,0,9,d[1],25,N);}
+      if(d[0]==="eau"){g.r=el("circle",{r:11,stroke:"#1f56d6","stroke-width":2.5},g);}
+      if(d[0]==="trou"){g.r=el("circle",{r:11,fill:"#fff",stroke:ROUGE,"stroke-width":2.5,"stroke-dasharray":"4 3.5"},g);}
+    })(D[id]);
+    var F={boite:"#fbe3bd",bloc:"#ffe45e",lot:"#ffe45e",bout:"#cfe3ff",eau:"#7fb2ff",trou:"#fff"};
+    return {yp:yp,O:O,met:function(E){for(var id in O){var g=O[id],e=E[id];if(e){g.style.transform="translate("+e[0]+"px,"+e[1]+"px)";g.style.opacity=1;g.r.setAttribute("fill",e[2]?"#ffa79d":F[g.k]);g.l=e;}
+      else{if(g.l&&g.l[2])g.style.transform="translate("+g.l[0]+"px,"+(g.l[1]-70)+"px)";g.style.opacity=0;}}}};
+  }
+
+  var LOR='<rect x="34" y="118" width="17" height="34" rx="4" fill="#8a6a3a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="56" y="118" width="17" height="34" rx="4" fill="#8a6a3a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="29" y="74" width="49" height="52" rx="12" fill="#1f7a8c" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M42 75L53 90L64 75" fill="#fff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M38 78L70 122" stroke="#5a3a1c" stroke-width="5"/><rect x="58" y="108" width="19" height="15" rx="3" fill="#a8661d" stroke="#1b2a5e" stroke-width="3"/><circle cx="53" cy="52" r="22" fill="#f0c39c" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M32 40Q33 14 53 14Q73 14 74 40Z" fill="#d8b06a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M33 34H73" stroke="#8a5a22" stroke-width="6"/><path d="M16 42Q53 30 90 42Q53 50 16 42Z" fill="#d8b06a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="48" width="15" height="11" rx="4" fill="#1b2a5e"/><rect x="55" y="48" width="15" height="11" rx="4" fill="#1b2a5e"/><path d="M50 52H56" stroke="#1b2a5e" stroke-width="3"/><path d="M44 65Q53 72 62 65" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"/><g style="transform-origin:32px 86px"><path d="M32 88L10 66" stroke="#1b2a5e" stroke-width="13" stroke-linecap="round"/><path d="M32 88L10 66" stroke="#f0c39c" stroke-width="6" stroke-linecap="round"/></g>';
+  function prof(p,x,y,k){var g=el("g",{transform:"translate("+x+" "+y+") scale("+k+")"},p);g.innerHTML=LOR;return g;}
+
+  /* une activité : étapes {d: dessin(svg, animé, après), n: état du cahier, t: texte dit, r: retard du cahier} */
+  function activite(id,C,E){
+    var svg=$(id+"-svg"),cah=$(id+"-cah"),tm=[];
+    pilote(id,E.map(function(e){return e.t.replace(/ ([?!:])/g,"\u00a0$1");}),function(k,an){
+      tm.forEach(clearTimeout);tm=[];svg.innerHTML="";var e=E[k],m=an&&!calme;
+      redac(cah,C,e.n,k?E[k-1].n:{l:0},m,m?e.r||0:0);
+      e.d(svg,m,function(f,ms){if(m)tm.push(setTimeout(f,ms));else f();});
+    });
+  }
+  function ap(e,m,d){if(m){e.setAttribute("class","ap");e.style.animationDelay=d+"s";}return e;}
+  /* joue une suite d'états, puis écrit le geste au-dessus des plateaux */
+  function joue(D,S,geste,fin,titres){return function(svg,m,apres){
+    (titres||[]).forEach(function(t,i){txt(svg,i?475:165,34,t,26,"#6b3fa0");});
+    var P=plateaux(svg,D),g=el("g",{},svg);
+    function dit(q,c){if(q)q.slice(0,2).forEach(function(t,i){if(t)ap(txt(g,i?475:165,84,t,34,c),m,0);});}
+    if(!m){S.forEach(P.met);dit(geste,ROUGE);dit(fin,"#17703f");if(fin&&fin[2])for(var b in P.O)if(P.O[b].l&&"xb".indexOf(D[b][1])===0)P.O[b].t.textContent=fin[2];return;}
+    P.met(S[0]);svg.getBoundingClientRect();
+    S.slice(1).forEach(function(s,i){apres(function(){P.met(s);if(!i)dit(geste,ROUGE);},700+i*1300);});
+    if(fin)apres(function(){for(var b in P.O)if(D[b][1]==="x"&&fin[2])P.O[b].t.textContent=fin[2];dit(fin,"#17703f");},700);
+  };}
+  function mel(){var r={};for(var i=0;i<arguments.length;i++)for(var k in arguments[i])r[k]=arguments[i][k];return r;}
+  function rg(pre,n,f,r){var o={};for(var i=0;i<n;i++){var p=f(i);o[pre+i]=[p[0],p[1],r?1:0];}return o;}
+  function objets(pre,n,d){var o={};for(var i=0;i<n;i++)o[pre+i]=d;return o;}
+
+  /* ---------- chrono du petit test ---------- */
+  (function(){
+    var D=15*60,reste=D,fin=0,t=null,z=$("chrono"),go=$("chrono-go");
+    function aff(){z.textContent=Math.floor(reste/60)+":"+("0"+reste%60).slice(-2);z.classList.toggle("fin",reste===0);}
+    function stop(){clearInterval(t);t=null;go.textContent=reste&&reste<D?"Reprendre ▶":"Lancer le chrono ▶";go.disabled=!reste;}
+    go.onclick=function(){if(t){stop();return;}fin=Date.now()+reste*1000;go.textContent="Pause";t=setInterval(function(){reste=Math.max(0,Math.round((fin-Date.now())/1000));aff();if(!reste)stop();},250);};
+    $("chrono-raz").onclick=function(){reste=D;stop();aff();};
+  })();
+
+  /* ---------- décors d'Amsterdam ---------- */
+  function maisons(svg,nuit){
+    var C=nuit?["#4a3550","#35406e","#54393f","#3d3a66","#4b4458","#2f4a66"]:["#c96a4a","#e2b36a","#8f4b3c","#6f94a8","#d58a5c","#b5574a"];
+    [[0,96,70],[72,70,62],[136,104,74],[212,78,60],[274,60,66],[342,92,72],[416,72,60],[478,100,76],[556,66,84]].forEach(function(b,i){
+      var x=b[0],y=b[1],w=b[2],m=x+w/2,f=C[i%6];
+      var d=i%3===0?"M"+x+" 236V"+y+"h"+w*.2+"v-14h"+w*.2+"v-14h"+w*.2+"v14h"+w*.2+"v14h"+w*.2+"V236Z":i%3===1?"M"+x+" 236V"+y+"L"+m+" "+(y-34)+"L"+(x+w)+" "+y+"V236Z":"M"+x+" 236V"+y+"Q"+(x+w*.3)+" "+y+" "+(m-10)+" "+(y-26)+"Q"+m+" "+(y-38)+" "+(m+10)+" "+(y-26)+"Q"+(x+w*.7)+" "+y+" "+(x+w)+" "+y+"V236Z";
+      el("path",{d:d,fill:f,stroke:N,"stroke-width":2.5,"stroke-linejoin":"round"},svg);
+      for(var yy=y+12;yy<200;yy+=34)[.24,.6].forEach(function(k,q){el("rect",{x:x+w*k-2,y:yy,width:13,height:20,rx:1.5,fill:nuit?((i+q+yy)%3?"#ffd86b":"#2a3563"):"#eaf6ff",stroke:"#fff","stroke-width":2},svg);});
+    });
+  }
+  function velo(p,x,y,k,c){var g=el("g",{transform:"translate("+x+" "+y+") scale("+k+")"},p);
+    [0,62].forEach(function(cx){el("circle",{cx:cx,cy:0,r:20,fill:"none",stroke:N,"stroke-width":4.5},g);el("path",{d:"M"+(cx-18)+" 0h36M"+cx+" -18v36",stroke:"#8a97bd","stroke-width":1.5},g);});
+    el("path",{d:"M0 0L20 -32H52L62 0M20 -32L30 0H0M30 0L52 -32M20 -32L16 -42M52 -32L49 -46",fill:"none",stroke:c,"stroke-width":5.5,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+    el("path",{d:"M8 -43H25M49 -46Q42 -50 38 -45",fill:"none",stroke:N,"stroke-width":5.5,"stroke-linecap":"round"},g);el("circle",{cx:30,cy:0,r:5,fill:N},g);return g;}
+  function panneau(p,x,y,w,t,c,l){var g=el("g",{},p);el("rect",{x:x,y:y,width:w,height:46+l.length*31,rx:10,fill:"#fff",stroke:N,"stroke-width":3.5},g);el("path",{d:"M"+(x+2)+" "+(y+38)+"V"+(y+11)+"Q"+(x+2)+" "+(y+2)+" "+(x+11)+" "+(y+2)+"H"+(x+w-11)+"Q"+(x+w-2)+" "+(y+2)+" "+(x+w-2)+" "+(y+11)+"V"+(y+38)+"Z",fill:c},g);
+    txt(g,x+w/2,y+29,t,26,"#fff");l.forEach(function(q,i){txt(g,x+w/2,y+68+i*31,q,27,N);});return g;}
+
+  /* ---------- Activité 1 : quel vélo louer ? ---------- */
+  var SOL="#b45309",TUL="#b8217a";
+  function boutiques(svg,m){
+    el("rect",{width:640,height:330,fill:"#cdeaf7"},svg);maisons(svg,false);
+    el("rect",{y:236,width:640,height:50,fill:"#c9b79c"},svg);el("path",{d:"M0 286H640",stroke:"#8a7350","stroke-width":5},svg);
+    el("rect",{y:288,width:640,height:42,fill:"#5b9fc4"},svg);el("path",{d:"M30 304h60M150 316h70M270 304h50M400 316h80M540 304h60",stroke:"#a9d6ea","stroke-width":4,"stroke-linecap":"round"},svg);
+    ap(panneau(svg,24,20,236,"Vélo Soleil",SOL,["5 € par heure"]),m,.2);ap(panneau(svg,380,20,236,"Vélo Tulipe",TUL,["4 € par heure","+ 3 € d'assurance"]),m,.9);
+    velo(svg,44,262,.95,"#f59e0b");velo(svg,140,262,.95,"#f59e0b");velo(svg,430,262,.95,TUL);velo(svg,526,262,.95,TUL);prof(svg,262,128,1);
+  }
+  function traduit(svg,m){
+    [["prix chez","Vélo Soleil",SOL,165,"5x",0],["prix chez","Vélo Tulipe",TUL,475,"4x + 3",1.2]].forEach(function(q){
+      ap(txt(svg,q[3],56,q[0],27,q[2]),m,q[5]);ap(txt(svg,q[3],90,q[1],29,q[2]),m,q[5]);
+      ap(txt(svg,q[3],150,q[5]?"4 € × x + 3 €":"5 € × x",29),m,q[5]+.5);
+      ap(el("path",{d:"M"+q[3]+" 168V204M"+(q[3]-10)+" 194L"+q[3]+" 206L"+(q[3]+10)+" 194",fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},svg),m,3);
+      ap(txt(svg,q[3],264,q[4],58),m,3.3);});
+    ap(txt(svg,310,90,"=",42,"#6b3fa0"),m,2.3);ap(txt(svg,310,264,"=",56),m,3.6);
+  }
+  /* les deux prix, heure par heure */
+  function heures(svg,m){
+    var Y=function(v){return 282-v*10;};
+    txt(svg,170,32,"Vélo Soleil",26,SOL);txt(svg,470,32,"Vélo Tulipe",26,TUL);
+    el("rect",{x:68,y:14,width:20,height:20,rx:4,fill:"#f59e0b",stroke:N,"stroke-width":2.5},svg);el("rect",{x:370,y:14,width:20,height:20,rx:4,fill:"#f08ac0",stroke:N,"stroke-width":2.5},svg);
+    ap(el("rect",{x:326,y:92,width:144,height:232,rx:12,fill:"#dff5e6",stroke:"#17703f","stroke-width":3},svg),m,2.6);
+    el("path",{d:"M20 282H620",stroke:N,"stroke-width":4,"stroke-linecap":"round"},svg);
+    [1,2,3,4].forEach(function(h,i){var x=36+i*150;txt(svg,x+62,314,h+" h",27);
+      [[5*h,"#f59e0b",0],[4*h+3,"#f08ac0",62]].forEach(function(b){var g=el("g",{},svg);el("rect",{x:x+b[2]+4,y:Y(b[0]),width:54,height:b[0]*10,rx:4,fill:b[1],stroke:N,"stroke-width":3},g);txt(g,x+b[2]+31,Y(b[0])-9,b[0]+" €",25);ap(g,m,.3+i*.8);});});
+  }
+  var T1=["prix Vélo Soleil","prix Vélo Tulipe"],yb=236,D1=mel(objets("b",5,["boite","x"]),objets("c",4,["boite","x"]),{e:["bloc","3"]});
+  var l1=rg("b",5,function(i){return[73+i*46,yb];}),r1=rg("c",4,function(i){return[383+i*46,yb];}),s1=mel(l1,r1,{e:[567,yb]}),s1r=mel(s1);
+  [0,1,2,3].forEach(function(i){s1r["b"+(i+1)]=[73+(i+1)*46,yb,1];s1r["c"+i]=[383+i*46,yb,1];});
+  activite("a1",{i:"x : la durée, en heures",L:[["5x","4x + 3"],["x","3","- 4x"]],v:["Vérification : 5 × 3 = 15","et 4 × 3 + 3 = 15"],p:"On paie le même prix pour 3 heures."},[
+    {d:boutiques,n:{l:0},t:"À votre avis, quelle boutique est la moins chère ? Est-ce vrai pour 1 heure ? Pour toute une journée ?"},
+    {d:traduit,n:{l:1,i:1},r:3.3,t:"On appelle x la durée. Les deux prix sont égaux : on écrit 5x = 4x + 3. Il y a du nouveau : x est <b>des deux côtés</b>."},
+    {d:joue(D1,[s1],null,null,T1),n:{l:1,i:1,q:1},t:"À vous ! On voudrait x d'un seul côté. Que peut-on retirer aux deux plateaux, <b>même sans connaître x</b> ?"},
+    {d:joue(D1,[s1,s1r,{b0:[73,yb],e:[567,yb]},{b0:[165,yb],e:[475,yb]}],["- 4x","- 4x"],null,T1),n:{l:2,i:1},r:1.6,t:"On retire 4 boîtes x <b>de chaque côté</b>. Toutes les boîtes x cachent le même nombre : les plateaux restent à niveau. 5x − 4x, c'est une seule boîte : x."},
+    {d:joue(D1,[s1],null,["5 × 3 = 15","4 × 3 + 3 = 15","3"],T1),n:{l:2,i:1,v:1},r:.7,t:"On vérifie. Comme x est des deux côtés, on calcule <b>chaque membre séparément</b>. On trouve 15 et 15 : l'égalité est vraie."},
+    {d:heures,n:{l:2,i:1,v:1,p:1},r:3.4,t:"Avant 3 heures, Vélo Soleil est moins cher. Après 3 heures, c'est Vélo Tulipe. L'équation donne le moment où l'on doit changer d'avis !"}]);
+
+  /* ---------- Activité 2 : les bougies du canal ---------- */
+  function flamme(p,x,y,k){var g=el("g",{transform:"translate("+x+" "+y+") scale("+k+")"},p);el("circle",{cy:-12,r:15,fill:"#ffd86b","fill-opacity":.35},g);el("rect",{x:-4,y:0,width:8,height:20,rx:2,fill:"#fff8e6",stroke:N,"stroke-width":1.8},g);el("path",{d:"M0 -18q7 9 0 17q-7 -8 0 -17Z",fill:"#ff9d1a"},g);return g;}
+  function canal(svg,m){
+    el("rect",{width:640,height:330,fill:"#16224d"},svg);[[30,30],[110,20],[200,34],[330,16],[450,28],[520,16],[610,30]].forEach(function(s){el("circle",{cx:s[0],cy:s[1],r:2.5,fill:"#fff"},svg);});
+    maisons(svg,true);el("rect",{y:212,width:640,height:118,fill:"#23407a"},svg);
+    [60,150,250,350,440,540,600].forEach(function(x,i){el("path",{d:"M"+x+" 226v"+(20+i%3*8),stroke:"#ffd86b","stroke-width":5,"stroke-opacity":.45,"stroke-linecap":"round","stroke-dasharray":"8 7"},svg);});
+    [["Quai Nord",10,3,14],["Quai Sud",5,38,336]].forEach(function(q,k){var g=el("g",{},svg),x=q[3];
+      el("rect",{x:x,y:52,width:290,height:142,rx:12,fill:"#fff",stroke:N,"stroke-width":3.5},g);txt(g,x+145,82,q[0],27,"#6b3fa0");
+      for(var i=0;i<q[1];i++){var bx=x+16+(i%5)*31,by=(q[1]>5?96:114)+Math.floor(i/5)*32;el("rect",{x:bx,y:by,width:27,height:27,rx:4,fill:"#fbe3bd",stroke:"#a8661d","stroke-width":2.5},g);txt(g,bx+13.5,by+20,"?",20,"#7a4510");}
+      txt(g,x+95,184,q[1]+" boîtes",25);txt(g,x+190,138,"+",34,"#6b3fa0");
+      if(k){for(i=0;i<38;i++)el("rect",{x:x+208+(i%10)*7.4,y:92+Math.floor(i/10)*17,width:4,height:13,rx:1,fill:"#fff2c4",stroke:N,"stroke-width":1.2},g);}else [0,1,2].forEach(function(i){flamme(g,x+222+i*22,122,.9);});
+      txt(g,x+243,184,q[2]+"",25);ap(g,m,.3+k*1);});
+    /* le bateau de M. Lorenzini */
+    prof(svg,276,168,.82);el("path",{d:"M180 266H470L440 312H214Z",fill:"#8f4b3c",stroke:N,"stroke-width":5,"stroke-linejoin":"round"},svg);el("path",{d:"M186 276H464",stroke:"#ffd86b","stroke-width":5},svg);
+    [212,244,388,420].forEach(function(x){flamme(svg,x,246,1);});
+  }
+  var T2=["quai Nord","quai Sud"],yh=192,D2=mel(objets("b",10,["boite","x"]),objets("c",5,["boite","x"]),{e:["lot","3",46],T:["lot","38",60],Q:["bloc","35",150],f:["bloc","3",46]},objets("r",5,["bloc","7"]));
+  var bas=rg("b",5,function(i){return[41+i*46,yb];}),haut={},hautR={},c5=rg("c",5,function(i){return[351+i*46,yb];}),c5R=rg("c",5,function(i){return[351+i*46,yb];},true);
+  for(var z=0;z<5;z++){haut["b"+(z+5)]=[41+z*46,yh];hautR["b"+(z+5)]=[41+z*46,yh,1];}
+  var E3={e:[277,yb]},T38={T:[588,yb]},T38c={T:[475,yb]},s2a=mel(bas,haut,c5,E3,T38),s2b=mel(bas,hautR,c5R,E3,T38),s2c=mel(bas,E3,T38c);
+  var s2d=mel(bas,{e:[277,yb,1],Q:[450,yb],f:[552,yb,1]}),s2e=mel(bas,{Q:[475,yb]}),s2f=mel(bas,rg("r",5,function(i){return[383+i*46,yb];})),s2g=mel(s2f);
+  for(z=1;z<5;z++){s2g["b"+z]=[41+z*46,yb,1];s2g["r"+z]=[383+z*46,yb,1];}
+  activite("a2",{P:60,i:"x : le nombre de bougies par boîte",L:[["10x + 3","5x + 38"],["5x + 3","38","- 5x"],["5x","35","- 3"],["x","7","÷ 5"]],v:["Vérification : 10 × 7 + 3 = 73","et 5 × 7 + 38 = 73"],p:"Une boîte contient 7 bougies."},[
+    {d:canal,n:{l:0},t:"Il y a autant de bougies sur chaque quai. Toutes les boîtes contiennent le même nombre de bougies. Que représente x ?"},
+    {d:joue(D2,[s2a],null,null,T2),n:{l:1,i:1},t:"Quai Nord : 10 boîtes et 3 bougies, donc 10x + 3. Quai Sud : 5 boîtes et 38 bougies, donc 5x + 38. Les deux membres sont égaux."},
+    {d:joue(D2,[s2a],null,null,T2),n:{l:1,i:1,q:1},t:"À vous ! On veut des boîtes d'un seul côté. Quel geste écrire sur les deux flèches ?"},
+    {d:joue(D2,[s2a,s2b,s2c],["- 5x","- 5x"],null,T2),n:{l:2,i:1},r:1.6,t:"On retire 5 boîtes de chaque côté. À droite, il n'y a plus de x. Regardez : 5x + 3 = 38, c'est l'équation du laser game de la séance 1 !"},
+    {d:joue(D2,[s2c],null,null,T2),n:{l:2,i:1,q:2},t:"À vous ! Cette équation, vous savez la résoudre. Terminez seuls, avec les flèches."},
+    {d:joue(D2,[s2c,s2d,s2e],["- 3","- 3"],null,T2),n:{l:3,i:1},r:.7,t:"On retire les 3 bougies seules des deux côtés. Il reste 5 boîtes d'un côté, 35 bougies de l'autre."},
+    {d:joue(D2,[s2e,s2f,s2g,{b0:[165,yb],r0:[475,yb]}],["÷ 5","÷ 5"],null,T2),n:{l:4,i:1},r:2,t:"On partage 35 bougies en 5 parts égales : 7 bougies par boîte."},
+    {d:joue(D2,[s2a],null,["10 × 7 + 3 = 73","5 × 7 + 38 = 73","7"],T2),n:{l:4,i:1,v:1,p:1},r:.7,t:"On vérifie chaque membre : 73 bougies sur chaque quai. Et si on avait commencé par retirer 3 ? On aurait trouvé 7 aussi."}]);
+
+  /* ---------- Exercice 3 : les bougies fondent, dans la solution seulement ---------- */
+  function table(svg,H){var k=7.2,y0=196;svg.innerHTML="";
+    el("rect",{x:10,y:y0,width:410,height:14,rx:5,fill:"#a8661d",stroke:N,"stroke-width":3},svg);
+    var A=[[112,30,"#e0402f",24,3,"#b3261e"],[308,44,"#fffaf0",18,1,N]].map(function(b){
+      var c=el("clipPath",{id:"cl"+b[0]+(H?"b":"a")},svg);el("rect",{x:0,y:0,width:430,height:y0-1},c);
+      var g=el("g",{"clip-path":"url(#cl"+b[0]+(H?"b":"a")+")"},svg),q=el("g",{"class":"cire"},g);el("rect",{x:b[0]-b[1]/2,y:y0-b[3]*k,width:b[1],height:b[3]*k+20,rx:4,fill:b[2],stroke:N,"stroke-width":3.5},q);
+      el("path",{d:"M"+b[0]+" "+(y0-b[3]*k)+"v-7",stroke:N,"stroke-width":3},q);el("path",{d:"M"+b[0]+" "+(y0-b[3]*k-(H?21:0)-(H?1:0))+(H?"q8 10 0 17q-8 -7 0 -17Z":"h0"),fill:"#ff9d1a"},q);
+      var t=txt(svg,b[0]+b[1]/2+12,y0-b[3]*k/2+8,b[3]+" cm",25,b[5],"start");if(!H)txt(svg,b[0],y0+36,"- "+b[4]+" cm par heure",20,b[5]);
+      return function(h){q.style.transform="translateY("+h*b[4]*k+"px)";t.textContent=(b[3]-h*b[4])+" cm";};});
+    return function(h){A.forEach(function(f){f(h);});};}
+  (function(){var d=document.querySelector("[data-boug]"),svg=d.querySelector("svg");table(svg,0);
+    var sol=d.closest(".ex").querySelector(".sol"),b=el2("div","boug"),f=document.createElementNS(NS,"svg");f.setAttribute("viewBox","0 0 430 244");f.setAttribute("role","img");f.setAttribute("aria-label","Les deux bougies fondent, heure par heure");b.appendChild(f);
+    var r=el2("div","row"),bt=el2("button","btn main"),raz=el2("button","btn");bt.textContent="Une heure de plus ▶";raz.textContent="Rallumer";r.appendChild(bt);r.appendChild(raz);sol.appendChild(b);sol.appendChild(r);
+    var h=0,va,t;
+    function dit(){va(h);t.textContent=h===0?"on allume":h+" h"+(h===3?" : même hauteur":h===6?" : la blanche est 2 fois plus haute":"");t.setAttribute("fill",h===3||h===6?"#17703f":N);bt.disabled=h===7;}
+    function init(){h=0;va=table(f,1);t=txt(f,215,236,"",25);dit();}
+    bt.onclick=function(){if(h<7){h++;dit();}};raz.onclick=init;init();
+  })();
+  function el2(t,c){var e=document.createElement(t);e.className=c;return e;}
+
+  document.querySelectorAll("[data-ouvre]").forEach(function(b){b.addEventListener("click",function(){var z=b.closest(".ex").querySelector("."+b.dataset.ouvre);z.hidden=!z.hidden;b.setAttribute("aria-pressed",String(!z.hidden));});});
+})();
+</script>
+<script>
+document.querySelectorAll('.ex').forEach(function(e){var s=e.querySelector('.stars');if(!s)return;var n=(s.textContent.match(/★/g)||[]).length;e.classList.add('s'+n);});
+document.querySelectorAll('.ph2').forEach(function(h){var p=h.closest('.panel'),i=h.querySelector('.picto');if(p&&i&&!/\bc-/.test(p.className))p.classList.add('c-'+i.className.split(' p-')[1]);});
+document.querySelectorAll('.bilan h2.ph2').forEach(function(h){var s=document.createElement('span');s.className='carte';s.textContent='carte à retenir';h.appendChild(s);});
+</script>
+<script>
+var mots=['Validé !','Bien joué !','Mission OK','Top !'];
+document.querySelectorAll('[data-ouvre="sol"]').forEach(function(b,i){b.addEventListener('click',function(){var ex=b.closest('.ex');var t=ex.querySelector('.tampon');if(!t){t=document.createElement('span');t.className='tampon';t.textContent=mots[i%mots.length];ex.appendChild(t);}t.classList.remove('go');if(b.getAttribute('aria-pressed')==='true'){void t.offsetWidth;t.classList.add('go');}else{t.style.opacity=0;setTimeout(function(){t.style.opacity='';},10);}});});
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+<script src="../../assets/projection.js"></script>
+</body>
+</html>

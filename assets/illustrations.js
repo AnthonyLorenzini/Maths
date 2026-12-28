@@ -640,6 +640,13 @@
       '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
       '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
+    "4e-ch9-s3": svg( // Amsterdam : deux maisons au bord du canal et un vélo
+      '<path class="f-c s-i" d="M8 40V18H13V12H18V6H25V12H30V18H35V40Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-s s-i" d="M37 40V20L50.500 7L64 20V40Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-b s-i" d="M17 19H26V27H17ZM46 19H55V27H46Z" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle class="f-b s-i" cx="22" cy="54" r="9.5" stroke-width="3.2"/><circle class="f-b s-i" cx="50" cy="54" r="9.5" stroke-width="3.2"/>' +
+      '<path class="s-s" d="M22 54L30 40H44L50 54M30 40L36 54H22M36 54L44 40M44 40L42 34M30 40L28 35" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path class="s-i" d="M4 67H68" fill="none" stroke-width="3" stroke-linecap="round"/>'),
     "4e-ch9-s2": svg( // Nairobi : le matatu sur la route, avec l'inconnue sur sa portière
       '<circle class="f-s s-i" cx="59" cy="12" r="7" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M6 54V28Q6 22 12 22H48Q53 22 55 26L64 39Q67 41 67 45V54Z" stroke-width="3" stroke-linejoin="round"/>' +
