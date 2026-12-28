@@ -2050,13 +2050,33 @@ window.SITE = {
               ],
               exemple: "x ÷ 5 + 6 = 10. On retire 6 : x ÷ 5 = 4. On multiplie par 5 : x = 20. On vérifie : 20 ÷ 5 + 6 = 10.",
               savoir: "résoudre x ÷ 4 = 3 et x ÷ 3 + 2 = 7, et choisir les bons gestes pour toutes sortes d'équations."
+            },
+            {
+              titre: "Nara", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, x ÷ 5 = −3, et traduire avec x (le double de x, 5 de moins que x, le périmètre d'un carré).",
+                "Activité 1 : les assiettes de sushis. 11 assiettes en tout, 3 dorées de plus que de rouges. On choisit x, on écrit l'autre quantité avec x, puis l'équation. On vérifie dans l'énoncé.",
+                "Exercices 1 et 2 : quatre histoires à associer à leur équation, puis le tatami et la randonnée.",
+                "Au brevet : deux exercices d'après de vrais sujets, le smartphone (Asie 2026) et les deux figures (Centres étrangers 2019). Pour aller plus loin : les biscuits des cerfs, avec une correction animée. Un défi ★★★ à la fin de chaque exercice."
+              ],
+              ressources: ["4e-ch9-s5"],
+              retenir: [
+                "Je **choisis x** et j'écris ce qu'il représente.",
+                "J'écris les autres quantités **avec x**.",
+                "Je traduis l'énoncé par une **équation**, puis je la résous.",
+                "Je vérifie **dans l'énoncé** et je réponds par une phrase.",
+                "**Piège :** « 3 de moins que x », c'est x − 3, et pas 3 − x."
+              ],
+              exemple: "11 assiettes, 3 dorées de plus que de rouges. x : le nombre de rouges. x + x + 3 = 11, donc 2x + 3 = 11, 2x = 8 et x = 4. Il y a 4 rouges et 7 dorées. On vérifie : 4 + 7 = 11.",
+              savoir: "traduire un problème par une équation, la résoudre et répondre par une phrase."
             }
           ],
           ressources: [
             { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
             { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Nairobi", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
             { id: "4e-ch9-s3", type: "exos", titre: "Séance 3 — Amsterdam", resume: "M. Lorenzini loue un vélo, puis éclaire le canal avec des bougies. L'inconnue est maintenant des deux côtés du signe égal : on la garde d'un seul côté, avec les flèches. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" },
-            { id: "4e-ch9-s4", type: "exos", titre: "Séance 4 — Palenque", resume: "On connaît un quart de x : comment retrouver x en entier ? Sur la balance, on multiplie des deux côtés. Puis la montée du temple : 25 équations de plus en plus difficiles, à résoudre au maximum dans le temps donné. Avec la correction rédigée de chaque équation et des défis.", ajout: "2026-12-28" }
+            { id: "4e-ch9-s4", type: "exos", titre: "Séance 4 — Palenque", resume: "On connaît un quart de x : comment retrouver x en entier ? Sur la balance, on multiplie des deux côtés. Puis la montée du temple : 25 équations de plus en plus difficiles, à résoudre au maximum dans le temps donné. Avec la correction rédigée de chaque équation et des défis.", ajout: "2026-12-28" },
+            { id: "4e-ch9-s5", type: "exos", titre: "Séance 5 — Nara", resume: "Au Japon, M. Lorenzini compte ses assiettes de sushis : on choisit x, on écrit l'autre quantité avec x, puis l'équation. Quatre histoires, un tatami, une randonnée, puis deux exercices d'après de vrais sujets de brevet. Pour aller plus loin : les biscuits des cerfs. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" }
           ]
         }
       ]

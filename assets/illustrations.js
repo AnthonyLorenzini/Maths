@@ -644,6 +644,13 @@
       '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
       '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
+    "4e-ch9-s5": svg( // Nara : Shika le cerf, avec son écharpe
+      '<path class="s-i" d="M27 24Q17 18 19 5M21 15Q13 14 10 8M45 24Q55 18 53 5M51 15Q59 14 62 8" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path class="f-c s-i" d="M20 33Q5 25 5 36Q9 45 22 42ZM52 33Q67 25 67 36Q63 45 50 42Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-c s-i" d="M36 20Q55 20 54 40Q52 62 36 63Q20 62 18 40Q17 20 36 20Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-b s-i" d="M36 45Q47 45 46 54Q43 63 36 63Q29 63 26 54Q25 45 36 45Z" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path class="f-i" d="M31 48H41Q40 54 36 54Q32 54 31 48Z"/><circle class="f-i" cx="27" cy="39" r="3"/><circle class="f-i" cx="45" cy="39" r="3"/>' +
+      '<path class="s-s" d="M20 67H52" fill="none" stroke-width="5" stroke-linecap="round"/>'),
     "4e-ch9-s4": svg( // Palenque : le temple à degrés, avec x au pied des marches
       '<circle class="f-s s-i" cx="59" cy="13" r="7" stroke-width="3"/>' +
       '<path class="f-c s-i" d="M4 66V54H13V42H21V30H51V42H59V54H68V66Z" stroke-width="3" stroke-linejoin="round"/>' +
