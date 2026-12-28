@@ -1161,17 +1161,17 @@ window.SITE = {
             {
               titre: "Les évolutions en pourcentage", duree: "50 min",
               contenu: [
-                "Automatisme, puis des hausses et des baisses calculées en un seul calcul.",
-                "On enchaîne deux évolutions successives et on compare avec la somme des pourcentages."
+                "On calcule un prix soldé en deux opérations, puis on décortique ces opérations pour n'en garder qu'une : une multiplication par 1 − t/100.",
+                "On apprend à trouver vite le coefficient multiplicateur d'une évolution, et à reconnaître l'évolution à partir du coefficient."
               ],
               ressources: ["4e-ch1-s3"],
               retenir: [
-                "Une **hausse de t %** : on multiplie par **1 + t/100**. Une **baisse de t %** : on multiplie par **1 − t/100**.",
-                "Deux évolutions successives : on enchaîne les calculs, chaque pourcentage s'applique au résultat précédent.",
-                "**Les pourcentages successifs ne s'additionnent pas** : + 15 % puis + 10 %, ce n'est pas + 25 %."
+                "Une **hausse de t %** : on multiplie par **1 + t/100**. Une **baisse de t %** : on multiplie par **1 − t/100**. Ce nombre est le **coefficient multiplicateur**.",
+                "**De tête** : on part de 100, on ajoute ou on retire t, puis on divise par 100. Baisse de 30 % : 70 sur 100, donc 0,70. Hausse de 5 % : 105 sur 100, donc 1,05.",
+                "**Pour reconnaître** : un coefficient plus grand que 1 correspond à une hausse, un coefficient plus petit que 1 à une baisse."
               ],
-              exemple: "40 000 abonnés, − 15 % : 40 000 × 0,85 = 34 000.",
-              savoir: "calculer une hausse ou une baisse en un seul calcul."
+              exemple: "40 000 abonnés, puis une baisse de 15 % : 40 000 × 0,85 = 34 000 abonnés.",
+              savoir: "associer une évolution à son coefficient multiplicateur et calculer une hausse ou une baisse en un seul calcul."
             },
             {
               titre: "Le pourcentage réciproque", duree: "50 min",
@@ -1193,7 +1193,7 @@ window.SITE = {
             { id: "4e-ch1-s1", type: "exos", titre: "Séance 1 — La proportionnalité", resume: "Reconnaître une situation de proportionnalité, 4e proportionnelle.", ajout: "2026-09-21" },
             { id: "4e-ch1-s2", type: "exos", titre: "Séance 2 — Trouver un pourcentage", resume: "Quelle part du total ? Comparer, choisir le bon total, arrondir.", ajout: "2026-09-21" },
             { id: "4e-ch1-s3-quantite", type: "exos", titre: "Séance 3 — Calculer un pourcentage d'une quantité", resume: "Une méthode pour tous les pourcentages, prix soldés et TVA.", ajout: "2026-12-26" },
-            { id: "4e-ch1-s3", type: "exos", titre: "Séance 4 — Les évolutions en pourcentage", resume: "Hausses et baisses en un seul calcul.", ajout: "2026-09-21" },
+            { id: "4e-ch1-s3", type: "exos", titre: "Séance 4 — Les évolutions en pourcentage", resume: "Hausses et baisses en un seul calcul, avec le coefficient multiplicateur.", ajout: "2026-09-21" },
             { id: "4e-ch1-s4", type: "exos", titre: "Séance 5 — Le pourcentage réciproque", resume: "Retrouver le prix ou le total de départ.", ajout: "2026-09-21" }
           ]
         },
