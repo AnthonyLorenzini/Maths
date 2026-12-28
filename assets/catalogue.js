@@ -1979,10 +1979,30 @@ window.SITE = {
               ],
               exemple: "5x + 3 = 38. On retire 3 : 5x = 35. On divise par 5 : x = 7. On vérifie : 5 × 7 + 3 = 38.",
               savoir: "résoudre x + 3 = 9, 5x = 35 et 5x + 3 = 38, avec les flèches, puis vérifier."
+            },
+            {
+              titre: "Nairobi", duree: "50 min",
+              contenu: [
+                "Flash : relatifs, réduire, une équation de la séance 1 et un petit Pythagore. À la place : le téléphone de Sami, s'il n'a pas été fait.",
+                "Activité 1 : le matatu, 5x + 40 = 240. La rédaction complète en quatre parties : ce que représente x, la résolution avec les flèches, la vérification, la phrase de réponse. Puis l'exercice 1.",
+                "Activité 2 : l'eau du safari, 5x − 7 = 3. On remet 7 litres des deux côtés : c'est l'opération inverse. Puis les exercices 2 et 3 (la copie de Tom).",
+                "Activité 3 : la nuit au mont Kenya, 4x + 2 = 0. La solution est un nombre négatif. Puis l'exercice 4 et, pour aller plus loin, Celsius ou Fahrenheit. Un défi ★★★ à la fin de chacun."
+              ],
+              ressources: ["4e-ch9-s2"],
+              retenir: [
+                "Je dis ce que représente x, je résous, je vérifie, je réponds par une phrase.",
+                "Une équation a deux **membres** : un à gauche du signe =, un à droite.",
+                "Pour défaire une opération, je fais l'**opération inverse** des deux côtés.",
+                "**Piège :** pour défaire − 7, j'ajoute 7.",
+                "La solution peut être un nombre négatif."
+              ],
+              exemple: "5x − 7 = 3. On ajoute 7 : 5x = 10. On divise par 5 : x = 2. On vérifie : 5 × 2 − 7 = 3.",
+              savoir: "résoudre 5x + 40 = 240, 5x − 7 = 3 et 4x + 2 = 0, avec une rédaction complète."
             }
           ],
           ressources: [
-            { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" }
+            { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
+            { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Nairobi", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" }
           ]
         }
       ]

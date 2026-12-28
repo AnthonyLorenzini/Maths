@@ -640,6 +640,12 @@
       '<path class="s-s" d="M36 30V39M31 35L36 40L41 35" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect class="f-c s-i" x="12" y="44" width="22" height="22" rx="2" stroke-width="3"/>' +
       '<rect class="f-s s-i" x="34" y="44" width="26" height="22" rx="2" stroke-width="3"/>'),
+    "4e-ch9-s2": svg( // Nairobi : le matatu sur la route, avec l'inconnue sur sa portière
+      '<circle class="f-s s-i" cx="59" cy="12" r="7" stroke-width="3"/>' +
+      '<path class="f-c s-i" d="M6 54V28Q6 22 12 22H48Q53 22 55 26L64 39Q67 41 67 45V54Z" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path class="f-b s-i" d="M12 28H22V37H12ZM27 28H37V37H27ZM42 28H49L55 37H42Z" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<circle class="f-b s-i" cx="20" cy="55" r="6.5" stroke-width="3.4"/><circle class="f-b s-i" cx="53" cy="55" r="6.5" stroke-width="3.4"/>' +
+      '<path class="s-i" d="M3 65H69" fill="none" stroke-width="3" stroke-linecap="round"/>' + lab(36, 47, 'x', 13)),
     "4e-ch9-s1": svg( // l'inconnue : le ticket de caisse, avec le prix effacé dans une boîte
       '<path class="f-b s-i" d="M14 5H58V66L51 60L43.700 66L36 60L28.300 66L21 60L14 66Z" stroke-width="3" stroke-linejoin="round"/>' +
       '<path class="s-i" d="M21 17H32M21 34H36M44 34H51M21 48H51" fill="none" stroke-width="3.4" stroke-linecap="round"/>' +
