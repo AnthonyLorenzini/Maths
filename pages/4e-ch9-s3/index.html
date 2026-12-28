@@ -288,9 +288,9 @@ header.banniere{background:#1d5c96;padding-right:225px}
 </header>
 
 <section class="panel">
-  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test <span class="pill">15 min · sans calculatrice</span></h2>
-  <div class="test"><ul><li>L'exercice 2 se complète sur la fiche.</li><li>Les autres se font sur ta copie. Colle la fiche dessus.</li><li>Bloqué&nbsp;? Passe à l'exercice suivant.</li></ul><div class="chrono" id="chrono">15:00</div></div>
-  <div class="row" style="margin-top:10px"><button class="btn main" id="chrono-go">Lancer le chrono ▶</button><button class="btn" id="chrono-raz">Remettre à 15:00</button></div>
+  <h2 class="ph2"><span class="picto p-or" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Petit test <span class="pill">10 min · sans calculatrice</span></h2>
+  <div class="test"><ul><li>Réponds sur ta fiche.</li><li>Bloqué&nbsp;? Passe à la question suivante.</li></ul><div class="chrono" id="chrono">10:00</div></div>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="chrono-go">Lancer le chrono ▶</button><button class="btn" id="chrono-raz">Remettre à 10:00</button></div>
 </section>
 
 <section class="panel">
@@ -499,7 +499,7 @@ header.banniere{background:#1d5c96;padding-right:225px}
 
   /* ---------- chrono du petit test ---------- */
   (function(){
-    var D=15*60,reste=D,fin=0,t=null,z=$("chrono"),go=$("chrono-go");
+    var D=10*60,reste=D,fin=0,t=null,z=$("chrono"),go=$("chrono-go");
     function aff(){z.textContent=Math.floor(reste/60)+":"+("0"+reste%60).slice(-2);z.classList.toggle("fin",reste===0);}
     function stop(){clearInterval(t);t=null;go.textContent=reste&&reste<D?"Reprendre ▶":"Lancer le chrono ▶";go.disabled=!reste;}
     go.onclick=function(){if(t){stop();return;}fin=Date.now()+reste*1000;go.textContent="Pause";t=setInterval(function(){reste=Math.max(0,Math.round((fin-Date.now())/1000));aff();if(!reste)stop();},250);};
