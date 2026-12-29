@@ -1219,19 +1219,19 @@ window.SITE = {
           resume: "Vitesse, débit, densité, aire, volume et énergie.",
           seances: [
             {
-              titre: "La vitesse", duree: "50 min",
+              titre: "Reconnaître une grandeur quotient et calculer une vitesse", duree: "50 min",
               contenu: [
-                "Automatisme (conversions de durées, calcul mental), puis on définit une grandeur quotient.",
-                "On calcule une vitesse moyenne, une distance ou une durée, et on convertit des vitesses (km/h et m/s)."
+                "Quel sachet de pommes a le meilleur prix ? On fabrique le prix au kilo, une grandeur quotient, puis l'aire, une grandeur produit. On classe ensuite des unités : km/h, m³, L/min, kWh.",
+                "On découpe un trajet en tranches d'une heure pour trouver les trois calculs avec la vitesse, puis un triangle aide à les retenir. Exercices et problèmes sur la vitesse, avec des heures entières."
               ],
               ressources: ["4e-ch2-s1"],
               retenir: [
-                "Une **grandeur quotient** s'obtient en divisant deux grandeurs : son unité les combine (km/h, m/s…).",
-                "**v = d ÷ t**, donc **d = v × t** et **t = d ÷ v**.",
-                "On convertit les durées avant de calculer (2 h 15 min = 2,25 h). De km/h à m/s : **÷ 3,6**."
+                "Une **grandeur quotient** s'obtient en **divisant** deux grandeurs. Exemples : un prix au kilo (€/kg), une vitesse (km/h).",
+                "Une **grandeur produit** s'obtient en **multipliant** deux grandeurs. Exemple : une aire (m²).",
+                "**v = d ÷ t**, **d = v × t** et **t = d ÷ v**. Avec d en km et t en heures, v est en km/h."
               ],
-              exemple: "90 km en 3 h : v = 90 ÷ 3 = 30 km/h. Et 72 km/h = 72 ÷ 3,6 = 20 m/s.",
-              savoir: "calculer une vitesse, une distance ou une durée, et convertir des km/h en m/s."
+              exemple: "300 km en 4 h : v = 300 ÷ 4 = 75 km/h.",
+              savoir: "reconnaître une grandeur quotient ou produit, et calculer une vitesse, une distance ou une durée."
             },
             {
               titre: "Le débit et la densité", duree: "50 min",
@@ -1281,7 +1281,7 @@ window.SITE = {
           ],
           ressources: [
             { id: "4e-ch2-lecon", type: "lecon", titre: "Leçon — Grandeurs quotients et produits", resume: "Les formules, avec un convertisseur km/h ↔ m/s.", ajout: "2026-09-21" },
-            { id: "4e-ch2-s1", type: "exos", titre: "Séance 1 — La vitesse", resume: "v = d ÷ t, et les conversions.", ajout: "2026-09-21" },
+            { id: "4e-ch2-s1", type: "exos", titre: "Séance 1 — Reconnaître une grandeur quotient et calculer une vitesse", resume: "Deux sachets de pommes à comparer, un trajet découpé en tranches d'une heure pour trouver les trois calculs, puis le triangle pour les retenir. Exercices corrigés sur la vitesse et deux problèmes de route, avec un défi à chaque fois.", ajout: "2026-12-29" },
             { id: "4e-ch2-s2", type: "exos", titre: "Séance 2 — Le débit et la densité", resume: "Baignoires, pompes et glaçons.", ajout: "2026-09-22" },
             { id: "4e-ch2-s3", type: "exos", titre: "Séance 3 — Aire, volume et énergie", resume: "Calculer une énergie en kWh et son coût.", ajout: "2026-09-23" },
             { id: "4e-ch2-s4", type: "exos", titre: "Séance 4 — Bilan du chapitre", resume: "Des problèmes complets, comme au brevet.", ajout: "2026-09-24" },

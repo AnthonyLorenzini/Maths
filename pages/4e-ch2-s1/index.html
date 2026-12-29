@@ -3,170 +3,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Séance 1 — La vitesse (interactif)</title>
+<title>Séance 1 — Reconnaître une grandeur quotient et calculer une vitesse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/cahier.css">
 <style id="nuance-chapitre">:root{--bg:#f7faff;--grid:#d3e0f5}</style>
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+<style>
+/* Séance « Grandeur quotient et vitesse » : ce qui est propre à cette page */
+:root{--f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;}
+[hidden]{display:none!important}
+header{position:relative}
+.n4 header{padding-right:150px}
+.masc{position:absolute;right:18px;bottom:0;width:104px;height:104px;animation:none}
+@media(max-width:560px){.n4 header{padding-right:84px}.masc{width:66px;height:66px;right:10px}.badge{width:46px;height:46px;font-size:1.4rem}}
+.act{background:#fff;border:2px solid var(--ink);border-top:6px solid var(--cc,var(--amber));border-radius:8px;padding:14px 16px;min-width:0}
+.act h2{margin:0 0 4px;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em}
+.act h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.act p{margin:4px 0}
+.scene{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px;background:#fff}
+.scene svg{overflow:visible;display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.scene text{font-family:var(--f-num);font-weight:700}
+.cap{font-size:1.2rem;font-weight:600;line-height:1.4;min-height:2.8em;padding:10px 0 0}
+.cap .q{color:var(--red)}
+.cap b,.num{font-family:var(--f-num);font-weight:700;font-size:1.08em}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prin{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.prin:disabled,.toggle-btn:disabled{opacity:.4;cursor:default}
+.toggle-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cpt{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+/* animations */
+.ap{animation:ap .45s ease both}@keyframes ap{from{opacity:0}to{opacity:1}}
+.cap{overflow-wrap:break-word}
+.scene svg.pt{max-width:700px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:700 1.12em/1.15 var(--f-num);margin:2px 3px;white-space:nowrap}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tr{transition:opacity .7s,stroke .2s}
+/* cahier */
+.meth{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;margin-top:10px;align-items:start}
+.feuille{border:2px solid var(--line);border-radius:8px;background:#fff repeating-linear-gradient(#fff 0 43px,#c3d1ec 43px 44px);padding:0 12px;min-height:356px;font:700 clamp(1.1rem,4.6vw,1.4rem)/44px var(--f-num)}
+.feuille .lf{height:88px;display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+.feuille .lf .fr{line-height:1.2}
+.feuille .lf{margin:0 -12px;padding:0 12px;background:linear-gradient(#fff,#fff) 0 0/100% 86px no-repeat}
+.feuille .fin{color:var(--ok)}
+.nw{white-space:nowrap}
+@media(min-width:900px){.meth{grid-template-columns:minmax(0,540px) minmax(0,1fr)}.meth .cap{font-size:1.3rem;min-height:7.2em}.exo.plus{grid-column:1/-1}}
+/* bilan et exercices */
+.retenir h2{margin:0;font:800 1.6rem/1.05 var(--f-title);text-transform:uppercase}
+.retenir{box-shadow:0 5px 0 var(--amber)}
+.retenir li{margin:5px 0}
+.concl{margin-top:10px;background:var(--fill-2);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 14px;font-size:1.12rem}
+.nbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nbs>span{font:700 1.35rem/1 var(--f-num);border:2px solid var(--ink);border-radius:8px;padding:8px 13px;background:var(--fill-2)}
+.defi{margin-top:12px;border:2px dashed var(--red);border-radius:8px;padding:8px 12px;background:#fff7e0}
+.defi b:first-child{color:var(--red)}
+.exo.plus{border-style:dashed;border-color:var(--red)}
+.sol-l{margin:4px 0;padding-left:20px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.panel p{margin:6px 0 0}
+.imp{color:var(--blue);font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.cmd,.btn-row{display:none}}
+@media(max-width:560px){.n4 header{padding-right:14px}.n4 .masc{display:none}.n4 h1{font-size:1.55rem}.n4 header>div{min-width:0}}
+/* propre à la vitesse */
+.fig{display:block;width:100%;height:auto;margin:8px auto}
+.fig text{font:700 19px var(--f-num);fill:#1b2a5e}
+.meth .feuille{min-height:0}
+@media(min-width:900px){.exo.large{grid-column:1/-1}.meth.court{grid-template-columns:minmax(0,480px) minmax(0,1fr)}.meth.court .cap{min-height:5.6em}}
+.rep{color:var(--ok);font-family:var(--f-num);font-weight:700;margin-left:6px;white-space:nowrap}
+.automatisme h2 small{font:600 .9rem var(--f-text);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.trois{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.trois>div{border:2px solid var(--ink);border-radius:8px;padding:10px 14px;background:var(--fill-2)}
+.trois .f{display:block;font:700 1.6rem/1.5 var(--f-num)}
+.choix{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.choix>div{border:2px solid var(--ink);border-radius:8px;padding:10px 14px;background:#fff}
+.choix .v{font:700 1.6rem/1.2 var(--f-num)}
+.choix .v b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:#fff;margin-right:10px;font-size:.8em}
+.choix .p{margin-top:6px}
+.choix.vu .bon{background:var(--ok-bg);border-color:var(--ok);border-width:3px}
+@media(min-width:760px){.trois,.choix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bilan2{display:grid;gap:10px;margin:6px 0}.bilan2 .bloc{padding:8px 14px 12px;border:2px solid var(--line);border-radius:8px;background:#fff;min-width:0}@media(min-width:900px){.bilan2{grid-template-columns:1fr 1fr}}
+.trois>div{background:#fff;border-color:var(--line)}
+.trois .f{min-height:2.5em;display:flex;align-items:center;gap:.25em}.trois .f .fr{font-size:1em}
+@media(min-width:900px){.n4 h1{font-size:2.5rem}.automatisme ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trois .neuf{background:var(--fill-2);border-color:var(--ink)}
+</style>
 </head>
 <body class="n4">
 <div class="page">
   <header>
     <div class="badge">S1</div>
     <div>
-      <h1>La vitesse</h1>
-      <div class="subtitle">Chapitre 2 — Grandeurs quotients et produits — 4e — Séance 1</div>
+      <h1>Reconnaître une grandeur quotient et calculer une vitesse</h1>
+      <div class="subtitle">Chapitre 2 · Séance 1 · Grandeurs quotients et produits</div>
     </div>
+    <svg class="masc" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1b2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 48L16 59M40 48L44 59" stroke-width="3.5"/><circle cx="30" cy="30" r="21" fill="#fff"/><path d="M14 33A16 16 0 0 1 30 14" fill="none" stroke="#17703f" stroke-width="4"/><path d="M30 14A16 16 0 0 1 46 33" fill="none" stroke="#d62839" stroke-width="4"/><path d="M30 29L39 20" stroke-width="3"/><circle cx="30" cy="29" r="2.5" fill="#1b2a5e"/><circle cx="23" cy="35" r="2" fill="#1b2a5e"/><circle cx="37" cy="35" r="2" fill="#1b2a5e"/><path d="M24 41Q30 46 36 41" fill="none"/></g></svg>
   </header>
 
-  <div class="objectifs"><b>Objectifs :</b> définir une <span class="gl" data-t="grandeur-quotient">grandeur quotient</span> ; calculer une <span class="gl" data-t="vitesse">vitesse moyenne</span> (v = d ÷ t) ; <span class="gl" data-t="conversion">convertir</span> une <span class="gl" data-t="vitesse">vitesse</span> (km/h ↔ m/s).</div>
+  <section class="automatisme">
+    <h2>Flash <small>4 min · sans calculatrice</small></h2>
+    <ol id="flash">
+      <li>240 ÷ 3<span class="rep" hidden>80</span></li>
+      <li>−3 − 5<span class="rep" hidden>−8</span></li>
+      <li>3x + 2 pour x = 4<span class="rep" hidden>14</span></li>
+      <li>Un pull à 40 € est soldé à −20 %. Nouveau prix ?<span class="rep" hidden>32 €</span></li>
+    </ol>
+    <button class="toggle-btn" id="flash-btn" aria-expanded="false">Voir les réponses</button>
+  </section>
 
-  <div class="automatisme">
-    <h2>Automatisme</h2>
-    <ol><li>2 h 15 min = … h (écriture <span class="gl" data-t="nombre-decimal">décimale</span>)</li><li>3,5 × 4 =</li><li>900 ÷ 30 =</li><li>1 km = … m</li><li>0,5 h = … min</li><li>63 ÷ 9 =</li></ol>
-    <button class="toggle-btn solution" onclick="toggle('auto-corrige')">✅ Voir les réponses</button>
-    <div class="reveal-panel" id="auto-corrige">Corrigé : 2,25 h ; 14 ; 30 ; 1 000 m ; 30 min ; 7</div>
-  </div>
+  <section class="act" style="--cc:#6a3fc4">
+    <h2>Activité 1 · Fabriquer une nouvelle grandeur</h2>
+    <p>Une <b>grandeur</b> se mesure : une masse, un prix, une longueur, une <span class="gl" data-t="duree">durée</span>… Avec deux grandeurs, on peut en fabriquer une autre.</p>
+    <div class="scene"><svg class="pt" id="g-svg" viewBox="0 0 760 214" role="img" aria-label="Deux sachets de pommes : 3 kg à 7,50 € et 2 kg à 5,40 €"></svg></div>
+    <div class="cap" id="g-cap" aria-live="polite">Le prix au kilo est une grandeur quotient. L'aire est une grandeur produit.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="g-next">C'est parti ▶</button><button class="toggle-btn" id="g-prev">◀ Revenir</button><button class="toggle-btn" id="g-re">Rejouer ↻</button><span class="cpt" id="g-cpt"></span></div>
+  </section>
 
-  <div class="methode"><b class="tag">Méthode</b>Un cycliste parcourt 90 km en 3 h, à <span class="gl" data-t="vitesse">vitesse</span> constante. v = d ÷ t = 90 ÷ 3 = <b>30 km/h</b>.</div>
+  <section class="act" style="--cc:#d62839">
+    <h2>Activité 2 · Trouver trois calculs avec la vitesse</h2>
+    <p>La <span class="gl" data-t="vitesse">vitesse</span> est une <span class="gl" data-t="grandeur-quotient">grandeur quotient</span> : des kilomètres <b>par</b> heure. À <span class="gl" data-t="vitesse">vitesse</span> constante, on fait la même distance <b>à chaque heure</b>.</p>
+    <div class="scene"><svg class="pt" id="c-svg" viewBox="0 0 760 196" role="img" aria-label="Un trajet découpé en tranches d'une heure, toutes de la même longueur"></svg></div>
+    <div class="cap" id="c-cap" aria-live="polite">Un trajet se découpe en tranches d'une heure, toutes égales. On partage, on répète ou on compte ces tranches.</div>
+    <div class="trois">
+      <div id="c-f1"><span class="gl" data-t="vitesse">Vitesse moyenne</span><span class="f">v = <span class="fr"><span>d</span><span class="sr">/</span><span>t</span></span></span><span class="pq">d partagée en t heures égales</span></div>
+      <div id="c-f2">Distance<span class="f">d = v × t</span><span class="pq">v km à chaque heure, répétés t fois</span></div>
+      <div id="c-f3">Durée<span class="f">t = <span class="fr"><span>d</span><span class="sr">/</span><span>v</span></span></span><span class="pq">combien de fois v dans d ?</span></div>
+    </div>
+    <div class="cmd"><button class="toggle-btn prin" id="c-next">C'est parti ▶</button><button class="toggle-btn" id="c-prev">◀ Revenir</button><button class="toggle-btn" id="c-re">Rejouer ↻</button><span class="cpt" id="c-cpt"></span></div>
+  </section>
+
+  <section class="act" style="--cc:#ffc61a">
+    <h2>Le triangle, pour retenir</h2>
+    <p>Un seul dessin pour retrouver les trois calculs. On <b>cache</b> la grandeur qu'on cherche.</p>
+    <div class="scene"><svg class="pt" id="t-svg" viewBox="0 0 760 220" role="img" aria-label="Un triangle avec d en haut, v et t en bas"></svg></div>
+    <div class="cap" id="t-cap" aria-live="polite">d est en haut, v et t sont en bas, côte à côte.</div>
+    <div class="cmd"><button class="toggle-btn prin" id="t-next">C'est parti ▶</button><button class="toggle-btn" id="t-prev">◀ Revenir</button><button class="toggle-btn" id="t-re">Rejouer ↻</button><span class="cpt" id="t-cpt"></span></div>
+  </section>
+
+  <section class="act" style="--cc:#17703f">
+    <h2>As-tu compris ? <small>réponds avec les doigts : 1, 2 ou 3</small></h2>
+    <p>Un avion parcourt <b>2 400 km</b> en <b>3 h</b>. Quelle est sa <span class="gl" data-t="vitesse">vitesse moyenne</span> ?</p>
+    <div class="choix" id="choix">
+      <div><div class="v"><b>1</b>7 200 km/h</div><div class="p" hidden>2 400 × 3. Pour une <span class="gl" data-t="vitesse">vitesse</span>, on <b>partage</b> la distance entre les heures : on divise.</div></div>
+      <div class="bon"><div class="v"><b>2</b>800 km/h</div><div class="p" hidden>2 400 ÷ 3 = <b>800</b>, et des km divisés par des h donnent des km/h.</div></div>
+      <div><div class="v"><b>3</b>800 km</div><div class="p" hidden>Le calcul est bon, mais des km mesurent une <b>distance</b>, pas une <span class="gl" data-t="vitesse">vitesse</span>.</div></div>
+    </div>
+    <div class="cmd"><button class="toggle-btn" id="choix-btn" aria-expanded="false">✅ Solution</button></div>
+  </section>
 
   <div class="section-title">Exercices</div>
-  
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 1</div>
-      <p>Une voiture parcourt 180 km en 2 h, à <span class="gl" data-t="vitesse">vitesse</span> constante. Calcule sa <span class="gl" data-t="vitesse">vitesse moyenne</span> en km/h.</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-0')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-0')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-0"><span class="label">Astuce</span>Quelle <span class="gl" data-t="formule">formule</span> relie <span class="gl" data-t="vitesse">vitesse</span>, distance et temps ? Ici, tu connais d et t : v = d ÷ t.</div>
-      <div class="panel solution-panel" id="solution-0"><span class="label">Solution</span>180 ÷ 2 = <b>90 km/h</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 2</div>
-      <p>Un guépard parcourt 100 m en 4 secondes lors d'un sprint. Calcule sa <span class="gl" data-t="vitesse">vitesse</span> en m/s.</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-1')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-1')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-1"><span class="label">Astuce</span>Même <span class="gl" data-t="formule">formule</span> que l'exercice précédent, mais attention aux <span class="gl" data-t="unite">unités</span> : ici distance en mètres, temps en secondes.</div>
-      <div class="panel solution-panel" id="solution-1"><span class="label">Solution</span>100 ÷ 4 = <b>25 m/s</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★</span> Exercice 3</div>
-      <p>Un cycliste roule à 20 km/h pendant 3 h, à <span class="gl" data-t="vitesse">vitesse</span> constante. Quelle distance a-t-il parcourue ?</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-2')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-2')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-2"><span class="label">Astuce</span>Cette fois tu connais v et t, pas d. Réarrange la <span class="gl" data-t="formule">formule</span> v = d ÷ t pour isoler d.</div>
-      <div class="panel solution-panel" id="solution-2"><span class="label">Solution</span>d = v × t = 20 × 3 = <b>60 km</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 4</div>
-      <p>Un train roule à 100 km/h, à <span class="gl" data-t="vitesse">vitesse</span> constante. Combien de temps (en heures) met-il pour parcourir 250 km ?</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-3')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-3')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-3"><span class="label">Astuce</span>Tu connais v et d, pas t. Réarrange la <span class="gl" data-t="formule">formule</span> v = d ÷ t pour isoler t.</div>
-      <div class="panel solution-panel" id="solution-3"><span class="label">Solution</span>t = d ÷ v = 250 ÷ 100 = <b>2,5 h</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 5</div>
-      <p>Un TGV parcourt 450 km en 2 h 30 min. Calcule sa <span class="gl" data-t="vitesse">vitesse moyenne</span> en km/h.</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-4')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-4')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-4"><span class="label">Astuce</span>N'oublie pas de <span class="gl" data-t="conversion">convertir</span> 2 h 30 min en heures <span class="gl" data-t="nombre-decimal">décimales</span> avant de diviser.</div>
-      <div class="panel solution-panel" id="solution-4"><span class="label">Solution</span>2 h 30 min = 2,5 h. 450 ÷ 2,5 = <b>180 km/h</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★</span> Exercice 6</div>
-      <p>La <span class="gl" data-t="vitesse">vitesse</span> d'un coureur est de 18 km/h. <span class="gl" data-t="conversion">Convertis</span> cette <span class="gl" data-t="vitesse">vitesse</span> en m/s.</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-5')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-5')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-5"><span class="label">Astuce</span>Rappelle-toi la méthode de <span class="gl" data-t="conversion">conversion</span> vue dans la leçon : diviser directement par 3,6.</div>
-      <div class="panel solution-panel" id="solution-5"><span class="label">Solution</span>18 ÷ 3,6 = <b>5 m/s</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 7</div>
-      <p>Un avion parcourt 2 400 km en 3 h.<br><span class='q'>a) Calcule sa <span class="gl" data-t="vitesse">vitesse moyenne</span> en km/h.</span><br><span class='q'>b) <span class="gl" data-t="conversion">Convertis</span> cette <span class="gl" data-t="vitesse">vitesse</span> en m/s (<span class="gl" data-t="arrondi">arrondis</span> à l'<span class="gl" data-t="unite">unité</span>).</span><br><span class='q'>c) À cette <span class="gl" data-t="vitesse">vitesse</span>, quelle distance parcourrait-il en 5 h ?</span></p>
-      <div class="schema"><svg viewBox="0 -16 300 232" xmlns="http://www.w3.org/2000/svg" style="max-width:320px">
-  <line x1="40" y1="180" x2="280" y2="180" stroke="#22303F" stroke-width="1.5"/>
-  <line x1="40" y1="180" x2="40" y2="15" stroke="#22303F" stroke-width="1.5"/>
-  <text x="160" y="212" font-size="13" fill="#22303F" text-anchor="middle">Temps (h)</text>
-  <text x="40" y="0" font-size="13" fill="#22303F" text-anchor="start">Distance (km)</text>
-  <line x1="40" y1="180" x2="250" y2="20" stroke="#F0B25B" stroke-width="2"/>
-  <circle cx="40" cy="180" r="3.5" fill="#B5680A"/>
-  <circle cx="145" cy="100" r="3.5" fill="#B5680A"/>
-  <circle cx="250" cy="20" r="3.5" fill="#B5680A"/>
-  <text x="40" y="196" font-size="13" fill="#6B7A8A" text-anchor="middle">0</text>
-  <text x="145" y="196" font-size="13" fill="#6B7A8A" text-anchor="middle">3</text>
-  <text x="250" y="196" font-size="13" fill="#6B7A8A" text-anchor="middle">5</text>
-  <text x="33" y="105" font-size="13" fill="#6B7A8A" text-anchor="end">2400</text>
-  <text x="33" y="25" font-size="13" fill="#6B7A8A" text-anchor="end">4000</text>
-  <text x="288" y="138" font-size="13" fill="#B5680A" text-anchor="end">vitesse constante →</text>
-  <text x="288" y="155" font-size="13" fill="#B5680A" text-anchor="end">droite passant par l'origine</text>
-</svg></div>
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-6')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-6')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-6"><span class="label">Astuce</span>Fais les questions dans l'ordre : d'abord la <span class="gl" data-t="vitesse">vitesse</span> (a), puis la <span class="gl" data-t="conversion">conversion</span> (b), puis la distance avec la <span class="gl" data-t="vitesse">vitesse</span> trouvée en a) (c).</div>
-      <div class="panel solution-panel" id="solution-6"><span class="label">Solution</span>a) 2400 ÷ 3 = <b>800 km/h</b>. b) 800 ÷ 3,6 ≈ <b>222 m/s</b>. c) 800 × 5 = <b>4 000 km</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★</span> Exercice 8 (question ouverte)</div>
-      <p>Un ami affirme : « Une <span class="gl" data-t="vitesse">vitesse moyenne</span> de 60 km/h veut dire qu'on roule tout le temps exactement à 60 km/h. » Est-ce vrai ? Explique avec un exemple ce qui peut se passer concrètement pendant le trajet.</p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-7')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-7')">✅ Piste de correction</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-7"><span class="label">Astuce</span>Repense à la <span class="gl" data-t="difference">différence</span> entre la <span class="gl" data-t="vitesse">vitesse moyenne</span> sur tout le trajet et la <span class="gl" data-t="vitesse">vitesse</span> réelle à un instant précis du trajet.</div>
-      <div class="panel solution-panel" id="solution-7"><span class="label">Piste de correction</span>Faux. La <span class="gl" data-t="vitesse">vitesse moyenne</span> est calculée sur l'ensemble du trajet (distance totale ÷ temps total), mais la <span class="gl" data-t="vitesse">vitesse</span> réelle peut varier à chaque instant. Par exemple, on peut rouler à 90 km/h sur autoroute puis s'arrêter 10 minutes à un péage, et la <span class="gl" data-t="moyenne">moyenne</span> sur tout le trajet sera quand même de 60 km/h.</div>
-    </div><div class="advanced-title">Pour aller plus loin / Encore plus loin</div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★★</span> Exercice 9</div>
-      <p>Un marathonien parcourt les 42,195 km du marathon en 3 h 30 min.<br><span class='q'>a) <span class="gl" data-t="conversion">Convertis</span> 3 h 30 min en heures <span class="gl" data-t="nombre-decimal">décimales</span>, puis en minutes.</span><br><span class='q'>b) Calcule sa <span class="gl" data-t="vitesse">vitesse moyenne</span> en km/h (<span class="gl" data-t="arrondi">arrondis</span> au <span class="gl" data-t="dixieme">dixième</span>).</span><br><span class='q'>c) Sachant qu'il a couru la première <span class="gl" data-t="moitie">moitié</span> de la course exactement 10 minutes plus vite que la seconde <span class="gl" data-t="moitie">moitié</span>, calcule le temps mis sur chacune des deux <span class="gl" data-t="moitie">moitiés</span>, puis sa <span class="gl" data-t="vitesse">vitesse moyenne</span> sur chacune (<span class="gl" data-t="arrondi">arrondis</span> au <span class="gl" data-t="dixieme">dixième</span>).</span></p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-8')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-8')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-8"><span class="label">Astuce</span>Pour c) : tu connais la <span class="gl" data-t="somme">somme</span> des deux temps (le temps total, 210 min) et leur <span class="gl" data-t="difference">différence</span> (10 min). Comme pour deux nombres dont on connaît la <span class="gl" data-t="somme">somme</span> et la <span class="gl" data-t="difference">différence</span>, tu peux retrouver chacun des deux : (<span class="gl" data-t="somme">somme</span> − <span class="gl" data-t="difference">différence</span>) ÷ 2 donne le plus petit, (<span class="gl" data-t="somme">somme</span> + <span class="gl" data-t="difference">différence</span>) ÷ 2 donne le plus grand.</div>
-      <div class="panel solution-panel" id="solution-8"><span class="label">Solution</span>a) <b>3,5 h</b> = <b>210 min</b>. b) 42,195 ÷ 3,5 ≈ <b>12,1 km/h</b>. c) Le temps total des deux <span class="gl" data-t="moitie">moitiés</span> est 210 min, et leur <span class="gl" data-t="difference">différence</span> est 10 min (la 1<sup>re</sup> <span class="gl" data-t="moitie">moitié</span> plus rapide → moins de temps). 1<sup>re</sup> <span class="gl" data-t="moitie">moitié</span> : (210 − 10) ÷ 2 = <b>100 min = 1 h 40 min</b>. 2<sup>e</sup> <span class="gl" data-t="moitie">moitié</span> : (210 + 10) ÷ 2 = <b>110 min = 1 h 50 min</b>. Chaque <span class="gl" data-t="moitie">moitié</span> mesure 42,195 ÷ 2 = 21,0975 km. <span class="gl" data-t="vitesse">Vitesse</span> 1<sup>re</sup> <span class="gl" data-t="moitie">moitié</span> : 21,0975 ÷ (100/60) ≈ <b>12,7 km/h</b>. <span class="gl" data-t="vitesse">Vitesse</span> 2<sup>e</sup> <span class="gl" data-t="moitie">moitié</span> : 21,0975 ÷ (110/60) ≈ <b>11,5 km/h</b>.</div>
-    </div>
-    <div class="exo">
-      <div class="exo-title"><span class="stars">★★★★★</span> Exercice 10</div>
-      <p>Les coureurs à pied expriment souvent leur <span class="gl" data-t="vitesse">vitesse</span> sous forme d'une <b><span class="gl" data-t="allure">allure</span></b>, c'est-à-dire le temps nécessaire pour parcourir 1 km (en min/km), plutôt qu'en km/h.<br><span class='q'>a) Un coureur maintient une <span class="gl" data-t="vitesse">vitesse</span> constante de 15 km/h. Sachant qu'en 60 min il parcourt 15 km, combien de minutes met-il pour parcourir 1 km ? Exprime son <span class="gl" data-t="allure">allure</span> en min/km.</span><br><span class='q'>b) Un autre coureur maintient une <span class="gl" data-t="vitesse">vitesse</span> de 8 km/h. Calcule son <span class="gl" data-t="allure">allure</span> en min/km. Le résultat n'est pas un <span class="gl" data-t="entier">nombre entier</span> de minutes : <span class="gl" data-t="conversion">convertis</span> la <span class="gl" data-t="partie-decimale">partie décimale</span> en secondes pour exprimer l'<span class="gl" data-t="allure">allure</span> sous la forme « ... min ... s/km ».</span></p>
-      
-      <div class="btn-row">
-        <button class="toggle-btn astuce" onclick="toggle('astuce-9')">💡 Astuce</button>
-        <button class="toggle-btn solution" onclick="toggle('solution-9')">✅ Solution</button>
-      </div>
-      <div class="panel astuce-panel" id="astuce-9"><span class="label">Astuce</span>En 60 minutes, combien de km sont parcourus ? Divise 60 par le nombre de km pour trouver le nombre de minutes que prend 1 seul km.</div>
-      <div class="panel solution-panel" id="solution-9"><span class="label">Solution</span>a) 60 ÷ 15 = <b>4 min/km</b>. b) 60 ÷ 8 = 7,5 min/km. La <span class="gl" data-t="partie-decimale">partie décimale</span> 0,5 min = 0,5 × 60 = 30 s, donc l'<span class="gl" data-t="allure">allure</span> est de <b>7 min 30 s/km</b>.</div>
-    </div>
 
-  <footer>Cherche seul(e) d'abord. Utilise l'astuce si tu bloques, puis vérifie avec la solution.</footer>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★</span> Exercice 1 · Quel calcul ?</div>
+    <p>Écris le calcul, puis la réponse avec son unité.</p>
+    <p><span class="q">a) Un cycliste roule pendant 2 h à 18 km/h de moyenne. Quelle distance parcourt-il ?</span><br><span class="q">b) Un TGV parcourt 480 km en 2 h. Quelle est sa <span class="gl" data-t="vitesse">vitesse moyenne</span> ?</span><br><span class="q">c) Une voiture parcourt 360 km à 90 km/h de moyenne. Combien de temps met-elle ?</span><br><span class="q">d) Un guépard court 100 m en 4 s. Quelle est sa <span class="gl" data-t="vitesse">vitesse</span> ? Avec quelle unité ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Invente deux trajets faits à 80 km/h de moyenne, l'un deux fois plus long que l'autre. Compare leurs <span class="gl" data-t="duree">durées</span>. Est-ce toujours vrai ? Explique.</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a1',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s1',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a1"><span class="label">Astuce</span>Que cherches-tu : v, d ou t ? Cache-la dans le triangle.<p><b>Défi :</b> choisis d'abord une <span class="gl" data-t="duree">durée</span> simple.</p></div>
+    <div class="panel solution-panel" id="s1"><span class="label">Solution</span>a) d = 18 × 2 = <b>36 km</b>.
+<p>b) v = 480 ÷ 2 = <b>240 km/h</b>.</p>
+<p>c) t = 360 ÷ 90 = <b>4 h</b>.</p>
+<p>d) 100 ÷ 4 = <b>25 m/s</b>. On divise des m par des s : on obtient des mètres <b>par</b> seconde.</p>
+<p><b>Défi.</b> Exemple : 160 km en 2 h et 320 km en 4 h. La <span class="gl" data-t="duree">durée</span> double aussi.<br>C'est toujours vrai : à la même <span class="gl" data-t="vitesse">vitesse moyenne</span>, la distance est <span class="gl" data-t="proportionnalite">proportionnelle</span> à la <span class="gl" data-t="duree">durée</span>. On l'a vu au ch.1, en S1.</p></div>
+  </div>
+  <div class="exo">
+    <div class="exo-title"><span class="stars">★★</span> Exercice 2 · La fête de famille</div>
+    <p>La fête a lieu à <b class="num">270 km</b> de chez Nora. Le trajet se fait surtout par l'autoroute, limitée à 130 km/h.</p>
+    <p><span class="q">a) Nora part à 8 h et roule à 90 km/h de moyenne. À quelle heure arrive-t-elle ?</span><br><span class="q">b) Au retour, elle part à 14 h et arrive à 19 h, à cause des bouchons. Quelle est sa <span class="gl" data-t="vitesse">vitesse moyenne</span> ?</span><br><span class="q">c) Son frère Karim habite à côté de chez elle. Il part à 9 h et veut arriver en même temps qu'elle, à l'aller. Est-ce possible sans dépasser la limite ?</span></p>
+    <div class="defi"><b>Défi ★★★</b> Deux cyclistes sont à 90 km l'un de l'autre. Ils partent en même temps, l'un vers l'autre, à 20 km/h et à 25 km/h. Au bout de combien de temps se croisent-ils ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a2',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s2',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a2"><span class="label">Astuce</span>b) Calcule d'abord la <span class="gl" data-t="duree">durée</span> du retour.<br>c) Combien d'heures Karim a-t-il pour faire le trajet ?<p><b>Défi :</b> de combien de kilomètres se rapprochent-ils en 1 h ?</p></div>
+    <div class="panel solution-panel" id="s2"><span class="label">Solution</span>a) t = 270 ÷ 90 = 3 h. Elle part à 8 h, donc elle arrive à <b>11 h</b>.
+<p>b) De 14 h à 19 h, il y a 5 h.<br>v = 270 ÷ 5 = <b>54 km/h</b>.</p>
+<p>c) De 9 h à 11 h, Karim a 2 h.<br>v = 270 ÷ 2 = 135 km/h de moyenne. C'est plus que 130 km/h : <b>c'est impossible</b> sans dépasser la limite.</p>
+<p><b>Défi : 2 h.</b> En 1 h, ils se rapprochent de 20 + 25 = 45 km. Il y a 2 fois 45 km dans 90 km : 90 ÷ 45 = 2.<br>Vérification : 2 × 20 = 40 km et 2 × 25 = 50 km. En tout, 90 km.</p></div>
+  </div>
+  <div class="exo plus">
+    <div class="exo-title"><span class="stars">★★★</span> Pour aller plus loin · Deux problèmes de route</div>
+    <div class="bilan2">
+      <div class="bloc">
+        <p><b>Problème 1 · Arriver à l'heure</b></p>
+        <p>Lina part à <b>7 h</b> pour un trajet de <b>420 km</b>. Elle roule d'abord 240 km à 80 km/h de moyenne. Puis elle s'arrête 1 h. Elle doit arriver à <b>13 h</b>.</p>
+        <svg class="fig" style="max-width:460px" viewBox="0 0 460 104" role="img" aria-label="Départ à 7 h, 240 km à 80 km/h, pause de 1 h, fin du trajet, arrivée à 13 h"><g stroke="#1b2a5e" stroke-width="3"><rect x="20" y="16" width="200" height="42" fill="#ffc61a"/><rect x="220" y="16" width="80" height="42" fill="#fff"/><rect x="300" y="16" width="140" height="42" fill="#e6eeff"/><path d="M20 58v14M440 58v14"/></g><g text-anchor="middle"><text x="120" y="44">240 km</text><text x="260" y="44">pause</text><text x="370" y="44">? km</text><text x="24" y="94">7 h</text><text x="434" y="94">13 h</text></g></svg>
+        <p><span class="q">a) À quelle heure repart-elle après la pause ?</span><br><span class="q">b) À quelle <span class="gl" data-t="vitesse">vitesse moyenne</span> doit-elle finir le trajet ?</span><br><span class="q">c) Calcule sa <span class="gl" data-t="vitesse">vitesse moyenne</span> de 7 h à 13 h, pause comprise. Compare avec les deux autres <span class="gl" data-t="vitesse">vitesses</span>. Que remarques-tu ?</span></p>
+      </div>
+      <div class="bloc">
+        <p><b>Problème 2 · La poursuite</b></p>
+        <p>Un bus part à <b>8 h</b> et roule à 60 km/h. Une voiture part du même endroit à <b>10 h</b>, sur la même route, et roule à 100 km/h. Leurs <span class="gl" data-t="vitesse">vitesses</span> sont constantes.</p>
+        <p><span class="q">a) Où est le bus quand la voiture démarre ?</span><br><span class="q">b) Où sont le bus et la voiture à 11 h ? De combien de kilomètres l'écart a-t-il diminué ?</span><br><span class="q">c) À quelle heure la voiture rattrape-t-elle le bus ? À quelle distance du départ ?</span></p>
+      </div>
+    </div>
+    <div class="defi"><b>Défi ★★★</b> Dans le problème 2, la voiture part toujours à 10 h, mais elle rattrape le bus à 14 h. À quelle <span class="gl" data-t="vitesse">vitesse</span> a-t-elle roulé ?</div>
+    <div class="btn-row"><button class="toggle-btn astuce" onclick="toggle('a3',this)" aria-expanded="false">💡 Astuce</button><button class="toggle-btn solution" onclick="toggle('s3',this)" aria-expanded="false">✅ Solution</button></div>
+    <div class="panel astuce-panel" id="a3"><span class="label">Astuce</span><b>Problème 1.</b> b) Combien de kilomètres reste-t-il ? Combien d'heures ?<br>c) Prends la distance totale et la <span class="gl" data-t="duree">durée</span> totale.
+<p><b>Problème 2.</b> Fais un tableau : une ligne pour le bus, une pour la voiture, une colonne par heure.</p>
+<p><b>Défi :</b> où est le bus à 14 h ?</p></div>
+    <div class="panel solution-panel" id="s3"><span class="label">Solution</span><b>Problème 1.</b> a) t = 240 ÷ 80 = 3 h. Elle s'arrête à 10 h et repart à <b>11 h</b>.
+<p>b) Il reste 420 − 240 = 180 km, à faire de 11 h à 13 h, donc en 2 h.<br>v = 180 ÷ 2 = <b>90 km/h</b>.</p>
+<p>c) De 7 h à 13 h, il y a 6 h. v = 420 ÷ 6 = <b>70 km/h</b>.<br>C'est moins que 80 et que 90 : pendant la pause, le temps passe mais la distance n'augmente pas.</p>
+<p class="autre"><b>Problème 2.</b> a) À 10 h, le bus roule depuis 2 h : 60 × 2 = 120. Il est à <b>120 km</b> du départ.</p>
+<p>b) À 11 h, le bus est à 60 × 3 = <b>180 km</b> et la voiture à <b>100 km</b>.<br>L'écart passe de 120 km à 80 km : il a diminué de <b>40 km</b>.</p>
+<p>c) L'écart diminue de 40 km à chaque heure. 120 ÷ 40 = 3 : il faut 3 h.<br>La voiture rattrape le bus à <b>13 h</b>, à 100 × 3 = <b>300 km</b> du départ.<br>Vérification : à 13 h, le bus roule depuis 5 h, et 60 × 5 = 300.</p>
+<p><b>Défi : 90 km/h.</b> À 14 h, le bus roule depuis 6 h : il est à 60 × 6 = 360 km. La voiture a fait ces 360 km en 4 h : 360 ÷ 4 = 90.</p></div>
+  </div>
+
+  <section class="retenir">
+    <h2>À retenir</h2>
+    <div class="cmd"><button class="toggle-btn" id="b-btn" aria-expanded="false">Afficher le bilan</button></div>
+    <ul id="bilan" hidden>
+      <li>Une <b><span class="gl" data-t="grandeur-quotient">grandeur quotient</span></b> s'obtient en <b>divisant</b> deux grandeurs. Exemples : un prix au kilo (€/kg), une <span class="gl" data-t="vitesse">vitesse</span> (km/h).</li>
+      <li>Une <b><span class="gl" data-t="grandeur-produit">grandeur produit</span></b> s'obtient en <b>multipliant</b> deux grandeurs. Exemple : une aire (m²).</li>
+      <li><b>v = d ÷ t</b>, <b>d = v × t</b> et <b>t = d ÷ v</b>. Avec d en km et t en heures, v est en km/h.</li>
+    </ul>
+  </section>
+  <footer>Cherche d'abord seul. Prends l'astuce si tu bloques, puis vérifie avec la solution.</footer>
 </div>
+
 <script>
-function toggle(id){
-  const el = document.getElementById(id);
-  el.classList.toggle('show');
-}
+function toggle(id,b){var o=document.getElementById(id).classList.toggle('show');if(b)b.setAttribute('aria-expanded',o);}
+function toggle2(id,b){var e=document.getElementById(id);e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden);}
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var att=function(ms){return new Promise(function(r){setTimeout(r,calme?0:ms);});};
+  var typo=function(s){return s.replace(/ ([:?!;])/g,'\u00a0$1');};
+  var fr=function(a,b){return '<span class="fr"><span>'+a+'</span><span class="sr">/</span><span>'+b+'</span></span>';};
+  var q=function(s){return '<span class="q">'+s+'</span>';};
+  /* Pilote commun : une étape = une idée. etapes()[k] = [texte final, texte pendant l'animation].
+     dessine(k, vivant) remet la scène à la fin de l'étape k-1, puis joue l'étape k. */
+  /* rappel d'une séance précédente, à l'étape où la notion sert */
+  var rap=function(n,t){return '<span class="rap"><b>On a vu en S'+n+' :</b> '+t+'</span>';};
+  function pilote(id,etapes,dessine){
+    var k=0,tour=0,nx=$(id+'-next'),pv=$(id+'-prev'),re=$(id+'-re'),cap=$(id+'-cap');
+    async function va(j){
+      k=j;var E=etapes(),t=++tour,viv=function(){return t===tour;};
+      cap.innerHTML=typo(E[k][1]||E[k][0]);
+      nx.disabled=k===E.length-1;pv.disabled=k===0;re.disabled=k===0;
+      nx.textContent=k===0?"C'est parti ▶":'Étape suivante ▶';
+      $(id+'-cpt').textContent=k?k+' / '+(E.length-1):'';
+      await dessine(k,viv);
+      if(viv())cap.innerHTML=typo(E[k][0]);
+    }
+    nx.onclick=function(){va(k+1);};pv.onclick=function(){va(k-1);};re.onclick=function(){va(k);};
+    va(0);return va;
+  }
+  var rapc=function(t){return '<span class="rap">'+t+'</span>';};
+  var h=function(t){return t.replace(/~/g,'\u00a0');};
+  var pose=function(e,x,y){$(e).setAttribute('transform','translate('+x+' '+y+')');};
+  var montre=function(e,v){$(e).style.opacity=v?1:0;};
+  /* fait avancer f(p), p de 0 à 1, pendant ms ; s'arrête si on change d'étape */
+  var anime=function(ms,viv,f){return new Promise(function(fin){
+    if(calme){f(1);fin();return;}
+    var t0=null;function pas(t){if(!viv()){fin();return;}if(t0===null)t0=t;var p=Math.min(1,(t-t0)/ms);f(p);if(p<1)requestAnimationFrame(pas);else fin();}
+    requestAnimationFrame(pas);});};
+  /* voiture vue de côté, tournée vers la droite, centrée en x, posée sur y = 0 */
+  var auto=function(id,c,tete){return '<g id="'+id+'"><g stroke="#1b2a5e" stroke-width="2.5" stroke-linejoin="round">'+
+    '<path d="M-35 -8V-18Q-35 -23 -29 -24L-19 -25L-10 -37H9L21 -25L32 -22Q36 -21 36 -16V-8Z" fill="'+c+'"/>'+
+    '<path d="M-14 -25L-7 -33.500H-1V-25Z" fill="#fff"/><path d="M3 -25V-33.500H8L16 -25Z" fill="#fff"/></g>'+
+    (tete?'<circle cx="7.500" cy="-28.500" r="3.200" fill="#8a4b2a"/><path d="M4 -28a3.800 3.800 0 0 1 6 -3.600" fill="none" stroke="#1b2a5e" stroke-width="2"/>':'')+
+    '<circle cx="-20" cy="-8" r="8" fill="#1b2a5e"/><circle cx="-20" cy="-8" r="3" fill="#fff"/><circle cx="21" cy="-8" r="8" fill="#1b2a5e"/><circle cx="21" cy="-8" r="3" fill="#fff"/></g>';};
+  var sapin=function(x,y,e){return '<g transform="translate('+x+' '+y+') scale('+e+')"><path d="M-2.500 0h5v-8h-5z" fill="#8a5a2b"/><path d="M0 -44L13 -24H7L16 -7H-16L-7 -24H-13Z" fill="#2f7d4a" stroke="#1b2a5e" stroke-width="2" stroke-linejoin="round"/></g>';};
+
+  /* ---------- Activité 1 : le prix au kilo, puis l'aire ---------- */
+  var ROU='#d62839',BLE='#1f56d6',ENC='#1b2a5e',VIO='#6a3fc4';
+  var T=function(x,y,t,c,n,a,cl){return '<text'+(cl?' class="ap"':'')+' x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+(a||'middle')+'">'+t+'</text>';};
+  var pomme=function(x,y,c){return '<g transform="translate('+x+' '+y+')"><path d="M0 -9Q-7 -14 -12 -7Q-15 3 -6 11Q-3 13 0 11Q3 13 6 11Q15 3 12 -7Q7 -14 0 -9Z" fill="'+c+'" stroke="#1b2a5e" stroke-width="2"/><path d="M0 -9Q0 -15 4 -18" fill="none" stroke="#1b2a5e" stroke-width="2.500" stroke-linecap="round"/><path d="M3 -13Q10 -19 14 -13Q8 -9 3 -13Z" fill="#2f7d4a"/></g>';};
+  function sachet(x,l,c){var o='',n=Math.round(l/27);
+    for(var i=0;i<n;i++)o+=pomme(x-l/2+l*(i+.5)/n,94-(i%2)*7,c);
+    return o+'<path d="M'+(x-l/2-10)+' 98L'+(x-l/2)+' 192Q'+x+' 200 '+(x+l/2)+' 192L'+(x+l/2+10)+' 98Q'+(x+l/4)+' 106 '+x+' 98Q'+(x-l/4)+' 106 '+(x-l/2-10)+' 98Z" fill="#d9a866" stroke="#1b2a5e" stroke-width="2.500" stroke-linejoin="round"/>';}
+  function cagette(x,p,c){return '<g class="ap">'+pomme(x-26,103,c)+pomme(x+26,103,c)+pomme(x,99,c)+'<g fill="#d9a866" stroke="#1b2a5e" stroke-width="2.500"><rect x="'+(x-46)+'" y="110" width="92" height="34"/><path d="M'+(x-34)+' 110v34M'+(x+34)+' 110v34"/></g>'+T(x,134,'1\u00a0kg',ENC,20)+T(x,170,p,ROU,22)+'</g>';}
+  /* a, b : portions de 1 kg sorties de chaque sachet (-1 = sachet entier) ; fin : prix au kilo comparés */
+  function etal(a,b,fin){var o='<path d="M380 14V200" stroke="#c3d1ec" stroke-width="3"/>';
+    [[190,'A',3,'7,50','2,50',a,ROU,108],[570,'B',2,'5,40','2,70',b,'#6fae4e',84]].forEach(function(s){
+      o+=T(s[0],38,'Sachet '+s[1]+' : '+s[2]+'\u00a0kg à '+s[3]+'\u00a0€',ENC,25);
+      if(s[5]<0)o+=sachet(s[0],s[7],s[6]);
+      else for(var i=0;i<s[5];i++)o+=cagette(s[0]+(i-(s[2]-1)/2)*106,s[4]+'\u00a0€',s[6]);
+      if(fin)o+=T(s[0],203,s[3]+' ÷ '+s[2]+' = '+s[4],s[1]==='A'?'#17703f':ENC,24,0,1);});
+    $('g-svg').innerHTML=o;}
+  function etiq(x,n,u,c){return '<rect x="'+(x-85)+'" y="24" width="170" height="62" rx="8" fill="#fff" stroke="#1b2a5e" stroke-width="2.500"/>'+T(x-4,66,n,ENC,32,'end')+T(x+6,66,u,c,32,'start');}
+  /* m : 0 quotient, 1 produit ; p : avancée des unités vers le résultat (0 à 1), -1 = résultat caché */
+  function fabrique(m,p){var o=m?etiq(130,'8','m',ROU)+etiq(360,'5','m',BLE):etiq(130,'7,50','€',ROU)+etiq(360,'3','kg',BLE);
+    o+=T(245,67,m?'×':'÷',ENC,32)+T(480,67,'=',ENC,32)+'<rect x="505" y="20" width="226" height="70" rx="8" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3"/>';
+    if(p<0)o+=T(618,67,'?',ROU,32);
+    else{var mx=function(a,b){return a+(b-a)*p;},arc=66+44*Math.sin(Math.PI*p);
+      o+=T(m?612:606,67,m?'40':'2,50',ENC,32,'end');
+      if(p<1||!m)o+=T(mx(136,m?620:614),arc,m?'m':'€',ROU,32,'start')+T(mx(366,m?650:646),arc,m?'m':'kg',BLE,32,'start');
+      if(p>=1)o+=m?T(620,67,'m²',ENC,32,'start'):T(633,67,'/',ENC,32,'start');}
+    if(m){for(var i=0;i<40;i++)o+='<rect x="'+(62+17*(i%8))+'" y="'+(98+17*Math.floor(i/8))+'" width="17" height="17" fill="'+(p>=1?'#ffc61a':'#fff')+'" stroke="#1b2a5e" stroke-width="1.500"/>';o+=T(206,147,'5\u00a0m',ENC,20,'start')+T(130,206,'8\u00a0m',ENC,20);}
+    if(p>=1)o+=T(m?500:380,158,m?'grandeur PRODUIT':'grandeur QUOTIENT',VIO,32,0,1);
+    $('g-svg').innerHTML=o;}
+  function trie(v){$('g-svg').innerHTML=[['km/h','distance ÷ durée','quotient'],['m³','aire × hauteur','produit'],['L/min','volume ÷ durée','quotient'],['kWh','puissance × durée','produit']].map(function(e,i){var x=97+188.7*i;
+    return '<rect x="'+(x-89)+'" y="24" width="178" height="166" rx="10" fill="'+(v?i%2?'#e6eeff':'#fff4b8':'#fff')+'" stroke="#1b2a5e" stroke-width="2.500"/>'+T(x,v?78:120,e[0],ENC,40)+(v?T(x,120,e[1],ENC,19,0,1)+T(x,166,e[2],VIO,28,0,1):'');}).join('');}
+  function finG(k){if(k<=0)etal(-1,-1);if(k===1)etal(3,2,true);if(k===2)fabrique(0,1);if(k===3)fabrique(1,-1);if(k===4)fabrique(1,1);if(k===5)trie(false);if(k===6)trie(true);}
+  pilote('g',function(){return [
+    ['Les pommes sont de la même qualité.<br>'+q('Quel sachet a le meilleur prix ? Parie, puis calcule.')],
+    [h('<b>Le sachet A.</b> Pour comparer, on calcule le prix de <b>1~kg</b> : 2,50~€ contre 2,70~€.<br>')+q('On a divisé des € par des kg. Quelle est l\'unité du résultat ?'),h('On partage chaque sachet en portions de 1~kg…')],
+    ['Des <b>€/kg</b> : des euros <b>par</b> kilogramme. Une nouvelle grandeur, le prix au kilo !<br>On l\'obtient en <b>divisant</b> deux grandeurs : c\'est une <b>grandeur quotient</b>.','Regarde les unités…'],
+    [h('Une salle mesure 8~m sur 5~m. On multiplie.<br>')+q('Quelle grandeur obtient-on ? Avec quelle unité ?')],
+    [h('Des m multipliés par des m donnent des <b>m²</b> : c\'est l\'aire.<br>On l\'obtient en <b>multipliant</b> deux grandeurs : c\'est une <b>grandeur produit</b>.'),'Regarde les unités…'],
+    ['Voici quatre unités.<br>'+q('Quotient ou produit ? Qu\'est-ce qui te met sur la piste ?')],
+    ['La barre « / » se lit « par » : c\'est un <b>quotient</b>.<br>Le m³ et le kWh viennent d\'une multiplication : ce sont des <b>produits</b>. Le kWh, on le verra en S5.']
+  ];},async function(k,viv){
+    if(k)finG(k===3||k===5?k:k-1);
+    if(k===1){await att(700);for(var a=1;a<=3;a++){if(!viv())return;etal(a,-1);await att(650);}for(var b=1;b<=2;b++){if(!viv())return;etal(3,b);await att(650);}}
+    if(k===2||k===4){if(k===2)fabrique(0,-1);await att(900);if(!viv())return;await anime(1800,viv,function(p){fabrique(k===4?1:0,Math.min(p,.999));});}
+    if(viv())finG(k);
+  });
+
+  /* ---------- Activité 2 : les trois calculs, avec des tranches d'une heure ---------- */
+  $('c-svg').innerHTML='<rect y="58" width="760" height="44" fill="#6b7391"/><path d="M0 58H760M0 102H760" stroke="#1b2a5e" stroke-width="2.500"/><g id="c-b"></g>'+auto('c-car','#d62839',true);
+  var G=50,W=660,cote=function(y,t,c){return '<path d="M'+G+' '+y+'H'+(G+W)+'M'+G+' '+(y-7)+'v14M'+(G+W)+' '+(y-7)+'v14" stroke="'+c+'" stroke-width="3"/><rect x="'+(G+W/2-62)+'" y="'+(y-15)+'" width="124" height="30" fill="#fff"/><text x="'+(G+W/2)+'" y="'+(y+8)+'" text-anchor="middle" font-size="24" fill="'+c+'">'+t+'</text>';};
+  /* n tranches prévues, f tranches faites ; km par tranche ; haut et bas : textes des cotes */
+  function tranches(n,f,km,haut,bas,x){var o='',l=W/n;
+    for(var i=0;i<Math.floor(f+1e-9);i++){o+='<rect x="'+(G+i*l)+'" y="110" width="'+l+'" height="38" fill="'+(i%2?'#fff':'#ffc61a')+'" stroke="#1b2a5e" stroke-width="2.500"/><text x="'+(G+(i+.5)*l)+'" y="137" text-anchor="middle" font-size="23" fill="#1b2a5e">'+km+'\u00a0km</text>';
+      if(!haut)o+='<path d="M'+(G+i*l)+' 40V58M'+(G+(i+1)*l)+' 40V58" stroke="#1b2a5e" stroke-width="2.500"/><text x="'+(G+(i+.5)*l)+'" y="40" text-anchor="middle" font-size="23" fill="#1f56d6">1\u00a0h</text>';}
+    if(!f)o+='<rect x="'+G+'" y="110" width="'+W+'" height="38" fill="#fff" stroke="#1b2a5e" stroke-width="2.500" stroke-dasharray="9 7"/>';
+    if(haut)o+=cote(32,haut,'#1f56d6');if(bas)o+=cote(174,bas,'#d62839');
+    $('c-b').innerHTML=o;pose('c-car',G+W*x,97);}
+  function formules(n,neuf){for(var i=1;i<4;i++){$('c-f'+i).querySelector('.f').style.visibility=$('c-f'+i).querySelector('.pq').style.visibility=i<=n?'':'hidden';$('c-f'+i).classList.toggle('neuf',i===n&&neuf);}}
+  function finC(k){
+    formules(Math.floor((k+1)/2),k%2===1);
+    if(k<=0)tranches(4,0,75,'4\u00a0h','300\u00a0km',0);
+    if(k===1)tranches(4,4,75,'','300\u00a0km',1);
+    if(k===2)tranches(3,0,80,'3\u00a0h','? km',0);
+    if(k===3)tranches(3,3,80,'','240\u00a0km',1);
+    if(k===4)tranches(5,1,70,'','350\u00a0km',.2);
+    if(k===5)tranches(5,5,70,'','350\u00a0km',1);}
+  pilote('c',function(){return [
+    [h('Un trajet de <b>300~km</b> a duré <b>4~h</b>.<br>')+q('Quelle est la vitesse moyenne ? Quel calcul fais-tu ?')],
+    [h('<b>300 ÷ 4 = 75~km/h</b>. On <b>partage</b> la distance entre les heures : <b>v = d ÷ t</b>.<br>Sur la route, la vitesse change. La vitesse moyenne fait comme si on roulait à vitesse constante.'),h('On partage 300~km en 4 heures égales…')],
+    [h('Une voiture roule à <b>80~km/h</b> pendant <b>3~h</b>.<br>')+q('Quelle distance parcourt-elle ? Quel calcul fais-tu ?')],
+    [h('80 + 80 + 80, c\'est <b>80 × 3 = 240~km</b>.<br>On <b>répète</b> la vitesse autant de fois qu\'il y a d\'heures : <b>d = v × t</b>.'),h('80~km/h : à chaque heure, 80~km de plus…')],
+    [h('Un trajet de <b>350~km</b> se fait à <b>70~km/h</b> de moyenne. En 1~h, on fait 70~km.<br>')+q('Combien de temps dure-t-il ? Quel calcul fais-tu ?')],
+    [h('Il y a 5 fois 70~km dans 350~km : <b>350 ÷ 70 = 5~h</b>.<br>On <b>compte</b> les tranches de 70~km : <b>t = d ÷ v</b>.'),h('Combien de fois 70~km dans 350~km ?')]
+  ];},async function(k,viv){
+    if(k%2===0){finC(k);return;}
+    finC(k-1);await att(700);if(!viv())return;
+    if(k===1)for(var a=1;a<=4;a++){tranches(4,a,75,'','300\u00a0km',a/4);await att(750);if(!viv())return;}
+    if(k===3)await anime(5400,viv,function(p){tranches(3,Math.max(3*p,.001),80,'','? km',p);});
+    if(k===5)for(var b=2;b<=5;b++){tranches(5,b,70,'','350\u00a0km',b/5);await att(750);if(!viv())return;}
+    if(viv())finC(k);
+  });
+
+  /* ---------- Le triangle pour retenir ---------- */
+  /* n : lettres posées (0 à 3) ; c : lettre cachée ('' = aucune) ; p : descente du cache ; r : calcul affiché */
+  function triangle(n,c,p,r){var P={d:[210,82],v:[163,170],t:[257,170]},o='<path d="M210 14L346 206H74Z" fill="#fff" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"/><path d="M137.700 116H282.300M210 116V206" stroke="#1b2a5e" stroke-width="4"/>';
+    ['d','v','t'].forEach(function(l,i){if(i<n)o+='<text'+(i===n-1&&!c?' class="ap"':'')+' x="'+P[l][0]+'" y="'+P[l][1]+'" text-anchor="middle" font-size="46" fill="'+(l==='d'?ROU:l==='v'?VIO:BLE)+'">'+l+'</text>';});
+    if(n===3&&!c)o+=T(560,70,'d : distance',ROU,28)+T(560,118,'v : vitesse',VIO,28)+T(560,166,'t : durée',BLE,28);
+    if(c){var y=P[c][1]-16;o+='<g transform="translate('+(P[c][0]+(c==='v'?-130:c==='t'?130:0)*(1-p))+' '+(y-(c==='d'?90:0)*(1-p))+')" opacity="'+Math.min(1,p*2)+'"><circle r="31" fill="#ffc61a" stroke="#1b2a5e" stroke-width="3"/>'+T(0,13,'?',ENC,38)+'</g>';}
+    if(r){var f=function(a,b){return T(610,92,a,ENC,44)+'<path d="M580 108H640" stroke="#1b2a5e" stroke-width="4"/>'+T(610,150,b,ENC,44);};
+      o+='<g class="ap"><rect x="430" y="36" width="262" height="140" rx="10" fill="#fff4b8" stroke="#1b2a5e" stroke-width="3"/>'+T(512,122,c+' =',ENC,44)+(c==='d'?T(612,122,'v × t',ENC,44):f('d',c==='v'?'t':'v'))+'</g>';}
+    $('t-svg').innerHTML=o;}
+  var CA=['','','v','d','t'];
+  function finT(k){if(k<=0)triangle(0,'');else if(k===1)triangle(3,'');else triangle(3,CA[k],1,true);}
+  pilote('t',function(){return [
+    [q('Une seule lettre s\'obtient par une multiplication. Laquelle ?')],
+    ['C\'est <b>d</b>, car d = v × t. On la place <b>en haut</b>. Les deux autres vont en bas.<br>'+q('On cherche v. Que voit-on si on cache v ?'),'On place les lettres…'],
+    ['Il reste <b>d au-dessus de t</b> : on divise.<br>'+q('Et si on cache d ?'),'On cache v…'],
+    ['Il reste <b>v à côté de t</b> : on multiplie.<br>'+q('Et si on cache t ?'),'On cache d…'],
+    ['Il reste <b>d au-dessus de v</b> : on divise.<br>En cas de doute, repense aux tranches d\'une heure : partager, répéter ou compter.','On cache t…']
+  ];},async function(k,viv){
+    if(k===0){finT(0);return;}
+    if(k===1)for(var n=0;n<=3;n++){if(!viv())return;triangle(n,'');await att(700);}
+    else{triangle(3,'');await att(500);if(!viv())return;await anime(900,viv,function(p){triangle(3,CA[k],p);});await att(700);}
+    if(viv())finT(k);
+  });
+
+  /* ---------- Réponses au clic ---------- */
+  $('flash-btn').onclick=function(){var r=document.querySelectorAll('#flash .rep'),v=r[0].hidden;r.forEach(function(e){e.hidden=!v;});this.textContent=v?'Masquer les réponses':'Voir les réponses';this.setAttribute('aria-expanded',v);};
+  $('choix-btn').onclick=function(){var c=$('choix'),v=c.classList.toggle('vu');c.querySelectorAll('.p').forEach(function(e){e.hidden=!v;});this.setAttribute('aria-expanded',v);};
+  $('b-btn').onclick=function(){var b=$('bilan');b.hidden=!b.hidden;this.textContent=b.hidden?'Afficher le bilan':'Masquer le bilan';this.setAttribute('aria-expanded',!b.hidden);};
+})();
 </script>
 <script src="../../assets/catalogue.js"></script>
 <script src="../../assets/barre.js"></script>
