@@ -1978,7 +1978,7 @@ window.SITE = {
           resume: "Trouver un nombre inconnu : on fait le même geste des deux côtés du signe égal.",
           seances: [
             {
-              titre: "L'inconnue", duree: "50 min",
+              titre: "Résoudre une équation", duree: "50 min",
               contenu: [
                 "Flash : relatifs, remplacer une lettre, décimaux, tester une égalité et un petit Pythagore.",
                 "Activité 1 : le ticket du snack. Un prix est effacé, on le trouve de tête, puis on traduit le ticket : x + 3 = 9. On teste des valeurs sur la balance, on voit pourquoi ça ne suffit pas toujours, puis la règle : le même geste des deux côtés.",
@@ -1998,7 +1998,7 @@ window.SITE = {
               savoir: "résoudre x + 3 = 9, 5x = 35 et 5x + 3 = 38, avec les flèches, puis vérifier."
             },
             {
-              titre: "Nairobi", duree: "50 min",
+              titre: "Rédiger une résolution", duree: "50 min",
               contenu: [
                 "Flash : relatifs, réduire, une équation de la séance 1 et un petit Pythagore. À la place : le téléphone de Sami, s'il n'a pas été fait.",
                 "Activité 1 : le matatu, 5x + 40 = 240. La rédaction complète en quatre parties : ce que représente x, la résolution avec les flèches, la vérification, la phrase de réponse. Puis l'exercice 1.",
@@ -2017,7 +2017,7 @@ window.SITE = {
               savoir: "résoudre 5x + 40 = 240, 5x − 7 = 3 et 4x + 2 = 0, avec une rédaction complète."
             },
             {
-              titre: "Amsterdam", duree: "50 min",
+              titre: "Résoudre avec x des deux côtés", duree: "50 min",
               contenu: [
                 "Petit test sur la séance 2.",
                 "Activité 1 : quel vélo louer ? Deux boutiques, deux tarifs : 5x = 4x + 3. L'inconnue est des deux côtés : on retire 4x de chaque côté. Puis l'exercice 1.",
@@ -2035,7 +2035,7 @@ window.SITE = {
               savoir: "résoudre 5x = 4x + 3 et 10x + 3 = 5x + 38, avec les flèches, puis vérifier chaque membre."
             },
             {
-              titre: "Palenque", duree: "50 min",
+              titre: "S'entraîner à résoudre", duree: "50 min",
               contenu: [
                 "Flash : relatifs, une équation à solution négative, réduire, développer et un petit Pythagore.",
                 "Activité 1 : retrouver x en entier. Une part de x vaut 3 : x ÷ 4 = 3. Sur la balance, on multiplie par 4 à gauche pour refaire x, donc aussi à droite. Puis deux gestes : x ÷ 3 + 2 = 7.",
@@ -2052,7 +2052,7 @@ window.SITE = {
               savoir: "résoudre x ÷ 4 = 3 et x ÷ 3 + 2 = 7, et choisir les bons gestes pour toutes sortes d'équations."
             },
             {
-              titre: "Nara", duree: "50 min",
+              titre: "Mettre en équation", duree: "50 min",
               contenu: [
                 "Flash : relatifs, x ÷ 5 = −3, et traduire avec x (le double de x, 5 de moins que x, le périmètre d'un carré).",
                 "Activité 1 : les assiettes de sushis. 11 assiettes en tout, 3 dorées de plus que de rouges. On choisit x, on écrit l'autre quantité avec x, puis l'équation. On vérifie dans l'énoncé.",
@@ -2072,11 +2072,11 @@ window.SITE = {
             }
           ],
           ressources: [
-            { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — L'inconnue", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
-            { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Nairobi", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
-            { id: "4e-ch9-s3", type: "exos", titre: "Séance 3 — Amsterdam", resume: "M. Lorenzini loue un vélo, puis éclaire le canal avec des bougies. L'inconnue est maintenant des deux côtés du signe égal : on la garde d'un seul côté, avec les flèches. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" },
-            { id: "4e-ch9-s4", type: "exos", titre: "Séance 4 — Palenque", resume: "On connaît un quart de x : comment retrouver x en entier ? Sur la balance, on multiplie des deux côtés. Puis la montée du temple : 25 équations de plus en plus difficiles, à résoudre au maximum dans le temps donné. Avec la correction rédigée de chaque équation et des défis.", ajout: "2026-12-28" },
-            { id: "4e-ch9-s5", type: "exos", titre: "Séance 5 — Nara", resume: "Au Japon, M. Lorenzini compte ses assiettes de sushis : on choisit x, on écrit l'autre quantité avec x, puis l'équation. Quatre histoires, un tatami, une randonnée, puis deux exercices d'après de vrais sujets de brevet. Pour aller plus loin : les biscuits des cerfs. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" }
+            { id: "4e-ch9-s1", type: "exos", titre: "Séance 1 — Résoudre une équation", resume: "Trois tickets de caisse avec un prix effacé, une balance, des boîtes et des pièces : on construit l'équation, puis on la résout avec une flèche de chaque côté. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
+            { id: "4e-ch9-s2", type: "exos", titre: "Séance 2 — Rédiger une résolution", resume: "Le road trip de M. Lorenzini passe par le Kenya : des trajets en matatu, l'eau du safari et une nuit au mont Kenya. On rédige une résolution complète, puis on apprend à défaire une soustraction et à trouver une solution négative. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-27" },
+            { id: "4e-ch9-s3", type: "exos", titre: "Séance 3 — Résoudre avec x des deux côtés", resume: "M. Lorenzini loue un vélo, puis éclaire le canal avec des bougies. L'inconnue est maintenant des deux côtés du signe égal : on la garde d'un seul côté, avec les flèches. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" },
+            { id: "4e-ch9-s4", type: "exos", titre: "Séance 4 — S'entraîner à résoudre", resume: "On connaît un quart de x : comment retrouver x en entier ? Sur la balance, on multiplie des deux côtés. Puis la montée du temple : 25 équations de plus en plus difficiles, à résoudre au maximum dans le temps donné. Avec la correction rédigée de chaque équation et des défis.", ajout: "2026-12-28" },
+            { id: "4e-ch9-s5", type: "exos", titre: "Séance 5 — Mettre en équation", resume: "Au Japon, M. Lorenzini compte ses assiettes de sushis : on choisit x, on écrit l'autre quantité avec x, puis l'équation. Quatre histoires, un tatami, une randonnée, puis deux exercices d'après de vrais sujets de brevet. Pour aller plus loin : les biscuits des cerfs. Avec corrections et un défi à la fin de chaque exercice.", ajout: "2026-12-28" }
           ]
         }
       ]
