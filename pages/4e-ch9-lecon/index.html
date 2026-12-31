@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leçon — Les équations (4e)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fffef8; --panel:#fff; --ink:#1b2a5e; --muted:#56608a; --line:#c3d1ec; --grid:#dbe5f6;
+  --amber:#ffc61a; --amber-text:#d62839; --fill:#ffe45e; --fill-2:#fff4b8;
+  --ok:#17703f; --ok-bg:#dff5e6; --ko:#b3261e; --ko-bg:#ffe5e2;
+  --blue:#1f56d6; --blue-bg:#e6eeff; --magenta:#b8217a; --magenta-bg:#ffe6f3;
+  --froid:#1f56d6; --chaud:#e0402f; --froid-bg:#e8f0ff; --chaud-bg:#ffece8;
+  --f-title:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Source Sans 3","Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 var(--f-text);padding:16px 16px 90px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(2rem,6.5vw,3.1rem)/.92 var(--f-title);text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font:800 clamp(1.3rem,4vw,1.75rem)/1.05 var(--f-title);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+h3{font:800 1.15rem/1.1 var(--f-title);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 4px}
+p{margin:6px 0}
+.sub{margin:6px 0 0;font-size:.95rem}
+.num{font-family:var(--f-num);font-weight:700;white-space:nowrap;font-size:1.15em;line-height:1}
+var{font:italic 700 1.08em Georgia,"Times New Roman",serif;color:inherit}
+.gl{cursor:help}
+
+/* bandeau */
+header.banniere{background:#6a3fa3;color:#fff;border-radius:12px;padding:18px 150px 16px 20px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);position:relative;overflow:hidden;min-height:150px}
+header.banniere h1 span{color:var(--fill)}
+header.banniere .sub{color:#f3ecff}
+header.banniere .chap{display:inline-block;font:700 .78rem var(--f-text);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.mascotte{position:absolute;right:14px;bottom:-4px;width:130px}
+.bulle{position:absolute;right:120px;top:14px;background:#fff;color:var(--ink);font:600 .85rem/1.25 var(--f-text);padding:6px 10px;border-radius:12px;border:2px solid var(--ink);max-width:170px;transform:rotate(-2deg)}
+@media (max-width:900px){.bulle{display:none}}
+@media (max-width:640px){header.banniere{padding-right:20px}.mascotte{display:none}}
+.mascotte .bras{transform-origin:74px 74px;animation:coucou 1.6s ease-in-out 3}
+@keyframes coucou{0%,100%{transform:rotate(0)}30%{transform:rotate(-25deg)}60%{transform:rotate(10deg)}}
+
+.imprimer{align-self:flex-start;display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 .95rem var(--f-text);text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.imprimer:hover{background:var(--fill-2)}
+
+/* cartes */
+.panel{background:var(--panel);border:2px solid var(--ink);border-top-width:6px;border-radius:8px;padding:14px 16px 16px}
+.panel.c-or{border-top-color:var(--amber)}.panel.c-bleu{border-top-color:var(--froid)}.panel.c-rouge{border-top-color:var(--chaud)}.panel.c-vert{border-top-color:#20a35a}
+.ph2{display:flex;align-items:center;gap:10px}
+.picto{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.picto b{font:800 1.45rem/1 var(--f-num);margin-top:1px}
+.p-or{background:var(--amber);color:var(--ink)}.p-bleu{background:var(--froid);color:#fff}.p-rouge{background:var(--chaud);color:#fff}.p-vert{background:#20a35a;color:#fff}
+.panel{animation:monte .5s ease-out both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* énoncés encadrés */
+.cadre{position:relative;background:#fff8d6;border:3px solid #c79a00;border-radius:12px;padding:18px 16px 12px;margin:16px 0 10px}
+.cadre .tag{position:absolute;top:-15px;left:14px;background:var(--ink);color:var(--fill);font:800 1.05rem var(--f-title);letter-spacing:.06em;text-transform:uppercase;padding:2px 14px;border-radius:12px}
+.cadre p{font-size:1.08rem;margin:4px 0}
+.cadre .big{font:700 1.5rem/1.3 var(--f-num);text-align:center;background:#fff;border:2px solid #c79a00;border-radius:10px;padding:4px 10px;margin:8px 0}
+.plus{color:#17703f}.moins{color:var(--chaud)}
+
+/* saisies */
+.saisie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0;font-size:1rem}
+.saisie label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.saisie input,.saisie select{font:700 1.3rem/1.2 var(--f-num);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:3px 6px;background:#fff;width:4.6em}
+.saisie select{width:auto}
+.btn{font:600 .95rem var(--f-text);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--amber)}
+.btn.main{background:var(--amber);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.num{font-size:1.1rem}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* rédaction type */
+.lignes{background:#fffef8;border:2px solid var(--line);border-radius:8px;padding:2px 12px;margin:8px 0}
+.lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0 7px 36px;position:relative;border-bottom:1px solid var(--grid)}
+.lg:last-child{border-bottom:none}
+.lg .n{position:absolute;left:0;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--fill);font:700 .85rem var(--f-num);display:flex;align-items:center;justify-content:center;line-height:1}
+.lg .txt{font:600 1.4rem/1.3 var(--f-num)}
+.lg .note{font-size:.88rem;line-height:1.35;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.lg.fin .txt{font-weight:700}
+.lg.fin .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+@media (max-width:560px){.lg{grid-template-columns:minmax(0,1fr)}.lg .note{border-left:none;padding-left:0}}
+.b1{background:var(--blue-bg);box-shadow:0 0 0 2px var(--blue);border-radius:4px;padding:0 3px}
+.b2{background:var(--magenta-bg);box-shadow:0 0 0 2px var(--magenta);border-radius:4px;padding:0 3px}
+.res{font-weight:600;margin:6px 0}
+.res:empty{display:none}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+.controle{margin:8px 0 0;font-size:.95rem;background:#fff;border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:6px 12px}
+.aide{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+
+/* à retenir */
+.retenir{border:3px solid var(--ink);border-radius:8px;background:#fffbe6;box-shadow:0 5px 0 var(--amber);padding:12px 16px 10px}
+.retenir h2{display:flex;align-items:center;gap:8px}
+.retenir ul{margin:6px 0 0;padding-left:20px}
+.retenir li{margin:6px 0}
+footer{font-size:.8rem;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:8px}
+/* ===== base commune aux leçons ===== */
+.insec{display:inline-block;white-space:nowrap;margin:0 .6em}
+header.banniere{padding-right:20px;min-height:0}
+@media (min-width:861px){header.banniere{padding-right:410px;min-height:165px}}
+.troupe{position:absolute;right:12px;bottom:-2px;display:flex;align-items:flex-end}
+.troupe .mascotte{position:static;display:block;width:78px;height:auto}
+@media (max-width:860px){.troupe{position:static;margin:0 0 8px}.troupe .mascotte{width:52px}}
+.mascotte .bras{transform-origin:62px 70px}
+.ph2 .mascotte{position:static;display:block;width:50px;height:62px;margin:-6px 0 -4px auto;flex:none}.ph2 .bras{animation:none}
+@media (prefers-reduced-motion:reduce){.panel,.mascotte .bras{animation:none}}
+.p-violet{background:#6a3fa3;color:#fff}.panel.c-violet{border-top-color:#6a3fa3}
+.cb{color:#1f56d6}.cr{color:#c22432}.cv{color:#17703f}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:.1em solid currentColor}
+.eqs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--f-num);font-weight:700}
+.cadre .big{font-size:1.7rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.scene{border:2px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.scene svg{display:block;width:100%;max-width:500px;margin:0 auto;height:auto}
+.scene .cap{margin:0;padding:4px 14px 10px;text-align:center;font-weight:600}
+.duo .lignes{margin:0}.duo .lg{grid-template-columns:minmax(0,1fr);gap:2px}.duo .lg .note{border-left:none;padding-left:0}
+.lg .txt{font-size:1.2rem}.lg .txt .eqs{font-size:1.15em}
+.lg .txt .r{background:var(--fill);border-radius:5px;padding:0 6px}
+.dg{background:var(--fill);border-radius:4px;padding:0 5px;display:inline-block;margin:2px 0;line-height:1.1}
+.cache{opacity:.06}.lg{transition:opacity .4s}
+.quot{border:2px solid var(--line);border-radius:8px;background:#fff;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.quot .q{display:grid;grid-template-columns:3.2em 1em 4.2em 1em minmax(0,1fr);align-items:center;font:700 1.45rem/1.1 var(--f-num);text-align:center}
+.quot .q b{justify-self:start;background:var(--fill-2);border-radius:6px;padding:2px 10px;color:var(--ink)}
+@media (max-width:480px){.quot{padding:8px 10px}.quot .q{font-size:1.3rem;grid-template-columns:2.7em 1em 2.9em 1em minmax(0,1fr)}}
+.quot.faux .q b{background:var(--ko-bg)}
+.verdict{margin:0;font-weight:700;font-size:1.05rem}
+.curseur{flex:1 1 240px;max-width:420px}.curseur input{flex:1;width:auto;min-width:0;accent-color:#6a3fa3;height:32px;padding:0;border:none}
+.gestes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:620px){.gestes{grid-template-columns:minmax(0,1fr);gap:6px}}
+.geste{display:flex;align-items:center;gap:10px;text-align:left;font:600 1rem/1.3 var(--f-text);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.geste .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--fill);font:700 1.05rem/30px var(--f-num);text-align:center}
+.geste[aria-pressed="true"]{border-color:var(--ink);background:var(--fill-2);box-shadow:0 3px 0 var(--ink)}
+.resu{min-height:4.6rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding:4px 8px}
+.resu p{font-size:1.05rem;font-weight:600;margin:0;text-align:center}
+.piege{border-left:5px solid var(--chaud);background:var(--chaud-bg);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 0}
+.it{transition:transform 1.1s cubic-bezier(.45,0,.25,1),opacity .6s}.sans .it{transition:none!important}
+.outils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+@media (max-width:640px){.outils{grid-template-columns:minmax(0,1fr)}}
+.outil{border:3px solid;border-radius:12px;padding:10px 14px;background:#fff}
+.outil.py{border-color:#c79a00;background:#fff8d6}.outil.th{border-color:#6a3fa3;background:#f5efff}
+.outil b.t{display:block;font:800 1.35rem var(--f-title);text-transform:uppercase;letter-spacing:.03em}
+.outil svg{display:block;width:100%;max-width:230px;margin:0 auto}
+.outil p{margin:4px 0}
+.quiz{border:2px dashed var(--line);border-radius:10px;padding:10px 14px;background:#fff}
+.quiz .duo{align-items:center}.quiz .enonce{font-size:1.12rem;font-weight:600}
+.quiz svg{display:block;width:100%;max-width:330px;margin:0 auto}
+.btn.bon{background:var(--ok-bg);border-color:var(--ok)}.btn.mauvais{background:var(--ko-bg);border-color:var(--ko)}
+/* ===== chapitre 9 ===== */
+header.banniere{background:#6b3fa0}
+@media (min-width:861px){header.banniere{padding-right:500px}}
+.troupe .mascotte{width:auto;height:112px;flex:none}
+@media (max-width:860px){.troupe .mascotte{width:auto;height:64px}}
+@media (max-width:400px){.troupe .mascotte{height:52px}}
+.ph2 .mascotte{width:auto;height:62px}
+.mots{display:block;width:100%;max-width:460px;margin:6px auto;background:#fff;border:2px solid #c79a00;border-radius:10px}
+.curseur>span{white-space:nowrap}
+#m-v{display:inline-block;min-width:1.4em;font-size:1.4rem}
+.scene .verdict{font-size:1.1rem;min-height:3.4em}
+table.inv{border-collapse:collapse;margin:10px 0 4px;background:#fff}
+table.inv th,table.inv td{border:1.5px solid #c79a00;padding:5px 14px;text-align:center}
+table.inv th{text-align:left;font-weight:600;background:#fff4b8}
+table.inv td{font:700 1.25rem/1.3 var(--f-num);white-space:nowrap}
+table.dico{width:100%;max-width:520px}
+table.dico th,table.dico td{border-color:var(--line);text-align:left}
+table.dico th{background:#f5efff}
+table.dico td:first-child{font:400 1rem/1.4 var(--f-text);white-space:normal}
+@media (max-width:480px){table.inv th,table.inv td{padding:4px 6px}table.inv{font-size:.9rem}table.inv td{font-size:1.1rem}}
+.onglets .btn .fr{font-size:.82em}
+.scene svg.cah{max-width:440px}
+.anim .ap{opacity:0;animation:apparait .5s ease forwards}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+.anim .tr{stroke-dasharray:130;stroke-dashoffset:130;animation:trc .7s ease forwards}
+@keyframes trc{to{stroke-dashoffset:0}}
+.anim .o{transition:transform .8s cubic-bezier(.4,0,.3,1),opacity .55s}
+@media (prefers-reduced-motion:reduce){.anim .ap{animation:none;opacity:1}.anim .tr{animation:none;stroke-dashoffset:0}.anim .o{transition:none}}
+.enonce{border-left:5px solid #6b3fa0;background:#f5efff;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;font-size:1.05rem}
+.enonce select{font:700 1.15rem/1.2 var(--f-num);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 4px;background:#fff}
+.gestes.col1{grid-template-columns:minmax(0,1fr);align-content:center;margin:0}
+.gestes.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.gestes.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gestes.quatre{grid-template-columns:minmax(0,1fr)}}
+.ordre{margin:4px 0;padding-left:24px;columns:2;column-gap:28px;font-size:1.05rem}
+.ordre li{margin:0 0 6px;break-inside:avoid}
+@media (max-width:640px){.ordre{columns:1}}
+#o-l{display:flex;flex-direction:column;justify-content:space-evenly}
+#o-l .lg .txt{font:500 1.05rem/1.35 var(--f-text)}
+.enonce-q{font-size:1.12rem;font-weight:600;min-height:3em}
+#q-b .btn{font:700 1.25rem/1.3 var(--f-num)}
+.btn.bon,.btn.mauvais{color:var(--ink);opacity:1}
+.dd{align-items:center}
+.prop{margin:4px 0 8px;padding-left:22px}.prop li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banniere"><span class="chap">Chapitre 9 · Équations</span>
+<div class="troupe" aria-hidden="true"><svg class="mascotte" viewBox="0 8 96 146" aria-hidden="true"><rect x="34" y="118" width="17" height="34" rx="4" fill="#8a6a3a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><rect x="56" y="118" width="17" height="34" rx="4" fill="#8a6a3a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><rect x="29" y="74" width="49" height="52" rx="12" fill="#1f7a8c" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><path d="M42 75L53 90L64 75" fill="#fff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"></path><path d="M38 78L70 122" stroke="#5a3a1c" stroke-width="5"></path><rect x="58" y="108" width="19" height="15" rx="3" fill="#a8661d" stroke="#1b2a5e" stroke-width="3"></rect><circle cx="53" cy="52" r="22" fill="#f0c39c" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></circle><path d="M32 40Q33 14 53 14Q73 14 74 40Z" fill="#d8b06a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><path d="M33 34H73" stroke="#8a5a22" stroke-width="6"></path><path d="M16 42Q53 30 90 42Q53 50 16 42Z" fill="#d8b06a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><rect x="36" y="48" width="15" height="11" rx="4" fill="#1b2a5e"></rect><rect x="55" y="48" width="15" height="11" rx="4" fill="#1b2a5e"></rect><path d="M50 52H56" stroke="#1b2a5e" stroke-width="3"></path><path d="M44 65Q53 72 62 65" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"></path><g class="bras" style="transform-origin:32px 86px"><path d="M32 88L10 66" stroke="#1b2a5e" stroke-width="13" stroke-linecap="round"></path><path d="M32 88L10 66" stroke="#f0c39c" stroke-width="6" stroke-linecap="round"></path></g></svg><svg class="mascotte" viewBox="80 0 120 154" aria-hidden="true"><g transform="translate(82 0)"><rect x="22" y="38" width="34" height="20" rx="4" fill="#a8661d" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><rect x="58" y="44" width="24" height="14" rx="4" fill="#e0402f" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><path d="M4 134V74Q4 58 20 58H82Q92 58 96 68L104 92Q112 94 112 104V134Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><path d="M6 100H110V112H6Z" fill="#fff"></path><rect x="14" y="68" width="26" height="22" rx="4" fill="#e6f6ff" stroke="#1b2a5e" stroke-width="3"></rect><rect x="46" y="68" width="22" height="22" rx="4" fill="#e6f6ff" stroke="#1b2a5e" stroke-width="3"></rect><path d="M74 68H87L95 90H74Z" fill="#e6f6ff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"></path><circle cx="28" cy="134" r="12" fill="#c3d1ec" stroke="#1b2a5e" stroke-width="6"></circle><circle cx="88" cy="134" r="12" fill="#c3d1ec" stroke="#1b2a5e" stroke-width="6"></circle></g></svg><svg class="mascotte" viewBox="84 0 98 154" aria-hidden="true"><g transform="translate(72 0)"><path d="M44 152L50 62H78L88 152Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><g fill="#a8561d"><path d="M52 84l10-3 4 9-9 5-6-4z"></path><path d="M70 96l10 2 1 11-10 1-5-8z"></path><path d="M50 128l9-4 7 8-6 9-11-2z"></path><path d="M72 128l12 1 1 12-12-1z"></path></g><path d="M52 26L48 8M70 26L74 8" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"></path><circle cx="48" cy="8" r="5" fill="#a8561d" stroke="#1b2a5e" stroke-width="3"></circle><circle cx="74" cy="8" r="5" fill="#a8561d" stroke="#1b2a5e" stroke-width="3"></circle><path d="M40 36Q22 26 18 38Q26 50 42 46Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><g class="oreille" style="transform-origin:82px 42px"><path d="M82 36Q100 26 104 38Q96 50 80 46Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path></g><path d="M38 40Q38 22 61 22Q84 22 84 40L80 66Q78 84 61 84Q44 84 42 66Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4"></path><path d="M42 64Q61 54 80 64Q80 85 61 85Q42 85 42 64Z" fill="#ffe9c2" stroke="#1b2a5e" stroke-width="3.500"></path><circle cx="50" cy="46" r="4" fill="#1b2a5e"></circle><circle cx="72" cy="46" r="4" fill="#1b2a5e"></circle><circle cx="55" cy="68" r="1.800" fill="#1b2a5e"></circle><circle cx="67" cy="68" r="1.800" fill="#1b2a5e"></circle><path d="M53 75Q61 81 69 75" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"></path><path d="M47 96Q64 106 83 96L85 108Q64 118 46 108Z" fill="#e0402f" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"></path></g></svg><svg class="mascotte" viewBox="98 0 90 154" aria-hidden="true"><g transform="translate(84 0)"><path d="M46 124V152M60 124V152" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"></path><path d="M22 128Q14 92 44 82Q76 76 82 104Q80 128 52 130Q34 134 22 128Z" fill="#9fb4c9" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="4"></path><path d="M30 122Q34 98 62 100Q58 124 30 122Z" fill="#6f879f" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="3"></path><path d="M62 92Q84 74 62 58Q46 44 56 28" fill="none" stroke="#1b2a5e" stroke-width="19" stroke-linecap="round"></path><path d="M62 92Q84 74 62 58Q46 44 56 28" fill="none" stroke="#f4f8fc" stroke-width="11" stroke-linecap="round"></path><path d="M66 20L98 30L64 34Z" fill="#ffb020" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="3.5"></path><circle cx="56" cy="26" r="14" fill="#f4f8fc" stroke="#1b2a5e" stroke-width="4"></circle><path d="M62 15Q46 8 24 22Q42 22 52 24Z" fill="#1b2a5e" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="2"></path><circle cx="61" cy="26" r="3.4" fill="#1b2a5e"></circle><path d="M54 74Q66 82 78 78L74 90Q62 92 52 86Z" fill="#ff7a1a" stroke="#1b2a5e" stroke-linejoin="round" stroke-width="3.5"></path></g></svg><svg class="mascotte" viewBox="90 0 96 154" aria-hidden="true"><g transform="translate(92 0)"><path d="M4 128H88" stroke="#1b2a5e" stroke-width="13" stroke-linecap="round"></path><path d="M4 128H88" stroke="#8a5a2c" stroke-width="6" stroke-linecap="round"></path><g stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"><path d="M52 104L62 149H76L72 96Z" fill="#1f56d6"></path><path d="M46 104L50 149H62L64 100Z" fill="#d62839"></path><path d="M26 54Q18 92 34 116Q48 128 64 116Q82 92 70 52Z" fill="#e0402f"></path><path d="M46 62Q80 62 78 112Q74 118 66 118Q44 104 46 62Z" fill="#ffc61a"></path><path d="M53 86Q78 84 78 112Q74 118 66 118Q54 108 53 86Z" fill="#1f56d6"></path><circle cx="46" cy="40" r="25" fill="#e0402f"></circle><path d="M21 34Q34 24 42 36Q42 52 28 54Q20 46 21 34Z" fill="#fff"></path><path d="M26 32Q6 30 6 50Q8 60 13 62Q14 50 27 50Z" fill="#f4ead2"></path><path d="M14 56Q20 50 28 51Q28 60 20 62Z" fill="#1b2a5e"></path></g><circle cx="35" cy="37" r="4" fill="#1b2a5e"></circle><path d="M38 120v11M50 120v11" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"></path></g></svg><svg class="mascotte" viewBox="97 0 86 154" aria-hidden="true"><g transform="translate(100 17) scale(.9)"><g stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30Q20 20 22 4M24 18Q14 16 11 8M58 30Q68 20 66 4M64 18Q74 16 77 8" fill="none" stroke="#1b2a5e" stroke-width="9"></path><path d="M30 30Q20 20 22 4M24 18Q14 16 11 8M58 30Q68 20 66 4M64 18Q74 16 77 8" fill="none" stroke="#a9794a" stroke-width="4"></path><path d="M22 150Q18 96 34 84H54Q70 96 66 150Z" fill="#c4824a"></path><path d="M35 150Q32 112 44 104Q56 112 53 150Z" fill="#f7e6cc"></path><path d="M24 40Q4 30 3 44Q8 56 26 52ZM64 40Q84 30 85 44Q80 56 62 52Z" fill="#c4824a"></path><path d="M44 24Q68 24 67 50Q64 82 44 84Q24 82 21 50Q20 24 44 24Z" fill="#c4824a"></path><path d="M44 58Q58 58 57 70Q54 83 44 84Q34 83 31 70Q30 58 44 58Z" fill="#f7e6cc"></path><path d="M29 88Q44 98 59 88L61 99Q44 109 27 99Z" fill="#d62839"></path></g><path d="M37 62H51Q50 70 44 70Q38 70 37 62Z" fill="#1b2a5e"></path><circle cx="32" cy="50" r="4.500" fill="#1b2a5e"></circle><circle cx="56" cy="50" r="4.500" fill="#1b2a5e"></circle><circle cx="33.500" cy="48.500" r="1.500" fill="#fff"></circle><circle cx="57.500" cy="48.500" r="1.500" fill="#fff"></circle><g fill="#f7e6cc"><circle cx="29" cy="116" r="3"></circle><circle cx="60" cy="120" r="3"></circle><circle cx="28" cy="132" r="3"></circle><circle cx="60" cy="136" r="3"></circle><circle cx="44" cy="33" r="2.500"></circle><circle cx="36" cy="37" r="2"></circle><circle cx="52" cy="37" r="2"></circle></g></g></svg></div>
+  <h1>Leçon · <span>Les équations</span></h1>
+  <p class="sub">Change les valeurs : tout se met à jour.</p>
+</header>
+
+<a class="imprimer" href="../../fiches/4e/4e-ch9-lecon-equations.pdf" target="_blank" rel="noopener">🖨 Version imprimable (PDF, 1 page)</a>
+
+<!-- ============ 1. Définitions ============ -->
+<section class="panel c-or" id="s1">
+  <h2 class="ph2"><span class="picto p-or"><b>1</b></span><span>Définitions</span><svg class="mascotte" viewBox="80 0 120 154" aria-hidden="true"><g transform="translate(82 0)"><rect x="22" y="38" width="34" height="20" rx="4" fill="#a8661d" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><rect x="58" y="44" width="24" height="14" rx="4" fill="#e0402f" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></rect><path d="M4 134V74Q4 58 20 58H82Q92 58 96 68L104 92Q112 94 112 104V134Z" fill="#ffc61a" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><path d="M6 100H110V112H6Z" fill="#fff"></path><rect x="14" y="68" width="26" height="22" rx="4" fill="#e6f6ff" stroke="#1b2a5e" stroke-width="3"></rect><rect x="46" y="68" width="22" height="22" rx="4" fill="#e6f6ff" stroke="#1b2a5e" stroke-width="3"></rect><path d="M74 68H87L95 90H74Z" fill="#e6f6ff" stroke="#1b2a5e" stroke-width="3" stroke-linejoin="round"></path><circle cx="28" cy="134" r="12" fill="#c3d1ec" stroke="#1b2a5e" stroke-width="6"></circle><circle cx="88" cy="134" r="12" fill="#c3d1ec" stroke="#1b2a5e" stroke-width="6"></circle></g></svg></h2>
+  <div class="cadre">
+    <div class="tag"><span class="gl" data-t="equation">Équation</span></div>
+    <p>Une <b>équation</b> est une égalité avec un nombre inconnu, noté par une lettre : l'<span class="gl" data-t="inconnue"><b>inconnue</b></span>.</p>
+    <svg class="mots" id="m-eq" viewBox="0 0 460 172" role="img" aria-label="5x + 3 = 38 : x est l'inconnue, 5x + 3 est le membre de gauche, 38 est le membre de droite"></svg>
+    <p>Une <span class="gl" data-t="solution-equation"><b>solution</b></span> est une valeur de l'inconnue pour laquelle l'égalité est <b>vraie</b>.</p>
+    <p><span class="gl" data-t="resoudre"><b>Résoudre</b></span> une équation, c'est trouver <b>toutes</b> ses solutions.</p>
+  </div>
+  <h3>Exemple : teste une valeur de <var>x</var></h3>
+  <div class="saisie">
+    <label class="curseur"><span><var>x</var> = <b class="num" id="m-v"></b></span><input type="range" id="m-x" min="0" max="10" value="4" step="1" aria-label="Valeur de x"></label>
+    <button class="btn" id="m-alea" type="button">🎲 Autre équation</button>
+  </div>
+  <div class="scene anim"><svg id="m-svg" viewBox="0 84 640 246" style="max-width:640px" role="img" aria-label="Une balance : le membre de gauche et le membre de droite"></svg>
+    <p class="cap verdict" id="m-r" aria-live="polite"></p></div>
+</section>
+
+<!-- ============ 2. Propriété ============ -->
+<section class="panel c-bleu" id="s2">
+  <h2 class="ph2"><span class="picto p-bleu"><b>2</b></span><span>Propriété</span><svg class="mascotte" viewBox="84 0 98 154" aria-hidden="true"><g transform="translate(72 0)"><path d="M44 152L50 62H78L88 152Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><g fill="#a8561d"><path d="M52 84l10-3 4 9-9 5-6-4z"></path><path d="M70 96l10 2 1 11-10 1-5-8z"></path><path d="M50 128l9-4 7 8-6 9-11-2z"></path><path d="M72 128l12 1 1 12-12-1z"></path></g><path d="M52 26L48 8M70 26L74 8" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"></path><circle cx="48" cy="8" r="5" fill="#a8561d" stroke="#1b2a5e" stroke-width="3"></circle><circle cx="74" cy="8" r="5" fill="#a8561d" stroke="#1b2a5e" stroke-width="3"></circle><path d="M40 36Q22 26 18 38Q26 50 42 46Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path><g class="oreille" style="transform-origin:82px 42px"><path d="M82 36Q100 26 104 38Q96 50 80 46Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"></path></g><path d="M38 40Q38 22 61 22Q84 22 84 40L80 66Q78 84 61 84Q44 84 42 66Z" fill="#ffc861" stroke="#1b2a5e" stroke-width="4"></path><path d="M42 64Q61 54 80 64Q80 85 61 85Q42 85 42 64Z" fill="#ffe9c2" stroke="#1b2a5e" stroke-width="3.500"></path><circle cx="50" cy="46" r="4" fill="#1b2a5e"></circle><circle cx="72" cy="46" r="4" fill="#1b2a5e"></circle><circle cx="55" cy="68" r="1.800" fill="#1b2a5e"></circle><circle cx="67" cy="68" r="1.800" fill="#1b2a5e"></circle><path d="M53 75Q61 81 69 75" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round"></path><path d="M47 96Q64 106 83 96L85 108Q64 118 46 108Z" fill="#e0402f" stroke="#1b2a5e" stroke-width="3.500" stroke-linejoin="round"></path></g></svg></h2>
+  <div class="cadre">
+    <div class="tag">Propriété</div>
+    <p>Une égalité reste <b>vraie</b> quand on fait la même opération sur ses <b>deux membres</b> :</p>
+    <ul class="prop"><li><b>ajouter</b> ou <b>soustraire</b> un même nombre ;</li><li><b>multiplier</b> ou <b>diviser</b> par un même nombre, différent de 0.</li></ul>
+    <p>Pour isoler <var>x</var>, on choisit l'<span class="gl" data-t="operation-inverse"><b>opération inverse</b></span> :</p>
+    <table class="inv"><tr><th>Dans l'équation</th><td>+ 7</td><td>− 7</td><td>× 7</td><td>÷ 7</td></tr><tr><th>Sur les deux membres, je fais</th><td>− 7</td><td>+ 7</td><td>÷ 7</td><td>× 7</td></tr></table>
+  </div>
+  <div class="onglets" role="group" aria-label="Choisir l'équation" id="g-o"></div>
+  <div class="saisie">
+    <label><span id="g-la"></span> <select id="g-a" aria-label="Premier nombre"></select></label>
+    <label><span>membre de droite :</span> <select id="g-c" aria-label="Membre de droite"></select></label>
+    <button class="btn main" id="g-go" type="button">Rejouer ▶</button>
+  </div>
+  <div class="duo">
+    <div class="scene anim"><svg id="g-svg" viewBox="0 84 640 246" role="img" aria-label="La balance"></svg></div>
+    <div class="scene anim"><svg class="cah" id="g-cah" role="img" aria-label="La rédaction, avec une flèche de chaque côté"></svg></div>
+  </div>
+</section>
+
+<!-- ============ 3. Méthode ============ -->
+<section class="panel c-vert" id="s3">
+  <h2 class="ph2"><span class="picto p-vert"><b>3</b></span><span>Méthode : résoudre une équation</span><svg class="mascotte" viewBox="90 0 96 154" aria-hidden="true"><g transform="translate(92 0)"><path d="M4 128H88" stroke="#1b2a5e" stroke-width="13" stroke-linecap="round"></path><path d="M4 128H88" stroke="#8a5a2c" stroke-width="6" stroke-linecap="round"></path><g stroke="#1b2a5e" stroke-width="4" stroke-linejoin="round"><path d="M52 104L62 149H76L72 96Z" fill="#1f56d6"></path><path d="M46 104L50 149H62L64 100Z" fill="#d62839"></path><path d="M26 54Q18 92 34 116Q48 128 64 116Q82 92 70 52Z" fill="#e0402f"></path><path d="M46 62Q80 62 78 112Q74 118 66 118Q44 104 46 62Z" fill="#ffc61a"></path><path d="M53 86Q78 84 78 112Q74 118 66 118Q54 108 53 86Z" fill="#1f56d6"></path><circle cx="46" cy="40" r="25" fill="#e0402f"></circle><path d="M21 34Q34 24 42 36Q42 52 28 54Q20 46 21 34Z" fill="#fff"></path><path d="M26 32Q6 30 6 50Q8 60 13 62Q14 50 27 50Z" fill="#f4ead2"></path><path d="M14 56Q20 50 28 51Q28 60 20 62Z" fill="#1b2a5e"></path></g><circle cx="35" cy="37" r="4" fill="#1b2a5e"></circle><path d="M38 120v11M50 120v11" stroke="#1b2a5e" stroke-width="5" stroke-linecap="round"></path></g></svg></h2>
+  <div class="cadre">
+    <div class="tag">Méthode</div>
+    <ol class="ordre"><li>Je <span class="gl" data-t="developper"><b>développe</b></span>, s'il y a des parenthèses.</li><li>Je regroupe les <b><var>x</var> dans un seul membre</b>.</li><li>J'enlève le <b>nombre seul</b> à côté de <var>x</var>.</li><li>Je <b>divise</b> ou je <b>multiplie</b> pour obtenir <var>x</var>.</li><li>Je <b>vérifie</b> dans l'équation de départ.</li></ol>
+  </div>
+  <h3>Exemples</h3>
+  <div class="onglets" role="group" aria-label="Choisir le cas">
+    <button class="btn" id="o-3" type="button"><var>x</var> dans un membre</button>
+    <button class="btn" id="o-0" type="button"><var>x</var> dans les deux membres</button>
+    <button class="btn" id="o-1" type="button">Des parenthèses</button>
+    <button class="btn" id="o-2" type="button"><var>x</var> divisé</button>
+    <button class="btn" id="o-alea" type="button">🎲 Autres nombres</button>
+    <button class="btn main" id="o-go" type="button">Ligne par ligne ▶</button>
+  </div>
+  <div class="duo">
+    <div class="lignes" id="o-l"></div>
+    <div class="scene anim"><svg class="cah" id="o-cah" role="img" aria-label="La résolution dans le cahier"></svg></div>
+  </div>
+  <p class="piege" id="o-pg"></p>
+</section>
+
+<footer>Cahier de leçons — Chapitre 9 — Équations. Change les valeurs pour t'entraîner.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg",$=function(i){return document.getElementById(i);},N="#1b2a5e",ROUGE="#d62839";
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,t,s,c,an){var e=el("text",{x:x,y:y,"font-size":s,fill:c||N,"font-family":"'Source Sans 3',sans-serif","font-weight":700,"text-anchor":an||"middle"},p);
+    e.innerHTML=String(t).replace(/-/g,"−").replace(/(^|[^a-zà-ÿ])x(?![a-zà-ÿ])/g,'$1<tspan font-family="Georgia,serif" font-style="italic">x</tspan>');return e;}
+  /* cahier de la séance : C = {i: phrase d'introduction, P: écart entre deux lignes (74), L: lignes [gauche, droite, geste], v: vérification (une ou deux lignes), p: phrase de réponse}
+     s = {i, l: nb de lignes, q: nb de lignes à trouver ensuite, v, p} ; a = état d'avant (ce qui est nouveau apparaît) */
+  function redac(svg,C,s,a,mouv,ret){
+    svg.innerHTML="";var P=C.P||74,y0=C.i?(P<70?84:92):/\{/.test(C.L[0][0])?56:44,n=C.L.length,W=C.v?[].concat(C.v):[],yv=y0+(n-1)*P+(P<70?46:54),yp=yv+W.length*32+4,H=W.length?(C.p?yp+18:yp-16):y0+(n-1)*P+20,y,i;ret=ret||0;if(C.H)H=Math.max(H,C.H);
+    svg.setAttribute("viewBox","-42 0 484 "+H);
+    for(y=18;y<H+200;y+=18.5)el("path",{d:"M-200 "+y+"H700",stroke:"#dbe5f6","stroke-width":1.5},svg);
+    function ap(e,neuf,d){if(mouv&&neuf){e.setAttribute("class","ap");e.style.animationDelay=(ret+d)+"s";}return e;}
+    if(C.i&&s.i)ap(txt(svg,-14,34,C.i,23,"#6b3fa0","start"),!a.i,0);
+    function geste(i,g,neuf){var y=y0+i*P;if(g[0]==="="){ap(txt(svg,432,y-P/2+1,g.slice(1),22,"#6b3fa0","end"),neuf,.3);return;}if(!(g instanceof Array))g=[g,g];
+      [[88,50,46,"end",-1],[312,350,354,"start",1]].forEach(function(p,k){var A=y-P+(P<70?9:6),b=y-15;if(P<70)p=[p[0]+p[4]*26,p[1]+p[4]*24,p[2]+p[4]*22,p[3],p[4]];
+        var t=el("path",{d:"M"+p[0]+" "+A+"C"+p[1]+" "+(A+12)+" "+p[1]+" "+(b-12)+" "+p[0]+" "+b,fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round"},svg);
+        if(mouv&&neuf){t.setAttribute("class","tr");t.style.animationDelay=ret+"s";}
+        ap(el("path",{d:"M"+(p[0]+p[4]*14)+" "+(b-12)+"L"+p[0]+" "+b+"L"+(p[0]+p[4]*16)+" "+(b+5),fill:"none",stroke:ROUGE,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},svg),neuf,.6);
+        if(g[k]==="?")ap(el("rect",{x:k?p[2]+2:p[2]-42,y:y-P/2-20,width:40,height:32,rx:6,fill:"#fff",stroke:ROUGE,"stroke-width":2.5,"stroke-dasharray":"5 5"},svg),neuf,.6);
+        else ap(txt(svg,p[2],y-P/2+5,g[k],g[k].length>4?22:27,ROUGE,p[3]),neuf,.5);});}
+    function ligne(i,q,neuf){var y=y0+i*P,d=i?1.3:.4;ap(membre(182,y,q[0],"end"),neuf,d);ap(txt(svg,200,y,"=",33),neuf,d);ap(membre(218,y,q[1],"start"),neuf,d);}
+    function membre(x,y,t,an){return ecrit(svg,x,y,t,33,N,an);}
+    var r0=ret;for(i=0;i<s.l;i++){ret=r0+(C.suite?i*1.3:0);if(i)geste(i,C.L[i][2],i>=a.l);ligne(i,C.L[i],i>=a.l);}
+    for(i=s.l;i<s.l+(s.q||0);i++){geste(i,"?",true);ligne(i,["…","…"],true);}
+    if(s.v)W.forEach(function(t,k){ap(txt(svg,k?104:-14,yv+k*32,t,23,"#17703f","start"),!a.v,k*.7);});
+    if(s.p)ap(txt(svg,-14,yp,C.p,23,N,"start"),!a.p,s.v&&!a.v?1.2:0);
+  }
+  /* deux plateaux toujours à niveau ; D = objets {id:[type, étiquette, largeur]} ; un état = {id:[x, y, rouge]} */
+  function plateaux(svg,D){
+    var py=290,yp=262,O={};
+    el("path",{d:"M320 "+(py+4)+"L292 326H348Z",fill:"#6b3fa0",stroke:N,"stroke-width":3.5,"stroke-linejoin":"round"},svg);
+    el("rect",{x:150,y:py-5,width:340,height:10,rx:5,fill:N},svg);el("circle",{cx:320,cy:py,r:8,fill:"#ffc61a",stroke:N,"stroke-width":3},svg);
+    [165,475].forEach(function(c){el("path",{d:"M"+c+" "+py+"V"+yp,stroke:N,"stroke-width":6},svg);el("rect",{x:c-148,y:yp-5,width:296,height:10,rx:5,fill:"#c3d1ec",stroke:N,"stroke-width":3},svg);});
+    for(var id in D)(function(d){
+      var g=el("g",{"class":"o"},svg);g.style.opacity=0;O[id]=g;g.k=d[0];
+      if(d[0]==="boite"){g.r=el("rect",{x:-21,y:-21,width:42,height:42,rx:6,stroke:"#a8661d","stroke-width":3},g);g.t=txt(g,0,10,d[1],32,"#7a4510");}
+      if(d[0]==="bloc"){var w=d[2]||42;g.r=el("rect",{x:-w/2,y:-21,width:w,height:42,rx:6,stroke:"#8a5a00","stroke-width":3},g);g.t=txt(g,0,9,d[1],25,N);}
+      if(d[0]==="bout"){el("rect",{x:-8,y:-41,width:16,height:12,rx:3,fill:N},g);g.r=el("path",{d:"M-9 -30H9V-22Q21 -18 21 -8V34Q21 40 15 40H-15Q-21 40 -21 34V-8Q-21 -18 -9 -22Z",stroke:N,"stroke-width":3,"stroke-linejoin":"round"},g);g.t=txt(g,0,20,d[1],32,N);}
+      if(d[0]==="lot"){var q=d[2]||42;for(var c=-1;c<2;c++){el("rect",{x:c*12-4,y:-38,width:8,height:20,rx:2,fill:"#fff",stroke:N,"stroke-width":2},g);el("path",{d:"M"+c*12+" -52q5 6 0 11q-5 -5 0 -11Z",fill:"#ff9d1a"},g);}g.r=el("rect",{x:-q/2,y:-21,width:q,height:42,rx:6,stroke:"#8a5a00","stroke-width":3},g);g.t=txt(g,0,9,d[1],25,N);}
+      if(d[0]==="eau"){g.r=el("circle",{r:11,stroke:"#1f56d6","stroke-width":2.5},g);}
+      if(d[0]==="trou"){g.r=el("circle",{r:11,fill:"#fff",stroke:ROUGE,"stroke-width":2.5,"stroke-dasharray":"4 3.5"},g);}
+    })(D[id]);
+    var F={boite:"#fbe3bd",bloc:"#ffe45e",lot:"#ffe45e",bout:"#cfe3ff",eau:"#7fb2ff",trou:"#fff"};
+    return {yp:yp,O:O,met:function(E){for(var id in O){var g=O[id],e=E[id];if(e){g.style.transform="translate("+e[0]+"px,"+e[1]+"px)";g.style.opacity=1;g.r.setAttribute("fill",e[2]?"#ffa79d":F[g.k]);g.l=e;}
+      else{if(g.l&&g.l[2])g.style.transform="translate("+g.l[0]+"px,"+(g.l[1]-70)+"px)";g.style.opacity=0;}}}};
+  }
+
+  /* écriture avec fractions : "{x|4} + 3" */
+  function ecrit(p,x,y,t,s,c,an){var g=el("g",{},p),X=0;
+    t.split(/\{(.+?)\}/).forEach(function(m,i){if(!m)return;
+      if(i%2){var f=m.split("|"),a=txt(g,0,y-s*.62,f[0],s*.88,c),b=txt(g,0,y+s*.46,f[1],s*.88,c),w=Math.max(a.getComputedTextLength(),b.getComputedTextLength())+6;
+        a.setAttribute("x",X+w/2);b.setAttribute("x",X+w/2);el("path",{d:"M"+X+" "+(y-s*.33)+"h"+w,stroke:c||N,"stroke-width":s*.085},g);X+=w;}
+      else{if(/^ /.test(m))X+=s*.24;var e=txt(g,X,y,m.trim(),s,c,"start");X+=e.getComputedTextLength();if(/ $/.test(m))X+=s*.24;}});
+    g.setAttribute("transform","translate("+(an==="end"?x-X:an==="start"?x:x-X/2)+" 0)");
+    var h=el("g",{},p);h.appendChild(g);return h;}
+
+  /* l'équation légendée de la carte 1 */
+  function mots(s){
+    var B="#1f56d6",R="#d62839",V="#17703f";
+    ecrit(s,262,98,"5x + 3",50,N,"end");txt(s,288,98,"=",50);ecrit(s,314,98,"38",50,N,"start");
+    function acc(x1,x2,c){var m=(x1+x2)/2;el("path",{d:"M"+x1+" 112Q"+x1+" 122 "+(x1+10)+" 122H"+(m-8)+"Q"+m+" 122 "+m+" 131Q"+m+" 122 "+(m+8)+" 122H"+(x2-10)+"Q"+x2+" 122 "+x2+" 112",fill:"none",stroke:c,"stroke-width":3,"stroke-linecap":"round"},s);}
+    acc(124,262,B);acc(306,372,V);txt(s,160,158,"membre de gauche",22,B);txt(s,366,158,"membre de droite",22,V);
+    txt(s,162,30,"l'inconnue",22,R);el("path",{d:"M162 38V58M155 51L162 59L169 51",fill:"none",stroke:R,"stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"},s);
+  }
+  /* les deux piles d'assiettes : la pile x, la même pile et d assiettes de plus */
+  function piles(svg,t,d,n,m,C){
+    svg.innerHTML="";var ROU="#e0402f",ORF="#ffc61a",sol=320,h=132;
+    function ap(e,dl){if(m){e.setAttribute("class","ap");e.style.animationDelay=dl+"s";}return e;}
+    function ass(p,x,y,c){el("path",{d:"M-44 -13H44Q40 -3 26 -1H-26Q-40 -3 -44 -13Z",transform:"translate("+x+" "+y+")",stroke:N,"stroke-width":2.5,"stroke-linejoin":"round",fill:c},p);}
+    function pile(x,c){var g=el("g",{},svg);el("rect",{x:x-46,y:sol-h,width:92,height:h,rx:8,fill:"#fbe3bd",stroke:"#a8661d","stroke-width":3.5},g);el("rect",{x:x-46,y:sol-h,width:92,height:15,rx:7,fill:c,stroke:"#a8661d","stroke-width":3.5},g);el("rect",{x:x-46,y:sol-15,width:92,height:15,rx:7,fill:c,stroke:"#a8661d","stroke-width":3.5},g);
+      txt(g,x,sol-h/2+15,n===3?C.L[3][1]:"x",46,"#7a4510");return g;}
+    el("path",{d:"M20 "+(sol+2)+"H440",stroke:N,"stroke-width":5,"stroke-linecap":"round"},svg);
+    txt(svg,120,sol+34,"rouges",26,"#c22432");txt(svg,300,sol+34,"dorées",26,"#8a5a00");
+    var a=pile(120,ROU);if(n===0)ap(a,.2);
+    if(n>0){var b=pile(300,ORF),g=el("g",{},svg);for(var i=0;i<d;i++)ass(g,300,sol-h-4-i*15,ORF);var e=txt(svg,352,sol-h-6-(d-1)*7.500,"+ "+d,32,ROUGE,"start");if(n===1){ap(b,.2);ap(g,1);ap(e,1.3);}}
+    else txt(svg,300,sol-50,"?",56,"#8a5a00");
+    if(n>1){var z=el("g",{},svg);el("rect",{x:20,y:12,width:420,height:46,rx:10,fill:"#fff",stroke:N,"stroke-width":3.5},z);txt(z,230,45,n===3?C.L[3][1]+" + "+C.p.match(/et (\d+)/)[1]+" = "+t+" assiettes":"x + x + "+d+" = "+t,30,n===3?"#17703f":N);if(n===2)ap(z,.3);}
+  }
+  var ROUGEF="#d62839",VERT="#17703f",VIO="#6b3fa0",calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,Y=236;
+  function n1(v){return String(Math.round(v*100)/100).replace(".",",");}
+  function par(v){return v<0?"("+n1(v)+")":n1(v);}
+  function plus(b){return b?(b>0?" + ":" - ")+n1(Math.abs(b)):"";}
+  function kx(a){return (a===1?"":a)+"x";}
+  function H(t){return t.replace(/-/g,"−").replace(/\{(.+?)\|(.+?)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/(^|[^a-zà-ÿ&])x(?![a-zà-ÿ])/g,'$1<var>x</var>').replace(/ ([?!:;])/g,"\u00a0$1");}
+  function num(t){return '<span class="num">'+H(t)+"</span>";}
+  function remplir(s,L,v){s.innerHTML="";L.forEach(function(q){s.add(new Option(n1(q),q));});s.value=L.indexOf(v)<0?L[Math.floor(L.length/2)]:v;}
+  function presse(b,o){b.setAttribute("aria-pressed",String(!!o));}
+  function suite(a,b,p){var L=[];for(;a<=b+1e-9;a+=p||1)L.push(Math.round(a*100)/100);return L;}
+  function vu(id,f){if(calme||!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(E){if(E[0].isIntersecting){io.disconnect();f();}},{threshold:.5});io.observe($(id));}
+  function cahier(id,C,s,a,m){redac($(id),C,s,a||{},!!m&&!calme,0);}
+  /* une file d'étapes par carte : relancer annule la précédente */
+  var REFAIRE=[];/* à redessiner quand les polices sont chargées */
+  function File(){var t=[];return {stop:function(){t.forEach(clearTimeout);t=[];},apres:function(f,ms){t.push(setTimeout(f,ms));}};}
+
+  /* balance qui penche : pen > 0, le côté gauche descend */
+  function bascule(svg,D,haut){
+    svg.innerHTML="";var P=plateaux(svg,D),c=svg.childNodes,fl=c[1],K=[[c[3],c[4]],[c[5],c[6]]];
+    fl.setAttribute("class","o");fl.style.transformOrigin="320px 290px";K.forEach(function(q){q.forEach(function(e){e.setAttribute("class","o");});});
+    if(haut)for(var i in P.O){P.O[i].r.setAttribute("y",-43);P.O[i].r.setAttribute("height",64);P.O[i].t.setAttribute("y",0);}
+    P.pose=function(S,d){d=d||0;var E={};for(var a in S)E[a]=[S[a][0],S[a][1]+(S[a][0]<320?d:-d),S[a][2]];P.met(E);
+      fl.style.transform="rotate("+(-Math.asin(d/155)*180/Math.PI)+"deg)";K.forEach(function(q,i){q.forEach(function(e){e.style.transform="translateY("+(i?-d:d)+"px)";});});};
+    P.net=function(f){var T=svg.querySelectorAll(".o");T.forEach(function(e){e.style.transition="none";});f();svg.getBoundingClientRect();T.forEach(function(e){getComputedStyle(e).transform;});T.forEach(function(e){e.style.transition="";});};
+    return P;
+  }
+  function rang(p,n,w,cx){var r={};for(var i=0;i<n;i++)r[p+i]=[cx+(i-(n-1)/2)*w,Y];return r;}
+  function avec(){var r={};for(var i=0;i<arguments.length;i++)for(var k in arguments[i])r[k]=arguments[i][k];return r;}
+
+  /* ================= 1. Les mots ================= */
+  (function(){
+    var s=$("m-eq");function legende(){s.innerHTML="";mots(s);}legende();REFAIRE.push(legende);
+    var EQ=[[5,3,38],[2,6,22],[4,1,13],[3,5,20],[5,8,8]],i=0,P,svg=$("m-svg"),g;
+    function neuve(){var q=EQ[i],D={},k;for(k=0;k<q[0];k++)D["b"+k]=["boite","x"];D.u=["bloc",String(q[1]),46];D.d=["bloc",String(q[2]),120];P=bascule(svg,D);g=el("g",{},svg);maj(true);}
+    function maj(net){
+      var q=EQ[i],v=+$("m-x").value,G=q[0]*v+q[1],W=q[0]*46+50,S={d:[475,Y],u:[165+W/2-25,Y]},k,d=G-q[2];
+      for(k=0;k<q[0];k++){S["b"+k]=[165-W/2+23+k*46,Y];P.O["b"+k].t.textContent=v;}
+      d=d===0?0:(d>0?1:-1)*Math.min(26,10+Math.abs(d));
+      if(net)P.net(function(){P.pose(S,d);});else P.pose(S,d);
+      $("m-v").textContent=v;g.innerHTML="";
+      txt(g,165,126,q[0]+" × "+v+" + "+q[1]+" = "+G,30,d?ROUGEF:VERT);txt(g,475,126,String(q[2]),30,d?ROUGEF:VERT);
+      $("m-r").className="cap verdict "+(d?"ko":"ok");
+      $("m-r").innerHTML=num(q[0]+"x + "+q[1]+" = "+q[2])+"<br>"+(d?G+" ≠ "+q[2]+" : l'égalité est fausse. "+v+" n'est pas une solution.":"L'égalité est vraie : "+v+" est la solution.");
+    }
+    $("m-x").addEventListener("input",function(){maj();});
+    $("m-alea").onclick=function(){i=(i+1)%EQ.length;neuve();};neuve();
+  })();
+
+  /* ================= 2. Propriété ================= */
+  (function(){
+    var T=[["x + 3","x +"],["x - 7","x −"],["5x","nombre de x :"],["{x|4}","x divisé par"]],A=[suite(1,12),suite(1,12),suite(2,5),suite(2,5)],V=[[3,9],[7,3],[5,35],[4,3]],k=0,F=File(),B=[],C,P,S,dit,g;
+    T.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="btn num";b.innerHTML=H(t[0]);b.onclick=function(){k=j;maj();joue();};$("g-o").appendChild(b);B.push(b);});
+    function maj(){
+      var a=V[k][0],c=V[k][1],x=[c-a,c+a,c/a,c*a][k],D={},ge=[["- "+a],["+ "+a],["÷ "+a],["× "+a]][k][0],i;
+      B.forEach(function(b,j){presse(b,j===k);});$("g-la").innerHTML=H(T[k][1]);
+      remplir($("g-a"),A[k],a);remplir($("g-c"),k===0?suite(a+1,a+12):k===2?suite(1,12).map(function(v){return v*a;}):suite(1,12),c);
+      if(k===0){D={X:["boite","x"],a:["bloc",String(a),50],d:["bloc",String(c),110],r:["bloc",String(x),60],b:["bloc",String(a),50]};
+        S=[{X:[139,Y],a:[190,Y],d:[475,Y]},{X:[139,Y],a:[190,Y,1],r:[446,Y],b:[505,Y,1]},{X:[165,Y],r:[475,Y]}];}
+      if(k===1){D={X:["boite","x"],t:["bloc","-"+a,56],p:["bloc","+"+a,56],d:["bloc",String(c),60],b:["bloc","+"+a,56],r:["bloc",String(x),110]};
+        S=[{X:[136,Y],t:[190,Y],d:[475,Y]},{X:[108,Y],t:[162,Y],p:[222,Y],d:[445,Y],b:[508,Y]},{X:[165,Y],r:[475,Y]}];}
+      if(k===2){for(i=0;i<a;i++){D["q"+i]=["boite","x"];D["n"+i]=["bloc",String(x),46];}D.d=["bloc",String(c),a*50-4];
+        var Q=rang("q",a,50,165),N=rang("n",a,50,475),R=avec(Q,N);for(i=1;i<a;i++){R["q"+i]=Q["q"+i].concat(1);R["n"+i]=N["n"+i].concat(1);}
+        S=[avec(Q,{d:[475,Y]}),R,{q0:[165,Y],n0:[475,Y]}];}
+      if(k===3){for(i=0;i<a;i++){D["q"+i]=["bloc","",50];D["n"+i]=["bloc",String(c),50];}D.X=["bloc","x",a*54-4];D.r=["bloc",String(x),a*54-4];
+        S=[{q0:[165,Y],n0:[475,Y]},avec(rang("q",a,54,165),rang("n",a,54,475)),{X:[165,Y],r:[475,Y]}];}
+      P=bascule($("g-svg"),D,k===3);
+      if(k===1){P.O.t.k="trou";P.O.t.r.setAttribute("stroke",ROUGEF);P.O.t.r.setAttribute("stroke-dasharray","6 5");P.O.t.t.setAttribute("fill",ROUGEF);}
+      if(k===3)for(i in P.O)if(i[0]==="q"||i==="X"){var o=P.O[i];o.k="boite";o.r.setAttribute("stroke","#a8661d");if(i==="X"){o.t.setAttribute("font-size",34);o.t.setAttribute("fill","#7a4510");}else ecrit(o,0,-1,"{x|"+a+"}",28,"#7a4510");}
+      g=el("g",{},$("g-svg"));dit=function(m){g.innerHTML="";[165,475].forEach(function(cx){var e=txt(g,cx,130,ge,36,ROUGEF);if(m)e.setAttribute("class","ap");});};
+      C={P:66,L:[[[ "x + "+a,"x - "+a,kx(a),"{x|"+a+"}"][k],n1(c)],["x",n1(x),ge]],v:["Vérification : "+[x+" + "+a,x+" - "+a,a+" × "+x,x+" ÷ "+a][k]+" = "+c],H:176};
+      fini();
+    }
+    function fini(){F.stop();P.net(function(){P.pose(S[2]);});dit(false);cahier("g-cah",C,{l:2,v:1});}
+    function joue(){
+      if(calme)return fini();F.stop();P.net(function(){P.pose(S[0]);});g.innerHTML="";cahier("g-cah",C,{l:1});
+      F.apres(function(){P.pose(S[1]);dit(true);},900);F.apres(function(){cahier("g-cah",C,{l:2},{l:1},1);},1300);
+      F.apres(function(){P.pose(S[2]);},2500);F.apres(function(){cahier("g-cah",C,{l:2,v:1},{l:2},1);},4300);
+    }
+    $("g-a").onchange=function(){var a=+this.value,v=V[k];v[1]=k===2?v[1]/v[0]*a:k===0?v[1]-v[0]+a:v[1];v[0]=a;maj();joue();};
+    $("g-c").onchange=function(){V[k][1]=+this.value;maj();joue();};
+    $("g-go").onclick=joue;maj();REFAIRE.push(maj);vu("g-svg",joue);
+  })();
+
+  /* ================= 3. Méthode ================= */
+  /* fin commune : ax + b = cx + d */
+  function lineaire(a,b,c,d,L,N){
+    var droite=c>a,k=Math.min(a,c),p,u,v;
+    function ecr(q,r){return kx(q)+plus(r);}
+    function pousse(g,t){var G=u?ecr(p,u):kx(p);L.push(droite?[n1(v),G,g]:[G,n1(v),g]);N.push(t);}
+    p=Math.abs(a-c);u=droite?d:b;v=droite?b:d;
+    if(k)pousse("- "+kx(k),"Je retire <b>"+kx(k)+"</b> des deux côtés. "+(droite?"Les x restent à droite : c'est permis.":"C'est le plus petit nombre de x."));
+    if(u){var q=u;v-=u;u=0;pousse((q>0?"- ":"+ ")+Math.abs(q),(q>0?"Je retire <b>"+q+"</b>":"J'ajoute <b>"+-q+"</b>")+" des deux côtés : le nombre seul est parti.");}
+    if(p!==1){v/=p;var o=p;p=1;pousse("÷ "+o,"Je divise par <b>"+o+"</b> des deux côtés.");}
+    return v;
+  }
+  function resout(k,q){
+    var L=[],N=[],x,W,a=q[0],b=q[1],c=q[2],d=q[3];
+    if(k===0||k===3){L.push([kx(a)+plus(b),c?kx(c)+plus(d):n1(d)]);N.push(c?"x est dans les <b>deux membres</b>.":"x est dans <b>un seul membre</b>.");x=lineaire(a,b,c,d,L,N);
+      W=["Vérification : "+a+" × "+par(x)+plus(b)+" = "+n1(a*x+b),"et "+c+" × "+par(x)+plus(d)+" = "+n1(c*x+d)];if(!c)W.pop();}
+    if(k===1){var dr=c?kx(c)+plus(d):n1(d);L.push([a+"(x"+plus(b)+")",dr]);N.push("Il y a des <b>parenthèses</b>.");L.push([kx(a)+plus(a*b),dr,"=on développe"]);N.push("Je développe : <b>"+a+"</b> multiplie x, et aussi "+Math.abs(b)+".");
+      x=lineaire(a,a*b,c,d,L,N);W=["Vérification : "+a+" × ("+n1(x)+plus(b)+") = "+n1(a*(x+b))];if(c)W.push("et "+c+" × "+par(x)+plus(d)+" = "+n1(c*x+d));}
+    if(k===2){L.push(["{x|"+a+"}"+plus(b),n1(c)]);N.push("x est <b>divisé</b> par "+a+", et il y a un nombre seul.");L.push(["{x|"+a+"}",n1(c-b),(b>0?"- ":"+ ")+Math.abs(b)]);N.push((b>0?"Je retire <b>"+b+"</b>":"J'ajoute <b>"+-b+"</b>")+" des deux côtés, d'abord.");
+      x=(c-b)*a;L.push(["x",n1(x),"× "+a]);N.push("Je multiplie par <b>"+a+"</b> des deux côtés : je retrouve x en entier.");W=["Vérification : "+par(x)+" ÷ "+a+plus(b)+" = "+n1(c)];}
+    N.push(W.length>1?"Je vérifie : je calcule <b>chaque membre séparément</b>. Je trouve le même résultat.":"Je vérifie dans l'équation <b>de départ</b>.");
+    return {C:{P:62,L:L,v:W},N:N,x:x};
+  }
+  var CAS=[[[10,3,5,38],[5,0,4,3],[7,-4,2,26],[3,15,5,3],[2,9,5,15]],[[5,-2,2,8],[3,4,0,27],[4,3,2,22],[2,-5,0,6],[6,1,4,2]],[[3,2,7],[5,6,10],[4,-2,3],[2,7,4]],[[5,3,0,38],[3,-7,0,8],[4,2,0,0],[2,9,0,3]]];
+  (function(){
+    var k=3,I=[0,0,0,0],R,F=File(),z=$("o-l");
+    function maj(){
+      R=resout(k,CAS[k][I[k]]);[0,1,2,3].forEach(function(j){presse($("o-"+j),j===k);});
+      z.innerHTML=R.N.map(function(t,i){return '<div class="lg"><span class="n">'+(i+1)+'</span><div class="txt">'+H(t)+"</div></div>";}).join("");
+      var q=CAS[k][I[k]];
+      $("o-pg").innerHTML="<b>Piège.</b> "+H(k===0||k===3?(k===0&&Math.abs(q[0]-q[2])===1?kx(Math.max(q[0],q[2]))+" - "+kx(Math.min(q[0],q[2]))+" = <b>x</b>, et pas 1.":kx(q[0])+plus(q[1])+" ne se réduit pas : ce n'est pas "+kx(q[0]+Math.abs(q[1])*(q[1]<0?-1:1))+". On ne mélange pas les x et les nombres seuls.")
+        :k===1?q[0]+"(x"+plus(q[1])+"), ce n'est pas "+kx(q[0])+plus(q[1])+". Le "+q[0]+" multiplie <b>tout</b> ce qui est dans la parenthèse."
+        :"Je défais <b>d'abord</b> le nombre seul ("+plus(q[1]).trim()+"), <b>ensuite</b> la division.");
+      tout();
+    }
+    function tout(){F.stop();cahier("o-cah",R.C,{l:R.C.L.length,v:1});[].forEach.call(z.children,function(e){e.classList.remove("cache");});}
+    function joue(){
+      if(calme)return tout();F.stop();var n=R.C.L.length;[].forEach.call(z.children,function(e){e.classList.add("cache");});cahier("o-cah",R.C,{l:0});
+      R.N.forEach(function(_,i){F.apres(function(){z.children[i].classList.remove("cache");cahier("o-cah",R.C,{l:Math.min(i+1,n),v:i===n},{l:i},1);},200+i*2300);});
+    }
+    [0,1,2,3].forEach(function(j){$("o-"+j).onclick=function(){k=j;maj();};});
+    $("o-alea").onclick=function(){I[k]=(I[k]+1)%CAS[k].length;maj();};$("o-go").onclick=joue;maj();REFAIRE.push(tout);
+  })();
+
+  if(document.fonts&&document.fonts.ready){var auto=true;document.addEventListener("click",function(){auto=false;},true);document.fonts.ready.then(function(){if(auto)REFAIRE.forEach(function(f){f();});});}
+})();
+</script>
+<script src="../../assets/catalogue.js"></script>
+<script src="../../assets/barre.js"></script>
+<script src="../../assets/glossaire.js"></script>
+</body>
+</html>
